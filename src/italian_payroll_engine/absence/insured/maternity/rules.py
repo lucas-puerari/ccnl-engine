@@ -9,15 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.category.rules import CATEGORY_FACT
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["MATERNITY_CATEGORY_UNKNOWN", "top_up_of_category"]
 

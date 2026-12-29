@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,17 +19,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.rules import half_or_end, notice_period
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.rules import half_or_end, notice_period
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 _START = NoticeStart.FIFTEENTH_OR_MONTH_END_WITH_GAP
 _D = TerminationCause.DISMISSAL

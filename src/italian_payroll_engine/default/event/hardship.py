@@ -1,19 +1,19 @@
 """Defaults of the fields of the hours in hardship and of the piecework.
 
-:class:`~ccnl_engine.events.HardshipWorkEvent` and
-:class:`~ccnl_engine.events.PieceworkEvent`.
+:class:`~italian_payroll_engine.events.HardshipWorkEvent` and
+:class:`~italian_payroll_engine.events.PieceworkEvent`.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import absence_is_fact
+from italian_payroll_engine.default.models import absence_is_fact
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["HARDSHIP_DEFAULTS"]
 

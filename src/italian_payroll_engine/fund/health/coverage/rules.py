@@ -6,14 +6,14 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.fund.contractual.policies import falls_short
-from ccnl_engine.fund.health.fixed_term.rules import opted_in_fixed_term
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.fund.contractual.policies import falls_short
+from italian_payroll_engine.fund.health.fixed_term.rules import opted_in_fixed_term
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["covers_worker", "excluded"]
 
@@ -46,7 +46,7 @@ def excluded(
     enrolled on the worker's request (:func:`opted_in_fixed_term`), a fund of
     ``provinces`` the work elsewhere or unstated, one with a scope the other
     employers and contracts
-    (:class:`~ccnl_engine.fund.health.coverage.models.FundScope`); a fixed
+    (:class:`~italian_payroll_engine.fund.health.coverage.models.FundScope`); a fixed
     term whose stated end comes before ``minimum_fixed_term_months``, a
     part-timer below ``minimum_weekly_hours`` and, for a fund that
     ``excludes_probation``, a month starting within the probation are left out

@@ -12,15 +12,15 @@ from scripts.quality.mutation import run
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-_MUTANT = "ccnl_engine.termination.notice.handlers.x__owed__mutmut_3"
-_FOLDER = "tests/mutation/ccnl_engine/termination/notice"
+_MUTANT = "italian_payroll_engine.termination.notice.handlers.x__owed__mutmut_3"
+_FOLDER = "tests/mutation/italian_payroll_engine/termination/notice"
 _NEAR = [
     f"{_FOLDER}/period/test_rules.py::test_b",
     f"{_FOLDER}/test_handlers.py::test_a",
 ]
 _FAR = [
-    "tests/mutation/ccnl_engine/leave/notice/test_x.py::test_d",
-    "tests/mutation/ccnl_engine/termination/test_tables.py::test_c",
+    "tests/mutation/italian_payroll_engine/leave/notice/test_x.py::test_d",
+    "tests/mutation/italian_payroll_engine/termination/test_tables.py::test_c",
 ]
 _RUNNER = cast("PytestRunner", object())
 

@@ -14,15 +14,15 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import allowance_in_month
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.integration.ccnl_engine.default.builders import _january
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine import PayrollEngine, PayrollRun
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import allowance_in_month
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.integration.italian_payroll_engine.default.builders import _january
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.unit.italian_payroll_engine.builders import _series
 
 _DAY = date(2026, 6, 1)
 _VP = frozenset({"viaggiatore_piazzista"})

@@ -15,16 +15,18 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.travel.relocation.rules import relocated
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.travel.relocation.rules import relocated
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _HOURLY = "lavoro-domestico-non-convivente"
 _LIVE_IN = "lavoro-domestico-convivente"

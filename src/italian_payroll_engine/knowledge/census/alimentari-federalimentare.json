@@ -11,7 +11,7 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_under_16",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_illness_suspension",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 35"
       },
       "discriminant": "five_six_day_sales",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.leave_rules (only 5-day 22-day rate; 6-day 26-day variant missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.leave_rules (only 5-day 22-day rate; 6-day 26-day variant missing)",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 47"
       },
       "discriminant": "illness_suspension",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Oil Art. 35"
       },
       "discriminant": "oil_older_cohort_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Oil Art. 35"
       },
       "discriminant": "oil_post_2001_4_weeks_2_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Oil Art. 35"
       },
       "discriminant": "oil_pre_1990_18_years_5w3d",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Oil Art. 27"
       },
       "discriminant": "oil_prior_operai_half_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 35"
       },
       "discriminant": "recall_travel_expenses",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Annex 14"
       },
       "discriminant": "residual_30_month_use",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Art. 2"
       },
       "discriminant": "salesman_commission_average",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_176_250_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Sugar special Arts. 18-19"
       },
       "discriminant": "sugar_fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_pro_rata",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_recall_expenses",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_sick_interrupt",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_under_3_22_over_3_25",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Oil special Art. 21"
       },
       "discriminant": "oil_levels_3_to_9_progression",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "apprentice_pay",
       "state": "absent",
       "scenarios": [],
@@ -296,7 +296,7 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_internal_training",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "apprentice_salary",
       "state": "absent",
       "scenarios": [],
@@ -311,7 +311,7 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_work_years",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "apprentice_salary",
       "state": "absent",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Art. 21"
       },
       "discriminant": "higher_training_and_levels",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "apprentice_salary",
       "state": "absent",
       "scenarios": [],
@@ -341,7 +341,7 @@
         "section": "Art. 21"
       },
       "discriminant": "professionalizing_periods",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "apprentice_salary",
       "state": "absent",
       "scenarios": [],
@@ -356,11 +356,11 @@
         "section": "Art. 51"
       },
       "discriminant": "absent_hours_divisor_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_unpaid_hours_are_deducted_over_173"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_hourly_base_text.py::test_unpaid_hours_are_deducted_over_173"
       ],
       "remediation": "Recheck the linked full-run test against art. 51 lettera A b) (PDF p. 117) when the text changes"
     },
@@ -373,11 +373,11 @@
         "section": "Art. 52"
       },
       "discriminant": "contingency_and_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=CONTINGENZA,EDR]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=CONTINGENZA,EDR]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_contingency_and_edr"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_contingency_and_edr"
       ],
       "remediation": "Recheck every value of the linked table test against art. 52 (PDF p. 121) when the text changes"
     },
@@ -390,12 +390,12 @@
         "section": "Art. 51"
       },
       "discriminant": "levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
       ],
       "remediation": "Recheck every value of the linked table test against art. 51 lettera A (PDF p. 116) when the text changes"
     },
@@ -408,7 +408,7 @@
         "section": "Oil Art. 50"
       },
       "discriminant": "oil_hour_divisor_175_day_25",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -423,7 +423,7 @@
         "section": "Oil Art. 51"
       },
       "discriminant": "oil_iar_55_11_param138",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -438,7 +438,7 @@
         "section": "Oil Art. 26"
       },
       "discriminant": "oil_new_hire_level_10_progression",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -453,7 +453,7 @@
         "section": "Annex 52, oil sector table (15 May 2024)"
       },
       "discriminant": "oil_period_table_requires_ocr",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -468,7 +468,7 @@
         "section": "Oil Art. 51"
       },
       "discriminant": "oil_quadri_extra_142_122_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -483,12 +483,12 @@
         "section": "Art. 51"
       },
       "discriminant": "sales_representatives_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[2,3].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[2,3].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
       ],
       "remediation": "Recheck every value of the linked table test against the viaggiatori o piazzisti table of art. 51 lettera A (PDF p. 116), whose categories I and II carry the minima of levels 2 and 3 (parametri 165 and 130) when the text changes"
     },
@@ -501,7 +501,7 @@
         "section": "Art. 2"
       },
       "discriminant": "salesman_minimum",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -516,7 +516,7 @@
         "section": "Sugar annex D"
       },
       "discriminant": "sugar_1977_1980_personal_superminimum",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -531,7 +531,7 @@
         "section": "Sugar special Art. 25"
       },
       "discriminant": "sugar_discontinuous_174h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -546,7 +546,7 @@
         "section": "Sugar Art. 50"
       },
       "discriminant": "sugar_fixed_production_in_base",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -561,7 +561,7 @@
         "section": "Sugar Art. 50"
       },
       "discriminant": "sugar_hourly_divisor_174",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -576,7 +576,7 @@
         "section": "Art. 74 quinquies"
       },
       "discriminant": "employer_2_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -591,7 +591,7 @@
         "section": "Art. 74 bis"
       },
       "discriminant": "nonadherent_edr_20",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -606,7 +606,7 @@
         "section": "Art. 74 bis"
       },
       "discriminant": "nonadherent_part_time_apprentice",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -621,7 +621,7 @@
         "section": "Art. 63"
       },
       "discriminant": "sugar_in_kind_monetisation",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
@@ -636,7 +636,7 @@
         "section": "Art. 55"
       },
       "discriminant": "negotiated",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -651,7 +651,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_80pct_travel",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "callout",
       "state": "absent",
       "scenarios": [],
@@ -666,13 +666,13 @@
         "section": "Art. 51 ter"
       },
       "discriminant": "tomatoes_peas_seasonal",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=PREMIO_CAMPAGNA]",
-      "calculation": "src/ccnl_engine: campaign_bonus",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=PREMIO_CAMPAGNA]",
+      "calculation": "src/italian_payroll_engine: campaign_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[2-102.28]",
-        "tests/mutation/ccnl_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[3A-89.88]",
-        "tests/mutation/ccnl_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[6-61.99]"
+        "tests/mutation/italian_payroll_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[2-102.28]",
+        "tests/mutation/italian_payroll_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[3A-89.88]",
+        "tests/mutation/italian_payroll_engine/compensation/test_campaign_premium.py::test_the_seasonal_campaign_worker_takes_the_premium[6-61.99]"
       ],
       "remediation": "Recheck against Art. 51 ter if the agreement changes: bundle values for all eight levels match page 120; seasonal campaign role controls eligibility, and collected scenarios check three levels and the absence of that role."
     },
@@ -685,7 +685,7 @@
         "section": "Annex 5"
       },
       "discriminant": "poultry_all_qualifications",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -700,7 +700,7 @@
         "section": "Art. 6"
       },
       "discriminant": "salesman_6_5pct_12_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -715,7 +715,7 @@
         "section": "Art. 56"
       },
       "discriminant": "seven_percent",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -730,7 +730,7 @@
         "section": "Sugar Art. 56"
       },
       "discriminant": "sugar_5pct_normal",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
@@ -745,7 +745,7 @@
         "section": "Art. 57"
       },
       "discriminant": "sugar_monthly",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "child_education",
       "state": "absent",
       "scenarios": [],
@@ -760,7 +760,7 @@
         "section": "Art. 57"
       },
       "discriminant": "travel_pass",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "child_education",
       "state": "absent",
       "scenarios": [],
@@ -775,7 +775,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "three_to_twelve_one_paid_day",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "child_sickness",
       "state": "absent",
       "scenarios": [],
@@ -790,7 +790,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "nursery_eight_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "childcare_leave",
       "state": "absent",
       "scenarios": [],
@@ -805,7 +805,7 @@
         "section": "Art. 6"
       },
       "discriminant": "negotiated",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "company_supplement",
       "state": "absent",
       "scenarios": [],
@@ -820,7 +820,7 @@
         "section": "Oil Art. 61-bis"
       },
       "discriminant": "oil_max_10pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "damage_deduction",
       "state": "absent",
       "scenarios": [],
@@ -835,7 +835,7 @@
         "section": "Art. 3"
       },
       "discriminant": "salesman_max_10pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "damage_deduction",
       "state": "absent",
       "scenarios": [],
@@ -850,7 +850,7 @@
         "section": "Sugar Art. 50"
       },
       "discriminant": "sugar_max_10pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "damage_deduction",
       "state": "absent",
       "scenarios": [],
@@ -865,7 +865,7 @@
         "section": "Art. 77-78"
       },
       "discriminant": "heirs",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "death_indemnity",
       "state": "absent",
       "scenarios": [],
@@ -880,7 +880,7 @@
         "section": "Oil Art. 50"
       },
       "discriminant": "oil_5_points",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "delayed_wages",
       "state": "absent",
       "scenarios": [],
@@ -895,7 +895,7 @@
         "section": "Art. 3"
       },
       "discriminant": "salesman_interest_2_points",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "delayed_wages",
       "state": "absent",
       "scenarios": [],
@@ -910,7 +910,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "child_daily_two_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "disability_leave",
       "state": "absent",
       "scenarios": [],
@@ -925,7 +925,7 @@
         "section": "Art. 68"
       },
       "discriminant": "fine_three_hours_suspension_three_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
@@ -940,7 +940,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "extra_three_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "domestic_violence_leave",
       "state": "absent",
       "scenarios": [],
@@ -955,7 +955,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "three_half_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "eldercare_leave",
       "state": "absent",
       "scenarios": [],
@@ -970,7 +970,7 @@
         "section": "Sugar special Art. 9"
       },
       "discriminant": "sugar_four_weekly",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "elected_leave",
       "state": "absent",
       "scenarios": [],
@@ -985,15 +985,15 @@
         "section": "Art. 51 bis"
       },
       "discriminant": "no_second_level_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentari-federalimentare-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentari-federalimentare-2026]",
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentari-federalimentare]",
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_an_unstated_premium_blocks_the_month[alimentari-federalimentare]",
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_thirteenth_does_not_pay_it[alimentari-federalimentare]"
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentari-federalimentare-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentari-federalimentare-2026]",
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentari-federalimentare]",
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_an_unstated_premium_blocks_the_month[alimentari-federalimentare]",
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_thirteenth_does_not_pay_it[alimentari-federalimentare]"
       ],
       "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
@@ -1006,13 +1006,13 @@
         "section": "Art. 51 bis"
       },
       "discriminant": "no_second_level_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentari-federalimentare-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentari-federalimentare-2027]",
-        "tests/mutation/ccnl_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentari-federalimentare]"
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentari-federalimentare-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentari-federalimentare-2027]",
+        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentari-federalimentare]"
       ],
       "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
@@ -1025,7 +1025,7 @@
         "section": "Art. 40 bis"
       },
       "discriminant": "bereavement_illness_four_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "family_leave",
       "state": "absent",
       "scenarios": [],
@@ -1040,7 +1040,7 @@
         "section": "Art. 40 bis"
       },
       "discriminant": "child_severe_two_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "family_leave",
       "state": "absent",
       "scenarios": [],
@@ -1055,7 +1055,7 @@
         "section": "Art. 30"
       },
       "discriminant": "above_40_premium_20",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "flexible_hours",
       "state": "absent",
       "scenarios": [],
@@ -1070,7 +1070,7 @@
         "section": "Art. 30"
       },
       "discriminant": "feed_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "flexible_hours",
       "state": "absent",
       "scenarios": [],
@@ -1085,7 +1085,7 @@
         "section": "Art. 30"
       },
       "discriminant": "mineral_water_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "flexible_hours",
       "state": "absent",
       "scenarios": [],
@@ -1100,7 +1100,7 @@
         "section": "Art. 54"
       },
       "discriminant": "annual_and_incentive",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1115,7 +1115,7 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1130,7 +1130,7 @@
         "section": "Oil Art. 54"
       },
       "discriminant": "oil_firm_size_35_50_100",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1145,7 +1145,7 @@
         "section": "Art. 5"
       },
       "discriminant": "salesman_base_contingency_seniority",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1160,7 +1160,7 @@
         "section": "Sugar Art. 54"
       },
       "discriminant": "sugar_226_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1175,12 +1175,12 @@
         "section": "Art. 23"
       },
       "discriminant": "quadri_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[code=1S].fixed_allowances[code=IND_FUNZIONE_QUADRO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[code=1S].fixed_allowances[code=IND_FUNZIONE_QUADRO]",
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[quadro]",
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[impiegato]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[quadro]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[impiegato]"
       ],
       "remediation": "Recheck the linked tests against art. 23 (PDF p. 64) when the text changes"
     },
@@ -1193,7 +1193,7 @@
         "section": "Art. 57"
       },
       "discriminant": "brewery",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1208,7 +1208,7 @@
         "section": "Art. 57"
       },
       "discriminant": "confectionery_cold_heat_bagging",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1223,7 +1223,7 @@
         "section": "Art. 57"
       },
       "discriminant": "dairy_cold_heat_and_jobs",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1238,7 +1238,7 @@
         "section": "Art. 57"
       },
       "discriminant": "fish_cold",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1253,7 +1253,7 @@
         "section": "Art. 57"
       },
       "discriminant": "meat_cold_heat_wet",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1268,7 +1268,7 @@
         "section": "Art. 57"
       },
       "discriminant": "milling_dust_and_load",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1283,7 +1283,7 @@
         "section": "Art. 57"
       },
       "discriminant": "pasta_heat_humidity",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1298,7 +1298,7 @@
         "section": "Art. 57"
       },
       "discriminant": "rice_husking",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1313,7 +1313,7 @@
         "section": "Art. 57"
       },
       "discriminant": "soft_drinks_cold",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1328,7 +1328,7 @@
         "section": "Art. 57"
       },
       "discriminant": "sugar_station",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1343,13 +1343,13 @@
         "section": "Art. 74 quater"
       },
       "discriminant": "fasa_16",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[2024]",
-        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-2025]",
-        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-june-2029]"
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[2024]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-2025]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-june-2029]"
       ],
       "remediation": "Recheck the linked tests against art. 74 quater (PDF p. 156) when the text changes"
     },
@@ -1362,7 +1362,7 @@
         "section": "Art. 74 quater"
       },
       "discriminant": "fasa_family_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "absent",
       "scenarios": [],
@@ -1377,7 +1377,7 @@
         "section": "Oil Art. 27"
       },
       "discriminant": "oil_20_days_substitute",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -1392,7 +1392,7 @@
         "section": "Sugar Art. 27"
       },
       "discriminant": "sugar_absent_teammate_wage",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -1407,7 +1407,7 @@
         "section": "Sugar Art. 27"
       },
       "discriminant": "sugar_difference",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -1422,7 +1422,7 @@
         "section": "Sugar Art. 27"
       },
       "discriminant": "sugar_turnist_week",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -1437,7 +1437,7 @@
         "section": "Art. 27"
       },
       "discriminant": "temporary_pay_difference",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -1452,7 +1452,7 @@
         "section": "Art. 50"
       },
       "discriminant": "interest_and_notice",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "late_payment",
       "state": "absent",
       "scenarios": [],
@@ -1467,7 +1467,7 @@
         "section": "Art. 46-47"
       },
       "discriminant": "negotiated",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "leave_donation",
       "state": "absent",
       "scenarios": [],
@@ -1482,7 +1482,7 @@
         "section": "Sugar agreement 1983"
       },
       "discriminant": "sugar_1983_cohort_annual",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "legacy_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1497,11 +1497,11 @@
         "section": "Art. 74 ter"
       },
       "discriminant": "employer_30_death_30000",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "life_insurance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_life_insurance_costs_30_euro_a_year"
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_life_insurance_costs_30_euro_a_year"
       ],
       "remediation": "Recheck the linked test against art. 74 ter (PDF p. 155) when the text changes; the insured sum of 30,000 is the insurer's, not a payroll amount"
     },
@@ -1514,14 +1514,14 @@
         "section": "Sugar norm 25"
       },
       "discriminant": "EmployerProfile.subsector=saccarifero; WorkerCategory operaio or impiegato; 25 uninterrupted service years",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.loyalty_premium: service_years=25, impiegati=1 monthly pay, operai=200 hourly wages at divisor 174; early death/incapacity=7/8 hours per full service year",
-      "calculation": "src/ccnl_engine/compensation/loyalty/rules.py#loyalty_premium; src/ccnl_engine/compensation/loyalty/termination.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.loyalty_premium: service_years=25, impiegati=1 monthly pay, operai=200 hourly wages at divisor 174; early death/incapacity=7/8 hours per full service year",
+      "calculation": "src/italian_payroll_engine/compensation/loyalty/rules.py#loyalty_premium; src/italian_payroll_engine/compensation/loyalty/termination.py",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[impiegato-expected0]",
-        "tests/mutation/ccnl_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[operaio-expected1]",
-        "tests/mutation/ccnl_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
-        "tests/mutation/ccnl_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]"
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[impiegato-expected0]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[operaio-expected1]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1534,7 +1534,7 @@
         "section": "Oil special Art. 23"
       },
       "discriminant": "oil_30pct_64_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "managerial_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1549,7 +1549,7 @@
         "section": "Art. 43"
       },
       "discriminant": "fifteen_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -1564,7 +1564,7 @@
         "section": "Art. 43"
       },
       "discriminant": "sugar_workers_96_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -1579,14 +1579,14 @@
         "section": "Art. 45-46"
       },
       "discriminant": "five_months_net_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[march]",
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[july]",
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[august]",
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_no_top_up_when_the_indemnity_covers_the_net_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[march]",
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[july]",
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[august]",
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_maternity_text.py::test_no_top_up_when_the_indemnity_covers_the_net_pay"
       ],
       "remediation": "Recheck the linked tests against art. 46 (PDF p. 107) when the text changes"
     },
@@ -1599,7 +1599,7 @@
         "section": "Art. 46-47"
       },
       "discriminant": "sugar_full_pay",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
@@ -1614,7 +1614,7 @@
         "section": "Art. 32"
       },
       "discriminant": "uninterrupted_6_5",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "meal_break",
       "state": "absent",
       "scenarios": [],
@@ -1629,7 +1629,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_category_table",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -1644,7 +1644,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_group4_30_other_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -1659,7 +1659,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_group_20_to_8_vs_22_to_6",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -1674,7 +1674,7 @@
         "section": "Oil special Art. 25"
       },
       "discriminant": "oil_night_guards_10pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -1689,7 +1689,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_night_60",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -1704,34 +1704,34 @@
         "section": "Art. 31"
       },
       "discriminant": "twenty_two_to_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
       ],
       "remediation": "Recheck the linked tests against art. 31 (PDF pp. 86-92) when the text changes: they read the night premium \"non compreso in turni\" and the night shift premium of every column. The window 22-6 is the caller's: it classifies the hours as night work"
     },
@@ -1744,14 +1744,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "beer_malt",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1764,14 +1764,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "carni_dolciari_feed_dairy",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[carni-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[lattiero_caseari-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[carni-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[lattiero_caseari-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 87) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1784,7 +1784,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_category_table",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1799,7 +1799,7 @@
         "section": "Art. 30"
       },
       "discriminant": "discontinuous_and_seasonal_45",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1814,14 +1814,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "distilleries",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1834,14 +1834,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "fish_preserves",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 92) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1854,11 +1854,11 @@
         "section": "Art. 31"
       },
       "discriminant": "hourly_base_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.hourly_base_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_overtime_takes_the_quota_over_173"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_hourly_base_text.py::test_overtime_takes_the_quota_over_173"
       ],
       "remediation": "Recheck the linked full-run test against art. 31 (PDF p. 85) when the text changes"
     },
@@ -1871,7 +1871,7 @@
         "section": "Art. 31"
       },
       "discriminant": "meat_slaughter_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1886,14 +1886,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "milling_pasta",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 91) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1906,14 +1906,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "mineral_water",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1926,7 +1926,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_40_to_48_20_over_48_25_35",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1941,7 +1941,7 @@
         "section": "Oil special Art. 25"
       },
       "discriminant": "oil_discontinuous_49_to_60_10pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1956,7 +1956,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_festive_70_night_60_75",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -1971,14 +1971,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "other_foods",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 90) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -1991,7 +1991,7 @@
         "section": "Art. 31"
       },
       "discriminant": "parental_time_bank",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2006,14 +2006,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "poultry",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 92) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -2026,14 +2026,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "rice",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 91) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -2046,14 +2046,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "soft_drinks",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -2066,7 +2066,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_40_50pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2081,7 +2081,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_40_20",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2096,7 +2096,7 @@
         "section": "Sugar special Art. 25"
       },
       "discriminant": "sugar_discontinuous_41_to_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2111,7 +2111,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_divisor_174",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2126,7 +2126,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_flex_20pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2141,7 +2141,7 @@
         "section": "Art. 30 bis"
       },
       "discriminant": "time_bank",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -2156,14 +2156,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "vegetable_preserves",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 90) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -2176,14 +2176,14 @@
         "section": "Art. 31 - Tabelle delle maggiorazioni"
       },
       "discriminant": "wine_spirits",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]"
       ],
       "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 87) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
@@ -2196,7 +2196,7 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2211,7 +2211,7 @@
         "section": "Art. 30"
       },
       "discriminant": "former_holidays_32",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2226,7 +2226,7 @@
         "section": "Art. 30"
       },
       "discriminant": "general_76_80",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2241,7 +2241,7 @@
         "section": "Art. 30"
       },
       "discriminant": "impiegati_expiry_payout",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2256,7 +2256,7 @@
         "section": "Art. 30"
       },
       "discriminant": "shift_night_caps_2026_2027",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2271,7 +2271,7 @@
         "section": "Art. 30"
       },
       "discriminant": "shift_night_minutes_2026_2027",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2286,7 +2286,7 @@
         "section": "Art. 30"
       },
       "discriminant": "three_shifts_5_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2301,7 +2301,7 @@
         "section": "Art. 30"
       },
       "discriminant": "three_shifts_6_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2316,7 +2316,7 @@
         "section": "Art. 30"
       },
       "discriminant": "three_shifts_7_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_rest",
       "state": "absent",
       "scenarios": [],
@@ -2331,7 +2331,7 @@
         "section": "Sugar annex B"
       },
       "discriminant": "sugar_no_campaign_except_exam",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_study_leave",
       "state": "absent",
       "scenarios": [],
@@ -2346,7 +2346,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_50h_annual",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2361,7 +2361,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_serious_illness_and_family",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2376,7 +2376,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_bank_12_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2391,7 +2391,7 @@
         "section": "Oil Art. 33"
       },
       "discriminant": "oil_day_shift_68h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2406,7 +2406,7 @@
         "section": "Oil Art. 33"
       },
       "discriminant": "oil_ex_holidays_four_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2421,7 +2421,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_shift_2x7_3x7_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2436,7 +2436,7 @@
         "section": "Oil Art. 33"
       },
       "discriminant": "oil_three_shift_76h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2451,7 +2451,7 @@
         "section": "Art. 9"
       },
       "discriminant": "salesman_8_5_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2466,7 +2466,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_76_80_from_2027",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2481,7 +2481,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_ex_holidays_32",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2496,7 +2496,7 @@
         "section": "Sugar special Arts. 18-19"
       },
       "discriminant": "sugar_fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2511,7 +2511,7 @@
         "section": "Sugar Art. 30"
       },
       "discriminant": "sugar_flex_bank_12_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2526,7 +2526,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_night_shift_30_min",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2541,7 +2541,7 @@
         "section": "Sugar Art. 47"
       },
       "discriminant": "sugar_serious_illness_treatment",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2556,7 +2556,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_three_shifts_extra_2026_2027",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "paid_time_off",
       "state": "absent",
       "scenarios": [],
@@ -2571,7 +2571,7 @@
         "section": "Art. 74 quater"
       },
       "discriminant": "employer_4_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "parental_fund",
       "state": "absent",
       "scenarios": [],
@@ -2586,7 +2586,7 @@
         "section": "Annex 38"
       },
       "discriminant": "historic_postpartum_fasa_income_net_inps",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "parental_fund",
       "state": "absent",
       "scenarios": [],
@@ -2601,7 +2601,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "birth_two_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -2616,7 +2616,7 @@
         "section": "Art. 40 ter"
       },
       "discriminant": "duration_hourly",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -2631,7 +2631,7 @@
         "section": "Art. 20"
       },
       "discriminant": "elastic_15_20",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -2646,7 +2646,7 @@
         "section": "Art. 20"
       },
       "discriminant": "proportional_173",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -2661,7 +2661,7 @@
         "section": "Art. 20"
       },
       "discriminant": "sugar_elastic_40",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -2676,7 +2676,7 @@
         "section": "Art. 20"
       },
       "discriminant": "supplemental_15_30_45",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -2691,11 +2691,11 @@
         "section": "Art. 74"
       },
       "discriminant": "alifond_employer_employee_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_alifond_contributions_and_the_whole_tfr"
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_alifond_contributions_and_the_whole_tfr"
       ],
       "remediation": "Recheck the linked test against art. 74 (PDF p. 154) when the text changes"
     },
@@ -2708,7 +2708,7 @@
         "section": "Art. 74"
       },
       "discriminant": "alifond_tfr_quota_2_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [],
@@ -2723,7 +2723,7 @@
         "section": "Annex 34"
       },
       "discriminant": "pre_1993_optional_full_tfr",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "pension_fund",
       "state": "absent",
       "scenarios": [],
@@ -2738,7 +2738,7 @@
         "section": "Sugar Art. 55"
       },
       "discriminant": "sugar_distillery_yeast",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
@@ -2753,7 +2753,7 @@
         "section": "Sugar Art. 55"
       },
       "discriminant": "sugar_fixed_monthly_by_level",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
@@ -2768,7 +2768,7 @@
         "section": "Sugar Art. 55"
       },
       "discriminant": "sugar_quintal_lire",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
@@ -2783,7 +2783,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_2530h_discontinuous_prorated",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "productivity_bonus",
       "state": "absent",
       "scenarios": [],
@@ -2798,7 +2798,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_30pct_over_2024h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "productivity_bonus",
       "state": "absent",
       "scenarios": [],
@@ -2813,7 +2813,7 @@
         "section": "Art. 21 ter"
       },
       "discriminant": "negotiated_indemnity",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "remote_work",
       "state": "absent",
       "scenarios": [],
@@ -2828,12 +2828,12 @@
         "section": "Art. 51"
       },
       "discriminant": "iar_levels_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=IAR]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=IAR]",
       "calculation": "salary_increment",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-december-2023]",
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-september-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-december-2023]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-september-2027]"
       ],
       "remediation": "Recheck every value of the linked table test against art. 51 lettera D (PDF p. 118) when the text changes"
     },
@@ -2846,7 +2846,7 @@
         "section": "Art. 4"
       },
       "discriminant": "indirect_and_post_termination",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sales_commission",
       "state": "absent",
       "scenarios": [],
@@ -2861,7 +2861,7 @@
         "section": "Art. 4"
       },
       "discriminant": "successful_business",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sales_commission",
       "state": "absent",
       "scenarios": [],
@@ -2876,7 +2876,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_child_under_15_fare",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "school_transport",
       "state": "absent",
       "scenarios": [],
@@ -2891,7 +2891,7 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_half",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -2906,11 +2906,11 @@
         "section": "Art. 53"
       },
       "discriminant": "five_biennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_five_biennial_steps"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_wage_tables_text.py::test_five_biennial_steps"
       ],
       "remediation": "Recheck every value of the linked table test against art. 53 (PDF p. 122) when the text changes"
     },
@@ -2923,7 +2923,7 @@
         "section": "Oil Art. 53"
       },
       "discriminant": "oil_five_steps_level_specific",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -2938,7 +2938,7 @@
         "section": "Sugar Art. 53"
       },
       "discriminant": "sugar_biennial_five_level_values",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -2953,7 +2953,7 @@
         "section": "Sugar Art. 53"
       },
       "discriminant": "sugar_biennium_impiegati_operai",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -2968,12 +2968,12 @@
         "section": "Art. 31"
       },
       "discriminant": "feed_day_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands[code=ALIM_TURNO_DIURNO_ZOOTECNICI]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands[code=ALIM_TURNO_DIURNO_ZOOTECNICI]",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[feed]",
-        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[carni]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[feed]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[carni]"
       ],
       "remediation": "Recheck the linked test against art. 31, third nota a verbale (PDF p. 92), when the text changes"
     },
@@ -2986,7 +2986,7 @@
         "section": "Oil Art. 58"
       },
       "discriminant": "oil_age_55_retained",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -3001,7 +3001,7 @@
         "section": "Oil Art. 58"
       },
       "discriminant": "oil_average_on_leave_sickness_13th",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -3016,7 +3016,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_day_4_night_34_continuous_46",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -3031,7 +3031,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_day_10_night_30",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -3046,7 +3046,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_10_30",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
@@ -3061,7 +3061,7 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_six_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3076,7 +3076,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_186_365_comporto",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3091,7 +3091,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_fixed_term_four_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3106,7 +3106,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_grave_until_pension_decision",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3121,7 +3121,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_impiegati_intermedi_186_179_half",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3136,7 +3136,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_operai_day4_10_90_day11_186_100",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3151,7 +3151,7 @@
         "section": "Art. 47"
       },
       "discriminant": "fixed_term_horizontal_vertical",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3166,7 +3166,7 @@
         "section": "Art. 47"
       },
       "discriminant": "job_protection_186_365_disability_90",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3181,12 +3181,12 @@
         "section": "Art. 47"
       },
       "discriminant": "net_topup_100_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half"
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half"
       ],
       "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 110: \"il 100 o il 50 per cento della retribuzione normale netta\") when the text changes"
     },
@@ -3199,7 +3199,7 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_over_6_years",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3214,7 +3214,7 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_up_to_6_years",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3229,14 +3229,14 @@
         "section": "Art. 47"
       },
       "discriminant": "seniority_full_half_186_179",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[up-to-five-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half",
-        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_junior_worker_gets_nothing"
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[up-to-five-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half",
+        "tests/knowledge/italian_payroll_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_junior_worker_gets_nothing"
       ],
       "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 109) when the text changes"
     },
@@ -3249,7 +3249,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_comporto_186_365",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3264,7 +3264,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_fixed_term_until_expiry",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3279,7 +3279,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_impiegati_service_bands",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3294,7 +3294,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_operai_186_full_179_half",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3309,7 +3309,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_part_time_proration",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3324,7 +3324,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_serious_illness_paid_until_decision",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -3339,7 +3339,7 @@
         "section": "Art. 1 quater"
       },
       "discriminant": "Employee voluntary participation; annual hours and employer share",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "solidarity_fund",
       "state": "absent",
       "scenarios": [],
@@ -3354,7 +3354,7 @@
         "section": "Art. 44-45"
       },
       "discriminant": "allowance_150_hours_three_years",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
@@ -3369,7 +3369,7 @@
         "section": "Art. 45-46"
       },
       "discriminant": "basic_literacy_250_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
@@ -3384,7 +3384,7 @@
         "section": "Art. 44-45"
       },
       "discriminant": "exam_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
@@ -3399,7 +3399,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_category_table",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3414,7 +3414,7 @@
         "section": "Art. 31"
       },
       "discriminant": "compensated_sunday",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3429,7 +3429,7 @@
         "section": "Art. 30"
       },
       "discriminant": "november_fourth",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3444,7 +3444,7 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_compensatory_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3459,7 +3459,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_festive_50",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3474,7 +3474,7 @@
         "section": "Oil Art. 34"
       },
       "discriminant": "oil_holiday_sunday_day_pay",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3489,7 +3489,7 @@
         "section": "Oil special Art. 23"
       },
       "discriminant": "oil_quadri_festive_1_50_1_25",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3504,7 +3504,7 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_sunday_30",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3519,11 +3519,11 @@
         "section": "Art. 34"
       },
       "discriminant": "patron",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[alimentari-federalimentare]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[alimentari-federalimentare]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -3536,7 +3536,7 @@
         "section": "Annex 5"
       },
       "discriminant": "poultry_saturday_coincidence",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3551,7 +3551,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_sunday_10",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3566,7 +3566,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_holiday_60",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3581,7 +3581,7 @@
         "section": "Sugar Art. 34"
       },
       "discriminant": "sugar_patron_compensatory",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3596,7 +3596,7 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_sunday_10",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -3611,12 +3611,12 @@
         "section": "Art. 34"
       },
       "discriminant": "sunday_overlap_1_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays.divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]",
-        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[december]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[december]"
       ],
       "remediation": "Recheck the linked test against arts. 30 and 34 (PDF pp. 86 and 94) when the text changes; 4 October on a Sunday stays open (closed list of 2024)"
     },
@@ -3629,7 +3629,7 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_end",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3644,7 +3644,7 @@
         "section": "Art. 77-78"
       },
       "discriminant": "bankruptcy",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3659,11 +3659,11 @@
         "section": "Art. 72"
       },
       "discriminant": "beer_malt_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.birra_malto.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.birra_malto.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[birra_malto]"
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[birra_malto]"
       ],
       "remediation": "Recheck every cell of the linked table test against the birra e malto note, I (PDF pp. 149-150) when the text changes"
     },
@@ -3676,12 +3676,12 @@
         "section": "Art. 72"
       },
       "discriminant": "beer_malt_intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[birra_malto]",
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[birra_malto]"
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[birra_malto]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[birra_malto]"
       ],
       "remediation": "Recheck every cell of the linked table test against the birra e malto note, II-III (PDF p. 150) when the text changes"
     },
@@ -3694,7 +3694,7 @@
         "section": "Art. 70"
       },
       "discriminant": "dismissal_for_cause_zero",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3709,7 +3709,7 @@
         "section": "Art. 47"
       },
       "discriminant": "illness_expiry",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3724,11 +3724,11 @@
         "section": "Art. 72"
       },
       "discriminant": "impiegati_level_service",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[general]"
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[general]"
       ],
       "remediation": "Recheck every cell of the linked table test against art. 72 I (PDF p. 148) when the text changes"
     },
@@ -3741,12 +3741,12 @@
         "section": "Art. 72"
       },
       "discriminant": "intermedi_and_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[general]",
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[general]"
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[general]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[general]"
       ],
       "remediation": "Recheck every cell of the linked table test against art. 72 II-III (PDF p. 149) when the text changes"
     },
@@ -3759,7 +3759,7 @@
         "section": "Oil Art. 72"
       },
       "discriminant": "oil_impiegati_level_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3774,7 +3774,7 @@
         "section": "Oil Art. 72"
       },
       "discriminant": "oil_intermedi_level_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3789,7 +3789,7 @@
         "section": "Oil Art. 27"
       },
       "discriminant": "oil_prior_operai_half_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3804,7 +3804,7 @@
         "section": "Art. 72"
       },
       "discriminant": "payment_in_lieu",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3819,11 +3819,11 @@
         "section": "Art. 72"
       },
       "discriminant": "poultry_level_service",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_avicoli_table"
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_the_avicoli_table"
       ],
       "remediation": "Recheck every cell of the linked table test against the avicoli note (PDF p. 150) when the text changes"
     },
@@ -3836,7 +3836,7 @@
         "section": "Art. 17"
       },
       "discriminant": "probation",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3851,7 +3851,7 @@
         "section": "Art. 60"
       },
       "discriminant": "rejected_transfer",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3866,7 +3866,7 @@
         "section": "Sales Art. 13"
       },
       "discriminant": "salesman_category_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3881,7 +3881,7 @@
         "section": "Sales Art. 15"
       },
       "discriminant": "salesman_no_travel",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3896,7 +3896,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_hours",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3911,7 +3911,7 @@
         "section": "Sugar Art. 72"
       },
       "discriminant": "sugar_impiegati_level_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3926,7 +3926,7 @@
         "section": "Sugar Art. 72"
       },
       "discriminant": "sugar_intermedi_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3941,7 +3941,7 @@
         "section": "Sugar Art. 72"
       },
       "discriminant": "sugar_operai_service",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3956,7 +3956,7 @@
         "section": "Sugar Art. 72"
       },
       "discriminant": "sugar_payment_in_lieu",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3971,7 +3971,7 @@
         "section": "Sugar special Art. 17"
       },
       "discriminant": "sugar_probation_zero",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -3986,7 +3986,7 @@
         "section": "Art. 73"
       },
       "discriminant": "advance_housing_health_parental",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4001,7 +4001,7 @@
         "section": "Art. 73"
       },
       "discriminant": "annual_base_13_5",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4016,7 +4016,7 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_serious_illness_advance",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4031,7 +4031,7 @@
         "section": "Annex 6"
       },
       "discriminant": "first_home_renovation_20m_lire",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4046,7 +4046,7 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4061,7 +4061,7 @@
         "section": "Art. 45-46"
       },
       "discriminant": "maternity_advance",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4076,7 +4076,7 @@
         "section": "Art. 42"
       },
       "discriminant": "military_suspension_revaluation",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4091,7 +4091,7 @@
         "section": "Oil special Art. 23"
       },
       "discriminant": "oil_quadri_transfer_of_ownership_third_notice",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4106,7 +4106,7 @@
         "section": "Art. 48"
       },
       "discriminant": "post_injury_level_change",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4121,7 +4121,7 @@
         "section": "Art. 48"
       },
       "discriminant": "severe_disease_advance",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4136,7 +4136,7 @@
         "section": "Sugar Art. 73"
       },
       "discriminant": "sugar_advance_renovation_parental",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4151,7 +4151,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_advance_serious_illness",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4166,7 +4166,7 @@
         "section": "Sugar Art. 73"
       },
       "discriminant": "sugar_annual_divisor_13_5",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4181,7 +4181,7 @@
         "section": "Sugar Art. 25"
       },
       "discriminant": "sugar_discontinuous_174_200",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4196,7 +4196,7 @@
         "section": "Sugar special Arts. 18-19"
       },
       "discriminant": "sugar_fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4211,7 +4211,7 @@
         "section": "Sugar Art. 73"
       },
       "discriminant": "sugar_includes_edr_iar_bonus_shifts",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4226,7 +4226,7 @@
         "section": "Art. 10"
       },
       "discriminant": "union_public_office_leave",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -4241,7 +4241,7 @@
         "section": "Art. 54"
       },
       "discriminant": "annual_and_incentive",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4256,7 +4256,7 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4271,7 +4271,7 @@
         "section": "Oil Art. 54"
       },
       "discriminant": "oil_global_actual_month",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4286,7 +4286,7 @@
         "section": "Art. 2"
       },
       "discriminant": "salesman_commission_average",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4301,7 +4301,7 @@
         "section": "Art. 5"
       },
       "discriminant": "salesman_full_and_prorated",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4316,7 +4316,7 @@
         "section": "Sugar Art. 54"
       },
       "discriminant": "sugar_174h_meal",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4331,7 +4331,7 @@
         "section": "Sugar Art. 54"
       },
       "discriminant": "sugar_absence_no_reduction",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4346,7 +4346,7 @@
         "section": "Sugar special Arts. 18-19"
       },
       "discriminant": "sugar_fixed_term_365ths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -4361,7 +4361,7 @@
         "section": "Art. 65"
       },
       "discriminant": "negotiated_personal_tools",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "tool_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4376,7 +4376,7 @@
         "section": "Art. 3 - Patto formativo"
       },
       "discriminant": "pact_40_hours",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "training_leave",
       "state": "absent",
       "scenarios": [],
@@ -4391,7 +4391,7 @@
         "section": "Art. 3"
       },
       "discriminant": "skills_24_hours",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "training_leave",
       "state": "absent",
       "scenarios": [],
@@ -4406,7 +4406,7 @@
         "section": "Art. 3 - Patto formativo"
       },
       "discriminant": "early_departure",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "training_recovery",
       "state": "absent",
       "scenarios": [],
@@ -4421,7 +4421,7 @@
         "section": "Art. 60"
       },
       "discriminant": "family_half_or_one_month",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "transfer_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4436,7 +4436,7 @@
         "section": "Sugar Art. 60"
       },
       "discriminant": "sugar_120h_family_40h_single_100h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "transfer_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4451,7 +4451,7 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_kilometre_agreed",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4466,7 +4466,7 @@
         "section": "Oil Art. 59"
       },
       "discriminant": "oil_pre_2009_50_35_20_pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4481,7 +4481,7 @@
         "section": "Oil Art. 59"
       },
       "discriminant": "oil_pre_2009_cohort",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4496,7 +4496,7 @@
         "section": "Oil Art. 59"
       },
       "discriminant": "oil_salesman_two_fifths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4511,7 +4511,7 @@
         "section": "Art. 7"
       },
       "discriminant": "salesman_half_wage",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4526,7 +4526,7 @@
         "section": "Art. 7"
       },
       "discriminant": "salesman_no_trip_two_fifths",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
@@ -4541,7 +4541,7 @@
         "section": "Oil Art. 59"
       },
       "discriminant": "oil_salesperson_documented",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -4556,7 +4556,7 @@
         "section": "Art. 7"
       },
       "discriminant": "salesman_documented",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -4571,7 +4571,7 @@
         "section": "Art. 8"
       },
       "discriminant": "salesman_rest_transfer",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -4586,7 +4586,7 @@
         "section": "Sugar Art. 59"
       },
       "discriminant": "sugar_documented_or_daily",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -4601,7 +4601,7 @@
         "section": "Sugar Art. 60"
       },
       "discriminant": "sugar_transfer_household",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -4616,7 +4616,7 @@
         "section": "Art. 59"
       },
       "discriminant": "travel_hours_100_65",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_pay",
       "state": "absent",
       "scenarios": [],
@@ -4631,7 +4631,7 @@
         "section": "Art. 59"
       },
       "discriminant": "expenses",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
@@ -4646,7 +4646,7 @@
         "section": "Art. 60"
       },
       "discriminant": "moving_expenses",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
@@ -4661,7 +4661,7 @@
         "section": "Art. 57"
       },
       "discriminant": "own_vehicle",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
@@ -4676,7 +4676,7 @@
         "section": "Sales Art. 20"
       },
       "discriminant": "salesman_two_paid_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_assembly",
       "state": "absent",
       "scenarios": [],
@@ -4691,7 +4691,7 @@
         "section": "Annex 8"
       },
       "discriminant": "separated_unions_one_hour",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_assembly",
       "state": "absent",
       "scenarios": [],
@@ -4706,7 +4706,7 @@
         "section": "Sugar special Art. 8"
       },
       "discriminant": "sugar_12h_or_6h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_assembly",
       "state": "absent",
       "scenarios": [],
@@ -4721,7 +4721,7 @@
         "section": "Art. 12"
       },
       "discriminant": "general_and_sales",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
@@ -4736,7 +4736,7 @@
         "section": "Sugar special Art. 12"
       },
       "discriminant": "sugar_0_8pct_inps",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
@@ -4751,7 +4751,7 @@
         "section": "Sugar annex 1"
       },
       "discriminant": "sugar_signed_delegation",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
@@ -4766,7 +4766,7 @@
         "section": "Art. 8"
       },
       "discriminant": "assembly_six_hours",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
@@ -4781,7 +4781,7 @@
         "section": "Art. 9 - Nota a verbale"
       },
       "discriminant": "poultry_increment",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
@@ -4796,7 +4796,7 @@
         "section": "Art. 9"
       },
       "discriminant": "rsu_hour_pool",
-      "rule": "No confirmed rule in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
@@ -4811,7 +4811,7 @@
         "section": "Art. 62"
       },
       "discriminant": "safety_rep_40_training_10",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
@@ -4826,7 +4826,7 @@
         "section": "Sales Art. 19"
       },
       "discriminant": "salesman_officers_three_quarter",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -4841,7 +4841,7 @@
         "section": "Sales Arts. 17-18"
       },
       "discriminant": "salesman_representatives",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -4856,7 +4856,7 @@
         "section": "Sugar special Art. 9"
       },
       "discriminant": "sugar_delegates_240_360_600",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -4871,7 +4871,7 @@
         "section": "Sugar Art. 62"
       },
       "discriminant": "sugar_safety_40h_training_32h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -4886,7 +4886,7 @@
         "section": "Sugar Art. 62"
       },
       "discriminant": "sugar_safety_extra_10h",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "union_paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -4901,7 +4901,7 @@
         "section": "Sales Art. 14"
       },
       "discriminant": "salesman_90pct_cap_5700",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "vehicle_damage",
       "state": "absent",
       "scenarios": [],
@@ -4916,7 +4916,7 @@
         "section": "Art. 36-38"
       },
       "discriminant": "cigs",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "wage_advance",
       "state": "absent",
       "scenarios": [],
@@ -4931,7 +4931,7 @@
         "section": "Annex 52, oil sector table (15 May 2024)"
       },
       "discriminant": "oil_sector_table_requires_ocr",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "wage_guarantee",
       "state": "absent",
       "scenarios": [],
@@ -4946,7 +4946,7 @@
         "section": "Sugar fixed-term protocol"
       },
       "discriminant": "sugar_seasonal_cig_half_wage",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "wage_supplement",
       "state": "absent",
       "scenarios": [],
@@ -4961,7 +4961,7 @@
         "section": "Art. 36-38"
       },
       "discriminant": "recovery_60_days",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "work_interruption",
       "state": "absent",
       "scenarios": [],
@@ -4976,7 +4976,7 @@
         "section": "Art. 36-38"
       },
       "discriminant": "under_over_50_minutes",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "work_interruption",
       "state": "absent",
       "scenarios": [],
@@ -4991,7 +4991,7 @@
         "section": "Art. 27"
       },
       "discriminant": "permanent_promotion",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -5006,7 +5006,7 @@
         "section": "Art. 26"
       },
       "discriminant": "sixth_to_fifth_after_six_months",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -5021,7 +5021,7 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_100_percent",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -5036,11 +5036,11 @@
         "section": "Art. 48"
       },
       "discriminant": "operai_100_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_injury_text.py::test_the_injury_reaches_the_whole_net_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_injury_text.py::test_the_injury_reaches_the_whole_net_pay"
       ],
       "remediation": "Recheck the linked full-run test against art. 48 (PDF p. 114) when the text changes"
     },
@@ -5053,7 +5053,7 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_death_38000_disability_48000",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -5068,7 +5068,7 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_sick_pay",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -5083,7 +5083,7 @@
         "section": "Sugar norm 27"
       },
       "discriminant": "sugar_insurance_5_6_annualities",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -5098,7 +5098,7 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_operai_100pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -5113,7 +5113,7 @@
         "section": "Sugar norm 26"
       },
       "discriminant": "sugar_genoa_milan_rome",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "zone_allowance",
       "state": "absent",
       "scenarios": [],
@@ -5128,7 +5128,7 @@
         "section": "Sugar norm 26"
       },
       "discriminant": "sugar_operai_2pct_impiegati_3pct",
-      "rule": "No verified equivalent in src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "zone_allowance",
       "state": "absent",
       "scenarios": [],

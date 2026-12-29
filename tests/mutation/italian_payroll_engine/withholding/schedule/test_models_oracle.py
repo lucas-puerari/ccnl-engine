@@ -22,35 +22,35 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     Employment,
     PayrollRun,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     DependentRelationship,
     EmploymentPeriod,
     FamilyComposition,
     Permanent,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.family.oracles import spouse_deduction
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.family.oracles import spouse_deduction
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
 )
-from tests.knowledge.ccnl_engine.support import (
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     COOP_SOCIALI,
     EMPLOYER,
     ENGINE,
 )
-from tests.knowledge.ccnl_engine.withholding.oracles import (
+from tests.knowledge.italian_payroll_engine.withholding.oracles import (
     extra_month_withholding,
     regular_month_withholding,
 )

@@ -1,15 +1,18 @@
-"""Defaults of the fields of :class:`~ccnl_engine.events.TravelAllowanceEvent`."""
+(
+    """Defaults of the fields of"""
+    """ :class:`~italian_payroll_engine.events.TravelAllowanceEvent`."""
+)
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import absence_is_fact
+from italian_payroll_engine.default.models import absence_is_fact
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["TRAVEL_DEFAULTS"]
 

@@ -21,18 +21,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.working_time.event_kinds import HolidayWorkKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

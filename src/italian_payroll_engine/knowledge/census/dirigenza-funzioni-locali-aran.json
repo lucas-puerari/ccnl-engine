@@ -26,8 +26,8 @@
         "section": "Art. 10 cc. 5-6"
       },
       "discriminant": "five_day_first_hire",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.entitlement_tiers[service_months_min=0].annual_days=26",
-      "calculation": "src/ccnl_engine:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.entitlement_tiers[service_months_min=0].annual_days=26",
+      "calculation": "src/italian_payroll_engine:annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.leave_rules.entitlement_tiers/default_annual_days is read by leave engine; no collected CCNL-specific test of this entitlement. Add five-day week hire/standard boundary payroll test."
@@ -41,8 +41,8 @@
         "section": "Art. 10 c. 2"
       },
       "discriminant": "five_day_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.default_annual_days=28, entitlement_tiers[service_months_min=36].annual_days=28",
-      "calculation": "src/ccnl_engine:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.default_annual_days=28, entitlement_tiers[service_months_min=36].annual_days=28",
+      "calculation": "src/italian_payroll_engine:annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.leave_rules.entitlement_tiers/default_annual_days is read by leave engine; no collected CCNL-specific test of this entitlement. Add five-day week hire/standard boundary payroll test."
@@ -146,13 +146,13 @@
         "section": "Art. 30 cc. 1-3"
       },
       "discriminant": "pta",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
-      "calculation": "src/ccnl_engine:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/italian_payroll_engine:base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
       ],
-      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+      "remediation": "Bundle monthly value is exercised by tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
     },
     {
       "id": "base_salary_ral",
@@ -163,13 +163,13 @@
         "section": "Art. 22 cc. 1-3"
       },
       "discriminant": "ral",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
-      "calculation": "src/ccnl_engine:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/italian_payroll_engine:base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
       ],
-      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+      "remediation": "Bundle monthly value is exercised by tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
     },
     {
       "id": "base_salary_secretary_a",
@@ -180,13 +180,13 @@
         "section": "Art. 35 c. 3"
       },
       "discriminant": "secretary_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
-      "calculation": "src/ccnl_engine:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/italian_payroll_engine:base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
       ],
-      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+      "remediation": "Bundle monthly value is exercised by tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
     },
     {
       "id": "base_salary_secretary_b",
@@ -197,13 +197,13 @@
         "section": "Art. 35 c. 3"
       },
       "discriminant": "secretary_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
-      "calculation": "src/ccnl_engine:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/italian_payroll_engine:base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
       ],
-      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+      "remediation": "Bundle monthly value is exercised by tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
     },
     {
       "id": "base_salary_secretary_c",
@@ -214,13 +214,13 @@
         "section": "Art. 35 c. 3"
       },
       "discriminant": "secretary_c",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=SEGRETARIO_C].base_salary.periods[valid_from=2024-01-01].value=3077.28",
-      "calculation": "src/ccnl_engine:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=SEGRETARIO_C].base_salary.periods[valid_from=2024-01-01].value=3077.28",
+      "calculation": "src/italian_payroll_engine:base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels"
       ],
-      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels, but 13 monthly payments total 40004.64 instead of signed 40004.59; reconcile annual rounding and add role-specific payroll test against signed annual value."
+      "remediation": "Bundle monthly value is exercised by tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels, but 13 monthly payments total 40004.64 instead of signed 40004.59; reconcile annual rounding and add role-specific payroll test against signed annual value."
     },
     {
       "id": "bilingual_allowance_pta",
@@ -246,12 +246,12 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 12 c. 4 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 23)."
     },
@@ -729,12 +729,12 @@
         "section": "Art. 12 c. 2"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-paternity]"
       ],
       "remediation": "Recheck Art. 12 c. 2 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 22)."
     },
@@ -837,11 +837,11 @@
         "section": "Art. 27 c. 1"
       },
       "discriminant": "disability_care",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104]"
       ],
       "remediation": "Recheck CCNL 17.12.2020 art. 27 c. 1 (PDF p. 35), three days, and L. 104/1992 art. 33 c. 3."
     },
@@ -869,12 +869,12 @@
         "section": "Art. 19 cc. 2-4"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-funzioni-locali-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[dirigenza-funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[dirigenza-funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 14 cc. 2 and 4 (assenze retribuite), CCNL Area Funzioni Locali 2019-2021, 16 luglio 2024 (PDF p. 23)."
     },
@@ -902,12 +902,12 @@
         "section": "Art. 12 c. 3"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 12 c. 3 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 23)."
     },
@@ -935,8 +935,8 @@
         "section": "Art. 109"
       },
       "discriminant": "secretary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.employer_funds[code=PERSEO_SIRIO].rate=0.0100 and employee_min_rate=0.0100",
-      "calculation": "src/ccnl_engine:pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.employer_funds[code=PERSEO_SIRIO].rate=0.0100 and employee_min_rate=0.0100",
+      "calculation": "src/italian_payroll_engine:pension_fund",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle parameters.employer_funds[code=PERSEO_SIRIO] supplies 1% employer/employee rates to contribution engine; signed clause names the fund but does not state rates. Collect CCNL-specific secretary contribution/payroll test and verify source, eligibility and TFR base."
@@ -1640,11 +1640,11 @@
         "section": "Art. 20 cc. 1-2"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.comporto_windows and max_duration_days=540",
-      "calculation": "src/ccnl_engine:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.comporto_windows and max_duration_days=540",
+      "calculation": "src/italian_payroll_engine:sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[dirigenza-funzioni-locali-aran-36-540]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[dirigenza-funzioni-locali-aran-36-540]"
       ],
       "remediation": "36-month/540-day bundle window is asserted by the collected CCNL-specific node; add payroll episode tests for rolling-window boundaries."
     },
@@ -1672,8 +1672,8 @@
         "section": "Art. 20 c. 10"
       },
       "discriminant": "pay_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.tiers: 100% first 9 months; 90% next 3; 50% next 6",
-      "calculation": "src/ccnl_engine:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.tiers: 100% first 9 months; 90% next 3; 50% next 6",
+      "calculation": "src/italian_payroll_engine:sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.sickness_rules.tiers is read by sickness integration; no collected CCNL-specific test of 100% first nine months, 90% next three and 50% next six. Add boundary and payroll tests."
@@ -1762,7 +1762,7 @@
         "section": "Art. 16 cc. 3, 8"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands (role-specific notice duration); src/ccnl_engine/termination/notice/handlers.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands (role-specific notice duration); src/italian_payroll_engine/termination/notice/handlers.py",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1777,11 +1777,11 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "pta_dismissal",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=dismissal]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=dismissal]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },
@@ -1794,8 +1794,8 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "pta_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=resignation]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=resignation]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
@@ -1809,11 +1809,11 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "ral_dismissal",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=dismissal]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=dismissal]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },
@@ -1826,8 +1826,8 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "ral_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=resignation]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=resignation]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
@@ -1841,8 +1841,8 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "secretary_dismissal",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=dismissal]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=dismissal]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
@@ -1856,8 +1856,8 @@
         "section": "Art. 16 c. 1"
       },
       "discriminant": "secretary_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=resignation]",
-      "calculation": "src/ccnl_engine:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=resignation]",
+      "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
@@ -1916,13 +1916,13 @@
         "section": "Art. 105 c. 2"
       },
       "discriminant": "secretary",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.additional_months.periods[valid_from=2020-12-17].value=13",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.additional_months.periods[valid_from=2020-12-17].value=13",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_additional_months"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_additional_months"
       ],
-      "remediation": "Bundle parameters.additional_months=13 is read by src/ccnl_engine/extra_month; collected loader test checks the number, not a secretary December thirteenth or its accrual/base. Add CCNL-specific secretary payroll test and verify secretary-specific applicability and salary base."
+      "remediation": "Bundle parameters.additional_months=13 is read by src/italian_payroll_engine/extra_month; collected loader test checks the number, not a secretary December thirteenth or its accrual/base. Add CCNL-specific secretary payroll test and verify secretary-specific applicability and salary base."
     },
     {
       "id": "traffic_fines_local_police",
@@ -2098,12 +2098,12 @@
         "section": "Art. 14 cc. 1-3"
       },
       "discriminant": "paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-locali-aran]"
       ],
       "remediation": "Recheck Art. 18 c. 3 (congedi per donne vittime di violenza), CCNL Area Funzioni Locali 2019-2021, 16 luglio 2024 (PDF p. 26)."
     },

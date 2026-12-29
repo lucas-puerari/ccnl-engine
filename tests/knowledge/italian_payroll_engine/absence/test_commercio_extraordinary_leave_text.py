@@ -30,16 +30,16 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine import CompetenceYearResult, PayrollEngine, PeriodResult
-from ccnl_engine.events import AbsenceEvent, LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import CompetenceYearResult, PayrollEngine, PeriodResult
+from italian_payroll_engine.events import AbsenceEvent, LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     year,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

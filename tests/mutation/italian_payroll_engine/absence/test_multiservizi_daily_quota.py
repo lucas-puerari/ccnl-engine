@@ -5,14 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.policies import resolve_absence
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.week.rules import with_week_days
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.policies import resolve_absence
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.week.rules import with_week_days
 
 
 def _absence_terms(*, days: int | None = None) -> HourlyTerms:

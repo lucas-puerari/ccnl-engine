@@ -8,20 +8,20 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.variable_pay.shift_average.models import ShiftAverage
-from ccnl_engine.variable_pay.shift_average.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.variable_pay.shift_average.models import ShiftAverage
+from italian_payroll_engine.variable_pay.shift_average.rules import (
     extra_month_average,
     monthly_average,
 )
-from tests.mutation.ccnl_engine.variable_pay.shift_average.test_rules import (
+from tests.mutation.italian_payroll_engine.variable_pay.shift_average.test_rules import (  # noqa: E501
     shift_allowance,
     shift_request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
+    from italian_payroll_engine.agreement.models import CCNL
 
 _CHIMICA = load_ccnl("chimica-farmaceutica-federchimica")
 _CHAIN = MonthlyPayChain(base=Decimal(1000), seniority=Decimal(100), allowances=())

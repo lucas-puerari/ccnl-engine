@@ -14,7 +14,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -25,7 +25,7 @@ from ccnl_engine import (
     TaxYearPlan,
     TaxYearResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributionHistory,
     CurrentYearTaxFacts,
     EmployerActivity,

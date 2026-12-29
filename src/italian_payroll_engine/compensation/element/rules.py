@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import SeriesGapError, rule_scope
-from ccnl_engine.compensation.element.supplement.rules import role_supplements
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.agreement.validity.rules import SeriesGapError, rule_scope
+from italian_payroll_engine.compensation.element.supplement.rules import (
+    role_supplements,
+)
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.seniority.rules import (
     APPRENTICE_SENIORITY_VARIANT,
     _seniority_amount,
 )
@@ -16,9 +18,9 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Allowance, Level
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Allowance, Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 
 def _allowance_active(

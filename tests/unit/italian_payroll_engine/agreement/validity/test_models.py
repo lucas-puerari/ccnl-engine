@@ -7,13 +7,13 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.agreement.validity.models import (
+from italian_payroll_engine.agreement.validity.models import (
     ValidityWindow,
     model_window,
     rules_window,
     series_window,
 )
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,

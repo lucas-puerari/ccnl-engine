@@ -16,14 +16,14 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import DefaultPolicy, FactEnforcement
-from ccnl_engine.default.policies import INPUT_DEFAULTS
+from italian_payroll_engine.default.models import DefaultPolicy, FactEnforcement
+from italian_payroll_engine.default.policies import INPUT_DEFAULTS
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.period.inputs import PeriodInput
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.inputs import PeriodInput
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["RequiredFact", "required_facts"]
 

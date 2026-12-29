@@ -17,15 +17,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.absence.insured.injury_integration import tops_up
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment
+from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("tessile-smi")
 

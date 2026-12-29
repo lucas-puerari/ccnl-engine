@@ -9,12 +9,12 @@ the INPS share of the minimum alone, 1916.84 / 30 * 30% = 19.1684, over 1 -
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.events import InpsSicknessBase
-from ccnl_engine.period.results import PeriodResult
+from italian_payroll_engine.events import InpsSicknessBase
+from italian_payroll_engine.period.results import PeriodResult
 
 from .test_handlers import _amounts, _run
 

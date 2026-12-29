@@ -11,14 +11,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.events import HourlyParentalLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.events import HourlyParentalLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 

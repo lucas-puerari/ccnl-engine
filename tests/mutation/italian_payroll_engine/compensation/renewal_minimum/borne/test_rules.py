@@ -10,12 +10,12 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from ccnl_engine.compensation.renewal_minimum.borne.rules import (
+from italian_payroll_engine.compensation.renewal_minimum.borne.rules import (
     borne_increment,
     top_up,
     topped_up_increment,
 )
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
     BonusEarning,

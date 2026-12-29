@@ -16,10 +16,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
@@ -27,10 +27,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.pay.handlers import EpisodePay
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = [
     pytest.mark.legal_scenario,

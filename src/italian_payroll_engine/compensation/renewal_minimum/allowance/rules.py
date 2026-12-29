@@ -16,15 +16,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.supplement.rules import counts
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.element.supplement.rules import counts
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.renewal_minimum.models import RenewalAllowance
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.renewal_minimum.models import (
+        RenewalAllowance,
+    )
 
 __all__ = ["allowance_increment"]
 

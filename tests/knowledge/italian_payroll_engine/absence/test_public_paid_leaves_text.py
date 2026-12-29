@@ -39,8 +39,8 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -53,12 +53,12 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _BORN = date(2025, 6, 1)
 _WEEK = tuple(date(2026, 3, day) for day in range(2, 7))

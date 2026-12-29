@@ -20,8 +20,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = ["without_replaced_elements"]
 

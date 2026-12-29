@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.inputs import Apprentice
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.employment.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _CCNL = "gomma-plastica-federazione-gomma-plastica"
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")

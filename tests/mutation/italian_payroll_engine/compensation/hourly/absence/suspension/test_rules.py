@@ -9,11 +9,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
-from ccnl_engine.compensation.hourly.absence.suspension.rules import suspended_pay
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hourly.absence.rules import AbsenceTerms
+from italian_payroll_engine.compensation.hourly.absence.suspension.rules import (
+    suspended_pay,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

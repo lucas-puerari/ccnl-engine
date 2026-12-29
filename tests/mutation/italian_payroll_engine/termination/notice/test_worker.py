@@ -20,7 +20,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,10 +29,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,
@@ -41,8 +41,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
-from ccnl_engine.termination.notice.services import NoticeTerms
-from ccnl_engine.termination.notice.worker import resignation_unworked_days
+from italian_payroll_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.termination.notice.worker import resignation_unworked_days
 
 _POSTE = "poste-italiane-k700"
 

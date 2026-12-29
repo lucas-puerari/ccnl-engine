@@ -1,7 +1,7 @@
 """The daily quota of the monthly pay a day of electoral duty is paid.
 
 The quota is the monthly pay of a full month at the worker's hours
-(:func:`~ccnl_engine.compensation.sunday_holiday.rules.monthly_pay`) over
+(:func:`~italian_payroll_engine.compensation.sunday_holiday.rules.monthly_pay`) over
 the daily divisor of the CCNL: the one of its absence rule (Commercio art.
 214: 26 "in tutti i casi") or, for a CCNL that deducts absences by the hour,
 the one of its clause on the holidays on a Sunday, which pays the same
@@ -17,12 +17,15 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.compensation.sunday_holiday.rules import clause_of, monthly_pay
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
+from italian_payroll_engine.compensation.sunday_holiday.rules import (
+    clause_of,
+    monthly_pay,
+)
+from italian_payroll_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["PollingDutyTerms", "polling_duty_terms"]
 

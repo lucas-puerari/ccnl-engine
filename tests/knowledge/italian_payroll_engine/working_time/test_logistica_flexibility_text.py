@@ -34,9 +34,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.events import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -45,13 +45,13 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import NoPensionFund, Permanent
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.inputs import NoPensionFund, Permanent
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 _LOGISTICA = "logistica-trasporto-confetra"
 

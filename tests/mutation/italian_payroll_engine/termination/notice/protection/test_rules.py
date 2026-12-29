@@ -11,12 +11,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import LodgingHeating, ServiceLodging, TerminationCause
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.protection.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
+    LodgingHeating,
+    ServiceLodging,
+    TerminationCause,
+)
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.protection.rules import (
     PROBATION,
     after_maternity,
     housed_notice,
@@ -26,13 +30,13 @@ from ccnl_engine.termination.notice.protection.rules import (
     probation_role_unknown,
     protected_reading,
 )
-from ccnl_engine.termination.notice.worker import resignation_period
-from ccnl_engine.types import present
-from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
+from italian_payroll_engine.termination.notice.worker import resignation_period
+from italian_payroll_engine.types import present
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.models import NoticeRules
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _DAY = date(2026, 3, 10)

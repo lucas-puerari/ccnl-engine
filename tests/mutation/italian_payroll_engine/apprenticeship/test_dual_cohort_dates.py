@@ -7,20 +7,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
-from ccnl_engine.apprenticeship.dual.rules import _track
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.apprenticeship.cohort.rules import dual_cohort
+from italian_payroll_engine.apprenticeship.dual.rules import _track
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipPeriod,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
 
 _CHANGE = date(2026, 12, 4)
 _FIRST = ApprenticeshipProgramme.FIRST_LEVEL

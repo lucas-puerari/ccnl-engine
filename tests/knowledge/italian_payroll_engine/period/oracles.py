@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.knowledge.ccnl_engine.surtax.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.knowledge.italian_payroll_engine.surtax.oracles import (
     municipal_advance,
     municipal_alghero,
     regional_sardegna,
 )
-from tests.knowledge.ccnl_engine.tax_credit.oracles import (
+from tests.knowledge.italian_payroll_engine.tax_credit.oracles import (
     somma_esente,
     trattamento_integrativo,
 )

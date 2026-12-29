@@ -14,7 +14,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["CapabilityBasis", "CapabilityBasisKind"]
 

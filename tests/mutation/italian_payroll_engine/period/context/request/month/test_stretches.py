@@ -11,10 +11,10 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
@@ -24,14 +24,14 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.context.services import chain_gross
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.context.services import chain_gross
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.change.stretch.models import MonthChains
+    from italian_payroll_engine.compensation.change.stretch.models import MonthChains
 
 _FULL = WeeklyHours(Decimal(40))
 _HALF = WeeklyHours(Decimal(20))

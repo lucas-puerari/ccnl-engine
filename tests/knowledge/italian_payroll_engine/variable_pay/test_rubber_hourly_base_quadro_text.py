@@ -15,7 +15,7 @@ def test_quadro_allowance_in_shift_base_and_company_exception() -> None:
     """The signed pay list names function pay and preserves company exceptions."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/agreement"
+        / "src/italian_payroll_engine/knowledge/agreement"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     contract = json.loads(path.read_text())

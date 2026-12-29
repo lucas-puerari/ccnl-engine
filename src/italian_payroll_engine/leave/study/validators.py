@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.study.inputs import StudyPermitEvent
-from ccnl_engine.leave.study.models import StudyPermitKind
+from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
+from italian_payroll_engine.leave.study.models import StudyPermitKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

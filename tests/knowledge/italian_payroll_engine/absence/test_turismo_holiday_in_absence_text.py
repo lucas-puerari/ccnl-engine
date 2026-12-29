@@ -26,14 +26,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
+    InpsSicknessBase,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 _BASE = {MAIN: Decimal("1660.69"), SMALL: Decimal("1653.98")}
 _EASTER = (date(2026, 4, 3), date(2026, 4, 6))

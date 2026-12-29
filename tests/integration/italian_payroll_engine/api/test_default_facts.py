@@ -1,11 +1,11 @@
 """A default left in a public input is not the fact it stands for.
 
 Concia D2, June 2026, every other fact explicit
-(:mod:`tests.knowledge.ccnl_engine.period.builders`) and opened
+(:mod:`tests.knowledge.italian_payroll_engine.period.builders`) and opened
 with the state May closed:
 its only blocker is ``rule_source_weak somma_esente``, so the blockers a
 field adds or removes are visible.  Two properties of the payability
-contract (:mod:`tests.integration.ccnl_engine.api.test_result_payability`): a
+contract (:mod:`tests.integration.italian_payroll_engine.api.test_result_payability`): a
 default that selects a monetary branch adds a blocker the explicit value
 does not have, and the true value of a fact never has more blockers than
 the default it replaces, otherwise the false default is the one path that
@@ -13,7 +13,7 @@ looks payable.  The residence left unknown is checked by
 ``test_unknown_residence_is_not_no_surtax`` of the legal scenarios.  The
 second property runs on every ``requires_fact`` field of the registry of
 input defaults, with one or more request pairs per field
-(:mod:`tests.integration.ccnl_engine.default.builders`).
+(:mod:`tests.integration.italian_payroll_engine.default.builders`).
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     Employment,
@@ -35,22 +35,22 @@ from ccnl_engine import (
     PeriodResult,
     TaxYearResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Dependent,
     DependentRelationship,
     FamilyComposition,
     PeriodState,
 )
-from ccnl_engine.results import BlockerCode
-from tests.integration.ccnl_engine.default.builders import (
+from italian_payroll_engine.results import BlockerCode
+from tests.integration.italian_payroll_engine.default.builders import (
     DEFAULT_CASES,
     DefaultCase,
     Request,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
@@ -280,7 +280,7 @@ class TestTrueFactHasNoMoreBlockers:
 
     Otherwise the false default is the one path that looks payable.  Each
     ``requires_fact`` field of the registry of input defaults has a case
-    (:mod:`tests.integration.ccnl_engine.default.builders`); a
+    (:mod:`tests.integration.italian_payroll_engine.default.builders`); a
     field honoured by a blocker
     also shows the blocker its default adds.
     """

@@ -23,32 +23,32 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import SOMMA_ESENTE_RECOVERY
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.obligation.models import SOMMA_ESENTE_RECOVERY
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.irpef.prior.rules import with_recognized
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.somma_esente.posting.services import (
+from italian_payroll_engine.irpef.prior.rules import with_recognized
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.somma_esente.posting.services import (
     SommaEsentePosting,
     postings,
 )
-from ccnl_engine.tax_credit.somma_esente.settlement.services import (
+from italian_payroll_engine.tax_credit.somma_esente.settlement.services import (
     settle,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-    from ccnl_engine.irpef.results import TaxComputation
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-    from ccnl_engine.withholding.schedule.models import WithholdingPosition
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.irpef.results import TaxComputation
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.withholding.schedule.models import WithholdingPosition
 
 __all__ = ["SommaEsenteOutcome", "SommaEsentePosting", "resolve_somma_esente"]
 

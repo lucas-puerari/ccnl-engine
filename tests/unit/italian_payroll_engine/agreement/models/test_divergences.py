@@ -7,9 +7,12 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.metadata.review.models import Divergence, DivergenceDecision
-from tests.unit.ccnl_engine.builders import make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.metadata.review.models import (
+    Divergence,
+    DivergenceDecision,
+)
+from tests.unit.italian_payroll_engine.builders import make_ccnl_dict
 
 _BASE: dict[str, Any] = {
     "subject": "employer rate 29.44% against 29.36%",

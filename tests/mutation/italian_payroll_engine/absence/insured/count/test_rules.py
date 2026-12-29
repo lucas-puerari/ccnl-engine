@@ -7,14 +7,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.absence.insured.count.rules import (
+    counted_from,
+    first_day_notice,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import MaternityLeaveEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
 
 
 def _rules() -> MaternityRules:

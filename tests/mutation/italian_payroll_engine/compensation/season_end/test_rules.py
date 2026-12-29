@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.season_end.rules import season_months
+from italian_payroll_engine.compensation.season_end.rules import season_months
 
 _NONE: frozenset[date] = frozenset()
 _26 = Decimal(26)

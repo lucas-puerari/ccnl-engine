@@ -34,8 +34,8 @@ from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.entry.service import Absences
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.compensation.entry.service import Absences
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,
     MilitaryRecallEvent,
@@ -44,11 +44,11 @@ from ccnl_engine.event.facade import (
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "daily_hours",

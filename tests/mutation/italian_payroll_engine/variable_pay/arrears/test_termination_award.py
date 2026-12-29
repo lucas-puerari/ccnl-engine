@@ -18,16 +18,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import ArrearsEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.services import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import ArrearsEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.mutation.ccnl_engine.period.services.test_variable_events_financial import (
+from tests.mutation.italian_payroll_engine.period.services.test_variable_events_financial import (  # noqa: E501
     _MONTH,
     _YEAR,
     _base,
@@ -35,7 +35,7 @@ from tests.mutation.ccnl_engine.period.services.test_variable_events_financial i
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _award(rate: Decimal | None) -> ArrearsEvent:

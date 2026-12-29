@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.pay_table.rules import pay_table_issue
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _START = date(2026, 1, 1)
 

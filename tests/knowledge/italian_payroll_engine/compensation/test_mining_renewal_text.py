@@ -21,13 +21,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from tests.knowledge.ccnl_engine.pension_fund.builders import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
     member_run,
     posted,
     shares,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _MINING = "attivita-minerarie-assorisorse"
 _TABLES = {

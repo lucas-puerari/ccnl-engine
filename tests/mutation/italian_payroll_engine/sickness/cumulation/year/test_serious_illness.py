@@ -5,13 +5,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.counting.rules import with_window_counting
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 
 
 def _rules(ccnl_id: str, *, window: bool = False) -> SicknessRules:

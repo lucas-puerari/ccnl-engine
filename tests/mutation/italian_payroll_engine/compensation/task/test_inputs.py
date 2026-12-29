@@ -7,8 +7,8 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.compensation.task.inputs import frozen_tasks
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.compensation.task.inputs import frozen_tasks
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def test_the_stated_tasks_are_kept_immutable() -> None:

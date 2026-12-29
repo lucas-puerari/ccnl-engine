@@ -26,20 +26,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     LeaveTakenEvent,
     OvertimeEvent,
     OvertimeKind,
     StudyPermitEvent,
     StudyPermitKind,
 )
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine import turismo_cases
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.fism_cases import (
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine import turismo_cases
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.fism_cases import (
     CCNL_ID,
     NO_ROLES,
     balance,
@@ -50,7 +50,7 @@ from tests.knowledge.ccnl_engine.fism_cases import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("scuole-materne-fism")
 

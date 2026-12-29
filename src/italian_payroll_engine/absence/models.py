@@ -6,9 +6,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.paid import AbsenceReason
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class DailyDivisorMethod(StrEnum):
@@ -131,7 +131,7 @@ class AbsenceRules(BaseModel):
     corrispondenti al ritardo"); ``None`` when none was read;
     ``quota_per_absent_day`` whether a clause withholds one daily quota for
     each day of absence in any month (Turismo art. 150 c. 2): a month with
-    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`);
+    a day to pay keeps one quota (:mod:`italian_payroll_engine.absence.month.rules`);
     ``part_month_less_hours`` whether, under ``by_hourly``, a month the
     employment covers in part is paid the monthly pay less the hours not
     worked, as an unpaid absence of the same days (Chimica art. 16 point 1 b:

@@ -19,17 +19,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     IndividualElement,
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from tests.knowledge.ccnl_engine.compensation.test_termali_monthly_pay_text import (
+from tests.knowledge.italian_payroll_engine.compensation.test_termali_monthly_pay_text import (  # noqa: E501
     monthly_run,
 )
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

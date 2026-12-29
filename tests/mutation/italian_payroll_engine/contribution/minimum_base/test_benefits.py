@@ -14,14 +14,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
@@ -36,7 +36,7 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -45,11 +45,11 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D = Decimal
 _DAY, _NEXT = date(2026, 3, 10), date(2026, 3, 11)

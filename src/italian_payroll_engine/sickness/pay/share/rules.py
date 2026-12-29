@@ -3,7 +3,8 @@
 Pubblici esercizi art. 250 c. 1 b): "una integrazione della indennità di
 malattia corrisposta dall'INPS pari al 28 per cento della retribuzione".  The
 share makes up no INPS shortfall.  A holiday of the holiday clause
-(:class:`~ccnl_engine.sickness.holiday.models.SicknessHoliday`) reaches its own
+(:class:`~italian_payroll_engine.sickness.holiday.models.SicknessHoliday`) reaches its
+own
 target: art. 131 c. 4 owes on it "una giornata di retribuzione contrattuale".
 """
 
@@ -12,11 +13,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
 
 __all__ = ["share_integration"]
 

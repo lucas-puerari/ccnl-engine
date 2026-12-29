@@ -15,7 +15,7 @@ def test_extra_paid_months_require_protection_path_and_request() -> None:
     """The signed path and request qualify the three-month entitlement."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

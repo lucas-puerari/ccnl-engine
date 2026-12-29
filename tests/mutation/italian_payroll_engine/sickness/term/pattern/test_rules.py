@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.inputs import WorkPattern
-from ccnl_engine.sickness.term.pattern.rules import with_days_off
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.inputs import WorkPattern
+from italian_payroll_engine.sickness.term.pattern.rules import with_days_off
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _QUOTA = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
 _EIGHT, _ZERO = Decimal(8), Decimal(0)

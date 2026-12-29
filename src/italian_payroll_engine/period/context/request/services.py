@@ -8,49 +8,64 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.named.rules import with_named_leaves
-from ccnl_engine.absence.named.validators import within_their_clause
-from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
-from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.compensation.duties.rules import split_month
-from ccnl_engine.compensation.entry.term.rules import on_term_level
-from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
-from ccnl_engine.compensation.hourly.services import upcoming_percentages
-from ccnl_engine.compensation.presence.rules import add_daily_presence, rates_of
-from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.employment.category.rules import resolve_worker_category
-from ccnl_engine.employment.contract.types import Permanent
-from ccnl_engine.employment.full_time.rules import with_contract_full_time
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.lodging.rules import lodging_fringe
-from ccnl_engine.extra_month.liquidation.services import run_settlements
-from ccnl_engine.extra_month.monthly.services import paid_days
-from ccnl_engine.extra_month.offset.services import offset_fourteenth
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
-from ccnl_engine.extra_month.services import run_accrual, run_fraction
-from ccnl_engine.leave.inputs import ferie_days_taken
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.pay_item.services import _apply_extra_month_policy
-from ccnl_engine.period.context.agreement.category.services import with_premiums
-from ccnl_engine.period.context.agreement.services import load_contract
-from ccnl_engine.period.context.outcome.services import with_outcomes
-from ccnl_engine.period.context.request.chain import base_chain, ratei_chain
-from ccnl_engine.period.context.request.duties.services import (
+from italian_payroll_engine.absence.named.rules import with_named_leaves
+from italian_payroll_engine.absence.named.validators import within_their_clause
+from italian_payroll_engine.apprenticeship.completion import (
+    contribution_contract,
+    training_end,
+)
+from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.compensation.duties.rules import split_month
+from italian_payroll_engine.compensation.entry.term.rules import on_term_level
+from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
+from italian_payroll_engine.compensation.hourly.services import upcoming_percentages
+from italian_payroll_engine.compensation.presence.rules import (
+    add_daily_presence,
+    rates_of,
+)
+from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.compensation.una_tantum.rules import una_tantum_events
+from italian_payroll_engine.employment.category.rules import resolve_worker_category
+from italian_payroll_engine.employment.contract.types import Permanent
+from italian_payroll_engine.employment.full_time.rules import with_contract_full_time
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.lodging.rules import lodging_fringe
+from italian_payroll_engine.extra_month.liquidation.services import run_settlements
+from italian_payroll_engine.extra_month.monthly.services import paid_days
+from italian_payroll_engine.extra_month.offset.services import offset_fourteenth
+from italian_payroll_engine.extra_month.qualification.services import month_accrual_rule
+from italian_payroll_engine.extra_month.services import run_accrual, run_fraction
+from italian_payroll_engine.leave.inputs import ferie_days_taken
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.services import _apply_extra_month_policy
+from italian_payroll_engine.period.context.agreement.category.services import (
+    with_premiums,
+)
+from italian_payroll_engine.period.context.agreement.services import load_contract
+from italian_payroll_engine.period.context.outcome.services import with_outcomes
+from italian_payroll_engine.period.context.request.chain import base_chain, ratei_chain
+from italian_payroll_engine.period.context.request.duties.services import (
     pay_stated_hours,
     with_level_hours,
 )
-from ccnl_engine.period.context.request.material.services import with_level_material
-from ccnl_engine.period.context.request.month.services import month_chains
-from ccnl_engine.period.context.request.net_cap.services import net_capped
-from ccnl_engine.period.context.request.qualified.services import qualified_chain
-from ccnl_engine.period.context.services import RunContext
-from ccnl_engine.period.payslip.services import resolve_payment
-from ccnl_engine.seniority.freeze.rules import frozen_training
-from ccnl_engine.variable_pay.reflection.services import absence_pay, run_month_pay
-from ccnl_engine.variable_pay.travel.agreed.services import month_pay
-from ccnl_engine.withholding.plan.services import (
+from italian_payroll_engine.period.context.request.material.services import (
+    with_level_material,
+)
+from italian_payroll_engine.period.context.request.month.services import month_chains
+from italian_payroll_engine.period.context.request.net_cap.services import net_capped
+from italian_payroll_engine.period.context.request.qualified.services import (
+    qualified_chain,
+)
+from italian_payroll_engine.period.context.services import RunContext
+from italian_payroll_engine.period.payslip.services import resolve_payment
+from italian_payroll_engine.seniority.freeze.rules import frozen_training
+from italian_payroll_engine.variable_pay.reflection.services import (
+    absence_pay,
+    run_month_pay,
+)
+from italian_payroll_engine.variable_pay.travel.agreed.services import month_pay
+from italian_payroll_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     upcoming_recurring_gross,
 )
@@ -58,11 +73,11 @@ from ccnl_engine.withholding.plan.services import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import RunKind
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import RunKind
 
 __all__ = ["build_context"]
 

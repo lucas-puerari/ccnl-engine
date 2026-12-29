@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.pension_fund.builders import member_run, posted, shares
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
+    member_run,
+    posted,
+    shares,
+)
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

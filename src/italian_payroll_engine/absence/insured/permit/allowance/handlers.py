@@ -24,30 +24,32 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.issue.rules import not_modelled
-from ccnl_engine.absence.insured.permit.allowance.rules import (
+from italian_payroll_engine.absence.insured.handlers import _INTEGRATION, _decision
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.issue.rules import not_modelled
+from italian_payroll_engine.absence.insured.permit.allowance.rules import (
     hourly_marriage_pay,
     marriage_allowance,
     medical_base,
 )
-from ccnl_engine.absence.insured.permit.inputs import FEATURE
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.permit.inputs import FEATURE
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.permit.inputs import (
+        DisabilityPermitEvent,
+    )
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 __all__ = [
     "MARRIAGE_CATEGORY_UNKNOWN",

@@ -161,11 +161,11 @@
         "section": "Art. 36"
       },
       "discriminant": "post_2003_five_ten_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers holds relevant values; collect an exact poste-italiane-k700 test for annual_leave_post_2003_five_ten_years asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers holds relevant values; collect an exact poste-italiane-k700 test for annual_leave_post_2003_five_ten_years asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "annual_leave_post_2003_six_day",
@@ -206,8 +206,8 @@
         "section": "Allegato 9"
       },
       "discriminant": "annual_contingency_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Compare contingency A1 6545.25 A2 6453.67 B-E 6298.34 F 6204.32 annually with actual monthly bundle and collect level-specific tests."
@@ -221,8 +221,8 @@
         "section": "Allegato 9"
       },
       "discriminant": "annual_minima_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Seven levels and dates agree with 1/12 of annual Allegato 9 minima, rounded to cent; collect 2026 and 2027 all-level exact tests."
@@ -236,11 +236,11 @@
         "section": "Art. 63"
       },
       "discriminant": "composition",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
     },
     {
       "id": "base_salary_daily_hourly_divisors",
@@ -251,8 +251,8 @@
         "section": "Art. 65"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.hourly_divisor;work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.hourly_divisor;work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle gives 156 hourly and /26 daily but full pay-component basis not established; collect exact test."
@@ -326,11 +326,11 @@
         "section": "Art. 29 II"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_poste"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_poste"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -553,7 +553,7 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a1_produzione",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -568,7 +568,7 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a1_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -583,7 +583,7 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a2_produzione",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -598,7 +598,7 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a2_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -658,11 +658,11 @@
         "section": "Art. 68"
       },
       "discriminant": "march_and_proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 68 March 25 payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 68 March 25 payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
     },
     {
       "id": "health_fund_company_base",
@@ -733,12 +733,12 @@
         "section": "Art. 43 IX"
       },
       "discriminant": "maternity_and_paternity_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.maternity",
+      "calculation": "src/italian_payroll_engine: maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_maternity_is_integrated_to_the_whole_pay",
-        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_maternity_includes_only_unit_productivity_variable_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_is_integrated_to_the_whole_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_includes_only_unit_productivity_variable_pay"
       ],
       "remediation": "Recheck 100% fixed and eligible unit productivity variable on amendment."
     },
@@ -811,11 +811,11 @@
         "section": "Allegato 11"
       },
       "discriminant": "level_percentages",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_level_percentages asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_level_percentages asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "night_work_pay_window_21_07",
@@ -826,11 +826,11 @@
         "section": "Art. 31 Lavoro notturno"
       },
       "discriminant": "pay_window_21_07",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_pay_window_21_07 asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_pay_window_21_07 asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "on_call_eligible_functions",
@@ -931,14 +931,14 @@
         "section": "Art. 74 II"
       },
       "discriminant": "four_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1626,11 +1626,11 @@
         "section": "Art. 41 I"
       },
       "discriminant": "ordinary_609_502",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_ordinary_609_502 asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_ordinary_609_502 asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -1656,11 +1656,11 @@
         "section": "Art. 41 II"
       },
       "discriminant": "special_730_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_special_730_full_pay asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_special_730_full_pay asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "sunday_holiday_coincident_holiday_one_26th",
@@ -1671,11 +1671,11 @@
         "section": "Art. 37 V"
       },
       "discriminant": "coincident_holiday_one_26th",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_coincident_holiday_one_26th asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_coincident_holiday_one_26th asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "sunday_holiday_festive_special_turnist",
@@ -1701,11 +1701,11 @@
         "section": "Allegato 11"
       },
       "discriminant": "level_percentages",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*] holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_level_percentages asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*] holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_level_percentages asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "sunday_holiday_part_time",
@@ -1791,15 +1791,15 @@
         "section": "Art. 83 II"
       },
       "discriminant": "employee_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[1-1-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[60-1-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[61-1-15]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[120-1-15]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[121-2-0]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[1-1-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[60-1-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[61-1-15]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[120-1-15]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[121-2-0]"
       ],
       "remediation": "No additional implementation required for the tested clause."
     },
@@ -1812,15 +1812,15 @@
         "section": "Art. 83"
       },
       "discriminant": "employer_service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-poste-italiane-k700-D]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-poste-italiane-k700-D]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-poste-italiane-k700-D]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-poste-italiane-k700-D]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-poste-italiane-k700-D]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-poste-italiane-k700-D]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-poste-italiane-k700-D]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-poste-italiane-k700-D]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-poste-italiane-k700-D]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-poste-italiane-k700-D]"
       ],
       "remediation": "No additional implementation required for the tested clause."
     },
@@ -1833,11 +1833,11 @@
         "section": "Art. 81 I"
       },
       "discriminant": "physical_incapacity",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
     },
     {
       "id": "termination_notice_post_comporto_indemnity",
@@ -1878,11 +1878,11 @@
         "section": "Art. 83 III"
       },
       "discriminant": "start_dates",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts holds relevant values; collect an exact poste-italiane-k700 test for termination_notice_start_dates asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts holds relevant values; collect an exact poste-italiane-k700 test for termination_notice_start_dates asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "termination_tfr_included_components",
@@ -1908,11 +1908,11 @@
         "section": "Art. 67"
       },
       "discriminant": "december_and_proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 67 December payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 67 December payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
     },
     {
       "id": "training_pay_normal_salary",
@@ -1968,11 +1968,11 @@
         "section": "Art. 40"
       },
       "discriminant": "long_domestic_flat",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from holds relevant values; collect an exact poste-italiane-k700 test for travel_allowance_long_domestic_flat asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from holds relevant values; collect an exact poste-italiane-k700 test for travel_allowance_long_domestic_flat asserting the source value and eligibility, and implement any missing condition."
     },
     {
       "id": "travel_allowance_quadri_four_ten_hours",
@@ -2208,7 +2208,7 @@
         "section": "Art. 24 Inquadramento I"
       },
       "discriminant": "apprentice_lower_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -2343,11 +2343,11 @@
         "section": "Art. 50 V"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
       ],
       "remediation": "Recheck the linked 100% injury calculation on contract changes."
     },
@@ -2360,11 +2360,11 @@
         "section": "Art. 50 V"
       },
       "discriminant": "inail_top_up",
-      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
       ],
       "remediation": "Recheck the linked 100% injury calculation on contract changes."
     }

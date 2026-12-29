@@ -12,12 +12,12 @@ from dataclasses import replace
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.input.services import period_request
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.input.services import period_request
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.surtax.jurisdiction.services import with_domicile_region
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     period,

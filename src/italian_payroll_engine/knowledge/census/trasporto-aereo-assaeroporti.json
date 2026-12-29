@@ -11,7 +11,7 @@
         "section": "G18 c. 4"
       },
       "discriminant": "hire_termination_accrual",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "G18 c. 1"
       },
       "discriminant": "seniority_tiers",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "G18 c. 2"
       },
       "discriminant": "six_day_coefficient",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.default_annual_days",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:annual_leave | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -71,11 +71,11 @@
         "section": "G14 c. 16"
       },
       "discriminant": "professionalizzante_18m",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_18m]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "apprenticeship_professionalizzante_24m",
@@ -86,11 +86,11 @@
         "section": "G14 c. 16"
       },
       "discriminant": "professionalizzante_24m",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_24m]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "apprenticeship_professionalizzante_36m",
@@ -101,11 +101,11 @@
         "section": "G14 c. 16"
       },
       "discriminant": "professionalizzante_36m",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:apprenticeship | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#apprenticeship[professionalizzante_36m]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "base_salary_contingency",
@@ -116,11 +116,11 @@
         "section": "G21 c. 2"
       },
       "discriminant": "contingency",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTINGENZA]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "base_salary_convergence_cohort",
@@ -146,11 +146,11 @@
         "section": "G28 cc. 1-2"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "base_salary_dated_levels",
@@ -161,7 +161,7 @@
         "section": "G20 c. 5"
       },
       "discriminant": "dated_levels",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,14 +176,14 @@
         "section": "G22 cc. 1-2"
       },
       "discriminant": "edr",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[EDR]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_the_table_of_the_edr",
-        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_twelve_months_and_no_other_institute",
-        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_the_edr_is_in_the_tfr_base",
-        "tests/knowledge/ccnl_engine/compensation/test_assaeroporti_edr_text.py::test_a_part_time_takes_its_share"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_edr_text.py::test_the_table_of_the_edr",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_edr_text.py::test_twelve_months_and_no_other_institute",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_edr_text.py::test_the_edr_is_in_the_tfr_base",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_edr_text.py::test_a_part_time_takes_its_share"
       ],
       "remediation": "Arts. G22 cc. 1-2; recheck at the next renewal."
     },
@@ -211,7 +211,7 @@
         "section": "Art. G6 c. 1"
       },
       "discriminant": "grade",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -421,11 +421,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_1",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1820.06/1903.58/1973.18 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1820.06/1903.58/1973.18 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_1s",
@@ -436,11 +436,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_1s",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 2005.78/2097.82/2174.53 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 2005.78/2097.82/2174.53 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[1S].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_2a",
@@ -451,11 +451,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_2a",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1664.05/1740.42/1804.05 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1664.05/1740.42/1804.05 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2A].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_2b",
@@ -466,11 +466,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_2b",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1560.05/1631.64/1691.30 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1560.05/1631.64/1691.30 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[2B].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_3",
@@ -481,11 +481,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_3",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1448.62/1515.09/1570.49 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1448.62/1515.09/1570.49 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[3].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_4",
@@ -496,11 +496,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_4",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1307.47/1367.47/1417.47 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1307.47/1367.47/1417.47 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[4].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_5",
@@ -511,11 +511,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_5",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1233.18/1289.77/1336.93 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1233.18/1289.77/1336.93 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[5].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_6",
@@ -526,11 +526,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_6",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1158.89/1212.08/1256.39 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1158.89/1212.08/1256.39 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[6].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_7",
@@ -541,11 +541,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_7",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 1040.03/1087.76/1127.53 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 1040.03/1087.76/1127.53 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[7].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_8",
@@ -556,11 +556,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_8",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 936.03/978.98/1014.78 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 936.03/978.98/1014.78 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[8].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_level_9",
@@ -571,11 +571,11 @@
         "section": "G20 c. 5"
       },
       "discriminant": "level_9",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Values 742.88/776.97/805.38 from July 2025/2026/2027 match src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
+      "remediation": "Values 742.88/776.97/805.38 from July 2025/2026/2027 match src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[9].base_salary.periods; add specific collected test. Level 9 non-classifiable from 1 March 2026."
     },
     {
       "id": "base_salary_operations_agent_level_3",
@@ -601,11 +601,11 @@
         "section": "Art. G11 c. 3"
       },
       "discriminant": "part_time_pro_rata",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#engine employment part-time factor; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#engine employment part-time factor; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "base_salary_part_time_progression",
@@ -785,9 +785,9 @@
       "calculation": "cash_handling",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
+        "tests/mutation/italian_payroll_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[IND_MANEGGIO_DENARO]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[IND_MANEGGIO_DENARO]; value and collected source-specific test match the clause."
     },
     {
       "id": "daily_allowance_nonshift",
@@ -802,9 +802,9 @@
       "calculation": "daily_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_NONSHIFT_DAILY]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_NONSHIFT_DAILY]; value and collected source-specific test match the clause."
     },
     {
       "id": "daily_allowance_shift",
@@ -819,9 +819,9 @@
       "calculation": "daily_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_SHIFT_DAILY]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_SHIFT_DAILY]; value and collected source-specific test match the clause."
     },
     {
       "id": "disciplinary_deduction_fine_up_to_four_hours",
@@ -866,9 +866,9 @@
       "calculation": "dpi_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
+        "tests/mutation/italian_payroll_engine/compensation/test_cashier_allowance.py::test_assaeroporti_money_handling_and_dpi_by_role"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTRIBUTO_DPI]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances[CONTRIBUTO_DPI]; value and collected source-specific test match the clause."
     },
     {
       "id": "equalisation_element_no_company_agreement",
@@ -898,9 +898,9 @@
       "calculation": "field_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_FAR_DAILY]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_FAR_DAILY]; value and collected source-specific test match the clause."
     },
     {
       "id": "field_allowance_airport_upto_20km",
@@ -915,9 +915,9 @@
       "calculation": "field_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_NEAR_DAILY]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_NEAR_DAILY]; value and collected source-specific test match the clause."
     },
     {
       "id": "fourteenth_month_june",
@@ -928,11 +928,11 @@
         "section": "G30"
       },
       "discriminant": "june",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:fourteenth_month | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:fourteenth_month | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "health_fund_permanent_2026",
@@ -973,11 +973,11 @@
         "section": "G15 c. 7 e"
       },
       "discriminant": "nonshift_55_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "night_work_shift_50_percent",
@@ -988,11 +988,11 @@
         "section": "G15 c. 7 d"
       },
       "discriminant": "shift_50_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_0]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "night_work_shift_holiday_55_percent",
@@ -1003,11 +1003,11 @@
         "section": "G15 c. 7 f"
       },
       "discriminant": "shift_holiday_55_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:night_work | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_SHIFT_2]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "on_call_company",
@@ -1078,14 +1078,14 @@
         "section": "G15 c. 7 c"
       },
       "discriminant": "night_holiday_45_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1098,12 +1098,12 @@
         "section": "G15 c. 7 a"
       },
       "discriminant": "ordinary_day_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1116,11 +1116,11 @@
         "section": "G15 c. 7 b"
       },
       "discriminant": "rest_day_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[free-weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_assaeroporti_overtime_text.py::test_overtime_by_kind_of_day[free-weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1238,7 +1238,7 @@
         "section": "G14 c. 7"
       },
       "discriminant": "apprentice_half_service",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.apprentice_amount",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.apprentice_amount",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1253,7 +1253,7 @@
         "section": "G23 cc. 1-4"
       },
       "discriminant": "biennial_cap",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1268,11 +1268,11 @@
         "section": "G23 c. 5"
       },
       "discriminant": "eighth_step_2026",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:seniority | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.seniority_increments.maximum_count; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "seniority_transfer_continuity",
@@ -1317,9 +1317,9 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G25_SHIFT_DAILY]; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G25_SHIFT_DAILY]; value and collected source-specific test match the clause."
     },
     {
       "id": "sickness_apprentice_66_percent",
@@ -1330,7 +1330,7 @@
         "section": "G14 c. 9"
       },
       "discriminant": "apprentice_66_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sickness | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1349,9 +1349,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_convalescence.py::test_an_attested_disability_raises_both_limits"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_assaeroporti_convalescence.py::test_an_attested_disability_raises_both_limits"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.disability_increase; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.disability_increase; value and collected source-specific test match the clause."
     },
     {
       "id": "sickness_ordinary",
@@ -1366,9 +1366,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_counts.py::test_hospital_and_following_convalescence_count"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_assaeroporti_counts.py::test_hospital_and_following_convalescence_count"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation; value and collected source-specific test match the clause."
     },
     {
       "id": "sickness_severe_disease",
@@ -1383,9 +1383,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_assaeroporti_counts.py::test_documented_illness_extends_overall_limit[oncological]"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_assaeroporti_counts.py::test_documented_illness_extends_overall_limit[oncological]"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.qualifying_kinds; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.qualifying_kinds; value and collected source-specific test match the clause."
     },
     {
       "id": "sunday_holiday_holiday_on_rest",
@@ -1396,11 +1396,11 @@
         "section": "G17 c. 2 ii"
       },
       "discriminant": "holiday_on_rest",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sunday_holidays.on_rest_day; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "sunday_holiday_holiday_worked",
@@ -1411,11 +1411,11 @@
         "section": "G17 c. 2 iii"
       },
       "discriminant": "holiday_worked",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_4]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "sunday_holiday_sunday_day_10_percent",
@@ -1426,11 +1426,11 @@
         "section": "G15 c. 7 g"
       },
       "discriminant": "sunday_day_10_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:sunday_holiday | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "supplemental_hours_part_time_tiers",
@@ -1471,11 +1471,11 @@
         "section": "G38 c. 3"
       },
       "discriminant": "employee_half",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[resignation]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "termination_notice_employer_grade_seniority",
@@ -1486,11 +1486,11 @@
         "section": "G38 cc. 2,5-6"
       },
       "discriminant": "employer_grade_seniority",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_notice | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.notice.bands[dismissal]; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "termination_notice_probation_no_notice",
@@ -1516,7 +1516,7 @@
         "section": "G19 c. 4"
       },
       "discriminant": "continuous_allowances",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_tfr | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances; parameters.additional_months",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:termination_tfr | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#levels[].fixed_allowances; parameters.additional_months",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -1531,11 +1531,11 @@
         "section": "G29"
       },
       "discriminant": "december",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:thirteenth_month | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:thirteenth_month | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.additional_months; add collected source-specific scenario to establish implementation."
     },
     {
       "id": "travel_allowance_outside_hours",
@@ -1550,9 +1550,9 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assaeroporti_travel_hours.py::test_only_the_hours_of_travel_are_paid[5-5.29]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_assaeroporti_travel_hours.py::test_only_the_hours_of_travel_are_paid[5-5.29]"
       ],
-      "remediation": "Verified against src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.travel_allowance.travel_hours_share,travel_hours_base; value and collected source-specific test match the clause."
+      "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.travel_allowance.travel_hours_share,travel_hours_base; value and collected source-specific test match the clause."
     },
     {
       "id": "union_dues_delegated",
@@ -1593,11 +1593,11 @@
         "section": "G37 cc. 1,4-5"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/ccnl_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules; add collected source-specific scenario to establish implementation."
+      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules; add collected source-specific scenario to establish implementation."
     }
   ]
 }

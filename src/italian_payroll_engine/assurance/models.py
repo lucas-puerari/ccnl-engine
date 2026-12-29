@@ -18,7 +18,7 @@ already records, never stored beside it:
 The result is payable only when nothing blocks it.  The net pay alone is
 payable when no blocker touches it: an amount owed by the employer only,
 such as a health fund, leaves the employer cost incomplete and the net pay
-payable.  How a run is assessed is in :mod:`~ccnl_engine.assurance.rules`.
+payable.  How a run is assessed is in :mod:`~italian_payroll_engine.assurance.rules`.
 """
 
 from __future__ import annotations
@@ -27,15 +27,17 @@ from dataclasses import dataclass, replace
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.limitation.types import ALL_TOTALS, ResultTotal
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.limitation.types import ALL_TOTALS, ResultTotal
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
 
 __all__ = [
     "BlockerCode",
@@ -310,7 +312,7 @@ def decide_payability(blockers: tuple[ResultBlocker, ...]) -> Payability:
     Every blocker blocks; this is the single place a stricter or looser
     policy would change the outcome.  The mode acts earlier: ``operational``
     adds the ``ruleset_not_verified`` blockers (see
-    :mod:`~ccnl_engine.assurance.rules`).
+    :mod:`~italian_payroll_engine.assurance.rules`).
 
     Returns:
         :attr:`Payability.PAYABLE` when there is no blocker.

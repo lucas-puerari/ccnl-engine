@@ -13,14 +13,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.metal_builders import crafts_run, posted
+from tests.knowledge.italian_payroll_engine.employment.metal_builders import (
+    crafts_run,
+    posted,
+)
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

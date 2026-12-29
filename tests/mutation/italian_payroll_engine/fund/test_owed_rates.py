@@ -4,10 +4,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
-from ccnl_engine.fund.solidarity.services import owed_rates
-from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent, WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
+from italian_payroll_engine.fund.solidarity.services import owed_rates
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    FixedTerm,
+    Permanent,
+    WorkerCategory,
+)
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 

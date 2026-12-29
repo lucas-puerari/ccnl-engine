@@ -5,18 +5,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.travel.share import rules as share_rules
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.travel.share import rules as share_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-    from ccnl_engine.working_time.travel.quota.models import TravelQuotas
-    from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.working_time.travel.band.models import (
+        TravelAllowanceBand,
+    )
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+    from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
+    from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
     "band_hours",

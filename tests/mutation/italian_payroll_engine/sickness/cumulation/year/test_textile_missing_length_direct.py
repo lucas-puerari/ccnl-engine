@@ -7,11 +7,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 def test_fixed_term_needs_months_to_price_a_sick_day() -> None:

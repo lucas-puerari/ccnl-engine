@@ -1,7 +1,7 @@
 """Subsector discovery works without Sunday/holiday provisions."""
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.subsector.rules import subsectors_of
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.subsector.rules import subsectors_of
 
 
 def test_contract_without_sunday_holidays_keeps_its_subsectors() -> None:

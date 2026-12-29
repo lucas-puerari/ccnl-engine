@@ -11,7 +11,8 @@ dagli accantonamenti stessi." (cooperative Allegato C, artigianato
 Allegato B).
 
 In such a run the absence handlers name each accrual (as
-:mod:`~ccnl_engine.fund.contractual.end_sum.services` does for its sum) in the
+:mod:`~italian_payroll_engine.fund.contractual.end_sum.services` does for its sum) in
+the
 decision of its percentage (:data:`~.handlers.ACCRUAL_ITEM`); once the run knows its
 contributions and IRPEF, :func:`attribute_accruals` sets the accrual to the
 gross percentage less its real share of them, and the worker's net pay
@@ -33,14 +34,14 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.handlers import ACCRUAL_ITEM
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import FrozenDict
+from italian_payroll_engine.compensation.hourly.absence.handlers import ACCRUAL_ITEM
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import FrozenDict
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
 
 __all__ = ["AttributedAccruals", "RunWithholdings", "attribute_accruals"]
 

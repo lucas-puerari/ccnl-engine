@@ -19,8 +19,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
@@ -30,7 +30,9 @@ if TYPE_CHECKING:
     from collections.abc import Collection, Iterable
     from datetime import date
 
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
 
 __all__ = ["REASON_UNSTATED", "owed_days", "suspension_issue"]
 

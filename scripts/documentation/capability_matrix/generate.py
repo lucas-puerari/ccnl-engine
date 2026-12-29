@@ -28,10 +28,10 @@ from typing import TYPE_CHECKING
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import CapabilityImplementation
+from italian_payroll_engine.capability.registry.models import CapabilityImplementation
 from scripts.documentation.coverage.loaders import (
     bundled_ccnls,
     capability_scope,
@@ -43,7 +43,7 @@ from scripts.provenance.rules import count_by_capability, inventory
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.capability.registry.models import (
+    from italian_payroll_engine.capability.registry.models import (
         CapabilityCatalog,
         CapabilityEntry,
     )

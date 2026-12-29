@@ -1,6 +1,6 @@
 """Human-readable formatter for RulesDiff.
 
-See :class:`~ccnl_engine.comparison.ruleset.services.RulesDiff`.
+See :class:`~italian_payroll_engine.comparison.ruleset.services.RulesDiff`.
 
 The canonical output format matches the specification::
 
@@ -34,15 +34,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.comparison.ruleset.services import RulesDiff
+    from italian_payroll_engine.comparison.ruleset.services import RulesDiff
 
 
 def format_diff(diff: RulesDiff) -> str:
     """Return the canonical multi-line text representation of *diff*.
 
     Args:
-        diff: A :class:`~ccnl_engine.comparison.ruleset.services.RulesDiff`
-            produced by :func:`~ccnl_engine.comparison.ruleset.services.diff_ccnl`.
+        diff: A :class:`~italian_payroll_engine.comparison.ruleset.services.RulesDiff`
+            produced by
+            :func:`~italian_payroll_engine.comparison.ruleset.services.diff_ccnl`.
 
     Returns:
         A human-readable string ready for printing to a terminal or log.

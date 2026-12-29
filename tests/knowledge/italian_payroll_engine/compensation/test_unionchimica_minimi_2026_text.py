@@ -16,7 +16,7 @@ from itertools import accumulate
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

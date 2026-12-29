@@ -5,7 +5,7 @@ Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
 - "Nel caso di contratti di lavoro di durata prevista fino a tre anni e di
   apprendistato" the comporto is 60, 90, 120 or 150 days and the pay 30,
   45, 60 or 75 days in full and as many at half
-  (:attr:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation.term_bands`);
+  (:attr:`~italian_payroll_engine.sickness.integration.cumulation.SicknessCumulation.term_bands`);
 - "Per i lavoratori con disabilità certificata ai sensi della Legge n.
   68/1999, i termini di conservazione del posto [...] sono estesi di un
   ulteriore 30%" (``disabled_comporto_increase``);
@@ -26,21 +26,31 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.sickness.cumulation import events
-from ccnl_engine.sickness.cumulation import limits as lim
-from ccnl_engine.sickness.cumulation.exclusions import excluded_days, therapy_in_full
-from ccnl_engine.sickness.history import relapse_chain
-from ccnl_engine.sickness.window.rules import months_after, window_start
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.cumulation import events
+from italian_payroll_engine.sickness.cumulation import limits as lim
+from italian_payroll_engine.sickness.cumulation.exclusions import (
+    excluded_days,
+    therapy_in_full,
+)
+from italian_payroll_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay, CumulativeTreatment
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.cumulation.rules import (
+        CcnlDay,
+        CumulativeTreatment,
+    )
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.integration.band.models import (
+        SicknessSeniorityBand,
+    )
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "band_of",

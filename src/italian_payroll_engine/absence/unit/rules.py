@@ -11,14 +11,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.proration.rules import month_working_days
-from ccnl_engine.working_time.hourly.validators import Unstated
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.proration.rules import month_working_days
+from italian_payroll_engine.working_time.hourly.validators import Unstated
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.models import AbsenceRules
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.models import AbsenceRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["DAILY_DIVISORS", "absent_units"]
 

@@ -13,18 +13,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.inputs import ContributableHours, WeeklyHours
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.inputs import ContributableHours, WeeklyHours
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.termination.naspi.services import NASPI_DISMISSAL
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.termination.naspi.services import NASPI_DISMISSAL
 
 
 @pytest.mark.parametrize(

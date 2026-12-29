@@ -28,15 +28,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import Apprentice, Permanent
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import Apprentice, Permanent
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 pytestmark = pytest.mark.census("ced-assoced")
 

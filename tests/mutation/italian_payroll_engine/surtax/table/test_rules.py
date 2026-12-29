@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -40,7 +40,7 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     DependentRelationship,
     EmploymentPeriod,
     FamilyComposition,
@@ -48,23 +48,23 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     Permanent,
 )
-from ccnl_engine.results import CalculationStatus
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.results import CalculationStatus
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.results import CalculationDecision
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.results import CalculationDecision
 
 pytestmark = pytest.mark.legal_scenario
 

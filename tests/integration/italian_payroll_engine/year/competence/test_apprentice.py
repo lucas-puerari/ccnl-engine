@@ -19,9 +19,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun, PeriodInput
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine import PayrollEngine, PayrollRun, PeriodInput
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _ENGINE = PayrollEngine.bundled()
 

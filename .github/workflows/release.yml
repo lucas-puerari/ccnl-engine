@@ -62,7 +62,7 @@ jobs:
       id-token: write  # PyPI Trusted Publishing (OIDC)
     environment:
       name: pypi
-      url: https://pypi.org/p/ccnl-engine
+      url: https://pypi.org/p/italian-payroll-engine
     steps:
       - name: Download dist artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -133,6 +133,7 @@ jobs:
         id: diff
         run: |
           PREV=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+          echo "prev=$PREV" >> "$GITHUB_OUTPUT"
           if [ -n "$PREV" ]; then
             echo "## Rules diff since $PREV" > rules_diff.md
             echo "" >> rules_diff.md
@@ -140,13 +141,19 @@ jobs:
             echo "The diff of the knowledge data since $PREV is attached as rules_diff.md." > release_body.md
           else
             echo "" > rules_diff.md
-            echo "" > release_body.md
+            {
+              echo "First release with the new name: it continues the previous project after its version 0.7.0."
+              echo ""
+              echo "- Install: \`pip install italian-payroll-engine\`"
+              echo "- Import: \`import italian_payroll_engine\`"
+              echo "- Base exception: \`PayrollEngineError\`"
+            } > release_body.md
           fi
 
       - name: Create Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
         with:
-          generate_release_notes: true
+          generate_release_notes: ${{ steps.diff.outputs.prev != '' }}
           body_path: release_body.md
           files: |
             dist/*

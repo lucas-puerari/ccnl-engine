@@ -14,14 +14,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.weather.farm.rules import contractual_wage
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.weather.farm.rules import contractual_wage
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = ["WAGE_UNKNOWN", "on_february_wage", "paid_by_fund"]
 

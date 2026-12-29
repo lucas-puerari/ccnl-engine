@@ -14,17 +14,24 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.personal_withholding.fine.rules import CcnlFineCap, ccnl_cap, lower_cap
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.personal_withholding.fine.rules import (
+    CcnlFineCap,
+    ccnl_cap,
+    lower_cap,
+)
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.personal_withholding.fine.models import FineCap
-    from ccnl_engine.working_time.hourly.policies import HourlyBase
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.personal_withholding.fine.models import FineCap
+    from italian_payroll_engine.working_time.hourly.policies import HourlyBase
 
 pytestmark = pytest.mark.census("turismo-federalberghi")
 

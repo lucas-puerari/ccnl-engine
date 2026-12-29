@@ -6,17 +6,17 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.sickness.day.condition import in_probation
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.sickness.day.condition import in_probation
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.day.models import DayTreatment, SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.owed.models import OwedSickPay
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.day.models import DayTreatment, SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.owed.models import OwedSickPay
 
 __all__ = [
     "hourly_share",

@@ -9,7 +9,7 @@ In a pay period without any hour worked the conventional net does not apply
 (Allegato, point 4): the accrual posted here is replaced, once the
 contributions and the IRPEF of the run are known, by the gross percentage less
 its real share of them
-(:mod:`~ccnl_engine.compensation.hourly.absence.services`).
+(:mod:`~italian_payroll_engine.compensation.hourly.absence.services`).
 """
 
 from __future__ import annotations
@@ -17,15 +17,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.rules import absence_amounts
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.event.handlers import _treatment_deltas
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.compensation.hourly.absence.rules import absence_amounts
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.event.handlers import _treatment_deltas
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import (
     EmployeeWithholdingItem,
     HourlyPercentageEarning,
 )
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
@@ -34,13 +37,13 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.compensation.hourly.absence.rules import (
+    from italian_payroll_engine.compensation.hourly.absence.rules import (
         AbsenceAmount,
         AbsenceTerms,
         Kind,
     )
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-    from ccnl_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.pay_item.facade import PayItem
 
 __all__ = ["ACCRUAL_ITEM", "ACCRUED_ON_ABSENCE", "post_absence"]
 

@@ -6,12 +6,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.service.rules import conventional_months
-from ccnl_engine.types import present
-from tests.knowledge.ccnl_engine.termination import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.termination.notice.service.rules import conventional_months
+from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.termination import (
     test_commercio_end_of_employment_text as text,
 )
 

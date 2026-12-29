@@ -20,8 +20,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.legal_scenario
 

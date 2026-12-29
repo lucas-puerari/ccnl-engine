@@ -7,20 +7,20 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.hourly.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.hourly.models import (
     HourlyPay,
     HourlyPercentage,
     PercentageSettlement,
 )
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.intermittent.models import IntermittentPay
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.permit.models import PermitRules
-    from ccnl_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.intermittent.models import IntermittentPay
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.permit.models import PermitRules
+    from italian_payroll_engine.leave.types import LeaveBucket
 
 __all__ = ["intermittent_clause", "with_intermittent_pay", "yearly_payments"]
 

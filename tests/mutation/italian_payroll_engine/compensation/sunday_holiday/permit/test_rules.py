@@ -15,21 +15,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.period.facts.inputs import PeriodFacts
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import RunKind
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.compensation.sunday_holiday.permit.rules import permit_days
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import RunKind
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _SUNDAY = date(2026, 11, 1)
 _SAINTS = ("11-01", _SUNDAY)

@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -35,8 +35,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
@@ -45,11 +45,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 _CNA = "edilizia-artigianato-cna"
 _CONFAPI = "edilizia-pmi-confapi-aniem"

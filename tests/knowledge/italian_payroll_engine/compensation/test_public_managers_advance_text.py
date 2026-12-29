@@ -19,8 +19,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 ADVANCE = "allowance_ANTICIPAZIONE_2025_2027"
 

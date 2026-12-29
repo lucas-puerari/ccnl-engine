@@ -41,8 +41,8 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -56,8 +56,8 @@
         "section": "Variazione del TEC"
       },
       "discriminant": "august_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the August 2026 values, but C4 is €915.65 versus €915.66 calculated from the signed €796.26 plus €160×100/134; resolve signed rounding and correct C4, then collect a CCNL-specific August tranche test."
@@ -71,8 +71,8 @@
         "section": "Variazione del TEC"
       },
       "discriminant": "july_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the July 2025 values, but C4 is €841.03 versus €841.04 calculated from the signed €796.26 plus €60×100/134; resolve signed rounding and correct C4, then collect a CCNL-specific July tranche test."
@@ -86,8 +86,8 @@
         "section": "Art. 43"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -101,8 +101,8 @@
         "section": "Allegato n. 5"
       },
       "discriminant": "levels_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -116,8 +116,8 @@
         "section": "Art. 70"
       },
       "discriminant": "tranches_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "2022 tranches historical, retained for signed-table audit; test exact 2023 carried-forward values."
@@ -146,8 +146,8 @@
         "section": "Art. 51"
       },
       "discriminant": "domestic",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -161,8 +161,8 @@
         "section": "Art. 51"
       },
       "discriminant": "foreign",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -296,8 +296,8 @@
         "section": "Art. 28"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: daily_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: daily_divisor",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -401,8 +401,8 @@
         "section": "EDR 2025"
       },
       "discriminant": "edr_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -416,8 +416,8 @@
         "section": "Art. 43"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -431,8 +431,8 @@
         "section": "Art. 49"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -476,11 +476,11 @@
         "section": "Art. 26"
       },
       "discriminant": "schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_noleggio_divisor.py::test_the_divisor_of_the_week[44-191]"
+        "tests/mutation/italian_payroll_engine/working_time/test_noleggio_divisor.py::test_the_divisor_of_the_week[44-191]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -523,8 +523,8 @@
         "section": "Art. 28"
       },
       "discriminant": "night_guardian",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -538,8 +538,8 @@
         "section": "Art. 28"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -553,8 +553,8 @@
         "section": "Art. 28"
       },
       "discriminant": "daytime",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -568,8 +568,8 @@
         "section": "Art. 28"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -598,8 +598,8 @@
         "section": "Art. 28"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -613,8 +613,8 @@
         "section": "Art. 28"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -628,7 +628,7 @@
         "section": "Art. 20"
       },
       "discriminant": "part_time_excess",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -838,8 +838,8 @@
         "section": "Art. 36"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -943,11 +943,11 @@
         "section": "Art. 47"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_noleggio_anav.py::test_the_increment_starts_in_its_month_with_more_than_15_days_left[hired0-33.10-33.10]"
+        "tests/mutation/italian_payroll_engine/seniority/test_noleggio_anav.py::test_the_increment_starts_in_its_month_with_more_than_15_days_left[hired0-33.10-33.10]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -990,11 +990,11 @@
         "section": "Art. 39"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
       ],
       "remediation": "No remediation: the collected ANAV C2 conductor case checks 100% net for 180 days and 50% thereafter, as in Art. 39 for operai."
     },
@@ -1007,11 +1007,11 @@
         "section": "Art. 39"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -1024,8 +1024,8 @@
         "section": "Art. 29"
       },
       "discriminant": "rest_day_festival",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -1039,8 +1039,8 @@
         "section": "Art. 50"
       },
       "discriminant": "sunday_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -1084,11 +1084,11 @@
         "section": "Art. 40"
       },
       "discriminant": "dismissal",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_five_ccnls_over_ten_years[noleggio-autobus-conducente-anav-A2-3-0-2026-03-10-2026-06-09]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_five_ccnls_over_ten_years[noleggio-autobus-conducente-anav-A2-3-0-2026-03-10-2026-06-09]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -1101,11 +1101,11 @@
         "section": "Art. 40"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_models.py::test_the_resignation_and_role_bands_of_five_ccnls[noleggio-autobus-conducente-anav-C4-resignation-None-roles1-10-term1]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_models.py::test_the_resignation_and_role_bands_of_five_ccnls[noleggio-autobus-conducente-anav-C4-resignation-None-roles1-10-term1]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -1148,8 +1148,8 @@
         "section": "Art. 48"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -1193,8 +1193,8 @@
         "section": "Art. 51"
       },
       "discriminant": "domestic",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -1208,8 +1208,8 @@
         "section": "Art. 51"
       },
       "discriminant": "foreign",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
@@ -1238,11 +1238,11 @@
         "section": "Una Tantum"
       },
       "discriminant": "january_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.una_tantum",
-      "calculation": "src/ccnl_engine: una_tantum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.una_tantum",
+      "calculation": "src/italian_payroll_engine: una_tantum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/una_tantum/test_rules.py::test_anav_pays_the_months_above_fifteen_days_to_the_staff_in_service[hired0-amounts0]"
+        "tests/mutation/italian_payroll_engine/compensation/una_tantum/test_rules.py::test_anav_pays_the_months_above_fifteen_days_to_the_staff_in_service[hired0-amounts0]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },

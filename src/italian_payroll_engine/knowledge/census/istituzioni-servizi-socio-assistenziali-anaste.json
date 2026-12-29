@@ -11,11 +11,11 @@
         "section": "Art. 25 bis"
       },
       "discriminant": "parity_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "agency_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_a_fixed_term_and_an_agency_worker_have_the_pay_of_the_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_a_fixed_term_and_an_agency_worker_have_the_pay_of_the_level"
       ],
       "remediation": "Recheck arts. 25 and 25 bis (PDF pp. 30-34): the text sets no pay of its own for a fixed term or an agency worker: they have that of the level, by law (arts. 25 and 35 D.Lgs. 81/2015)."
     },
@@ -28,12 +28,12 @@
         "section": "Art. 56(1)"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[15-days]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[month]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[15-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[month]"
       ],
       "remediation": "Recheck art. 56 (PDF p. 56): 26 working days, a twelfth a month, fifteen days a whole month."
     },
@@ -61,15 +61,15 @@
         "section": "Art. 22(7,14)"
       },
       "discriminant": "levels_1_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[3-5-0.90]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[3-6-0.95]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-12-1562.10]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-5-1405.89]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-6-1484.00]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[3-5-0.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[3-6-0.95]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-12-1562.10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-5-1405.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[4-6-1484.00]"
       ],
       "remediation": "Recheck art. 22 cc. 12-15 (PDF pp. 24-25): c. 15 sets the twelve months against the 32 of c. 12."
     },
@@ -82,14 +82,14 @@
         "section": "Art. 22(7,14)"
       },
       "discriminant": "levels_6_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[8-27-0.90]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[8-28-0.95]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[6-27-1526.73]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[6-28-1611.55]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[8-27-0.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[8-28-0.95]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[6-27-1526.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_an_apprentice_is_paid_a_share_of_the_minimo[6-28-1611.55]"
       ],
       "remediation": "Recheck art. 22 cc. 12-15 (PDF pp. 24-25)."
     },
@@ -102,12 +102,12 @@
         "section": "Art. 68(2-3)"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[delay]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[delay]"
       ],
       "remediation": "Recheck art. 68 cc. 2-3 (PDF p. 63): 26 and 164."
     },
@@ -120,11 +120,11 @@
         "section": "Art. 94(1-3)"
       },
       "discriminant": "driving_licence_loss",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 94 (PDF p. 78): nine months at most without pay nor allowance: an AbsenceEvent with no_pay_due and suspends_accrual."
     },
@@ -137,11 +137,11 @@
         "section": "Art. 34(4)"
       },
       "discriminant": "higher_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
       ],
       "remediation": "Recheck art. 34 (PDF p. 42). The days are month segments of the caller; past six months the level is the caller's new level_code."
     },
@@ -154,13 +154,13 @@
         "section": "Art. 69(3)"
       },
       "discriminant": "level_table",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[Q]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[Q]"
       ],
       "remediation": "Recheck art. 70 (PDF p. 64) from 1 October 2026 and p. 55 of the CCNL 2023-2025 before."
     },
@@ -173,11 +173,11 @@
         "section": "Art. 37(2)"
       },
       "discriminant": "medical_reassignment",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[unfit]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[unfit]"
       ],
       "remediation": "Recheck art. 37 c. 2 (PDF p. 43): the pay of origin is kept while the unfitness is temporary, as an individual element of the caller."
     },
@@ -190,11 +190,11 @@
         "section": "Art. 35(3)"
       },
       "discriminant": "mixed_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[mixed-duties]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[mixed-duties]"
       ],
       "remediation": "Recheck art. 35 c. 3 (PDF p. 42): the hours of the higher duties, the difference stated by the caller."
     },
@@ -207,15 +207,15 @@
         "section": "Art. 70(2)"
       },
       "discriminant": "nurse_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[6-1696.37-1739.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[7-1752.93-1797.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[8-1769.59-1814.90]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_nurse_allowance_is_out_of_the_hour_and_in_the_tfr",
-        "tests/mutation/ccnl_engine/compensation/test_anaste_nurse_allowance.py::test_nurse_allowance_absorbs_individual_excess[60.00-95.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[6-1696.37-1739.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[7-1752.93-1797.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[8-1769.59-1814.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_nurse_allowance_is_out_of_the_hour_and_in_the_tfr",
+        "tests/mutation/italian_payroll_engine/compensation/test_anaste_nurse_allowance.py::test_nurse_allowance_absorbs_individual_excess[60.00-95.00]"
       ],
       "remediation": "Recheck art. 70 (PDF p. 64): levels 6, 7 and 8, twelve months, out of the hour."
     },
@@ -228,11 +228,11 @@
         "section": "Art. 24(3)"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 24 (PDF pp. 28-30): the minimo of the level; the days of the prova move no pay."
     },
@@ -245,12 +245,12 @@
         "section": "Art. 36"
       },
       "discriminant": "promotion_superminimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[above-the-minimo]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[promotion]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[above-the-minimo]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_pay_kept_at_a_change[promotion]"
       ],
       "remediation": "Recheck art. 36 (PDF p. 43): the excess is a non-absorbable individual element of the caller."
     },
@@ -263,11 +263,11 @@
         "section": "Art. 70(1)"
       },
       "discriminant": "quadri_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[0].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[0].fixed_allowances",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_quadri_allowance_is_in_every_payment_and_in_the_hour"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_quadri_allowance_is_in_every_payment_and_in_the_hour"
       ],
       "remediation": "Recheck art. 70 (PDF p. 64): 77.47, thirteen payments."
     },
@@ -280,11 +280,11 @@
         "section": "Art. 88(2)"
       },
       "discriminant": "tardiness_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[delay]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[delay]"
       ],
       "remediation": "Recheck art. 88 (PDF p. 72): the time not made up is an AbsenceEvent."
     },
@@ -297,12 +297,12 @@
         "section": "Art. 69(1-2)"
       },
       "discriminant": "tranche_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[10]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[4]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_tables_of_the_minimo[4]"
       ],
       "remediation": "Recheck the dates of art. 69 (PDF pp. 63-64): 1 October 2026, 2027 and 2028."
     },
@@ -315,11 +315,11 @@
         "section": "Art. 81(2b)"
       },
       "discriminant": "transfer_contract",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_a_new_contractor_keeps_the_increments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_a_new_contractor_keeps_the_increments"
       ],
       "remediation": "Recheck art. 81 c. 2 b (PDF p. 69): the tables and the increments matured; the caller states the service from the first employer."
     },
@@ -332,11 +332,11 @@
         "section": "Art. 38(1)"
       },
       "discriminant": "weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.normal_week",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.normal_week",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_anaste"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_anaste"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -379,11 +379,11 @@
         "section": "Art. 79(2)"
       },
       "discriminant": "meal_lodging",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.board_prices",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.board_prices",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
       ],
       "remediation": "Recheck art. 79 (PDF p. 68): 0.52 and 10.33 are the least the worker refunds."
     },
@@ -396,11 +396,11 @@
         "section": "Art. 46(18-19)"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[day]"
       ],
       "remediation": "Recheck art. 46 cc. 18-19 (PDF p. 51): no pay, the ratei whole; the firm checks the number of days."
     },
@@ -413,11 +413,11 @@
         "section": "Art. 46(17)"
       },
       "discriminant": "first_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
       "calculation": "childcare_breaks",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[nursing]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[nursing]"
       ],
       "remediation": "Recheck art. 46 cc. 16-17 (PDF pp. 50-51)."
     },
@@ -430,11 +430,11 @@
         "section": "Art. 47"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[disabled-relative]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[disabled-relative]"
       ],
       "remediation": "Recheck art. 47 (PDF p. 52)."
     },
@@ -447,12 +447,12 @@
         "section": "Art. 91(4)"
       },
       "discriminant": "fine_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_a_fine_stops_at_three_hours",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[day]"
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_a_fine_stops_at_three_hours",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_an_absence_loses_its_pay[day]"
       ],
       "remediation": "Recheck art. 91 (PDF p. 74): three hours of fine, ten days of suspension as an AbsenceEvent."
     },
@@ -495,14 +495,14 @@
         "section": "Art. 54 bis"
       },
       "discriminant": "one_hundred_twenty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.gender_violence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.gender_violence",
       "calculation": "gender_violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_no_one_pays_the_leave_past_120_days",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[violence]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_thirty_days_after_those_of_inps[120th-day]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_thirty_days_after_those_of_inps[91st-day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_no_one_pays_the_leave_past_120_days",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_thirty_days_after_those_of_inps[120th-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_thirty_days_after_those_of_inps[91st-day]"
       ],
       "remediation": "Recheck art. 54 bis (PDF p. 55). DECLARED READING: the thirty days after the 90 of INPS are the employer's, 1,802.42 at level 4."
     },
@@ -515,15 +515,15 @@
         "section": "Art. 104(5)"
       },
       "discriminant": "missing_enrolment",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_element_is_in_the_hour_and_in_the_tfr",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[full-13th]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[full-march]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[part-13th]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[part-march]"
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_element_is_in_the_hour_and_in_the_tfr",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[full-13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[full-march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[part-13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_element_of_who_is_not_enrolled[part-march]"
       ],
       "remediation": "Recheck art. 104 c. 5 (PDF p. 83): 16.00 on thirteen payments, in the hour and in the TFR."
     },
@@ -536,14 +536,14 @@
         "section": "Art. 104(2,4)"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_health_fund_on_twelve_payments[full]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_health_fund_on_twelve_payments[part]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_quadri_have_neither[False]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_quadri_have_neither[True]"
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_health_fund_on_twelve_payments[full]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_health_fund_on_twelve_payments[part]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_quadri_have_neither[False]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_quadri_have_neither[True]"
       ],
       "remediation": "Recheck art. 104 cc. 2 and 4 (PDF p. 83). DECLARED READING: whole in a part time."
     },
@@ -571,11 +571,11 @@
         "section": "Art. 46(1)"
       },
       "discriminant": "compulsory",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[first-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[first-month]"
       ],
       "remediation": "Recheck art. 46 (PDF pp. 49-51)."
     },
@@ -588,11 +588,11 @@
         "section": "Art. 46(23)"
       },
       "discriminant": "holiday_13th",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity.extra_month_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity.extra_month_share",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/extra_month/test_maternity_share.py::test_the_ratei_settled_at_the_end_weigh_the_share"
+        "tests/integration/italian_payroll_engine/extra_month/test_maternity_share.py::test_the_ratei_settled_at_the_end_weigh_the_share"
       ],
       "remediation": "Recheck art. 46 c. 23 (PDF p. 51): the 13th at 20%, the holidays topped up to the day."
     },
@@ -620,13 +620,13 @@
         "section": "Art. 46(15)"
       },
       "discriminant": "top_up_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[fifth-month]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[first-month]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[sixth-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[fifth-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[first-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_maternity_reaches_the_whole_pay_for_five_months[sixth-month]"
       ],
       "remediation": "Recheck art. 46 c. 15 (PDF p. 51): five months. DECLARED READING: the thirteenth part of the INPS indemnity is not set against the top-up, 104.14 a month at level 4."
     },
@@ -639,11 +639,11 @@
         "section": "Art. 45"
       },
       "discriminant": "callup",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.military_recall",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.military_recall",
       "calculation": "military_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_recall"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_recall"
       ],
       "remediation": "Recheck art. 45 (PDF p. 49). DECLARED READING: the indemnity of L. 653/1940, 1,692.27 a month at level 4."
     },
@@ -656,12 +656,12 @@
         "section": "Art. 78(3)"
       },
       "discriminant": "scheduled_unscheduled",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[night-in-turn]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[night-unplanned]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[night-in-turn]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[night-unplanned]"
       ],
       "remediation": "Recheck art. 78 (PDF p. 67)."
     },
@@ -689,16 +689,16 @@
         "section": "Art. 77(5)"
       },
       "discriminant": "day_night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -726,14 +726,14 @@
         "section": "Art. 40(3)"
       },
       "discriminant": "rol_26_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[fifteen-days]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[fourteen-days]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[month]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[part-time]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[month]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_month_of_ferie_and_permits[part-time]"
       ],
       "remediation": "Recheck art. 40 c. 3 (PDF p. 45). DECLARED READING: fifteen days are a whole month, 20.64 at level 4."
     },
@@ -746,12 +746,12 @@
         "section": "Art. 46(9)"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck art. 46 c. 9 (PDF p. 50): the law alone."
     },
@@ -764,11 +764,11 @@
         "section": "Art. 44(4)"
       },
       "discriminant": "elastic_8_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[added]"
       ],
       "remediation": "Recheck art. 44 c. 4 (PDF p. 48): the hours added; no premium for those moved."
     },
@@ -796,12 +796,12 @@
         "section": "Art. 44(5)"
       },
       "discriminant": "supplemental_15_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_a_part_time[supplementary]"
       ],
       "remediation": "Recheck art. 44 c. 5 (PDF p. 48)."
     },
@@ -814,12 +814,12 @@
         "section": "Art. 44(6)"
       },
       "discriminant": "supplemental_night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_supplementary_hours_of_a_holiday",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_supplementary_hours_at_night"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_supplementary_hours_of_a_holiday",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_supplementary_hours_at_night"
       ],
       "remediation": "Recheck art. 44 c. 6 (PDF p. 48): on holidays the caller states HolidayWorkEvent; at night the caller states OvertimeKind.SUPPLEMENTARY_NIGHT. DECLARED READING: hours beyond the agreed ones are not in the planned rota, so art. 78 c. 3 b pays 25% rather than 20%."
     },
@@ -832,11 +832,11 @@
         "section": "Art. 46(7)"
       },
       "discriminant": "mandatory",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
       "calculation": "paternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[father]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_leaves_inps_pays[father]"
       ],
       "remediation": "Recheck art. 46 c. 7 (PDF p. 50): ten days at the indemnity of the law."
     },
@@ -849,11 +849,11 @@
         "section": "Art. 73(1)"
       },
       "discriminant": "from_eighteen",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments.counted_from_age",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments.counted_from_age",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_service_before_the_age_of_eighteen"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_service_before_the_age_of_eighteen"
       ],
       "remediation": "Recheck art. 73 c. 1 (PDF p. 65): the caller states SeniorityFact.birth_date. DECLARED READING: for hires from 1 January 2023."
     },
@@ -866,15 +866,15 @@
         "section": "Art. 73"
       },
       "discriminant": "triennial_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_level_change_text.py::test_the_increment_of_an_apprentice_is_whole",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_amount_of_an_increment[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[maximum]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[month-after]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[month-of-the-third-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_level_change_text.py::test_the_increment_of_an_apprentice_is_whole",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_amount_of_an_increment[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[maximum]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[month-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_when_an_increment_starts[month-of-the-third-year]"
       ],
       "remediation": "Recheck art. 73 (PDF p. 65)."
     },
@@ -887,13 +887,13 @@
         "section": "Art. 62(1)"
       },
       "discriminant": "annual_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.event_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.event_pay",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_days_of_an_earlier_illness_count",
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_first_days_of_the_year_reach_ninety_per_cent",
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_twenty_first_day_has_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_days_of_an_earlier_illness_count",
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_first_days_of_the_year_reach_ninety_per_cent",
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_twenty_first_day_has_the_whole_pay"
       ],
       "remediation": "Recheck art. 62 c. 1 (PDF p. 60): twenty days of the calendar year at 90%, then the whole."
     },
@@ -906,11 +906,11 @@
         "section": "Art. 62(3)"
       },
       "discriminant": "carenza_cap",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.event_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.event_pay",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_waiting_days_past_the_twenty_one_of_the_year"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_waiting_days_past_the_twenty_one_of_the_year"
       ],
       "remediation": "Recheck art. 62 c. 3 (PDF p. 60): 21 waiting days a year."
     },
@@ -923,11 +923,11 @@
         "section": "Art. 63"
       },
       "discriminant": "comporto_270",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_job_is_kept_for_270_days[ill]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_job_is_kept_for_270_days[ill]"
       ],
       "remediation": "Recheck art. 63 (PDF p. 61): 270 days in 36 months."
     },
@@ -940,12 +940,12 @@
         "section": "Art. 67"
       },
       "discriminant": "factual_pay_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_a_hospital_stay_is_paid_whole",
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_what_inps_denies_is_not_topped_up"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_a_hospital_stay_is_paid_whole",
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_what_inps_denies_is_not_topped_up"
       ],
       "remediation": "Recheck art. 67 (PDF p. 62): what INPS denies is not topped up; its cut in hospital is made up (declared)."
     },
@@ -958,11 +958,11 @@
         "section": "Art. 62(6-7)"
       },
       "discriminant": "serious_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_anaste_sickness_text.py::test_the_job_is_kept_for_270_days[serious]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_anaste_sickness_text.py::test_the_job_is_kept_for_270_days[serious]"
       ],
       "remediation": "Recheck art. 62 cc. 6-7 (PDF p. 60): the caller states the serious illness and the days out of the comporto."
     },
@@ -990,12 +990,12 @@
         "section": "Art. 57"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.study_permits.right_to_study",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.study_permits.right_to_study",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_paid_hours_of_study[full]",
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_paid_hours_of_study[part]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_paid_hours_of_study[full]",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_paid_hours_of_study[part]"
       ],
       "remediation": "Recheck art. 57 (PDF p. 57). DECLARED READING: whole in a part time, 904.88 a year at level 4 at half time."
     },
@@ -1008,11 +1008,11 @@
         "section": "Art. 57(9)"
       },
       "discriminant": "withheld_on_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[twenty-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[twenty-hours]"
       ],
       "remediation": "Recheck art. 57 c. 9 (PDF p. 57): the hours are an AbsenceEvent of the last run with no pay due."
     },
@@ -1025,13 +1025,13 @@
         "section": "Art. 78(3)"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[night-no-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[night-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[night-no-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[night-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday-night]"
       ],
       "remediation": "Recheck art. 78 c. 3 d (PDF p. 67)."
     },
@@ -1044,11 +1044,11 @@
         "section": "Art. 55(9)"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays.fourth_november_on_sunday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays.fourth_november_on_sunday",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck art. 55 c. 9 (PDF p. 56): a further daily quota. DECLARED READING: in November 2026 with that of 1 November, a Sunday too, 61.62 each at level 4."
     },
@@ -1061,12 +1061,12 @@
         "section": "Art. 55(6-7)"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays.rest_day_banked",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays.rest_day_banked",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[easter]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[friday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[easter]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[friday]"
       ],
       "remediation": "Recheck art. 55 cc. 6-7 (PDF pp. 55-56): a banked day of rest; when it is not given the caller states the daily quota."
     },
@@ -1079,12 +1079,12 @@
         "section": "Art. 55(5)"
       },
       "discriminant": "sunday_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[4-october]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[4-october]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck art. 55 c. 5 (PDF p. 55): one daily quota; 4 October is not in the closed list (declared, 61.62 at level 4)."
     },
@@ -1097,11 +1097,11 @@
         "section": "Art. 42(3)"
       },
       "discriminant": "sunday_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday]"
       ],
       "remediation": "Recheck art. 42 c. 3 (PDF p. 46) and art. 78: 15%."
     },
@@ -1114,12 +1114,12 @@
         "section": "Art. 55(3-4)"
       },
       "discriminant": "worked_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[no-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[no-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_a_holiday_worked[rest]"
       ],
       "remediation": "Recheck art. 55 cc. 3-4 (PDF p. 55): with the rest the premium, without it the hours too."
     },
@@ -1147,11 +1147,11 @@
         "section": "Art. 22(16)"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice.apprentice_end_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice.apprentice_end_by_level",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_end_of_an_apprenticeship"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_end_of_an_apprenticeship"
       ],
       "remediation": "Recheck art. 22 c. 16 (PDF p. 25)."
     },
@@ -1164,12 +1164,12 @@
         "section": "Art. 98(4)"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice.fixed_term_resignation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_who_resigns_from_a_fixed_term[whole]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_who_resigns_from_a_fixed_term[whole]"
       ],
       "remediation": "Recheck art. 98 c. 4 (PDF p. 80). DECLARED READING: due from who resigns before the term, at most 2,199.96 at level 4."
     },
@@ -1182,11 +1182,11 @@
         "section": "Art. 96(3)"
       },
       "discriminant": "just_cause_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_a_resignation_with_the_indemnity[just-cause]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_a_resignation_with_the_indemnity[just-cause]"
       ],
       "remediation": "Recheck art. 96 c. 3 (PDF p. 79)."
     },
@@ -1199,16 +1199,16 @@
         "section": "Art. 98(1-4)"
       },
       "discriminant": "level_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[1-15-654.91-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[1-15-654.91-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[4-40-2199.96-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[4-40-2199.96-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[Q-90-7095.05-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[Q-90-7095.05-resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[1-15-654.91-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[1-15-654.91-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[4-40-2199.96-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[4-40-2199.96-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[Q-90-7095.05-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_notice_not_given[Q-90-7095.05-resignation]"
       ],
       "remediation": "Recheck art. 98 (PDF pp. 79-80). DECLARED READING: the day of receipt is the first, 56.41 at level 4."
     },
@@ -1221,11 +1221,11 @@
         "section": "Art. 46(22)"
       },
       "discriminant": "maternity_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_a_resignation_with_the_indemnity[mother]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_a_resignation_with_the_indemnity[mother]"
       ],
       "remediation": "Recheck art. 46 c. 22 (PDF p. 51)."
     },
@@ -1238,13 +1238,13 @@
         "section": "Art. 99(3-4)"
       },
       "discriminant": "absence_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.accrual_rule",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_recall",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[14-days]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[15-days]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_recall",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[14-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_fraction_of_the_last_month[15-days]"
       ],
       "remediation": "Recheck art. 99 cc. 3-4 (PDF p. 81)."
     },
@@ -1257,11 +1257,11 @@
         "section": "Art. 91(15)"
       },
       "discriminant": "disciplinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
       ],
       "remediation": "Recheck art. 91 c. 15 (PDF p. 77)."
     },
@@ -1274,15 +1274,15 @@
         "section": "Art. 99(2)"
       },
       "discriminant": "excluded_components",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_the_ferie_not_taken_are_out_of_the_tfr",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[holiday]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[overtime]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[pay]",
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[sunday]"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_the_ferie_not_taken_are_out_of_the_tfr",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[holiday]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[overtime]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[pay]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_what_enters_the_tfr[sunday]"
       ],
       "remediation": "Recheck art. 99 c. 2 (PDF p. 80). DECLARED READING: the regular Sunday premium is in, 0.85 for eight hours at level 4."
     },
@@ -1310,11 +1310,11 @@
         "section": "Art. 24(5)"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules.termination",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_anaste_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_anaste_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 24 c. 5 (PDF p. 30)."
     },
@@ -1327,14 +1327,14 @@
         "section": "Art. 74"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_anaste_pay_text.py::test_there_is_no_fourteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_there_is_no_fourteenth"
       ],
       "remediation": "Recheck art. 74 (PDF p. 66)."
     },
@@ -1347,11 +1347,11 @@
         "section": "Art. 41(1)"
       },
       "discriminant": "accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bank",
       "calculation": "time_bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_premium_of_a_banked_overtime_hour"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_premium_of_a_banked_overtime_hour"
       ],
       "remediation": "Recheck arts. 41 and 77 (PDF pp. 45, 67). DECLARED READING: the premium of art. 77 at once, 2.38 an hour at level 4."
     },
@@ -1364,12 +1364,12 @@
         "section": "Art. 41(3)"
       },
       "discriminant": "payout",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules.permit_deadline",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules.permit_deadline",
       "calculation": "time_bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]",
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anaste_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]"
       ],
       "remediation": "Recheck art. 41 c. 3 (PDF p. 46). DECLARED READING: also the ROL no one asked to bank, at most 254.00 at level 4."
     },
@@ -1487,13 +1487,13 @@
         "section": "Art. 13"
       },
       "discriminant": "delegated",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.union_dues",
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[13th]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[march]",
-        "tests/knowledge/ccnl_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[unstated]"
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_anaste_funds_text.py::test_the_dues_the_delegation_states[unstated]"
       ],
       "remediation": "Recheck art. 13 (PDF p. 14): no share in the text, the caller states the amount."
     },
@@ -1506,11 +1506,11 @@
         "section": "Art. 12"
       },
       "discriminant": "representatives",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "union_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_days_and_hours_without_pay[day]"
       ],
       "remediation": "Recheck art. 12 (PDF p. 14): the 24 or 50 paid hours leave the month whole; the eight days without pay are an AbsenceEvent each, 60.08 at level 4."
     },
@@ -1523,11 +1523,11 @@
         "section": "Art. 81(2c)"
       },
       "discriminant": "contractor_change",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 81 c. 2 c (PDF p. 69): seven working days at most: an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months."
     },
@@ -1540,11 +1540,11 @@
         "section": "Art. 51(2-3)"
       },
       "discriminant": "family_two_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 51 cc. 2-3 (PDF p. 53): an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months."
     },
@@ -1557,11 +1557,11 @@
         "section": "Art. 54"
       },
       "discriminant": "personal",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 54 (PDF p. 54): 140 days at most: an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months."
     },
@@ -1679,11 +1679,11 @@
         "section": "Art. 65(3)"
       },
       "discriminant": "first_three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_anaste"
       ],
       "remediation": "Recheck arts. 65-67 at the next renewal"
     },
@@ -1696,11 +1696,11 @@
         "section": "Art. 65(3-4)"
       },
       "discriminant": "inail_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_anaste"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_anaste"
       ],
       "remediation": "Recheck arts. 65-67 at the next renewal"
     }

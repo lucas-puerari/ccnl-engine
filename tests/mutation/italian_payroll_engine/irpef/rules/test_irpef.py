@@ -10,11 +10,14 @@ Every branch is tested: zero/negative income, each statutory band boundary,
 from decimal import Decimal
 from typing import Any
 
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.irpef.rules import irpef_gross, surtax_from_brackets
-from ccnl_engine.sector.models import YearRules
-from ccnl_engine.surtax.table.models import SurtaxBracket
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026, make_year_rules
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.irpef.rules import irpef_gross, surtax_from_brackets
+from italian_payroll_engine.sector.models import YearRules
+from italian_payroll_engine.surtax.table.models import SurtaxBracket
+from tests.unit.italian_payroll_engine.builders import (
+    WORK_DEDUCTION_2026,
+    make_year_rules,
+)
 
 # ---------------------------------------------------------------------------
 # Fixture helpers

@@ -12,15 +12,15 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,

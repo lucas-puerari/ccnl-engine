@@ -6,8 +6,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from ccnl_engine.assurance.models import CoverageStatus, EvidenceStatus
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.assurance.models import CoverageStatus, EvidenceStatus
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityCatalog,
     CapabilityEntry,
@@ -15,7 +15,7 @@ from ccnl_engine.capability.registry.models import (
     CapabilityImplementation,
     CapabilityLayer,
 )
-from ccnl_engine.capability.results import (
+from italian_payroll_engine.capability.results import (
     CapabilityGap,
     CapabilityGapKind,
     CapabilityReport,
@@ -23,7 +23,7 @@ from ccnl_engine.capability.results import (
     CaseFacts,
     compare_with_catalog,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 _APPLIES = CapabilityApplicability
 _HANDLER = CapabilityHandler

@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.fund.health.default import ON_STATEMENT, fund_notices
-from ccnl_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.fund.health.default import ON_STATEMENT, fund_notices
+from italian_payroll_engine.fund.health.models import ContractualFund
 
 
 def _fund(levels: tuple[str, ...] | None, provinces: tuple[str, ...] | None) -> object:

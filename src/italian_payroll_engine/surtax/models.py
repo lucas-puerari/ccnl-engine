@@ -1,7 +1,7 @@
 """Surtax rules of a tax year: addizionale regionale e comunale IRPEF.
 
 The tables map each jurisdiction, a region or a municipality, to its entry
-(:mod:`~ccnl_engine.surtax.table.models`); the payroll selects the
+(:mod:`~italian_payroll_engine.surtax.table.models`); the payroll selects the
 entries of the jurisdictions a request names.
 """
 
@@ -11,11 +11,11 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.provenance.source.extraction.models import ExtractionTrace
-from ccnl_engine.provenance.source.models import SourceDocument
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.provenance.source.extraction.models import ExtractionTrace
+from italian_payroll_engine.provenance.source.models import SourceDocument
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
 
 
 class RegionaleRaw(BaseModel):
@@ -53,7 +53,7 @@ class ComunaleRaw(BaseModel):
 class SurtaxRules(BaseModel):
     """Bundled addizionale regionale and comunale rates for one fiscal year.
 
-    Loaded via :func:`~ccnl_engine.surtax.loaders.load_surtax_rules`.
+    Loaded via :func:`~italian_payroll_engine.surtax.loaders.load_surtax_rules`.
 
     Attributes:
         year: Fiscal year these rates apply to.

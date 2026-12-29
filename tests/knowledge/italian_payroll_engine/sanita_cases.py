@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from functools import partial
 
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as metal_run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as metal_run
 
 __all__ = ["run"]
 

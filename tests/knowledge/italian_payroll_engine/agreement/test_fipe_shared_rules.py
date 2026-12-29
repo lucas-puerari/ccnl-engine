@@ -65,7 +65,7 @@ def _block(slug: str, path: str) -> Any:  # noqa: ANN401 - any JSON value
     Returns:
         The JSON value; a missing block raises.
     """
-    text = files("ccnl_engine").joinpath(f"knowledge/agreement/{slug}.json")
+    text = files("italian_payroll_engine").joinpath(f"knowledge/agreement/{slug}.json")
     value: Any = json.loads(text.read_text(encoding="utf-8"))["work_rules"]
     for key in path.split("."):
         value = value[key]

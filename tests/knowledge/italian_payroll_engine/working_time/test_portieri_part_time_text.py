@@ -17,18 +17,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import WeeklyHours
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from italian_payroll_engine.inputs import WeeklyHours
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

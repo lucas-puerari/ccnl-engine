@@ -4,10 +4,10 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 
 def pay_hourly_allowances(

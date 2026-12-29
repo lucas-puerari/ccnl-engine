@@ -15,7 +15,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "src/ccnl_engine/**"
+      - "src/italian_payroll_engine/**"
       - "pyproject.toml"
 
 concurrency:

@@ -9,8 +9,8 @@ states it, and a run without a stated sector does not change.
 
 from __future__ import annotations
 
-from ccnl_engine.agreement.facade import CCNL, TaxSector
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+from italian_payroll_engine.errors import InvalidInputError
 
 #: Sectors of a private firm INPS tells apart by its activity alone.
 _BY_ACTIVITY = frozenset({TaxSector.INDUSTRIA, TaxSector.TERZIARIO})

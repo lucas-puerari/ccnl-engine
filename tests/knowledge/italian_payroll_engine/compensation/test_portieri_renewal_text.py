@@ -23,8 +23,10 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import compute_result
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
+    compute_result,
+)
 
 pytestmark = [
     pytest.mark.legal_scenario,

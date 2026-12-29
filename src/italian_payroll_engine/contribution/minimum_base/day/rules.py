@@ -31,14 +31,17 @@ from datetime import date, timedelta
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.minimum_base.day.models import WHOLE_MONTH, AbsentTime
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.contribution.minimum_base.day.models import (
+    WHOLE_MONTH,
+    AbsentTime,
+)
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
     from collections.abc import Set as AbstractSet
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["WorkedWeek", "absent_time", "span_dates", "working_days"]
 

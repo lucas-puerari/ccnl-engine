@@ -14,22 +14,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.sick_pay_supplement.services import EMPLOYER_COMPONENT
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.sick_pay_supplement.services import (
+    EMPLOYER_COMPONENT,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 class _PubbliciEsercizi(BundledKnowledgeRepository):

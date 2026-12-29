@@ -12,18 +12,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import leave_base
-from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
-from ccnl_engine.absence.insured.issue.rules import no_quota
-from ccnl_engine.absence.insured.paternity.rules import employer_split, paternity_pay
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
+from italian_payroll_engine.absence.insured.base.rules import leave_base
+from italian_payroll_engine.absence.insured.days.rules import deducted_days
+from italian_payroll_engine.absence.insured.handlers import (
+    _INTEGRATION,
+    _decision,
+    _span,
+)
+from italian_payroll_engine.absence.insured.issue.rules import no_quota
+from italian_payroll_engine.absence.insured.paternity.rules import (
+    employer_split,
+    paternity_pay,
+)
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.inputs import PaternityLeaveEvent
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = [
     "PATERNITY",

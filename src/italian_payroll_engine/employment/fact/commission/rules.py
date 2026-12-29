@@ -5,18 +5,22 @@ from __future__ import annotations
 from itertools import starmap
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.diaria.rules import (
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.diaria.rules import (
     HOLDING_ABSENCES,
     TFR_SUSPENSIONS,
     pays_lapsed_permits,
 )
-from ccnl_engine.event.facade import LeaveTakenEvent, NightShiftEvent, OvertimeEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.variable_pay.commission.window.rules import (
+from italian_payroll_engine.event.facade import (
+    LeaveTakenEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
     field_of,
@@ -27,7 +31,7 @@ from ccnl_engine.variable_pay.commission.window.rules import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["commission_issues"]
 

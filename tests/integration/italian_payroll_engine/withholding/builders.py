@@ -10,15 +10,15 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.calendar.tax_year.rules import monthly_payment_date
-from ccnl_engine.withholding.schedule.models import WithholdingSchedule
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.schedule.models import PayrollSchedule
+from italian_payroll_engine.calendar.tax_year.rules import monthly_payment_date
+from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = ["calendar_schedule", "identified", "paid_before", "paid_on_day"]
 

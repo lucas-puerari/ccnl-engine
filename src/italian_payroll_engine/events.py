@@ -1,11 +1,11 @@
 """Work events of a payroll period.
 
-Each event goes in :attr:`ccnl_engine.PeriodFacts.events`.
+Each event goes in :attr:`italian_payroll_engine.PeriodFacts.events`.
 """
 
 from __future__ import annotations
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     AbsentTeammateEvent,
     ArrearsEvent,
@@ -66,10 +66,13 @@ from ccnl_engine.event.facade import (
     WorkEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
 
 __all__ = [
     "AbsenceEvent",

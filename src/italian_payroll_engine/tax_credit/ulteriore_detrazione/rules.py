@@ -4,7 +4,7 @@ The run recognizes the part of the deduction its withholding applied; at
 the conguaglio an amount found not due is recovered in full up to 60 EUR
 and otherwise in ten equal installments, the first one on the conguaglio
 payslip (L. 207/2024 art. 1 c. 7), both measured after the somma esente the run
-pays (:mod:`~ccnl_engine.tax_credit.recovery.rules`).
+pays (:mod:`~italian_payroll_engine.tax_credit.recovery.rules`).
 
 What is put off is at most the net IRPEF of the year.  No source has the case: it
 is the engine's reading that an agent cannot give back more IRPEF than it
@@ -20,22 +20,27 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     RECOVERY_RULES,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.recovery.rules import SINGLE_RECOVERY_LIMIT, open_plan
-from ccnl_engine.tax_credit.ulteriore_detrazione.plan.rules import AT_TERMINATION
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.recovery.rules import (
+    SINGLE_RECOVERY_LIMIT,
+    open_plan,
+)
+from italian_payroll_engine.tax_credit.ulteriore_detrazione.plan.rules import (
+    AT_TERMINATION,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.account.models import CreditAccount
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.account.models import CreditAccount
+    from italian_payroll_engine.tax_credit.recovery.models import (
         PostedInstallment,
         RecoveryPlan,
     )
@@ -139,7 +144,8 @@ def _recover(
 
     Returns:
         ``(reason, deferred, plan)``: nothing deferred when the rule of
-        :func:`~ccnl_engine.tax_credit.recovery.rules.open_plan` opens no plan or
+        :func:`~italian_payroll_engine.tax_credit.recovery.rules.open_plan` opens no
+        plan or
         no later payslip exists (``defer`` false); otherwise ten equal
         installments, the first one kept on the conguaglio payslip and the
         other nine deferred.

@@ -12,13 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.contribution.ceiling.services import (
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.ceiling.services import (
     IvsCeiling,
     resolve_ivs_ceiling,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from tests.unit.ccnl_engine.builders import make_domestic_year_rules, make_year_rules
+from italian_payroll_engine.decision.models import CalculationStatus
+from tests.unit.italian_payroll_engine.builders import (
+    make_domestic_year_rules,
+    make_year_rules,
+)
 
 _CEILING = Decimal("122295.00")
 _YTD = Decimal("120000.00")

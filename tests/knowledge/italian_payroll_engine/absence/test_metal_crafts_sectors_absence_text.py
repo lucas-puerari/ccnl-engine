@@ -16,9 +16,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import WorkInjuryEvent
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.employment.metal_builders import crafts_run, posted
+from italian_payroll_engine.events import WorkInjuryEvent
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.employment.metal_builders import (
+    crafts_run,
+    posted,
+)
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

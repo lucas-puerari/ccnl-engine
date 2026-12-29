@@ -13,37 +13,37 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.assurance.models import BlockerCode, CoverageStatus
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.capability.results import (
+from italian_payroll_engine.assurance.models import BlockerCode, CoverageStatus
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.capability.results import (
     CapabilityGapKind,
     CapabilityReport,
     CapabilityScope,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.family.inputs import FamilyComposition
-from ccnl_engine.inputs import NoPensionFund
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.family.inputs import FamilyComposition
+from italian_payroll_engine.inputs import NoPensionFund
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.integration.ccnl_engine.sickness.builders import (
+from tests.integration.italian_payroll_engine.sickness.builders import (
     march_sickness_episode,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _CCNL = "chimica-farmaceutica-federchimica"
 #: A CCNL whose Art. 16 leave is settled at termination.
@@ -60,7 +60,7 @@ def _req(month: int = 1) -> PeriodCalculationRequest:
     Without a residence the surtaxes are unresolved gaps of every run, and
     without a fact that rules it out the renewal regime on the minimo is a
     partial one
-    (:mod:`tests.integration.ccnl_engine.irpef.declaration.builders`).
+    (:mod:`tests.integration.italian_payroll_engine.irpef.declaration.builders`).
 
     Returns:
         The request of the regular run of ``month`` 2026.

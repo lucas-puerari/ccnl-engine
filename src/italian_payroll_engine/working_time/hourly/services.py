@@ -7,24 +7,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.full_time.rules import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.full_time.rules import (
     hours_changes,
     is_vertical,
     part_time_ratio,
 )
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.commission.window.rules import Window
-from ccnl_engine.variable_pay.reflection.services import run_commission
-from ccnl_engine.working_time.category.models import CategoryPremiums
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.commission.window.rules import Window
+from italian_payroll_engine.variable_pay.reflection.services import run_commission
+from italian_payroll_engine.working_time.category.models import CategoryPremiums
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["hourly_terms"]
 

@@ -5,11 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SenioritySource,

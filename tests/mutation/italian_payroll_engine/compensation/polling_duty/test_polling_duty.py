@@ -17,7 +17,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,30 +26,35 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.models import AbsenceRules, DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.polling_duty.handlers import (
+from italian_payroll_engine.absence.models import AbsenceRules, DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.polling_duty.handlers import (
     DUTY_PAID,
     DUTY_RESTED,
     REST_UNSTATED,
     _handle_polling_duty,
 )
-from ccnl_engine.compensation.polling_duty.rules import _divisor
-from ccnl_engine.compensation.polling_duty.validators import polling_duty_errors
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import HolidayWorkEvent, PollingDutyEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.polling_duty.rules import _divisor
+from italian_payroll_engine.compensation.polling_duty.validators import (
+    polling_duty_errors,
+)
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import HolidayWorkEvent, PollingDutyEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.results import PeriodResult
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2026, 1, 1)
 _PAY = Decimal("1783.75")

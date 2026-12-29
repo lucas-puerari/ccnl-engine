@@ -23,11 +23,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.agreement.cohort.rules import with_cohorts
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import DisabilityPermitEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.agreement.cohort.rules import with_cohorts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import DisabilityPermitEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -35,12 +35,12 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.input.services import period_request
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.period.input.services import period_request
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

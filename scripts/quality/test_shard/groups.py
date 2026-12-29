@@ -31,14 +31,23 @@ _PATTERNS: Final = ("test_*.py", "*_test.py")
 #: tells, measured on 29 December 2026.  An old figure only makes the groups
 #: less even.
 SLOW: Final[dict[str, int]] = {
-    "tests/integration/ccnl_engine/api/test_series_coverage.py": 35,
-    "tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py": 20,
+    "tests/integration/italian_payroll_engine/api/test_series_coverage.py": 35,
+    (
+        "tests/knowledge/italian_payroll_engine/period/validation_packet/"
+        "test_packets.py"
+    ): 20,
     "tests/integration/scripts/completeness/test_report.py": 16,
-    "tests/knowledge/ccnl_engine/leave/"
+    "tests/knowledge/italian_payroll_engine/leave/"
     "test_unionchimica_sickness_past_comporto_text.py": 12,
-    "tests/integration/ccnl_engine/api/test_gate_a_pilots.py": 8,
-    "tests/integration/ccnl_engine/catalog/loaders/test_discovery_validity.py": 5,
-    "tests/integration/ccnl_engine/period/services/test_bundled_contracts.py": 4,
+    "tests/integration/italian_payroll_engine/api/test_gate_a_pilots.py": 8,
+    (
+        "tests/integration/italian_payroll_engine/catalog/loaders/"
+        "test_discovery_validity.py"
+    ): 5,
+    (
+        "tests/integration/italian_payroll_engine/period/services/"
+        "test_bundled_contracts.py"
+    ): 4,
 }
 #: Bytes of ordinary tests that run in a second on the same processor.
 _BYTES_A_SECOND: Final = 80_000

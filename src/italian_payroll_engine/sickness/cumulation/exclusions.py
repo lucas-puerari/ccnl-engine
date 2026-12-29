@@ -6,7 +6,7 @@ conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day
 hospital; - le terapie salvavita; - i periodi di assenza continuativa
 superiori ad un mese dovuti a gravi patologie, entro il limite complessivo
 di 90 giorni".  The hospital stays are
-:attr:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation.hospital_excluded_from_counts`;
+:attr:`~italian_payroll_engine.sickness.integration.cumulation.SicknessCumulation.hospital_excluded_from_counts`;
 the therapy days are the stated ``SicknessEpisode.excluded_comporto_days``;
 a continuous absence is an episode of a serious illness
 (``SicknessEpisode.serious_illness``) longer than ``serious_after_days``,
@@ -31,12 +31,12 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["CountExclusions", "excluded_days", "therapy_in_full"]
 

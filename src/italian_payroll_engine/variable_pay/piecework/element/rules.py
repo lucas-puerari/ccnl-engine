@@ -2,7 +2,8 @@
 
 Edilizia ANCE pays the operai by the hour and counts the profit in the
 percentages of the hours, so the caller states it as an element of the worker
-(:class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`) of the
+(:class:`~italian_payroll_engine.compensation.individual.inputs.IndividualElement`) of
+the
 code ``work_rules.piecework.element``, not as an event.
 """
 
@@ -11,21 +12,21 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.piecework.inputs import FEATURE
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.piecework.inputs import FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["BELOW_MINIMUM", "profit_minimum_issue", "with_contractual_profit"]
 

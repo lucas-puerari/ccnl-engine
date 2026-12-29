@@ -3,9 +3,9 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _contract_chain
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _contract_chain
+from italian_payroll_engine.employment.inputs import Apprentice
 
 
 def test_footwear_apprentice_scales_both_base_and_increment() -> None:

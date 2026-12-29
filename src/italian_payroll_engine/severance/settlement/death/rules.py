@@ -5,16 +5,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.intermittent.rules import yearly_payments
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.death.rules import death_service_shortfall
+from italian_payroll_engine.compensation.intermittent.rules import yearly_payments
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.death.rules import death_service_shortfall
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.termination.inputs import TerminationTFREvent
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.termination.inputs import TerminationTFREvent
 
 
 def death_supplement(

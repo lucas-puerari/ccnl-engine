@@ -17,7 +17,7 @@ class CountedIndemnity(StrEnum):
         MONTHLY_PAY: The part of the whole monthly pay.  That of the ratei
             of the extra months is recorded and withheld by the run that
             pays them (Autoscuole art. 23 D cc. 3 and 5;
-            :mod:`ccnl_engine.extra_month.insurer.services`).
+            :mod:`italian_payroll_engine.extra_month.insurer.services`).
     """
 
     WHOLE = "whole"

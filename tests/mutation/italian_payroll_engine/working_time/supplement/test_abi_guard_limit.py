@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NightShiftEvent
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NightShiftEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 
 def test_eligible_boundary_and_excess_for_one_or_two_turns() -> None:

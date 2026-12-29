@@ -347,7 +347,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - Flagged: the top-up of an early interdiction does not follow from the words of c. 2. Checked on art. 4 and art. 5 L. 1204/1971: declared now with the other reading and its amount.
     - Flagged: the longer band at exactly 60 months. The clause says 'superiore a 5 anni': the two differ on the day of the fifth anniversary alone. Declared before.
     - UNVERIFIABLE from the text, declared: months of 30 days, the division by one less the INPS rate, the days of ferie that hold the part of INAIL.
-    - Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py).
+    - Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/italian_payroll_engine/sickness/test_autoscuole_ratei_text.py).
 
 ??? note "Controllo 2026-12-23: claude-opus-5-6"
     **Ambito:** Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.
@@ -593,7 +593,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/autoscuole-unasca.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json).
+Il file da cui nasce questa pagina: [`agreement/autoscuole-unasca.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/autoscuole-unasca.json).
 
 ## Esempio in Python
 

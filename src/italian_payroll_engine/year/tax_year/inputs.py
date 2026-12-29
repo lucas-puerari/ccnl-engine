@@ -13,12 +13,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.validators import require_instance, require_int
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.validators import require_instance, require_int
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["TaxYearPlan"]
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.documentation.contract_page.italian import cell, month
 from scripts.documentation.coverage.loaders import WORKERS_NOTE, auto_header
 from scripts.documentation.workers.rules import workers_text

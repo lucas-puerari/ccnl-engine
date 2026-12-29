@@ -2,12 +2,12 @@
 
 from datetime import date
 
-from ccnl_engine.compensation.duties.rules import _retention_candidate
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.duties.inputs import HigherDuties
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.compensation.duties.rules import _retention_candidate
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.duties.inputs import HigherDuties
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 
 def test_completed_replacement_without_retention_has_no_candidate() -> None:

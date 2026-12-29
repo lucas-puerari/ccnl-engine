@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
-from ccnl_engine.absence.decision.rules import left_out_decision
-from ccnl_engine.absence.month.services import nothing_left
-from ccnl_engine.absence.named.rules import tfr_goes_on
-from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
-from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.decision.rules import left_out_decision
+from italian_payroll_engine.absence.month.services import nothing_left
+from italian_payroll_engine.absence.named.rules import tfr_goes_on
+from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
+from italian_payroll_engine.decision.models import CalculationDecision, CalculationIssue
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     BonusEvent,
     HolidayWorkEvent,
@@ -19,30 +19,32 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
     SickLeaveEvent,
 )
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
     _treatment_deltas,
 )
-from ccnl_engine.event.standard.handlers import (
+from italian_payroll_engine.event.standard.handlers import (
     _make_standard_event_intent,
     _standard_event_gross,
     _standard_event_item,
 )
-from ccnl_engine.ledger.models import PostingIntent
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import PostingIntent
+from italian_payroll_engine.pay_item.services import (
     _ZERO,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.pay_item.treatment.models import EventTreatment
-from ccnl_engine.regime.handlers import (
+from italian_payroll_engine.pay_item.treatment.models import EventTreatment
+from italian_payroll_engine.regime.handlers import (
     apply_preferential_regime,
 )
-from ccnl_engine.variable_pay.tfr.rules import bonus_tfr
-from ccnl_engine.working_time.category.services import resolve_worked_event
-from ccnl_engine.working_time.tfr.rules import TfrShare
-from ccnl_engine.working_time.tourism.services import special_supplement_lines
+from italian_payroll_engine.variable_pay.tfr.rules import bonus_tfr
+from italian_payroll_engine.working_time.category.services import resolve_worked_event
+from italian_payroll_engine.working_time.tfr.rules import TfrShare
+from italian_payroll_engine.working_time.tourism.services import (
+    special_supplement_lines,
+)
 
 
 def _pdr_ceiling_exceeded(
@@ -156,7 +158,7 @@ def _handle_standard(
     """Handle standard work-time and bonus events.
 
     A work-time event is paid with the caller's values or, without them,
-    with those the CCNL sets (see :mod:`~ccnl_engine.working_time.services`).
+    with those the CCNL sets (see :mod:`~italian_payroll_engine.working_time.services`).
 
     Returns:
         Handler result with pay item, ledger entry, and INPS/TFR/IRPEF deltas.

@@ -10,9 +10,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import ShiftWorkEvent
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.events import ShiftWorkEvent
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 _WORKER = "edilizia-cooperative-ancpl 3 operaio turni_sei_per_sei"
 

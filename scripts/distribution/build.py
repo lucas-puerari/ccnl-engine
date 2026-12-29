@@ -19,7 +19,7 @@ from typing import Any
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 #: The knowledge bundle: every resource its manifest lists, and the manifest.
-_KNOWLEDGE = "ccnl_engine/knowledge"
+_KNOWLEDGE = "italian_payroll_engine/knowledge"
 _MANIFEST = "manifest.json"
 
 

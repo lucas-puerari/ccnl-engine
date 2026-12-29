@@ -19,11 +19,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.inputs import TerminationCause
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, paid, run
+from italian_payroll_engine.inputs import TerminationCause
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    paid,
+    run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

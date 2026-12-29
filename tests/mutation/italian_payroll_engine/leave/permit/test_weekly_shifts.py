@@ -12,9 +12,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.permit.supplements import PermitExtraHours
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.permit.supplements import PermitExtraHours
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _EIGHTEEN = PermitExtraHours(

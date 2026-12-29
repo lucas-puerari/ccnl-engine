@@ -26,11 +26,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.seniority.inputs import SeniorityPromotion
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.inputs import SeniorityPromotion
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

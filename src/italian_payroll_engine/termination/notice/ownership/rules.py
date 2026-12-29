@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.band.models import NoticeBand
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["after_ownership_change"]
 

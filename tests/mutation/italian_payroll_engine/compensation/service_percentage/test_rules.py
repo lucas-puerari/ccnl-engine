@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.service_percentage.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.service_percentage.rules import (
     with_role_pay,
     with_service_percentage,
 )

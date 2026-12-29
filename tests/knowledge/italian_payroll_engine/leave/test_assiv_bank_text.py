@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,25 +25,25 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     LeaveBucket,
     LeaveTakenEvent,
     OvertimeEvent,
     OvertimeKind,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
     NoPensionFund,
     Permanent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 _BANK = LeaveBucket.BANCA_ORE

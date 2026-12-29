@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,11 +22,11 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
 
 _PROVINCIAL = SecondLevelElement(
     code="terzo_elemento_provinciale",

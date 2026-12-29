@@ -8,7 +8,7 @@ Puoi confrontare gli importi principali della tua busta paga con una stima per l
 2. **Controlla i dati letti.** Verifica mese, anno, CCNL, livello, tipo di rapporto, lordo, contributi, IRPEF e netto. Correggi ciò che non torna e inserisci i dati mancanti. La pagina ti mostra anche quali dati personali ha scartato.
 3. **Confronta.** Premi il pulsante di confronto. Per ogni voce vedi l'importo letto, quello stimato e la differenza. Parti dal lordo, poi guarda contributi, IRPEF e netto. Leggi anche i dati usati sotto la tabella.
 
-Se un importo del contratto ti sembra sbagliato, puoi segnalarlo con il collegamento sotto il confronto, oppure [da qui](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml). Il modulo è pubblico e serve un account GitHub: non scrivere dati personali e non allegare la busta paga.
+Se un importo del contratto ti sembra sbagliato, puoi segnalarlo con il collegamento sotto il confronto, oppure [da qui](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml). Il modulo è pubblico e serve un account GitHub: non scrivere dati personali e non allegare la busta paga.
 
 ## Se gli importi non coincidono
 

@@ -20,10 +20,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"

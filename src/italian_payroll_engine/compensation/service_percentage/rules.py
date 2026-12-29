@@ -14,18 +14,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
-from ccnl_engine.compensation.service_percentage.policies import service_percentage
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.hourly.inclusive import with_all_inclusive_rate
+from italian_payroll_engine.compensation.service_percentage.policies import (
+    service_percentage,
+)
+from italian_payroll_engine.working_time.supplement.models import (
     PUBLIC_HOLIDAY_WORK,
     SupplementWork,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.working_time.models import TimeSupplements
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["with_role_pay", "with_service_percentage"]
 
@@ -117,7 +119,7 @@ def with_role_pay(ccnl: CCNL, roles: frozenset[str] | None, level_code: str) -> 
 
     Returns:
         The copy of :func:`with_service_percentage` or of
-        :func:`~ccnl_engine.compensation.hourly.inclusive.with_all_inclusive_rate`,
+        :func:`~italian_payroll_engine.compensation.hourly.inclusive.with_all_inclusive_rate`,
         ``ccnl`` unchanged for any other worker.
     """
     paid = with_service_percentage(ccnl, roles, level_code)

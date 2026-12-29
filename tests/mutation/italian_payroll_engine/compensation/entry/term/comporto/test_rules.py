@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.term.comporto.rules import with_term_comporto
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.inputs import Permanent, WorkerCategory
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.term.comporto.rules import (
+    with_term_comporto,
+)
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.inputs import Permanent, WorkerCategory
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 
 _CCNL = load_ccnl("comunicazione-artigianato-confartigianato")
 _YEAR = FixedTerm(planned_months=12, entry_pay=True)

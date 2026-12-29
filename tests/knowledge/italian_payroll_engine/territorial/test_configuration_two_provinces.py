@@ -25,8 +25,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PeriodResult
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollEngine, PeriodResult
+from italian_payroll_engine.inputs import (
     ContributableHours,
     ContributionHistory,
     EmploymentPeriod,
@@ -37,12 +37,12 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine.results import BlockerCode
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     period,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _D = Decimal

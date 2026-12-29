@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.diaria.rules import TFR_SUSPENSIONS
-from ccnl_engine.event.facade import PieceworkEvent
-from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.diaria.rules import TFR_SUSPENSIONS
+from italian_payroll_engine.event.facade import PieceworkEvent
+from italian_payroll_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["piecework_issue"]
 

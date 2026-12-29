@@ -8,22 +8,32 @@ from typing import TYPE_CHECKING, TypedDict, Unpack
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import LeaveBucket, OvertimeEvent, OvertimeKind, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import (
+    LeaveBucket,
+    OvertimeEvent,
+    OvertimeKind,
+    WorkEvent,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     HomeWorkFacts,
     IndividualElement,
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

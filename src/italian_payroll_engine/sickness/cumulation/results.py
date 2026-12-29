@@ -1,6 +1,6 @@
 """What the cumulated sick pay of the days a run pays rests on.
 
-The treatment of :mod:`~ccnl_engine.sickness.cumulation.rules` reads
+The treatment of :mod:`~italian_payroll_engine.sickness.cumulation.rules` reads
 the episodes the state records.  It is certain only when nothing the engine
 does not know could change it:
 
@@ -8,7 +8,7 @@ does not know could change it:
   of every band until the counts pass the full-pay or comporto days of the
   first band;
 - the history: with the recorded episodes complete only from
-  :attr:`~ccnl_engine.sickness.cumulation.rules.SicknessWorker.known_from`,
+  :attr:`~italian_payroll_engine.sickness.cumulation.rules.SicknessWorker.known_from`,
   as many sick days as the calendar days before it (within the window and
   the employment) could add to the comporto, to a chain that could reach
   back past it, and to the short absences of the year;
@@ -24,16 +24,18 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation import limits as lim
-from ccnl_engine.sickness.cumulation import term
-from ccnl_engine.sickness.cumulation.extended import (
+from italian_payroll_engine.sickness.cumulation import limits as lim
+from italian_payroll_engine.sickness.cumulation import term
+from italian_payroll_engine.sickness.cumulation.extended import (
     disability_unknown,
     disability_unpaid,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
+    from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+    from italian_payroll_engine.sickness.integration.band.models import (
+        SicknessSeniorityBand,
+    )
 
 __all__ = ["CumulationReport", "cumulation_report"]
 

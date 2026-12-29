@@ -15,12 +15,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, PeriodResult
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
-from ccnl_engine.run.models import RunKind
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.paths import reloaded
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, PeriodResult
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.inputs import (
+    CalendarOverride,
+    CalendarOverrideReason,
+    WorkCalendar,
+)
+from italian_payroll_engine.run.models import RunKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.paths import reloaded
 
 _ENGINE = PayrollEngine.bundled()
 

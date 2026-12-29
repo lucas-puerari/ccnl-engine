@@ -56,14 +56,14 @@
         "section": "Art. 46"
       },
       "discriminant": "service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[0-20]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[179-20]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[180-22]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[240-22]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[0-20]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[179-20]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[180-22]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[240-22]"
       ],
       "remediation": "Recheck art. 46 at the next renewal."
     },
@@ -91,11 +91,11 @@
         "section": "Art. 44"
       },
       "discriminant": "ae1_superminimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AE1].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AE1].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
       ],
       "remediation": "Recheck art. 44 at the next renewal."
     },
@@ -108,8 +108,8 @@
         "section": "Art. 45"
       },
       "discriminant": "contingency_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores levels[*].fixed_allowances; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -138,8 +138,8 @@
         "section": "Art. 45"
       },
       "discriminant": "edr_thirteen",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances[EDR]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances[EDR]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores levels[*].fixed_allowances[EDR]; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -168,11 +168,11 @@
         "section": "Art. 42"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_hourly_divisor"
       ],
       "remediation": "Recheck the linked tests against Art. 42 when the text changes."
     },
@@ -185,14 +185,14 @@
         "section": "Art. 44, aumenti retributivi mensili"
       },
       "discriminant": "increases_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_each_tranche_adds_the_signed_increase",
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[november-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_each_tranche_adds_the_signed_increase",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[november-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_the_tranches_start_in_october[october-2027]"
       ],
       "remediation": "Recheck art. 44 at the next renewal; the tranches start in October by the worker-favourable reading of 2026-12-19 (p. 133 prints December)."
     },
@@ -205,11 +205,11 @@
         "section": "Art. 44, minimi tabellari"
       },
       "discriminant": "monthly_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_minimi_2025_text.py::test_every_cell_of_the_minimi_table"
       ],
       "remediation": "Recheck art. 44 at the next renewal."
     },
@@ -237,8 +237,8 @@
         "section": "Art. 29, tabella scala parametrale"
       },
       "discriminant": "parameter_scale",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores levels[*].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -567,13 +567,13 @@
         "section": "Art. 29 B"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AD3].fixed_allowances[INDENNITA_FUNZIONE]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AD3].fixed_allowances[INDENNITA_FUNZIONE]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[quadro]",
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[not-quadro]",
-        "tests/knowledge/ccnl_engine/compensation/test_cemento_quadri_allowance_text.py::test_unstated_roles_pay_none_with_a_notice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[quadro]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_quadri_allowance_text.py::test_only_the_quadri_take_the_allowance[not-quadro]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cemento_quadri_allowance_text.py::test_unstated_roles_pay_none_with_a_notice"
       ],
       "remediation": "Recheck the amount of art. 44 at the next renewal."
     },
@@ -736,8 +736,8 @@
         "section": "Art. 71"
       },
       "discriminant": "category_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -751,8 +751,8 @@
         "section": "Art. 34"
       },
       "discriminant": "shift_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -781,8 +781,8 @@
         "section": "Art. 71"
       },
       "discriminant": "category_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.time_supplements.overtime_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -796,8 +796,8 @@
         "section": "Art. 71"
       },
       "discriminant": "combined_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.time_supplements.overtime_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -1171,8 +1171,8 @@
         "section": "Art. 58"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.parental_hourly; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -1321,8 +1321,8 @@
         "section": "Art. 25"
       },
       "discriminant": "apprentice_confirmed",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.apprenticeship_credit_share",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores parameters.seniority_increments.apprenticeship_credit_share; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -1381,11 +1381,11 @@
         "section": "Art. 48"
       },
       "discriminant": "biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_seniority_cadence"
       ],
       "remediation": "Recheck the linked tests against Art. 48 when the text changes."
     },
@@ -1443,8 +1443,8 @@
         "section": "Art. 48"
       },
       "discriminant": "level_values",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has all 12 Art. 48 scatto amounts, 7.70 AE1 through 14.80 AD3; collected test only checks cadence/max count. Add level-specific amounts and payable seniority tests."
@@ -1518,8 +1518,8 @@
         "section": "Art. 34"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -1578,12 +1578,12 @@
         "section": "Art. 55"
       },
       "discriminant": "comporto_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },
@@ -1656,16 +1656,16 @@
         "section": "Art. 55"
       },
       "discriminant": "standard_payment",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-240]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-241]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-360]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]",
-        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[first-day]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-240]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-241]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-360]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[first-day]"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },
@@ -1693,8 +1693,8 @@
         "section": "Art. 47"
       },
       "discriminant": "statutory_dates",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays.holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The holiday engine reads the listed dates, but the bundle encodes 4 November as fixed 11-04 and fourth_november_on_sunday=false. Model the first Sunday in November and test actual 2026/2027 dates for this CCNL."
@@ -1708,8 +1708,8 @@
         "section": "Art. 47"
       },
       "discriminant": "sunday_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has divisor 26 for Sunday overlap and conditional rest-day logic; no collected test for this contract. Add date-specific tests including movable 4 November observance."
@@ -1768,19 +1768,19 @@
         "section": "Art. 76"
       },
       "discriminant": "by_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AE1-60-0-15]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ2-61-1-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ1-121-1-15]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS2-60-0-30]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AC3-120-2-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS1-121-3-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD3-1-0-60]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD1-61-3-0]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD2-121-4-0]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AE1-60-0-15]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ2-61-1-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ1-121-1-15]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS2-60-0-30]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AC3-120-2-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS1-121-3-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD3-1-0-60]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD1-61-3-0]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD2-121-4-0]"
       ],
       "remediation": "Recheck the linked tests against Art. 76 when the text changes."
     },
@@ -1823,7 +1823,7 @@
         "section": "Art. 76"
       },
       "discriminant": "payment_in_lieu",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -2063,8 +2063,8 @@
         "section": "Art. 49"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle stores parameters.additional_months; no collected test proves the full contractual value/variant. Add a focused calculation test."
@@ -2123,14 +2123,14 @@
         "section": "Art. 75"
       },
       "discriminant": "day_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_ten_percent_to_the_cent_without_an_overnight_stay",
-        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[normal-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[past-the-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[whole-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cemento_travel_text.py::test_ten_percent_to_the_cent_without_an_overnight_stay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[normal-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[past-the-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cemento_travel_text.py::test_the_normal_day_of_eight_hours_pays_nothing[whole-day]"
       ],
       "remediation": "Recheck the 10% and 8/175 of art. 75 at the next renewal."
     },
@@ -2143,11 +2143,11 @@
         "section": "Art. 75"
       },
       "discriminant": "overnight_22",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cemento_travel_text.py::test_twenty_two_percent_with_an_overnight_stay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cemento_travel_text.py::test_twenty_two_percent_with_an_overnight_stay"
       ],
       "remediation": "Recheck the 22% and 8/175 of art. 75 at the next renewal."
     },
@@ -2400,8 +2400,8 @@
         "section": "Art. 25"
       },
       "discriminant": "apprentice_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle apprenticeship periods match Art. 25 durations and levels; no collected apprentice remuneration test; add tests for 24-, 30-, 36-month paths and end-period destination-level pay."
@@ -2430,8 +2430,8 @@
         "section": "Art. 29"
       },
       "discriminant": "classification",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].code",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].code",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle includes all 12 level codes and one loader test checks their presence, but no test verifies the 5 area assignments, worker categories and job-profile mapping; add focused classification tests."

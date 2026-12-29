@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from ccnl_engine.bundle.loaders import (
+from italian_payroll_engine.bundle.loaders import (
     MANIFEST,
     read_resource,
     resource_dir,
     resources,
 )
 
-_KNOWLEDGE = Path(__file__).parents[5] / "src" / "ccnl_engine" / "knowledge"
+_KNOWLEDGE = Path(__file__).parents[5] / "src" / "italian_payroll_engine" / "knowledge"
 _ENTRIES = json.loads((_KNOWLEDGE / MANIFEST).read_text("utf-8"))["resources"]
 #: Datasets with a family folder between the dataset and the scope
 #: (``territorial/<family>/scope.json``).

@@ -32,46 +32,46 @@ from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.amount.types import _PeriodAmounts
-from ccnl_engine.balance.cash.account.models import WithholdingShortfall
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.tfr.services import TfrAccrual
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import AbsenceEvent, FringeEvent
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.amount.types import _PeriodAmounts
+from italian_payroll_engine.balance.cash.account.models import WithholdingShortfall
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import AbsenceEvent, FringeEvent
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.withholding.cap.services import (
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.withholding.cap.services import (
     CappedWithholding,
     cap_withholding,
 )
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.knowledge.ccnl_engine.withholding.oracles import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.knowledge.italian_payroll_engine.withholding.oracles import (
     regular_month_withholding,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _YEAR = 2026

@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,18 +23,18 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.facts.inputs import PeriodFacts
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.event_kinds import HolidayWorkKind
-from ccnl_engine.working_time.inputs import HolidayWorkEvent
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
 
 _HIRED = date(2024, 1, 1)
 

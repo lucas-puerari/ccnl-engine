@@ -3,7 +3,7 @@
 :func:`ineligibility` names the known fact that excludes the worker from a
 regime; :func:`missing_fact` names the required fact that is not known,
 with the public input field that supplies it, so that
-:attr:`~ccnl_engine.decision.models.CalculationIssue.fact` is
+:attr:`~italian_payroll_engine.decision.models.CalculationIssue.fact` is
 always a field the caller can set.
 """
 
@@ -14,19 +14,19 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.separate.rules import separate_rate
-from ccnl_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
+from italian_payroll_engine.irpef.separate.rules import separate_rate
+from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.regime.models import (
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.regime.models import (
         EmployerActivity,
         EmploymentSector,
         PreferentialTaxRegime,
     )
-    from ccnl_engine.types import Bracket
+    from italian_payroll_engine.types import Bracket
 
 __all__ = [
     "RegimeFacts",
@@ -119,7 +119,7 @@ def missing_fact(
 
     Returns:
         The reason code and the public input field that supplies the fact
-        (:attr:`~ccnl_engine.decision.models.CalculationIssue.fact`),
+        (:attr:`~italian_payroll_engine.decision.models.CalculationIssue.fact`),
         or ``None`` when every required fact is known.
     """
     return next(iter(missing_facts(regime, facts)), None)

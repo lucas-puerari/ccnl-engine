@@ -13,8 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"

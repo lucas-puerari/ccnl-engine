@@ -201,7 +201,7 @@ jobs:
         run: uv sync --locked --python 3.12 --group dev
 
       - name: Import the public API
-        run: uv run --python 3.12 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+        run: uv run --python 3.12 python -c "import italian_payroll_engine, italian_payroll_engine.inputs, italian_payroll_engine.results, italian_payroll_engine.events"
 
       - name: Tests without coverage
         env:
@@ -241,12 +241,12 @@ jobs:
         run: uv sync --locked --python 3.13 --group dev
 
       - name: Import the public API
-        run: uv run --python 3.13 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+        run: uv run --python 3.13 python -c "import italian_payroll_engine, italian_payroll_engine.inputs, italian_payroll_engine.results, italian_payroll_engine.events"
 
       - name: Tests without coverage
         run: >-
           uv run --python 3.13 python scripts/quality/test_shard/run.py --shard 1/1
-          tests/integration/ccnl_engine/api tests/knowledge
+          tests/integration/italian_payroll_engine/api tests/knowledge
 
   docs-build:
     name: Docs build
@@ -327,13 +327,13 @@ jobs:
         run: python scripts/provenance/check.py --deadlines
 
       - name: Validate all reference cases
-        run: python scripts/provenance/check.py tests/knowledge/ccnl_engine/period/reference_case/*.json
+        run: python scripts/provenance/check.py tests/knowledge/italian_payroll_engine/period/reference_case/*.json
 
       - name: Reject new reference cases without source
         run: |
           ADDED=$(git diff --name-only --diff-filter=A HEAD~1 HEAD \
             -- tests/ 2>/dev/null \
-            | grep -E '^tests/knowledge/ccnl_engine/period/reference_case/[^/]+\.json$' || true)
+            | grep -E '^tests/knowledge/italian_payroll_engine/period/reference_case/[^/]+\.json$' || true)
           if [ -z "$ADDED" ]; then
             echo "No new reference cases added."
           else
@@ -346,7 +346,7 @@ jobs:
         run: |
           MODIFIED=$(git diff --name-only --diff-filter=M HEAD~1 HEAD \
             -- tests/ 2>/dev/null \
-            | grep -E '^tests/knowledge/ccnl_engine/period/reference_case/[^/]+\.json$' || true)
+            | grep -E '^tests/knowledge/italian_payroll_engine/period/reference_case/[^/]+\.json$' || true)
           if [ -z "$MODIFIED" ]; then
             echo "No reference cases modified."
             exit 0

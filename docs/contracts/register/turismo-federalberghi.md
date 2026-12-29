@@ -151,7 +151,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - Art. 152 c. 1 as replaced in 2024 (p. 42, scan read by OCR): the 50 amounts of the ten levels from July 2024 to November 2027 match the file.
     - Art. 160 (p. 45): tredicesima of one monthly pay at Christmas; art. 161 (p. 46): quattordicesima of the pay in force on 30 June, paid with the July pay, in twelfths of the twelve months before 1 July. Match with the fourteen payments of the file.
     - Art. 158 c. 4 of the 2010 text (pp. 140-141): six scatti, A 40,80 to 7 30,47. Match. Hourly divisor 172 for a 40-hour week. Match.
-    - Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios turismo-year and turismo-june): a 4th level impiegato hired on 1 January 2026 by an employer with 10 employees, across the tranche of May 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent.
+    - Hand oracle (tests/knowledge/italian_payroll_engine/period/sector, scenarios turismo-year and turismo-june): a 4th level impiegato hired on 1 January 2026 by an employer with 10 employees, across the tranche of May 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent.
     - apprenticeship_durations_unsourced stays open: no signed or CNEL copy of the accord of 17 April 2012 as amended in 2014 was found in this review.
 
 ??? note "Controllo 2026-10-19: claude-opus-5-5"
@@ -656,7 +656,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/turismo-federalberghi.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/turismo-federalberghi.json).
+Il file da cui nasce questa pagina: [`agreement/turismo-federalberghi.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/turismo-federalberghi.json).
 
 ## Esempio in Python
 

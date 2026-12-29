@@ -9,20 +9,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.flexibility.handlers import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.flexibility.handlers import (
     PROGRAMME_UNSTATED,
     _handle_flexibility_week,
 )
-from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 _EVENT = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(46))
 

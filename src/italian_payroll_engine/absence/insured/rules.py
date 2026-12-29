@@ -30,27 +30,32 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.maternity_base import (
+from italian_payroll_engine.absence.insured.maternity_base import (
     maternity_daily_base,
     maternity_offset,
 )
-from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
-from ccnl_engine.absence.insured.maternity_variable import top_up, variable_target
-from ccnl_engine.compensation.proration.rules import payable_days
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.piecework.average.policies import profit_between
+from italian_payroll_engine.absence.insured.maternity_holiday import holiday_top_up
+from italian_payroll_engine.absence.insured.maternity_variable import (
+    top_up,
+    variable_target,
+)
+from italian_payroll_engine.compensation.proration.rules import payable_days
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.piecework.average.policies import (
+    profit_between,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.absence.insured.inputs import MaternityVariablePay
-    from ccnl_engine.absence.insured.models import (
+    from italian_payroll_engine.absence.insured.inputs import MaternityVariablePay
+    from italian_payroll_engine.absence.insured.models import (
         MaternityRates,
         MaternityRules,
     )
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-    from ccnl_engine.sickness.term.rules import DailyQuota
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+    from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 __all__ = [
     "InsuredPay",

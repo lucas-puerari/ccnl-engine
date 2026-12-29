@@ -71,8 +71,8 @@
         "section": "Art. 32"
       },
       "discriminant": "four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for annual_leave_four_weeks; recheck source values."
@@ -176,11 +176,11 @@
         "section": "Part VII"
       },
       "discriminant": "First period two levels below, second one level below, third one level below with midpoint pay; AE2 special rule.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#apprenticeship",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_federlegno_midpoint.py::test_ae3_to_ae4_third_period_averages_all_tabular_components"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_federlegno_midpoint.py::test_ae3_to_ae4_third_period_averages_all_tabular_components"
       ],
       "remediation": "Test verifies midpoint for AE3 to AE4 only; independently validate each destination and period length."
     },
@@ -343,11 +343,11 @@
         "section": "Art. 57"
       },
       "discriminant": "Employer Arco 2.30% TFR base since Jan 2022, employee 1.30% unchanged.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
       ],
       "remediation": "In force until 31 December 2026: the row pension_fund_employer_2027_2_40pct is the one after it."
     },
@@ -435,8 +435,8 @@
         "section": "Art. 112"
       },
       "discriminant": "impiegati_hourly_174",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_impiegati_hourly_174; recheck source values."
@@ -465,8 +465,8 @@
         "section": "Art. 96"
       },
       "discriminant": "intermedi_hourly_174",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_intermedi_hourly_174; recheck source values."
@@ -495,11 +495,11 @@
         "section": "Trattamento economico"
       },
       "discriminant": "jan_2027_increase_39_as1",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_legno_2026_renewal.py::test_the_39_euro_of_january_2027[AS1-1767.95]"
+        "tests/mutation/italian_payroll_engine/compensation/test_legno_2026_renewal.py::test_the_39_euro_of_january_2027[AS1-1767.95]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -512,8 +512,8 @@
         "section": "Minimi dal 01-01-2025"
       },
       "discriminant": "january_2025_all_levels_payable_until_aug_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_january_2025_all_levels_payable_until_aug_2026; recheck source values."
@@ -527,8 +527,8 @@
         "section": "Art. 65"
       },
       "discriminant": "operai_hourly_174",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_operai_hourly_174; recheck source values."
@@ -557,8 +557,8 @@
         "section": "Trattamento economico"
       },
       "discriminant": "sep_2026_increase_95_as1",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_sep_2026_increase_95_as1; recheck source values."
@@ -572,8 +572,8 @@
         "section": "Minimi dal 01-09-2026"
       },
       "discriminant": "september_2026_all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for base_salary_september_2026_all_levels; recheck source values."
@@ -647,11 +647,11 @@
         "section": "Trattamento economico"
       },
       "discriminant": "december_2026_100_eur",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.una_tantum",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.una_tantum",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_legno_2026_renewal.py::test_the_una_tantum_of_december_2026[hired4-None-100.00]"
+        "tests/mutation/italian_payroll_engine/compensation/test_legno_2026_renewal.py::test_the_una_tantum_of_december_2026[hired4-None-100.00]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -1073,7 +1073,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-impiegato]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-impiegato]"
       ],
       "remediation": "Recheck art. 102 (at least the difference between the minimo tabellare plus contingenza of the two categories; passing after three months) at the next renewal; the passage is a new level the caller states"
     },
@@ -1090,7 +1090,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-intermedio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-intermedio]"
       ],
       "remediation": "Recheck art. 86 (at least the difference between the minimo tabellare plus contingenza of the two categories; passing after three months) at the next renewal; the passage is a new level the caller states"
     },
@@ -1107,7 +1107,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
       ],
       "remediation": "Recheck art. 68 (the pay of the higher category for the time of the duties) at the next renewal"
     },
@@ -1124,7 +1124,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
       ],
       "remediation": "Art. 68: the days of higher duties are paid at the higher level from the first day (the month paid by stretches); after 40 days the passage is definitive, a level change the caller states from that day, paid as the full month of the higher level the same test asserts. The engine does not count the 40 days: the caller records the promotion. Recheck at the next renewal"
     },
@@ -1227,11 +1227,11 @@
         "section": "Art. 43"
       },
       "discriminant": "obligatory_net_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[legno-arredamento-federlegno]"
+        "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[legno-arredamento-federlegno]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
@@ -1274,8 +1274,8 @@
         "section": "Art. 26"
       },
       "discriminant": "Noncumulative night shift 30% and holiday shift 40%; break substitute where impossible.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Check night and holiday shift 30/40 rates and their noncumulation in payroll tests."
@@ -1304,8 +1304,8 @@
         "section": "Art. 27, tabella"
       },
       "discriminant": "nonshift_35pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for night_work_nonshift_35pct_2026; recheck source values."
@@ -1349,8 +1349,8 @@
         "section": "Art. 27, tabella"
       },
       "discriminant": "daytime_30pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for overtime_daytime_30pct_2026; recheck source values."
@@ -1409,8 +1409,8 @@
         "section": "Art. 27, tabella"
       },
       "discriminant": "festive_night_70pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for overtime_festive_night_70pct_2026; recheck source values."
@@ -1439,8 +1439,8 @@
         "section": "Art. 27"
       },
       "discriminant": "Pre-2026 overtime day 28%, night 50%, holiday 50/60%, holiday night 60/70%; categories differ.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Compare all category-specific 2020 percentage rows and collect a test for each; OCR of crossed-out table is ambiguous."
@@ -1454,8 +1454,8 @@
         "section": "Art. 27"
       },
       "discriminant": "night_50pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for overtime_night_50pct; recheck source values."
@@ -1503,7 +1503,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[legno-arredamento-federlegno]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[legno-arredamento-federlegno]"
       ],
       "remediation": "Recheck: not festive for who rests on another day, so the rates of a weekday, 30% and at night 50%."
     },
@@ -1921,11 +1921,11 @@
         "section": "Art. 57"
       },
       "discriminant": "arco_1_30pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
       ],
       "remediation": "Recheck art. 57 at the next renewal."
     },
@@ -1938,11 +1938,11 @@
         "section": "Art. 57"
       },
       "discriminant": "employer_2026_2_30pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry"
       ],
       "remediation": "In force until 31 December 2026: the row pension_fund_employer_2027_2_40pct is the one after it."
     },
@@ -1955,11 +1955,11 @@
         "section": "Art. 57"
       },
       "discriminant": "employer_2027_2_40pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry_in_2027"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_arco_on_the_wood_industry_in_2027"
       ],
       "remediation": "In force until 31 December 2027: 2.60% from January 2028, in the bundle."
     },
@@ -2197,8 +2197,8 @@
         "section": "Parte VII"
       },
       "discriminant": "apprentice_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.apprentice_level_amount",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for seniority_apprentice_accrual; recheck source values."
@@ -2227,8 +2227,8 @@
         "section": "Art. 40"
       },
       "discriminant": "five_biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for seniority_five_biennial; recheck source values."
@@ -2242,8 +2242,8 @@
         "section": "Art. 40"
       },
       "discriminant": "level_table_2009",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for seniority_level_table_2009; recheck source values."
@@ -2257,8 +2257,8 @@
         "section": "Art. 40"
       },
       "discriminant": "levels_from_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for seniority_levels_from_2027; recheck source values."
@@ -2437,12 +2437,12 @@
         "section": "Art. 76"
       },
       "discriminant": "After insurer stops paying, employer pays 50% to end of 13-month window.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness_after_day180_50pct",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2485,7 +2485,7 @@
         "section": "Art. 76"
       },
       "discriminant": "First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%.",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness_carenza_conditional",
       "state": "unverified",
       "scenarios": [],
@@ -2560,12 +2560,12 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
       ],
       "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
@@ -2593,12 +2593,12 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_first_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]"
       ],
       "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
@@ -2611,14 +2611,14 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_full_six_then_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-33]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-34]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-183]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-33]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_pay_cumulated_over_30_months[day-34]"
       ],
       "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
@@ -2631,13 +2631,13 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_next_seven_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-184]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-395]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_impiegati_six_months_full_then_half[day-396]"
       ],
       "remediation": "Art. 111 (2026, PDF pp. 48-49): 183 days in full and 50% to the comporto of 395, both counted over the 910 days; quadri alike. Recheck at the next renewal."
     },
@@ -2650,13 +2650,13 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_13_in_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
       ],
       "remediation": "Art. 95 (2026) gives the intermedi the operai treatment; the engine has no intermedio category, so an intermedio (category unstated or operaio) takes the default rules, the operai ones. Recheck at the next renewal."
     },
@@ -2669,13 +2669,13 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
       ],
       "remediation": "Art. 95 (2026) gives the intermedi the operai treatment; the engine has no intermedio category, so an intermedio (category unstated or operaio) takes the default rules, the operai ones. Recheck at the next renewal."
     },
@@ -2718,7 +2718,7 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_first_3_days_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2733,13 +2733,13 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_13_months_in_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2752,13 +2752,13 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_395_in_910",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_past_the_comporto_on_day_396",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-95]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_comporto_over_two_illnesses[day-96]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2771,11 +2771,11 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_4_180_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2788,11 +2788,11 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_4_to_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-180]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2805,12 +2805,12 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_after_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_arredamento_sickness_text.py::test_operai_full_to_day_180_then_half[day-395]"
       ],
       "remediation": "Art. 76 B-C (2026, PDF pp. 43-44): 100% to day 180 of the illness, 50% from day 181 to the comporto of 395 days in 910. Recheck at the next renewal."
     },
@@ -2823,7 +2823,7 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2838,7 +2838,7 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2898,8 +2898,8 @@
         "section": "Art. 27, tabella"
       },
       "discriminant": "festive_50pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for sunday_holiday_festive_50pct_2026; recheck source values."
@@ -2928,11 +2928,11 @@
         "section": "Art. 23"
       },
       "discriminant": "sunday_coincidence_26th",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sunday_holidays.divisor",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sunday_holidays.divisor",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_legno.py::test_a_holiday_on_the_sunday_pays_a_twenty_sixth[11-2026-11-01]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_legno.py::test_a_holiday_on_the_sunday_pays_a_twenty_sixth[11-2026-11-01]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -2964,7 +2964,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[legno-arredamento-federlegno]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[legno-arredamento-federlegno]"
       ],
       "remediation": "Recheck: no premium on the ordinary hours."
     },
@@ -3022,11 +3022,11 @@
         "section": "Art. 116"
       },
       "discriminant": "impiegati_seniority_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AD1-None-61-length9]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AD1-None-61-length9]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -3039,11 +3039,11 @@
         "section": "Art. 99"
       },
       "discriminant": "intermedi_seniority_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AC2-None-25-length7]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AC2-None-25-length7]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -3071,11 +3071,11 @@
         "section": "Art. 82"
       },
       "discriminant": "operai_7_14_21_calendar_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AE1-operaio-14-length0]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AE1-operaio-14-length0]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -3193,8 +3193,8 @@
         "section": "Art. 36"
       },
       "discriminant": "accrual_15_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for thirteenth_month_accrual_15_days; recheck source values."
@@ -3223,8 +3223,8 @@
         "section": "Art. 36"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for thirteenth_month_ordinary; recheck source values."
@@ -3343,8 +3343,8 @@
         "section": "Art. YYY"
       },
       "discriminant": "all_categories_30_20_pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for travel_allowance_all_categories_30_20_pct; recheck source values."
@@ -3872,7 +3872,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-impiegato]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-impiegato]"
       ],
       "remediation": "Recheck art. 17 (the pay of the duties done); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -3945,8 +3945,8 @@
         "section": "Art. 75"
       },
       "discriminant": "100pct_12months_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for workplace_injury_100pct_12months_2026; recheck source values."
@@ -3960,8 +3960,8 @@
         "section": "Art. 75"
       },
       "discriminant": "advance_inail_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury.advanced",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury.advanced",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for workplace_injury_advance_inail_2026; recheck source values."
@@ -4065,8 +4065,8 @@
         "section": "Art. 75"
       },
       "discriminant": "operai_100pct_12months",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific pytest node for workplace_injury_operai_100pct_12months; recheck source values."

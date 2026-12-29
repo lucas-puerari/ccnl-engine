@@ -10,27 +10,29 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     PayrollEngine,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     PeriodState,
     Permanent,
     WorkerCategory,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER
-from tests.mutation.ccnl_engine.territorial.builders import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+from tests.mutation.italian_payroll_engine.territorial.builders import (
     FAMILY,
     element,
     its,
@@ -39,10 +41,10 @@ from tests.mutation.ccnl_engine.territorial.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.territorial.models import TerritorialTable
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.territorial.models import TerritorialTable
 
 _TABLE = table(
     its(),

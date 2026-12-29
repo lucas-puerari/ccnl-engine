@@ -9,35 +9,35 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd, TaxYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd, TaxYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
     EmployeeWithholdingItem,
     EmployerContributionItem,
     TfrAccrualItem,
 )
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.unit.ccnl_engine.builders import EMPLOYER_50
+from italian_payroll_engine.run.types import PeriodId
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.calendar.payment.models import PaymentId
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

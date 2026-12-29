@@ -29,9 +29,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import AbsenceEvent, InpsSicknessBase, MaternityLeaveEvent
-from ccnl_engine.inputs import Weekday, WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import amount, run
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    InpsSicknessBase,
+    MaternityLeaveEvent,
+)
+from italian_payroll_engine.inputs import Weekday, WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 pytestmark = pytest.mark.census("turismo-confesercenti")
 

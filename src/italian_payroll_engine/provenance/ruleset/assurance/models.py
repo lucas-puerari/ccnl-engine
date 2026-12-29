@@ -16,7 +16,7 @@ output of another payroll program.  The tier says who read the values.
 A CCNL ruleset also carries the date its next review is due.  The tier is a
 property of the file; whether the review is overdue depends on the day a
 run pays, so :meth:`RulesetAssurance.review_overdue` takes that day and the
-assessment of the run applies it (see :mod:`~ccnl_engine.assurance.rules`).
+assessment of the run applies it (see :mod:`~italian_payroll_engine.assurance.rules`).
 """
 
 from __future__ import annotations
@@ -25,7 +25,10 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity, RulesetReadiness
+from italian_payroll_engine.provenance.ruleset.models import (
+    RulesetIdentity,
+    RulesetReadiness,
+)
 
 if TYPE_CHECKING:
     import datetime as dt

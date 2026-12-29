@@ -13,11 +13,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.pay.share.rules import share_integration
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.pay.share.rules import share_integration
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _HOLIDAY = date(2026, 11, 4)
 _DAY = Decimal("65.10")

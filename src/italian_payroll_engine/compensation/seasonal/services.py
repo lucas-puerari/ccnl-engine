@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.seasonal.rules import (
+from italian_payroll_engine.compensation.seasonal.rules import (
     seasonal_business,
     seasonal_engagement,
 )
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["SEASONAL_RATE_FACT", "SEASONAL_RATE_UNKNOWN", "seasonal_rate_issue"]
 

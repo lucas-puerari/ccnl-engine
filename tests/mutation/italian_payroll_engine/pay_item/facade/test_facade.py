@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     BaseSalaryEarning,
     BonusEarning,

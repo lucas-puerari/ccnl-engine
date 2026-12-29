@@ -25,7 +25,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,9 +34,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -44,10 +44,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pay_item.facade import OvertimeEarning
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.pay_item.facade import OvertimeEarning
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _CCNL = load_ccnl("commercio-confcommercio")
 _MONDAY, _SUNDAY = date(2026, 3, 9), date(2026, 3, 8)

@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 117 (CNEL H011, Commercio e terziario), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-24",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The base 1257.46, the contingenza 524.22 and the terzo elemento 2.07 come from its own table. Typed by hand: the EST alternative element 16.00 (art. 104) and the EBT alternative element 5.35 (art. 23, 0.30% of 1781.68), and the 135.00 of the renewal taxed at 5%. So the gross and the employer cost that holds it are not counted.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from italian-payroll-engine. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The base 1257.46, the contingenza 524.22 and the terzo elemento 2.07 come from its own table. Typed by hand: the EST alternative element 16.00 (art. 104) and the EBT alternative element 5.35 (art. 23, 0.30% of 1781.68), and the 135.00 of the renewal taxed at 5%. So the gross and the employer cost that holds it are not counted.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

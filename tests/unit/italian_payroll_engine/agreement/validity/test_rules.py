@@ -10,14 +10,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     SeriesGapError,
     TimeSeries,
     ValidityPeriod,
     rule_scope,
 )
-from ccnl_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import MissingRuleError
 
 # ---------------------------------------------------------------------------
 # Helpers

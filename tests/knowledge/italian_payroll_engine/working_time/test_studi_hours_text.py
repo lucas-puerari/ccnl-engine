@@ -25,17 +25,20 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     FlexibilityWeekEvent,
     OvertimeEvent,
     OvertimeKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import IndividualElement, WeeklyHours
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.inputs import IndividualElement, WeeklyHours
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

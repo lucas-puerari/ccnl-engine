@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["SicknessHistory", "relapse_chain", "unbroken_since"]
 

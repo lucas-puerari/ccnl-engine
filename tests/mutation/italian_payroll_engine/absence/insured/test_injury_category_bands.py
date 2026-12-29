@@ -7,14 +7,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
     InjuryRules,
     InjurySeniorityBands,
     seniority_band,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _WORKERS = frozenset({WorkerCategory.OPERAIO})
 _CLERKS = frozenset({WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO})

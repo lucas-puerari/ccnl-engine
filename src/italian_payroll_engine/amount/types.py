@@ -6,49 +6,59 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.fund.contractual.models import ContractualRun
-from ccnl_engine.irpef.position.models import FiscalPosition
-from ccnl_engine.irpef.prior.rules import PriorTotals
-from ccnl_engine.irpef.rules import DAYS_IN_YEAR
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.surtax.rules import RunSurtax
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.contribution.additional_ivs.rules import (
+    AdditionalIvsPosition,
+)
+from italian_payroll_engine.fund.contractual.models import ContractualRun
+from italian_payroll_engine.irpef.position.models import FiscalPosition
+from italian_payroll_engine.irpef.prior.rules import PriorTotals
+from italian_payroll_engine.irpef.rules import DAYS_IN_YEAR
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.surtax.rules import RunSurtax
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.cash.models import TaxCashState
-    from ccnl_engine.contribution.exemption.social import SocialRelief
-    from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
-    from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
-    from ccnl_engine.contribution.tfr.services import TfrAccrual
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.balance.cash.models import TaxCashState
+    from italian_payroll_engine.contribution.exemption.social import SocialRelief
+    from italian_payroll_engine.contribution.occupational_fund.models import (
+        OccupationalFund,
+    )
+    from italian_payroll_engine.contribution.special_fund.models import (
+        SpecialPensionFund,
+    )
+    from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.fact.inputs import PublicEndOfService
-    from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.fund.assistance.rules import (
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+    from italian_payroll_engine.employment.inputs import (
+        Apprentice,
+        FixedTerm,
+        Permanent,
+    )
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.fund.assistance.rules import (
         AssistanceContribution,
         AssistanceTerms,
     )
-    from ccnl_engine.fund.solidarity.models import SolidarityFund
-    from ccnl_engine.pension_fund.rules import (
+    from italian_payroll_engine.fund.solidarity.models import SolidarityFund
+    from italian_payroll_engine.pension_fund.rules import (
         PensionContribution,
         PensionFundTerms,
     )
-    from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.surtax.obligation.models import SurtaxObligation
-    from ccnl_engine.tax_credit.foreign.inputs import ForeignTaxPaid
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-    from ccnl_engine.tax_credit.ulteriore_detrazione.rules import (
+    from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.surtax.obligation.models import SurtaxObligation
+    from italian_payroll_engine.tax_credit.foreign.inputs import ForeignTaxPaid
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
         UlterioreSettlement,
     )
-    from ccnl_engine.variable_pay.models import PdRRules
-    from ccnl_engine.withholding.schedule.models import WithholdingPosition
+    from italian_payroll_engine.variable_pay.models import PdRRules
+    from italian_payroll_engine.withholding.schedule.models import WithholdingPosition
 
 
 @dataclass(frozen=True)
@@ -108,7 +118,7 @@ class _AmountsInput:
     whether the run is the last of the employment, which defers nothing and
     settles every running plan, or an adjustment run.
     ``withholding_agent`` is false for an employer that withholds no tax
-    (see :mod:`~ccnl_engine.withholding.agent.rules`).
+    (see :mod:`~italian_payroll_engine.withholding.agent.rules`).
     ``pension`` holds the rates of the pension fund the worker is enrolled
     in, ``None`` when not enrolled; ``contractual_fund`` the contribution
     the CCNL owes a fund for every worker.  ``conguaglio`` is true on the run that
@@ -129,10 +139,10 @@ class _AmountsInput:
     none.  ``in_kind`` is the value of the benefits the
     pay chain provides in kind, which enters the TFR base only.
     ``inps_minimum`` is the minimum INPS base of
-    the run (:mod:`~ccnl_engine.contribution.minimum_base.rules`), ``None``
+    the run (:mod:`~italian_payroll_engine.contribution.minimum_base.rules`), ``None``
     when none is determined.  ``solidarity_fixed`` is the fixed employer
     amount of the solidarity fund the run owes for the worker
-    (:func:`~ccnl_engine.fund.solidarity.coverage.permanent_amount`).
+    (:func:`~italian_payroll_engine.fund.solidarity.coverage.permanent_amount`).
     """
 
     monthly_gross: Decimal

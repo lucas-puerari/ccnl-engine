@@ -5,16 +5,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.results import BlockerCode
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.results import BlockerCode
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 def _run(

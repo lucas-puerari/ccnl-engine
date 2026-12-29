@@ -19,15 +19,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import LeaveBucket, OvertimeEvent
-from ccnl_engine.inputs import LeaveBalance
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.multiservizi_cases import ANIP, COOP, OPERAIO
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import LeaveBucket, OvertimeEvent
+from italian_payroll_engine.inputs import LeaveBalance
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
+    ANIP,
+    COOP,
+    OPERAIO,
+)
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

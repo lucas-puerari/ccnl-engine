@@ -1,4 +1,4 @@
-"""Shared primitive types and validation helpers used across ccnl_engine."""
+"""Shared primitive types and validation helpers used across italian_payroll_engine."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Annotated, Any
 
 from pydantic import Field
 
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.errors import DataIntegrityError
 
 #: Percentage rate bounded to [0, 1] — IRPEF, surtax, somma esente, etc.
 PercentageRate = Annotated[Decimal, Field(ge=Decimal(0), le=Decimal(1))]

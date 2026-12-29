@@ -15,15 +15,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final, Literal
 
-from ccnl_engine.comparison.totals.models import TOTALS
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_decimal, require_str
+from italian_payroll_engine.comparison.totals.models import TOTALS
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal, require_str
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["ProviderItem", "UnreconciledItem", "unreconciled_items"]
 

@@ -6,12 +6,12 @@ from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.year.competence.run.accrual.rules import plan_unpaid_days
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import EmploymentChange, WeeklyHours
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.year.competence.run.accrual.rules import plan_unpaid_days
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     year,

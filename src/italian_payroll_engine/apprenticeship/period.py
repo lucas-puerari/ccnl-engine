@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
+from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeError
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.models import ApprenticeshipTrack
-    from ccnl_engine.compensation.element.types import MonthPeriod
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
+    from italian_payroll_engine.compensation.element.types import MonthPeriod
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 __all__ = ["_find_period_index", "period_index"]
 

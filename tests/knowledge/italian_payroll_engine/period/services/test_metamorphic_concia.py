@@ -5,7 +5,7 @@ either: an unknown fact must not behave like a known zero, a 100 EUR bonus
 moves only the axes a bonus touches, the order of independent events and
 the split of a year at an exported state change nothing, and the public
 totals are the sums of the postings.  The scenario is the one of
-:mod:`tests.knowledge.ccnl_engine.period.oracles`.
+:mod:`tests.knowledge.italian_payroll_engine.period.oracles`.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -29,15 +29,15 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import BonusEvent, OvertimeEvent, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent, WorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     OpeningBalances,
     PeriodState,
     Permanent,
     PriorYearTaxFacts,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
 

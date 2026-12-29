@@ -21,15 +21,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import NoPensionFund, Permanent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import NoPensionFund, Permanent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 
 @pytest.mark.census("commercio-confcommercio")

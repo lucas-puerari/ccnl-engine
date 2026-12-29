@@ -5,15 +5,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
-from ccnl_engine.sickness.integration.models import SicknessRulesChange
-from ccnl_engine.sickness.variant.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
+from italian_payroll_engine.sickness.integration.models import SicknessRulesChange
+from italian_payroll_engine.sickness.variant.rules import (
     with_sickness_in_force,
     with_sickness_variant,
 )

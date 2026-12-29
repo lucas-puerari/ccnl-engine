@@ -28,18 +28,18 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.pay.insurer.rules import inps_share
-from ccnl_engine.sickness.pay.month.rules import month_quota
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.pay.insurer.rules import inps_share
+from italian_payroll_engine.sickness.pay.month.rules import month_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["within_wage_guarantee"]
 

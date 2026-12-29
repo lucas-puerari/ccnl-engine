@@ -13,22 +13,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.events import WorkInjuryEvent
-from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.events import WorkInjuryEvent
+from tests.knowledge.italian_payroll_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _month(

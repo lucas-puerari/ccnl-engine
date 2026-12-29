@@ -5,35 +5,35 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.sickness.cumulation.handlers import (
+from italian_payroll_engine.sickness.cumulation.handlers import (
     cumulation_inputs,
     cumulation_issues,
     year_issues,
 )
-from ccnl_engine.sickness.cumulation.year.contract_length.rules import (
+from italian_payroll_engine.sickness.cumulation.year.contract_length.rules import (
     contract_length_issues,
 )
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.history import relapse_chain
-from ccnl_engine.sickness.issue import daily_share as share
-from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.issue.continuous.rules import continuous_issues
-from ccnl_engine.sickness.issue.restart.rules import restart_issues
-from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
-from ccnl_engine.sickness.notice.rules import notice_issues
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.issue import daily_share as share
+from italian_payroll_engine.sickness.issue.condition import condition_issues
+from italian_payroll_engine.sickness.issue.continuous.rules import continuous_issues
+from italian_payroll_engine.sickness.issue.restart.rules import restart_issues
+from italian_payroll_engine.sickness.issue.rules import fixed_term_fact, payer_issues
+from italian_payroll_engine.sickness.notice.rules import notice_issues
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "BEYOND_COMPORTO",

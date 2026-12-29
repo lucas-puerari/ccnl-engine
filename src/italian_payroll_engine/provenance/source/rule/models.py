@@ -14,10 +14,10 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from ccnl_engine.provenance.source.extraction.models import (
+from italian_payroll_engine.provenance.source.extraction.models import (
     ExtractionTrace,  # noqa: TC001
 )
-from ccnl_engine.provenance.source.models import SourceLocation  # noqa: TC001
+from italian_payroll_engine.provenance.source.models import SourceLocation  # noqa: TC001
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

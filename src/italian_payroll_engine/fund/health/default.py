@@ -17,22 +17,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.health.association.rules import association_notice
-from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
-from ccnl_engine.fund.health.first_year.rules import first_year_notice
-from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
-from ccnl_engine.fund.health.probation.rules import arrears_notice
-from ccnl_engine.fund.health.solidarity.rules import solidarity_notice
+from italian_payroll_engine.fund.health.association.rules import association_notice
+from italian_payroll_engine.fund.health.enrolment.rules import first_enrolment_notice
+from italian_payroll_engine.fund.health.first_year.rules import first_year_notice
+from italian_payroll_engine.fund.health.fixed_term.rules import idle_year_notice
+from italian_payroll_engine.fund.health.probation.rules import arrears_notice
+from italian_payroll_engine.fund.health.solidarity.rules import solidarity_notice
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.pay_item.models import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.pay_item.models import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "BY_DEFAULT",
@@ -153,12 +153,12 @@ def fund_notices(
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
         :func:`idle_notice`, :func:`province_notice`,
-        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`,
-        :func:`~ccnl_engine.fund.health.first_year.rules.first_year_notice`,
-        :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
-        :func:`~ccnl_engine.fund.health.probation.rules.arrears_notice` and
-        :func:`~ccnl_engine.fund.health.solidarity.rules.solidarity_notice`,
-        :func:`~ccnl_engine.fund.health.association.rules.association_notice`,
+        :func:`~italian_payroll_engine.fund.health.enrolment.rules.first_enrolment_notice`,
+        :func:`~italian_payroll_engine.fund.health.first_year.rules.first_year_notice`,
+        :func:`~italian_payroll_engine.fund.health.fixed_term.rules.idle_year_notice`,
+        :func:`~italian_payroll_engine.fund.health.probation.rules.arrears_notice` and
+        :func:`~italian_payroll_engine.fund.health.solidarity.rules.solidarity_notice`,
+        :func:`~italian_payroll_engine.fund.health.association.rules.association_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
         and the level and are charged in the month included.
     """

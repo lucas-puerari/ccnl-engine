@@ -4,7 +4,7 @@ D.L. 244/1995 art. 29 c. 2 (L. 341/1995): each year a decree sets the cut
 of the INPS contributions "diverse da quelle di pertinenza del Fondo
 pensioni lavoratori dipendenti" of the operai on 40 weekly hours.  Whether
 the INPS admitted the firm (form Rid-Edil, code 7N) is known to the employer
-only: :attr:`~ccnl_engine.employer.inputs.EmployerProfile.building_reduction`
+only: :attr:`~italian_payroll_engine.employer.inputs.EmployerProfile.building_reduction`
 states it.
 """
 
@@ -12,8 +12,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate, PercentageRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate, PercentageRate
 
 __all__ = ["BuildingReduction"]
 

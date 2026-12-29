@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -31,33 +31,33 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.apprenticeship.dual.models import DualPeriod, DualTrack
-from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.apprenticeship.dual.models import DualPeriod, DualTrack
+from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
     OutOfScopeError,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.interchange.request.serializers import (
+from italian_payroll_engine.interchange.request.serializers import (
     request_from_json,
     request_to_json,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 _CCNL = load_ccnl("alimentari-federalimentare")
 _JUNE = date(2026, 6, 1)
@@ -220,7 +220,8 @@ def test_a_track_naming_an_unknown_level_is_rejected() -> None:
     """The CCNL checks the levels of its dual tracks."""
     raw = json.loads(
         (
-            files("ccnl_engine") / "knowledge/agreement/alimentari-federalimentare.json"
+            files("italian_payroll_engine")
+            / "knowledge/agreement/alimentari-federalimentare.json"
         ).read_text(encoding="utf-8")
     )
     raw["dual_apprenticeship"][0]["reference_level"] = "9Z"

@@ -13,14 +13,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.hourly import hourly_paid
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.hourly import hourly_paid
+from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )

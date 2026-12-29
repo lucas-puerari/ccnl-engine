@@ -24,19 +24,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     PensionFundEnrolment,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

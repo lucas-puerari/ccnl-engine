@@ -15,9 +15,9 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 __all__ = ["ReliefExclusion"]
 

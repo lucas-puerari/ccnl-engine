@@ -16,15 +16,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.cohort.rules import cohort_issue, with_cohorts
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.agreement.cohort.rules import cohort_issue, with_cohorts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

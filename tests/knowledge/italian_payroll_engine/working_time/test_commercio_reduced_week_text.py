@@ -27,14 +27,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.events import AbsenceEvent, NightShiftEvent, OvertimeEvent
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.events import AbsenceEvent, NightShiftEvent, OvertimeEvent
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

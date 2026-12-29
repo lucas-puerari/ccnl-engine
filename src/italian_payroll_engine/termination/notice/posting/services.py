@@ -5,19 +5,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.models import NoticeIndemnityItem
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.models import NoticeIndemnityItem
+from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.termination.notice.selection import NOTICE
+from italian_payroll_engine.termination.notice.selection import NOTICE
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["Inputs", "decided", "post"]
 

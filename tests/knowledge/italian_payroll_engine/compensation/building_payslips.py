@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -15,7 +15,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
@@ -30,15 +30,19 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.compensation.individual.inputs import IndividualElement
-    from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
-    from ccnl_engine.contribution.exemption.inputs import ContributionExemption
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.inputs import PersonalWithholding
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+    from italian_payroll_engine.compensation.second_level.inputs import (
+        SecondLevelElement,
+    )
+    from italian_payroll_engine.contribution.exemption.inputs import (
+        ContributionExemption,
+    )
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.inputs import PersonalWithholding
 
 __all__ = ["building_payslip"]
 

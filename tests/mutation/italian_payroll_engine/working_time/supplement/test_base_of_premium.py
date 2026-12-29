@@ -11,10 +11,10 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import HolidayWorkEvent
-from ccnl_engine.inputs import IndividualElement
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import HolidayWorkEvent
+from italian_payroll_engine.inputs import IndividualElement
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 
 def test_the_hours_are_paid_whole_and_the_premium_on_its_base() -> None:

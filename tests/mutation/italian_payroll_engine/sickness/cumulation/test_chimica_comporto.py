@@ -18,17 +18,17 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.sickness.cumulation.events import continuous_events
-from ccnl_engine.sickness.cumulation.extended import disability_unknown
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.cumulation.events import continuous_events
+from italian_payroll_engine.sickness.cumulation.extended import disability_unknown
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _START = date(2026, 1, 1)
 _PERMANENT = SicknessWorker()

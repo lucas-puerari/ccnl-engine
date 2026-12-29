@@ -9,23 +9,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.causes import NaspiCase
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.handlers import _cause, _not_owed
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.handlers import _cause, _not_owed
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 _HIRED = date(2016, 1, 1)
 _LAST = date(2026, 3, 10)

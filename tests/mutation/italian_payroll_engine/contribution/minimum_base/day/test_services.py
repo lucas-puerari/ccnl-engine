@@ -7,16 +7,21 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE, AbsentTime
-from ccnl_engine.contribution.minimum_base.day.services import run_absent_time
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
-from ccnl_engine.events import AbsenceEvent, SickLeaveEvent
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.contribution.minimum_base.day.models import (
+    NO_ABSENCE,
+    AbsentTime,
+)
+from italian_payroll_engine.contribution.minimum_base.day.services import (
+    run_absent_time,
+)
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.events import AbsenceEvent, SickLeaveEvent
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 _D = Decimal
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))

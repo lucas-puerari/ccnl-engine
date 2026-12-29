@@ -13,8 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.inputs import (
     DamageClaim,
     DamagedThing,
     NoPensionFund,
@@ -22,9 +22,9 @@ from ccnl_engine.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

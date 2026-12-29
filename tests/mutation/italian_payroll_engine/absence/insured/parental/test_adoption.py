@@ -24,20 +24,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.parental.hourly.inputs import (
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.hourly.rules import allocate_hours
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.parental.hourly.rules import allocate_hours
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.parental.rules import allocate
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import InpsSicknessBase
-from tests.mutation.ccnl_engine.absence.insured.parental.test_handlers import (
+from italian_payroll_engine.absence.insured.parental.rules import allocate
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import InpsSicknessBase
+from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
     _amounts,
     _run,
 )

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 

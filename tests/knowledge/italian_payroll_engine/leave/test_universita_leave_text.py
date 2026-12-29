@@ -12,8 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -23,9 +29,9 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("universita-aran")
 

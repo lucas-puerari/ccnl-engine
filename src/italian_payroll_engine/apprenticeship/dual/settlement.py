@@ -11,17 +11,17 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
 )
-from ccnl_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ccnl_engine.employment.inputs import FixedTerm, Permanent
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 
 __all__ = ["ratei_apprentice"]
 

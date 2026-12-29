@@ -5,11 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.holiday_bonus.services import HolidayBonusSettlement
+from italian_payroll_engine.compensation.holiday_bonus.services import (
+    HolidayBonusSettlement,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.event.total.handlers import _EventTotals
 
 __all__ = ["OverrunSurcharge"]
 

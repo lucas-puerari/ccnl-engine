@@ -16,20 +16,22 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
-from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-from ccnl_engine.absence.insured.parental.top_up import sixth_month_days
-from ccnl_engine.absence.insured.rules import MonthPay, maternity_pay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.maternity.rules import top_up_of_category
+from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.absence.insured.parental.top_up import sixth_month_days
+from italian_payroll_engine.absence.insured.rules import MonthPay, maternity_pay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+    from italian_payroll_engine.absence.insured.parental.inputs import (
+        ParentalLeaveEvent,
+    )
 
 _MONTHS = {"next_integration_rate": Decimal("0.5"), "next_integration_months": 1}
 _DAYS = {"next_integration_rate": Decimal("0.5"), "next_integration_days": 30}

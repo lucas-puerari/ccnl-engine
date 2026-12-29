@@ -14,7 +14,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,22 +23,22 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import DisabilityPermitEvent, LeaveHours, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import DisabilityPermitEvent, LeaveHours, WorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pay_item.facade import AbsenceDeduction, MaternityItem
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.pay_item.facade import AbsenceDeduction, MaternityItem
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 

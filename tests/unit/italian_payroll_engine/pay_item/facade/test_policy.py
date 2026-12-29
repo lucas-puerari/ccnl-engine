@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.pay_item.selection.policies import (
+from italian_payroll_engine.pay_item.selection.policies import (
     PayItemPolicy,
     PolicyDecision,
 )
-from ccnl_engine.pay_item.treatment.types import (
+from italian_payroll_engine.pay_item.treatment.types import (
     ContributionTreatment,
     CostTreatment,
     TaxTreatment,

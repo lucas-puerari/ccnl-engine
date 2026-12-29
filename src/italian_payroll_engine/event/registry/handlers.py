@@ -9,46 +9,60 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from ccnl_engine.absence.insured.extraordinary.handlers import (
+from italian_payroll_engine.absence.insured.extraordinary.handlers import (
     _handle_extraordinary_leave,
 )
-from ccnl_engine.absence.insured.handlers import (
+from italian_payroll_engine.absence.insured.handlers import (
     _handle_maternity_leave,
     _handle_work_injury,
 )
-from ccnl_engine.absence.insured.parental.handlers import _handle_parental_leave
-from ccnl_engine.absence.insured.parental.hourly.handlers import (
+from italian_payroll_engine.absence.insured.parental.handlers import (
+    _handle_parental_leave,
+)
+from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     _handle_hourly_parental,
 )
-from ccnl_engine.absence.insured.paternity.handlers import _handle_paternity_leave
-from ccnl_engine.absence.insured.permit.handlers import _handle_disability_permit
-from ccnl_engine.absence.insured.public.child.handlers import handle_public_absence
-from ccnl_engine.absence.insured.public.extraordinary.handlers import (
+from italian_payroll_engine.absence.insured.paternity.handlers import (
+    _handle_paternity_leave,
+)
+from italian_payroll_engine.absence.insured.permit.handlers import (
+    _handle_disability_permit,
+)
+from italian_payroll_engine.absence.insured.public.child.handlers import (
+    handle_public_absence,
+)
+from italian_payroll_engine.absence.insured.public.extraordinary.handlers import (
     handle_public_extraordinary,
 )
-from ccnl_engine.absence.insured.public.handlers import (
+from italian_payroll_engine.absence.insured.public.handlers import (
     by_payer,
     handle_public_permit,
     handle_public_span,
     handle_public_violence,
 )
-from ccnl_engine.absence.insured.public.parental.handlers import (
+from italian_payroll_engine.absence.insured.public.parental.handlers import (
     handle_public_parental,
     handle_public_parental_hours,
 )
-from ccnl_engine.absence.insured.public.rest.handlers import handle_public_rest
-from ccnl_engine.absence.insured.recall.handlers import _handle_military_recall
-from ccnl_engine.absence.insured.rest.handlers import _handle_nursing_rest
-from ccnl_engine.absence.insured.violence.handlers import (
+from italian_payroll_engine.absence.insured.public.rest.handlers import (
+    handle_public_rest,
+)
+from italian_payroll_engine.absence.insured.recall.handlers import (
+    _handle_military_recall,
+)
+from italian_payroll_engine.absence.insured.rest.handlers import _handle_nursing_rest
+from italian_payroll_engine.absence.insured.violence.handlers import (
     _handle_gender_violence_leave,
 )
-from ccnl_engine.absence.insured.weather.handlers import _handle_weather_stop
-from ccnl_engine.compensation.board.handlers import _handle_board_lodging
-from ccnl_engine.compensation.board.price.handlers import _handle_board_taken
-from ccnl_engine.compensation.hardship.handlers import _handle_hardship_work
-from ccnl_engine.compensation.meal.handlers import _handle_meal_indennity
-from ccnl_engine.compensation.polling_duty.handlers import _handle_polling_duty
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.insured.weather.handlers import _handle_weather_stop
+from italian_payroll_engine.compensation.board.handlers import _handle_board_lodging
+from italian_payroll_engine.compensation.board.price.handlers import _handle_board_taken
+from italian_payroll_engine.compensation.hardship.handlers import _handle_hardship_work
+from italian_payroll_engine.compensation.meal.handlers import _handle_meal_indennity
+from italian_payroll_engine.compensation.polling_duty.handlers import (
+    _handle_polling_duty,
+)
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     AbsentTeammateEvent,
     ArrearsEvent,
@@ -95,40 +109,49 @@ from ccnl_engine.event.facade import (
     WelfareEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
-from ccnl_engine.extra_month.monthly.handlers import _handle_monthly_ratei
-from ccnl_engine.leave.flexibility.handlers import _handle_flexibility_week
-from ccnl_engine.leave.handlers import _handle_leave_taken
-from ccnl_engine.leave.study.handlers import _handle_study_permit
-from ccnl_engine.personal_withholding.fine.handlers import _handle_disciplinary_fine
-from ccnl_engine.sickness.handlers import (
+from italian_payroll_engine.extra_month.monthly.handlers import _handle_monthly_ratei
+from italian_payroll_engine.leave.flexibility.handlers import _handle_flexibility_week
+from italian_payroll_engine.leave.handlers import _handle_leave_taken
+from italian_payroll_engine.leave.study.handlers import _handle_study_permit
+from italian_payroll_engine.personal_withholding.fine.handlers import (
+    _handle_disciplinary_fine,
+)
+from italian_payroll_engine.sickness.handlers import (
     _handle_sickness_episode,
 )
-from ccnl_engine.termination.handlers import (
+from italian_payroll_engine.termination.handlers import (
     _handle_bilateral_fund,
     _handle_termination_tfr,
     _handle_tfr_advance,
 )
-from ccnl_engine.termination.notice.handlers import _handle_notice_indemnity
-from ccnl_engine.variable_pay.arrears.handlers import _handle_arrears
-from ccnl_engine.variable_pay.benefit.handlers import (
+from italian_payroll_engine.termination.notice.handlers import _handle_notice_indemnity
+from italian_payroll_engine.variable_pay.arrears.handlers import _handle_arrears
+from italian_payroll_engine.variable_pay.benefit.handlers import (
     _handle_fringe,
     _handle_welfare,
 )
-from ccnl_engine.variable_pay.crew.handlers import _handle_absent_teammate
-from ccnl_engine.variable_pay.piecework.handlers import _handle_piecework
-from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
-from ccnl_engine.working_time.availability.handlers import _handle_availability
-from ccnl_engine.working_time.call_back.handlers import _handle_call_back
-from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
-from ccnl_engine.working_time.presence.handlers import _handle_presence_work
-from ccnl_engine.working_time.separate.handlers import _handle_separate_work
-from ccnl_engine.working_time.standby.handlers import _handle_standby
-from ccnl_engine.working_time.supplement.overtime.handlers import _handle_overtime
-from ccnl_engine.working_time.training.handlers import _handle_training_hours
+from italian_payroll_engine.variable_pay.crew.handlers import _handle_absent_teammate
+from italian_payroll_engine.variable_pay.piecework.handlers import _handle_piecework
+from italian_payroll_engine.variable_pay.travel.handlers import _handle_travel_allowance
+from italian_payroll_engine.working_time.availability.handlers import (
+    _handle_availability,
+)
+from italian_payroll_engine.working_time.call_back.handlers import _handle_call_back
+from italian_payroll_engine.working_time.handlers import (
+    _handle_absence,
+    _handle_standard,
+)
+from italian_payroll_engine.working_time.presence.handlers import _handle_presence_work
+from italian_payroll_engine.working_time.separate.handlers import _handle_separate_work
+from italian_payroll_engine.working_time.standby.handlers import _handle_standby
+from italian_payroll_engine.working_time.supplement.overtime.handlers import (
+    _handle_overtime,
+)
+from italian_payroll_engine.working_time.training.handlers import _handle_training_hours
 
 __all__ = ["_HANDLER_REGISTRY", "EventEffect", "_EventHandlerCtx", "_EventHandlerFn"]
 

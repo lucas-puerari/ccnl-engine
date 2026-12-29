@@ -14,11 +14,11 @@ from dataclasses import replace
 from decimal import ROUND_CEILING, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.models import LeaveRules
 
 __all__ = ["rounded_ferie"]
 

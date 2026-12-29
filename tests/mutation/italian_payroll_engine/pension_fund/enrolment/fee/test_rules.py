@@ -8,14 +8,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.models import EnrolmentFeeTiming
-from ccnl_engine.pension_fund.enrolment.fee.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.models import EnrolmentFeeTiming
+from italian_payroll_engine.pension_fund.enrolment.fee.rules import (
     EnrolmentFeeDue,
     enrolment_fee_due,
 )
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 _FUNDS = load_ccnl("commercio-confcommercio").parameters.employer_funds
 _FONTE = next(f for f in _FUNDS if f.code == "FONTE")

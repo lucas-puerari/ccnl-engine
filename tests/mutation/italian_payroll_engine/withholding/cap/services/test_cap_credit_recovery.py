@@ -17,24 +17,24 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.amount.types import _PeriodAmounts
-from ccnl_engine.balance.cash.account.models import WithholdingShortfall
-from ccnl_engine.contribution.tfr.services import TfrAccrual
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.amount.types import _PeriodAmounts
+from italian_payroll_engine.balance.cash.account.models import WithholdingShortfall
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.withholding.cap.services import (
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.withholding.cap.services import (
     cap_withholding,
     run_net,
 )
-from ccnl_engine.withholding.rules import WithholdingTopic, withholding_rule
+from italian_payroll_engine.withholding.rules import WithholdingTopic, withholding_rule
 
 _YEAR = 2026
 _ZERO = Decimal(0)

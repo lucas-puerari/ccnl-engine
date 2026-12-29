@@ -26,20 +26,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.health.alternative.rules import a_choice
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.fund.health.alternative.rules import a_choice
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "FIRM_JOINING_UNSTATED",

@@ -8,19 +8,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent, MaternityLeaveEvent
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent, MaternityLeaveEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 AGREEMENT = "gomma-plastica-federazione-gomma-plastica"
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def test_four_month_sickness_gap_restores_full_pay() -> None:

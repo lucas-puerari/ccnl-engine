@@ -13,12 +13,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.fis.models import (
+from italian_payroll_engine.contribution.fis.models import (
     FisReduction,
     with_fis_reduction,
 )
-from ccnl_engine.contribution.rate.models import InpsRates
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.contribution.rate.models import InpsRates
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _CUT = FisReduction(
     max_employees=5, employer_rate=Decimal("0.0013"), employee_rate=Decimal("0.0007")

@@ -26,18 +26,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     LeaveBucket,
     LeaveTakenEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 _RECEIVED = date(2026, 3, 5)
 _SICKNESS = SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 15))

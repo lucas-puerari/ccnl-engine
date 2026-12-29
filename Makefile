@@ -44,7 +44,7 @@ test:  ## Run the tests (PYTEST_WORKERS=2)
 
 # mutmut runs tests/mutation against [tool.mutmut] source_paths, in the
 # background and at the lowest priority.  MODULE narrows the run to a glob of
-# mutant names (MODULE='ccnl_engine.fund.health.rules.*'): only those modules
+# mutant names (MODULE='italian_payroll_engine.fund.health.rules.*'): only those modules
 # are scored, and scripts/quality/mutation/record.json is left alone.
 LOW_PRIORITY := $(if $(shell command -v taskpolicy),taskpolicy -b) nice -n 19
 

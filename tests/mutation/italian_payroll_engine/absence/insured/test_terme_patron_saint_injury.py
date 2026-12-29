@@ -8,15 +8,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.absence.insured.holiday.rules import injury_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.sickness.holiday.category.rules import HOLIDAY_CATEGORY_UNKNOWN
-from ccnl_engine.types import present
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.absence.insured.holiday.rules import injury_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.holiday.category.rules import (
+    HOLIDAY_CATEGORY_UNKNOWN,
+)
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InjuryRules
+    from italian_payroll_engine.absence.insured.models import InjuryRules
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _SAINT = date(2026, 3, 24)

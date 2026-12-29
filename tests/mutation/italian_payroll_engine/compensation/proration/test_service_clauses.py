@@ -9,20 +9,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import HigherDuties
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import HigherDuties
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CHAIN = MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=())
 

@@ -15,10 +15,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.period.context.agreement.services import with_employer_sector
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.period.context.agreement.services import (
+    with_employer_sector,
+)
 
 _CED = load_ccnl("ced-assoced")
 _ROLE = frozenset({"turno_fisso_notturno_festivo"})

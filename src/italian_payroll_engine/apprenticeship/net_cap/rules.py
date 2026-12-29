@@ -15,10 +15,10 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import (
+    from italian_payroll_engine.compensation.element.types import (
         ApprenticeshipScaling,
         MonthlyPayChain,
     )

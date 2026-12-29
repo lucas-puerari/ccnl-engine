@@ -22,19 +22,19 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm
-from ccnl_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.una_tantum.models import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.una_tantum.models import (
         PartTimeShares,
         UnaTantum,
         UnaTantumInstallment,
     )
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "due_installments",

@@ -15,7 +15,7 @@ def test_ten_substitute_amounts_not_one_printed_level() -> None:
     """The H amount is EUR 3 greater than I; c. 6 starts in 2022."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/agreement"
+        / "src/italian_payroll_engine/knowledge/agreement"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     contract = json.loads(path.read_text())

@@ -17,11 +17,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
 
 _AREA = "production_maintenance_area"
 _UNIT = "production_unit_50"

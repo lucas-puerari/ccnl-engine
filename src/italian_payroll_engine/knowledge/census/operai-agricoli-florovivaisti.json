@@ -11,15 +11,15 @@
         "section": "Art. 41 (renewal of 28 May 2026, p. 25)"
       },
       "discriminant": "agricultural_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: abolished_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: abolished_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-april]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-ascension]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-corpus-domini-and-29-june]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-san-giuseppe]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_an_abolished_holiday_rested_instead"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-april]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-ascension]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-corpus-domini-and-29-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[agricoli-san-giuseppe]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_an_abolished_holiday_rested_instead"
       ],
       "remediation": "Recheck Art. 41 (renewal of 28 May 2026, p. 25) when the text changes."
     },
@@ -32,14 +32,14 @@
         "section": "Art. 42 (renewal of 28 May 2026, p. 28)"
       },
       "discriminant": "florovivaisti_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sunday_holidays",
-      "calculation": "src/ccnl_engine: abolished_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: abolished_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-april]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-ascension]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-corpus-domini-and-29-june]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-san-giuseppe]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-april]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-ascension]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-corpus-domini-and-29-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_abolished_holidays[florovivaisti-san-giuseppe]"
       ],
       "remediation": "Recheck Art. 42 (renewal of 28 May 2026, p. 28) when the text changes."
     },
@@ -52,7 +52,7 @@
         "section": "Art. 37 (CCNL of 23 May 2022, p. 41)"
       },
       "discriminant": "given_to_colleagues",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -67,15 +67,15 @@
         "section": "Art. 36 (renewal of 28 May 2026, p. 22)"
       },
       "discriminant": "ot_employment_fraction",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.ferie_accrual",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_first_month_of_the_leave[fifteen-days-of-march]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_first_month_of_the_leave[sixteen-days-of-march]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[agricoli]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[florovivaisti]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[provincial-wage]"
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_first_month_of_the_leave[fifteen-days-of-march]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_first_month_of_the_leave[sixteen-days-of-march]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[agricoli]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[florovivaisti]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[provincial-wage]"
       ],
       "remediation": "Recheck Art. 36 (renewal of 28 May 2026, p. 22) when the text changes."
     },
@@ -88,14 +88,14 @@
         "section": "Art. 36 (renewal of 28 May 2026, p. 22)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[agricoli]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[florovivaisti]",
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[provincial-wage]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[agricoli]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[florovivaisti]",
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_left_at_the_end[provincial-wage]"
       ],
       "remediation": "Recheck Art. 36 (renewal of 28 May 2026, p. 22) when the text changes."
     },
@@ -108,11 +108,11 @@
         "section": "Art. 36 (renewal of 28 May 2026, p. 22)"
       },
       "discriminant": "under_sixteen",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.ferie_accrual",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_of_who_is_under_sixteen"
+        "tests/knowledge/italian_payroll_engine/leave/test_agricultural_leave_text.py::test_the_leave_of_who_is_under_sixteen"
       ],
       "remediation": "Recheck Art. 36 (renewal of 28 May 2026, p. 22) when the text changes."
     },
@@ -125,20 +125,20 @@
         "section": "Allegato n. 11 (CCNL of 23 May 2022, p. 141)"
       },
       "discriminant": "first_and_third_level_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#dual_apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#dual_apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice0-0.45]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice1-0.55]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice2-0.60]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice3-0.70]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice4-0.45]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice5-0.60]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice6-0.70]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice7-0.70]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice8-0.80]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice9-0.70]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice0-0.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice1-0.55]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice2-0.60]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice3-0.70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice4-0.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice5-0.60]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice6-0.70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice7-0.70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice8-0.80]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_a_dual_apprentice[apprentice9-0.70]"
       ],
       "remediation": "Recheck Allegato n. 11 (CCNL of 23 May 2022, p. 141) when the text changes."
     },
@@ -151,7 +151,7 @@
         "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 123)"
       },
       "discriminant": "no_piecework",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -166,7 +166,7 @@
         "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 123)"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -181,15 +181,15 @@
         "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 125)"
       },
       "discriminant": "professional_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#apprenticeship",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_agricultural_apprentices_text.py::test_the_professional_apprentice_is_paid_the_area",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-18-1458.61]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-6-1458.61]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area2-6-1330.25]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area3-6-991.85]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_the_professional_apprentice_is_paid_the_area",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-18-1458.61]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-6-1458.61]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area2-6-1330.25]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area3-6-991.85]"
       ],
       "remediation": "Recheck Allegato n. 10 (CCNL of 23 May 2022, p. 125) when the text changes."
     },
@@ -202,7 +202,7 @@
         "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 122)"
       },
       "discriminant": "term_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -217,11 +217,11 @@
         "section": "Art. 21 (renewal of 28 May 2026, p. 13)"
       },
       "discriminant": "agricultural_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
       ],
       "remediation": "Recheck Art. 21 (renewal of 28 May 2026, p. 13) when the text changes."
     },
@@ -234,12 +234,12 @@
         "section": "Art. 22 (renewal of 28 May 2026, p. 15)"
       },
       "discriminant": "florovivaisti_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2025-table]",
-        "tests/mutation/ccnl_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2026-table]"
+        "tests/mutation/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2025-table]",
+        "tests/mutation/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2026-table]"
       ],
       "remediation": "Recheck Art. 22 (renewal of 28 May 2026, p. 15) when the text changes."
     },
@@ -252,13 +252,13 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 30)"
       },
       "discriminant": "tranches_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[december]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[march]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[december]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[march]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 30) when the text changes."
     },
@@ -271,11 +271,11 @@
         "section": "Art. 65 (renewal of 28 May 2026, p. 41)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: benefit_advances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: benefit_advances",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_firm_advances_the_indemnity_of_inps"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_firm_advances_the_indemnity_of_inps"
       ],
       "remediation": "Recheck Art. 65 (renewal of 28 May 2026, p. 41) when the text changes."
     },
@@ -288,11 +288,11 @@
         "section": "Allegato n. 7 (CCNL of 23 May 2022, p. 110)"
       },
       "discriminant": "cassa_tax_regime",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_share_of_the_firm_for_the_cassa_is_income"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_share_of_the_firm_for_the_cassa_is_income"
       ],
       "remediation": "Recheck Allegato n. 7 (CCNL of 23 May 2022, p. 110) when the text changes."
     },
@@ -305,11 +305,11 @@
         "section": "Art. 7 (CCNL of 23 May 2022, p. 11)"
       },
       "discriminant": "eban_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[otd]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[otd]"
       ],
       "remediation": "Recheck Art. 7 (CCNL of 23 May 2022, p. 11) when the text changes."
     },
@@ -322,13 +322,13 @@
         "section": "Art. 7 (CCNL of 23 May 2022, p. 11)"
       },
       "discriminant": "eban_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_eban[paid]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[apprentice]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[oti]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_eban[paid]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[apprentice]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[oti]"
       ],
       "remediation": "Recheck Art. 7 (CCNL of 23 May 2022, p. 11) when the text changes."
     },
@@ -341,7 +341,7 @@
         "section": "Art. 50, welfare contrattuale (CCNL of 23 May 2022, p. 54)"
       },
       "discriminant": "equivalent_benefits",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -356,12 +356,12 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 30)"
       },
       "discriminant": "nonmember_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_eban[not-paid]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_quota_of_who_does_not_pay_eban"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_eban[not-paid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_quota_of_who_does_not_pay_eban"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 30) when the text changes."
     },
@@ -374,7 +374,7 @@
         "section": "Art. 8 (renewal of 28 May 2026, p. 7)"
       },
       "discriminant": "territorial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -389,7 +389,7 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 31)"
       },
       "discriminant": "territorial_nonmember_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -404,7 +404,7 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -419,14 +419,14 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: daily_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: daily_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -439,12 +439,12 @@
         "section": "Art. 47 (CCNL of 23 May 2022, p. 51)"
       },
       "discriminant": "tools",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: damage_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: damage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tools_lost[a-month]",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tools_lost[the-end]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tools_lost[a-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tools_lost[the-end]"
       ],
       "remediation": "Recheck Art. 47 (CCNL of 23 May 2022, p. 51) when the text changes."
     },
@@ -457,7 +457,7 @@
         "section": "Art. 78 (renewal of 28 May 2026, p. 46)"
       },
       "discriminant": "agricultural_provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -472,13 +472,13 @@
         "section": "Art. 79 (renewal of 28 May 2026, p. 47)"
       },
       "discriminant": "florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.fine_caps",
-      "calculation": "src/ccnl_engine: disciplinary_fine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.fine_caps",
+      "calculation": "src/italian_payroll_engine: disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[agricoli-the-law-alone]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[below]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[half-a-day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[agricoli-the-law-alone]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[below]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[half-a-day]"
       ],
       "remediation": "Recheck Art. 79 (renewal of 28 May 2026, p. 47) when the text changes."
     },
@@ -491,12 +491,12 @@
         "section": "Art. 17 (renewal of 28 May 2026, p. 11)"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: elastic_clauses",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: elastic_clauses",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[added]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[moved]"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 11) when the text changes."
     },
@@ -509,11 +509,11 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "converted_to_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: fixed_term",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -526,15 +526,15 @@
         "section": "Artt. 21 e 22 (renewal of 28 May 2026, p. 14)"
       },
       "discriminant": "paid_as_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.accrual_rule_fixed_term",
-      "calculation": "src/ccnl_engine: fixed_term",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.accrual_rule_fixed_term",
+      "calculation": "src/italian_payroll_engine: fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[agricoli-1330.25]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[florovivaisti-1367.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_thirteenth_by_the_days_over_312",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[a-day-without-pay]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[twenty-days]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[agricoli-1330.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[florovivaisti-1367.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_thirteenth_by_the_days_over_312",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[a-day-without-pay]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[twenty-days]"
       ],
       "remediation": "Recheck Artt. 21 e 22 (renewal of 28 May 2026, p. 14) when the text changes."
     },
@@ -547,11 +547,11 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "agricultural_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -564,11 +564,11 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "florovivaisti_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -581,14 +581,14 @@
         "section": "Art. 53 (CCNL of 23 May 2022, p. 55)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fourteenth_accrual",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fourteenth_accrual",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_fourteenth_of_april[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_fourteenth_of_april[whole]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_days_of_the_extra_months",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_twelfths_of_who_leaves"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_fourteenth_of_april[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_fourteenth_of_april[whole]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_days_of_the_extra_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_twelfths_of_who_leaves"
       ],
       "remediation": "Recheck Art. 53 (CCNL of 23 May 2022, p. 55) when the text changes."
     },
@@ -601,7 +601,7 @@
         "section": "Art. 68 (renewal of 28 May 2026, p. 44)"
       },
       "discriminant": "provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -616,7 +616,7 @@
         "section": "Art. 31 (renewal of 28 May 2026, p. 18)"
       },
       "discriminant": "agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -631,7 +631,7 @@
         "section": "Art. 31 (renewal of 28 May 2026, p. 21)"
       },
       "discriminant": "florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -646,7 +646,7 @@
         "section": "Art. 32 (CCNL of 23 May 2022, p. 37)"
       },
       "discriminant": "passage_agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -661,7 +661,7 @@
         "section": "Art. 33 (CCNL of 23 May 2022, p. 38)"
       },
       "discriminant": "passage_florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -676,11 +676,11 @@
         "section": "Artt. 32 e 33 (CCNL of 23 May 2022, p. 37)"
       },
       "discriminant": "temporary",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: higher_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_ten_days_at_a_higher_area"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_ten_days_at_a_higher_area"
       ],
       "remediation": "Recheck Artt. 32 e 33 (CCNL of 23 May 2022, p. 37) when the text changes."
     },
@@ -693,13 +693,13 @@
         "section": "Artt. 43 e 44 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "ordinary_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: holiday_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[agricoli-25.00-28.00-32.00-28.00-29.00]",
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[florovivaisti-25.80-32.00-38.40-30.00-31.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[agricoli-25.00-28.00-32.00-28.00-29.00]",
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[florovivaisti-25.80-32.00-38.40-30.00-31.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -712,7 +712,7 @@
         "section": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37)"
       },
       "discriminant": "end_of_the_period",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -727,7 +727,7 @@
         "section": "Art. 70 (renewal of 28 May 2026, p. 45)"
       },
       "discriminant": "violence_twelve_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -742,7 +742,7 @@
         "section": "Allegato n. 2, Art. 5 (renewal of 28 May 2026, p. 57)"
       },
       "discriminant": "landscaping_vehicle",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -757,13 +757,13 @@
         "section": "Allegato n. 1, tabella 1 (accord of 27 October 2023, p. 6)"
       },
       "discriminant": "agricultural_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 1 (accord of 27 October 2023, p. 6) when the text changes."
     },
@@ -776,13 +776,13 @@
         "section": "Allegato n. 1, tabella 1 (renewal of 28 May 2026, p. 52)"
       },
       "discriminant": "agricultural_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 1 (renewal of 28 May 2026, p. 52) when the text changes."
     },
@@ -795,14 +795,14 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 30)"
       },
       "discriminant": "area",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 30) when the text changes."
     },
@@ -815,13 +815,13 @@
         "section": "Allegato n. 1, tabella 2 (accord of 27 October 2023, p. 6)"
       },
       "discriminant": "florovivaisti_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 2 (accord of 27 October 2023, p. 6) when the text changes."
     },
@@ -834,13 +834,13 @@
         "section": "Allegato n. 1, tabella 2 (renewal of 28 May 2026, p. 52)"
       },
       "discriminant": "florovivaisti_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]",
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]",
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area3-7.9876-25.56]"
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]",
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]",
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area3-7.9876-25.56]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 2 (renewal of 28 May 2026, p. 52) when the text changes."
     },
@@ -853,13 +853,13 @@
         "section": "Accordo 27 ottobre 2023, punto 3 (accord of 27 October 2023, p. 4)"
       },
       "discriminant": "from_2025_plus_5_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: national_minimum",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area1-1389.15-1458.61]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area2-1266.90-1330.25]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area3-944.62-991.85]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area1-1389.15-1458.61]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area2-1266.90-1330.25]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area3-944.62-991.85]"
       ],
       "remediation": "Recheck Accordo 27 ottobre 2023, punto 3 (accord of 27 October 2023, p. 4) when the text changes."
     },
@@ -872,11 +872,11 @@
         "section": "Art. 43 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_a_night_of_ordinary_hours[agricoli-29.62]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_a_night_of_ordinary_hours[agricoli-29.62]"
       ],
       "remediation": "Recheck Art. 43 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -889,11 +889,11 @@
         "section": "Art. 44 (CCNL of 23 May 2022, p. 49)"
       },
       "discriminant": "florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_a_night_of_ordinary_hours[florovivaisti-36.38]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_a_night_of_ordinary_hours[florovivaisti-36.38]"
       ],
       "remediation": "Recheck Art. 44 (CCNL of 23 May 2022, p. 49) when the text changes."
     },
@@ -906,11 +906,11 @@
         "section": "Art. 54 bis (renewal of 28 May 2026, p. 34)"
       },
       "discriminant": "fourth_year_150_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: otd_longevity_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: otd_longevity_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_additional_element.py::test_100_hours_of_2027_in_the_fourth_year"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_additional_element.py::test_100_hours_of_2027_in_the_fourth_year"
       ],
       "remediation": "Recheck Art. 54 bis (renewal of 28 May 2026, p. 34) when the text changes."
     },
@@ -923,14 +923,14 @@
         "section": "Art. 43 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "agricultural_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-holiday-129.59]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-night_holiday-134.22]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-night-129.59]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-weekday-115.70]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-holiday-129.59]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-night_holiday-134.22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-night-129.59]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[agricoli-weekday-115.70]"
       ],
       "remediation": "Recheck Art. 43 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -943,7 +943,7 @@
         "section": "Art. 43 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "agricultural_special_night_provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -958,14 +958,14 @@
         "section": "Art. 44 (CCNL of 23 May 2022, p. 49)"
       },
       "discriminant": "florovivaisti_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-night_holiday-146.86]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-night-140.23]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-weekday-122.23]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-night_holiday-146.86]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-night-140.23]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-weekday-122.23]"
       ],
       "remediation": "Recheck Art. 44 (CCNL of 23 May 2022, p. 49) when the text changes."
     },
@@ -978,12 +978,12 @@
         "section": "Artt. 43 e 44 (CCNL of 23 May 2022, p. 47)"
       },
       "discriminant": "OvertimeEvent.kind",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-agricoli]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-fiori]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-agricoli]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-fiori]"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 47) when the text changes."
     },
@@ -996,11 +996,11 @@
         "section": "Art. 87 (CCNL of 23 May 2022, p. 76)"
       },
       "discriminant": "agrifondo_assembly",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
       ],
       "remediation": "Recheck Art. 87 (CCNL of 23 May 2022, p. 76) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1013,11 +1013,11 @@
         "section": "Art. 85 (CCNL of 23 May 2022, p. 75)"
       },
       "discriminant": "assembly",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]"
       ],
       "remediation": "Recheck Art. 85 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1030,11 +1030,11 @@
         "section": "Art. 39 (renewal of 28 May 2026, p. 23)"
       },
       "discriminant": "bereavement",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
       ],
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1047,11 +1047,11 @@
         "section": "Art. 39 (renewal of 28 May 2026, p. 23)"
       },
       "discriminant": "birth",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]"
       ],
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1064,12 +1064,12 @@
         "section": "Art. 40 (renewal of 28 May 2026, p. 24)"
       },
       "discriminant": "education",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.study_permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.study_permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_hours_of_study[part-time]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_hours_of_study[whole]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_hours_of_study[part-time]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_hours_of_study[whole]"
       ],
       "remediation": "Recheck Art. 40 (renewal of 28 May 2026, p. 24) when the text changes."
     },
@@ -1082,11 +1082,11 @@
         "section": "Art. 39 (renewal of 28 May 2026, p. 23)"
       },
       "discriminant": "elderly_care",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
       ],
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1099,11 +1099,11 @@
         "section": "Art. 69 (CCNL of 23 May 2022, p. 66)"
       },
       "discriminant": "health_courses_30_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
       ],
       "remediation": "Recheck Art. 69 (CCNL of 23 May 2022, p. 66) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1116,11 +1116,11 @@
         "section": "Art. 39 (renewal of 28 May 2026, p. 23)"
       },
       "discriminant": "immigration",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[permit-of-stay]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[permit-of-stay]"
       ],
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1133,11 +1133,11 @@
         "section": "Art. 39 (renewal of 28 May 2026, p. 23)"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_marriage_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_marriage_leave"
       ],
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
     },
@@ -1150,7 +1150,7 @@
         "section": "Art. 69 (CCNL of 23 May 2022, p. 66)"
       },
       "discriminant": "periodic_medical_visits",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1165,11 +1165,11 @@
         "section": "Allegato n. 6, punto 3 (CCNL of 23 May 2022, p. 103)"
       },
       "discriminant": "safety_representative",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]"
       ],
       "remediation": "Recheck Allegato n. 6, punto 3 (CCNL of 23 May 2022, p. 103) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1182,11 +1182,11 @@
         "section": "Allegato n. 6, punto 5 (CCNL of 23 May 2022, p. 104)"
       },
       "discriminant": "safety_representative_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
       ],
       "remediation": "Recheck Allegato n. 6, punto 5 (CCNL of 23 May 2022, p. 104) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1199,11 +1199,11 @@
         "section": "Art. 38 (CCNL of 23 May 2022, p. 42)"
       },
       "discriminant": "training_200_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
       ],
       "remediation": "Recheck Art. 38 (CCNL of 23 May 2022, p. 42) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1216,11 +1216,11 @@
         "section": "Art. 86 (CCNL of 23 May 2022, p. 75)"
       },
       "discriminant": "union_delegates",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]"
       ],
       "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1233,12 +1233,12 @@
         "section": "Art. 86 (CCNL of 23 May 2022, p. 75)"
       },
       "discriminant": "union_permits",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
       ],
       "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1251,11 +1251,11 @@
         "section": "Art. 70 (CCNL of 23 May 2022, p. 66)"
       },
       "discriminant": "violence_five_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_day_of_the_leave_of_a_victim_of_violence"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_day_of_the_leave_of_a_victim_of_violence"
       ],
       "remediation": "Recheck Art. 70 (CCNL of 23 May 2022, p. 66) when the text changes."
     },
@@ -1268,11 +1268,11 @@
         "section": "Art. 70 (renewal of 28 May 2026, p. 45)"
       },
       "discriminant": "violence_victims",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_day_of_the_leave_of_a_victim_of_violence"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_day_of_the_leave_of_a_victim_of_violence"
       ],
       "remediation": "Recheck Art. 70 (renewal of 28 May 2026, p. 45) when the text changes."
     },
@@ -1285,11 +1285,11 @@
         "section": "Art. 17 (renewal of 28 May 2026, p. 10)"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_a_part_time"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_a_part_time"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 10) when the text changes."
     },
@@ -1302,14 +1302,14 @@
         "section": "Allegato n. 15 (CCNL of 23 May 2022, p. 152)"
       },
       "discriminant": "during_absences",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[injury]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[unpaid]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[injury]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[unpaid]"
       ],
       "remediation": "Recheck Allegato n. 15 (CCNL of 23 May 2022, p. 152) when the text changes."
     },
@@ -1322,11 +1322,11 @@
         "section": "Art. 60 (renewal of 28 May 2026, p. 36)"
       },
       "discriminant": "employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+        "tests/mutation/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1339,11 +1339,11 @@
         "section": "Art. 60 (renewal of 28 May 2026, p. 36)"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+        "tests/mutation/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1356,7 +1356,7 @@
         "section": "Allegato n. 15 (CCNL of 23 May 2022, p. 152)"
       },
       "discriminant": "start_and_end",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1371,11 +1371,11 @@
         "section": "Art. 60 (renewal of 28 May 2026, p. 36)"
       },
       "discriminant": "tfr_post_1993",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tfr_to_agrifondo[whole]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tfr_to_agrifondo[whole]"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1388,11 +1388,11 @@
         "section": "Art. 60 (renewal of 28 May 2026, p. 36)"
       },
       "discriminant": "tfr_pre_1993",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tfr_to_agrifondo[2-per-cent]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tfr_to_agrifondo[2-per-cent]"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1405,7 +1405,7 @@
         "section": "Art. 57 (CCNL of 23 May 2022, p. 57)"
       },
       "discriminant": "provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1420,7 +1420,7 @@
         "section": "Art. 2 (renewal of 28 May 2026, p. 4)"
       },
       "discriminant": "provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1435,7 +1435,7 @@
         "section": "Art. 92 (CCNL of 23 May 2022, p. 77)"
       },
       "discriminant": "better_conditions",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1450,7 +1450,7 @@
         "section": "Accordo 27 ottobre 2023, punto 5 (accord of 27 October 2023, p. 4)"
       },
       "discriminant": "catchup_3_5_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1465,7 +1465,7 @@
         "section": "Contrattazione aziendale (renewal of 28 May 2026, p. 5)"
       },
       "discriminant": "company_accord",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1480,7 +1480,7 @@
         "section": "Art. 21 (renewal of 28 May 2026, p. 13)"
       },
       "discriminant": "former_salariati_fissi",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1495,7 +1495,7 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "former_supplement",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1510,11 +1510,11 @@
         "section": "Allegato n. 2, Art. 4 (renewal of 28 May 2026, p. 57)"
       },
       "discriminant": "landscaping_headquarters",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
-      "calculation": "src/ccnl_engine: provincial_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
+      "calculation": "src/italian_payroll_engine: provincial_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_seat_of_a_landscaping_firm"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_seat_of_a_landscaping_firm"
       ],
       "remediation": "Recheck Allegato n. 2, Art. 4 (renewal of 28 May 2026, p. 57) when the text changes."
     },
@@ -1527,14 +1527,14 @@
         "section": "Art. 2 (renewal of 28 May 2026, p. 4)"
       },
       "discriminant": "territorial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
-      "calculation": "src/ccnl_engine: provincial_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.provincial_pay",
+      "calculation": "src/italian_payroll_engine: provincial_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[december]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[march]",
-        "tests/mutation/ccnl_engine/compensation/provincial_pay/test_rules.py::test_the_minimo_alone_is_not_the_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[december]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[march]",
+        "tests/mutation/italian_payroll_engine/compensation/provincial_pay/test_rules.py::test_the_minimo_alone_is_not_the_pay"
       ],
       "remediation": "Recheck Art. 2 (renewal of 28 May 2026, p. 4) when the text changes."
     },
@@ -1547,12 +1547,12 @@
         "section": "Art. 54 (CCNL of 23 May 2022, p. 55)"
       },
       "discriminant": "not_for_fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type0-0]",
-        "tests/mutation/ccnl_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type1-23.86]"
+        "tests/mutation/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type0-0]",
+        "tests/mutation/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type1-23.86]"
       ],
       "remediation": "Recheck Art. 54 (CCNL of 23 May 2022, p. 55) when the text changes."
     },
@@ -1565,16 +1565,16 @@
         "section": "Art. 54 (CCNL of 23 May 2022, p. 56)"
       },
       "discriminant": "oti_increments",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[common]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[qualified-super]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[qualified]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized-super]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized]",
-        "tests/mutation/ccnl_engine/seniority/test_p1_scatti_texts.py::test_operai_agricoli_scatti_are_biennial"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[common]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[qualified-super]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[qualified]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized-super]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized]",
+        "tests/mutation/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_operai_agricoli_scatti_are_biennial"
       ],
       "remediation": "Recheck Art. 54 (CCNL of 23 May 2022, p. 56) when the text changes."
     },
@@ -1587,12 +1587,12 @@
         "section": "Art. 54 (CCNL of 23 May 2022, p. 55)"
       },
       "discriminant": "passage_to_a_higher_profile",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized-super]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized-super]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized]"
       ],
       "remediation": "Recheck Art. 54 (CCNL of 23 May 2022, p. 55) when the text changes."
     },
@@ -1605,13 +1605,13 @@
         "section": "Art. 43 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "ten_per_cent_agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[agricoli-25.19-6.30]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[None-16.43]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[periodic_shift-4.70]"
+        "tests/mutation/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[agricoli-25.19-6.30]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[None-16.43]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[periodic_shift-4.70]"
       ],
       "remediation": "Recheck Art. 43 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -1624,11 +1624,11 @@
         "section": "Art. 44 (CCNL of 23 May 2022, p. 49)"
       },
       "discriminant": "ten_per_cent_florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[florovivaisti-31.07-6.47]"
+        "tests/mutation/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[florovivaisti-31.07-6.47]"
       ],
       "remediation": "Recheck Art. 44 (CCNL of 23 May 2022, p. 49) when the text changes."
     },
@@ -1641,7 +1641,7 @@
         "section": "Art. 63 (CCNL of 23 May 2022, p. 62)"
       },
       "discriminant": "agricultural_casse_extra_legem",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1656,11 +1656,11 @@
         "section": "Art. 61 (renewal of 28 May 2026, p. 37)"
       },
       "discriminant": "agricultural_job_protection",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto"
       ],
       "remediation": "Recheck Art. 61 (renewal of 28 May 2026, p. 37) when the text changes."
     },
@@ -1673,11 +1673,11 @@
         "section": "Art. 61 (renewal of 28 May 2026, p. 37)"
       },
       "discriminant": "agricultural_no_supplement",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_an_agricolo_is_topped_up_by_the_cassa"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_an_agricolo_is_topped_up_by_the_cassa"
       ],
       "remediation": "Recheck Art. 61 (renewal of 28 May 2026, p. 37) when the text changes."
     },
@@ -1690,12 +1690,12 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 39)"
       },
       "discriminant": "florovivaisti_bilateral_substitution",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/fund/test_rules.py::test_the_sickness_of_a_member_florovivaista",
-        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py::test_the_injury_of_a_member_of_a_cassa"
+        "tests/mutation/italian_payroll_engine/sickness/fund/test_rules.py::test_the_sickness_of_a_member_florovivaista",
+        "tests/mutation/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_injury_of_a_member_of_a_cassa"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 39) when the text changes."
     },
@@ -1708,12 +1708,12 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 38)"
       },
       "discriminant": "florovivaisti_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
-        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
+        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
+        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -1726,12 +1726,12 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 38)"
       },
       "discriminant": "florovivaisti_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_a_florovivaista",
-        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_a_florovivaista",
+        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -1744,13 +1744,13 @@
         "section": "Art. 41 (renewal of 28 May 2026, p. 25)"
       },
       "discriminant": "agricultural_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[11-agricoli]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[3-agricoli]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[11-agricoli]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[3-agricoli]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
       ],
       "remediation": "Recheck Art. 41 (renewal of 28 May 2026, p. 25) when the text changes."
     },
@@ -1763,14 +1763,14 @@
         "section": "Art. 41 (renewal of 28 May 2026, p. 25)"
       },
       "discriminant": "agricultural_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november-2027]",
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november]",
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-october-2026]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november-2027]",
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november]",
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-october-2026]"
       ],
       "remediation": "Recheck Art. 41 (renewal of 28 May 2026, p. 25) when the text changes."
     },
@@ -1783,11 +1783,11 @@
         "section": "Art. 42 (renewal of 28 May 2026, p. 27)"
       },
       "discriminant": "florovivaisti_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[3-florovivaisti]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_holidays_are_in_the_terzo_elemento[3-florovivaisti]"
       ],
       "remediation": "Recheck Art. 42 (renewal of 28 May 2026, p. 27) when the text changes."
     },
@@ -1800,14 +1800,14 @@
         "section": "Art. 42 (renewal of 28 May 2026, p. 27)"
       },
       "discriminant": "florovivaisti_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-4-november-2027]",
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-ognissanti-and-4-november]",
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-4-november-2027]",
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-ognissanti-and-4-november]",
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]"
       ],
       "remediation": "Recheck Art. 42 (renewal of 28 May 2026, p. 27) when the text changes."
     },
@@ -1820,12 +1820,12 @@
         "section": "Artt. 41 e 42 (renewal of 28 May 2026, p. 25)"
       },
       "discriminant": "suspended_workers",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[2-june]",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[8-december]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[2-june]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[8-december]"
       ],
       "remediation": "Recheck Artt. 41 e 42 (renewal of 28 May 2026, p. 25) when the text changes."
     },
@@ -1838,11 +1838,11 @@
         "section": "Art. 17 (renewal of 28 May 2026, p. 10)"
       },
       "discriminant": "over_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: supplemental_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[past-a-quarter]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[past-a-quarter]"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 10) when the text changes."
     },
@@ -1855,11 +1855,11 @@
         "section": "Art. 17 (renewal of 28 May 2026, p. 10)"
       },
       "discriminant": "upto_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: supplemental_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[to-a-quarter]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[to-a-quarter]"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 10) when the text changes."
     },
@@ -1872,11 +1872,11 @@
         "section": "Art. 77 (CCNL of 23 May 2022, p. 70)"
       },
       "discriminant": "death",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_notice[death-notice_indemnity_due-3131.25]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_notice[death-notice_indemnity_due-3131.25]"
       ],
       "remediation": "Recheck Art. 77 (CCNL of 23 May 2022, p. 70) when the text changes."
     },
@@ -1889,12 +1889,12 @@
         "section": "Art. 77 (CCNL of 23 May 2022, p. 69)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_notice[dismissal-notice_indemnity_due-3131.25]",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_notice[resignation-notice_withheld_from_worker-1538.66]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_notice[dismissal-notice_indemnity_due-3131.25]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_notice[resignation-notice_withheld_from_worker-1538.66]"
       ],
       "remediation": "Recheck Art. 77 (CCNL of 23 May 2022, p. 69) when the text changes."
     },
@@ -1907,11 +1907,11 @@
         "section": "Art. 15 (CCNL of 23 May 2022, p. 20)"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_no_notice_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_no_notice_in_the_probation"
       ],
       "remediation": "Recheck Art. 15 (CCNL of 23 May 2022, p. 20) when the text changes."
     },
@@ -1924,12 +1924,12 @@
         "section": "Art. 58 (renewal of 28 May 2026, p. 35)"
       },
       "discriminant": "otd_nonordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[ten-per-cent]",
-        "tests/mutation/ccnl_engine/compensation/fixed_term/tfr/test_rules.py::test_the_tfr_of_a_month_with_regular_nights"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[ten-per-cent]",
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/tfr/test_rules.py::test_the_tfr_of_a_month_with_regular_nights"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -1942,12 +1942,12 @@
         "section": "Art. 58 (renewal of 28 May 2026, p. 35)"
       },
       "discriminant": "otd_ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tfr",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[occasional]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tfr",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[occasional]"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -1960,7 +1960,7 @@
         "section": "Allegato n. 14 (renewal of 28 May 2026, p. 64)"
       },
       "discriminant": "otd_payment_timing",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -1975,13 +1975,13 @@
         "section": "Art. 58 (renewal of 28 May 2026, p. 35)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tfr",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[agricoli-120.20]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[florovivaisti-123.30]"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_tfr",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[agricoli-120.20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[florovivaisti-123.30]"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -1994,14 +1994,14 @@
         "section": "Allegato n. 14, interpretazione autentica (renewal of 28 May 2026, p. 64)"
       },
       "discriminant": "seasonal_monthly_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.monthly_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.monthly_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_tfr_of_the_month_is_paid_and_taxed",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_end_gives_the_deductions_back",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_no_quota_to_the_fondo_di_tesoreria",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_a_contract_not_stated_seasonal_has_a_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_tfr_of_the_month_is_paid_and_taxed",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_end_gives_the_deductions_back",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_monthly_tfr_text.py::test_no_quota_to_the_fondo_di_tesoreria",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_monthly_tfr_text.py::test_a_contract_not_stated_seasonal_has_a_notice"
       ],
       "remediation": "Recheck Allegato n. 14, interpretazione autentica (renewal of 28 May 2026, p. 64) when the text changes."
     },
@@ -2014,7 +2014,7 @@
         "section": "Art. 58 (CCNL of 23 May 2022, p. 57)"
       },
       "discriminant": "service_before_june_1982",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2029,11 +2029,11 @@
         "section": "Artt. 43 e 44 (CCNL of 23 May 2022, p. 48)"
       },
       "discriminant": "on_overtime_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: third_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: third_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_the_terzo_elemento_is_paid_on_the_overtime_hours"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_the_terzo_elemento_is_paid_on_the_overtime_hours"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -2046,13 +2046,13 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: third_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: third_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_otd_is_paid_the_hours_and_the_terzo_elemento",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_otd_is_paid_the_hours_and_the_terzo_elemento",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -2065,11 +2065,11 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "agricultural_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -2082,11 +2082,11 @@
         "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "florovivaisti_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -2099,15 +2099,15 @@
         "section": "Art. 52 (CCNL of 23 May 2022, p. 54)"
       },
       "discriminant": "oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.thirteenth_payment_day",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.thirteenth_payment_day",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[fifteen-days-of-march]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[sixteen-days-of-march]",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_days_of_the_extra_months",
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_twelfths_of_who_leaves"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[fifteen-days-of-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_thirteenth[sixteen-days-of-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_days_of_the_extra_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_twelfths_of_who_leaves"
       ],
       "remediation": "Recheck Art. 52 (CCNL of 23 May 2022, p. 54) when the text changes."
     },
@@ -2120,13 +2120,13 @@
         "section": "Artt. 43 e 44 (CCNL of 23 May 2022, p. 49)"
       },
       "discriminant": "premium_and_hours_left",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.banked_overtime",
-      "calculation": "src/ccnl_engine: time_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/italian_payroll_engine: time_bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_in_the_bank[agricoli-20.18-80.73]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_in_the_bank[florovivaisti-24.05-82.92]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_banked_hours_of_a_fixed_term_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_in_the_bank[agricoli-20.18-80.73]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_in_the_bank[florovivaisti-24.05-82.92]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_banked_hours_of_a_fixed_term_worker"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 49) when the text changes."
     },
@@ -2139,7 +2139,7 @@
         "section": "Art. 49 (CCNL of 23 May 2022, p. 51)"
       },
       "discriminant": "florovivaisti_expenses",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2154,11 +2154,11 @@
         "section": "Art. 49 (CCNL of 23 May 2022, p. 51)"
       },
       "discriminant": "florovivaisti_seven_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.travel_allowance",
-      "calculation": "src/ccnl_engine: transfer_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.travel_allowance",
+      "calculation": "src/italian_payroll_engine: transfer_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_transfer_of_a_florovivaista"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_transfer_of_a_florovivaista"
       ],
       "remediation": "Recheck Art. 49 (CCNL of 23 May 2022, p. 51) when the text changes."
     },
@@ -2171,7 +2171,7 @@
         "section": "Allegato n. 5, punto 2 (renewal of 28 May 2026, p. 60)"
       },
       "discriminant": "aquaculture_provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2186,15 +2186,15 @@
         "section": "Allegato n. 2, Art. 5 (renewal of 28 May 2026, p. 57)"
       },
       "discriminant": "landscaping_distance",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[15-8.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[20-11.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[40-16.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[7-8.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[80-26.00]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[15-8.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[20-11.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[40-16.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[7-8.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_the_travel_of_the_landscaping[80-26.00]"
       ],
       "remediation": "Recheck Allegato n. 2, Art. 5 (renewal of 28 May 2026, p. 57) when the text changes."
     },
@@ -2207,7 +2207,7 @@
         "section": "Allegato n. 2, Art. 5 (renewal of 28 May 2026, p. 57)"
       },
       "discriminant": "landscaping_expenses",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2222,7 +2222,7 @@
         "section": "Art. 25 (CCNL of 23 May 2022, p. 29)"
       },
       "discriminant": "migrant_workers",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2237,7 +2237,7 @@
         "section": "Art. 56 (CCNL of 23 May 2022, p. 57)"
       },
       "discriminant": "missions",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2252,13 +2252,13 @@
         "section": "Art. 88 (CCNL of 23 May 2022, p. 76)"
       },
       "discriminant": "contributo_contrattuale",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[trento]",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[verona]",
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale_without_its_shares"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[trento]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[verona]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale_without_its_shares"
       ],
       "remediation": "Recheck Art. 88 (CCNL of 23 May 2022, p. 76) when the text changes."
     },
@@ -2271,11 +2271,11 @@
         "section": "Art. 89 (CCNL of 23 May 2022, p. 76)"
       },
       "discriminant": "delegation",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.union_dues",
-      "calculation": "src/ccnl_engine: union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.union_dues",
+      "calculation": "src/italian_payroll_engine: union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_dues_of_a_delegation"
+        "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_the_dues_of_a_delegation"
       ],
       "remediation": "Recheck Art. 89 (CCNL of 23 May 2022, p. 76) when the text changes."
     },
@@ -2288,7 +2288,7 @@
         "section": "Art. 72 (CCNL of 23 May 2022, p. 67)"
       },
       "discriminant": "addiction",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2303,7 +2303,7 @@
         "section": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37)"
       },
       "discriminant": "serious_illness_nine_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2318,7 +2318,7 @@
         "section": "Art. 86 (CCNL of 23 May 2022, p. 75)"
       },
       "discriminant": "union_officers",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2333,15 +2333,15 @@
         "section": "Art. 64 (renewal of 28 May 2026, p. 40)"
       },
       "discriminant": "cisoa_employer_10_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence.farm_stop",
-      "calculation": "src/ccnl_engine: wage_supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence.farm_stop",
+      "calculation": "src/italian_payroll_engine: wage_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_three_days_of_a_permanent_worker",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_element_of_the_province_is_in_the_contractual_wage",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_days_inps_pays_itself",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months",
-        "tests/mutation/ccnl_engine/absence/insured/weather/farm/test_pay_before.py::test_the_month_after_a_rise_is_measured_on_the_one_before"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_three_days_of_a_permanent_worker",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_the_element_of_the_province_is_in_the_contractual_wage",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_the_days_inps_pays_itself",
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months",
+        "tests/mutation/italian_payroll_engine/absence/insured/weather/farm/test_pay_before.py::test_the_month_after_a_rise_is_measured_on_the_one_before"
       ],
       "remediation": "Recheck Art. 64 (renewal of 28 May 2026, p. 40) when the text changes."
     },
@@ -2354,7 +2354,7 @@
         "section": "Allegato n. 5, punto 3 (renewal of 28 May 2026, p. 60)"
       },
       "discriminant": "aquaculture_provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2369,13 +2369,13 @@
         "section": "Art. 31 (renewal of 28 May 2026, p. 18)"
       },
       "discriminant": "agricultural_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 18) when the text changes."
     },
@@ -2388,11 +2388,11 @@
         "section": "Art. 31 (renewal of 28 May 2026, p. 19)"
       },
       "discriminant": "florovivaisti_levels_a_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]"
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 19) when the text changes."
     },
@@ -2405,11 +2405,11 @@
         "section": "Art. 31 (renewal of 28 May 2026, p. 20)"
       },
       "discriminant": "florovivaisti_levels_c_d_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]"
+        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 20) when the text changes."
     },
@@ -2422,11 +2422,11 @@
         "section": "Allegato n. 2, Art. 3 (renewal of 28 May 2026, p. 55)"
       },
       "discriminant": "landscaping",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_seat_of_a_landscaping_firm"
+        "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_seat_of_a_landscaping_firm"
       ],
       "remediation": "Recheck Allegato n. 2, Art. 3 (renewal of 28 May 2026, p. 55) when the text changes."
     },
@@ -2439,7 +2439,7 @@
         "section": "Art. 28 (renewal of 28 May 2026, p. 17)"
       },
       "discriminant": "multiple_duties_provincial",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2454,7 +2454,7 @@
         "section": "Art. 34 (CCNL of 23 May 2022, p. 39)"
       },
       "discriminant": "flexible_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2469,7 +2469,7 @@
         "section": "Art. 69 (CCNL of 23 May 2022, p. 65)"
       },
       "discriminant": "health_reductions",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2484,7 +2484,7 @@
         "section": "Artt. 45 e 46 (CCNL of 23 May 2022, p. 51)"
       },
       "discriminant": "recovery_of_stops",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2499,7 +2499,7 @@
         "section": "Art. 46 (CCNL of 23 May 2022, p. 50)"
       },
       "discriminant": "short_stops_florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
@@ -2514,11 +2514,11 @@
         "section": "Art. 61 (renewal of 28 May 2026, p. 37)"
       },
       "discriminant": "agricultural_job_protection",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[agricoli-94.45-0]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[agricoli-94.45-0]"
       ],
       "remediation": "Recheck Art. 61 (renewal of 28 May 2026, p. 37) when the text changes."
     },
@@ -2531,20 +2531,20 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 38)"
       },
       "discriminant": "florovivaisti_otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.injury_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.injury_rules",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_injury_of_a_fixed_term_florovivaista",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-after]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-before]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[just-hired]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[long-ago]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[0-86.95-codes1]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[30-66.35-codes2]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[45-None-codes3]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[None-86.95-codes0]"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_injury_of_a_fixed_term_florovivaista",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-after]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-before]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[just-hired]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[long-ago]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[0-86.95-codes1]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[30-66.35-codes2]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[45-None-codes3]",
+        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[None-86.95-codes0]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -2557,12 +2557,12 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 38)"
       },
       "discriminant": "florovivaisti_oti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.injury_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.injury_rules",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-204.90]",
-        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
+        "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-204.90]",
+        "tests/mutation/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     }

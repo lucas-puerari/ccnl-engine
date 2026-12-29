@@ -17,7 +17,7 @@ from scripts.documentation.contract_page.italian import cell, day, euro
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-_FORM: Final = "https://github.com/lucas-puerari/ccnl-engine/issues/new"
+_FORM: Final = "https://github.com/lucas-puerari/italian-payroll-engine/issues/new"
 #: Fixed elements every worker of the level has, printed beside the minimum.
 _COMMON: Final = re.compile(r"^(contingenza|edr|contingenza_edr)$", re.IGNORECASE)
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from decimal import Decimal
 
-from ccnl_engine.types import FrozenDict
-from ccnl_engine.validators import reject, require_decimal, require_str
+from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.validators import reject, require_decimal, require_str
 
 __all__ = ["frozen_tasks"]
 
@@ -19,7 +19,7 @@ def frozen_tasks(stated: object) -> FrozenDict[str, Decimal] | None:
 
     A value that is not a mapping of non-blank codes to finite ``Decimal``
     units of zero or more is refused with
-    :class:`~ccnl_engine.errors.InvalidInputError`.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         The units by task code, ``None`` when not stated.

@@ -11,8 +11,8 @@
         "section": "Art. 28"
       },
       "discriminant": "five_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement 26/22 days according to six/five-day schedule; collect a specific pytest node."
@@ -56,8 +56,8 @@
         "section": "Art. 13"
       },
       "discriminant": "apprentice_three_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement apprentice 80/85/90% of integrated minimum plus EDR; check tests; collect a specific pytest node."
@@ -135,7 +135,7 @@
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[gas-acqua-utilitalia]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[gas-acqua-utilitalia]"
       ],
       "remediation": "Recheck art. 19 (the difference from the higher level for the whole assignment) at the next renewal"
     },
@@ -148,11 +148,11 @@
         "section": "Art. 35"
       },
       "discriminant": "hourly_daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor"
     },
     {
       "id": "base_salary_increase_calendar",
@@ -178,8 +178,8 @@
         "section": "Art. 36"
       },
       "discriminant": "nine_levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "absent",
       "scenarios": [],
       "remediation": "Check printed pay table all levels 2026/2027 versus bundle and collect test; collect a specific pytest node."
@@ -193,11 +193,11 @@
         "section": "Art. 12"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters"
     },
     {
       "id": "base_salary_probation",
@@ -343,11 +343,11 @@
         "section": "Art. 35 nota"
       },
       "discriminant": "edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].fixed_allowances"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[*].fixed_allowances"
     },
     {
       "id": "fixed_allowance_legacy_cash_driving",
@@ -388,11 +388,11 @@
         "section": "Art. 39"
       },
       "discriminant": "quadro_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[Q].fixed_allowances",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[Q].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[Q].fixed_allowances"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#levels[Q].fixed_allowances"
     },
     {
       "id": "fourteenth_month_all",
@@ -403,11 +403,11 @@
         "section": "Art. 37"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months"
     },
     {
       "id": "health_fund_fasie_2026",
@@ -448,11 +448,11 @@
         "section": "Art. 26"
       },
       "discriminant": "non_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: holiday_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
     },
     {
       "id": "life_insurance_contribution_2026",
@@ -493,11 +493,11 @@
         "section": "Art. 26"
       },
       "discriminant": "non_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
     },
     {
       "id": "on_call_daily_2026",
@@ -508,11 +508,11 @@
         "section": "Art. 25"
       },
       "discriminant": "daily_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.capability_basis",
-      "calculation": "src/ccnl_engine: on_call",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.capability_basis",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.capability_basis"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.capability_basis"
     },
     {
       "id": "on_call_excess_days",
@@ -568,24 +568,24 @@
         "section": "Art. 27"
       },
       "discriminant": "four_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-7]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-8]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-Q]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-7]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-8]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[level-Q]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[shift-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_gas_acqua_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -913,11 +913,11 @@
         "section": "Art. 24"
       },
       "discriminant": "four_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands"
     },
     {
       "id": "shift_work_sunday_only_condition",
@@ -943,11 +943,11 @@
         "section": "Art. 24 c. 10"
       },
       "discriminant": "weekday day shift, level 3 July 2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands[0]",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.time_supplements.supplement_bands[0]",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[gas-acqua-utilitalia-3-event1-shift_work-5.77]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[gas-acqua-utilitalia-3-event1-shift_work-5.77]"
       ],
       "remediation": "Recheck on contract renewal."
     },
@@ -975,14 +975,14 @@
         "section": "Art. 32"
       },
       "discriminant": "comporto_disability_serious",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-548]",
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-549]",
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-248]",
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-249]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-548]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_a_serious_illness_reaches_18_months[day-549]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-248]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-249]"
       ],
       "remediation": "12/18 months (365/548 days) and the serious 18/24 (548/730) are encoded and tested. Open: the 15 and 20 months of a worker with a disability (art. 32 c. 4: a disabled_comporto_days for each count) and the hospital stays left out of the 12 continuous months (only the 36-month count leaves them out)."
     },
@@ -995,13 +995,13 @@
         "section": "Art. 32"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-365]",
-        "tests/knowledge/ccnl_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-366]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-365]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_one_illness_keeps_the_whole_pay_for_12_months[day-366]"
       ],
       "remediation": "Art. 32 c. 12-13: the whole pay for the comporto, INPS integrated by the employer. Recheck at the next renewal."
     },
@@ -1014,11 +1014,11 @@
         "section": "Art. 29"
       },
       "discriminant": "coincident",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sunday_holidays"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sunday_holidays"
     },
     {
       "id": "supplementary_pension_contribution_2026",
@@ -1089,11 +1089,11 @@
         "section": "Art. 43 c. 2"
       },
       "discriminant": "old_age_pension_eligible role dismissal",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice.bands[0]",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice.bands[0]",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[gas-acqua-utilitalia-5-roles1-notice_indemnity_due-2026-06-15]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[gas-acqua-utilitalia-5-roles1-notice_indemnity_due-2026-06-15]"
       ],
       "remediation": "Recheck on contract renewal."
     },
@@ -1106,11 +1106,11 @@
         "section": "Art. 43"
       },
       "discriminant": "seniority_quadro_pension",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.notice"
     },
     {
       "id": "termination_tfr_advance_70_percent",
@@ -1151,11 +1151,11 @@
         "section": "Art. 37"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.additional_months"
     },
     {
       "id": "transfer_allowance_moving_family",
@@ -1230,7 +1230,7 @@
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[gas-acqua-utilitalia]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[gas-acqua-utilitalia]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 8 c. 3 (p. 28: 1% of the minimi tabellari integrati as the unions communicated on 6 April 2017) when the unions communicate another share"
     },
@@ -1573,11 +1573,11 @@
         "section": "Art. 23"
       },
       "discriminant": "thirty_eight_hours_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/ccnl_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters"
+      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters"
     },
     {
       "id": "workplace_injury_disability_death_insurance",

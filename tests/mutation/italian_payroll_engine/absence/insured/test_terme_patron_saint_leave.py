@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,12 +17,12 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.holiday.rules import leave_holidays
-from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.holiday.rules import leave_holidays
+from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -30,16 +30,16 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.holiday.category.rules import (
+from italian_payroll_engine.sickness.holiday.category.rules import (
     HOLIDAY_CATEGORY_UNKNOWN,
     category_holidays,
 )
-from ccnl_engine.sickness.holiday.rules import covered_holidays
-from ccnl_engine.types import present
+from italian_payroll_engine.sickness.holiday.rules import covered_holidays
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _ID = "aziende-termali-federterme"
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO

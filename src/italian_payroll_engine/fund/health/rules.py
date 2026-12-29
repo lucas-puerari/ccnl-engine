@@ -6,21 +6,23 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.base import hourly_elements
-from ccnl_engine.compensation.hourly.services import run_percentages
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.fund.health.models import cassa_edile_share
-from ccnl_engine.fund.health.probation.rules import arrears_months
-from ccnl_engine.variable_pay.piecework.element.rules import with_contractual_profit
+from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.compensation.hourly.services import run_percentages
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.fund.health.models import cassa_edile_share
+from italian_payroll_engine.fund.health.probation.rules import arrears_months
+from italian_payroll_engine.variable_pay.piecework.element.rules import (
+    with_contractual_profit,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.fund.health.services import FundOutcome
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.fund.health.services import FundOutcome
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "cassa_edile_inps_delta",

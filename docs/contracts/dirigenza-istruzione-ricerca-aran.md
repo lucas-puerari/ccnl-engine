@@ -18,8 +18,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 | Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
-| **PRIMA FASCIA** | 4.623,30 € | 4.908,30 € | +285,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=PRIMA_FASCIA&shown=4623.30+from+2021-01-01%3B+4908.30+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
-| **SECONDA FASCIA** | 3.616,59 € | 3.846,59 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=SECONDA_FASCIA&shown=3616.59+from+2021-01-01%3B+3846.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+| **PRIMA FASCIA** | 4.623,30 € | 4.908,30 € | +285,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=PRIMA_FASCIA&shown=4623.30+from+2021-01-01%3B+4908.30+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+| **SECONDA FASCIA** | 3.616,59 € | 3.846,59 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=SECONDA_FASCIA&shown=3616.59+from+2021-01-01%3B+3846.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
 **Fonte dei minimi:** [dirigenza-istruzione-ricerca-aran](https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/).
 

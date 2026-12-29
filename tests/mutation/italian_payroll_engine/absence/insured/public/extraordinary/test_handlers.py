@@ -7,13 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.public.extraordinary.handlers import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.public.extraordinary.handlers import (
     handle_public_extraordinary,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import ExtraordinaryLeaveEvent
-from tests.mutation.ccnl_engine.absence.insured.public.builders import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import ExtraordinaryLeaveEvent
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     WEEK,
     context,
     posted,

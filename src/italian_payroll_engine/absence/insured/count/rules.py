@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
@@ -19,8 +19,8 @@ from ccnl_engine.decision.models import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.inputs import MaternityLeaveEvent
-    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
+    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
 
 #: Code of the notice of a leave that may be the later part of another event.
 FIRST_DAY_ASSUMED = "maternity_first_day_assumed"

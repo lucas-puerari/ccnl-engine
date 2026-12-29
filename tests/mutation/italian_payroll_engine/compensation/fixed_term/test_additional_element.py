@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,21 +24,21 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.base import percentage_due
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.base import percentage_due
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     Permanent,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
+    from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
 
 
 def _run(year: int, years: int | None) -> PeriodResult:

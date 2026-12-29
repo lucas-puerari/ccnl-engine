@@ -13,14 +13,17 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import CompetenceYearResult, PayrollEngine
-from ccnl_engine.compensation.change.rules import blended_segments
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.employment.change.services import month_segments
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from italian_payroll_engine import CompetenceYearResult, PayrollEngine
+from italian_payroll_engine.compensation.change.rules import blended_segments
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.employment.change.services import month_segments
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _FULL = WeeklyHours(Decimal(40))

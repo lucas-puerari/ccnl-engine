@@ -7,9 +7,9 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_date,
@@ -236,7 +236,7 @@ class FamilyComposition:
 
     Used to compute the family deductions the employer applies as
     *sostituto d'imposta*, on the reddito complessivo of
-    :class:`~ccnl_engine.irpef.other_income.inputs.CurrentYearTaxFacts`.
+    :class:`~italian_payroll_engine.irpef.other_income.inputs.CurrentYearTaxFacts`.
     Eligibility conditions the engine cannot verify (residency, disability
     certification, the dependents' own income) are taken as declared; one
     left unknown grants no deduction (see :class:`Dependent`).  The children

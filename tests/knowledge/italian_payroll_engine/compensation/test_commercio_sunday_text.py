@@ -22,10 +22,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import HolidayWorkEvent, HolidayWorkKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _DAY = date(2026, 6, 1)

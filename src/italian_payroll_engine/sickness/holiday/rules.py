@@ -5,13 +5,17 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.sickness.holiday.models import SicknessHoliday
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = [
     "covered_holidays",

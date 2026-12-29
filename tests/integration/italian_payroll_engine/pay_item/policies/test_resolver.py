@@ -6,8 +6,8 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     CostAxis,
     PolicyContext,

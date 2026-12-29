@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 __all__ = ["TravelQuotas"]
 

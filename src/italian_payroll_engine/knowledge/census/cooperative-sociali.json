@@ -11,13 +11,13 @@
         "section": "Art. 41"
       },
       "discriminant": "unpaid_lateness",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[delay]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day-in-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[delay]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day-in-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[day]"
       ],
       "remediation": "Recheck arts. 41, 59 and 75."
     },
@@ -30,11 +30,11 @@
         "section": "Art. 60"
       },
       "discriminant": "annual_26_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+        "tests/mutation/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -47,13 +47,13 @@
         "section": "Art. 60"
       },
       "discriminant": "pro_rata_and_termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_ferie_of_the_month_of_the_hiring[16-accrued0]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_ferie_of_the_month_of_the_hiring[17-accrued1]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_ferie_of_the_month_of_the_hiring[16-accrued0]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_ferie_of_the_month_of_the_hiring[17-accrued1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
       ],
       "remediation": "Recheck art. 60 (PDF pp. 97-98)."
     },
@@ -66,11 +66,11 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
       ],
       "remediation": "Recheck art. 32 (PDF p. 67)."
     },
@@ -83,11 +83,11 @@
         "section": "Art. 15"
       },
       "discriminant": "statutory_disability_permits_no_reduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_the_disabled_cut_neither_ferie_nor_ratei"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_the_disabled_cut_neither_ferie_nor_ratei"
       ],
       "remediation": "Recheck art. 15 (PDF p. 41): the permits of L. 104/1992 art. 33 cut neither the ferie nor the tredicesima."
     },
@@ -100,21 +100,21 @@
         "section": "Art. 28(L)"
       },
       "discriminant": "apprentice_18_24_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[A2-None-8-1166.65]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[A2-None-9-1235.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[C2-None-9-1431.95]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[B-None-11-1221.27]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[B-None-12-1293.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[C1-None-12-1390.69]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-17-1391.93]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-18-1473.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D2-professionalizzante_educatore_titolato_24m-12-1555.05]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D2-professionalizzante_36m-12-1468.66]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[E2-None-18-1786.88]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[A2-None-8-1166.65]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[A2-None-9-1235.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[C2-None-9-1431.95]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[B-None-11-1221.27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[B-None-12-1293.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[C1-None-12-1390.69]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-17-1391.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-18-1473.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D2-professionalizzante_educatore_titolato_24m-12-1555.05]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D2-professionalizzante_36m-12-1468.66]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[E2-None-18-1786.88]"
       ],
       "remediation": "Recheck art. 28 L and N (PDF pp. 59-60)."
     },
@@ -127,11 +127,11 @@
         "section": "Art. 28(N)"
       },
       "discriminant": "apprentice_educator_and_oss",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship[professionalizzante_educatore_titolato_24m]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship[professionalizzante_educatore_titolato_24m]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/test_cooperative_sociali_probation.py::test_the_titled_educatore_track_pays_ninety_percent_from_month_13"
+        "tests/mutation/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_titled_educatore_track_pays_ninety_percent_from_month_13"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -144,11 +144,11 @@
         "section": "Art. 49"
       },
       "discriminant": "demotion_incapacity",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_pay_kept_by_an_unfit_worker_waits_for_a_new_renewal"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_pay_kept_by_an_unfit_worker_waits_for_a_new_renewal"
       ],
       "remediation": "Recheck art. 49 (PDF pp. 87-88): the pay kept is an absorbable element of the caller. DECLARED READING: 'futuri rinnovi contrattuali' are the renewals signed after the new job, not the tranches of one already signed; so IndividualElement.as_of is the day of the last tranche in force of the renewal signed before, 1 October 2025 at the earliest. The other reading would absorb 27.90 a month at B."
     },
@@ -161,11 +161,11 @@
         "section": "Art. 2(A)"
       },
       "discriminant": "disadvantaged_actual_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_disadvantaged_worker_has_the_pay_of_the_job"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_disadvantaged_worker_has_the_pay_of_the_job"
       ],
       "remediation": "Recheck art. 2 A (PDF pp. 22-23)."
     },
@@ -193,23 +193,23 @@
         "section": "Art. 76"
       },
       "discriminant": "levels_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[B]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C3]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D3]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[E2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[F2]"
       ],
       "remediation": "Recheck the table of art. 76 (PDF p. 106)."
     },
@@ -222,11 +222,11 @@
         "section": "Art. 50"
       },
       "discriminant": "promotion_difference",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_level_brings_its_minimo_and_its_scatti[promotion]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_level_brings_its_minimo_and_its_scatti[promotion]"
       ],
       "remediation": "Recheck arts. 50 and 80 (PDF pp. 88 and 111)."
     },
@@ -239,11 +239,11 @@
         "section": "Art. 45"
       },
       "discriminant": "reassigned_driver",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_level_brings_its_minimo_and_its_scatti[driver-on-other-work]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_level_brings_its_minimo_and_its_scatti[driver-on-other-work]"
       ],
       "remediation": "Recheck art. 45 (PDF p. 78): the caller states the level of the work given."
     },
@@ -256,11 +256,11 @@
         "section": "Art. 48"
       },
       "discriminant": "temporary_higher_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
       ],
       "remediation": "Recheck art. 48 (PDF p. 87)."
     },
@@ -288,11 +288,11 @@
         "section": "Verbale di accordo 26 gennaio 2024"
       },
       "discriminant": "tranche_dates",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]"
       ],
       "remediation": "Recheck the dates of the verbale of 26 January 2024 and of art. 76."
     },
@@ -305,11 +305,11 @@
         "section": "Art. 37(B)"
       },
       "discriminant": "transfer_preservation",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_contractor_keeps_the_scatti"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_contractor_keeps_the_scatti"
       ],
       "remediation": "Recheck art. 37 B (PDF p. 70): the pay above the CCNL is an individual element of the caller."
     },
@@ -337,11 +337,11 @@
         "section": "Art. 10(B-C)"
       },
       "discriminant": "negative_result_and_tfr_exclusion",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
       "calculation": "bonus_pdr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_ptr_is_out_of_every_institute"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_ptr_is_out_of_every_institute"
       ],
       "remediation": "Recheck art. 10 B and C (PDF p. 39): out of every institute and of the TFR; with a loss in the year no PTR is due, and the caller states none."
     },
@@ -414,11 +414,11 @@
         "section": "Art. 81"
       },
       "discriminant": "cash_30_99",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: cash_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -446,13 +446,13 @@
         "section": "Disposizione finale"
       },
       "discriminant": "employer_by_association",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds",
       "calculation": "contractual_service_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale-1.56-0.78]",
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale_federsolidarieta-0.23-0.12]",
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale_legacoop_agci-0.31-0.16]"
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale-1.56-0.78]",
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale_federsolidarieta-0.23-0.12]",
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_service_contribution_when_the_employer_names_it[servizio_contrattuale_legacoop_agci-0.31-0.16]"
       ],
       "remediation": "Recheck the disposizione finale (PDF p. 116): the employer names the fund of its association."
     },
@@ -495,11 +495,11 @@
         "section": "L. 142/2001 Art. 3(1)"
       },
       "discriminant": "national_minimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
       "calculation": "cooperative_member_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_three_tranches_of_the_minimo[C1]"
       ],
       "remediation": "L. 142/2001 art. 3 c. 1 (PDF p. 253): a member employed has the minimi of the CCNL, those of every worker."
     },
@@ -512,12 +512,12 @@
         "section": "Art. 42"
       },
       "discriminant": "four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[other-reason]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[two-days]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[other-reason]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[two-days]"
       ],
       "remediation": "Recheck art. 42 (PDF p. 74)."
     },
@@ -530,11 +530,11 @@
         "section": "Art. 42(C)"
       },
       "discriminant": "unjustified_absence_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_fine_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_fine_cap",
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[one-day]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_a_fine_stops_at_its_cap[one-day]"
       ],
       "remediation": "Recheck art. 42 C (PDF p. 76)."
     },
@@ -637,12 +637,12 @@
         "section": "Quattordicesima mensilità"
       },
       "discriminant": "accrual_july_to_june",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_fourteenth_from_july_to_june[july-to-june]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_fourteenth_from_july_to_june[four-months]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_fourteenth_from_july_to_june[july-to-june]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_fourteenth_from_july_to_june[four-months]"
       ],
       "remediation": "Recheck art. 79 bis (PDF p. 110); the text gives no window: July to June is that of the circular of Legacoop of the renewal (p. 5)."
     },
@@ -655,12 +655,12 @@
         "section": "Art. 79bis"
       },
       "discriminant": "half_month_june_and_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/extra_month/test_services.py::TestStandaloneExtraRun::test_half_quattordicesima_takes_the_ccnl_fraction",
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/mutation/italian_payroll_engine/extra_month/test_services.py::TestStandaloneExtraRun::test_half_quattordicesima_takes_the_ccnl_fraction",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 79 bis on the signed agreement (deposit CNEL T151 179967, PDF p. 22): the edition of 2025 leaves out its paragraph on the periods without pay."
     },
@@ -673,12 +673,12 @@
         "section": "Art. 47(E)"
       },
       "discriminant": "additional_months_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances[IND_FUN]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances[IND_FUN]",
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[thirteenth]",
-        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[fourteenth]"
+        "tests/knowledge/italian_payroll_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_cooperative_sociali_quadri.py::test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr[fourteenth]"
       ],
       "remediation": "Recheck art. 47 E (PDF p. 87)."
     },
@@ -691,11 +691,11 @@
         "section": "Art. 78"
       },
       "discriminant": "disadvantaged_mentor_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -708,11 +708,11 @@
         "section": "Art. 47(E)"
       },
       "discriminant": "quadri_e2_f1_f2",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[E2Q,F1Q,F2Q].fixed_allowances",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[E2Q,F1Q,F2Q].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[E2Q-medico-77.47-258.23]"
+        "tests/knowledge/italian_payroll_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[E2Q-medico-77.47-258.23]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -725,11 +725,11 @@
         "section": "Art. 63"
       },
       "discriminant": "compulsory_100_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[cooperative-sociali]"
+        "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[cooperative-sociali]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
@@ -742,11 +742,11 @@
         "section": "Art. 62 bis"
       },
       "discriminant": "violence_leave_statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_leave_of_the_victims_of_violence"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_leave_of_the_victims_of_violence"
       ],
       "remediation": "Recheck art. 62 bis (PDF p. 98), which refers to art. 24 D.Lgs. 80/2015 and adds nothing to it."
     },
@@ -759,11 +759,11 @@
         "section": "Art. 54"
       },
       "discriminant": "ordinary_and_guard",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_cooperative_sociali_night.py::test_nights_are_paid_by_their_length"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_nights_are_paid_by_their_length"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -776,11 +776,11 @@
         "section": "Art. 58"
       },
       "discriminant": "remote_hour_1_55",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.turn_rate",
-      "calculation": "src/ccnl_engine: on_call",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.turn_rate",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -793,11 +793,11 @@
         "section": "Art. 57"
       },
       "discriminant": "residential_monthly_77_47",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: on_call",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -810,11 +810,11 @@
         "section": "Art. 57"
       },
       "discriminant": "residential_night_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.night_rate",
-      "calculation": "src/ccnl_engine: on_call",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.night_rate",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -827,14 +827,14 @@
         "section": "Art. 53"
       },
       "discriminant": "day_night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive-night]"
       ],
       "remediation": "Recheck art. 53 when the text changes; it puts the premium on the minimi and is silent on the hour, paid whole."
     },
@@ -847,11 +847,11 @@
         "section": "Art. 52"
       },
       "discriminant": "flexibility_unrecovered",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]"
       ],
       "remediation": "Recheck art. 52 (PDF p. 91): the hours not recovered in six months are overtime, stated as an OvertimeEvent."
     },
@@ -864,13 +864,13 @@
         "section": "Art. 58"
       },
       "discriminant": "on_call_callout",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[festive]"
       ],
       "remediation": "Recheck art. 58 (PDF p. 94): the hours worked on a call are overtime, stated as an OvertimeEvent beside the turn."
     },
@@ -883,11 +883,11 @@
         "section": "Art. 30(6)"
       },
       "discriminant": "telework_authorized",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_overtime_pays_the_whole_hour_and_a_premium_on_the_minimo[day]"
       ],
       "remediation": "Recheck art. 30.6 (PDF p. 65): asked for by the employer, they are the hours of art. 53."
     },
@@ -900,11 +900,11 @@
         "section": "Art. 60"
       },
       "discriminant": "abolished_holidays_four_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+        "tests/mutation/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -992,11 +992,11 @@
         "section": "Art. 54"
       },
       "discriminant": "night_worker_26h",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles1-rol1]"
+        "tests/mutation/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles1-rol1]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1009,12 +1009,12 @@
         "section": "Art. 9(C)(2)"
       },
       "discriminant": "november_fourth_company_option",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits0-paid0]",
-        "tests/knowledge/ccnl_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits1-paid1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits0-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits1-paid1]"
       ],
       "remediation": "Recheck art. 60 (PDF p. 97) and art. 9 C (p. 28) when the text changes. The caller names the day taken as a permit (PeriodFacts.holidays_as_permit); without it the day more is paid."
     },
@@ -1057,12 +1057,12 @@
         "section": "Art. 69"
       },
       "discriminant": "study_exam_150h",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.study_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.study_permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_150_hours_of_study[full]",
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_150_hours_of_study[part]"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_150_hours_of_study[full]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_150_hours_of_study[part]"
       ],
       "remediation": "Recheck art. 69 (PDF p. 102); a part time keeps the 150 hours (declared reading); the exam permits have no number of hours and are in the pay of the month."
     },
@@ -1120,11 +1120,11 @@
         "section": "Art. 26(E)"
       },
       "discriminant": "elastic_duration_gt30",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_AUMENTO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_AUMENTO]",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[added]"
       ],
       "remediation": "Recheck art. 26 E; past 30% the contract hours of the month are stated beside those added."
     },
@@ -1137,11 +1137,11 @@
         "section": "Art. 26(D)"
       },
       "discriminant": "elastic_schedule_gt30",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_COLLOCAZIONE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_COLLOCAZIONE]",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[moved]"
       ],
       "remediation": "Recheck art. 26 D; past 30% of the hours of the month the caller states all the contract hours of the month."
     },
@@ -1154,12 +1154,12 @@
         "section": "Art. 26(C)"
       },
       "discriminant": "supplemental_27_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_supplementary_hours_are_out_of_the_tfr"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_supplementary_hours_are_out_of_the_tfr"
       ],
       "remediation": "Recheck art. 26 C when the text changes."
     },
@@ -1172,11 +1172,11 @@
         "section": "Art. 78"
       },
       "discriminant": "health_profiles_and_director",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[F2Q-direttore-232.41-232.41]"
+        "tests/knowledge/italian_payroll_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[F2Q-direttore-232.41-232.41]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1189,11 +1189,11 @@
         "section": "Art. 28(I)"
       },
       "discriminant": "apprentice_no_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-18-1473.81]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D1-None-18-1473.81]"
       ],
       "remediation": "Recheck art. 28 I.5 (PDF p. 59)."
     },
@@ -1206,14 +1206,14 @@
         "section": "Art. 80"
       },
       "discriminant": "five_biennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-march]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[four]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[five]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[biennio-in-february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[four]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_a_scatto_starts_the_month_after_its_biennio[five]"
       ],
       "remediation": "Recheck art. 80."
     },
@@ -1226,11 +1226,11 @@
         "section": "Art. 64"
       },
       "discriminant": "military_service",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.military_recall",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.military_recall",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_recall_to_arms_is_advanced_and_kept_in_the_tfr"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_recall_to_arms_is_advanced_and_kept_in_the_tfr"
       ],
       "remediation": "Recheck art. 64 (PDF p. 99). The leva is suspended by L. 226/2004: the recall is what is left, and its treatment on ferie and extra months is a declared reading."
     },
@@ -1243,23 +1243,23 @@
         "section": "Art. 80"
       },
       "discriminant": "monthly_amounts_by_level_and_promotion",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[B]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C3]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D3]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E2]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[E2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_minimi_text.py::test_the_month_with_the_scatti[F2]"
       ],
       "remediation": "Recheck the table of art. 80 (PDF p. 111); C3, printed 20,63, is paid as D1 (nota esplicativa, p. 84). At a promotion the scatti take the amount of the new position and the biennio goes on: the caller changes level_code alone."
     },
@@ -1272,11 +1272,11 @@
         "section": "Art. 37(B)"
       },
       "discriminant": "transfer_preservation",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_contractor_keeps_the_scatti"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_a_new_contractor_keeps_the_scatti"
       ],
       "remediation": "Recheck art. 37 B (PDF p. 70): the caller states the service from the first employer."
     },
@@ -1289,11 +1289,11 @@
         "section": "Art. 56"
       },
       "discriminant": "rotating_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_cooperative_sociali_night.py::test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1306,12 +1306,12 @@
         "section": "Art. 71"
       },
       "discriminant": "full_pay_to_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_sickness_is_paid_whole_to_the_180th_day[two-weeks]",
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_sickness_is_paid_whole_to_the_180th_day[past-day-180]"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_sickness_is_paid_whole_to_the_180th_day[two-weeks]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_sickness_is_paid_whole_to_the_180th_day[past-day-180]"
       ],
       "remediation": "Recheck art. 71 (PDF p. 104)."
     },
@@ -1324,11 +1324,11 @@
         "section": "Art. 28(M)"
       },
       "discriminant": "apprentice_probation_inps",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules.after_probation",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules.after_probation",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/test_cooperative_sociali_probation.py::test_the_prova_has_the_inps_share_alone[period0-expected0]"
+        "tests/mutation/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_prova_has_the_inps_share_alone[period0-expected0]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1341,12 +1341,12 @@
         "section": "L. 381/1991 Art. 4(3–3-bis)"
       },
       "discriminant": "disadvantaged_exempt_and_detained_reduced",
-      "rule": "src/ccnl_engine/contribution/exemption/social.py#social_relief",
+      "rule": "src/italian_payroll_engine/contribution/exemption/social.py#social_relief",
       "calculation": "social_contributions",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/contribution/exemption/test_social.py::test_both_shares_fall_to_zero",
-        "tests/mutation/ccnl_engine/contribution/exemption/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate"
+        "tests/mutation/italian_payroll_engine/contribution/exemption/test_social.py::test_both_shares_fall_to_zero",
+        "tests/mutation/italian_payroll_engine/contribution/exemption/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate"
       ],
       "remediation": "Recheck L. 381/1991 art. 4 cc. 3 and 3-bis (PDF p. 248) and the decree of the 95%."
     },
@@ -1374,11 +1374,11 @@
         "section": "Art. 60"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]"
       ],
       "remediation": "Recheck art. 60 (PDF p. 97) when the text changes. The paid permit in the place of the day is the row paid_leave_november_fourth_company_option."
     },
@@ -1391,12 +1391,12 @@
         "section": "Art. 59"
       },
       "discriminant": "public_holidays_and_restday_1_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[imputable_to_worker-1563.80]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[imputable_to_worker-1563.80]"
       ],
       "remediation": "Recheck art. 59; the quota is not added in an absence of the worker's choice or fault, declared reading."
     },
@@ -1409,12 +1409,12 @@
         "section": "Art. 55"
       },
       "discriminant": "sunday_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_sunday_and_a_holiday_add_15_percent_of_the_minimo[holiday]"
       ],
       "remediation": "Recheck art. 55."
     },
@@ -1427,11 +1427,11 @@
         "section": "Art. 87"
       },
       "discriminant": "employer_10_month_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: supplementary_health",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: supplementary_health",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_health_fund"
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_health_fund"
       ],
       "remediation": "Recheck art. 87 (PDF p. 114)."
     },
@@ -1444,11 +1444,11 @@
         "section": "Art. 86"
       },
       "discriminant": "employer_employee_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: supplementary_pension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-after]"
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-after]"
       ],
       "remediation": "Recheck art. 86 (PDF p. 113). A member employed before 29 April 1993 may give 26% of the TFR: PensionFundEnrolment.tfr_share."
     },
@@ -1461,12 +1461,12 @@
         "section": "Art. 86"
       },
       "discriminant": "enrollment_fee_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-of-the-enrolment]",
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-after]"
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-of-the-enrolment]",
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[month-after]"
       ],
       "remediation": "Recheck art. 86 (PDF p. 113)."
     },
@@ -1479,11 +1479,11 @@
         "section": "Art. 86"
       },
       "discriminant": "transfer_continuity",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[enrolled-with-the-former-employer]"
+        "tests/knowledge/italian_payroll_engine/fund/test_cooperative_sociali_funds_text.py::test_the_pension_fund_and_its_fee[enrolled-with-the-former-employer]"
       ],
       "remediation": "Recheck art. 86 (PDF p. 114): the caller states the first enrolment, before the hiring."
     },
@@ -1496,12 +1496,12 @@
         "section": "Art. 42"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[suspension]",
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[disciplinary_suspension-1563.80]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_an_unpaid_absence_loses_its_hours[suspension]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[disciplinary_suspension-1563.80]"
       ],
       "remediation": "Recheck art. 42: the days of the suspension, four at most, are an unpaid absence of reason disciplinary_suspension."
     },
@@ -1514,11 +1514,11 @@
         "section": "Art. 42(E)"
       },
       "discriminant": "dismissal_for_cause",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
       ],
       "remediation": "Recheck art. 42 E (PDF p. 77)."
     },
@@ -1531,13 +1531,13 @@
         "section": "Art. 33"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[dismissal-30-days]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[dismissal-15-days]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[dismissal-30-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[dismissal-15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_not_given_is_paid[resignation]"
       ],
       "remediation": "Recheck art. 33 (PDF p. 68)."
     },
@@ -1550,11 +1550,11 @@
         "section": "Art. 33"
       },
       "discriminant": "levels_upto_three_years_and_over",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-cooperative-sociali-F1Q-37-0-120-None]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-cooperative-sociali-F1Q-37-0-120-None]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1567,11 +1567,11 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
       ],
       "remediation": "Recheck art. 32 (PDF p. 67)."
     },
@@ -1584,11 +1584,11 @@
         "section": "Art. 35"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.supplement_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_regular_work_is_in_the_tfr"
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_regular_work_is_in_the_tfr"
       ],
       "remediation": "Recheck art. 35, which leaves the base to L. 297/1982."
     },
@@ -1601,13 +1601,13 @@
         "section": "Art. 79"
       },
       "discriminant": "annual_and_prorata",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[whole-year]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[18-working-days]",
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[15-working-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[whole-year]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[18-working-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_thirteenth_by_twelfths[15-working-days]"
       ],
       "remediation": "Recheck art. 79 (PDF p. 110)."
     },
@@ -1620,11 +1620,11 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_an_end_in_the_probation_pays_the_ratei"
       ],
       "remediation": "Recheck art. 32 (PDF p. 67); it does not name the 14th, whose twelfth is paid (declared reading)."
     },
@@ -1667,11 +1667,11 @@
         "section": "Art. 22"
       },
       "discriminant": "delegated_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.union_dues",
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_the_dues_of_the_delegation"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_cooperative_sociali_fine_dues_text.py::test_the_dues_of_the_delegation"
       ],
       "remediation": "Recheck art. 22 (PDF pp. 43-44)."
     },
@@ -1684,11 +1684,11 @@
         "section": "Art. 45"
       },
       "discriminant": "driving_licence_nine_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 45 (PDF p. 78)."
     },
@@ -1701,11 +1701,11 @@
         "section": "Art. 61"
       },
       "discriminant": "personal_38h",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[hours]"
       ],
       "remediation": "Recheck art. 61 (PDF p. 98): the caller states only the hours not made up in the two months after."
     },
@@ -1718,11 +1718,11 @@
         "section": "Art. 67"
       },
       "discriminant": "personal_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 67 (PDF p. 100). The leave is 'senza decorrenza dell'anzianità ad alcun effetto': the biennio of the scatti stops too, and the caller states the service without those months (SeniorityFact)."
     },
@@ -1735,11 +1735,11 @@
         "section": "L. 300/1970 Art. 31"
       },
       "discriminant": "public_office_mandate",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 19 (PDF p. 43) and L. 300/1970 art. 31 (p. 274)."
     },
@@ -1752,11 +1752,11 @@
         "section": "L. 300/1970 Art. 24"
       },
       "discriminant": "union_official_8_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[day]"
       ],
       "remediation": "Recheck art. 17 (PDF p. 42) and L. 300/1970 art. 24 (p. 272)."
     },
@@ -1769,11 +1769,11 @@
         "section": "Art. 68"
       },
       "discriminant": "voting_nonresident_one_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_short_leave_without_pay[day]"
       ],
       "remediation": "Recheck art. 68 (PDF p. 100)."
     },
@@ -1786,13 +1786,13 @@
         "section": "Art. 28(B)"
       },
       "discriminant": "apprentice_eligible_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[A1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[F1]",
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[F2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[F1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_the_levels_without_an_apprenticeship[F2]"
       ],
       "remediation": "Recheck art. 28 B.3 (PDF p. 56). The health profiles it leaves out (infermiere, fisioterapista, logopedista, psicomotricista, medico, psicologo) share D1, D2 and E2 with others: the caller answers for the job."
     },
@@ -1835,11 +1835,11 @@
         "section": "Art. 47"
       },
       "discriminant": "educator_d2_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_educatore_of_2026_is_a_d2_without_the_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_educatore_of_2026_is_a_d2_without_the_element"
       ],
       "remediation": "Recheck art. 47 (PDF pp. 84-85). The caller states D2 from January 2026: a run at D1 with the role educatore_etdr pays D1, 92.84 a month less with a scatto, without a notice."
     },
@@ -1897,11 +1897,11 @@
         "section": "Art. 75"
       },
       "discriminant": "divisor_165",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: workplace_injury, overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1929,11 +1929,11 @@
         "section": "Art. 51"
       },
       "discriminant": "hourly_divisor_165",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: workplace_injury, overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1946,11 +1946,11 @@
         "section": "Art. 51"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_cooperative_sociali"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1963,11 +1963,11 @@
         "section": "Art. 72"
       },
       "discriminant": "full_pay_to_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_the_last_day_of_cooperative_sociali"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_the_last_day_of_cooperative_sociali"
       ],
       "remediation": "Recheck art. 72 at the next renewal"
     },
@@ -1980,11 +1980,11 @@
         "section": "Art. 72"
       },
       "discriminant": "retention_and_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_an_injury_keeps_the_service"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_an_injury_keeps_the_service"
       ],
       "remediation": "Recheck art. 72 (PDF pp. 104-105)."
     }

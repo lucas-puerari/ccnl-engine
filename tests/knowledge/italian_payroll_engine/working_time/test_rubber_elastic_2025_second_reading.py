@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 AGREEMENT = Path(__file__).resolve().parents[4] / (
-    "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json"
+    "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json"
 )
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")

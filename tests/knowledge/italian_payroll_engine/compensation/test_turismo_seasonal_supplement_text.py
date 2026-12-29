@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -38,9 +38,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
-from ccnl_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
+from italian_payroll_engine.compensation.seasonal.services import SEASONAL_RATE_UNKNOWN
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -50,10 +50,10 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.results import AccountKind
+from italian_payroll_engine.results import AccountKind
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _HIRED = date(2026, 6, 1)
 _SEASON = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL)

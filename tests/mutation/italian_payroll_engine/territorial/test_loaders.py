@@ -6,11 +6,14 @@ import json
 
 import pytest
 
-from ccnl_engine.bundle.loaders import Resource
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.territorial import loaders
-from ccnl_engine.territorial.loaders import load_territorial_tables, parse_tables
-from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
+from italian_payroll_engine.bundle.loaders import Resource
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.territorial import loaders
+from italian_payroll_engine.territorial.loaders import (
+    load_territorial_tables,
+    parse_tables,
+)
+from tests.mutation.italian_payroll_engine.territorial.builders import FAMILY, document
 
 
 def test_the_bundle_holds_the_tables_of_thirty_seven_groups() -> None:

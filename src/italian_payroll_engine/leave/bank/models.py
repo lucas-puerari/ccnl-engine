@@ -7,10 +7,10 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
-from ccnl_engine.working_time.event_kinds import OvertimeKind  # noqa: TC001
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind  # noqa: TC001
 
 __all__ = ["OvertimeBank"]
 

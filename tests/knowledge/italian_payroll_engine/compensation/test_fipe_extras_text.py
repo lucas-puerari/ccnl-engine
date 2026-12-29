@@ -28,7 +28,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -37,18 +37,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem")
 

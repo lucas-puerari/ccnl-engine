@@ -40,22 +40,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import DismissalGround
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import DismissalGround
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     LeaveTakenEvent,
     NoticeIndemnityEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
     TerminationCause,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,
@@ -63,8 +63,8 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

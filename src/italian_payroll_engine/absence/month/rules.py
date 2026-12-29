@@ -35,7 +35,7 @@ day of an injury), keeps one quota is the reading of the engine, from the law
 
 Beside a sickness or another suspension with its own pay the three hold for
 the leaves without employer pay together, parental and extraordinary leaves
-included (:mod:`ccnl_engine.absence.month.room.services`); the allowances no
+included (:mod:`italian_payroll_engine.absence.month.room.services`); the allowances no
 daily quota counts then stay.
 
 Limits:
@@ -55,7 +55,8 @@ Limits:
   lost and do not say the hours worked are unpaid; the letter of the clause
   alone, the other reading, leaves what the hours lost do not take;
 - the hours a daily divisor deducts at the hourly quota (Logistica art. 61
-  c. 3) come on top of the days (:mod:`~ccnl_engine.absence.month.limit.rules`);
+  c. 3) come on top of the days
+  (:mod:`~italian_payroll_engine.absence.month.limit.rules`);
 - a part-timer deducted by the hour, or on a vertical pattern, has only the pay
   as limit: the day is another.
 """
@@ -66,18 +67,18 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.proration.rules import payable_days
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.proration.rules import payable_days
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.components import in_kind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "deduction_limit",

@@ -5,18 +5,18 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import NoPensionFund
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import NoPensionFund
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["LATERIZI", "SUNDAY", "TERME", "WEEKDAY", "context"]
 

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,17 +16,20 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.meal.services import meal_benefit, meal_benefit_issue
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.types import RunKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.compensation.meal.services import (
+    meal_benefit,
+    meal_benefit_issue,
+)
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.types import RunKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _run(

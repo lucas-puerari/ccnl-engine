@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from tests.unit.ccnl_engine.builders import make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from tests.unit.italian_payroll_engine.builders import make_ccnl_dict
 
 
 def test_additional_months_period_requires_provenance() -> None:

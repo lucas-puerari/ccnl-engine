@@ -6,10 +6,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.personal_withholding.damage.inputs import DamageClaim, DamagedThing
-from ccnl_engine.personal_withholding.damage.rules import charged, unknown_facts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
+from italian_payroll_engine.personal_withholding.damage.rules import (
+    charged,
+    unknown_facts,
+)
 
 _RULES = load_ccnl("logistica-trasporto-confetra").work_rules
 assert _RULES is not None

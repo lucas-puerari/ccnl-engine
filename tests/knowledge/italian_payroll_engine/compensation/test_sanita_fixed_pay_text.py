@@ -29,10 +29,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.knowledge.ccnl_engine.sanita_cases import run
+from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("sanita-aran")
 

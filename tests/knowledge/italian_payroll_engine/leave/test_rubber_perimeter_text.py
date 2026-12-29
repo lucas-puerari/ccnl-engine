@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,9 +16,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -26,7 +26,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import accrued, month
+from tests.knowledge.italian_payroll_engine.leave.unpaid_absence_cases import (
+    accrued,
+    month,
+)
 
 CCNL = "gomma-plastica-federazione-gomma-plastica"
 

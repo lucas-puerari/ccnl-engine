@@ -15,12 +15,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.seniority.rules import _seniority_amount, seniority_maximum
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.seniority.rules import _seniority_amount, seniority_maximum
 
 if TYPE_CHECKING:
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _SLUG = "cooperative-consorzi-agricoli"
 _AS_OF = date(2026, 6, 1)

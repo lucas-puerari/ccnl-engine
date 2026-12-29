@@ -7,12 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.events import AbsenceEvent
-from tests.knowledge.ccnl_engine.pension_fund.builders import member_run, posted, shares
-from tests.knowledge.ccnl_engine.support import regular_period
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.events import AbsenceEvent
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
+    member_run,
+    posted,
+    shares,
+)
+from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _ID = "gomma-plastica-federazione-gomma-plastica"

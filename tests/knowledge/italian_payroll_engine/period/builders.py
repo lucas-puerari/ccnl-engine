@@ -1,7 +1,7 @@
 """Concia D2 requests of 2026 with every public fact stated explicitly.
 
 The scenario of
-:mod:`tests.knowledge.ccnl_engine.period.oracles`
+:mod:`tests.knowledge.italian_payroll_engine.period.oracles`
 (an industrial tannery with 50 employees, level D2 hired on 1 January 2026,
 resident in Alghero, 2025 income of 40,000 EUR), an operaio, whose
 employer INPS rate the industria sets by category, with each field a caller
@@ -22,7 +22,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -31,7 +31,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributionHistory,
     CurrentYearTaxFacts,
     EmployerActivity,
@@ -46,10 +46,10 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 __all__ = [
     "CONCIA_D2",
@@ -102,7 +102,7 @@ def regular_run(
     """Return the request of the regular run of ``month`` 2026, paid on the 28th.
 
     ``opening_state`` left to ``None`` keeps the default of
-    :class:`~ccnl_engine.PeriodInput`, the zero state, the one fact this
+    :class:`~italian_payroll_engine.PeriodInput`, the zero state, the one fact this
     builder does not state: it is the fact of the January run only, and a
     later month without the state of the months before has a
     ``missing_fact opening_state`` blocker.

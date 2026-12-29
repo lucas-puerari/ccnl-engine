@@ -7,17 +7,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.weather.rules import (
+from italian_payroll_engine.absence.insured.weather.rules import (
     month_hours,
     stop_pay,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.hourly.base import hour_pay
-from ccnl_engine.compensation.hourly.models import HourlyPercentage
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hourly.base import hour_pay
+from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
 
 
 @pytest.mark.parametrize(

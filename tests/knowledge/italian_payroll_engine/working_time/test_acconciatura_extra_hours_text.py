@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -39,7 +39,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     LeaveBucket,
@@ -47,7 +47,7 @@ from ccnl_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LeaveBalance,
     NoPensionFund,
@@ -57,12 +57,15 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

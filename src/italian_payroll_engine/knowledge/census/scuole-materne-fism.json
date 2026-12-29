@@ -11,16 +11,16 @@
         "section": "Art. 64"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine/leave/accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine/leave/accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_leave_year_starts_in_september",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_what_is_left_to_who_leaves_in_july",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_a_week_of_ferie_takes_six_days"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_leave_year_starts_in_september",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_what_is_left_to_who_leaves_in_july",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_a_week_of_ferie_takes_six_days"
       ],
       "remediation": "Recheck art. 64 (p. 43) on a renewal. The leave year is 1 September to 31 August and the balances are named by the year it ends in. Our reading: days of a six-day week (art. 60), a twelfth for a month of more than fifteen days, the ferie left at the end paid in 26ths"
     },
@@ -33,13 +33,13 @@
         "section": "Art. 27.8"
       },
       "discriminant": "levels_1_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[0]",
-      "calculation": "src/ccnl_engine/apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[0]",
+      "calculation": "src/italian_payroll_engine/apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-5-1303.16]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-6-1375.55]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-12-1447.95]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-5-1303.16]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-6-1375.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-12-1447.95]"
       ],
       "remediation": "Recheck art. 27.8 (p. 23) on a renewal"
     },
@@ -52,12 +52,12 @@
         "section": "Art. 27.8"
       },
       "discriminant": "levels_4_8",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[1]",
-      "calculation": "src/ccnl_engine/apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[1]",
+      "calculation": "src/italian_payroll_engine/apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-11-1493.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-12-1659.55]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-11-1493.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-12-1659.55]"
       ],
       "remediation": "Recheck art. 27.8 (p. 23) on a renewal"
     },
@@ -70,15 +70,15 @@
         "section": "Art. 51"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_injury",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
       ],
       "remediation": "Recheck art. 51 (p. 37) on a renewal: the day is a twenty-sixth, whatever the days of the week"
     },
@@ -121,13 +121,13 @@
         "section": "Art. 51"
       },
       "discriminant": "hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[37-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[37-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -140,18 +140,18 @@
         "section": "Art. 2, tabella"
       },
       "discriminant": "levels_1_8_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
       ],
       "remediation": "Recheck the table of art. 2 of the accord of 7 July 2026 (p. 2) on a renewal"
     },
@@ -164,18 +164,18 @@
         "section": "Art. 2, tabella"
       },
       "discriminant": "levels_1_8_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
       ],
       "remediation": "Recheck the table of art. 2 of the accord of 7 July 2026 (p. 2) on a renewal"
     },
@@ -218,11 +218,11 @@
         "section": "Annex 6, section E"
       },
       "discriminant": "daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine/absence/insured",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine/absence/insured",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_nursing_rests"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_nursing_rests"
       ],
       "remediation": "Recheck annex 6 E (p. 86) on a renewal: the whole pay of the hours, borne by INPS"
     },
@@ -235,11 +235,11 @@
         "section": "Annex 6, section F"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[child_sickness]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[child_sickness]"
       ],
       "remediation": "Recheck annex 6 F (p. 87) on a renewal"
     },
@@ -267,12 +267,12 @@
         "section": "Art. 48"
       },
       "discriminant": "level_viii",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VIII-coordinatore-30.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VIII-coordinatore-30.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
@@ -285,11 +285,11 @@
         "section": "Art. 48"
       },
       "discriminant": "nursery_v",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[V-coordinatore_nido-20.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[V-coordinatore_nido-20.00]"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
@@ -302,12 +302,12 @@
         "section": "Art. 48"
       },
       "discriminant": "nursery_vii",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_1_sezioni-12.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_10_sezioni-120.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_1_sezioni-12.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_10_sezioni-120.00]"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
@@ -320,11 +320,11 @@
         "section": "Art. 48"
       },
       "discriminant": "school_nursery_vii",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_5_sezioni-60.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_5_sezioni-60.00]"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
@@ -337,12 +337,12 @@
         "section": "Art. 48"
       },
       "discriminant": "school_vii",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_4_sezioni-48.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_4_sezioni-48.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
@@ -355,13 +355,13 @@
         "section": "Art. 48"
       },
       "discriminant": "teacher_vi",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_1_sezioni-25.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_4_sezioni-100.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_1_sezioni-25.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_4_sezioni-100.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_coordination_of_an_apprentice"
       ],
       "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. An apprentice has it at the percentage of the pay (arts. 27.8 and 40). The caller states the role (Employment.roles)"
     },
@@ -374,14 +374,14 @@
         "section": "Art. 90"
       },
       "discriminant": "two_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine/termination/notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine/termination/notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[I-3137.23]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VI-3595.69]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VII-5928.62]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VIII-6062.75]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_death[I-3137.23]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_death[VI-3595.69]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_death[VII-5928.62]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_death[VIII-6062.75]"
       ],
       "remediation": "Recheck art. 90 (p. 55) on a renewal. Our reading, for the worker: the levels VII and VIII keep the three months of their notice, which art. 2122 c.c. gives, more than the two of the clause"
     },
@@ -394,11 +394,11 @@
         "section": "Art. 82"
       },
       "discriminant": "fine",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.fine_caps",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.fine_caps",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_fine_stops_at_four_hours_of_the_paga_base"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_fine_stops_at_four_hours_of_the_paga_base"
       ],
       "remediation": "Recheck art. 82 (p. 51) on a renewal"
     },
@@ -411,11 +411,11 @@
         "section": "Art. 82 d"
       },
       "discriminant": "suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_suspension_of_three_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_suspension_of_three_days"
       ],
       "remediation": "Recheck art. 82 (p. 51) on a renewal"
     },
@@ -428,15 +428,15 @@
         "section": "Art. 21.10"
       },
       "discriminant": "equal_treatment",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules",
-      "calculation": "src/ccnl_engine/period",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules",
+      "calculation": "src/italian_payroll_engine/period",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[fixed-term]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_fixed_term_is_paid_like_the_others"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[fixed-term]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_fixed_term_is_paid_like_the_others"
       ],
       "remediation": "Recheck art. 21.10 (p. 18) on a renewal: the ferie, the 13th and the TFR have no other rule for a fixed term"
     },
@@ -450,10 +450,10 @@
       },
       "discriminant": "first_ten_days",
       "rule": "ccnl/scuole-materne-fism:fixed-term",
-      "calculation": "src/ccnl_engine/employment/fixed_term",
+      "calculation": "src/italian_payroll_engine/employment/fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
       ],
       "remediation": "Recheck art. 21.6 (p. 17) on a renewal: the clause repeats art. 22 c. 1 of D.Lgs. 81/2015"
     },
@@ -467,10 +467,10 @@
       },
       "discriminant": "later_days",
       "rule": "ccnl/scuole-materne-fism:fixed-term",
-      "calculation": "src/ccnl_engine/employment/fixed_term",
+      "calculation": "src/italian_payroll_engine/employment/fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
       ],
       "remediation": "Recheck art. 21.6 (p. 17) on a renewal: the clause repeats art. 22 c. 1 of D.Lgs. 81/2015"
     },
@@ -483,14 +483,14 @@
         "section": "Art. 6"
       },
       "discriminant": "fixed_term_eligibility",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine/fund/health/coverage",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine/fund/health/coverage",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[permanent]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[apprentice]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[three-months]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[a-day-less]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[permanent]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[apprentice]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[three-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[a-day-less]"
       ],
       "remediation": "Recheck art. 45 bis (p. 35) and art. 6 of the accord of 7 July 2026 (p. 6) on a renewal. Our reading: a term of exactly three months, neither \"superiore\" nor \"inferiore a tre mesi\", is in"
     },
@@ -503,13 +503,13 @@
         "section": "Art. 6"
       },
       "discriminant": "monthly_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine/fund/health",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine/fund/health",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[3-7.00]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[6-7.00]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[7-7.04]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_health_cover[3-7.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_health_cover[6-7.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_health_cover[7-7.04]"
       ],
       "remediation": "Recheck art. 45 bis (p. 35) and art. 6 of the accord of 7 July 2026 (p. 6) on a renewal"
     },
@@ -522,11 +522,11 @@
         "section": "Art. 38"
       },
       "discriminant": "mixed_roles",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/compensation/element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/compensation/element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]"
       ],
       "remediation": "Art. 38 (p. 31): the level of the main duties, which the caller states as the level of the worker"
     },
@@ -539,11 +539,11 @@
         "section": "Art. 37"
       },
       "discriminant": "temporary",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#ruleset",
-      "calculation": "src/ccnl_engine/employment/assignment",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#ruleset",
+      "calculation": "src/italian_payroll_engine/employment/assignment",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_higher_duties_of_nine_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_higher_duties_of_nine_days"
       ],
       "remediation": "Recheck art. 37 (p. 31) on a renewal: from six working days in a row, for the whole time"
     },
@@ -556,14 +556,14 @@
         "section": "Art. 65"
       },
       "discriminant": "abolished_four_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine/leave/deadline/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine/leave/deadline/rules.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[full-time]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[one-taken]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_of_who_works_from_january"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[full-time]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[one-taken]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_of_who_works_from_january"
       ],
       "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. Our reading: a twelfth of the four days a month of the school year, as the ferie"
     },
@@ -576,11 +576,11 @@
         "section": "Art. 65"
       },
       "discriminant": "fourth_november_unworked",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine/holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine/holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
       ],
       "remediation": "Recheck art. 65 (pp. 43-44) on a renewal"
     },
@@ -593,11 +593,11 @@
         "section": "Art. 65"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine/holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine/holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
       ],
       "remediation": "Recheck art. 65 (pp. 43-44) on a renewal"
     },
@@ -610,11 +610,11 @@
         "section": "Art. 65"
       },
       "discriminant": "patron",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine/holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine/holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_patron_saint_on_a_sunday"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_patron_saint_on_a_sunday"
       ],
       "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. The caller states the day (Employment.patron_saint_day)"
     },
@@ -627,13 +627,13 @@
         "section": "Art. 65"
       },
       "discriminant": "sunday_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine/holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine/holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
       ],
       "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. 4 October is a holiday by law from 2026 and the clause has no closed list"
     },
@@ -646,11 +646,11 @@
         "section": "Annex 4, item 5"
       },
       "discriminant": "no_pay_between_calls",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
-      "calculation": "src/ccnl_engine/compensation/intermittent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
+      "calculation": "src/italian_payroll_engine/compensation/intermittent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[0-paid1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[0-paid1]"
       ],
       "remediation": "Recheck annex 4 item 5 (p. 74) on a renewal"
     },
@@ -663,11 +663,11 @@
         "section": "Annex 4, item 11"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
-      "calculation": "src/ccnl_engine/compensation/intermittent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
+      "calculation": "src/italian_payroll_engine/compensation/intermittent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[40-paid0]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[40-paid0]"
       ],
       "remediation": "Recheck annex 4 (pp. 74-75) on a renewal. Our reading: the 13th, the ferie and the four days of art. 65 are paid with each hour"
     },
@@ -680,11 +680,11 @@
         "section": "Annex 6, section B(6)"
       },
       "discriminant": "accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine/leave/accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine/leave/accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]"
       ],
       "remediation": "Recheck annex 6 B 6 (pp. 83-84) on a renewal: the months of the leave count for the ferie and the 13th"
     },
@@ -697,12 +697,12 @@
         "section": "Annex 6, section H"
       },
       "discriminant": "adoption",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine/absence/insured",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine/absence/insured",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
       ],
       "remediation": "Annex 6 H (pp. 87-88): the adoptive parents have the leave of the others, which the caller states with the same events"
     },
@@ -715,12 +715,12 @@
         "section": "Art. 74"
       },
       "discriminant": "net_90_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine/absence/insured",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine/absence/insured",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
       ],
       "remediation": "Recheck art. 74 (p. 48) on a renewal: 90% of the net of the contributions, INPS deducted"
     },
@@ -733,11 +733,11 @@
         "section": "Annex 6, section A(3)"
       },
       "discriminant": "protected_resignation_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine/termination/notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine/termination/notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_resignation_in_the_protected_period"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_resignation_in_the_protected_period"
       ],
       "remediation": "Recheck annex 6 A 3 (p. 82) on a renewal"
     },
@@ -751,10 +751,10 @@
       },
       "discriminant": "callup",
       "rule": "ccnl/scuole-materne-fism:military-recall",
-      "calculation": "src/ccnl_engine/absence",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_of_recall"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_month_of_recall"
       ],
       "remediation": "Recheck art. 75 (p. 49) on a renewal: the indemnity of L. 88/1989 art. 24, borne by INPS"
     },
@@ -767,11 +767,11 @@
         "section": "Art. 61 d"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_ordinary_night_hours_of_art_61"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_ordinary_night_hours_of_art_61"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -784,12 +784,12 @@
         "section": "Art. 88"
       },
       "discriminant": "unserved_period",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice",
-      "calculation": "src/ccnl_engine/termination/notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine/termination/notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_notice_not_served",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_dismissal_in_a_sickness"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_notice_not_served",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_dismissal_in_a_sickness"
       ],
       "remediation": "Recheck art. 88 (p. 54) on a renewal"
     },
@@ -802,14 +802,14 @@
         "section": "Art. 61 d"
       },
       "discriminant": "bank_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.banked_overtime",
-      "calculation": "src/ccnl_engine/leave/bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/italian_payroll_engine/leave/bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[weekday-5-59.70]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night-5.6-66.86]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[holiday-7-83.57]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night_holiday-8-95.51]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[weekday-5-59.70]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night-5.6-66.86]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[holiday-7-83.57]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night_holiday-8-95.51]"
       ],
       "remediation": "Recheck art. 61 d (p. 42) on a renewal. The caller states the hours to be rested (OvertimeEvent.banked); those left on 31 August are paid with August"
     },
@@ -822,11 +822,11 @@
         "section": "Art. 61 d"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[2]",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[2]",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[holiday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -839,11 +839,11 @@
         "section": "Art. 61 d"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[1]",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[1]",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -856,11 +856,11 @@
         "section": "Art. 61 d"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[3]",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[3]",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night-holiday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -873,11 +873,11 @@
         "section": "Art. 25"
       },
       "discriminant": "supplemental_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine/working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine/working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_supplementary_hours"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_supplementary_hours"
       ],
       "remediation": "Recheck art. 25 (p. 21) on a renewal. Our reading: 15% settles every other institute, so the hours are out of the TFR base"
     },
@@ -890,11 +890,11 @@
         "section": "Art. 61 d"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[0]",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[0]",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[weekday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes."
     },
@@ -982,11 +982,11 @@
         "section": "Annex 6, section C(5)"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine/absence/insured/parental",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine/absence/insured/parental",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_parental_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_parental_leave"
       ],
       "remediation": "Recheck annex 6 C (pp. 84-85) on a renewal: the indemnity of D.Lgs. 151/2001, no top-up"
     },
@@ -999,14 +999,14 @@
         "section": "Art. 23"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/employment/full_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/employment/full_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[16-829.78]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[24-1244.66]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_thirteenth_and_the_part_time",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[16-829.78]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[24-1244.66]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_thirteenth_and_the_part_time",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]"
       ],
       "remediation": "Recheck art. 23 (p. 20) on a renewal. The caller states the week (Employment.full_time_weekly_hours)"
     },
@@ -1019,11 +1019,11 @@
         "section": "Art. 52"
       },
       "discriminant": "substitution",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/employment/full_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/employment/full_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_who_replaces_a_colleague"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_a_part_timer_who_replaces_a_colleague"
       ],
       "remediation": "Recheck art. 52 (p. 38) on a renewal: the normal hours, with no premium, up to the full time"
     },
@@ -1036,11 +1036,11 @@
         "section": "Annex 6, section D"
       },
       "discriminant": "ten_twenty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine/absence/insured/paternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine/absence/insured/paternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_paternity_leave"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_paternity_leave"
       ],
       "remediation": "Recheck annex 6 D (pp. 85-86) on a renewal"
     },
@@ -1053,13 +1053,13 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "minimum_contributions",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine/pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine/pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero_takes_no_less_than_one_percent"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero_takes_no_less_than_one_percent"
       ],
       "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal"
     },
@@ -1072,11 +1072,11 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "tfr_pre_1993",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine/pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine/pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
       ],
       "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal. The caller states the share (PensionFundEnrolment.tfr_share)"
     },
@@ -1089,11 +1089,11 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "tfr_transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine/pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine/pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[1-1]"
       ],
       "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal"
     },
@@ -1106,12 +1106,12 @@
         "section": "Art. 54"
       },
       "discriminant": "worker_and_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine/pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine/pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
       ],
       "remediation": "Recheck art. 54 (p. 39) on a renewal: 1% from each on the TFR base"
     },
@@ -1139,13 +1139,13 @@
         "section": "Art. 18"
       },
       "discriminant": "thirteenth_leave_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine/leave/settlement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine/leave/settlement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_probation_owes_no_notice_to_the_others"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_a_probation_owes_no_notice_to_the_others"
       ],
       "remediation": "Recheck art. 18 (p. 13) on a renewal"
     },
@@ -1203,13 +1203,13 @@
         "section": "Art. 46, CCNL 2021-2023"
       },
       "discriminant": "cohort_2018",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
       ],
       "remediation": "Recheck art. 46 on a renewal: 27.00 for the hires before 31 December 2018, by the table of the CCNL 2021-2023, which the last one keeps ('si aggiunge a quanto già maturato'). Our reading, for the worker: art. 46 of the CCNL 2016-2018 asks two years of service on 31 December 2018, the table does not, so a hire from 1 January 2017 to 30 December 2018 would have nothing by the older text, 351.00 a year less"
     },
@@ -1222,13 +1222,13 @@
         "section": "Art. 46, CCNL 2021-2023"
       },
       "discriminant": "cohort_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]"
       ],
       "remediation": "Recheck art. 46 on a renewal. Our reading, for the worker: 15.00 for the hires to 31 August 2023, as the table of the CCNL 2021-2023 has it; its text asks two years of service on 1 September 2023, so a hire from 2 September 2021 would have nothing, 195.00 a year less"
     },
@@ -1241,12 +1241,12 @@
         "section": "Art. 46"
       },
       "discriminant": "cohort_2025_levels_1_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[iv]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[raised-since]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[iv]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[raised-since]"
       ],
       "remediation": "Recheck art. 46 (pp. 35-36) on a renewal. The hire date decides (Employment.employment_period); a role states the group of a worker who changed it since 1 September 2025. An interrupted service is a fact of the caller, who states the start of the last one"
     },
@@ -1259,18 +1259,18 @@
         "section": "Art. 46"
       },
       "discriminant": "cohort_2025_levels_5_8",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine/compensation/cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[v]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[lowered-since]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[v]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[lowered-since]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
       ],
       "remediation": "Recheck art. 46 (pp. 35-36) on a renewal. The hire date decides (Employment.employment_period); a role states the group of a worker who changed it since 1 September 2025. An interrupted service is a fact of the caller, who states the start of the last one"
     },
@@ -1283,11 +1283,11 @@
         "section": "Arts. 40, 44"
       },
       "discriminant": "legacy_scatti",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.seniority_increments.frozen_cohort",
-      "calculation": "src/ccnl_engine/seniority/cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.seniority_increments.frozen_cohort",
+      "calculation": "src/italian_payroll_engine/seniority/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_frozen_scatti_are_those_of_the_payslip"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_salario_anzianita.py::test_the_frozen_scatti_are_those_of_the_payslip"
       ],
       "remediation": "Arts. 40 and 44 (pp. 32, 34): the scatti matured to 31 December 2015 stay as each payslip prints them. Who was in service on that day states them (SeniorityFact.earned), or the run is not payable"
     },
@@ -1300,15 +1300,15 @@
         "section": "Art. 69"
       },
       "discriminant": "annual_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine/sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_two_weeks_of_sickness",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[4-437.75]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[6-420.91]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[7-None]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_what_inps_refuses_is_not_topped_up"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_two_weeks_of_sickness",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[4-437.75]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[6-420.91]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[7-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_what_inps_refuses_is_not_topped_up"
       ],
       "remediation": "Recheck art. 69 (pp. 45-47) on a renewal. Our reading: the 180 paid days are of the calendar year (\"a cavallo di due anni solari\"); in an illness from 1 October to 31 July, April is paid, 433.69 at level VI, where a year from the first day would not"
     },
@@ -1321,11 +1321,11 @@
         "section": "Art. 69"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine/sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[apprentice]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[apprentice]"
       ],
       "remediation": "Recheck art. 69 (pp. 45-47) on a renewal"
     },
@@ -1338,15 +1338,15 @@
         "section": "Art. 69"
       },
       "discriminant": "comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.comporto_windows",
-      "calculation": "src/ccnl_engine/sickness/comporto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/italian_payroll_engine/sickness/comporto",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[9-False]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[10-True]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started0-3-True]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started1-3-False]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started2-4-True]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[9-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[10-True]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started0-3-True]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started1-3-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started2-4-True]"
       ],
       "remediation": "Recheck art. 69 (p. 46) on a renewal. The run says when the 365 days of three calendar years are over. The text has a second limit, 180 days in a row (work_rules.sickness_rules.continuous_comporto_days): the run says when it is passed (in an illness from 1 October 2025, from 30 March 2026) and changes no amount. The unpaid months a worker may ask for after them are an AbsenceEvent of reason leave_after_comporto. Our reading: calendar years, as for the 180 paid days; three years back from the day would count the end of 2023 too: with 184 days of sickness from July to December 2023, 90 in 2024 and an illness from 1 January 2026, the 365th day is 1 April 2026 on that reading and 2 October on ours. The clause frees the employer of the notice after the comporto, less than art. 2110 c. 2 c.c. gives: the notice is computed"
     },
@@ -1359,11 +1359,11 @@
         "section": "Art. 69"
       },
       "discriminant": "lifesaving_therapies",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.excluded_treatment_days",
-      "calculation": "src/ccnl_engine/sickness/cumulation/year",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.excluded_treatment_days",
+      "calculation": "src/italian_payroll_engine/sickness/cumulation/year",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_days_of_a_life_saving_therapy"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_the_days_of_a_life_saving_therapy"
       ],
       "remediation": "Recheck art. 69 (p. 46) on a renewal. The caller states the days (SicknessEpisode.excluded_comporto_days)"
     },
@@ -1376,11 +1376,11 @@
         "section": "Art. 12"
       },
       "discriminant": "daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]"
       ],
       "remediation": "Recheck art. 12 (p. 9) on a renewal"
     },
@@ -1393,11 +1393,11 @@
         "section": "Art. 12"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[2-23.88]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_strike[2-23.88]"
       ],
       "remediation": "Recheck art. 12 (p. 9) on a renewal"
     },
@@ -1410,12 +1410,12 @@
         "section": "Art. 78"
       },
       "discriminant": "annual_150_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.study_permits",
-      "calculation": "src/ccnl_engine/leave/study",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.study_permits",
+      "calculation": "src/italian_payroll_engine/leave/study",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[32-150]",
-        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[16-75]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[32-150]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[16-75]"
       ],
       "remediation": "Recheck art. 78 (pp. 49-50) on a renewal"
     },
@@ -1443,12 +1443,12 @@
         "section": "Art. 27.5"
       },
       "discriminant": "apprentice_probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.apprentice_probation_notice",
-      "calculation": "src/ccnl_engine/termination/notice/protection",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.apprentice_probation_notice",
+      "calculation": "src/italian_payroll_engine/termination/notice/protection",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]"
       ],
       "remediation": "Recheck art. 27.5 (p. 23) on a renewal. The probation is of 60 days worked: the caller states its last day (EmploymentPeriod.probation_until)"
     },
@@ -1461,12 +1461,12 @@
         "section": "Art. 88"
       },
       "discriminant": "fixed_term_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.fixed_term_resignation",
-      "calculation": "src/ccnl_engine/termination/notice/fixed_term",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.fixed_term_resignation",
+      "calculation": "src/italian_payroll_engine/termination/notice/fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[a-month]",
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[a-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]"
       ],
       "remediation": "Recheck art. 88 (p. 54) on a renewal"
     },
@@ -1479,11 +1479,11 @@
         "section": "Annex 4, item 13"
       },
       "discriminant": "intermittent",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.intermittent",
-      "calculation": "src/ccnl_engine/termination/notice/intermittent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.intermittent",
+      "calculation": "src/italian_payroll_engine/termination/notice/intermittent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_notice_of_an_intermittent_worker"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_the_notice_of_an_intermittent_worker"
       ],
       "remediation": "Recheck annex 4 item 13 (p. 76) on a renewal. The caller states the hours of the last year (NoticeIndemnityEvent.hours_worked_last_year). The clause is of the dismissal: the notice of a resignation is an issue"
     },
@@ -1496,11 +1496,11 @@
         "section": "Art. 88"
       },
       "discriminant": "levels_1_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_notice.py::test_the_months_of_notice[I-dismissal-justified_reason-1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_notice.py::test_the_months_of_notice[I-dismissal-justified_reason-1]"
       ],
       "remediation": "Recheck the linked test against Art. 88"
     },
@@ -1513,11 +1513,11 @@
         "section": "Art. 88"
       },
       "discriminant": "levels_4_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_notice.py::test_the_months_of_notice[IV-dismissal-None-2]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_notice.py::test_the_months_of_notice[IV-dismissal-None-2]"
       ],
       "remediation": "Recheck the linked test against Art. 88"
     },
@@ -1530,11 +1530,11 @@
         "section": "Art. 88"
       },
       "discriminant": "levels_7_8",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_notice.py::test_the_months_of_notice[VIII-dismissal-None-3]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_notice.py::test_the_months_of_notice[VIII-dismissal-None-3]"
       ],
       "remediation": "Recheck the linked test against Art. 88"
     },
@@ -1547,11 +1547,11 @@
         "section": "Art. 88"
       },
       "discriminant": "resignation_waived",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.early_end_indemnity",
-      "calculation": "src/ccnl_engine/termination/notice/early_end",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.early_end_indemnity",
+      "calculation": "src/italian_payroll_engine/termination/notice/early_end",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_employer_who_lets_go_who_has_resigned"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_end_text.py::test_an_employer_who_lets_go_who_has_resigned"
       ],
       "remediation": "Recheck art. 88 (p. 54) on a renewal: the employer who lets go who has resigned owes nothing"
     },
@@ -1564,11 +1564,11 @@
         "section": "Art. 88"
       },
       "discriminant": "school_closure",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands[0]",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands[0]",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fism_notice.py::test_the_months_of_notice[IV-dismissal-closure-4]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fism_notice.py::test_the_months_of_notice[IV-dismissal-closure-4]"
       ],
       "remediation": "Recheck the linked test against Art. 88"
     },
@@ -1582,12 +1582,12 @@
       },
       "discriminant": "absence_imputed_pay",
       "rule": "ccnl/scuole-materne-fism:tfr",
-      "calculation": "src/ccnl_engine/severance",
+      "calculation": "src/italian_payroll_engine/severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[sickness]",
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[injury]",
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[maternity]"
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[sickness]",
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[injury]",
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[maternity]"
       ],
       "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
@@ -1601,10 +1601,10 @@
       },
       "discriminant": "advance",
       "rule": "ccnl/scuole-materne-fism:tfr",
-      "calculation": "src/ccnl_engine/severance",
+      "calculation": "src/italian_payroll_engine/severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
       ],
       "remediation": "Recheck art. 93 (pp. 56-57) on a renewal: 70% after eight years, paid by the run with its separate tax (TfrAdvanceEvent), or stated in the fund when paid before (TfrFundBalance.advances)"
     },
@@ -1618,10 +1618,10 @@
       },
       "discriminant": "annual_accrual",
       "rule": "ccnl/scuole-materne-fism:tfr",
-      "calculation": "src/ccnl_engine/severance",
+      "calculation": "src/italian_payroll_engine/severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
       ],
       "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
@@ -1635,10 +1635,10 @@
       },
       "discriminant": "revaluation",
       "rule": "ccnl/scuole-materne-fism:tfr",
-      "calculation": "src/ccnl_engine/severance",
+      "calculation": "src/italian_payroll_engine/severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+        "tests/knowledge/italian_payroll_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
       ],
       "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
@@ -1651,11 +1651,11 @@
         "section": "Art. 49"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine/extra_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine/extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_thirteenth"
       ],
       "remediation": "Recheck art. 49 (p. 37) on a renewal"
     },
@@ -1668,11 +1668,11 @@
         "section": "Art. 49"
       },
       "discriminant": "varying_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine/extra_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine/extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_thirteenth_of_who_changes_the_hours"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_thirteenth_of_who_changes_the_hours"
       ],
       "remediation": "Recheck art. 49 (p. 37) on a renewal"
     },
@@ -1700,11 +1700,11 @@
         "section": "Art. 50"
       },
       "discriminant": "eight_to_twentyfour_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.travel_allowance.bands[0]",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.travel_allowance.bands[0]",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_travel.py::test_the_daily_rate_follows_the_hours_of_the_mission[8.5-1-False-10.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_travel.py::test_the_daily_rate_follows_the_hours_of_the_mission[8.5-1-False-10.00]"
       ],
       "remediation": "Recheck the linked test against Art. 50"
     },
@@ -1717,11 +1717,11 @@
         "section": "Art. 50"
       },
       "discriminant": "more_than_twentyfour_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.travel_allowance.bands[1]",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.travel_allowance.bands[1]",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_travel.py::test_the_daily_rate_follows_the_hours_of_the_mission[30-2-False-40.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_travel.py::test_the_daily_rate_follows_the_hours_of_the_mission[30-2-False-40.00]"
       ],
       "remediation": "Recheck the linked test against Art. 50"
     },
@@ -1734,11 +1734,11 @@
         "section": "Art. 11"
       },
       "discriminant": "delegated",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.union_dues",
-      "calculation": "src/ccnl_engine/withholding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.union_dues",
+      "calculation": "src/italian_payroll_engine/withholding",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_union_dues"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_union_dues"
       ],
       "remediation": "Art. 11 (p. 9): the delegation sets the amount, which the caller states"
     },
@@ -1796,11 +1796,11 @@
         "section": "Art. 69"
       },
       "discriminant": "after_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[leave_after_comporto]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[leave_after_comporto]"
       ],
       "remediation": "Recheck art. 69 (p. 46) on a renewal. Our reading: 'sola conservazione del posto di lavoro' leaves the TFR out too; art. 93 does not name this leave, and the other reading is 114.63 a month more at level VI"
     },
@@ -1813,11 +1813,11 @@
         "section": "Art. 67"
       },
       "discriminant": "personal_ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[personal]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[personal]"
       ],
       "remediation": "Recheck art. 67 (p. 45) on a renewal"
     },
@@ -1830,11 +1830,11 @@
         "section": "Art. 76"
       },
       "discriminant": "public_office",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[public_office_leave]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[public_office_leave]"
       ],
       "remediation": "Recheck art. 76 (p. 49) on a renewal"
     },
@@ -1847,11 +1847,11 @@
         "section": "Art. 77"
       },
       "discriminant": "up_to_one_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[personal_leave]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[personal_leave]"
       ],
       "remediation": "Recheck art. 77 (p. 49) on a renewal"
     },
@@ -1864,20 +1864,20 @@
         "section": "Art. 5"
       },
       "discriminant": "annual_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
-      "calculation": "src/ccnl_engine/compensation/welfare",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
+      "calculation": "src/italian_payroll_engine/compensation/welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[december]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[november]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[january]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-september]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-august]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[hired-in-december]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[given]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[three-months]",
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[a-day-less]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[december]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[november]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[january]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-september]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-august]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[hired-in-december]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[given]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[three-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[a-day-less]"
       ],
       "remediation": "Recheck art. 45 as changed by art. 5 of the accord of 7 July 2026 (pp. 4-5) on a renewal. It is given in kind by 24 December: the run names it to the employer and pays no sum"
     },
@@ -1890,11 +1890,11 @@
         "section": "Art. 5"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
-      "calculation": "src/ccnl_engine/compensation/welfare",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
+      "calculation": "src/italian_payroll_engine/compensation/welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]"
       ],
       "remediation": "Recheck art. 5 of the accord of 7 July 2026 (p. 5) on a renewal"
     },
@@ -1907,11 +1907,11 @@
         "section": "Art. 56"
       },
       "discriminant": "educators_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: work_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: work_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1924,11 +1924,11 @@
         "section": "Art. 56"
       },
       "discriminant": "teachers_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: work_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: work_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fism_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
@@ -1941,11 +1941,11 @@
         "section": "Art. 34, dichiarazione congiunta"
       },
       "discriminant": "spring_section_vi",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine/working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine/working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_educators_of_the_spring_sections"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fism_pay_text.py::test_the_educators_of_the_spring_sections"
       ],
       "remediation": "Art. 34, joint declaration (p. 29) and art. 56 b (p. 39): level VI on a week of 35 hours, which the caller states"
     },
@@ -1958,13 +1958,13 @@
         "section": "Art. 70"
       },
       "discriminant": "first_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine/sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[3-43.62]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[4-None]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_injury",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[3-43.62]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[4-None]"
       ],
       "remediation": "Recheck art. 70 (p. 47) on a renewal"
     }

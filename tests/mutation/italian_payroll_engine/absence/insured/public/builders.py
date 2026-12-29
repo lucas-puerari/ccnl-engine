@@ -13,20 +13,23 @@ from functools import cache
 from typing import TYPE_CHECKING, Any, NamedTuple
 from unittest.mock import patch
 
-from ccnl_engine.absence.insured.public.models import EmployerPaidLeave, PublicLeave
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.event.registry.handlers import _HANDLER_REGISTRY
-from ccnl_engine.events import PaternityLeaveEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.absence.insured.public.models import (
+    EmployerPaidLeave,
+    PublicLeave,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
+from italian_payroll_engine.events import PaternityLeaveEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 __all__ = [
     "BORN",

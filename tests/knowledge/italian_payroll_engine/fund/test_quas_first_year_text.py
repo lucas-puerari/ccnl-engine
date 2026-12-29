@@ -23,14 +23,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollRun,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NoPensionFund,
@@ -39,12 +39,17 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.support import ENGINE
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _COMMERCIO = "commercio-confcommercio"
 _NOTICE = "fund_year_paid_before_unknown"

@@ -19,9 +19,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )

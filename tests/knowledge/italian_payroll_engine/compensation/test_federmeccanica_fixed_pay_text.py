@@ -12,9 +12,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import StandbyEvent, StandbyKind, TravelAllowanceEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.events import (
+    StandbyEvent,
+    StandbyKind,
+    TravelAllowanceEvent,
+)
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

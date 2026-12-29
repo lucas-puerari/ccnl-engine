@@ -10,29 +10,29 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.hours.models import PeriodHours
-from ccnl_engine.leave.hours.services import (
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.hours.models import PeriodHours
+from italian_payroll_engine.leave.hours.services import (
     day_ratio,
     hours_shares,
     month_ratio,
     taken_difference,
 )
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.settlement.basis.models import LeaveTermination
-from ccnl_engine.leave.settlement.models import SettlementTerms
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FERIE = LeaveBucket.FERIE
 _D = Decimal

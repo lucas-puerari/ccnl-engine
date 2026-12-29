@@ -26,8 +26,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     extra_month,
     interest,
     notice,

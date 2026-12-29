@@ -7,12 +7,12 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.models import AccountKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["InvariantCode", "ReconciliationViolation", "RunFacts"]
 
@@ -80,7 +80,7 @@ class RunFacts:
     """Facts of the run that the result does not carry.
 
     The invariants that need them are skipped when a fact is not given,
-    so :func:`~ccnl_engine.reconciliation.validators.reconcile` can
+    so :func:`~italian_payroll_engine.reconciliation.validators.reconcile` can
     check a result on its own.
 
     Attributes:

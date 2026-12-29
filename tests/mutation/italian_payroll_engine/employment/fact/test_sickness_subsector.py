@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.subsector import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.subsector import (
     sickness_subsector_issue,
     subsector_issues,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _SICK = SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 6))
 _APART = SimpleNamespace(sickness_rules=object())

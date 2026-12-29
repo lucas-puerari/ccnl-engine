@@ -21,9 +21,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     IMPIEGATO,
@@ -33,7 +33,7 @@ from tests.knowledge.ccnl_engine.multiservizi_cases import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
+    from italian_payroll_engine.inputs import WorkerCategory
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

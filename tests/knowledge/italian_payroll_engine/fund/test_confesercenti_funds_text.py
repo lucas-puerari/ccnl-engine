@@ -22,12 +22,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.events import OvertimeEvent
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.events import OvertimeEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

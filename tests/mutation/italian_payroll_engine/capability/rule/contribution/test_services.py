@@ -7,19 +7,19 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.capability.rule.contribution.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.capability.rule.contribution.services import (
     insured_group_rules,
     sick_pay_supplement_rules,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.insured_group.models import with_insured_group
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.types import present
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.insured_group.models import with_insured_group
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("portieri-fabbricati-confedilizia")
 _INPS = present(load_year_rules(2026, TaxSector.TERZIARIO, 5).inps)

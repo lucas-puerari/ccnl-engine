@@ -10,13 +10,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
-from ccnl_engine.variable_pay.commission.guarantee import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.variable_pay.commission.guarantee import (
     COMMISSION_GUARANTEE,
     with_commission_guarantee,
 )
-from ccnl_engine.variable_pay.commission.models import CommissionGuarantee
+from italian_payroll_engine.variable_pay.commission.models import CommissionGuarantee
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _MARCH = date(2026, 3, 15)

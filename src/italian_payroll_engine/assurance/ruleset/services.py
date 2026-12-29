@@ -4,7 +4,7 @@ The CCNL ruleset is always reported: its levels, divisor and extra months
 shape every run.  Any other ruleset is reported when at least one payable
 rule an executed capability read names it; a rule identifier starts with the
 id of its ruleset (see
-:mod:`~ccnl_engine.capability.rule.services`).  The kind of
+:mod:`~italian_payroll_engine.capability.rule.services`).  The kind of
 each ruleset is set by the loader that yielded it, never inferred from its
 id.  A ruleset without an identity record cannot be reported.
 """
@@ -13,8 +13,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.models import ccnl_ruleset_assurance
-from ccnl_engine.provenance.ruleset.assurance.models import (
+from italian_payroll_engine.catalog.models import ccnl_ruleset_assurance
+from italian_payroll_engine.provenance.ruleset.assurance.models import (
     RulesetAssurance,
     RulesetKind,
 )
@@ -22,9 +22,9 @@ from ccnl_engine.provenance.ruleset.assurance.models import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from ccnl_engine.assurance.rule_source.services import RuleSource
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.assurance.rule_source.services import RuleSource
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
 
 _SURTAX = frozenset({"addizionale_regionale", "addizionale_comunale"})
 #: Engine limitation of a run that reads provisional tax rules.

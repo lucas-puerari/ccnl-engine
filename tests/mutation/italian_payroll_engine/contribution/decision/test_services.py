@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.contribution.decision.services import _minimum_inputs
-from ccnl_engine.contribution.minimum_base.results import (
+from italian_payroll_engine.contribution.decision.services import _minimum_inputs
+from italian_payroll_engine.contribution.minimum_base.results import (
     MinimumBase,
     MinimumBaseReason,
 )

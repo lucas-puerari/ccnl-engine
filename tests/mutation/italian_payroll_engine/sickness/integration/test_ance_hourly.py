@@ -11,38 +11,41 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.hourly import (
+from italian_payroll_engine.sickness.integration.hourly import (
     HourlyEmployerIntegration,
     hourly_employer_pay,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.pay.hourly import hourly_segment_pay
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 
 @pytest.mark.census("edilizia-ance")

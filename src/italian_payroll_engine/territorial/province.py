@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_str
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_str
 
 __all__ = ["check_province_code"]
 

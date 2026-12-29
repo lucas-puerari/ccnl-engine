@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.compensation.hourly.rate.models import PrintedHour
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.hourly.rate.models import PrintedHour
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _SPEC = HourlyPay(
     levels=("B4", "D2"),

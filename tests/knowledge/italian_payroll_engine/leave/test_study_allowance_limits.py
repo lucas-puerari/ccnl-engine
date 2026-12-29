@@ -5,8 +5,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.leave.study.models import StudyPermitAllowance
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.leave.study.models import StudyPermitAllowance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 
 @pytest.mark.parametrize(

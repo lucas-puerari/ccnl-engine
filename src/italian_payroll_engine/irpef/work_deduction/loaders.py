@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.irpef.models import WorkDeductionRules
-from ccnl_engine.sector.raw.loaders import read_year_json
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.irpef.models import WorkDeductionRules
+from italian_payroll_engine.sector.raw.loaders import read_year_json
 
 
 def load_work_deduction_rules(year: int) -> WorkDeductionRules:

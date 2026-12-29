@@ -11,9 +11,9 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.termination.notice.service.rules import own_service
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.service.rules import own_service
 
 _HIRED = date(2025, 9, 1)
 _DAY = date(2026, 8, 31)

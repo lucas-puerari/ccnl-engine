@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 344 (Impiegati edili Roma e Lazio), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-27",
-    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No rate was entered in the program: the five elements are rows of its table of 1 April 2025 (minimo 1523.17, contingenza 522.15, EDR 10.33, and two sums of the province, 263.17 and 48.18), and the INPS row is its own for the clerks of the building industry up to 15 employees (9.19% and 28.46%). The two sums of the province were stated to the engine from that table, so it is no evidence of their amount. The operai, paid by the hour, are not compared.",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from italian-payroll-engine. No rate was entered in the program: the five elements are rows of its table of 1 April 2025 (minimo 1523.17, contingenza 522.15, EDR 10.33, and two sums of the province, 263.17 and 48.18), and the INPS row is its own for the clerks of the building industry up to 15 employees (9.19% and 28.46%). The two sums of the province were stated to the engine from that table, so it is no evidence of their amount. The operai, paid by the hour, are not compared.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

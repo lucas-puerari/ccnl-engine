@@ -23,24 +23,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.events import AbsenceEvent, OvertimeEvent
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

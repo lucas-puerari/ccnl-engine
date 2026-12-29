@@ -7,14 +7,14 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.leave.accrual.sickness.months.rules import (
+from italian_payroll_engine.leave.accrual.sickness.months.rules import (
     SICKNESS_HISTORY,
     _whole_months,
     sick_month_adjustment,
     sick_month_notice,
 )
-from ccnl_engine.period.context.services import RunContext
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.period.context.services import RunContext
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 def _context(

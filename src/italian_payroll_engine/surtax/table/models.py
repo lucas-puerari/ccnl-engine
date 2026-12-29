@@ -3,7 +3,7 @@
 A regional entry (:class:`RegionaleEntry`) or a municipal entry
 (:class:`ComunaleEntry`) holds the brackets, exemptions and deductions of a
 single region or municipality for one tax year; the tables keyed by
-jurisdiction live in :mod:`~ccnl_engine.surtax.models`.
+jurisdiction live in :mod:`~italian_payroll_engine.surtax.models`.
 """
 
 from __future__ import annotations
@@ -14,11 +14,11 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import Bracket
 
 #: One marginal bracket in a surtax rate schedule.
-#: Shares the same structure as :class:`~ccnl_engine.tax.models.IrpefBracket`
+#: Shares the same structure as :class:`~italian_payroll_engine.tax.models.IrpefBracket`
 #: so the same bracket-sum computation can be reused.
 SurtaxBracket = Bracket
 

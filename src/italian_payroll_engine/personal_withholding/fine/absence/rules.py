@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.personal_withholding.fine.models import FineCap
+from italian_payroll_engine.personal_withholding.fine.models import FineCap
 
 if TYPE_CHECKING:
-    from ccnl_engine.personal_withholding.fine.absence.models import AbsenceFineCap
+    from italian_payroll_engine.personal_withholding.fine.absence.models import (
+        AbsenceFineCap,
+    )
 
 __all__ = ["absence_cap"]
 

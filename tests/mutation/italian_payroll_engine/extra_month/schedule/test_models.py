@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )

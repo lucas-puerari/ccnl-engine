@@ -38,7 +38,7 @@ from decimal import Decimal
 from enum import StrEnum
 from types import MappingProxyType
 
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 
 __all__ = [
     "ACCOUNT_CODES",

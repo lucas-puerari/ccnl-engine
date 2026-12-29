@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 72 ('Scuole private materne', CNEL T271), level 6, 32 hours a week, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-26",
-    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the minimo 1659.55 is its row of 1 September 2025 (element 5), and INPS is its row 1072, 'Commercio fino a 50 dipendenti con Cuaf intera' (worker 9.41%, employer 29.41%, dated 2019), chosen by content, since the program has no row of its own for schools, and not changed. Its divisor, 26, and its 13 payments a year are its own.",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from italian-payroll-engine. No amount of pay and no rate was entered by us: the minimo 1659.55 is its row of 1 September 2025 (element 5), and INPS is its row 1072, 'Commercio fino a 50 dipendenti con Cuaf intera' (worker 9.41%, employer 29.41%, dated 2019), chosen by content, since the program has no row of its own for schools, and not changed. Its divisor, 26, and its 13 payments a year are its own.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

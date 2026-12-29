@@ -1,13 +1,15 @@
 """The variable elements that institutes paid on a full month's pay hold.
 
 Half of the diaria fissa of an operatore di vendita
-(:mod:`~ccnl_engine.variable_pay.travel.agreed.services`), the average
+(:mod:`~italian_payroll_engine.variable_pay.travel.agreed.services`), the average
 commissions of a worker paid by them
-(:mod:`~ccnl_engine.variable_pay.commission.rules`) are not in the pay chain of
+(:mod:`~italian_payroll_engine.variable_pay.commission.rules`) are not in the pay chain
+of
 a month: each institute adds them on its own window.  The normal pay of a CCNL may
 hold the premiums of the regular shifts too: the average the caller states
-(:mod:`~ccnl_engine.variable_pay.shift_premium.rules`), or that of a shift cycle by
-its role (:mod:`~ccnl_engine.variable_pay.shift_average.rules`).
+(:mod:`~italian_payroll_engine.variable_pay.shift_premium.rules`), or that of a shift
+cycle by
+its role (:mod:`~italian_payroll_engine.variable_pay.shift_average.rules`).
 """
 
 from __future__ import annotations
@@ -15,46 +17,46 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.presence.rules import ferie_day_rate
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.commission.rules import (
+from italian_payroll_engine.compensation.presence.rules import ferie_day_rate
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.commission.rules import (
     extra_month_chain,
     extra_month_commission,
     leave_commission,
     monthly_commission,
     with_commission,
 )
-from ccnl_engine.variable_pay.commission.window.rules import (
+from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     role_leave_average,
     suspension_average,
 )
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
-from ccnl_engine.variable_pay.shift_average.rules import (
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
+from italian_payroll_engine.variable_pay.shift_average.rules import (
     extra_month_average,
     extra_month_shift_pay,
     monthly_average,
     with_days_off,
 )
-from ccnl_engine.variable_pay.shift_premium.rules import (
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
     monthly_shift_average,
     shift_average_outside_tfr,
     thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
 )
-from ccnl_engine.variable_pay.travel.agreed import services as diaria
+from italian_payroll_engine.variable_pay.travel.agreed import services as diaria
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "absence_pay",
@@ -233,7 +235,8 @@ def suspension_share(ctx: RunContext) -> Decimal:
     """Return the monthly variable elements the TFR of a suspension holds.
 
     The one source of what art. 2120 c. 3 c.c. adds to the base for the days away:
-    :func:`~ccnl_engine.variable_pay.reflection.policies.suspension_tfr` takes the
+    :func:`~italian_payroll_engine.variable_pay.reflection.policies.suspension_tfr`
+    takes the
     part of the days.
 
     Returns:

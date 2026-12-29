@@ -4,16 +4,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.amount.types import _AmountsInput
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.contribution.results import ContributionBreakdown
-from ccnl_engine.contribution.tfr.services import tfr_accrual
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.variable_pay.models import PdRRules
-from ccnl_engine.withholding.schedule.models import WithholdingPosition
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.amount.types import _AmountsInput
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.contribution.tfr.services import tfr_accrual
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.variable_pay.models import PdRRules
+from italian_payroll_engine.withholding.schedule.models import WithholdingPosition
 
 
 def test_ern_transfer_cannot_exceed_home_tfr_substitute() -> None:

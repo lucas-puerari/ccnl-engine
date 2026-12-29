@@ -1,7 +1,8 @@
 """Walk every date-indexed rule of a CCNL, in the order the diff reports it.
 
-Each rule is a :class:`~ccnl_engine.agreement.validity.rules.TimeSeries`
-with the path, label and unit :func:`~ccnl_engine.comparison.ruleset.services.diff_ccnl`
+Each rule is a :class:`~italian_payroll_engine.agreement.validity.rules.TimeSeries`
+with the path, label and unit
+:func:`~italian_payroll_engine.comparison.ruleset.services.diff_ccnl`
 reports a change of it under.
 """
 
@@ -13,10 +14,10 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.models import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.seniority.models import (
         SeniorityIncrements,
         SeniorityTier,
     )

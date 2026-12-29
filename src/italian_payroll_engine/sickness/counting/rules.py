@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.comporto.models import ComportoBand
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.comporto.models import ComportoBand
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["with_window_counting"]
 

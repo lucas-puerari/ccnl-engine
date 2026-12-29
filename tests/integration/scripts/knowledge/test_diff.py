@@ -13,13 +13,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 
 if TYPE_CHECKING:
     import types
 
-_AGREEMENTS = importlib.resources.files("ccnl_engine.knowledge").joinpath("agreement")
+_AGREEMENTS = importlib.resources.files("italian_payroll_engine.knowledge").joinpath(
+    "agreement"
+)
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[4]
 _SCRIPT = _PROJECT_ROOT / "scripts" / "knowledge" / "diff.py"
@@ -218,7 +220,7 @@ def test_the_family_catalog_is_not_a_ccnl(
     report_mod: types.ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A file below ``agreement/`` in a sub-folder is not read as a CCNL."""
-    catalog = "src/ccnl_engine/knowledge/agreement/family/catalog.json"
+    catalog = "src/italian_payroll_engine/knowledge/agreement/family/catalog.json"
     monkeypatch.setattr(report_mod, "_git_changed_files", lambda _ref: [catalog])
 
     assert "catalog.json" not in report_mod._report("main")

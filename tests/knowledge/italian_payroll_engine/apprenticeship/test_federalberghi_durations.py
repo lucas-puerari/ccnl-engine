@@ -2,10 +2,10 @@
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import Apprentice
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import Apprentice
 
 
 @pytest.mark.parametrize(

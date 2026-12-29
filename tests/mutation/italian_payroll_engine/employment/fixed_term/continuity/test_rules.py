@@ -6,8 +6,10 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fixed_term.continuity.rules import short_service_notice
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fixed_term.continuity.rules import (
+    short_service_notice,
+)
 
 _HIRED = date(2026, 2, 3)
 

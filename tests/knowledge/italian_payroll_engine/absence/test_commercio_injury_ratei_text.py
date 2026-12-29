@@ -18,19 +18,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PeriodFacts
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, PeriodFacts
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

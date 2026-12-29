@@ -14,22 +14,25 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.results import RULE_MISSING
-from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.results import RULE_MISSING
+from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.proration.results import RunProration
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.proration.results import RunProration
 
 _AUTOSCUOLE = load_ccnl("autoscuole-unasca")
 _EDILIZIA = load_ccnl("edilizia-ance")

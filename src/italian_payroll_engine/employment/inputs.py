@@ -7,21 +7,24 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.collection.validators import frozenset_of
-from ccnl_engine.compensation.individual.inputs import (
+from italian_payroll_engine.collection.validators import frozenset_of
+from italian_payroll_engine.compensation.individual.inputs import (
     IndividualElement,
     check_individual_elements,
 )
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     MothersExemption,
 )
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.category.models import WorkerCategory, stated_category
-from ccnl_engine.employment.contract.types import Contract, Permanent, _role
-from ccnl_engine.employment.entrusted.inputs import EntrustedWork
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.category.models import (
+    WorkerCategory,
+    stated_category,
+)
+from italian_payroll_engine.employment.contract.types import Contract, Permanent, _role
+from italian_payroll_engine.employment.entrusted.inputs import EntrustedWork
+from italian_payroll_engine.employment.fact.inputs import (
     FEATURE,
     PublicEndOfService,
     WeeklyHours,
@@ -29,21 +32,24 @@ from ccnl_engine.employment.fact.inputs import (
     check_pattern_hours,
     check_within_full_time,
 )
-from ccnl_engine.employment.field_specs import employment_fields
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.level_start import check_level_start
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
-from ccnl_engine.employment.rota.inputs import Rota, check_rota
-from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
-from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.employment.withheld.inputs import WithheldSums
-from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.seniority.inputs import SeniorityFact
-from ccnl_engine.severance.provision.models import TfrFundBalance
-from ccnl_engine.validators import (
+from italian_payroll_engine.employment.field_specs import employment_fields
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.level_start import check_level_start
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday, check_rest_day
+from italian_payroll_engine.employment.rota.inputs import Rota, check_rota
+from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
+from italian_payroll_engine.employment.week_days.inputs import check_week_days
+from italian_payroll_engine.employment.withheld.inputs import WithheldSums
+from italian_payroll_engine.pension_fund.inputs import (
+    NoPensionFund,
+    PensionFundEnrolment,
+)
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.validators import (
     FieldSpec,
     parse_enum,
     reject,
@@ -64,15 +70,15 @@ class Employment(EntrustedWork, WithheldSums):
     """The employment relationship: contract, level and worker facts.
 
     Facts are validated on construction: a wrong type or an impossible
-    combination raises :class:`~ccnl_engine.errors.InvalidInputError`.  The
+    combination raises :class:`~italian_payroll_engine.errors.InvalidInputError`.  The
     higher duties, the lodging and the tasks are those of
-    :class:`~ccnl_engine.employment.entrusted.inputs.EntrustedWork`, the sums
+    :class:`~italian_payroll_engine.employment.entrusted.inputs.EntrustedWork`, the sums
     withheld those of
-    :class:`~ccnl_engine.employment.withheld.inputs.WithheldSums`.
+    :class:`~italian_payroll_engine.employment.withheld.inputs.WithheldSums`.
 
     Attributes:
         ccnl_id: CCNL slug or CNEL code; ambiguous or unknown ids raise
-            :class:`~ccnl_engine.errors.UnknownCcnlError` at the run.
+            :class:`~italian_payroll_engine.errors.UnknownCcnlError` at the run.
         level_code: Contractual level code, e.g. ``"C3"``.
         contract_type: Permanent, fixed term or apprentice; determines NASpI
             surcharge and the art. 13 TUIR deduction minimum.
@@ -116,7 +122,8 @@ class Employment(EntrustedWork, WithheldSums):
             not known: those regimes are ``unknown`` and the result provisional; not
             derived from the CCNL (a public employer may apply a private one).
         pension_fund: Enrolment in a complementary pension fund of the CCNL, or
-            :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund` to state that the
+            :class:`~italian_payroll_engine.pension_fund.inputs.NoPensionFund` to state
+            that the
             worker is not enrolled: no fund contribution is computed, and on a CCNL that
             has funds the ``pension_fund_contribution`` capability records the reason
             ``not_enrolled``.  ``None`` means not known: on every CCNL but domestic
@@ -154,7 +161,8 @@ class Employment(EntrustedWork, WithheldSums):
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
-            (:mod:`~ccnl_engine.contribution.exemption.inputs`); ``mothers_exemption``
+            (:mod:`~italian_payroll_engine.contribution.exemption.inputs`);
+            ``mothers_exemption``
             that of the worker's own IVS share; ``type_b_*`` L. 381/1991 art. 4.
 
     Raises:
@@ -269,7 +277,7 @@ class Employment(EntrustedWork, WithheldSums):
         The run of the month ages :attr:`seniority` to it; checking on the
         input rejects a seniority that cannot be aged to the first run
         before any calculation, with
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
         Args:
             year: Year of the competence month of the run.

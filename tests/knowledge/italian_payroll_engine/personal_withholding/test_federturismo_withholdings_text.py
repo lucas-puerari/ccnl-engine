@@ -23,14 +23,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import (
     BoardTakenEvent,
     DisciplinaryFineEvent,
     TrainingHoursEvent,
 )
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.federturismo_cases import items, run
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.federturismo_cases import items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

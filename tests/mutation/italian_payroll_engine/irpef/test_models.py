@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.irpef.models import IrpefBracket
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.irpef.models import IrpefBracket
+from italian_payroll_engine.types import Bracket
 
 
 class TestBracketRateConstraint:

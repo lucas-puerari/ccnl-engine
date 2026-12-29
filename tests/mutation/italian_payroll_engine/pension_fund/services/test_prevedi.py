@@ -9,7 +9,7 @@ abbiano lavorato per almeno 15 giorni di calendario", "riproporzionato in
 relazione al ridotto orario di lavoro", "in relazione ai ratei maturati per
 l'erogazione della 13° e della 14°"; the operai pay per hour of ordinary
 work.  The start of a new hire from the fourth month (accord of 4 July 2025):
-tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py.
+tests/knowledge/italian_payroll_engine/fund/test_prevedi_new_hires_text.py.
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PayrollEngine
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, PayrollEngine
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
@@ -33,18 +33,22 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from tests.knowledge.ccnl_engine import support
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from tests.knowledge.italian_payroll_engine import support
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.legal_scenario
 

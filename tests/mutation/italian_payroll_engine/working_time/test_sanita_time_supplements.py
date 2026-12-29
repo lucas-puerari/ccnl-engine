@@ -14,16 +14,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.hourly.components import rateo
-from ccnl_engine.working_time.inputs import ShiftKind
-from ccnl_engine.working_time.models import TimeSupplements
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.working_time.hourly.components import rateo
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from italian_payroll_engine.working_time.models import TimeSupplements
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("sanita-aran")
 

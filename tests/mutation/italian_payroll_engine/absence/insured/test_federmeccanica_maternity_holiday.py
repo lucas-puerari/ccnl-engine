@@ -3,8 +3,8 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.absence.insured.maternity_holiday import MaternityHoliday
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 def _holiday() -> MaternityHoliday:

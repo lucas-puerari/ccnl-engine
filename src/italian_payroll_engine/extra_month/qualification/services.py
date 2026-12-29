@@ -17,44 +17,49 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.employment.category.models import parse_worker_category
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.extra_month.injury.rules import late_injury_days
-from ccnl_engine.extra_month.models import (
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.employment.category.models import parse_worker_category
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.extra_month.injury.rules import late_injury_days
+from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
-from ccnl_engine.extra_month.schedule.rules import due_at_the_end
-from ccnl_engine.extra_month.sickness.rules import late_sickness_days
-from ccnl_engine.extra_month.unpaid.rules import (
+from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
+from italian_payroll_engine.extra_month.sickness.rules import late_sickness_days
+from italian_payroll_engine.extra_month.unpaid.rules import (
     deducts_unpaid_periods,
     unpaid_days,
     unplaced_days,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.sickness.cumulation.worker import worker_facts
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.sickness.cumulation.worker import worker_facts
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.extra_month.parental.services import KindDays
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.compensation.accrual_rule.models import (
+        ExtraMonthAccrualRule,
+    )
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.parental.services import KindDays
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 __all__ = [

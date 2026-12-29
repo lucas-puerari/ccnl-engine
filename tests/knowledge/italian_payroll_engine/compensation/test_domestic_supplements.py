@@ -15,12 +15,12 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.inputs import HolidayWorkEvent, NightShiftEvent
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent, NightShiftEvent
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _GLOBAL_PAY = Decimal("1253.19")

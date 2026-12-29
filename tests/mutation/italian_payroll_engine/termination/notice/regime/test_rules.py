@@ -11,14 +11,17 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     FixedTerm,
     Permanent,
     TerminationCause,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, terminate
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    terminate,
+)
 
 _TERM = FixedTerm(renewals=0, term_ends_on=date(2026, 12, 31))
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION

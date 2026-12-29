@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields
 from decimal import Decimal
 
-from ccnl_engine.validators import require_decimal
+from italian_payroll_engine.validators import require_decimal
 
 __all__ = ["CommissionFacts"]
 

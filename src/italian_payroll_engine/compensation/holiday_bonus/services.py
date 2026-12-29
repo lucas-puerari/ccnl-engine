@@ -5,7 +5,7 @@ minimo and the IPO, in twelfths of the months of service of the year from
 1 July to 30 June when the employment starts or ends within it, "la
 frazione di mese superiore ai 15 giorni" counting whole.  The months are
 counted as those of the extra months are (``parameters.accrual_rule``,
-:class:`~ccnl_engine.extra_month.models.ExtraMonthAccrual`): the absences
+:class:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual`): the absences
 that suspend accrual count none, those stated on the run and those of the
 earlier months the extra-month windows of the state record, and art. 44
 c. 3 keeps the twelfths of sickness, maternity and injury whole.  The base is the minimo
@@ -24,39 +24,42 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.cohort.rules import hire_date
-from ccnl_engine.compensation.holiday_bonus.rules import (
+from italian_payroll_engine.compensation.cohort.rules import hire_date
+from italian_payroll_engine.compensation.holiday_bonus.rules import (
     covers,
     full_year,
     last_month,
     measure,
     schedule,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.extra_month.balance.models import window_days
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.extra_month.balance.models import window_days
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     unknown_accrual_days,
     worker_accrual_rule,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["HolidayBonusSettlement", "bonus_needs_roles", "holiday_bonus", "pays_month"]
 

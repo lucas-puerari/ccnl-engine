@@ -5,15 +5,15 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.services import (
+from italian_payroll_engine.compensation.hourly.absence.services import (
     RunWithholdings,
     attribute_accruals,
 )
-from ccnl_engine.period.step.services import RunEvents
+from italian_payroll_engine.period.step.services import RunEvents
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts
 
 __all__ = ["run_accruals"]
 
@@ -24,7 +24,8 @@ def run_accruals(ctx: RunContext, events: RunEvents, run: RunAmounts) -> RunEven
     Returns:
         ``events`` with each accrual its decisions name at the gross
         percentage less its share of the contributions and of the IRPEF
-        of the run (:mod:`~ccnl_engine.compensation.hourly.absence.services`).
+        of the run
+        (:mod:`~italian_payroll_engine.compensation.hourly.absence.services`).
         The IRPEF is that of the period: the IRPEF an earlier run carried
         unwithheld into it is not a tax on the accrual.
     """

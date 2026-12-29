@@ -21,7 +21,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -31,8 +31,11 @@ from ccnl_engine.events import (
     ShiftWorkEvent,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.metal_builders import crafts_run, posted
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.metal_builders import (
+    crafts_run,
+    posted,
+)
 
 pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 

@@ -25,16 +25,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     PayrollEngine,
     PayrollRun,
     PeriodFacts,
 )
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import MonthlyRateiEvent
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.extra_month.builders_logistica import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import MonthlyRateiEvent
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.extra_month.builders_logistica import (
     DRIVERS,
     STAFF,
     calculate,

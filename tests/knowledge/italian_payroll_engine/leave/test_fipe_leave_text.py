@@ -14,8 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.types import LeaveBucket
-from tests.mutation.ccnl_engine.leave.test_fipe_balneari_seasonal import _year_balance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.mutation.italian_payroll_engine.leave.test_fipe_balneari_seasonal import (
+    _year_balance,
+)
 
 _HIRED = date(2015, 1, 1)
 

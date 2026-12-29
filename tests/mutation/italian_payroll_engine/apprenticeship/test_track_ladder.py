@@ -5,10 +5,12 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.apprenticeship.ladder import ladder_level
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.apprenticeship.ladder import ladder_level
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _CCNL = load_ccnl("chimica-farmaceutica-federchimica")
 _FOUND = next(

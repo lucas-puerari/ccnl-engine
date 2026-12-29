@@ -1,6 +1,6 @@
 """Reference cases of the knowledge tests run through the engine.
 
-The cases are in ``tests/knowledge/ccnl_engine/period/reference_case/``.
+The cases are in ``tests/knowledge/italian_payroll_engine/period/reference_case/``.
 Each case pins the salary table components of one regular run to the signed
 table its ``source`` cites: base salary, fixed allowances and period gross.
 Only values read from that source are asserted, each case naming those it
@@ -30,7 +30,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -40,7 +40,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     Permanent,
@@ -55,7 +55,7 @@ from scripts.provenance.reference_case.generated import is_generated
 _CASES_DIR = (
     Path(__file__).parents[3]
     / "knowledge"
-    / "ccnl_engine"
+    / "italian_payroll_engine"
     / "period"
     / "reference_case"
 )

@@ -9,13 +9,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.proration.results import FULL_MONTH, RunProration
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.compensation.proration.results import (
+    FULL_MONTH,
+    RunProration,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.proration.hourly import HourlyBasis
-    from ccnl_engine.compensation.proration.rules import MonthProration
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+    from italian_payroll_engine.compensation.proration.rules import MonthProration
 
 _SPAN = (date(2026, 3, 9), date(2026, 3, 31))
 _NOTICE = CalculationIssue(

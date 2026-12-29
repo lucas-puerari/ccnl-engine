@@ -13,11 +13,11 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.federmeccanica_cases import OPERAIO
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.events import LeaveTakenEvent, SicknessEpisode
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import OPERAIO
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
 

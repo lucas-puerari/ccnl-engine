@@ -4,13 +4,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.default.employer.policies import EMPLOYER_DEFAULTS
-from ccnl_engine.default.models import DefaultPolicy, FactEnforcement
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.holiday.rules import covered_target_holidays
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.default.employer.policies import EMPLOYER_DEFAULTS
+from italian_payroll_engine.default.models import DefaultPolicy, FactEnforcement
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.holiday.rules import covered_target_holidays
 
 
 @pytest.mark.parametrize(

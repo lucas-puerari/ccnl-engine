@@ -6,16 +6,16 @@ from dataclasses import dataclass, field, replace
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.proration.month.rules import WorkerWeek
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.proration.month.rules import WorkerWeek
 
 __all__ = ["HOURS_COUNTED", "LEAVE_IN_HOURS", "CountedHours"]
 

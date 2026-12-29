@@ -10,8 +10,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    decision,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("tessile-smi")
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from ccnl_engine.validators import parse_enum, require_int
+from italian_payroll_engine.validators import parse_enum, require_int
 
 __all__ = ["PeriodId", "RunKind", "check_year_month", "run_kind"]
 
@@ -42,7 +42,7 @@ class RunKind(StrEnum):
         """Position of a run of this kind among the runs of its month.
 
         The regular payslip comes first, the extra months follow it
-        (:meth:`~ccnl_engine.calendar.schedule.models.PayrollSchedule\
+        (:meth:`~italian_payroll_engine.calendar.schedule.models.PayrollSchedule\
 .from_calendar`), a termination run closes the month.  An adjustment run
         corrects a run already closed and is not ordered.
         """
@@ -91,7 +91,7 @@ class PeriodId:
 
     Use this instead of relying on ``structural.employment.as_of`` to
     identify the competence period.  Both the period calculation request and
-    :class:`~ccnl_engine.period.results.PeriodResult` carry a
+    :class:`~italian_payroll_engine.period.results.PeriodResult` carry a
     ``period_id`` so consumers can match requests to results without parsing
     dates.
 
@@ -107,7 +107,7 @@ class PeriodId:
         """Validate year and month ranges.
 
         A ``month`` outside 1-12 or a ``year`` below 1 raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         require_int(
             self.month, "PeriodId.month", feature="payroll_run", minimum=1, maximum=12

@@ -21,8 +21,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import MaternityLeaveEvent
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import MaternityLeaveEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _LEAVE = MaternityLeaveEvent(date(2026, 1, 10), date(2026, 6, 20))
 

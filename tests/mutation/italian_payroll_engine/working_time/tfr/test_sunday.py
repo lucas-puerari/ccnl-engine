@@ -13,21 +13,24 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.models import CCNL  # noqa: TC001
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import (
+from italian_payroll_engine.agreement.models import CCNL  # noqa: TC001
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.services import resolve_work_event
-from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
-from ccnl_engine.working_time.tfr.rules import TfrShare
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.services import resolve_work_event
+from italian_payroll_engine.working_time.tfr.models import (
+    SupplementTfr,
+    SupplementTfrRule,
+)
+from italian_payroll_engine.working_time.tfr.rules import TfrShare
 
 _SUNDAY = date(2026, 9, 6)
 

@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.sickness.day.rules import (
+from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
     _accessory_exempt,
     _same_accessory_window,
 )
-from ccnl_engine.sickness.pay import handlers
+from italian_payroll_engine.sickness.pay import handlers
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import DailyQuota
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 type Amounts = tuple[Decimal, Decimal, Decimal]
 

@@ -28,20 +28,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
     SicknessEpisode,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.absence.parental_cases import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.absence.parental_cases import (
     NURSING,
     TEN_DAYS,
     decision,
 )
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, run
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

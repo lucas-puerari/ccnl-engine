@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.facts.inputs import PeriodFacts
-from ccnl_engine.territorial.province import check_province_code
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from italian_payroll_engine.territorial.province import check_province_code
 
 
 @pytest.mark.parametrize("code", [None, "IT-RG", "IT-MI", "IT-BZ"])

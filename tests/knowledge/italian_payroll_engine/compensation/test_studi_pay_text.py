@@ -27,7 +27,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -35,22 +35,25 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     HolidayWorkKind,
     OvertimeEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
     Permanent,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

@@ -7,8 +7,11 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.models import HourlyPay, HourlyPercentage
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.models import (
+    HourlyPay,
+    HourlyPercentage,
+)
 
 _LOCATED: dict[str, Any] = {
     "status": "derived",

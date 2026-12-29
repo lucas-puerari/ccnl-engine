@@ -7,15 +7,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO
-from tests.knowledge.ccnl_engine.leave import (
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    OPERAIO,
+)
+from tests.knowledge.italian_payroll_engine.leave import (
     test_unimatica_sickness_past_comporto_text as text,
 )
 

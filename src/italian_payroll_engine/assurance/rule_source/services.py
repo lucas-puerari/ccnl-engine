@@ -2,12 +2,13 @@
 
 A capability the run computed read one or more payable rules; each rule
 carries a provenance status (see
-:class:`~ccnl_engine.provenance.source.rule.models.ProvenanceStatus`).  A rule
+:class:`~italian_payroll_engine.provenance.source.rule.models.ProvenanceStatus`).  A
+rule
 whose status is ``missing`` makes the result incomplete: an amount rests on
 a value no source backs.  The weakest status of each executed capability is
 reported in the capability report; an ``assumed`` or ``missing`` one blocks
 the payability of the result (see
-:mod:`~ccnl_engine.assurance.models`), a ``derived`` one does not.
+:mod:`~italian_payroll_engine.assurance.models`), a ``derived`` one does not.
 
 As in the capability traces, what executed is read from the decisions and
 event effects of the run, never from the request.  A rule without a record
@@ -20,26 +21,26 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.services import (
+from italian_payroll_engine.capability.rule.services import (
     LOADED,
     contract_rules,
     tax_rules,
 )
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _EXECUTED = frozenset({TraceState.COMPUTED, TraceState.PARTIAL})
 MISSING_SOURCE_CODE = "rule_source_missing"

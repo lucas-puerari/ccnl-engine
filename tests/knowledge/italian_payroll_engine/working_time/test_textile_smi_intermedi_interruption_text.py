@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.named.rules import unpaid_part
-from ccnl_engine.absence.named.validators import within_their_clause
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.named.rules import unpaid_part
+from italian_payroll_engine.absence.named.validators import within_their_clause
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 pytestmark = pytest.mark.census("tessile-smi")
 

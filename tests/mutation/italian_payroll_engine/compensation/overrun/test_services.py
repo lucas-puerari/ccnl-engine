@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -14,8 +14,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -26,8 +26,8 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 5, 1)
 

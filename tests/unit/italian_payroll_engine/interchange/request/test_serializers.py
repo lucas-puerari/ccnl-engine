@@ -10,164 +10,202 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.insured.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
+from italian_payroll_engine.absence.insured.extraordinary.inputs import (
+    ExtraordinaryLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     MaternityVariablePay,
     PaternityLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.hourly.inputs import (
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.inputs import (
+from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.permit.inputs import (
+from italian_payroll_engine.absence.insured.permit.inputs import (
     DisabilityPermitEvent,
     InsuredPermitKind,
 )
-from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay, WeatherStopEvent
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.serializers import STATE_TYPES
-from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
-from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
-from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+from italian_payroll_engine.absence.insured.violence.inputs import (
+    GenderViolenceLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.weather.inputs import (
+    WeatherStopDay,
+    WeatherStopEvent,
+)
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.serializers import STATE_TYPES
+from italian_payroll_engine.calendar.inputs import (
+    CalendarOverride,
+    CalendarOverrideReason,
+)
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.compensation.board.inputs import BoardLodgingEvent
+from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
+from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.compensation.meal.inputs import MealIndennityEvent
+from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     ExemptionMeasure,
     MothersExemption,
 )
-from ccnl_engine.contribution.inail.types import InailCoverage
-from ccnl_engine.contribution.zone.models import AgriculturalZone
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.employment.duties.inputs import HigherDuties
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.contribution.inail.types import InailCoverage
+from italian_payroll_engine.contribution.zone.models import AgriculturalZone
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.employment.duties.inputs import HigherDuties
+from italian_payroll_engine.employment.fact.hours.inputs import (
+    ContributableHours,
+    LevelHours,
+)
+from italian_payroll_engine.employment.fact.inputs import (
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
-from ccnl_engine.employment.inputs import Apprentice, Contract, Employment, Permanent
-from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
+from italian_payroll_engine.employment.inputs import (
+    Apprentice,
+    Contract,
+    Employment,
+    Permanent,
+)
+from italian_payroll_engine.employment.lodging.inputs import (
+    LodgingHeating,
+    ServiceLodging,
+)
+from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     DismissalGround,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.employment.rota.inputs import Rota
-from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
-from ccnl_engine.employment.spell.models import EmploymentSpell
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import WorkEvent
-from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import WorkEvent
+from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
+from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.family.inputs import (
     Dependent,
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
-from ccnl_engine.interchange.request.serializers import (
+from italian_payroll_engine.fund.health.stated.inputs import FundRate, FundRateBase
+from italian_payroll_engine.interchange.request.serializers import (
     REQUEST_SCHEMA_VERSION,
     REQUEST_TYPES,
     Request,
     request_from_json,
     request_to_json,
 )
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.irpef.declaration.inputs import (
     PriorYearTaxFacts,
     ShortfallDeferralRequest,
 )
-from ccnl_engine.irpef.other_income.inputs import (
+from italian_payroll_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
     IncomeEstimateQuality,
 )
-from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
-from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.study.inputs import StudyPermitEvent
-from ccnl_engine.leave.study.models import StudyPermitKind
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
-from ccnl_engine.personal_withholding.damage.inputs import DamageClaim, DamagedThing
-from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
+from italian_payroll_engine.leave.study.models import StudyPermitKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pension_fund.inputs import (
+    NoPensionFund,
+    PensionFundEnrolment,
+)
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
+from italian_payroll_engine.personal_withholding.fine.inputs import (
+    DisciplinaryFineEvent,
+)
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.regime.models import (
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.models import (
     EmployerActivity,
     EmploymentSector,
     SubstituteTaxRegime,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
-from ccnl_engine.severance.provision.models import TfrFundBalance
-from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
-from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
-from ccnl_engine.tax_credit.foreign.inputs import EarlierYearTax, ForeignTaxPaid
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
-from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
-from ccnl_engine.variable_pay.inputs import (
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
+from italian_payroll_engine.tax_credit.foreign.inputs import (
+    EarlierYearTax,
+    ForeignTaxPaid,
+)
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.crew.inputs import AbsentTeammateEvent
+from italian_payroll_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
     WelfareEvent,
 )
-from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.withholding.assistance.inputs import (
+from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
     Form730Settlement,
 )
-from ccnl_engine.working_time.availability.inputs import (
+from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
-from ccnl_engine.working_time.call_back.inputs import CallBackEvent
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.working_time.call_back.inputs import CallBackEvent
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -176,22 +214,22 @@ from ccnl_engine.working_time.inputs import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
-from ccnl_engine.working_time.separate.inputs import (
+from italian_payroll_engine.working_time.presence.inputs import PresenceWorkEvent
+from italian_payroll_engine.working_time.separate.inputs import (
     SeparateWorkEvent,
     SeparateWorkKind,
     SeparateWorkTime,
 )
-from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
-from ccnl_engine.working_time.supplement.employer.inputs import (
+from italian_payroll_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
+from italian_payroll_engine.working_time.supplement.employer.inputs import (
     RateUnit,
     SecondLevelRate,
 )
-from ccnl_engine.working_time.supplement.models import SupplementWork
-from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
-from tests.unit.ccnl_engine import support
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.training.inputs import TrainingHoursEvent
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
+from tests.unit.italian_payroll_engine import support
 
 _DAY = date(2026, 3, 10)
 _AMOUNT = Decimal("120.50")

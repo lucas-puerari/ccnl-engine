@@ -25,8 +25,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
     ParentalLeaveTaken,
@@ -35,11 +35,11 @@ from ccnl_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.sanita_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("sanita-aran")
 

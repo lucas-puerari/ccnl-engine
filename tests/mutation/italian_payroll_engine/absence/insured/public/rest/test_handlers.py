@@ -7,11 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.public.rest.handlers import handle_public_rest
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import LeaveHours, NursingRestEvent
-from tests.mutation.ccnl_engine.absence.insured.public.builders import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.public.rest.handlers import (
+    handle_public_rest,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import LeaveHours, NursingRestEvent
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     BORN,
     WEEK,
     no_hourly_base,

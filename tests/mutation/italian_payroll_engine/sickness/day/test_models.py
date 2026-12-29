@@ -14,24 +14,27 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sickness.comporto.models import ComportoWindow
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.band.models import (
+from italian_payroll_engine.sickness.integration.band.models import (
     SicknessDayBand,
     SicknessSeniorityBand,
 )
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.integration.tier import SicknessTier
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)

@@ -1,6 +1,6 @@
 """The deductions on short sickness events and the employer option of them.
 
-Igiene ambientale art. 43 G (:mod:`~ccnl_engine.sickness.short.models`)
+Igiene ambientale art. 43 G (:mod:`~italian_payroll_engine.sickness.short.models`)
 applies only when the yearly absence rate of the company reaches 4.7%, a
 fact of the employer: the option ``short_sickness_deductions``.  Without a
 stated choice the deductions are not applied, the worker-favourable
@@ -14,20 +14,20 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employer.option.models import SHORT_APPLIED, SHORT_SICKNESS
-from ccnl_engine.employer.option.rules import OPTIONS_FACT, option_choice
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employer.option.models import SHORT_APPLIED, SHORT_SICKNESS
+from italian_payroll_engine.employer.option.rules import OPTIONS_FACT, option_choice
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.short.models import ShortSicknessDeductions
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "applied_rules",

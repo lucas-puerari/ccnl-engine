@@ -18,13 +18,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.serializers import (
+from italian_payroll_engine.balance.serializers import (
     period_state_from_json,
     period_state_to_json,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent, TfrAdvanceEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PeriodState,
     SeniorityFact,
@@ -32,12 +32,15 @@ from ccnl_engine.inputs import (
     TerminationCause,
     TfrFundBalance,
 )
-from ccnl_engine.severance.provision.models import TfrAdvancePaid, TfrQuotaYtd
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrQuotaYtd,
+)
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

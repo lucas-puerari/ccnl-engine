@@ -26,11 +26,11 @@
         "section": "Art. 37"
       },
       "discriminant": "all_26_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for annual_leave_all_26_days using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days; check the rate against Art. 37."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for annual_leave_all_26_days using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days; check the rate against Art. 37."
     },
     {
       "id": "base_salary_apprentice_industrial_percent",
@@ -41,11 +41,11 @@
         "section": "Art. 28"
       },
       "discriminant": "apprentice_industrial_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_apprentice_industrial_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship; check the rate against Art. 28. Bundle lacks the 95% bracket from month 49: add it and test the extended apprenticeship as well as 70/80/90%."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_apprentice_industrial_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship; check the rate against Art. 28. Bundle lacks the 95% bracket from month 49: add it and test the extended apprenticeship as well as 70/80/90%."
     },
     {
       "id": "base_salary_apprentice_underlevel_option",
@@ -71,11 +71,11 @@
         "section": "Art. 31 bis"
       },
       "discriminant": "industrial_hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_hourly_divisor using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor; check the rate against Art. 31 bis."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_hourly_divisor using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor; check the rate against Art. 31 bis."
     },
     {
       "id": "base_salary_industrial_levels",
@@ -86,11 +86,11 @@
         "section": "Art. 50 bis"
       },
       "discriminant": "industrial_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_levels using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary; check the rate against Art. 50 bis."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_levels using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary; check the rate against Art. 50 bis."
     },
     {
       "id": "base_salary_school_apprentice_training",
@@ -176,14 +176,14 @@
         "section": "Art. 50 bis tabella premio"
       },
       "discriminant": "industrial_production_prize",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[first-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[last-of-the-old-gap]",
-        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[february-2024]",
-        "tests/knowledge/ccnl_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[first-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[last-of-the-old-gap]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[february-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assipan_production_premium_text.py::test_the_premium_of_every_level[2027]"
       ],
       "remediation": "Recheck the table of art. 50 bis at the next renewal."
     },
@@ -211,11 +211,11 @@
         "section": "Art. 52"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for fourteenth_month_all using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for fourteenth_month_all using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
     },
     {
       "id": "hazard_pay_manual_work_power_outage",
@@ -256,13 +256,13 @@
         "section": "Art. 34 bis"
       },
       "discriminant": "hours_21_to_04",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_assipan_night.py::test_eight_night_hours_add_half_the_hourly_pay"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_assipan_night.py::test_eight_night_hours_add_half_the_hourly_pay"
       ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for night_work_hours_21_to_04 using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]; check the rate against Art. 34 bis."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for night_work_hours_21_to_04 using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]; check the rate against Art. 34 bis."
     },
     {
       "id": "overtime_cumulative_cap_55_percent",
@@ -273,15 +273,15 @@
         "section": "Art. 36"
       },
       "discriminant": "cumulative_cap_55_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -294,11 +294,11 @@
         "section": "Art. 33"
       },
       "discriminant": "daily_over_eight",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_daily_over_eight using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33. Confirm daily >8h separately from the weekly >40h threshold (the bundle description mentions both)."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_daily_over_eight using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33. Confirm daily >8h separately from the weekly >40h threshold (the bundle description mentions both)."
     },
     {
       "id": "overtime_weekday_30_percent",
@@ -309,13 +309,13 @@
         "section": "Art. 33"
       },
       "discriminant": "weekday_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_panificazione_pays_thirty_percent_from_the_41st_hour"
+        "tests/mutation/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_panificazione_pays_thirty_percent_from_the_41st_hour"
       ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_weekday_30_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_weekday_30_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33."
     },
     {
       "id": "paid_leave_annual_28_hours",
@@ -536,11 +536,11 @@
         "section": "Art. 51"
       },
       "discriminant": "industrial_five_biennia",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for seniority_industrial_five_biennia using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments; check the rate against Art. 51."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for seniority_industrial_five_biennia using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments; check the rate against Art. 51."
     },
     {
       "id": "sickness_comporto_180_days_12_months",
@@ -551,13 +551,13 @@
         "section": "Art. 46"
       },
       "discriminant": "comporto_180_days_12_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[panificazione-assipan-12-180]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[panificazione-assipan-12-180]"
       ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_comporto_180_days_12_months using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules; check the rate against Art. 46."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_comporto_180_days_12_months using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules; check the rate against Art. 46."
     },
     {
       "id": "sickness_disability_oncology_60_extra",
@@ -628,11 +628,11 @@
         "section": "Art. 45"
       },
       "discriminant": "waiting_days_100_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_waiting_days_100_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate; check the rate against Art. 45. Test days 1–3 separately; the generic sickness rate does not prove the impiegati service tiers or no-Cassa integration."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_waiting_days_100_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate; check the rate against Art. 45. Test days 1–3 separately; the generic sickness rate does not prove the impiegati service tiers or no-Cassa integration."
     },
     {
       "id": "sickness_without_cassa_days_4_to_20",
@@ -703,11 +703,11 @@
         "section": "Art. 35"
       },
       "discriminant": "public_holiday_20_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sunday_holiday_public_holiday_20_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]; check the rate against Art. 35."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sunday_holiday_public_holiday_20_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]; check the rate against Art. 35."
     },
     {
       "id": "sunday_holiday_second_level_override",
@@ -778,13 +778,13 @@
         "section": "Art. 54"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-I-60-dismissal-impiegato-expected0]"
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-I-60-dismissal-impiegato-expected0]"
       ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_impiegati using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]; check the rate against Art. 54."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_impiegati using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]; check the rate against Art. 54."
     },
     {
       "id": "termination_notice_impiegati_levels_iii_to_vi",
@@ -795,12 +795,12 @@
         "section": "Art. 54"
       },
       "discriminant": "impiegati_levels_iii_to_vi",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_notice_goes_by_category_at_every_level[impiegati]",
-        "tests/knowledge/ccnl_engine/termination/test_assipan_notice_category_text.py::test_the_indemnity_of_a_level_iv_worker[impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_assipan_notice_category_text.py::test_the_notice_goes_by_category_at_every_level[impiegati]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assipan_notice_category_text.py::test_the_indemnity_of_a_level_iv_worker[impiegato]"
       ],
       "remediation": "Recheck art. 54 at the next renewal."
     },
@@ -813,13 +813,13 @@
         "section": "Art. 54"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-IIIA-61-resignation-operaio-expected1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-IIIA-61-resignation-operaio-expected1]"
       ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_operai using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]; check the rate against Art. 54."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_operai using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]; check the rate against Art. 54."
     },
     {
       "id": "termination_tfr_advance_first_home",
@@ -890,11 +890,11 @@
         "section": "Art. 52"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for thirteenth_month_all using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for thirteenth_month_all using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
     },
     {
       "id": "turnist_premium_replacement_37_percent",
@@ -1025,11 +1025,11 @@
         "section": "Art. 23"
       },
       "discriminant": "industrial_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for worker_category_industrial_levels using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels; check the rate against Art. 23."
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for worker_category_industrial_levels using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#levels; check the rate against Art. 23."
     },
     {
       "id": "workplace_injury_inail_advance",
@@ -1040,11 +1040,11 @@
         "section": "Art. 44-45"
       },
       "discriminant": "inail_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#coverage.notes",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#coverage.notes",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_assipan"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_assipan"
       ],
       "remediation": "Recheck arts. 44 and 45 at the next renewal"
     }

@@ -2,7 +2,7 @@
 
 An absence without ``hourly_rate`` is deducted at the quota the CCNL absence
 rule (``work_rules.absence_rules``) sets, from the monthly pay elements of
-its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`), or from
+its hourly base (:mod:`~italian_payroll_engine.working_time.hourly.policies`), or from
 those its own clause names (``base_excluded``):
 
 - ``by_hourly``: each absent hour at ``monthly / hourly divisor`` (CCNL
@@ -21,8 +21,9 @@ those its own clause names (``base_excluded``):
 
 An absence of hours (no ``working_days``) under another daily rule deducts the
 hourly quota, ``monthly / hourly divisor`` for each, and the hours of one date no
-more than its daily quota (:mod:`~ccnl_engine.absence.hour.rules`), unless a
-clause prices each hour lost (:class:`~ccnl_engine.absence.models.HoursMethod`).
+more than its daily quota (:mod:`~italian_payroll_engine.absence.hour.rules`), unless a
+clause prices each hour lost
+(:class:`~italian_payroll_engine.absence.models.HoursMethod`).
 
 The engine derives a day only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
@@ -32,8 +33,10 @@ days of a vertical part time, fewer than those the divisor counts, and the hours
 of a file that refuses them.  Every refusal names its reason.
 
 The day of a horizontal part-timer is the same share of the month, of the pay at
-his hours (:mod:`~ccnl_engine.absence.part_time.rules`).  A benefit in kind is no
-cash of the run: the deduction leaves it out (:mod:`~ccnl_engine.absence.tfr.rules`).
+his hours (:mod:`~italian_payroll_engine.absence.part_time.rules`).  A benefit in kind
+is no
+cash of the run: the deduction leaves it out
+(:mod:`~italian_payroll_engine.absence.tfr.rules`).
 """
 
 from __future__ import annotations
@@ -42,26 +45,32 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.hour.rules import (
+from italian_payroll_engine.absence.hour.rules import (
     beyond_its_dates,
     days_deducted,
     mean_share,
     over_an_even_day,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.hourly.components import in_kind
-from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.hourly.validators import (
+    Unstated,
+    reject_underived,
+)
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.models import AbsenceRules
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.models import AbsenceRules
+    from italian_payroll_engine.working_time.hourly.policies import (
+        HourlyBase,
+        HourlyTerms,
+    )
 
 __all__ = [
     "FEATURE",

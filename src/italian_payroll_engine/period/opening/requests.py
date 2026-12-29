@@ -5,13 +5,13 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.tax_year.rules import TaxYearPolicy
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.tax_year.rules import TaxYearPolicy
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.withholding.schedule.models import WithholdingSchedule
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 
 
 def validate_tax_year(

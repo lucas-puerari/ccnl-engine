@@ -7,41 +7,51 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.services import insured_terms
-from ccnl_engine.amount.types import PublicTerms, _AmountsInput
-from ccnl_engine.apprenticeship.completion import contribution_contract_of
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.amount.types import PublicTerms, _AmountsInput
+from italian_payroll_engine.apprenticeship.completion import contribution_contract_of
+from italian_payroll_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
-from ccnl_engine.compensation.meal.services import meal_benefit
-from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
-from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
-from ccnl_engine.contribution.additional_ivs.services import additional_ivs_position
-from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
-from ccnl_engine.contribution.enam.services import enam_stipendio
-from ccnl_engine.contribution.fpls.services import fpls_days
-from ccnl_engine.contribution.occupational_fund.services import occupational_terms
-from ccnl_engine.contribution.special_fund.services import uplift_excluded
-from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.allocation.services import _process_events
-from ccnl_engine.event.facade import FringeEvent
-from ccnl_engine.family.child.rules import children_within_income_limit
-from ccnl_engine.family.inputs import DependentRelationship
-from ccnl_engine.fund.assistance.policies import assistance_terms
-from ccnl_engine.fund.contractual.rules import contractual_run
-from ccnl_engine.fund.health.rules import event_cassa_share
-from ccnl_engine.fund.solidarity.coverage import covered_fund, permanent_amount
-from ccnl_engine.irpef.position.models import FiscalPosition
-from ccnl_engine.irpef.prior.rules import conguaglio_intake
-from ccnl_engine.leave.services import leave_terms
-from ccnl_engine.pay_item.services import _hours_value
-from ccnl_engine.pension_fund.decision.services import pension_terms
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.period.step.input.projection import upcoming_adjustments
-from ccnl_engine.period.step.input.terms import (
+from italian_payroll_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
+from italian_payroll_engine.compensation.meal.services import meal_benefit
+from italian_payroll_engine.compensation.meal.site.rules import site_meal_exempt
+from italian_payroll_engine.compensation.polling_duty.rules import polling_duty_terms
+from italian_payroll_engine.contribution.additional_ivs.services import (
+    additional_ivs_position,
+)
+from italian_payroll_engine.contribution.domestic.services import _domestic_hourly_rate
+from italian_payroll_engine.contribution.enam.services import enam_stipendio
+from italian_payroll_engine.contribution.fpls.services import fpls_days
+from italian_payroll_engine.contribution.occupational_fund.services import (
+    occupational_terms,
+)
+from italian_payroll_engine.contribution.special_fund.services import uplift_excluded
+from italian_payroll_engine.employment.spell.models import (
+    spell_days,
+    unpaid_days_between,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.allocation.services import _process_events
+from italian_payroll_engine.event.facade import FringeEvent
+from italian_payroll_engine.family.child.rules import children_within_income_limit
+from italian_payroll_engine.family.inputs import DependentRelationship
+from italian_payroll_engine.fund.assistance.policies import assistance_terms
+from italian_payroll_engine.fund.contractual.rules import contractual_run
+from italian_payroll_engine.fund.health.rules import event_cassa_share
+from italian_payroll_engine.fund.solidarity.coverage import (
+    covered_fund,
+    permanent_amount,
+)
+from italian_payroll_engine.irpef.position.models import FiscalPosition
+from italian_payroll_engine.irpef.prior.rules import conguaglio_intake
+from italian_payroll_engine.leave.services import leave_terms
+from italian_payroll_engine.pay_item.services import _hours_value
+from italian_payroll_engine.pension_fund.decision.services import pension_terms
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.period.step.input.projection import upcoming_adjustments
+from italian_payroll_engine.period.step.input.terms import (
     availability_terms,
     event_hourly_terms,
     presence_terms,
@@ -49,24 +59,24 @@ from ccnl_engine.period.step.input.terms import (
     stretch_terms,
     travel_terms,
 )
-from ccnl_engine.regime.requirement.rules import worker_facts_of
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.severance.extra.rules import extra_tfr_quota
-from ccnl_engine.severance.provision.services import tfr_treasury_fund
-from ccnl_engine.sickness.services import sickness_terms
-from ccnl_engine.termination.notice.services import notice_terms
-from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.regime.requirement.rules import worker_facts_of
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.severance.extra.rules import extra_tfr_quota
+from italian_payroll_engine.severance.provision.services import tfr_treasury_fund
+from italian_payroll_engine.sickness.services import sickness_terms
+from italian_payroll_engine.termination.notice.services import notice_terms
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 __all__ = ["amounts_input", "variable_events"]
 

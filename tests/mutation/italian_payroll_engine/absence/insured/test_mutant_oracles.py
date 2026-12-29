@@ -8,18 +8,20 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.services import (
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.services import (
     _injury_rules,
     _insured_pay,
     insured_terms,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.services import RunContext
-from ccnl_engine.sickness.services import sickness_terms
-from tests.mutation.ccnl_engine.absence.insured.test_terms_of_the_run import _context
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.services import RunContext
+from italian_payroll_engine.sickness.services import sickness_terms
+from tests.mutation.italian_payroll_engine.absence.insured.test_terms_of_the_run import (  # noqa: E501
+    _context,
+)
 
 
 def _role_context(roles: frozenset[str]) -> RunContext:

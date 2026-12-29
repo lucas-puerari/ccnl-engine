@@ -24,21 +24,25 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from ccnl_engine import InvalidInputError
-from ccnl_engine.events import AbsenceEvent, OvertimeEvent, PaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    OvertimeEvent,
+    PaternityLeaveEvent,
+)
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
     WeeklyHours,
 )
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from tests.integration.ccnl_engine.extra_month.test_takeover_paths import (
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from tests.integration.italian_payroll_engine.extra_month.test_takeover_paths import (
     _opening,
     paths,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     period,

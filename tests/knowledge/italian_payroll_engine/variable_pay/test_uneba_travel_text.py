@@ -17,8 +17,10 @@ from decimal import Decimal
 
 import pytest
 
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("uneba-uneba")
 

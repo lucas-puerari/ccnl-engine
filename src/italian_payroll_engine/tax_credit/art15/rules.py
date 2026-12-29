@@ -25,13 +25,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.art15.inputs import Art15Kind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Kind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.tax_credit.art15.inputs import Art15Expense
+    from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense
 
 __all__ = ["art15_deduction"]
 

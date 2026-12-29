@@ -37,8 +37,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
@@ -48,15 +48,15 @@ from ccnl_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("cooperative-sociali")
 

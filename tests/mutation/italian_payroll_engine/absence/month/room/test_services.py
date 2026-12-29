@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,13 +24,16 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.room.models import StretchQuota
-from ccnl_engine.absence.month.room.services import insured_in_room, month_room
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.room.models import StretchQuota
+from italian_payroll_engine.absence.month.room.services import (
+    insured_in_room,
+    month_room,
+)
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,
     LeaveHours,
@@ -40,7 +43,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -49,13 +52,13 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.sickness.term.rules import DailyQuota
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRates
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
+    from italian_payroll_engine.events import WorkEvent
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)

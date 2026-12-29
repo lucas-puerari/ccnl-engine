@@ -15,7 +15,7 @@
       "calculation": "agency_work_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_agency_performance_amount_set_by_supplementary_bargaining"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_aou_text.py::test_agency_performance_amount_set_by_supplementary_bargaining"
       ],
       "remediation": "2024 art. 106(4), p. 127: accessory pay under supplementary criteria is paid as a caller-stated bonus event."
     },
@@ -28,11 +28,11 @@
         "section": "Art. 95 c. 15 e dichiarazione n. 7"
       },
       "discriminant": "cashout_exception",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_cashout_exception_text.py::test_cashout_requires_employer_certification"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_cashout_exception_text.py::test_cashout_requires_employer_certification"
       ],
       "remediation": "2024 Art. 95 c. 15 and declaration 7 pp. 112-113: the days left are paid only when the employer states EmploymentPeriod.leave_cashout_eligible; a day is 1/30, a declared reading."
     },
@@ -49,7 +49,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
       ],
       "remediation": "2008 art. 22(2)(a), p. 19: fixed-term leave accrues in proportion to service; 2024 art. 95(7), p. 111 counts full twelfths."
     },
@@ -62,11 +62,11 @@
         "section": "Art. 28 cc. 1-5"
       },
       "discriminant": "full_time",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.default_annual_days — La durata delle ferie è di 32 giorni lavorativi",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.default_annual_days — La durata delle ferie è di 32 giorni lavorativi",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired0-6-32]"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired0-6-32]"
       ],
       "remediation": "2008 art. 28(2-5), p. 23 and 2024 art. 95(2-5), p. 111: six-day full-time leave accrues at 32/12 days monthly."
     },
@@ -79,11 +79,11 @@
         "section": "Art. 95 cc. 3-5"
       },
       "discriminant": "new_hire_five_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.entitlement_tiers — New hires 26 vacation days for five-day workweek; after three years 28, plus four suppressed-holiday rest days.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.entitlement_tiers — New hires 26 vacation days for five-day workweek; after three years 28, plus four suppressed-holiday rest days.",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired3-5-26]"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired3-5-26]"
       ],
       "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years."
     },
@@ -100,7 +100,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
       ],
       "remediation": "2008 art. 21(10), p. 18: vertical part-time leave days are scaled to the worked days of the full week."
     },
@@ -132,7 +132,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_termination_maternity_text.py::test_termination_settles_unspent_ferie"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_termination_maternity_text.py::test_termination_settles_unspent_ferie"
       ],
       "remediation": "2024 art. 95(1,15), p. 112: certified unspent ferie at cessation pay at monthly normal remuneration / 30; the payroll settles the residual days."
     },
@@ -149,7 +149,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_fixed_term_leave_counts_only_months_worked"
       ],
       "remediation": "2024 art. 95(7), pp. 111-112: more than fifteen days of service count as one monthly twelfth."
     },
@@ -166,7 +166,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_vertical_part_time_scales_days_not_daily_hours"
       ],
       "remediation": "2024 art. 109(9), p. 131: vertical part-time leave accrues in proportion to worked days."
     },
@@ -183,7 +183,7 @@
       "calculation": "aou_equalisation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
       ],
       "remediation": "2008 art. 64(1-3), pp. 48-49: AOU band difference financed by equalisation is paid as a caller-stated monthly element."
     },
@@ -200,7 +200,7 @@
       "calculation": "aou_equalisation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_aou_text.py::test_aou_local_band_difference_and_retained_personal_pay"
       ],
       "remediation": "2008 art. 64(6-7), p. 49: previously acquired personal pay persists until absorption as a caller-stated non-absorbable element."
     },
@@ -217,7 +217,7 @@
       "calculation": "assignment_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_ep_additional_assignment_paid_at_locally_bargained_share"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_salary_clauses_text.py::test_ep_additional_assignment_paid_at_locally_bargained_share"
       ],
       "remediation": "2008 art. 75(9), p. 53: the locally negotiated 50%-66% net fee share is paid as a caller-stated accessory bonus event."
     },
@@ -230,11 +230,11 @@
         "section": "Art. 11 c. 4"
       },
       "discriminant": "agile_equal_pay",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — il dipendente conserva i medesimi diritti e gli obblighi nascenti dal rapporto di lavoro in presenza",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — il dipendente conserva i medesimi diritti e gli obblighi nascenti dal rapporto di lavoro in presenza",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[agile_work]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[agile_work]"
       ],
       "remediation": "2024 art. 11(4), p. 23: agile work keeps office pay; 2026 table B2, p. 22 pays the same Funzionari base."
     },
@@ -247,11 +247,11 @@
         "section": "Art. 68"
       },
       "discriminant": "cel",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[0].base_salary — Il trattamento complessivo annuo lordo di cui all’art. 7 del CCNL del 28 marzo 2006",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[0].base_salary — Il trattamento complessivo annuo lordo di cui all’art. 7 del CCNL del 28 marzo 2006",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_cel_receives_the_current_linguistic_expert_salary"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_salary_clauses_text.py::test_cel_receives_the_current_linguistic_expert_salary"
       ],
       "remediation": "2008 art. 68, p. 50 is superseded; 2026 table B2, p. 22 pays the current CEL base of EUR 1,582.13 monthly."
     },
@@ -283,7 +283,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_promotion_preserves_caller_stated_personal_difference"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_salary_clauses_text.py::test_promotion_preserves_caller_stated_personal_difference"
       ],
       "remediation": "2008 art. 78(7), p. 55: the previous pay difference is paid as a caller-stated personal element until further vertical promotion."
     },
@@ -296,11 +296,11 @@
         "section": "Art. 16 c. 3"
       },
       "discriminant": "remote_equal_pay",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — Sono altresì garantiti tutti i diritti previsti dalle vigenti disposizioni legislative e contrattuali per il lavoro svolto presso la sede",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — Sono altresì garantiti tutti i diritti previsti dalle vigenti disposizioni legislative e contrattuali per il lavoro svolto presso la sede",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[remote_work]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_salary_clauses_text.py::test_agile_and_remote_work_keep_the_same_table_salary[remote_work]"
       ],
       "remediation": "2024 art. 16(3), p. 27: remote work retains office pay; 2026 table B2, p. 22 pays the same Funzionari base."
     },
@@ -373,11 +373,11 @@
         "section": "Art. 8"
       },
       "discriminant": "university_areas",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].base_salary — Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[1].base_salary — Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_operative_area_and_cel_salary[COLLABORATORE-23399.88-1949.99]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_open_salary_text.py::test_operative_area_and_cel_salary[COLLABORATORE-23399.88-1949.99]"
       ],
       "remediation": "2025-2027 art. 8 p. 7 and table B2 p. 19: the five current annual area/CEL rates yield monthly base pay over twelve months."
     },
@@ -439,7 +439,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
       ],
       "remediation": "2019-2021 art. 81(3)(e) p. 96: \"criteri per l’attribuzione\" are locally agreed; a caller-stated performance award is paid as a bonus event."
     },
@@ -471,7 +471,7 @@
       "calculation": "cel_work_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_cel_contract_for_250_annual_hours_scales_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_open_salary_text.py::test_cel_contract_for_250_annual_hours_scales_monthly_pay"
       ],
       "remediation": "2019-2021 art. 91(3) p. 107: \"non inferiore alle 250 ore annue\"; caller contract hours scale the CEL tabellare from 500 hours."
     },
@@ -484,12 +484,12 @@
         "section": "Art. 31 c. 5"
       },
       "discriminant": "under_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[universita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[universita-aran]"
       ],
       "remediation": "Recheck Art. 31 c. 5 (congedi parentali), CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato) (PDF p. 25)."
     },
@@ -521,7 +521,7 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed"
       ],
       "remediation": "2024 pp. 32-35: the caller-imposed four-hour fine is withheld; unpaid disciplinary days reduce wages."
     },
@@ -553,7 +553,7 @@
       "calculation": "hardship_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
       ],
       "remediation": "2019-2021 art. 81(3)(f) p. 96: \"criteri per l’attribuzione\" of hardship allowances are locally agreed; the caller-stated award is paid as an event."
     },
@@ -570,7 +570,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_formally_quantified_higher_duties_difference"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_open_salary_text.py::test_formally_quantified_higher_duties_difference"
       ],
       "remediation": "2006-2009 art. 24(3),(5) p. 20: \"esplicita quantificazione della differenza economica\" in formal assignment; caller states the full temporary differential as an individual element."
     },
@@ -587,7 +587,7 @@
       "calculation": "holiday_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_four_suppressed_holiday_days_are_paid_and_credited"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_four_suppressed_holiday_days_are_paid_and_credited"
       ],
       "remediation": "2008 art. 28(6) p. 23 and 2024 art. 95(6) p. 111, \"4 giornate di riposo\": 28.8 annual hours accrue as ex_festivita; paid leave leaves monthly pay unchanged."
     },
@@ -604,7 +604,7 @@
       "calculation": "leave_recovery",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
       ],
       "remediation": "2024 art. 100(3) p. 119, \"proporzionale decurtazione\": caller records unrecovered hours as an unpaid absence at the known hourly wage."
     },
@@ -617,12 +617,12 @@
         "section": "Art. 31 c. 2"
       },
       "discriminant": "full",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-paternity]"
       ],
       "remediation": "Recheck Art. 31 c. 2 (congedi parentali), CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato) (PDF p. 25)."
     },
@@ -639,7 +639,7 @@
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_termination_maternity_text.py::test_vertical_part_time_maternity_includes_nonworking_days"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_termination_maternity_text.py::test_vertical_part_time_maternity_includes_nonworking_days"
       ],
       "remediation": "2024 art. 109(9), pp. 131-132: a 24/36 vertical worker keeps prorated monthly pay throughout maternity, including nonworking weekdays."
     },
@@ -656,7 +656,7 @@
       "calculation": "meal_voucher",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
       ],
       "remediation": "2025-2027 art. 3 p. 3, \"ore di lavoro ordinarie\": employer certifies agile-day eligibility from scheduled hours and supplies the voucher as a welfare event."
     },
@@ -688,7 +688,7 @@
       "calculation": "meal_voucher",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
       ],
       "remediation": "2008 art. 60(2),(7) p. 46, \"almeno sette euro\": employer chooses whether to issue vouchers and supplies two eligible days at EUR 7 as a welfare event."
     },
@@ -705,7 +705,7 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_daily_medical_visit_loses_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_daily_medical_visit_loses_accessory_pay"
       ],
       "remediation": "2024 art. 101(6) p. 120, \"medesima decurtazione\": daily medical visit follows sickness; art. 71 D.L. 112/2008 removes the daily accessory share."
     },
@@ -767,7 +767,7 @@
       "calculation": "organizational_position",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_position_award_paid_on_thirteen_monthly_instalments"
+        "tests/knowledge/italian_payroll_engine/working_time/test_universita_overtime_text.py::test_position_award_paid_on_thirteen_monthly_instalments"
       ],
       "remediation": "2019-2021 art. 87(2-4), p. 103: local assignment is paid as an individual monthly element; the positive-results third is an awarded event."
     },
@@ -780,7 +780,7 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "agile_excluded",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario",
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
@@ -795,11 +795,11 @@
         "section": "Art. 11"
       },
       "discriminant": "areas",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le nuove misure orarie dei compensi per lavoro straordinario sono stabilite",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le nuove misure orarie dei compensi per lavoro straordinario sono stabilite",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[functionary-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[functionary-day]"
       ],
       "remediation": "2025-2027 art. 11 and table B4, pp. 8, 21: fixed area hourly rates from 1 January 2026 are paid per recorded overtime hour."
     },
@@ -812,11 +812,11 @@
         "section": "Art. 27 c. 3"
       },
       "discriminant": "compensatory_bank",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — le ore di lavoro straordinario saranno retribuite.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — le ore di lavoro straordinario saranno retribuite.",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_denied_banked_rest_is_paid_when_authorized_hours_are_reported"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_selected_clauses_text.py::test_denied_banked_rest_is_paid_when_authorized_hours_are_reported"
       ],
       "remediation": "2008 art. 27(1-3), pp. 22-23: denied banked rest pays authorized hours reported for April at the 2026 table B4 rate, p. 21."
     },
@@ -829,11 +829,11 @@
         "section": "Art. 25 c. 3 f"
       },
       "discriminant": "drivers",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — ha diritto al pagamento delle ore di straordinario eccedenti",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — ha diritto al pagamento delle ore di straordinario eccedenti",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[driver-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_universita_overtime_text.py::test_areas_and_driver_overtime[driver-holiday]"
       ],
       "remediation": "2006-2009 art. 25(3)(f), p. 21: recorded driving hours beyond service are paid at the 2025-2027 table B4 rate, p. 21."
     },
@@ -846,7 +846,7 @@
         "section": "Art. 21 c. 14"
       },
       "discriminant": "part_time_vertical",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le ore di lavoro supplementare sono retribuite in misura pari a quella stabilita per le ore di lavoro straordinario.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le ore di lavoro supplementare sono retribuite in misura pari a quella stabilita per le ore di lavoro straordinario.",
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
@@ -865,7 +865,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[universita-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[universita-aran]"
       ],
       "remediation": "Recheck the second and the third column; the text does not define the festive day."
     },
@@ -882,7 +882,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[within-monthly-limit]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[within-monthly-limit]"
       ],
       "remediation": "2019-2021 art. 109(5), p. 131: caller identifies authorized supplemental hours; explicit hourly rate and 1.15 multiplier pay the table B4 hour."
     },
@@ -899,7 +899,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[above-monthly-limit]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_universita_overtime_text.py::test_authorized_part_time_supplement_when_threshold_is_stated[above-monthly-limit]"
       ],
       "remediation": "2019-2021 art. 109(6), p. 131: caller identifies hours beyond the monthly 25% threshold; explicit hourly rate and 1.25 multiplier pay them."
     },
@@ -1002,12 +1002,12 @@
         "section": "Art. 31 c. 4"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[universita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[universita-aran]"
       ],
       "remediation": "Recheck Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008, CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 121)."
     },
@@ -1020,7 +1020,7 @@
         "section": "Art. 102 c. 2 (Art. 31 c. 13)"
       },
       "discriminant": "hourly",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/ccnl_engine/absence/insured/parental/hourly/handlers.py)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py)",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -1039,7 +1039,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_part_time_is_available_at_each_area"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_selected_clauses_text.py::test_part_time_is_available_at_each_area"
       ],
       "remediation": "2008 art. 21(1), p. 17: all four areas accept a stated 18-hour part-time employment with positive monthly pay."
     },
@@ -1056,7 +1056,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_part_time_halves_collaborator_fixed_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_selected_clauses_text.py::test_part_time_halves_collaborator_fixed_monthly_pay"
       ],
       "remediation": "2024 art. 109(10), p. 132: stated 18/36 hours halve fixed Collaboratori pay from 2026 table B2, p. 22."
     },
@@ -1069,11 +1069,11 @@
         "section": "Art. 94 c. 3"
       },
       "discriminant": "perseo_sirio",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.employer_funds[0].rate — Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.employer_funds[0].rate — Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
+        "tests/mutation/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1105,7 +1105,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_selected_clauses_text.py::test_ep_result_award_is_paid_at_the_locally_assessed_amount"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_selected_clauses_text.py::test_ep_result_award_is_paid_at_the_locally_assessed_amount"
       ],
       "remediation": "2008 art. 76(4), p. 53, retained by 2024 art. 88(11), p. 105: a locally assessed 10% EP result is paid as a bonus event."
     },
@@ -1122,7 +1122,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
       ],
       "remediation": "2008 art. 89, p. 63: certified local results are paid as the caller-reported bonus event."
     },
@@ -1139,7 +1139,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
       ],
       "remediation": "2024 art. 19(1-3), p. 29: the locally negotiated increase of at least 30% of the average is paid as a bonus event."
     },
@@ -1156,7 +1156,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
       ],
       "remediation": "2024 art. 120(2)(a), p. 142: individually assessed locally funded awards are paid as bonus events."
     },
@@ -1173,7 +1173,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
       ],
       "remediation": "2024 art. 122(2), p. 145: acquired AOU position pay remains a caller-stated individual element."
     },
@@ -1190,7 +1190,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_local_awards_and_retained_hospital_differentials"
       ],
       "remediation": "2024 art. 120(4), p. 143: acquired AOU differentials remain a caller-stated individual element."
     },
@@ -1207,7 +1207,7 @@
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
       ],
       "remediation": "2008 art. 75(6), p. 52: the caller removes the locally assigned excess on revocation; minimum position pay remains."
     },
@@ -1224,7 +1224,7 @@
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_interim_results_and_professional_fees"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_interim_results_and_professional_fees"
       ],
       "remediation": "2024 art. 88(10), p. 105: interim result up to 20% of the assigned position is paid as a caller-stated bonus."
     },
@@ -1241,7 +1241,7 @@
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
       ],
       "remediation": "2024 art. 88(6), p. 105 and 2008 art. 76(2), p. 53: every EP receives EUR 3,099 / 13 in fixed position pay."
     },
@@ -1258,7 +1258,7 @@
       "calculation": "professional_fees",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_interim_results_and_professional_fees"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_position_awards_text.py::test_interim_results_and_professional_fees"
       ],
       "remediation": "2008 art. 71(3), p. 50: fees under the university regulation are paid as caller-stated bonus events."
     },
@@ -1271,12 +1271,12 @@
         "section": "Art. 99 c. 1"
       },
       "discriminant": "law_104",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 118)."
     },
@@ -1289,12 +1289,12 @@
         "section": "Art. 17 cc. 1-5"
       },
       "discriminant": "violence_120_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[universita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[universita-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[universita-aran]"
       ],
       "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
@@ -1356,7 +1356,7 @@
       "calculation": "responsibility_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
       ],
       "remediation": "2008 art. 91(3-4), p. 64: \"un terzo\" follows results; caller supplies the fixed award as individual pay and the evaluated third as an event."
     },
@@ -1373,7 +1373,7 @@
       "calculation": "responsibility_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_local_responsibility_awards"
       ],
       "remediation": "2024 art. 117(1), p. 139: \"non superiore a € 3.000 annui lordi\"; the locally assigned amount is paid as an individual element."
     },
@@ -1390,7 +1390,7 @@
       "calculation": "salary_differential",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
       "remediation": "2024 art. 86(1-3), p. 103: \"tredici mensilità\"; the caller records the individually selected award as recurring pay."
     },
@@ -1407,7 +1407,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
       ],
       "remediation": "2024 art. 118(3), pp. 139-140: \"garantire l’invarianza dello stipendio\"; caller records the protected residual as individual pay until absorption."
     },
@@ -1439,7 +1439,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_retained_classification_difference_and_promotion_floor"
       ],
       "remediation": "2024 art. 118(2), p. 139: \"mantenuti a titolo di differenziale stipendiale\"; caller records the positive old-new gap as individual pay."
     },
@@ -1456,7 +1456,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
       "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
     },
@@ -1473,7 +1473,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
       "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
     },
@@ -1490,7 +1490,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
       ],
       "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
     },
@@ -1507,7 +1507,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments"
       ],
       "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
     },
@@ -1524,7 +1524,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
       ],
       "remediation": "2008 art. 83, p. 60: \"retribuzione individuale di anzianità ove acquisita\" is paid as a retained individual element."
     },
@@ -1541,7 +1541,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
       ],
       "remediation": "2024 Annex G, p. 221 and art. 86(1), p. 101: \"differenziali stipendiali\" awarded by the employer are paid on thirteen instalments; image figures cannot be verified."
     },
@@ -1573,7 +1573,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_hospital_transfer_keeps_acquired_differential"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_hospital_transfer_keeps_acquired_differential"
       ],
       "remediation": "2024 art. 120(4), p. 141: \"conserva i differenziali stipendiali acquisiti\"; the employer states the retained award as individual pay."
     },
@@ -1590,7 +1590,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
       ],
       "remediation": "2024 art. 89(2), p. 106: \"conserva, inoltre, la retribuzione individuale di anzianità\"; the individual element remains paid across the promotion."
     },
@@ -1607,7 +1607,7 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_locally_agreed_shift_payment"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_locally_agreed_shift_payment"
       ],
       "remediation": "2024 art. 120(2)(c), p. 140: \"al lavoro in turno\" is financed by the local fund; the employer-reported amount is paid as a bonus event."
     },
@@ -1624,7 +1624,7 @@
       "calculation": "short_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
+        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
       ],
       "remediation": "2008 art. 34(3), p. 27: \"la retribuzione viene proporzionalmente decurtata\"; unrecovered hours reduce pay via an absence event."
     },
@@ -1641,7 +1641,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_grave_extended_absence_is_unpaid"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_grave_extended_absence_is_unpaid"
       ],
       "remediation": "2008 p. 28 Art. 35 c. 2: \"senza diritto ad alcun trattamento retributivo\"; caller-approved unpaid absence deducts pay."
     },
@@ -1669,11 +1669,11 @@
         "section": "Art. 35 cc. 1, 8"
       },
       "discriminant": "full_reduced_bands",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83; Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83; Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
       ],
       "remediation": "2008 pp. 28, 60 Arts. 35 c. 8, 83: 270 days full, 90 at 90%, 180 at 50% of fundamental tabular; Ateneo excluded."
     },
@@ -1690,7 +1690,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
       ],
       "remediation": "2024 p. 110 Art. 94 cc. 3, 5: \"stesso trattamento economico\"; probation sickness keeps full fundamental pay, loses first-ten-day accessory."
     },
@@ -1703,11 +1703,11 @@
         "section": "Art. 35 c. 14"
       },
       "discriminant": "serious_therapy",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_protected_accessory_text.py::test_ordinary_and_certified_therapy_days"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_ordinary_and_certified_therapy_days"
       ],
       "remediation": "2008 Art. 35 c. 14 p. 29: \"l'intera retribuzione\" on the certified therapy days, the Ateneo allowance included, outside the counters."
     },
@@ -1739,7 +1739,7 @@
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_short_strike_only_deducts_hours_not_a_day"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_short_strike_only_deducts_hours_not_a_day"
       ],
       "remediation": "Art. 17 p. 14: a short strike deducts only its actual hours at the caller-stated hourly rate, not a whole day."
     },
@@ -1797,11 +1797,11 @@
         "section": "Art. 42 c. 3"
       },
       "discriminant": "death",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_death_pays_the_notice_to_survivors"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_death_pays_the_notice_to_survivors"
       ],
       "remediation": "2008 art. 42 c. 3 p. 32 pays eligible survivors three months of substitute notice at eight years of service."
     },
@@ -1818,11 +1818,11 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1854,7 +1854,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_resignation_halves_each_notice_band"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_resignation_halves_each_notice_band"
       ],
       "remediation": "2008 art. 43 c. 2 p. 32 halves two, three and four months of notice to one, one and a half, two."
     },
@@ -1867,11 +1867,11 @@
         "section": "Art. 35 c. 4"
       },
       "discriminant": "sickness_incapacity",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_incapacity_termination_pays_notice"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_incapacity_termination_pays_notice"
       ],
       "remediation": "2008 pp. 28, 32 Arts. 35 c. 4, 43: \"indennità sostitutiva del preavviso\"; dismissal without worked notice pays three months."
     },
@@ -1888,7 +1888,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_the_2026_tabular_increase_enters_university_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_the_2026_tabular_increase_enters_university_notice"
       ],
       "remediation": "2026 art. 8 p. 7 raises tabular pay; three months of university notice use the current 2026 pay."
     },
@@ -1905,8 +1905,8 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]",
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]",
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
       ],
       "remediation": "2026 art. 9 c. 2 p. 7 limits TFR to increases accrued by cessation; the current tabular rate enters the single TFR quota."
     },
@@ -1923,7 +1923,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
       ],
       "remediation": "2026 art. 8 p. 7 raises university tabular pay; the March 2027 TFR quota includes only the accrued 2027 rate."
     },
@@ -1940,7 +1940,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]"
       ],
       "remediation": "2024 arts. 18-19 pp. 29-30 set the prior tabular rate and restrict TFR increases to those accrued at cessation."
     },
@@ -1953,11 +1953,11 @@
         "section": "Art. 20 c. 9"
       },
       "discriminant": "probation_termination",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_probation_exit_keeps_the_accrued_thirteenth"
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_probation_exit_keeps_the_accrued_thirteenth"
       ],
       "remediation": "2008 art. 20 c. 9 p. 17 pays the accrued thirteenth to the last effective day of probation service."
     },
@@ -1970,11 +1970,11 @@
         "section": "Art. 8"
       },
       "discriminant": "university",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — sono incrementati degli importi mensili lordi, per tredici mensilità, indicati",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — sono incrementati degli importi mensili lordi, per tredici mensilità, indicati",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_thirteenth_salary_uses_thirteen_monthly_table_payments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_thirteenth_salary_uses_thirteen_monthly_table_payments"
       ],
       "remediation": "Art. 8 p. 7 and B2 p. 19: thirteen payments of the monthly table salary, including the thirteenth."
     },
@@ -1991,7 +1991,7 @@
       "calculation": "training_compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[during_hours]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[during_hours]"
       ],
       "remediation": "Art. 54 c. 9 p. 43: 20% of EUR 25.82 per teaching hour is reported as a bonus; local increases are caller facts."
     },
@@ -2008,7 +2008,7 @@
       "calculation": "training_compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[outside_hours]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_training_award_from_reported_hours[outside_hours]"
       ],
       "remediation": "Art. 54 c. 9 p. 43: EUR 25.82 per teaching hour outside working time is reported as a bonus."
     },
@@ -2025,7 +2025,7 @@
       "calculation": "transfer_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[intersector_excess]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[intersector_excess]"
       ],
       "remediation": "Art. 57 c. 6 p. 45: the excess over the destination salary is retained as a non-absorbable individual element."
     },
@@ -2042,7 +2042,7 @@
       "calculation": "transfer_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[retained_transfer_pay]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_transfer_retains_reported_non_absorbable_difference[retained_transfer_pay]"
       ],
       "remediation": "Art. 57 c. 3 p. 44: former pay is retained through the caller-stated non-absorbable individual difference."
     },
@@ -2059,7 +2059,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_delegated_monthly_union_dues"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_delegated_monthly_union_dues"
       ],
       "remediation": "Art. 13 cc. 1-4 p. 13: the caller states the union-set monthly quota and effective delegation; it is withheld from net."
     },
@@ -2087,11 +2087,11 @@
         "section": "Art. 10"
       },
       "discriminant": "all",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo",
       "calculation": "university_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_group_five_text.py::test_ateneo_allowance_collaboratori_2026_and_2027"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_group_five_text.py::test_ateneo_allowance_collaboratori_2026_and_2027"
       ],
       "remediation": "Art. 10 p. 8 and B3 p. 20: the Ateneo allowance is paid monthly at the 2027 annual rate over twelve payments."
     },
@@ -2104,7 +2104,7 @@
         "section": "Tabella E2.3"
       },
       "discriminant": "area_collaboratori",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[2].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.053,97, subject to later increments.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[2].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.053,97, subject to later increments.",
       "calculation": "university_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -2119,7 +2119,7 @@
         "section": "Tabella E2.3"
       },
       "discriminant": "area_ep",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[4].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €3.359,40, subject to later increments.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[4].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €3.359,40, subject to later increments.",
       "calculation": "university_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -2134,7 +2134,7 @@
         "section": "Tabella E2.3"
       },
       "discriminant": "area_funzionari",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.842,16, subject to later increments.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[3].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.842,16, subject to later increments.",
       "calculation": "university_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -2149,7 +2149,7 @@
         "section": "Tabella E2.3"
       },
       "discriminant": "area_operatori",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €1.546,16, subject to later increments.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €1.546,16, subject to later increments.",
       "calculation": "university_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -2198,7 +2198,7 @@
       "calculation": "university_ateneo_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_ep_personal_excess_above_ateneo_floor"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_ep_personal_excess_above_ateneo_floor"
       ],
       "remediation": "2024 art. 118(2) p. 137 \"conservati ad personam\": a caller-stated EP4 excess is paid as an individual element above the area allowance."
     },
@@ -2215,7 +2215,7 @@
       "calculation": "university_ateneo_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[OPERATORE-1646.36-1705.76-137.20-142.15]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[OPERATORE-1646.36-1705.76-137.20-142.15]"
       ],
       "remediation": "2024 art. 110(3) p. 133 \"È confermata la disciplina dell’indennità di ateneo\": the monthly IND_ATENEO allowance is paid by area."
     },
@@ -2232,7 +2232,7 @@
       "calculation": "university_ateneo_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[FUNZIONARIO-3026.46-3135.56-252.21-261.30]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[FUNZIONARIO-3026.46-3135.56-252.21-261.30]"
       ],
       "remediation": "2024 art. 116(1) p. 136 \"ulteriormente incrementa\": 2025 B3 p. 53 includes the increment in 2026 area totals; 2026 B3 p. 20 adds 2027 increases."
     },
@@ -2249,7 +2249,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[other_employment]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[other_employment]"
       ],
       "remediation": "2024 art. 103(2) p. 120 \"aspettativa senza assegni\": approved other-employment leave deducts unpaid days at the caller-stated daily quota."
     },
@@ -2266,7 +2266,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[spouse_abroad]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[spouse_abroad]"
       ],
       "remediation": "2008 art. 33(1) p. 27 \"aspettativa senza assegni\": approved spouse-abroad leave deducts unpaid days at the caller-stated daily quota."
     },
@@ -2283,7 +2283,7 @@
       "calculation": "welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_locally_funded_welfare_benefit"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_locally_funded_welfare_benefit"
       ],
       "remediation": "2024 art. 110(1-2) p. 133, \"contrattazione integrativa\": employer supplies locally granted benefit as a welfare event; employer cost reflects it."
     },
@@ -2300,7 +2300,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_fundamental_not_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_fundamental_not_accessory_pay"
       ],
       "remediation": "2008 art. 39(1) p. 30, \"intera retribuzione\": full waiting pay, advanced INAIL indemnity and employer top-up preserve monthly pay."
     }

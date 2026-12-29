@@ -12,11 +12,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import GenderViolenceLeaveEvent, InpsSicknessBase, LeaveHours
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.events import (
+    GenderViolenceLeaveEvent,
+    InpsSicknessBase,
+    LeaveHours,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 

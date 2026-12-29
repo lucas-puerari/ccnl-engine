@@ -14,16 +14,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import NightShiftEvent, ShiftKind, ShiftWorkEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.services import resolve_work_event
-from tests.knowledge.ccnl_engine.period.builders import CONCIA_D2, regular_run
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import (
+    NightShiftEvent,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.services import resolve_work_event
+from tests.knowledge.italian_payroll_engine.period.builders import (
+    CONCIA_D2,
+    regular_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _DAY = date(2026, 6, 10)
 _SERVICE = "settimana_diversa_programmazione"

@@ -13,9 +13,12 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.paths import four_paths
+from italian_payroll_engine.inputs import EmploymentChange, WeeklyHours
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.paths import four_paths
 
 _HALF = EmploymentChange(date(2026, 12, 1), weekly_hours=WeeklyHours(Decimal(20)))
 

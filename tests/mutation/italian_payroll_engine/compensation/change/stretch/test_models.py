@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.change.stretch.models import MonthChains
-from ccnl_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 
 def _chain(base: int) -> MonthlyPayChain:

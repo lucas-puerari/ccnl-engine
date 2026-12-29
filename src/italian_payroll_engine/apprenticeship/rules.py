@@ -6,28 +6,31 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.apprenticeship.ladder import track_level
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.apprenticeship.ladder import track_level
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
-from ccnl_engine.apprenticeship.period import period_index
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.apprenticeship.stated import levels_below
-from ccnl_engine.compensation.element.rules import _allowance_active, _level_chain
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.apprenticeship.stated import levels_below
+from italian_payroll_engine.compensation.element.rules import (
+    _allowance_active,
+    _level_chain,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.models import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import (
         ApprenticeshipUnderClassification,
     )
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 _TWO = Decimal(2)
 _ZERO = Decimal(0)

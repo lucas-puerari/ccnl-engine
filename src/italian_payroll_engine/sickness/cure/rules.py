@@ -11,12 +11,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["cure_terms"]
 

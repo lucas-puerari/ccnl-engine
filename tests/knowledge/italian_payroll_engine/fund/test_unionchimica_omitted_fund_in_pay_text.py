@@ -28,14 +28,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, OvertimeEvent, SicknessEpisode
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
+    OvertimeEvent,
+    SicknessEpisode,
+)
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

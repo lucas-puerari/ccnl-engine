@@ -10,13 +10,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.disease.rules import disease_notice, paid_span
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.disease.rules import (
+    disease_notice,
+    paid_span,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import WorkInjuryEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 
 _START, _LAST = date(2026, 1, 1), date(2026, 10, 1)
 _OCTOBER = (date(2026, 10, 1), date(2026, 10, 31))

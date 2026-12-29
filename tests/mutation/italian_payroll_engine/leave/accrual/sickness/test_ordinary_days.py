@@ -6,8 +6,8 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.leave.accrual.sickness.services import ordinary_sick_days
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.leave.accrual.sickness.services import ordinary_sick_days
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _START = date(2026, 1, 5)
 _STAY = ((date(2026, 1, 7), date(2026, 1, 9)),)

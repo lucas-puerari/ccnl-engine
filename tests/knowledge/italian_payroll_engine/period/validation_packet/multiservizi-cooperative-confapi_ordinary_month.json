@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 83 ('Servizi di pulizia (aziende industriali)', CNEL K511), level 2, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-25",
-    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the tabellare 819.21, the contingenza 513.96 and the EDR 10.33 are its rows of 1 July 2025 (elements 5, 13 and 7), and INPS is its row 1193, 'Imprese di pulizia con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its divisors, 22 and 173, and its 14 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case.",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from italian-payroll-engine. No amount of pay and no rate was entered by us: the tabellare 819.21, the contingenza 513.96 and the EDR 10.33 are its rows of 1 July 2025 (elements 5, 13 and 7), and INPS is its row 1193, 'Imprese di pulizia con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. Its divisors, 22 and 173, and its 14 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

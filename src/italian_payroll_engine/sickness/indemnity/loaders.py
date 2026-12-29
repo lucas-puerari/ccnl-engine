@@ -7,13 +7,13 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.raw.loaders import (
     _as_ruleset,
     _provenance_of,
     _read_json,
 )
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.sickness.indemnity.models import (
     FixedTermSickLimit,
     InpsSickPayRates,
     SickPayRegime,
@@ -31,7 +31,7 @@ def load_sick_pay_rates() -> InpsSickPayRates:
     legislation (D.L. 663/1979, artt. 1-2, conv. L. 33/1980).
 
     Returns:
-        An :class:`~ccnl_engine.sickness.indemnity.models.InpsSickPayRates`
+        An :class:`~italian_payroll_engine.sickness.indemnity.models.InpsSickPayRates`
         with the INPS carenza period, indemnity bands, annual maximum,
         coverage rules and provenance.
     """

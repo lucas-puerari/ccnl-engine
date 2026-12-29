@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.errors import InvalidInputError
 
 
 @pytest.mark.parametrize(

@@ -21,10 +21,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.models import WorkKind
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
     from decimal import Decimal

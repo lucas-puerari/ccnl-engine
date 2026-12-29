@@ -41,7 +41,7 @@
         "section": "Art. 9(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers[0]",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 9(2)"
       },
       "discriminant": "five_days",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers[1]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers[1]",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -135,7 +135,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_salary_tranche2"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_salary_tranche2"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -197,7 +197,7 @@
       "calculation": "complex_director_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -240,7 +240,7 @@
         "section": "Art. 59(3)"
       },
       "discriminant": "all",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method; work_rules.absence_rules.daily_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method; work_rules.absence_rules.daily_hours",
       "calculation": "daily_divisor",
       "state": "unverified",
       "scenarios": [],
@@ -424,7 +424,7 @@
       "calculation": "health_specificity",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -441,7 +441,7 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -499,7 +499,7 @@
         "section": "Art. 77(1)"
       },
       "discriminant": "hourly",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -548,7 +548,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -565,7 +565,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -582,8 +582,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
-        "tests/mutation/ccnl_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -600,7 +600,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-area-sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Recheck 34.73 an hour, at night 40.07; the text does not define the festive day."
     },
@@ -628,12 +628,12 @@
         "section": "Art. 35(1)"
       },
       "discriminant": "disability_caregiver",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 35 c. 1 (assenze previste da particolari disposizioni di legge), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 60)."
     },
@@ -691,12 +691,12 @@
         "section": "Art. 41(4)"
       },
       "discriminant": "child_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-sanitaria-area-sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Recheck Art. 41 c. 4 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 70)."
     },
@@ -709,12 +709,12 @@
         "section": "Art. 41(3)"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-sanitaria-area-sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Recheck Art. 41 c. 3 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 69)."
     },
@@ -1087,7 +1087,7 @@
         "section": "Art. 38(10)(d)"
       },
       "discriminant": "extra_unpaid",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]; work_rules.sickness_rules.max_duration_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]; work_rules.sickness_rules.max_duration_days",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1102,7 +1102,7 @@
         "section": "Art. 38(10)(a)"
       },
       "discriminant": "first_nine_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1147,7 +1147,7 @@
         "section": "Art. 38(10)(c)"
       },
       "discriminant": "next_six_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1162,7 +1162,7 @@
         "section": "Art. 38(10)(b)"
       },
       "discriminant": "next_three_months",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[1]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[1]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1222,7 +1222,7 @@
         "section": "Art. 77(2)"
       },
       "discriminant": "festive_hour",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1316,9 +1316,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -1361,7 +1361,7 @@
         "section": "Art. 20(2)"
       },
       "discriminant": "resignation",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands[9]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands[9]",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1391,7 +1391,7 @@
         "section": "Art. 67(3-4)"
       },
       "discriminant": "days_365",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1406,7 +1406,7 @@
         "section": "Art. 67(5-6)"
       },
       "discriminant": "unpaid_absence",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1466,12 +1466,12 @@
         "section": "Art. 36(1-3)"
       },
       "discriminant": "ninety_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-sanitaria-area-sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Recheck Art. 36 c. 3 (congedi per le donne vittime di violenza), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 61)."
     },
@@ -1514,7 +1514,7 @@
         "section": "Art. 27(2)"
       },
       "discriminant": "thirty_eight_hours",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_hours",
       "calculation": "work_schedule",
       "state": "unverified",
       "scenarios": [],

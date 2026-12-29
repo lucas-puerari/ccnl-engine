@@ -17,8 +17,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from italian_payroll_engine import PayrollEngine
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 

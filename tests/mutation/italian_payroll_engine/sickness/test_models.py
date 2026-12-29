@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _A = SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 11))
 

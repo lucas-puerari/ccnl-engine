@@ -15,14 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.seasonal.rules import seasonal_business
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_business
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.period.causes import TerminationCause
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 __all__ = ["regime_unknown"]
 

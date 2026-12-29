@@ -6,14 +6,14 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
-    from ccnl_engine.compensation.hardship.models import (
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
+    from italian_payroll_engine.compensation.hardship.models import (
         HardshipAllowances,
         HardshipItem,
     )

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.cohort.models import HireCohort
+    from italian_payroll_engine.agreement.cohort.models import HireCohort
 
 __all__ = ["leave_issue", "unplaced"]
 

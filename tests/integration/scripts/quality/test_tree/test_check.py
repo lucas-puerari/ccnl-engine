@@ -35,7 +35,7 @@ def test_every_exception_still_exists() -> None:
             ROOT
             / "tests"
             / name.split("/", 1)[0]
-            / "ccnl_engine"
+            / "italian_payroll_engine"
             / name.split("/", 1)[1]
         ).is_dir()
     ]
@@ -44,10 +44,10 @@ def test_every_exception_still_exists() -> None:
 
 def test_a_directory_that_mirrors_nothing_is_reported(tmp_path: Path) -> None:
     """A test under a made-up concept is named; one under a module is not."""
-    (tmp_path / "src" / "ccnl_engine" / "period").mkdir(parents=True)
-    (tmp_path / "src" / "ccnl_engine" / "period" / "services.py").touch()
+    (tmp_path / "src" / "italian_payroll_engine" / "period").mkdir(parents=True)
+    (tmp_path / "src" / "italian_payroll_engine" / "period" / "services.py").touch()
     for folder in ("period/services", "made_up"):
-        path = tmp_path / "tests" / "unit" / "ccnl_engine" / folder
+        path = tmp_path / "tests" / "unit" / "italian_payroll_engine" / folder
         path.mkdir(parents=True)
         (path / "test_x.py").touch()
     assert misplaced(tmp_path) == ["unit/made_up"]
@@ -55,9 +55,9 @@ def test_a_directory_that_mirrors_nothing_is_reported(tmp_path: Path) -> None:
 
 def test_the_mutation_category_mirrors_the_code(tmp_path: Path) -> None:
     """The tests mutmut runs follow the same mirror rule as the others."""
-    (tmp_path / "src" / "ccnl_engine" / "irpef").mkdir(parents=True)
+    (tmp_path / "src" / "italian_payroll_engine" / "irpef").mkdir(parents=True)
     for folder in ("irpef", "made_up"):
-        path = tmp_path / "tests" / "mutation" / "ccnl_engine" / folder
+        path = tmp_path / "tests" / "mutation" / "italian_payroll_engine" / folder
         path.mkdir(parents=True)
         (path / "test_x.py").touch()
     assert misplaced(tmp_path) == ["mutation/made_up"]
@@ -82,16 +82,16 @@ def test_a_test_of_a_mutated_module_outside_mutation_is_reported(
 ) -> None:
     """Named after the module or in its directory, outside mutation/: reported."""
     (tmp_path / "pyproject.toml").write_text(
-        '[tool.mutmut]\nsource_paths = ["src/ccnl_engine/irpef/rules.py"]\n',
+        '[tool.mutmut]\nsource_paths = ["src/italian_payroll_engine/irpef/rules.py"]\n',
         encoding="utf-8",
     )
     files = (
-        "integration/ccnl_engine/irpef/test_rules_wiring.py",
-        "knowledge/ccnl_engine/irpef/rules/test_oracle.py",
-        "unit/ccnl_engine/irpef/test_rules.py",
-        "mutation/ccnl_engine/irpef/test_rules.py",
-        "unit/ccnl_engine/irpef/test_services.py",
-        "unit/ccnl_engine/irpef/test_rulesets.py",
+        "integration/italian_payroll_engine/irpef/test_rules_wiring.py",
+        "knowledge/italian_payroll_engine/irpef/rules/test_oracle.py",
+        "unit/italian_payroll_engine/irpef/test_rules.py",
+        "mutation/italian_payroll_engine/irpef/test_rules.py",
+        "unit/italian_payroll_engine/irpef/test_services.py",
+        "unit/italian_payroll_engine/irpef/test_rulesets.py",
     )
     for name in files:
         path = tmp_path / "tests" / name

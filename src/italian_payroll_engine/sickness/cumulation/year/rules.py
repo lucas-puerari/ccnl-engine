@@ -20,36 +20,48 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.full_time.rules import is_vertical
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
-from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
-from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.cumulation.year.cap import year_capped
-from ccnl_engine.sickness.cumulation.year.count import count_day
-from ccnl_engine.sickness.cumulation.year.history.rules import history_reach
-from ccnl_engine.sickness.cumulation.year.minimum import last_period
-from ccnl_engine.sickness.cumulation.year.serious import certified_limit, serious_rate
-from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
-from ccnl_engine.sickness.day.episode_extension import (
+from italian_payroll_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.sickness.comporto.models import window_of, window_of_illness
+from italian_payroll_engine.sickness.comporto.rules import (
+    excluded_days,
+    for_worker,
+    hospital_days,
+)
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.year.cap import year_capped
+from italian_payroll_engine.sickness.cumulation.year.count import count_day
+from italian_payroll_engine.sickness.cumulation.year.history.rules import history_reach
+from italian_payroll_engine.sickness.cumulation.year.minimum import last_period
+from italian_payroll_engine.sickness.cumulation.year.serious import (
+    certified_limit,
+    serious_rate,
+)
+from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
+    vertical_beyond,
+)
+from italian_payroll_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
     serious_limit,
     serious_window,
 )
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.sickness.event.rules import event_rate, event_unsure
-from ccnl_engine.sickness.history import relapse_chain
-from ccnl_engine.sickness.short.rules import doubled_days
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.event.rules import event_rate, event_unsure
+from italian_payroll_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.short.rules import doubled_days
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.sickness.comporto.models import ComportoBand, ComportoWindow
-    from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.comporto.models import (
+        ComportoBand,
+        ComportoWindow,
+    )
+    from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["YearTreatment"]
 

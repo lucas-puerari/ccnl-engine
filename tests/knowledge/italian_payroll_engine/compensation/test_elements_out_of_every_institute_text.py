@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -38,9 +38,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -49,11 +49,11 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import SicknessEpisode
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import SicknessEpisode
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 6, 1)
 

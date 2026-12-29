@@ -14,7 +14,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_renewal_sets_hourly_parental_leave_blocks() -> None:
     """Shift work requires four-hour blocks, not an unrestricted day fraction."""
     root = Path(__file__).resolve().parents[4]
-    path = root / "src/ccnl_engine/knowledge/census"
+    path = root / "src/italian_payroll_engine/knowledge/census"
     rows = json.loads(
         (path / "gomma-plastica-federazione-gomma-plastica.json").read_text()
     )["requirements"]

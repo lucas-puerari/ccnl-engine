@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

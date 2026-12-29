@@ -5,11 +5,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.extra_month.cumulated.rules import cumulated_rateos
+from italian_payroll_engine.leave.types import MonthCredit
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.models import MonthService
+    from italian_payroll_engine.leave.accrual.models import MonthService
 
 __all__ = ["TWENTY_SIX", "month_credit", "paid_month_credit"]
 
@@ -29,7 +29,8 @@ def month_credit(
         one; a month fraction follows ``rule``, nothing, inexactly, without
         one; under a cumulating rule its days add to the ``before`` days of
         the fractions of the year and credit the rateos the sum newly
-        reaches (:func:`~ccnl_engine.extra_month.cumulated.rules.cumulated_rateos`);
+        reaches
+        (:func:`~italian_payroll_engine.extra_month.cumulated.rules.cumulated_rateos`);
         under the twenty-sixths rule it credits the working days served over
         26, at most one month; under the calendar one the days served over
         those of the month, under the weekday one those from Monday to Friday

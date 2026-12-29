@@ -13,10 +13,10 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import PieceworkEvent
-from ccnl_engine.inputs import IndividualElement
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from italian_payroll_engine.events import PieceworkEvent
+from italian_payroll_engine.inputs import IndividualElement
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

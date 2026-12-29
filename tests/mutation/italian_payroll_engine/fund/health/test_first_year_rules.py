@@ -9,16 +9,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.fund.health.first_year.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.fund.health.first_year.rules import (
     first_year_notice,
     first_year_shares,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 _LEVELS = frozenset({"A", "B"})
 _QUAS = frozenset({"quas"})

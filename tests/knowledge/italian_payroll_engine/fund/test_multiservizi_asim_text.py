@@ -17,13 +17,18 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent, WeeklyHours
-from ccnl_engine.results import AccountKind
-from tests.knowledge.ccnl_engine.multiservizi_cases import ANIP, COOP, HIRED, OPERAIO
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.inputs import Apprentice, FixedTerm, Permanent, WeeklyHours
+from italian_payroll_engine.results import AccountKind
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
+    ANIP,
+    COOP,
+    HIRED,
+    OPERAIO,
+)
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

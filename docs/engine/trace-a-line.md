@@ -34,10 +34,10 @@ Per esempio, seleziona la decisione sugli scatti di un cedolino ordinario:
 ```python
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 result = engine.calculate_period(

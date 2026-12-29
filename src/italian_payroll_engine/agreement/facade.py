@@ -1,17 +1,17 @@
 """CCNL identity, coverage, and root model."""
 
-from ccnl_engine.agreement.coverage.models import (
+from italian_payroll_engine.agreement.coverage.models import (
     CCNLCoverage,
     CCNLWorkRules,
     CoverageNote,
 )
-from ccnl_engine.agreement.metadata.models import (
+from italian_payroll_engine.agreement.metadata.models import (
     CCNLMeta,
     CCNLValidity,
     CCNLVerification,
 )
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.agreement.types import (
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.agreement.types import (
     NoteKind,
     PublicPensionFund,
     TaxSector,

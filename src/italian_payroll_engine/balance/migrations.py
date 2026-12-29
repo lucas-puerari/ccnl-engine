@@ -1,6 +1,6 @@
 """Steps that bring a persisted state of an earlier schema to the current one.
 
-Each bump of :attr:`~ccnl_engine.balance.models.PeriodState.SCHEMA_VERSION`
+Each bump of :attr:`~italian_payroll_engine.balance.models.PeriodState.SCHEMA_VERSION`
 comes with the step from the previous version, so a stored state stays
 readable (a test holds every version from the first).
 """

@@ -5,24 +5,32 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.cohort.issue.rules import leave_issue, unplaced
-from ccnl_engine.compensation.cohort.rules import hire_date, with_hire_cohort
-from ccnl_engine.compensation.legacy_section.rules import with_section_elements
-from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
-from ccnl_engine.leave.models import LeaveEntitlementTier
-from ccnl_engine.seniority.rules import _resolve_seniority_count, _seniority_amount
+from italian_payroll_engine.agreement.cohort.issue.rules import leave_issue, unplaced
+from italian_payroll_engine.compensation.cohort.rules import hire_date, with_hire_cohort
+from italian_payroll_engine.compensation.legacy_section.rules import (
+    with_section_elements,
+)
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
+from italian_payroll_engine.leave.models import LeaveEntitlementTier
+from italian_payroll_engine.seniority.rules import (
+    _resolve_seniority_count,
+    _seniority_amount,
+)
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.agreement.cohort.models import HireCohort
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.types import PeriodId
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.agreement.cohort.models import HireCohort
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.types import PeriodId
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["cohort_issue", "cohort_of", "with_cohorts"]
 
@@ -160,15 +168,15 @@ def with_cohorts(
     """Return ``ccnl`` with the rules of the worker's hire cohort.
 
     The pay elements of the employer's section are selected first
-    (:func:`~ccnl_engine.compensation.legacy_section.rules.with_section_elements`).
+    (:func:`~italian_payroll_engine.compensation.legacy_section.rules.with_section_elements`).
     The sickness rules and days of ferie of the cohort
-    (:class:`~ccnl_engine.agreement.cohort.models.HireCohort`) replace the
+    (:class:`~italian_payroll_engine.agreement.cohort.models.HireCohort`) replace the
     CCNL's, the days when they are more (Logistica: 25, but 26 for a week of
     six days), and its increments for a level they price when they pay at
     least the CCNL's in the month (a level the cohort has no amount for
     keeps the CCNL's), and its apprenticeship tracks for a level they cover;
     then the base salaries of the hire cohort
-    (:func:`~ccnl_engine.compensation.cohort.rules.with_hire_cohort`).
+    (:func:`~italian_payroll_engine.compensation.cohort.rules.with_hire_cohort`).
 
     Returns:
         ``ccnl`` with the rules of the cohort, or unchanged.

@@ -7,7 +7,11 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.census.models import Census, CensusOrigin, Requirement
+from italian_payroll_engine.agreement.census.models import (
+    Census,
+    CensusOrigin,
+    Requirement,
+)
 
 _SOURCE = {"document_id": "ccnl-2024", "section": "art. 175"}
 

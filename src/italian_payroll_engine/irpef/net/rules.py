@@ -9,14 +9,14 @@ art. 1 c. 4) for a reddito complessivo above 200,000 EUR lowers only the
 deductions for the oneri detraibili al 19% (medical expenses excluded), the
 donations to political parties and the catastrophe insurance premiums.  Of
 those the payroll takes in only the letter f) premiums, and
-:func:`~ccnl_engine.tax_credit.art15.rules.art15_deduction` applies the
+:func:`~italian_payroll_engine.tax_credit.art15.rules.art15_deduction` applies the
 reduction to them.  The art. 12 and art. 13 deductions and the ulteriore
 detrazione are outside its scope.  An input that brings another of those
 oneri into the run must carry the reduction.
 
 :func:`run_withholding` returns the IRPEF of the run: before the last slot
 the tax of its pay period under art. 23 c. 2 DPR 600/1973
-(:mod:`~ccnl_engine.withholding.rules`), on the last slot
+(:mod:`~italian_payroll_engine.withholding.rules`), on the last slot
 the whole balance of the year, the conguaglio of art. 23 c. 3.
 """
 
@@ -26,14 +26,14 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.irpef.rules import irpef_gross
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit import rules as irpef_credits
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.irpef.rules import irpef_gross
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit import rules as irpef_credits
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.tax_credit.rules import CreditOutcome
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.tax_credit.rules import CreditOutcome
 
 __all__ = ["CapacityTest", "NetIrpef", "net_irpef", "run_withholding"]
 

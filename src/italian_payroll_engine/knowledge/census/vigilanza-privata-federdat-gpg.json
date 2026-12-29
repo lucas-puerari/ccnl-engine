@@ -11,11 +11,11 @@
         "section": "Art. 89"
       },
       "discriminant": "five_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1-25]"
+        "tests/mutation/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1-25]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -28,11 +28,11 @@
         "section": "Art. 89"
       },
       "discriminant": "five_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2-22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2-22]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -46,7 +46,7 @@
       },
       "discriminant": "producer_commission",
       "rule": "",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement the article-specific calculation and add a GPG-specific collected test."
@@ -60,11 +60,11 @@
         "section": "Art. 89"
       },
       "discriminant": "six_one_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1-23]"
+        "tests/mutation/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1-23]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -77,11 +77,11 @@
         "section": "Art. 89"
       },
       "discriminant": "termination_fraction",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.ferie_accrual.month_credit",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The bundle credits a twelfth for fractions over 15 days via src/ccnl_engine/leave/accrual/credit/rules.py; collect a GPG-specific termination-month test at 15 and 16 days."
+      "remediation": "The bundle credits a twelfth for fractions over 15 days via src/italian_payroll_engine/leave/accrual/credit/rules.py; collect a GPG-specific termination-month test at 15 and 16 days."
     },
     {
       "id": "base_salary_actual_pay_components",
@@ -107,8 +107,8 @@
         "section": "Art. 32"
       },
       "discriminant": "apprentice_parity",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -122,8 +122,8 @@
         "section": "Art. 119"
       },
       "discriminant": "december_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -137,8 +137,8 @@
         "section": "Art. 119"
       },
       "discriminant": "divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -152,8 +152,8 @@
         "section": "Art. 102"
       },
       "discriminant": "Historical pay before July 2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -182,11 +182,11 @@
         "section": "Art. 119"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
       ],
       "remediation": "Recheck the linked test against Art. 119 when the text changes."
     },
@@ -199,11 +199,11 @@
         "section": "Art. 42"
       },
       "discriminant": "part_time_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The engine prorates the bundled monthly pay for part time (src/ccnl_engine/compensation/proration/services.py); collect a GPG-specific part-time salary test."
+      "remediation": "The engine prorates the bundled monthly pay for part time (src/italian_payroll_engine/compensation/proration/services.py); collect a GPG-specific part-time salary test."
     },
     {
       "id": "base_salary_precautionary_suspension",
@@ -229,8 +229,8 @@
         "section": "Art. 21"
       },
       "discriminant": "employee_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employee",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employee",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -244,8 +244,8 @@
         "section": "Art. 21"
       },
       "discriminant": "employer_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employer",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employer",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -259,11 +259,11 @@
         "section": "Art. 21"
       },
       "discriminant": "non_payment_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].alternative",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].alternative",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
+        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
       ],
       "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
@@ -501,8 +501,8 @@
         "section": "Art. 129"
       },
       "discriminant": "gpg",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -516,11 +516,11 @@
         "section": "Art. 46"
       },
       "discriminant": "part_time_change",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change fourteenth-month test."
+      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/italian_payroll_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change fourteenth-month test."
     },
     {
       "id": "fourteenth_month_producer_commission",
@@ -546,8 +546,8 @@
         "section": "Art. 64"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].employer",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].employer",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -561,11 +561,11 @@
         "section": "Art. 64"
       },
       "discriminant": "non_payment_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].alternative",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].alternative",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
+        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
       ],
       "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
@@ -698,8 +698,8 @@
         "section": "Art. 79"
       },
       "discriminant": "ordinary_cycle_zero",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -788,11 +788,11 @@
         "section": "Art. 128"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -820,13 +820,13 @@
         "section": "Art. 128"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1139,8 +1139,8 @@
         "section": "Art. 124"
       },
       "discriminant": "six_triennial_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1169,11 +1169,11 @@
         "section": "Art. 121"
       },
       "discriminant": "Service profile: fixed_watch_count_room",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
       ],
       "remediation": "Recheck the linked test against Art. 121."
     },
@@ -1216,11 +1216,11 @@
         "section": "Art. 121"
       },
       "discriminant": "Service profile: road_zone_escort",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
       ],
       "remediation": "Recheck the linked test against Art. 121."
     },
@@ -1233,8 +1233,8 @@
         "section": "Art. 103"
       },
       "discriminant": "after_twenty",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1263,8 +1263,8 @@
         "section": "Art. 105"
       },
       "discriminant": "comporto_240",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1278,8 +1278,8 @@
         "section": "Art. 103"
       },
       "discriminant": "day_four_twenty",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1293,8 +1293,8 @@
         "section": "Art. 103"
       },
       "discriminant": "first_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1353,8 +1353,8 @@
         "section": "Art. 91"
       },
       "discriminant": "coincident_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1368,11 +1368,11 @@
         "section": "Art. 128"
       },
       "discriminant": "holiday_normal",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
       ],
       "remediation": "Recheck the linked test against Art. 128 when the text changes."
     },
@@ -1385,12 +1385,12 @@
         "section": "Art. 128"
       },
       "discriminant": "holiday_overtime",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1403,11 +1403,11 @@
         "section": "Art. 91"
       },
       "discriminant": "holiday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_3]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The 35% holiday-work supplement is read by src/ccnl_engine/period/decision/override/bundle/services.py; the collected GPG test checks only the supplement, not the additional ordinary-hour quota under Art. 91. Add a GPG-specific combined holiday-work payment test."
+      "remediation": "The 35% holiday-work supplement is read by src/italian_payroll_engine/period/decision/override/bundle/services.py; the collected GPG test checks only the supplement, not the additional ordinary-hour quota under Art. 91. Add a GPG-specific combined holiday-work payment test."
     },
     {
       "id": "sunday_holiday_ordinary_cycle_zero",
@@ -1433,8 +1433,8 @@
         "section": "Art. 122"
       },
       "discriminant": "sunday_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1478,12 +1478,12 @@
         "section": "Art. 135"
       },
       "discriminant": "five_to_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[five-to-ten-resignation]"
       ],
       "remediation": "Art. 135; recheck at the next renewal."
     },
@@ -1496,12 +1496,12 @@
         "section": "Art. 135"
       },
       "discriminant": "over_ten_other_undefined",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
       ],
       "remediation": "Art. 135; recheck at the next renewal."
     },
@@ -1514,12 +1514,12 @@
         "section": "Art. 135"
       },
       "discriminant": "over_ten_quadri_first",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[over-ten-resignation]"
       ],
       "remediation": "Art. 135; recheck at the next renewal."
     },
@@ -1532,15 +1532,15 @@
         "section": "Art. 135"
       },
       "discriminant": "up_to_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[Q-4826.03-2026-05-15]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[II-1953.76-2026-04-15]",
-        "tests/knowledge/ccnl_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[IV-781.00-2026-03-30]"
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_table[up-to-five-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[Q-4826.03-2026-05-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[II-1953.76-2026-04-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federdat_gpg_notice_text.py::test_the_indemnity_of_a_dismissal[IV-781.00-2026-03-30]"
       ],
       "remediation": "Art. 135; recheck at the next renewal."
     },
@@ -1553,11 +1553,11 @@
         "section": "Art. 136"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic TFR provision and settlement exist in src/ccnl_engine/severance, using bundled remuneration; collect a GPG-specific termination TFR settlement test."
+      "remediation": "Generic TFR provision and settlement exist in src/italian_payroll_engine/severance, using bundled remuneration; collect a GPG-specific termination TFR settlement test."
     },
     {
       "id": "termination_tfr_probation",
@@ -1568,11 +1568,11 @@
         "section": "Art. 69"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic TFR settlement exists in src/ccnl_engine/severance for a terminated employment; collect a GPG-specific probation-termination TFR test."
+      "remediation": "Generic TFR settlement exists in src/italian_payroll_engine/severance for a terminated employment; collect a GPG-specific probation-termination TFR test."
     },
     {
       "id": "thirteenth_month_gpg",
@@ -1583,8 +1583,8 @@
         "section": "Art. 129"
       },
       "discriminant": "gpg",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
@@ -1613,11 +1613,11 @@
         "section": "Art. 46"
       },
       "discriminant": "part_time_change",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change thirteenth-month test."
+      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/italian_payroll_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change thirteenth-month test."
     },
     {
       "id": "thirteenth_month_probation",
@@ -1628,11 +1628,11 @@
         "section": "Art. 69"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The extra-month engine accrues service months during probation (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific probation-thirteenth-month test."
+      "remediation": "The extra-month engine accrues service months during probation (src/italian_payroll_engine/extra_month/balance/services.py); collect a GPG-specific probation-thirteenth-month test."
     },
     {
       "id": "thirteenth_month_producer_commission",
@@ -1688,11 +1688,11 @@
         "section": "Art. 100"
       },
       "discriminant": "over_daily_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.travel_allowance.daily_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
       ],
       "remediation": "Recheck the linked test against Art. 100 when the text changes."
     },
@@ -1841,7 +1841,7 @@
       },
       "discriminant": "net_salary_advance",
       "rule": "",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement the article-specific calculation and add a GPG-specific collected test."

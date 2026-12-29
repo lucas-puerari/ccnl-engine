@@ -19,18 +19,20 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine
-from ccnl_engine.inputs import InailCoverage, InpsBaseYtd, OpeningBalances
-from ccnl_engine.interchange.result.serializers import result_to_json
-from ccnl_engine.results import BlockerCode, ResultTotal
-from tests.integration.ccnl_engine.catalog.builders import PromotedRepository
-from tests.knowledge.ccnl_engine.period.services.test_observed_replay import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine
+from italian_payroll_engine.inputs import InailCoverage, InpsBaseYtd, OpeningBalances
+from italian_payroll_engine.interchange.result.serializers import result_to_json
+from italian_payroll_engine.results import BlockerCode, ResultTotal
+from tests.integration.italian_payroll_engine.catalog.builders import PromotedRepository
+from tests.knowledge.italian_payroll_engine.period.services.test_observed_replay import (  # noqa: E501
     _request,
 )
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import FOLDER
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
+    FOLDER,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _ENGINE = PayrollEngine(
     repository=PromotedRepository("metalmeccanico-federmeccanica"), mode="operational"

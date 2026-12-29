@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 
 __all__ = ["check_next"]
 

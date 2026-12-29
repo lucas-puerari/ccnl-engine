@@ -12,13 +12,17 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.leave.types import MonthCredit
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["hourly_leave", "ratei_update"]
 

@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.promotion.rules import moved, trail_of, with_promotion
+from italian_payroll_engine.seniority.promotion.rules import (
+    moved,
+    trail_of,
+    with_promotion,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["stretch_seniorities"]
 
@@ -21,7 +25,7 @@ def stretch_seniorities(
     A year plan states it on each stretch.  Else a stretch at the level of
     the request has its seniority, and one at another level has it with the
     promotion of the change of level of the month that led there, if any
-    (:func:`~ccnl_engine.seniority.promotion.rules.moved`).
+    (:func:`~italian_payroll_engine.seniority.promotion.rules.moved`).
 
     Returns:
         One seniority per ``month_segments``, in their order; ``None`` for

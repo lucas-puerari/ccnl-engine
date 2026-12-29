@@ -64,7 +64,7 @@
   ],
   "replay": {
     "replayability": "partial",
-    "reason": "The payslip taxes the month alone; the TFR and the cost of the firm are not printed. Every printed total is compared in tests/knowledge/ccnl_engine/territorial/test_cassa_edile_vicenza_example.py.",
+    "reason": "The payslip taxes the month alone; the TFR and the cost of the firm are not printed. Every printed total is compared in tests/knowledge/italian_payroll_engine/territorial/test_cassa_edile_vicenza_example.py.",
     "inputs": {
       "ccnl_id": "edilizia-ance",
       "level_code": "2",

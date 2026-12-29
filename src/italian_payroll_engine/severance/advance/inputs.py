@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import reject, require_date, require_decimal
+from italian_payroll_engine.validators import reject, require_date, require_decimal
 
 if TYPE_CHECKING:
     from datetime import date
@@ -24,11 +24,11 @@ class TfrAdvanceEvent:
     The advance is paid whole: it enters no INPS base and no TFR base.  It
     is "detratta, a tutti gli effetti, dal trattamento di fine rapporto"
     (art. 2120 c. 9 c.c.): the state keeps it with the TFR of its year
-    (:class:`~ccnl_engine.severance.provision.models.TfrQuotaYtd`), the
+    (:class:`~italian_payroll_engine.severance.provision.models.TfrQuotaYtd`), the
     settlement of that year takes it off
-    (:mod:`~ccnl_engine.severance.advance.services`) and the revaluation
+    (:mod:`~italian_payroll_engine.severance.advance.services`) and the revaluation
     counts it up to the day of its payment.  An employer that withholds tax
-    taxes it apart (:mod:`~ccnl_engine.severance.advance.tax.rules`).
+    taxes it apart (:mod:`~italian_payroll_engine.severance.advance.tax.rules`).
 
     Attributes:
         event_date: Day the advance was paid, in the month of the run.

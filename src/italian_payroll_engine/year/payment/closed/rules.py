@@ -1,7 +1,7 @@
 """The runs an opening state closed, checked against a preview of the plan.
 
 A run is paid once: a plan that moves the payment of a run its opening state
-closed is refused by the calculation (:func:`~ccnl_engine.year.payment.
+closed is refused by the calculation (:func:`~italian_payroll_engine.year.payment.
 services.tax_year_payments`), and the preview refuses it the same way.
 """
 
@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 __all__ = ["check_closed_payments"]
 

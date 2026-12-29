@@ -16,23 +16,25 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.fixed_term.rules import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.fixed_term.rules import (
     overtime_hours,
     with_fixed_term_pay,
 )
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     NoPensionFund,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL_ID = "ortofrutticoli-agrumari"
 _SEASONAL = FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL)

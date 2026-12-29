@@ -3,7 +3,7 @@
 Implemented invariant:
     remittance_code_consistent: an entry carries a codice tributo only when its
         account admits that code
-        (:data:`~ccnl_engine.ledger.remittance.models.ACCOUNT_CODES`), and
+        (:data:`~italian_payroll_engine.ledger.remittance.models.ACCOUNT_CODES`), and
         every entry of an account whose code is always known (IRPEF
         withheld, separate tax, credits paid) carries one.
 """
@@ -12,15 +12,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.remittance.models import ACCOUNT_CODES, CODED_ACCOUNTS
-from ccnl_engine.reconciliation.types import (
+from italian_payroll_engine.ledger.remittance.models import (
+    ACCOUNT_CODES,
+    CODED_ACCOUNTS,
+)
+from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
     ReconciliationViolation,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__: list[str] = []
 

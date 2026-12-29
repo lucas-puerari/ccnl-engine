@@ -9,15 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.year.coverage.services import split_covered
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.year.coverage.services import split_covered
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-    from ccnl_engine.year.coverage.models import UncoveredRun
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.year.coverage.models import UncoveredRun
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 __all__ = ["covered_payments"]
 
@@ -30,7 +30,7 @@ def covered_payments(
     """Return the payments the bundle covers and the runs set aside.
 
     Returns:
-        :func:`~ccnl_engine.year.coverage.services.split_covered`, once
+        :func:`~italian_payroll_engine.year.coverage.services.split_covered`, once
         :func:`_check_settlement_last` accepts the covered payments.
     """
     payments, uncovered = split_covered(ccnl, planned)

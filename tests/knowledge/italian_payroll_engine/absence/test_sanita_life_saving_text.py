@@ -15,9 +15,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
-from tests.knowledge.ccnl_engine.sanita_cases import run
+from italian_payroll_engine.events import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.sanita_cases import run
 
 pytestmark = pytest.mark.census("sanita-aran")
 

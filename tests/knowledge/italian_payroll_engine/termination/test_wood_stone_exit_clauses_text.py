@@ -7,12 +7,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    decision,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

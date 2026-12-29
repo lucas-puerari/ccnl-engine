@@ -6,10 +6,10 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.sector.raw.loaders import _try_ruleset, read_year_json
-from ccnl_engine.severance.revaluation.models import TfrRevaluationRules
-from ccnl_engine.severance.settlement.models import TfrSettlementRules
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.sector.raw.loaders import _try_ruleset, read_year_json
+from italian_payroll_engine.severance.revaluation.models import TfrRevaluationRules
+from italian_payroll_engine.severance.settlement.models import TfrSettlementRules
 
 
 def _load_year_file[T: (TfrRevaluationRules, TfrSettlementRules)](

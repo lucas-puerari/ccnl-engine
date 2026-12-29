@@ -6,7 +6,7 @@ from decimal import Decimal  # noqa: TC003
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = ["PeriodHours"]
 

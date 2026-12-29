@@ -5,18 +5,18 @@ from __future__ import annotations
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.employer.policies import EMPLOYER_DEFAULTS
-from ccnl_engine.default.event.policies import EVENT_DEFAULTS
-from ccnl_engine.default.fact.policies import FACT_DEFAULTS
-from ccnl_engine.default.period.policies import PERIOD_DEFAULTS
-from ccnl_engine.default.request.policies import (
+from italian_payroll_engine.default.employer.policies import EMPLOYER_DEFAULTS
+from italian_payroll_engine.default.event.policies import EVENT_DEFAULTS
+from italian_payroll_engine.default.fact.policies import FACT_DEFAULTS
+from italian_payroll_engine.default.period.policies import PERIOD_DEFAULTS
+from italian_payroll_engine.default.request.policies import (
     REQUEST_DEFAULTS,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["INPUT_DEFAULTS"]
 

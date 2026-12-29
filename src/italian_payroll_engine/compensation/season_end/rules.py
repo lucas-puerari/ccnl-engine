@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.accrual.rules import month_service
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.accrual.rules import month_service
 
 __all__ = ["season_months"]
 

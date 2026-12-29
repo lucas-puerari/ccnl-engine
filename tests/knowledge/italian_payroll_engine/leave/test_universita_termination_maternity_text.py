@@ -5,9 +5,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -18,10 +24,10 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("universita-aran")
 

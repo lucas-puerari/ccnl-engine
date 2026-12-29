@@ -8,21 +8,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_integration import worker_rules
-from ccnl_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury_integration import worker_rules
+from italian_payroll_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
     InjuryRules,
 )
-from ccnl_engine.absence.insured.probation.rules import (
+from italian_payroll_engine.absence.insured.probation.rules import (
     insurer_issues,
     probation_issues,
     probation_rules,
 )
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.services import bundled_repository
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.services import bundled_repository
 
 _HIRED = date(2026, 3, 1)
 _UNTIL = date(2026, 4, 30)

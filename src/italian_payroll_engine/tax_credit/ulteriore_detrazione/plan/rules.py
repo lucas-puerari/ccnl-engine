@@ -15,14 +15,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.tax_credit.recovery.models import PostedInstallment
+from italian_payroll_engine.tax_credit.recovery.models import PostedInstallment
 
 if TYPE_CHECKING:
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.tax_credit.recovery.models import (
         InstallmentRun,
         RecoveryPlan,
     )
-    from ccnl_engine.tax_credit.ulteriore_detrazione.rules import (
+    from italian_payroll_engine.tax_credit.ulteriore_detrazione.rules import (
         UlterioreSettlement,
     )
 

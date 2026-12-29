@@ -10,7 +10,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,14 +19,14 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import (
     LeaveBucket,
     LeaveTakenEvent,
     PollingDutyEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     PaidHolidayDays,
@@ -36,7 +36,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _CCNL = "pubblici-esercizi-fipe-angem"
 _HIRED = date(2015, 6, 1)

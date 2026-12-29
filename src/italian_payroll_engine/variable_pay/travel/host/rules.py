@@ -13,16 +13,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.territorial.rules import table_for
-from ccnl_engine.types import present
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.rules import table_for
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["host_supplement"]
 

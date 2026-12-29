@@ -13,23 +13,25 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.renewal_minimum.services import regular_increment
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.renewal_minimum.services import (
+    regular_increment,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _JUNE = date(2026, 6, 1)
 _CHIMICA = "chimica-farmaceutica-federchimica"

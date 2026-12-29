@@ -19,9 +19,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.events import HolidayWorkEvent
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 
 @pytest.mark.parametrize(

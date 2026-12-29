@@ -16,32 +16,32 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from ccnl_engine.leave.flexibility.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+from italian_payroll_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
     flexibility_premiums,
     payout_month,
     programme_year,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.models import LeaveRules
 
 _STUDI = "studi-professionali-confprofessioni"
 _FLEX = LeaveBucket.FLESSIBILITA

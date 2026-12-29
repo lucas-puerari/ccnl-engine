@@ -41,8 +41,8 @@
         "section": "Art. 86"
       },
       "discriminant": "intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a four-week intermedi leave scenario."
@@ -56,8 +56,8 @@
         "section": "Art. 76"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add an exact operai four-week accrual and pay test."
@@ -71,11 +71,11 @@
         "section": "Art. 24"
       },
       "discriminant": "professionalizzante_ladder",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[4S-10-4]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[4S-10-4]"
       ],
       "remediation": "Recheck ladder test against the definitive text."
     },
@@ -88,11 +88,11 @@
         "section": "Art. 24"
       },
       "discriminant": "second_level_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[2-6-2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[2-6-2]"
       ],
       "remediation": "Recheck the apprentice second-level exception."
     },
@@ -105,8 +105,8 @@
         "section": "All. 1 Tabelle retributive"
       },
       "discriminant": "ern_2026_2027_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Existing catalog test checks only level 4 in March 2026, not all ten 2026–27 tranches. Add exact occhiali ERN period tests and resolve printed May 2027 level 1 EUR 1,661.71 versus bundle EUR 1,661.17."
@@ -120,8 +120,8 @@
         "section": "Art. 44"
       },
       "discriminant": "hourly_divisor_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Catalog loader test checks the occhiali 173 parameter, but not the contractual hourly-pay calculation; add an exact occhiali monthly-pay/173 calculation test."
@@ -135,8 +135,8 @@
         "section": "Art. 75"
       },
       "discriminant": "hourly_divisor_six_by_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.week_divisors[weekly_hours=36]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.week_divisors[weekly_hours=36]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Existing occhiali test checks selection of the 156 divisor, not actual hourly pay for 6x6 hours under Art. 75; add an exact occhiali 6x6 hourly-pay test."
@@ -255,8 +255,8 @@
         "section": "Art. 100"
       },
       "discriminant": "quadri_82_64_eur",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[Q].fixed_allowances",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[Q].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle Q allowance is EUR 82.63, versus contractual EUR 82.64 (61.98 + 20.66); correct the value and add an exact occhiali Q monthly/13th pay test. Existing catalog loader test asserts the mismatching 82.63, so it cannot verify this clause."
@@ -345,11 +345,11 @@
         "section": "Art. 47, punto 5"
       },
       "discriminant": "previdenza_024_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
       ],
       "remediation": "Recheck art. 47 point 5 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%; the exemption of an employer with an insurance of its own is not modelled."
     },
@@ -407,8 +407,8 @@
         "section": "Art. 35"
       },
       "discriminant": "ordinary_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect 22–06 ordinary-night 30% scenario."
@@ -422,8 +422,8 @@
         "section": "Art. 35"
       },
       "discriminant": "saturday_35_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect Saturday overtime 35% scenario."
@@ -437,8 +437,8 @@
         "section": "Art. 35"
       },
       "discriminant": "weekday_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect work-over-40-hours 25% test."
@@ -452,8 +452,8 @@
         "section": "Art. 54"
       },
       "discriminant": "hourly_173_or_156_tfr",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle parental_hourly only scales part-time; 173/156 divisors occur in parameters.hourly_divisor and work_rules.time_supplements.week_divisors, but hourly parental-pay equivalence and TFR-only accrual are not encoded. Add these and an exact occhiali parental-leave test."
@@ -557,8 +557,8 @@
         "section": "Art. 43"
       },
       "discriminant": "five_biennials_level_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect each level rate and five-increment cap scenario."
@@ -572,7 +572,7 @@
         "section": "Art. 36"
       },
       "discriminant": "squadre_1_05_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_6,U_NIGHT_SHIFT_7]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_6,U_NIGHT_SHIFT_7]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
@@ -587,11 +587,11 @@
         "section": "Art. 24"
       },
       "discriminant": "apprentices_50_100_70",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.apprentice_sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_quadri_and_apprentices"
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_quadri_and_apprentices"
       ],
       "remediation": "Text of 2021, the same in 2023. Recheck at the next renewal."
     },
@@ -604,13 +604,13 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_first_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-183]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-184]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-183]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_impiegati_six_months[day-184]"
       ],
       "remediation": "Text of 2021, the same in 2023. Recheck at the next renewal."
     },
@@ -623,7 +623,7 @@
         "section": "Art. 84"
       },
       "discriminant": "intermedi_first_six_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -638,14 +638,14 @@
         "section": "Art. 77"
       },
       "discriminant": "operai_50_100_70",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-180]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-395]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-395]"
       ],
       "remediation": "The 70% from day 181 of the illness, the day INPS stops paying a long illness. Text of 2021, the same in 2023. Recheck at the next renewal."
     },
@@ -658,14 +658,14 @@
         "section": "Art. 52"
       },
       "discriminant": "thirty_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-396]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_eighteen_months_for_a_serious_illness[day-548]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_eighteen_months_for_a_serious_illness[day-549]",
-        "tests/knowledge/ccnl_engine/sickness/test_occhiali_sickness_text.py::test_the_comporto_of_several_illnesses_over_thirty_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_operai[day-396]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_eighteen_months_for_a_serious_illness[day-548]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_eighteen_months_for_a_serious_illness[day-549]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_occhiali_sickness_text.py::test_the_comporto_of_several_illnesses_over_thirty_months"
       ],
       "remediation": "Hospital stays left out; the day hospital and the two more months of oncological therapy are not. Text of 2021, the same in 2023. Recheck at the next renewal."
     },
@@ -693,8 +693,8 @@
         "section": "Art. 35"
       },
       "discriminant": "festive_40_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect festive 40%, festive overtime 50% and festive night overtime 70% scenarios."
@@ -708,8 +708,8 @@
         "section": "Art. 38"
       },
       "discriminant": "weekend_1_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect Sunday/Saturday/leave holiday 1/26 pay test including patron and 6x6."
@@ -738,11 +738,11 @@
         "section": "Art. 47"
       },
       "discriminant": "employer_2pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_occhiali_in_the_month_of_joining"
       ],
       "remediation": "Recheck art. 47 at the next renewal; the employer pays 2.20% from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
@@ -755,8 +755,8 @@
         "section": "Art. 99"
       },
       "discriminant": "impiegati_5_10_year_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect impiegati and quadri service tiers and pay in lieu."
@@ -770,8 +770,8 @@
         "section": "Art. 89"
       },
       "discriminant": "intermedi_5_10_year_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect intermedi tier and half-duration resignation test."
@@ -785,8 +785,8 @@
         "section": "Art. 82"
       },
       "discriminant": "operai_12_18_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect operai category level notice 12/18 calendar days."
@@ -830,8 +830,8 @@
         "section": "Art. 46"
       },
       "discriminant": "monthly_actual_wage",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test 13th based on entire actual monthly salary, not only tabular ERN."
@@ -860,7 +860,7 @@
         "section": "Art. ... PARTE GENERALE - Trasferta"
       },
       "discriminant": "all_categories_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],

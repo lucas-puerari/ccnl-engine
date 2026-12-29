@@ -16,17 +16,24 @@ from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.extended import disability_unpaid
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.cumulation.vertical.rules import with_vertical_limits
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.extended import disability_unpaid
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.cumulation.vertical.rules import (
+    with_vertical_limits,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["DaysPastComporto", "days_past_comporto", "still_accrued"]
 

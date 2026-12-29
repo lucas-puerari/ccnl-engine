@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.census.models import Census
+from italian_payroll_engine.agreement.census.models import Census
 from scripts.completeness import quotes, report, survey
 
 _TEXT = {

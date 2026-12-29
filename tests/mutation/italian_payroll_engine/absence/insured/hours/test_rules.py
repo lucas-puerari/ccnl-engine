@@ -7,14 +7,18 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _REASON = "no hourly divisor"
 

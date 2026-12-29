@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Permanent
-from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import FixedTerm, NaspiExclusion, Permanent
+from italian_payroll_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 
 _SEASONAL = FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL)
 _ORDINARY = FixedTerm(naspi_exclusion=NaspiExclusion.NONE, peak_period=False)

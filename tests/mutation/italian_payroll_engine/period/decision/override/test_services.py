@@ -13,24 +13,24 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     PayrollEngine,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import (
     build_traces,
     caller_supplied_fields,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import DecisionOrigin
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import DecisionOrigin
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
     BilateralFundEvent,
@@ -48,8 +48,8 @@ from ccnl_engine.event.facade import (
     TfrAdvanceEvent,
     WelfareEvent,
 )
-from ccnl_engine.event.types import WORK_EVENT_TYPES
-from ccnl_engine.events import (
+from italian_payroll_engine.event.types import WORK_EVENT_TYPES
+from italian_payroll_engine.events import (
     AbsentTeammateEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
@@ -80,9 +80,9 @@ from ccnl_engine.events import (
     WeatherStopEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import NoPensionFund, Permanent, Weekday
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.decision.override.services import (
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, Weekday
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.decision.override.services import (
     _RULES,
     CALLER_DECLARED_AMOUNT,
     CALLER_OVERRIDE,
@@ -93,19 +93,19 @@ from ccnl_engine.period.decision.override.services import (
     bundle_value,
     caller_supplied_decisions,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.event.facade import WorkEvent
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 _BARE = _CCNL.model_copy(update={"work_rules": None})

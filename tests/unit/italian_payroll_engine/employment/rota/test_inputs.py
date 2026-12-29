@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.employment.rota.inputs import Rota, check_rota
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.rota.inputs import Rota, check_rota
+from italian_payroll_engine.errors import InvalidInputError
 
 
 @pytest.mark.parametrize(

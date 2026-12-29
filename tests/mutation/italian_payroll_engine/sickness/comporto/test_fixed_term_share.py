@@ -13,19 +13,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.sickness.comporto.models import ApprenticeWindow, ComportoWindow
-from ccnl_engine.sickness.comporto.rules import for_worker
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.contract_length.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.sickness.comporto.models import (
+    ApprenticeWindow,
+    ComportoWindow,
+)
+from italian_payroll_engine.sickness.comporto.rules import for_worker
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.contract_length.rules import (
     contract_length_issues,
 )
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _START = date(2026, 1, 1)
 

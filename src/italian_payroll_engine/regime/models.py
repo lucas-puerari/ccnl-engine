@@ -15,11 +15,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetIdentity,
 )
-from ccnl_engine.provenance.source.models import SourceLocation
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.provenance.source.models import SourceLocation
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 __all__ = [
     "EmployerActivity",

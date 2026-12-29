@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.fipe_cases import run
+from tests.knowledge.italian_payroll_engine.fipe_cases import run
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")

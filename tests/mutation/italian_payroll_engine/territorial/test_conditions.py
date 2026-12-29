@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,15 +26,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.meal.site.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.meal.site.rules import (
     SITE_DAYS_UNKNOWN,
     site_meal_exempt,
 )
-from ccnl_engine.employment.fact.province import CONDITION_UNSTATED, condition_issue
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.fact.province import (
+    CONDITION_UNSTATED,
+    condition_issue,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
@@ -42,17 +45,19 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.territorial.element.rules import shared
-from ccnl_engine.variable_pay.loaders import _site_meal
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.support import ENGINE
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.territorial.element.rules import shared
+from italian_payroll_engine.variable_pay.loaders import _site_meal
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _run(

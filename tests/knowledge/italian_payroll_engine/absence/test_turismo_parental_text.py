@@ -19,8 +19,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import PaternityLeaveEvent
-from tests.knowledge.ccnl_engine.absence.parental_cases import (
+from italian_payroll_engine.events import PaternityLeaveEvent
+from tests.knowledge.italian_payroll_engine.absence.parental_cases import (
     NURSING,
     TEN_DAYS,
     decision,

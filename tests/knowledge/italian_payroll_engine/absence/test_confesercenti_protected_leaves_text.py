@@ -33,16 +33,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _CCNL = "terziario-confesercenti"
 _APRIL = tuple(day for n in range(1, 31) if (day := date(2026, 4, n)).weekday() < 5)

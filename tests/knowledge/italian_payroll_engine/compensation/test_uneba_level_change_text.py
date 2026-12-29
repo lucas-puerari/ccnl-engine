@@ -30,7 +30,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -39,9 +39,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     IndividualElement,
@@ -50,13 +50,16 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("uneba-uneba")
 

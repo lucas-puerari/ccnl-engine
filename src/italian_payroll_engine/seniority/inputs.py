@@ -7,11 +7,11 @@ from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
 
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.earned import EarnedIncrements
-from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
-from ccnl_engine.validators import (
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
+from italian_payroll_engine.validators import (
     parse_enum,
     require_date,
     require_instance,

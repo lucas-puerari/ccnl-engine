@@ -27,7 +27,7 @@ async function loadEngine() {
   const micropip = pyodide.pyimport("micropip");
   // WHEEL_VERSION and WHEEL_BUILD are replaced by scripts/distribution/site/build.py;
   // WHEEL_BUILD names the deploy, so a cached wheel is never reused.
-  const wheelUrl = new URL("./wheels/WHEEL_BUILD/ccnl_engine-WHEEL_VERSION-py3-none-any.whl", window.location.href).href;
+  const wheelUrl = new URL("./wheels/WHEEL_BUILD/italian_payroll_engine-WHEEL_VERSION-py3-none-any.whl", window.location.href).href;
   await micropip.install(wheelUrl);
   setProgress(80, "loading.app");
   const resp = await fetch("./app.py?build=WHEEL_BUILD");
@@ -56,7 +56,7 @@ function linkReport(facts) {
   const { ccnl, level, period, details } = facts;
   const name = _lists.ccnls.find(c => c.id === ccnl)?.name ?? ccnl ?? "";
   const query = new URLSearchParams({ template: "wrong-amount.yml", ccnl: name, level: level ?? "", period: String(period ?? ""), details: [...details.filter(Boolean), "engine WHEEL_VERSION"].join(", ") });
-  document.getElementById("report-link").href = `https://github.com/lucas-puerari/ccnl-engine/issues/new?${query}`;
+  document.getElementById("report-link").href = `https://github.com/lucas-puerari/italian-payroll-engine/issues/new?${query}`;
 }
 
 // Let the browser paint before a long synchronous run.

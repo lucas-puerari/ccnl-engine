@@ -17,29 +17,31 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.supplementary.rules import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.supplementary.rules import (
     supplementary_hours,
     supplementary_tfr,
 )
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _OPERAIO = Employment(
     ccnl_id="edilizia-ance",

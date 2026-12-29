@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,12 +23,12 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.inputs import CommissionFacts, Permanent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import BonusEvent
+from italian_payroll_engine.inputs import CommissionFacts, Permanent
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _ENGINE = PayrollEngine.bundled()
 

@@ -19,10 +19,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan, issues
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.events import InpsSicknessBase, SicknessEpisode
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan, issues
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

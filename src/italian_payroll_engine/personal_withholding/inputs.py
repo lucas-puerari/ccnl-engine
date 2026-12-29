@@ -1,13 +1,13 @@
 """Deductions from the net pay for a creditor of the worker.
 
 The creditor is a third party, or the employer that recovers an advance of
-its own (:mod:`~ccnl_engine.personal_withholding.advance.rules`).  The caller
+its own (:mod:`~italian_payroll_engine.personal_withholding.advance.rules`).  The caller
 states the facts of each order or contract: its kind, the day it was
 notified to the employer, the first payment it applies to, the amount due to
 the creditor and, for the kinds whose amount is set outside the law, the
 monthly amount.  The engine computes what each run withholds from the
 net pay and the legal limits
-(:mod:`~ccnl_engine.personal_withholding.rules`), and carries what was
+(:mod:`~italian_payroll_engine.personal_withholding.rules`), and carries what was
 withheld to date in the closing state.
 """
 
@@ -17,9 +17,9 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.personal_withholding.damage.inputs import DamageClaim
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.personal_withholding.damage.inputs import DamageClaim
+from italian_payroll_engine.validators import (
     parse_enum,
     reject,
     require_bool,

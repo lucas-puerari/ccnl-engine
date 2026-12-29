@@ -8,14 +8,19 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.legacy_element.rules import legacy_element_issue
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.limitation.scope.models import LimitationFacts, LimitationScope
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.legacy_element.rules import (
+    legacy_element_issue,
+)
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.limitation.scope.models import (
+    LimitationFacts,
+    LimitationScope,
+)
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(1987, 2, 5)
 _LATER = date(1987, 2, 6)

@@ -27,16 +27,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PayrollRun, PeriodResult
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    Employment,
+    PayrollRun,
+    PeriodResult,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode, CalculationStatus
-from tests.knowledge.ccnl_engine.support import (
+from italian_payroll_engine.results import BlockerCode, CalculationStatus
+from tests.knowledge.italian_payroll_engine.support import (
     EMPLOYER,
     ENGINE,
     PA_FUNZIONI_CENTRALI,

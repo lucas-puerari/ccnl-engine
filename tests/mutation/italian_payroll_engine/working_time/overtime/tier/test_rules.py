@@ -14,26 +14,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import DecisionOrigin
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import BonusEvent, OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import DecisionOrigin
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import BonusEvent, OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     WorkKind,
 )
-from ccnl_engine.working_time.overtime.day.rules import DailyCount
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import (
     TIER_NOT_APPLIED,
     overtime_issues,
     resolve_overtime_rate,
 )
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
-from tests.unit.ccnl_engine.builders import _series
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
+from tests.unit.italian_payroll_engine.builders import _series
 
 _DAY = date(2026, 3, 10)
 _METAL = "metalmeccanico-federmeccanica"

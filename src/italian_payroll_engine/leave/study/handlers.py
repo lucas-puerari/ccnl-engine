@@ -10,14 +10,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.study.inputs import StudyPermitEvent
-    from ccnl_engine.leave.study.models import StudyPermitAllowance
+    from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
+    from italian_payroll_engine.leave.study.models import StudyPermitAllowance
 
 __all__ = ["_handle_study_permit"]
 

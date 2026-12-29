@@ -15,9 +15,9 @@ NAME = "gomma-plastica-federazione-gomma-plastica.json"
 
 def test_protection_leave_two_renewals_are_a_declared_choice() -> None:
     """The signed additional months admit a cumulative worker-favourable reading."""
-    rows = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / NAME).read_text())[
-        "requirements"
-    ]
+    rows = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / NAME).read_text()
+    )["requirements"]
     text = next(
         row["remediation"]
         for row in rows
@@ -36,9 +36,9 @@ def test_protection_leave_two_renewals_are_a_declared_choice() -> None:
 
 def test_unpaid_sickness_leave_is_neutral_for_both_counts() -> None:
     """The ten-month unpaid leave is neutral for retention and observation."""
-    rows = json.loads((ROOT / "src/ccnl_engine/knowledge/census" / NAME).read_text())[
-        "requirements"
-    ]
+    rows = json.loads(
+        (ROOT / "src/italian_payroll_engine/knowledge/census" / NAME).read_text()
+    )["requirements"]
     text = next(
         row["remediation"] for row in rows if row["id"] == "sickness_rolling_36_months"
     )
@@ -53,7 +53,7 @@ def test_unpaid_sickness_leave_is_neutral_for_both_counts() -> None:
 
 def test_historical_termination_amounts_are_conditional_not_repaid() -> None:
     """The historical credits cannot be granted twice on termination."""
-    path = ROOT / "src/ccnl_engine/knowledge/agreement" / NAME
+    path = ROOT / "src/italian_payroll_engine/knowledge/agreement" / NAME
     agreement = json.loads(path.read_text())
     text = next(
         note["text"]

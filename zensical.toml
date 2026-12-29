@@ -1,5 +1,5 @@
-site_name    = "ccnl-engine"
-site_url     = "https://lucas-puerari.github.io/ccnl-engine/docs/"
+site_name    = "italian-payroll-engine"
+site_url     = "https://lucas-puerari.github.io/italian-payroll-engine/docs/"
 docs_dir     = "docs"
 site_dir     = "docs/_build/docs"
 
@@ -80,12 +80,12 @@ nav = [
     ]},
     { "Riferimento delle API" = [
       { "Panoramica" = "api/index.md" },
-      { "ccnl_engine" = "api/ccnl_engine.md" },
-      { "ccnl_engine.inputs" = "api/inputs.md" },
-      { "ccnl_engine.events" = "api/events.md" },
-      { "ccnl_engine.results" = "api/results.md" },
-      { "ccnl_engine.catalog" = "api/catalog.md" },
-      { "ccnl_engine.repository" = "api/repository.md" },
+      { "italian_payroll_engine" = "api/italian_payroll_engine.md" },
+      { "italian_payroll_engine.inputs" = "api/inputs.md" },
+      { "italian_payroll_engine.events" = "api/events.md" },
+      { "italian_payroll_engine.results" = "api/results.md" },
+      { "italian_payroll_engine.catalog" = "api/catalog.md" },
+      { "italian_payroll_engine.repository" = "api/repository.md" },
       { "Errori" = "api/errors.md" },
       { "Pacchetto dei dati" = "api/knowledge.md" },
     ]},

@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
-from ccnl_engine.severance.provision.models import TfrAdvancePaid
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["advances_before", "advances_of_run", "advances_of_year", "total"]
 

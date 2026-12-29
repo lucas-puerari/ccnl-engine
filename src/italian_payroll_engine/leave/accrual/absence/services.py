@@ -4,15 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.compensation.entry.absences import daily_hours
-from ccnl_engine.leave.accrual.absence.rules import unpaid_absences, working_days
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.entry.absences import daily_hours
+from italian_payroll_engine.leave.accrual.absence.rules import (
+    unpaid_absences,
+    working_days,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.leave.accrual.absence.rules import MonthAbsences
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.leave.accrual.absence.rules import MonthAbsences
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["month_absences"]
 

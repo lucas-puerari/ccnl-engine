@@ -15,7 +15,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout"
+        "tests/mutation/italian_payroll_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout"
       ],
       "remediation": "Recheck the linked tests against art. 129 c. 1 (2010 text, PDF p. 124: 26 days) and art. 150 (the daily pay over 26) when the text changes"
     },
@@ -32,7 +32,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_parental_ferie_text.py::test_parental_leave_preserves_monthly_ferie_accrual"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_parental_ferie_text.py::test_parental_leave_preserves_monthly_ferie_accrual"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -64,7 +64,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[turismo-federalberghi]"
       ],
       "remediation": "Recheck work_rules.notice.apprentice_end_days against the accordo apprendistato 2012 art. 1 c. 4 (30 days from the end of the training, art. 188 indemnity) at the next renewal"
     },
@@ -81,7 +81,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_level_four_lasts_42_months"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_level_four_lasts_42_months"
       ],
       "remediation": "Recheck the linked test against Allegato 4 (2012) when the text changes"
     },
@@ -98,7 +98,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_equivalent_profiles_last_48_or_42_months"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_equivalent_profiles_last_48_or_42_months"
       ],
       "remediation": "Recheck the linked test against Art. 13 comma 2; Allegato 4 when the text changes"
     },
@@ -115,7 +115,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_conditional_reduction_subtracts_two_months"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_durations_text.py::test_conditional_reduction_subtracts_two_months"
       ],
       "remediation": "Recheck the linked test against Art. 14 bis when the text changes"
     },
@@ -147,7 +147,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_rules_text.py::test_the_net_cap_takes_nothing_off_the_fourth_year[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_apprentice_rules_text.py::test_the_net_cap_takes_nothing_off_the_fourth_year[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -164,8 +164,8 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_hours_text.py::test_a_worker_not_an_apprentice_has_no_such_hours",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_hours_text.py::test_a_worker_not_an_apprentice_has_no_such_hours",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
       ],
       "remediation": "Recheck work_rules.paid_training and the linked tests against the apprenticeship accord of 17 April 2012 art. 6 c. 3 (and art. 59 c. 5 of the 2010 text) when the text changes"
     },
@@ -197,7 +197,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_apprentice_pay_rises_from_80_to_95_percent_by_year"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_durations_text.py::test_apprentice_pay_rises_from_80_to_95_percent_by_year"
       ],
       "remediation": "Recheck the linked test against Art. 9 commi 1–4 (2012) when the text changes"
     },
@@ -214,7 +214,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_standard_level_six_apprenticeship_lasts_24_months"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_training_durations_text.py::test_standard_level_six_apprenticeship_lasts_24_months"
       ],
       "remediation": "Recheck the linked test against Art. 13 comma 1 when the text changes"
     },
@@ -231,7 +231,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_rules_text.py::test_the_holiday_work_of_an_apprentice[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_turismo_apprentice_rules_text.py::test_the_holiday_work_of_an_apprentice[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -308,7 +308,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_may_2026_base_salary_follows_ten_level_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_wage_tables_text.py::test_may_2026_base_salary_follows_ten_level_table"
       ],
       "remediation": "Recheck the linked test against Art. 152 when the text changes"
     },
@@ -325,11 +325,11 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2024-07-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2025-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2026-05-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-04-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-11-01]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2024-07-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2025-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2026-05-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-04-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-11-01]"
       ],
       "remediation": "Recheck the linked tests against art. 152 c. 2 when the text changes"
     },
@@ -346,8 +346,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-ebnt-9.96]"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-ebnt-9.96]"
       ],
       "remediation": "Recheck the linked test against Art. 23 commi 3–4 (2024) when the text changes"
     },
@@ -379,7 +379,7 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_is_split_020_percent_each"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_is_split_020_percent_each"
       ],
       "remediation": "Recheck the linked test against Art. 23 when the text changes"
     },
@@ -426,7 +426,7 @@
       "calculation": "classification_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_text.py::test_the_turismo_month_pays_the_higher_level_for_its_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_text.py::test_the_turismo_month_pays_the_higher_level_for_its_days"
       ],
       "remediation": "Recheck the linked test against art. 51 c. 2 when the text changes. The higher duties are paid by month_segments at the daily quota of 1/26; after six months (not when replacing a worker) the assignment becomes definitive and the caller states the higher level"
     },
@@ -458,7 +458,7 @@
       "calculation": "daily_hourly_divisors",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_forty_hour_week_uses_172_hourly_divisor"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_forty_hour_week_uses_172_hourly_divisor"
       ],
       "remediation": "Recheck the linked test against Artt. 150–151 when the text changes"
     },
@@ -475,7 +475,7 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_a_fine_stops_at_three_hours[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_turismo_fine_text.py::test_a_fine_stops_at_three_hours[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked test against art. 138 c. 1 c) (2010 text, p. 130) when the text changes"
     },
@@ -492,9 +492,9 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[5-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[6-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-1-3.19]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[5-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_turismo_fine_text.py::test_no_absence_passes_the_three_hours[6-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_turismo_fine_text.py::test_the_fine_of_an_absence_is_a_share_of_its_pay[turismo-federalberghi-1-3.19]"
       ],
       "remediation": "Recheck the linked tests against art. 139 c. 2 (2010 text, p. 131) when the text changes"
     },
@@ -511,11 +511,11 @@
       "calculation": "entry_level_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[after-twelve-months]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[eleventh-month]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[first-month]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_lowest_level_keeps_its_pay",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_without_the_entry_pay_the_level_is_paid"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[after-twelve-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[eleventh-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[first-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_entry_pay_text.py::test_the_lowest_level_keeps_its_pay",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_entry_pay_text.py::test_without_the_entry_pay_the_level_is_paid"
       ],
       "remediation": "Recheck entry_pay (one level below for twelve months, art. 95 c. 1, p. 107) at the next renewal; the caller states Permanent.entry_pay for a permanent hire without specific experience in the comparto and past the apprenticeship age."
     },
@@ -532,13 +532,13 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[3-251]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-222]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-absorbed-122]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[6s-178]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[A-296]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[ordinary]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[substitute]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[3-251]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-222]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[4-absorbed-122]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[6s-178]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_award_is_paid_outside_every_institute[A-296]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[ordinary]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_standard_award_text.py::test_the_tax_follows_the_agreement[substitute]"
       ],
       "remediation": "Recheck the linked tests against art. 13 cc. 1-9 (renewal of 2024, PDF pp. 10-11) at the next renewal: A and B 296, 1-3 251, 4-5 222, 6S-7 178 EUR. C. 3 ties the payment to the objectives and c. 4 to the dates of an integrative agreement, so nothing falls due without one, and the guarantee element of cc. 10-14 is owed then. The caller states the amount due as a BonusEvent: the national figure for the objectives reached, in proportion to the days worked (c. 5) and the part time (c. 6), less the treatments granted after 1 July 2024 (c. 8); kind productivity_bonus when the agreement meets the conditions of the substitute tax, bonus otherwise. C. 7 keeps it out of every institute and the TFR"
     },
@@ -600,7 +600,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_equalisation_is_prorated_for_part_time"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_equalisation_is_prorated_for_part_time"
       ],
       "remediation": "Recheck the linked test against Art. 13 comma 6 when the text changes"
     },
@@ -617,10 +617,10 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-ordinary]",
-        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal-by-agreement]",
-        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_november_2027_equalisation_follows_level_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-ordinary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal-by-agreement]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[turismo-federalberghi-seasonal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_november_2027_equalisation_follows_level_table"
       ],
       "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
     },
@@ -652,7 +652,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_welfare_alternative_is_140_euros"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_welfare_alternative_is_140_euros"
       ],
       "remediation": "Recheck the linked test against Art. 13 comma 11 (2024) when the text changes"
     },
@@ -684,7 +684,7 @@
       "calculation": "fixed_term_end",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[fixed-term-end-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[fixed-term-end-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -701,8 +701,8 @@
       "calculation": "fixed_term_end",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-resignation-False-None]",
-        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-dismissal-True-True]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-resignation-False-None]",
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_worker_early_end_text.py::test_the_worker_owes_the_pay_to_the_term[turismo-federalberghi-dismissal-True-True]"
       ],
       "remediation": "Recheck the linked tests against arts. 211 cc. 2-3 (2010 text, p. 180) and 262 cc. 2-3 (p. 199) when the text changes"
     },
@@ -719,7 +719,7 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_daily_text.py::test_partial_june_fourteenth_accrues_worked_twenty_sixths"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_fourteenth_daily_text.py::test_partial_june_fourteenth_accrues_worked_twenty_sixths"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -736,9 +736,9 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]"
       ],
       "remediation": "Recheck the linked ratei tests against art. 161 c. 6 of the 2024 ipotesi (PDF p. 46) when the text changes"
     },
@@ -755,8 +755,8 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_paid_with_the_july_payslip",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_the_pay_in_force_on_30_june"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_paid_with_the_july_payslip",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_the_pay_in_force_on_30_june"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -773,7 +773,7 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_counts_for_fourteenth_from_december_2027"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_counts_for_fourteenth_from_december_2027"
       ],
       "remediation": "Recheck the linked test against Art. 161 comma 6 when the text changes"
     },
@@ -790,10 +790,10 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[turismo-federalberghi-fast-10-131.57]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-fast-14.00]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[turismo-federalberghi-fast-3.50-10.50]"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[turismo-federalberghi-fast-10-131.57]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-fast-14.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[turismo-federalberghi-fast-3.50-10.50]"
       ],
       "remediation": "Recheck the linked test against Art. 163 comma 10 when the text changes"
     },
@@ -825,8 +825,8 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-before]",
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-in-june]"
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-before]",
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-in-june]"
       ],
       "remediation": "Recheck the linked test against art. 163 c. 5 (ipotesi 5 luglio 2024, p. 47) when the text changes"
     },
@@ -843,12 +843,12 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fast",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_term_of_three_months_cannot_join",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_an_apprentice_is_enrolled"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fast",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_term_of_three_months_cannot_join",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_fixed_term_text.py::test_an_apprentice_is_enrolled"
       ],
       "remediation": "Recheck parameters.health_funds.fast.fixed_term_opt_in against art. 163 c. 3 of the ipotesi 5 luglio 2024 (p. 47) at the next renewal; the caller names fast in Employment.fund_opt_ins for the written request at the hiring; 'periodi dell'anno non lavorati' read as the months of the calendar year after the end, to recheck against the FAST regulation."
     },
@@ -895,7 +895,7 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_monthly_shares_and_15_euro_enrolment"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_monthly_shares_and_15_euro_enrolment"
       ],
       "remediation": "Recheck the linked test against Art. 163 when the text changes"
     },
@@ -912,7 +912,7 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_quas_employer_annual_share_is_380_euros"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_fast_ebnt_text.py::test_quas_employer_annual_share_is_380_euros"
       ],
       "remediation": "Recheck the linked test against Art. 144 comma 2 (2024) when the text changes"
     },
@@ -929,8 +929,8 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_144[hired-before-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_144[hired-in-june-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_144[hired-before-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_144[hired-in-june-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -947,7 +947,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_festive_hours_carry_20_percent_on_top"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_festive_hours_carry_20_percent_on_top"
       ],
       "remediation": "Recheck the linked test against Art. 220 when the text changes"
     },
@@ -964,7 +964,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_hours_of_the_fourth_of_november_have_no_premium[turismo-federalberghi-11-4-78.87-0]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_hours_of_the_fourth_of_november_have_no_premium[turismo-federalberghi-11-4-78.87-0]"
       ],
       "remediation": "Recheck the linked test against art. 128 c. 2 (2010 text, p. 123) when the text changes"
     },
@@ -981,7 +981,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_text.py::test_the_holiday_work_of_the_open_air[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_text.py::test_the_holiday_work_of_the_open_air[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1013,7 +1013,7 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_extra_service_has_four_hour_minimum"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_wage_tables_text.py::test_extra_service_has_four_hour_minimum"
       ],
       "remediation": "Recheck the linked test against Art. 155 comma 3 when the text changes"
     },
@@ -1030,8 +1030,8 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_annexed_beach_text.py::test_the_extra_of_a_beach_has_a_fifth_more[beach-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_annexed_beach_text.py::test_the_extra_of_a_beach_has_a_fifth_more[hotel-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_annexed_beach_text.py::test_the_extra_of_a_beach_has_a_fifth_more[beach-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_annexed_beach_text.py::test_the_extra_of_a_beach_has_a_fifth_more[hotel-turismo-federalberghi]"
       ],
       "remediation": "Read as reaching the beach annexed to a hotel (art. 1 I b), which the clause does not say: the reading more favourable to the worker (general criterion). Level 5, eight hours in July 2026: 142.56; 118.80 if it reaches only the beaches that stand alone, which have left this CCNL. Closed by a joint interpretation of the parties"
     },
@@ -1048,7 +1048,7 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_extra_hourly_rates_follow_2026_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_wage_tables_text.py::test_extra_hourly_rates_follow_2026_table"
       ],
       "remediation": "Recheck the linked test against Art. 155 comma 3 when the text changes"
     },
@@ -1065,7 +1065,7 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_extras_services.py::test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
+        "tests/mutation/italian_payroll_engine/compensation/hourly/test_extras_services.py::test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked test against art. 155 when the text changes. Art. 155 c. 1 leaves the pay of the extra to territorial bargaining and c. 3 sets the national rate 'in mancanza', saving better conditions: the caller states in PeriodFacts.hourly_pay_elements what the territorial or better rate adds to the national one; a territorial rate below the national one cannot be stated (the input is not negative)"
     },
@@ -1082,8 +1082,8 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-199.49]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_insured_absence_text.py::test_the_last_days_of_the_fifth_month_are_topped_up[turismo-federalberghi-199.49]"
       ],
       "remediation": "Recheck the linked test against Art. 179 when the text changes"
     },
@@ -1100,7 +1100,7 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_injury_is_insured_and_permanent_workers_receive_advance"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_insured_absence_text.py::test_injury_is_insured_and_permanent_workers_receive_advance"
       ],
       "remediation": "Recheck the linked test against Art. 170 when the text changes"
     },
@@ -1132,10 +1132,10 @@
       "calculation": "joint_commission_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_a_worker_who_refused_leaves_out_both_shares",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[june]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[thirteenth]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_covelco_text.py::test_unnamed_it_is_a_notice"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_covelco_text.py::test_a_worker_who_refused_leaves_out_both_shares",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[june]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_covelco_text.py::test_each_party_pays_a_tenth_of_a_percent[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_covelco_text.py::test_unnamed_it_is_a_notice"
       ],
       "remediation": "Arts. 246-247 (campeggi 284-285): the fund covelco, 0.10% each of the pay of the run, is posted only when the employer names it in EmployerProfile.contractual_funds, with a notice otherwise: art. 249 c. 2 lets a worker refuse in writing, and art. 247 c. 2 then leaves out the firm's share too. INPS code W551 is in the UniEmens annex of 30 November 2026 with no end date; the convention of circular 105/2021 can last to 31 December 2026 at most: recheck the collection in 2027 (issue #2782)."
     },
@@ -1167,7 +1167,7 @@
       "calculation": "joint_commission_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[covelco-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[covelco-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1184,8 +1184,8 @@
       "calculation": "leave_accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_tourism_suspended_ferie_text.py::test_each_suspended_day_takes_a_twenty_sixth[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_partial_month_text.py::test_a_partial_month_accrues_in_twenty_sixths"
+        "tests/knowledge/italian_payroll_engine/leave/test_tourism_suspended_ferie_text.py::test_each_suspended_day_takes_a_twenty_sixth[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_partial_month_text.py::test_a_partial_month_accrues_in_twenty_sixths"
       ],
       "remediation": "Recheck the linked full-year test against art. 225 c. 1 (2010 text, PDF p. 183) when the text changes"
     },
@@ -1202,7 +1202,7 @@
       "calculation": "leave_accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[partial-month-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[partial-month-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1249,8 +1249,8 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_leaves_of_a_seasonal_worker[seasonal-maternity]",
-        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_leaves_of_a_seasonal_worker[seasonal-parental]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_leaves_of_a_seasonal_worker[seasonal-maternity]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_leaves_of_a_seasonal_worker[seasonal-parental]"
       ],
       "remediation": "Recheck the linked test against art. 178 c. 10 (2024 text, p. 54) and D.L. 663/1979 art. 1 c. 6 when they change; the parental leave follows by D.Lgs. 151/2001 art. 34 c. 4"
     },
@@ -1327,7 +1327,7 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
       ],
       "remediation": "Recheck work_rules.board_prices.breakfast against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.17, 0.19 from 1/1/2026) at the next renewal"
     },
@@ -1344,7 +1344,7 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
       ],
       "remediation": "Recheck work_rules.board_prices.meal against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.95, 1.05 from 1/1/2026) at the next renewal"
     },
@@ -1361,7 +1361,7 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
       ],
       "remediation": "Recheck work_rules.board_prices.overnight against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 1.09, 1.17 from 1/1/2026) at the next renewal"
     },
@@ -1378,7 +1378,7 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_a_higher_provincial_price_stands_in_for_the_ccnl_one"
+        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_a_higher_provincial_price_stands_in_for_the_ccnl_one"
       ],
       "remediation": "The provincial price is a caller value (BoardTakenEvent.meal_price, breakfast_price, overnight_price), reported as caller-supplied; recheck the nota a verbale of Allegato 1 at the next renewal"
     },
@@ -1410,7 +1410,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_night_hours_carry_25_percent_or_12_for_night_qualifications"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_night_hours_carry_25_percent_or_12_for_night_qualifications"
       ],
       "remediation": "Recheck the linked test against Art. 216 when the text changes. The open-air businesses have no 12%: row night_work_open_air_night_role"
     },
@@ -1427,8 +1427,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_text.py::test_the_night_role_has_the_whole_premium_in_the_open_air[turismo-federalberghi-hotel]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_text.py::test_the_night_role_has_the_whole_premium_in_the_open_air[turismo-federalberghi-open-air]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_text.py::test_the_night_role_has_the_whole_premium_in_the_open_air[turismo-federalberghi-hotel]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_text.py::test_the_night_role_has_the_whole_premium_in_the_open_air[turismo-federalberghi-open-air]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes. The lavoratori notturni have the premium from 23:00 (art. 269 c. 2): the caller states the hours"
     },
@@ -1445,7 +1445,7 @@
       "calculation": "nursing_breaks",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_parental_text.py::test_the_daily_rests_of_art_181"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_parental_text.py::test_the_daily_rests_of_art_181"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
@@ -1522,10 +1522,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-fourth-november]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-fourth-november]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[turismo-federalberghi-night]"
       ],
       "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },
@@ -1542,7 +1542,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_text.py::test_the_overtime_of_the_open_air[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_text.py::test_the_overtime_of_the_open_air[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1604,8 +1604,8 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_annexed_beach_text.py::test_the_beach_accrues_a_hundred_and_eight_hours[beach-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_annexed_beach_text.py::test_the_beach_accrues_a_hundred_and_eight_hours[hotel-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_annexed_beach_text.py::test_the_beach_accrues_a_hundred_and_eight_hours[beach-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_annexed_beach_text.py::test_the_beach_accrues_a_hundred_and_eight_hours[hotel-turismo-federalberghi]"
       ],
       "remediation": "Read as reaching the beach annexed to a hotel, which the clause does not say: the reading more favourable to the worker (general criterion), 108 hours a year; 104 if it reaches only the beaches that stand alone. Closed by a joint interpretation of the parties"
     },
@@ -1637,8 +1637,8 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_permit_deadline_text.py::test_an_unstated_carryover_is_asked_for[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_permit_deadline_text.py::test_the_hours_left_are_paid_in_june[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_permit_deadline_text.py::test_an_unstated_carryover_is_asked_for[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_permit_deadline_text.py::test_the_hours_left_are_paid_in_june[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1655,7 +1655,7 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_parental_permits_text.py::test_parental_leave_preserves_monthly_paid_permits_accrual"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_parental_permits_text.py::test_parental_leave_preserves_monthly_paid_permits_accrual"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1672,8 +1672,8 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_ex_festivita_is_inside_the_pool",
-        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout"
+        "tests/mutation/italian_payroll_engine/leave/test_services.py::test_turismo_ex_festivita_is_inside_the_pool",
+        "tests/mutation/italian_payroll_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout"
       ],
       "remediation": "Recheck the linked tests against art. 111 cc. 1-3 (2010 text, PDF p. 114: 104 hours a year, comprising the 32 hours of the abolished holidays) when the text changes. The 108 hours of c. 2: row paid_permits_annexed_beach_108_hours"
     },
@@ -1720,15 +1720,15 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_left_are_paid_without_the_days_lost[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[february-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[half-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[hour-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[july-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[month-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[parental-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[strike-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[week-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_left_are_paid_without_the_days_lost[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[february-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[half-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[hour-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[july-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[month-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[parental-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[strike-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[week-turismo-federalberghi]"
       ],
       "remediation": "Each day absent takes a twenty-sixth off the month (art. 225 cc. 1-2, 2010 text p. 183): our reading, in the note of the rule. The caller states a strike or an unpaid leave as an AbsenceEvent. Recheck the linked tests against the clause when the text changes"
     },
@@ -1745,7 +1745,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_can_be_taken_hourly"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_can_be_taken_hourly"
       ],
       "remediation": "Recheck the linked test against Art. 180 comma 4 when the text changes"
     },
@@ -1762,7 +1762,7 @@
       "calculation": "parental_resignation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_employer_pays_the_notice_of_a_dismissal"
+        "tests/knowledge/italian_payroll_engine/termination/test_protected_period_resignation_text.py::test_the_employer_pays_the_notice_of_a_dismissal"
       ],
       "remediation": "Recheck the protected-period resignation (EmploymentPeriod.naspi_case protected_maternity, also for the father who took paternity leave and the adoptive parent) against art. 178 c. 5 and D.Lgs. 151/2001 art. 55 at the next renewal"
     },
@@ -1779,8 +1779,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
       ],
       "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
@@ -1797,8 +1797,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_pay_text.py::test_the_clause_premiums_are_out_of_the_tfr[turismo-federalberghi-added]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_pay_text.py::test_the_clause_premiums_are_out_of_the_tfr[turismo-federalberghi-moved]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_pay_text.py::test_the_clause_premiums_are_out_of_the_tfr[turismo-federalberghi-added]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_pay_text.py::test_the_clause_premiums_are_out_of_the_tfr[turismo-federalberghi-moved]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1815,7 +1815,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[added]"
       ],
       "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
@@ -1832,14 +1832,14 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota"
       ],
       "remediation": "Recheck work_rules.time_supplements.elastic_allowance against art. 76 c. 2 (p. 99) at the next renewal; the caller states the yearly amount agreed in Employment.elastic_clause_allowance; only the 1.5% leaves the bands (flexible 0, elastic 30%), the quota enters the TFR base and stays out of the hourly base (readings to confirm)."
     },
@@ -1856,7 +1856,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[moved]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[moved]"
       ],
       "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
@@ -1873,7 +1873,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_pay_text.py::test_the_pay_is_in_proportion_to_the_hours[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_pay_text.py::test_the_pay_is_in_proportion_to_the_hours[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -1890,9 +1890,9 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
-        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_part_time_hours_stay_out[art-70]"
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/italian_payroll_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_part_time_hours_stay_out[art-70]"
       ],
       "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
@@ -1909,7 +1909,7 @@
       "calculation": "paternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_parental_text.py::test_the_ten_days_of_paternity_of_art_178"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_parental_text.py::test_the_ten_days_of_paternity_of_art_178"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
@@ -1941,7 +1941,7 @@
       "calculation": "quadri_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_a_receives_75_euro_function_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_a_receives_75_euro_function_allowance"
       ],
       "remediation": "Recheck the linked test against Art. 145 when the text changes"
     },
@@ -1958,7 +1958,7 @@
       "calculation": "quadri_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_b_receives_70_euro_function_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_b_receives_70_euro_function_allowance"
       ],
       "remediation": "Recheck the linked test against Art. 145 when the text changes"
     },
@@ -1975,8 +1975,8 @@
       "calculation": "quadri_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]",
-        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run1-turismo-federalberghi]"
+        "tests/mutation/italian_payroll_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]",
+        "tests/mutation/italian_payroll_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run1-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 145 when the text changes; the extra months keep the allowance whole by the maintainer decision of 2026-12-07 (worker-favourable reading), the text being silent on absorption in the extra months"
     },
@@ -1993,8 +1993,8 @@
       "calculation": "result_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_counts_for_no_other_institute[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_takes_the_substitute_tax[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_counts_for_no_other_institute[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_turismo_result_bonus_text.py::test_the_premio_takes_the_substitute_tax[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 11 (renewal of 2024, PDF pp. 8-9) at the next renewal: c. 1 leaves the amount to the second-level agreement, stated by the caller as a BonusEvent of kind productivity_bonus; c. 4 keeps it out of every institute; c. 8 gives a seasonal business the supplement of art. 209 in its place, unless local or company agreements say otherwise. The amounts of art. 13 are the rows of the equalisation element"
     },
@@ -2026,9 +2026,9 @@
       "calculation": "seasonal_hotel",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_an_unstated_term_is_a_missing_fact",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_turismo_owes_nothing_on_a_dismissal_for_just_cause",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_turismo_pays_the_season_left_on_an_unjustified_dismissal"
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_an_unstated_term_is_a_missing_fact",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_turismo_owes_nothing_on_a_dismissal_for_just_cause",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_turismo_pays_the_season_left_on_an_unjustified_dismissal"
       ],
       "remediation": "Recheck work_rules.notice.fixed_term_end against arts. 211 and 262 c. 1 (pp. 180, 199) at the next renewal; the caller states the agreed term (FixedTerm.term_ends_on) and passes NoticeIndemnityEvent on the early end. C. 2 (the worker who leaves owes the employer the same) is not modelled."
     },
@@ -2060,7 +2060,7 @@
       "calculation": "seasonal_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[seasonal-supplement-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[seasonal-supplement-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -2077,12 +2077,12 @@
       "calculation": "seasonal_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_blocks_a_seasonal_business",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_is_a_notice_elsewhere",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[no-agreement]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[open-all-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[peak]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[seasonal-business]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_blocks_a_seasonal_business",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_an_unstated_rate_is_a_notice_elsewhere",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[no-agreement]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[open-all-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[peak]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_seasonal_supplement_text.py::test_the_territorial_rate_raises_the_pay[seasonal-business]"
       ],
       "remediation": "Recheck the linked tests against arts. 209 and 260 (Federalberghi copy, PDF pp. 180 and 200) at the next renewal. No national rate exists: the employer states the one of its territorial agreement (EmployerProfile.seasonal_rate) for the staff hired for the season, by the length of the season or of a shorter engagement (cc. 1-2); unstated, it is a blocker in a seasonal business (option seasonal_business) and a notice in one open all year (c. 3). No provincial rate is in the bundle; Bolzano, agreement of 2 August 2024 art. 15, sets 8% also on its elemento provinciale: it is stated as second-level elements with a zero rate"
     },
@@ -2099,7 +2099,7 @@
       "calculation": "seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_seniority_has_six_three_year_steps"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_seniority_has_six_three_year_steps"
       ],
       "remediation": "Recheck the linked test against Art. 158 when the text changes"
     },
@@ -2116,7 +2116,7 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_turismo_hotel_tfr_text.py::test_hotel_service_accrues_tfr_under_law_297"
+        "tests/knowledge/italian_payroll_engine/severance/test_turismo_hotel_tfr_text.py::test_hotel_service_accrues_tfr_under_law_297"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2133,13 +2133,13 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[permanent-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[occasional-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_unstated_nights_stay_out_with_one_notice",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_night_staff_needs_no_fact",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_regular_overtime_is_in_the_tfr",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_pension_fund_takes_the_same_base",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_year_adds_up_the_months"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[permanent-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_nights_are_in_the_tfr_when_regular[occasional-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_unstated_nights_stay_out_with_one_notice",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_night_staff_needs_no_fact",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_regular_overtime_is_in_the_tfr",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_pension_fund_takes_the_same_base",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_supplement_tfr_text.py::test_the_year_adds_up_the_months"
       ],
       "remediation": "Art. 196 names no pay left out and sends the TFR to L. 297/1982: overtime and premiums are in its base when they are not occasional (art. 2120 c. 2 c.c.). The caller states it; when it does not, the sum stays out with one notice that names the amount. Recheck the linked tests when the text changes."
     },
@@ -2156,7 +2156,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_sickness_pays_75_then_100_percent_for_180_days"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_insured_absence_text.py::test_sickness_pays_75_then_100_percent_for_180_days"
       ],
       "remediation": "Recheck the linked test against Art. 228 when the text changes"
     },
@@ -2173,7 +2173,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_turismo_denied_sickness_text.py::test_a_sickness_inps_denies_has_no_integration[turismo-federalberghi-False-127.75-False]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_turismo_denied_sickness_text.py::test_a_sickness_inps_denies_has_no_integration[turismo-federalberghi-False-127.75-False]"
       ],
       "remediation": "Recheck the linked test against arts. 228 cc. 4-5 (2010 text, p. 184) and 278 cc. 4-5 (p. 203) when the text changes"
     },
@@ -2190,7 +2190,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[sickness-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[sickness-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -2207,7 +2207,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_the_reduction_in_hospital_stays_on_the_worker[turismo-federalberghi-alone]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py::test_the_reduction_in_hospital_stays_on_the_worker[turismo-federalberghi-alone]"
       ],
       "remediation": "Recheck the linked test against arts. 228 c. 4 and 278 c. 4 (2010 text, pp. 184 and 203) and INPS circ. 132/2021 point 2.3 when they change; the caller states SicknessEpisode.has_dependants"
     },
@@ -2224,7 +2224,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[seasonal]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[seasonal]"
       ],
       "remediation": "Recheck the linked test against art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6 when they change; other fixed-term workers are still advanced the indemnity"
     },
@@ -2241,11 +2241,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-whole-week]"
       ],
       "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
@@ -2262,7 +2262,7 @@
       "calculation": "sub_sector",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
       ],
       "remediation": "The text has no rule of their own: the hotel rules apply and the caller states no sub-sector"
     },
@@ -2279,7 +2279,7 @@
       "calculation": "sub_sector",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
       ],
       "remediation": "Restaurants, bars and other public establishments annexed to a hotel under the direct management of the hotelier: hotel rules, no sub-sector to state. The special part of the public establishments (Titolo XII of the 2010 text) was for those that stand alone, now under pubblici-esercizi-fipe-angem"
     },
@@ -2296,7 +2296,7 @@
       "calculation": "sub_sector",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
       ],
       "remediation": "Hotel rules, no sub-sector to state. The staff of hostels, bed and breakfast and room rentals take the ordinary pay table whatever the size (art. 152 c. 2, p. 43)"
     },
@@ -2313,11 +2313,11 @@
       "calculation": "sub_sector",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[agenzie_viaggio-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[alberghi_diurni-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[pubblici_esercizi-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[ristorazione_collettiva-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[stabilimenti_balneari_terza_quarta_categoria-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[agenzie_viaggio-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[alberghi_diurni-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[pubblici_esercizi-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[ristorazione_collettiva-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_subsector_that_left_the_ccnl_names_the_one_that_governs_it[stabilimenti_balneari_terza_quarta_categoria-turismo-federalberghi]"
       ],
       "remediation": "Public establishments, beaches and day hotels that stand alone: pubblici-esercizi-fipe-angem; collective catering: pubblici-esercizi-fipe-angem-ristorazione-collettiva; travel agencies: agenzie-viaggio-fiavet. A run that states one of them is refused with the CCNL that governs it. A beach that stands alone states stabilimenti_balneari as an annexed one does and cannot be told apart: the limit is in the coverage notes"
     },
@@ -2334,7 +2334,7 @@
       "calculation": "sub_sector",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
+        "tests/knowledge/italian_payroll_engine/agreement/test_turismo_perimeter_text.py::test_a_business_without_rules_of_its_own_states_no_subsector"
       ],
       "remediation": "Ports, landings and moorings take the rules of the hotels for whatever their own chapter does not set (arts. 234-242 of the 2010 text, pp. 186-189): the chapter sets jobs and the passage from the CCNL applied before August 1995, no amount in force. The caller states no sub-sector; the level is by the list of art. 50 (2024)"
     },
@@ -2351,8 +2351,8 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_a_holiday_in_a_disciplinary_suspension_owes_nothing[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_stays_owed[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_a_holiday_in_a_disciplinary_suspension_owes_nothing[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_stays_owed[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 127 c. 6 (2010 text, p. 123) when the text changes"
     },
@@ -2369,11 +2369,11 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-another-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-the-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_fourth_of_october_is_not_in_the_list[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[monday-turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[sunday-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-another-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-the-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_fourth_of_october_is_not_in_the_list[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[monday-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_the_patron_saint_on_the_weekly_rest_pays_one_day[sunday-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 127 c. 4 (2010 text, PDF p. 123) when the text changes"
     },
@@ -2390,7 +2390,7 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_maternity_holidays_text.py::test_the_leave_holidays_are_covered_by_the_daily_integration"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_maternity_holidays_text.py::test_the_leave_holidays_are_covered_by_the_daily_integration"
       ],
       "remediation": "Art. 127 c. 5 states no measure: the art. 179 integration to 100% of the net daily pay covers every calendar day of the compulsory leave, holidays included; recheck the linked test when either clause changes"
     },
@@ -2407,7 +2407,7 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_november_fourth_text.py::test_fourth_november_on_weekly_rest_pays_one_day"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_november_fourth_text.py::test_fourth_november_on_weekly_rest_pays_one_day"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2424,8 +2424,8 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_sickness_is_a_whole_day[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_sickness_is_a_whole_day[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_fourth_november_and_suspension_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against art. 128 c. 5 (2010 text, p. 124) when the text changes"
     },
@@ -2442,8 +2442,8 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[march]",
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[may]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[march]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[may]"
       ],
       "remediation": "Recheck the linked test against art. 126 when the text changes"
     },
@@ -2460,10 +2460,10 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[turismo-federalberghi-easter-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[turismo-federalberghi-patron-saint]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_work_injury_is_a_whole_day[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[turismo-federalberghi-easter-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[turismo-federalberghi-patron-saint]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_holiday_in_absence_text.py::test_a_holiday_in_a_work_injury_is_a_whole_day[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes. The list of c. 1 is closed: 4 October (L. 151/2025) is not covered"
     },
@@ -2480,10 +2480,10 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused",
-        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_enrolment_fee_in_the_month_of_joining[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[minimum]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[raised-to-2]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_turismo_fonte_text.py::test_the_enrolment_fee_in_the_month_of_joining[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[minimum]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[raised-to-2]"
       ],
       "remediation": "Recheck the linked tests against art. 162 c. 4-6 and the Fon.Te. table when either changes"
     },
@@ -2500,7 +2500,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_employer_owes_the_notice_it_ends[turismo-federalberghi-1033.32]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_worker_early_end_text.py::test_the_employer_owes_the_notice_it_ends[turismo-federalberghi-1033.32]"
       ],
       "remediation": "Recheck the linked test against art. 189 c. 2 (2010 text, p. 159) when the text changes"
     },
@@ -2517,7 +2517,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_hours_to_look_for_work_are_paid[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_worker_early_end_text.py::test_the_hours_to_look_for_work_are_paid[turismo-federalberghi]"
       ],
       "remediation": "Art. 187 c. 2 (2010 text, p. 159) does not say whether the two hours are paid: general criterion, paid. Recheck the linked test when the parties say otherwise"
     },
@@ -2534,7 +2534,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_dismissal_notice_text.py::test_a_resignation_for_just_cause_has_the_notice_paid[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_dismissal_notice_text.py::test_a_resignation_for_just_cause_has_the_notice_paid[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -2551,7 +2551,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_notice_rises_with_seniority_by_level"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_notice_rises_with_seniority_by_level"
       ],
       "remediation": "Recheck the linked test against Art. 187 when the text changes"
     },
@@ -2568,7 +2568,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_notice_in_lieu_text.py::test_dismissal_without_twenty_days_notice_pays_normal_remuneration"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_notice_in_lieu_text.py::test_dismissal_without_twenty_days_notice_pays_normal_remuneration"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2585,7 +2585,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_dismissal_notice_text.py::test_no_notice_is_owed_in_the_probation[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_dismissal_notice_text.py::test_no_notice_is_owed_in_the_probation[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes. C. 2 (the pay is not below the minimum of the level) holds by construction: no run pays less than the level"
     },
@@ -2602,7 +2602,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_seasonal_notice_text.py::test_a_seasonal_business_gives_fifteen_days[seasonal]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_seasonal_notice_text.py::test_a_seasonal_business_gives_fifteen_days[seasonal]"
       ],
       "remediation": "Recheck work_rules.notice.seasonal_bands against arts. 210 and 261 (15 days for the open-ended staff of a seasonal business) at the next renewal; the employer states the seasonal business with the option seasonal_business"
     },
@@ -2619,7 +2619,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[seasonal-notice-turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_open_air_rules_text.py::test_a_campsite_pays_as_a_hotel[seasonal-notice-turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes"
     },
@@ -2636,9 +2636,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-ferie]",
-        "tests/knowledge/ccnl_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-injury]",
-        "tests/knowledge/ccnl_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-sickness]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-ferie]",
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-injury]",
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_dismissal_notice_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[turismo-federalberghi-sickness]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes. The injury is read with the sickness, the reading more favourable to the worker"
     },
@@ -2655,7 +2655,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_thirteenth_daily_text.py::test_partial_december_thirteenth_accrues_worked_twenty_sixths"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_thirteenth_daily_text.py::test_partial_december_thirteenth_accrues_worked_twenty_sixths"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2672,7 +2672,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_turismo_thirteenth_ordinary_text.py::test_christmas_thirteenth_pays_one_current_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_thirteenth_ordinary_text.py::test_christmas_thirteenth_pays_one_current_month"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2689,9 +2689,9 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]"
       ],
       "remediation": "Recheck the linked ratei tests against art. 160 c. 4 of the 2024 ipotesi (PDF p. 45) when the text changes"
     },
@@ -2708,10 +2708,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_each_day_without_pay_takes_a_twenty_sixth[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_end_pays_the_ratei_without_the_april_leave",
-        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[False]",
-        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[True]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_tourism_unpaid_periods_text.py::test_each_day_without_pay_takes_a_twenty_sixth[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_end_pays_the_ratei_without_the_april_leave",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[False]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[True]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
@@ -2728,9 +2728,9 @@
       "calculation": "training_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_a_twelfth_of_each_share_when_named[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[4]",
-        "tests/knowledge/ccnl_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[A]"
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_quadrifor_text.py::test_a_twelfth_of_each_share_when_named[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[4]",
+        "tests/knowledge/italian_payroll_engine/fund/test_turismo_quadrifor_text.py::test_unnamed_it_is_a_notice_for_the_quadri_alone[A]"
       ],
       "remediation": "Art. 146 c. 2: 50 EUR a year of the firm and 25 of the quadro, the fund quadrifor, posted only when the employer names it in EmployerProfile.contractual_funds. C. 3 leaves the start to a convention that was not found (searched: the renewals of 2014 and 2024, the accords of 2016 to 2018 and the site of Quadrifor): recheck the linked tests if it is"
     },
@@ -2747,7 +2747,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[turismo-federalberghi]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 47 c. 1 (2010 text, p. 82: 1% of paga base and contingenza on 1 January, 14 payments) at the next renewal"
     },
@@ -2764,8 +2764,8 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_unpaid_leave_text.py::test_an_unpaid_leave_stops_the_pay_and_the_accruals[turismo-federalberghi-five-days]",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_unpaid_leave_text.py::test_an_unpaid_leave_stops_the_pay_and_the_accruals[turismo-federalberghi-whole-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_unpaid_leave_text.py::test_an_unpaid_leave_stops_the_pay_and_the_accruals[turismo-federalberghi-five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_unpaid_leave_text.py::test_an_unpaid_leave_stops_the_pay_and_the_accruals[turismo-federalberghi-whole-month]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes. The caller states the days as an AbsenceEvent that suspends the accruals"
     },
@@ -2782,9 +2782,9 @@
       "calculation": "violence_protection_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_a_day_past_the_six_months_is_refused",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_days_across_the_ninetieth_split_between_inps_and_the_employer",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_three_months_added_are_paid_as_worked"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_gender_violence_text.py::test_a_day_past_the_six_months_is_refused",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_gender_violence_text.py::test_the_days_across_the_ninetieth_split_between_inps_and_the_employer",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_gender_violence_text.py::test_the_three_months_added_are_paid_as_worked"
       ],
       "remediation": "Recheck work_rules.insured_absence.gender_violence against art. 177 bis c. 7 (renewal of 5 July 2024, p. 50) at the next renewal: 'ulteriori tre mesi' read as 90 working days (INPS circ. 65/2016: three months 'equivalenti a 90 giornate'), paid by the employer at 100% of the fixed pay of each day (c. 7 names no payer and no INPS offset), ordinary pay in the INPS and TFR bases; the caller states the days in the event only on the worker's request. The run pays the current pay, which differs from 'l'ultima retribuzione' only when the pay changes during the leave."
     },
@@ -2801,8 +2801,8 @@
       "calculation": "violence_protection_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_leave_keeps_ferie_ratei_and_tfr",
-        "tests/knowledge/ccnl_engine/absence/test_turismo_gender_violence_text.py::test_the_statutory_days_are_paid_by_inps_through_the_employer"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_gender_violence_text.py::test_the_leave_keeps_ferie_ratei_and_tfr",
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_gender_violence_text.py::test_the_statutory_days_are_paid_by_inps_through_the_employer"
       ],
       "remediation": "Art. 177 bis cc. 2-6 (renewal of 5 July 2024, p. 50) restate art. 24 D.Lgs. 80/2015: a GenderViolenceLeaveEvent pays the 90 statutory days, whole or by the hour (half the daily indemnity), at 100% of the daily base of the month before, its fixed and continuous items (the caller's violence_base_pay), advanced by the employer and offset as maternity (INPS circ. 65/2016); the days keep seniority, ferie, the 13th, the 14th and the TFR (c. 6). Statutory data (knowledge/absence/insured/rates.json), no CCNL figure. Recheck art. 177 bis at the next renewal."
     },
@@ -2819,7 +2819,7 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_inail_advance_is_taken_back[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_turismo_worker_early_end_text.py::test_the_inail_advance_is_taken_back[turismo-federalberghi]"
       ],
       "remediation": "Recheck the linked test against art. 172 cc. 3-4 (2010 text, pp. 149-150) when the text changes"
     },
@@ -2836,7 +2836,7 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_first_three_injury_days_pay_60_percent"
+        "tests/knowledge/italian_payroll_engine/absence/test_turismo_insured_absence_text.py::test_first_three_injury_days_pay_60_percent"
       ],
       "remediation": "Recheck the linked test against Art. 170 comma 3 when the text changes"
     },
@@ -2853,9 +2853,9 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-wednesday]"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-tuesday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-wednesday]"
       ],
       "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
@@ -2902,8 +2902,8 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_hours_left_are_paid_at_the_end",
-        "tests/knowledge/ccnl_engine/leave/test_turismo_extended_flexibility_text.py::test_the_pool_of_a_worker_on_the_programme[turismo-federalberghi]"
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_extended_flexibility_text.py::test_the_hours_left_are_paid_at_the_end",
+        "tests/knowledge/italian_payroll_engine/leave/test_turismo_extended_flexibility_text.py::test_the_pool_of_a_worker_on_the_programme[turismo-federalberghi]"
       ],
       "remediation": "Art. 114 c. 5: the pool of art. 111 is 116 hours a year for a worker whose Employment.roles hold flessibilita_estesa (PermitRules.raises); a worker whose roles are not stated is not on the programme. C. 8 was repealed by art. 114 bis c. 12 of the 2014 renewal: that the repeal outlives that article, expired since 1 July 2024, is the general criterion. Recheck the linked tests when art. 114 changes."
     }

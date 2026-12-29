@@ -12,7 +12,7 @@ legacy one (1/22 in art. 61 c. 3, 1/26 in art. 73 c. 5); the run keeps those
 of the section the employer states (``EmployerProfile.legacy_section_applicable``).
 An unstated section keeps the elements of the section in force and leaves
 out those of the legacy one, and the run names the missing fact
-(:mod:`~ccnl_engine.compensation.legacy_section.services`).
+(:mod:`~italian_payroll_engine.compensation.legacy_section.services`).
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = ["with_section_elements"]
 

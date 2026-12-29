@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
+from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

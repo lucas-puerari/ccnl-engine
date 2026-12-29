@@ -13,9 +13,9 @@ Or directly::
 import json
 from pathlib import Path
 
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
-data_dir = Path("src/ccnl_engine/knowledge/agreement")
+data_dir = Path("src/italian_payroll_engine/knowledge/agreement")
 updated = 0
 skipped = 0
 

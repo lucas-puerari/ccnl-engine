@@ -4,18 +4,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fact.commission.rules import commission_issues
-from ccnl_engine.employment.fact.diaria.rules import diaria_issue
-from ccnl_engine.employment.fact.piecework.rules import piecework_issue
-from ccnl_engine.employment.fact.shift.months.rules import shift_months_issues
-from ccnl_engine.employment.fact.shift.rules import (
+from italian_payroll_engine.employment.fact.commission.rules import commission_issues
+from italian_payroll_engine.employment.fact.diaria.rules import diaria_issue
+from italian_payroll_engine.employment.fact.piecework.rules import piecework_issue
+from italian_payroll_engine.employment.fact.shift.months.rules import (
+    shift_months_issues,
+)
+from italian_payroll_engine.employment.fact.shift.rules import (
     presence_average_issue,
     shift_average_issue,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["reflected_issues"]
 

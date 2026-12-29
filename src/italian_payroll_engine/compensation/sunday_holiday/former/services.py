@@ -15,20 +15,23 @@ from decimal import Decimal
 from functools import partial
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.month.room.rules import absent_days
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.hourly.base import (
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.month.room.rules import absent_days
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.compensation.hourly.base import (
     eligible,
     hourly_elements,
     percentage_base,
 )
-from ccnl_engine.compensation.sunday_holiday.posting import SundayHoliday, posted
-from ccnl_engine.compensation.sunday_holiday.rules import clause_of, employed
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.sunday_holiday.posting import (
+    SundayHoliday,
+    posted,
+)
+from italian_payroll_engine.compensation.sunday_holiday.rules import clause_of, employed
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["former_holidays_by_the_hour"]
 

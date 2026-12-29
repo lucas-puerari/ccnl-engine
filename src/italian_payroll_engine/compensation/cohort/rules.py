@@ -6,11 +6,11 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Allowance, Level
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.run.types import PeriodId
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Allowance, Level
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.run.types import PeriodId
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["hire_date", "in_service_on", "with_hire_cohort"]
 
@@ -91,7 +91,8 @@ def _with_in_service_allowances(ccnl: CCNL, period: EmploymentPeriod | None) -> 
 
     One gated by a role stays: the pay chain leaves it out by the hire date.
     So does every one when the hire date is unknown, for
-    :func:`~ccnl_engine.employment.fact.cohort.rules.cohort_allowance_issue` to name.
+    :func:`~italian_payroll_engine.employment.fact.cohort.rules.cohort_allowance_issue`
+    to name.
 
     Returns:
         ``ccnl`` with the allowances whose ``in_service_on`` is unset or on

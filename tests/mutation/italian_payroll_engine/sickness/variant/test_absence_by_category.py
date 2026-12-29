@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.absence.models import AbsenceRules, DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.absence.models import AbsenceRules, DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _BY_26, _BY_HOUR = DailyDivisorMethod.BY_26, DailyDivisorMethod.BY_HOURLY
 

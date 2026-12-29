@@ -14,9 +14,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import HolidayWorkEvent, NightShiftEvent, ShiftWorkEvent
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 _NIGHT = NightShiftEvent(_DAY, hours=Decimal(8))

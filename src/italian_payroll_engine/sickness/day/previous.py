@@ -5,14 +5,14 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING, Protocol
 
-from ccnl_engine.sickness.day.annual import InpsDays
+from italian_payroll_engine.sickness.day.annual import InpsDays
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.day.rules import _Day
-    from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.rules import _Day
+    from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 
 class DayWalker(Protocol):

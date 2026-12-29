@@ -1,9 +1,10 @@
 """Validity window of a CCNL: the dates on which every rule has a value.
 
-A rule of the bundle is a :class:`~ccnl_engine.agreement.validity.rules.TimeSeries`.  It
+A rule of the bundle is a
+:class:`~italian_payroll_engine.agreement.validity.rules.TimeSeries`.  It
 has no value before its first period and in a ``missing``
 or ``unknown`` gap period; a run that reads it on such a date raises
-:class:`~ccnl_engine.errors.MissingRuleError`.  A
+:class:`~italian_payroll_engine.errors.MissingRuleError`.  A
 ``not_applicable`` gap is not a hole: the rule is not in force and a run
 does not read it.  The window of a CCNL is the last span of dates on which
 every one of its rules is covered, so no run inside it meets a bundle gap.
@@ -18,10 +19,10 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
-from ccnl_engine.agreement.validity.rules import SalaryGapKind, TimeSeries
+from italian_payroll_engine.agreement.validity.rules import SalaryGapKind, TimeSeries
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import ValidityPeriod
+    from italian_payroll_engine.agreement.validity.rules import ValidityPeriod
 
 __all__ = ["ValidityWindow", "model_window", "rules_window", "series_window"]
 
@@ -111,7 +112,7 @@ def model_window(model: BaseModel) -> ValidityWindow | None:
     Every series reachable from the model is read; for a CCNL, the pay of
     each level, the parameters and the work rules.  A run inside the window
     never meets a gap of the bundle; a run outside it raises
-    :class:`~ccnl_engine.errors.MissingRuleError` when it
+    :class:`~italian_payroll_engine.errors.MissingRuleError` when it
     reads a rule not covered on its date.
 
     Returns:

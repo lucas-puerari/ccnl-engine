@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetIdentity,
     SourceType,
     source_hash,

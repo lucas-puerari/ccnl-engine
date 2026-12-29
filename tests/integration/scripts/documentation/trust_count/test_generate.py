@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.bundle.loaders import resources
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.bundle.loaders import resources
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.documentation.trust_count.generate import (
     TRUST_DIR,
     bundle_counts,

@@ -12,18 +12,18 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.seniority.credit import credited_increment_months
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.seniority.services import run_seniority
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.services import run_seniority
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ORIGINAL = load_ccnl("metalmeccanico-confapi")
 _RULES = _ORIGINAL.parameters.seniority_increments.model_copy(

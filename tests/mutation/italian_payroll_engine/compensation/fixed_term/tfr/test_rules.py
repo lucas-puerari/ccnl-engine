@@ -12,22 +12,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_pay
-from ccnl_engine.compensation.fixed_term.tfr.rules import non_ordinary_tfr
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_pay
+from italian_payroll_engine.compensation.fixed_term.tfr.rules import non_ordinary_tfr
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import FixedTerm, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.agri_builders import AGRI, otd_run, posted
+from italian_payroll_engine.inputs import FixedTerm, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    AGRI,
+    otd_run,
+    posted,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 D = Decimal
 _DAY = date(2026, 3, 10)

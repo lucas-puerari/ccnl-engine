@@ -15,7 +15,7 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_recall_text.py::test_the_suspension_of_art_232_pays_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_recall_text.py::test_the_suspension_of_art_232_pays_nothing"
       ],
       "remediation": "Recheck the linked test against art. 232 when the text changes. The caller states the suspension as an absence with no pay that stops the accruals."
     },
@@ -32,7 +32,7 @@
       "calculation": "absence_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_a_late_arrival_deducts_the_hourly_quota"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_a_late_arrival_deducts_the_hourly_quota"
       ],
       "remediation": "Recheck the linked tests against art. 240 when the text changes."
     },
@@ -49,7 +49,7 @@
       "calculation": "absence_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[1-70.12]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[1-70.12]"
       ],
       "remediation": "Recheck the linked tests against art. 239 when the text changes."
     },
@@ -66,8 +66,8 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_recall_text.py::test_the_recall_to_arms_of_art_182[impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_recall_text.py::test_the_recall_to_arms_of_art_182[operaio]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_recall_text.py::test_the_recall_to_arms_of_art_182[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_recall_text.py::test_the_recall_to_arms_of_art_182[operaio]"
       ],
       "remediation": "Recheck the linked tests against art. 182 and L. 653/1940 when the text changes. INPS pays the impiegati directly on its own service page alone."
     },
@@ -84,9 +84,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[1999-had-thirty]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[1999]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[2000]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[1999-had-thirty]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[1999]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_ferie_of_art_5[2000]"
       ],
       "remediation": "Recheck the linked tests against protocol 2 art. 5 when the text changes."
     },
@@ -103,8 +103,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ferie_of_an_operatore_di_vendita_read_the_twelve_months"
       ],
       "remediation": "Recheck the linked tests against art. 164 when the text changes. The caller states the average of the colleagues, or the own one when the clause says so (CommissionFacts.leave_amount)."
     },
@@ -121,8 +121,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large]"
       ],
       "remediation": "Recheck the linked tests against arts. 162 and 163 when the text changes."
     },
@@ -139,8 +139,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits",
-        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_the_clause_of_the_six_agreements[terziario-confesercenti-Art. 92]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits",
+        "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_the_clause_of_the_six_agreements[terziario-confesercenti-Art. 92]"
       ],
       "remediation": "Recheck the linked tests against arts. 93 and 94 when the text changes. The whole months alternated with months off of art. 94 c. 2 are an alternative the employer chooses and are not counted."
     },
@@ -157,7 +157,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_for_merit_is_in_the_day_of_the_retribuzione_di_fatto"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_for_merit_is_in_the_day_of_the_retribuzione_di_fatto"
       ],
       "remediation": "Recheck the linked tests against art. 212 when the text changes."
     },
@@ -170,21 +170,21 @@
         "section": "Allegato 23 (p. 254)"
       },
       "discriminant": "advance_2023_nonabsorbable",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against art. 217 (p. 150), which counts the 30.00 of 1 April 2023 as a tranche of the renewal when the text changes. Point 6 of the protocol of 12 December 2022 (p. 250) called it an advance to be absorbed by the next increases: the signed table of 28 March 2024 leaves it in the minimo and adds the increases to it."
     },
@@ -201,7 +201,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]"
       ],
       "remediation": "Art. 9 of the protocol on the agile work (p. 409) gives the agile worker the pay of the same duties in the premises: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes."
     },
@@ -233,7 +233,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[1-70.12]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[1-70.12]"
       ],
       "remediation": "Recheck the linked tests against art. 214 when the text changes."
     },
@@ -265,9 +265,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
       ],
       "remediation": "Recheck the linked tests against art. 217 (p. 150) when the text changes. The increments of 2016 and 2017 are inside the minimi of the signed table."
     },
@@ -284,8 +284,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_a_late_arrival_deducts_the_hourly_quota",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_a_late_arrival_deducts_the_hourly_quota",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
       ],
       "remediation": "Recheck the linked tests against art. 215 when the text changes. The divisor 182 of a week of 42 hours is in the data and has no test of its own."
     },
@@ -298,19 +298,19 @@
         "section": "Art. 217; Tabelle F e G (p. 335-336)"
       },
       "discriminant": "integrated_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against art. 217 when the text changes."
     },
@@ -327,8 +327,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[november]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[october]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[november]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[october]"
       ],
       "remediation": "Recheck the linked tests against art. 220 when the text changes."
     },
@@ -345,8 +345,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[half]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[half]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
       ],
       "remediation": "Recheck the linked tests against arts. 90 and 91 when the text changes."
     },
@@ -363,9 +363,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[after]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[before]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[november]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[after]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_promotion_pays_the_table_of_the_new_level[before]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_raise_of_the_table_absorbs_neither_merit_nor_scatti[november]"
       ],
       "remediation": "Recheck the linked tests against art. 121 when the text changes. The caller states the excess the worker keeps as an individual element that is not absorbed."
     },
@@ -382,7 +382,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]"
       ],
       "remediation": "Recheck the linked tests against art. 132 when the text changes. The steps add up to 260.77 on the rounded amounts and to 260.76, the amount of the signed table, on the lire of the first three."
     },
@@ -399,7 +399,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_minimo_of_november"
       ],
       "remediation": "Recheck the linked tests against art. 217 when the text changes. The increment of February 2027 is in the table and has no test of its own."
     },
@@ -416,10 +416,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_illness_of_an_operatore_di_vendita",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_notice[OV1-60-days]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ratei_at_the_end_hold_the_averages[OV1]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ratei_at_the_end_hold_the_averages[level-IV]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_illness_of_an_operatore_di_vendita",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_notice[OV1-60-days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ratei_at_the_end_hold_the_averages[OV1]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_ratei_at_the_end_hold_the_averages[level-IV]"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 15 when the text changes."
     },
@@ -436,10 +436,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sales]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-400]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-800]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sales]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-400]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sick-at-800]"
       ],
       "remediation": "Recheck the linked tests against art. 221 when the text changes. The year-end conguaglio is not modelled: the clause states no recovery of the monthly sums already paid."
     },
@@ -456,8 +456,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
       ],
       "remediation": "Recheck the linked tests against art. 217 and protocol 1 when the text changes."
     },
@@ -474,7 +474,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]"
       ],
       "remediation": "Allegato 8 art. 4 (p. 210) pays the teleworker the pay of the contract: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes."
     },
@@ -491,14 +491,14 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against art. 219 when the text changes."
     },
@@ -515,7 +515,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[ebt]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[ebt]"
       ],
       "remediation": "Recheck the linked tests against art. 24 when the text changes."
     },
@@ -528,11 +528,11 @@
         "section": "Art. 24"
       },
       "discriminant": "territorial",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].employer.rate/employee.rate",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].employer.rate/employee.rate",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[ebt]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[ebt]"
       ],
       "remediation": "Recheck the linked tests against art. 24 when the text changes."
     },
@@ -549,10 +549,10 @@
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[board_and_lodging-911.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[lodging-364.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[one_meal-455.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[two_meals-607.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[board_and_lodging-911.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[lodging-364.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[one_meal-455.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_live_in_board_text.py::test_the_shares_of_art_233[two_meals-607.67]"
       ],
       "remediation": "Recheck the linked tests against art. 233 when the text changes."
     },
@@ -629,10 +629,10 @@
       "calculation": "cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_cash_allowance_of_art_222",
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-january]",
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-november]",
-        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-thirteenth]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_cash_allowance_of_art_222",
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-january]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[confesercenti-thirteenth]"
       ],
       "remediation": "Recheck the linked tests against art. 222 when the text changes."
     },
@@ -664,7 +664,7 @@
       "calculation": "deposits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
+        "tests/knowledge/italian_payroll_engine/period/test_confesercenti_other_clauses_text.py::test_the_premium_of_the_policy_is_taken_from_the_net"
       ],
       "remediation": "Recheck the linked test against art. 226 (p. 154) when the text changes. The bond itself is a sum of the worker, no pay of the month. The premium of a guarantee policy the employer pays, 'rivalendosi sulla retribuzione', is a PersonalWithholding of kind employer_advance."
     },
@@ -681,9 +681,9 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[above]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[four-hours]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[one-hour]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[above]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[four-hours]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_confesercenti_fine_text.py::test_the_fine_stops_at_four_hours[one-hour]"
       ],
       "remediation": "Recheck the linked tests against art. 242 when the text changes."
     },
@@ -700,10 +700,10 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence-commissions]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other-commissions]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[absence-commissions]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_a_fine_stops_at_the_cap_of_the_protocol[other-commissions]"
       ],
       "remediation": "Recheck the linked tests against arts. 7 and 22 of protocol 1 when the text changes."
     },
@@ -720,7 +720,7 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[10-701.15]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_an_absence_deducts_daily_quotas[10-701.15]"
       ],
       "remediation": "Recheck the linked tests against art. 242 when the text changes. The caller states the days; the cap of ten is not checked."
     },
@@ -752,9 +752,9 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[less-600-already-had]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[six]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[twelve]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[less-600-already-had]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[six]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_fourteenth[twelve]"
       ],
       "remediation": "Recheck the linked tests against art. 225 when the text changes."
     },
@@ -771,8 +771,8 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[half-time-before]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[whole-time-before]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[half-time-before]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_year_text.py::test_the_fourteenth_of_hours_changed_in_the_year[whole-time-before]"
       ],
       "remediation": "Recheck the linked tests against art. 99 when the text changes."
     },
@@ -789,7 +789,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_an_apprentice_is_enrolled_at_aster"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_an_apprentice_is_enrolled_at_aster"
       ],
       "remediation": "Recheck the linked tests against arts. 57 and 106 when the text changes."
     },
@@ -802,15 +802,15 @@
         "section": "Art. 106"
       },
       "discriminant": "initial_enrolment",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[enrolled-before]",
-        "tests/knowledge/ccnl_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-in-the-fund]",
-        "tests/knowledge/ccnl_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-joins-hiring]",
-        "tests/knowledge/ccnl_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-joins-in-service]",
-        "tests/knowledge/ccnl_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-unstated]"
+        "tests/knowledge/italian_payroll_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[enrolled-before]",
+        "tests/knowledge/italian_payroll_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-in-the-fund]",
+        "tests/knowledge/italian_payroll_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-joins-hiring]",
+        "tests/knowledge/italian_payroll_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-joins-in-service]",
+        "tests/knowledge/italian_payroll_engine/fund/test_first_enrolment_fees_text.py::test_confesercenti_owes_the_fee_when_the_firm_joins[firm-unstated]"
       ],
       "remediation": "Recheck the linked tests against art. 106 (p. 70) when the text changes. The employer states the day it joined ASTER (EmployerProfile.funds_joined_on). The article does not leave out a worker enrolled before by another firm."
     },
@@ -827,8 +827,8 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[aster]",
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_overtime_hour_holds_the_element[paid1-125.74]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[aster]",
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_overtime_hour_holds_the_element[paid1-125.74]"
       ],
       "remediation": "Recheck the linked tests against art. 106 when the text changes."
     },
@@ -845,7 +845,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_sales_operators_are_enrolled_at_aster"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_sales_operators_are_enrolled_at_aster"
       ],
       "remediation": "Recheck the linked tests against art. 106 when the text changes."
     },
@@ -858,14 +858,14 @@
         "section": "Art. 106"
       },
       "discriminant": "ordinary_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_an_unpaid_leave_suspends_aster",
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster-apprentice]",
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster]",
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[no-aster-for-quadri]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_an_unpaid_leave_suspends_aster",
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster-apprentice]",
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[aster]",
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[no-aster-for-quadri]"
       ],
       "remediation": "Recheck the linked tests against art. 106 when the text changes."
     },
@@ -878,11 +878,11 @@
         "section": "Art. 108"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadri]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadri]"
       ],
       "remediation": "Recheck the linked tests against art. 108 when the text changes. The fee due once at the enrolment is not modelled: art. 108 raises it by 38 euro and does not say of what amount."
     },
@@ -895,11 +895,11 @@
         "section": "Art. 108"
       },
       "discriminant": "quadri_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadri]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadri]"
       ],
       "remediation": "Recheck the linked tests against art. 108 when the text changes. The fee due once at the enrolment is not modelled: art. 108 raises it by 38 euro and does not say of what amount."
     },
@@ -916,7 +916,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[quas]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_element_of_an_omitted_fund[quas]"
       ],
       "remediation": "Recheck the linked tests against art. 108 when the text changes."
     },
@@ -933,8 +933,8 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[compulsory]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[optional]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[compulsory]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_holidays_of_art_204[optional]"
       ],
       "remediation": "Recheck the linked tests against art. 204 when the text changes."
     },
@@ -951,7 +951,7 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[half]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[half]"
       ],
       "remediation": "Recheck the linked tests against art. 92 when the text changes."
     },
@@ -968,7 +968,7 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[full]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_holidays_on_a_sunday[full]"
       ],
       "remediation": "Recheck the linked tests against art. 157 when the text changes."
     },
@@ -985,9 +985,9 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[full-pay]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[half-pay-below-inail]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[waiting-days]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[full-pay]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[half-pay-below-inail]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_an_injury_reaches_the_pay_of_the_table[waiting-days]"
       ],
       "remediation": "Recheck the linked tests against art. 12 of protocol 1 when the text changes."
     },
@@ -1019,10 +1019,10 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[17-0]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[18-3]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[35-3]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[17-0]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[18-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_further_hours_of_art_53[35-3]"
       ],
       "remediation": "Recheck the linked tests against art. 53 when the text changes."
     },
@@ -1084,7 +1084,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_permits_of_art_180"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_permits_of_art_180"
       ],
       "remediation": "Recheck the linked tests against art. 180 when the text changes."
     },
@@ -1101,9 +1101,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[42-48-70]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[44-44-45]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[48-48-70]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[42-48-70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[44-44-45]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permit_of_a_week_of_flexibility[48-48-70]"
       ],
       "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes. The limit of 24 weeks a year is not checked."
     },
@@ -1120,10 +1120,10 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[141]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[142-1]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[142-2]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[normal-week]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[141]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[142-1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[142-2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[normal-week]"
       ],
       "remediation": "Recheck the linked tests against arts. 141 and 142 when the text changes. A week whose programme is not stated earns the least of those it can be of, with a notice."
     },
@@ -1140,9 +1140,9 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[first-90]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[further-90]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[first-90]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_further_ninety_days_of_art_17[further-90]"
       ],
       "remediation": "Recheck the 90 days more at 100% of art. 17 c. 6 when the text changes."
     },
@@ -1174,7 +1174,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_parents_text.py::test_the_daily_rests_of_art_203"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_parents_text.py::test_the_daily_rests_of_art_203"
       ],
       "remediation": "Recheck the linked tests against art. 203 when the text changes. The caller states the hours, doubled for twins."
     },
@@ -1191,8 +1191,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small]"
       ],
       "remediation": "Recheck the linked tests against art. 161 when the text changes."
     },
@@ -1205,11 +1205,11 @@
         "section": "Art. 193"
       },
       "discriminant": "permits_after_day_180_of_injury",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.insured_absence.injury.extra_months_until",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.insured_absence.injury.extra_months_until",
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_the_permits_stop_after_day_180_of_an_injury[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_the_permits_stop_after_day_180_of_an_injury[terziario-confesercenti]"
       ],
       "remediation": "The ferie of the law and the TFR go on: maintainer criterion. Recheck the linked tests against the clause (PDF p. 138) when the text changes."
     },
@@ -1226,7 +1226,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_rest_at_a_polling_station"
+        "tests/knowledge/italian_payroll_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_rest_at_a_polling_station"
       ],
       "remediation": "Recheck the linked test against art. 170 (p. 124) when the text changes: 'I giorni di assenza [...] sono considerati, a tutti gli effetti, giorni di attività lavorativa'. A working day stays in the month's pay; a day of rest is a PollingDutyEvent (L. 69/1992)."
     },
@@ -1243,9 +1243,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[first-two-years]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large-half]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small-half]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[first-two-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[large-half]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_permits_text.py::test_the_hours_of_a_year[small-half]"
       ],
       "remediation": "Recheck the linked tests against art. 161 when the text changes."
     },
@@ -1262,7 +1262,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_a_new_hire_accrues_the_thirteen_days"
       ],
       "remediation": "Recheck the linked tests against art. 6 of protocol 1 when the text changes."
     },
@@ -1279,8 +1279,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[exam_preparation-20-20-911.50]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[exam_preparation-40-40-1823.00]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[exam_preparation-20-20-911.50]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[exam_preparation-40-40-1823.00]"
       ],
       "remediation": "Recheck the linked tests against arts. 95 and 169 when the text changes."
     },
@@ -1297,8 +1297,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[right_to_study-20-75-911.50]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[right_to_study-40-150-1823.00]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[right_to_study-20-75-911.50]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_study_permits_text.py::test_the_hours_of_study[right_to_study-40-150-1823.00]"
       ],
       "remediation": "Recheck the linked tests against arts. 95 and 174 when the text changes. The quotas of workers absent at once are the choice of the employer."
     },
@@ -1315,7 +1315,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_month_of_training_leave_is_unpaid"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_a_month_of_training_leave_is_unpaid"
       ],
       "remediation": "Recheck the linked tests against art. 176 when the text changes. The caller states the leave as an absence with no pay that suspends the ratei."
     },
@@ -1328,12 +1328,12 @@
         "section": "Art. 161"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.leave_rules.permits",
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[confesercenti-operatori-di-vendita]",
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[confesercenti-operatori-di-vendita]",
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[terziario-confesercenti]"
       ],
       "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 121) when the text changes."
     },
@@ -1350,7 +1350,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_an_aspettativa_are_not_paid"
+        "tests/knowledge/italian_payroll_engine/period/test_confesercenti_other_clauses_text.py::test_the_days_of_an_aspettativa_are_not_paid"
       ],
       "remediation": "Recheck the linked tests against arts. 31, 170 c. 3, 172, 179, 196, 198, 203 and 205 when the text changes. The caller states the leave as an AbsenceEvent with no_pay_due and suspends_accrual; the aspettative for an illness and an injury count in the seniority (arts. 196 and 193), those of art. 172 do not, a fact of SeniorityFact."
     },
@@ -1382,8 +1382,8 @@
       "calculation": "insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_last_month_of_the_five",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_maternity_top_up_of_art_201"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_last_month_of_the_five",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_protected_leaves_text.py::test_the_maternity_top_up_of_art_201"
       ],
       "remediation": "Recheck the linked test against art. 201 when the text changes."
     },
@@ -1415,8 +1415,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_night_text.py::test_the_night_of_art_154[superminimo]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_night_text.py::test_the_night_of_art_154[table]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_night_text.py::test_the_night_of_art_154[superminimo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_night_text.py::test_the_night_of_art_154[table]"
       ],
       "remediation": "Recheck the linked tests against art. 154 when the text changes. A company treatment for the same work absorbs the premium: the caller states the hours it does not cover."
     },
@@ -1433,9 +1433,9 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_an_intervention_is_overtime",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[week-1-46.50]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[worked_day-3-23.25]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_an_intervention_is_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[week-1-46.50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[worked_day-3-23.25]"
       ],
       "remediation": "Recheck the linked tests against protocol 3 art. 2 when the text changes."
     },
@@ -1452,8 +1452,8 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[holiday-1-10.33]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[rest_day-2-20.66]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[holiday-1-10.33]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_the_standby_of_art_2[rest_day-2-20.66]"
       ],
       "remediation": "Recheck the linked tests against protocol 3 art. 2 when the text changes."
     },
@@ -1485,9 +1485,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_supplementary_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_supplementary_hours_of_a_part_time_worker"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
     },
@@ -1504,7 +1504,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permits_left_are_paid_with_the_overtime_premium"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_permits_left_are_paid_with_the_overtime_premium"
       ],
       "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes."
     },
@@ -1521,15 +1521,15 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_a_quadro_takes_art_8[estate]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_a_quadro_takes_art_8[other]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night-holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night-of-art-152]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[weekday]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_premium_is_on_the_superminimo_too[estate]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_premium_is_on_the_superminimo_too[other]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_a_quadro_takes_art_8[estate]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_a_quadro_takes_art_8[other]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night-of-art-152]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[night]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_overtime_of_art_8[weekday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_premium_is_on_the_superminimo_too[estate]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_premium_is_on_the_superminimo_too[other]"
       ],
       "remediation": "Recheck the linked tests against protocol 4 artt. 7 and 8 when the text changes. The limit of 200 hours a year is not checked."
     },
@@ -1546,7 +1546,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium"
       ],
       "remediation": "Recheck the linked test against art. 143 when the text changes. The caller states the hours of the bank not taken as overtime in the month that pays them, by 31 December of the next year."
     },
@@ -1563,8 +1563,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[sunday]"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
     },
@@ -1581,13 +1581,13 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-confesercenti]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-confesercenti]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-confesercenti]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-confesercenti]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[confesercenti-II]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[confesercenti-I]",
-        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[confesercenti]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[confesercenti-II]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[confesercenti-I]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[confesercenti]"
       ],
       "remediation": "Recheck the linked tests against arts. 115 and 149 when the text changes. The bands are at the levels where the classification places the gerenti, the capi ufficio and the capi reparto; at a lower level a manager keeps the ordinary overtime."
     },
@@ -1604,9 +1604,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[night]"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
     },
@@ -1623,10 +1623,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[holiday-4-6-93.94]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[night-3-10-108.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[sunday-3-8-21.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[weekday-3-10-0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[holiday-4-6-93.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[night-3-10-108.40]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[sunday-3-8-21.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[weekday-3-10-0]"
       ],
       "remediation": "Recheck the linked tests against arts. 129 and 149 when the text changes."
     },
@@ -1643,8 +1643,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
       ],
       "remediation": "Recheck the linked tests against art. 138 when the text changes."
     },
@@ -1657,12 +1657,12 @@
         "section": "Art. 152"
       },
       "discriminant": "weekly_41_48",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[41-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[past-48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[41-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_overtime_of_art_152[past-48]"
       ],
       "remediation": "Recheck the linked tests against art. 152 when the text changes."
     },
@@ -1679,8 +1679,8 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_parents_text.py::test_the_month_of_leave_keeps_the_fourteenth_whole"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_parents_text.py::test_the_indemnity_of_a_month[fourth-month-30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_parents_text.py::test_the_month_of_leave_keeps_the_fourteenth_whole"
       ],
       "remediation": "Recheck the linked tests against art. 202 when the text changes."
     },
@@ -1697,7 +1697,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_parents_text.py::test_the_indemnity_of_a_month[first-month-80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_parents_text.py::test_the_indemnity_of_a_month[first-month-80]"
       ],
       "remediation": "Recheck the linked tests against art. 202 when the text changes."
     },
@@ -1714,7 +1714,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
       ],
       "remediation": "Recheck the 36.5% of art. 97 when the text changes."
     },
@@ -1731,7 +1731,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added]"
       ],
       "remediation": "Recheck the 36.5% of art. 97 when the text changes."
     },
@@ -1748,9 +1748,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_allowance_in_place_of_the_premium",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved-allowance]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_allowance_in_place_of_the_premium",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[added-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved-allowance]"
       ],
       "remediation": "Recheck the 155 EUR a year of art. 97, in force from 1 January 2025 (120 before), when the text changes."
     },
@@ -1767,7 +1767,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[moved]"
       ],
       "remediation": "Recheck the 1.5% of art. 97 when the text changes."
     },
@@ -1799,7 +1799,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_a_part_timer_has_half_of_each_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_a_part_timer_has_half_of_each_element"
       ],
       "remediation": "Recheck the linked tests against art. 88 when the text changes."
     },
@@ -1816,7 +1816,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_hours_of_the_part_time[supplementary]"
       ],
       "remediation": "Recheck the 35% of art. 96 when the text changes."
     },
@@ -1829,11 +1829,11 @@
         "section": "Art. 58"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].apprentice_rate",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].apprentice_rate",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_the_apprentice_rate[terziario-confesercenti]"
       ],
       "remediation": "Recheck art. 57 at the next renewal: employer 1.05% of the TFR base for the whole apprenticeship, the 22 EUR of quota associativa included in it."
     },
@@ -1850,8 +1850,8 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[False-28.26]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[True-19.14]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[False-28.26]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[True-19.14]"
       ],
       "remediation": "Recheck the linked tests against art. 81 when the text changes. The 24 months after the conversion are the caller's PensionFundEnrolment.support_contract."
     },
@@ -1864,11 +1864,11 @@
         "section": "Art. 109"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].rate/employee_min_rate",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].rate/employee_min_rate",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_confesercenti_art_107"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_confesercenti_art_107"
       ],
       "remediation": "Recheck art. 107 at the next renewal: 1.55% and 0.55% of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
     },
@@ -1900,8 +1900,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_art_186[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_art_186[family]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_art_186[alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_art_186[family]"
       ],
       "remediation": "Recheck the linked tests against art. 186 when the text changes. The travel, the removal and up to six months of rent are refunds of costs, which no run posts."
     },
@@ -1918,7 +1918,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_notice_of_a_transfer_not_given_to_a_quadro"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_notice_of_a_transfer_not_given_to_a_quadro"
       ],
       "remediation": "Recheck the linked tests against art. 130 when the text changes. The rent difference, up to twelve months, is a refund of a cost, which no run posts."
     },
@@ -1935,8 +1935,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[family-two-children]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_transfer_of_an_operatore_di_vendita[family-two-children]"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 10 when the text changes. The travel, the removal and up to six months of rent are refunds of costs, which no run posts."
     },
@@ -2058,7 +2058,7 @@
       "calculation": "sales_commission",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sales]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_commission_text.py::test_the_minimum_of_105_per_cent[sales]"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 16 when the text changes. The clause leaves the rate to the parties: the caller states the commissions of the month, direct and indirect, as a BonusEvent of kind commission."
     },
@@ -2075,9 +2075,9 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[1999-I]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[1999-V]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[2000-V]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[1999-I]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[1999-V]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_increments_of_art_6[2000-V]"
       ],
       "remediation": "Recheck the linked tests against protocol 2 art. 6 when the text changes."
     },
@@ -2094,7 +2094,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_an_operaio_who_becomes_impiegato_keeps_the_seniority"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_an_operaio_who_becomes_impiegato_keeps_the_seniority"
       ],
       "remediation": "Recheck the linked tests against art. 121 when the text changes."
     },
@@ -2111,8 +2111,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_fraction_of_a_month_of_art_208[fifteen-days]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_fraction_of_a_month_of_art_208[fourteen-days]"
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_fraction_of_a_month_of_art_208[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_fraction_of_a_month_of_art_208[fourteen-days]"
       ],
       "remediation": "Recheck the linked tests against art. 208 when the text changes."
     },
@@ -2129,8 +2129,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 14 when the text changes."
     },
@@ -2147,14 +2147,14 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[I-2555.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[II-2281.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[III-2027.81]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[IV-1825.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[Q-3037.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[V-1700.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VI-1581.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[VII-1436.90]"
       ],
       "remediation": "Recheck the linked tests against art. 209 when the text changes."
     },
@@ -2167,17 +2167,17 @@
         "section": "Art. 55"
       },
       "discriminant": "apprentice_carenza",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[home]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-whole-week]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[home]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-apprentice-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 55 when the text changes."
     },
@@ -2194,7 +2194,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[home]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[home]"
       ],
       "remediation": "Recheck the linked tests against art. 191 when the text changes. Past the waiting days an apprentice at home has the INPS indemnity alone."
     },
@@ -2207,11 +2207,11 @@
         "section": "Art. 55"
       },
       "discriminant": "apprentice_hospital",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules.hospital_employer_share",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules.hospital_employer_share",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[hospital]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_sickness_of_art_55[hospital]"
       ],
       "remediation": "Recheck the linked tests against art. 55 when the text changes."
     },
@@ -2228,8 +2228,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_sickness[audit]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_sickness[general]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_sickness[audit]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_sickness[general]"
       ],
       "remediation": "Recheck the linked tests when the text changes."
     },
@@ -2246,7 +2246,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_ten_months_of_illness_of_art_9"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_ten_months_of_illness_of_art_9"
       ],
       "remediation": "Recheck the linked tests against protocol 2 art. 9 when the text changes."
     },
@@ -2263,11 +2263,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-180-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-181-True-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[february]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[january]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[march]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-180-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[False-181-True-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[february]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[january]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_year_of_art_190[march]"
       ],
       "remediation": "Recheck the linked tests against art. 190 when the text changes, or when a ruling reads 'anno solare' in this CCNL."
     },
@@ -2284,8 +2284,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-carenza]",
-        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-paid-by-inps]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-carenza]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-paid-by-inps]"
       ],
       "remediation": "Recheck that the holiday is measured on the gross daily pay, less the INPS share, while the ordinary days are net."
     },
@@ -2302,18 +2302,18 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[abs-771.27]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[crnz-210.35]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[inps-280.46]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_top_up_grows_from_day_21",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[easter-monday]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[march]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[abs-771.27]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[crnz-210.35]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[inps-280.46]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_top_up_grows_from_day_21",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[easter-monday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_illness_inps_denies[march]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[terziario-confesercenti-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 191 when the text changes."
     },
@@ -2330,8 +2330,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[horizontal]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[vertical]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[horizontal]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_year_text.py::test_the_comporto_of_art_89[vertical]"
       ],
       "remediation": "Recheck the linked tests against art. 89 when the text changes."
     },
@@ -2348,8 +2348,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[exempt]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[ordinary]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[exempt]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_carenza_of_five_events[ordinary]"
       ],
       "remediation": "Recheck the linked tests against art. 191 when the text changes."
     },
@@ -2366,11 +2366,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_an_illness_is_paid_in_full_from_the_first_day",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_the_months_of_the_table[OV1]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_the_months_of_the_table[OV2]",
-        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_ratei_of_an_operator_stop_with_the_comporto[eight-months]",
-        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_ratei_of_an_operator_stop_with_the_comporto[twelve-months]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_an_illness_is_paid_in_full_from_the_first_day",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_the_months_of_the_table[OV1]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_the_months_of_the_table[OV2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_terziario_end_of_employment_text.py::test_the_ratei_of_an_operator_stop_with_the_comporto[eight-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_terziario_end_of_employment_text.py::test_the_ratei_of_an_operator_stop_with_the_comporto[twelve-months]"
       ],
       "remediation": "Recheck the linked tests against art. 12 of protocol 1 when the text changes."
     },
@@ -2387,9 +2387,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-181-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-240-False-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-241-True-1]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-181-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-240-False-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_sickness_text.py::test_the_comporto_and_the_sixty_paid_days[True-241-True-1]"
       ],
       "remediation": "Recheck the linked tests against arts. 196 and 197 when the text changes."
     },
@@ -2406,11 +2406,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[gorizia]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[hired-later]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[trieste-serious]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[trieste]",
-        "tests/knowledge/ccnl_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[udine]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[gorizia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[hired-later]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[trieste-serious]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[trieste]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confesercenti_cohort_text.py::test_the_sickness_of_allegato_4[udine]"
       ],
       "remediation": "Recheck the linked tests against Allegato 4 (p. 203) when the text changes."
     },
@@ -2427,8 +2427,8 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_sunday_of_art_8[bet]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_betting_text.py::test_the_sunday_of_art_8[no]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_sunday_of_art_8[bet]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_betting_text.py::test_the_sunday_of_art_8[no]"
       ],
       "remediation": "Recheck the linked tests against protocol 2 art. 8 when the text changes."
     },
@@ -2445,8 +2445,8 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_sunday_of_art_3[elsewhere]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_sunday_of_art_3[tourist-locality]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_sunday_of_art_3[elsewhere]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_estate_agents_text.py::test_the_sunday_of_art_3[tourist-locality]"
       ],
       "remediation": "Recheck the linked tests against protocol 4 art. 3 when the text changes."
     },
@@ -2463,7 +2463,7 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[sunday-3-8-21.68]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_quadri_overtime_text.py::test_the_overtime_of_a_quadro[sunday-3-8-21.68]"
       ],
       "remediation": "Recheck the linked tests against art. 149 when the text changes."
     },
@@ -2480,7 +2480,7 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_sunday_of_a_motorway_fuel_station"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_sunday_of_a_motorway_fuel_station"
       ],
       "remediation": "Recheck the linked tests against art. 160 when the text changes."
     },
@@ -2497,7 +2497,7 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_parking_text.py::test_the_sunday_of_art_3"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_parking_text.py::test_the_sunday_of_art_3"
       ],
       "remediation": "Recheck the linked tests against protocol 3 art. 3 when the text changes."
     },
@@ -2514,7 +2514,7 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck the linked tests against art. 156 when the text changes."
     },
@@ -2531,7 +2531,7 @@
       "calculation": "sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[rest-day]"
       ],
       "remediation": "Recheck the linked tests against art. 159 when the text changes."
     },
@@ -2563,7 +2563,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_start_and_the_apprentice"
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_start_and_the_apprentice"
       ],
       "remediation": "Recheck the linked tests against art. 50 when the text changes."
     },
@@ -2580,31 +2580,31 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_start_and_the_apprentice",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-120-90]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-121-120]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-60-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-120-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-121-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-60-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-120-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-121-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-60-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-120-90]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-121-120]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-121-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-121-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-60-15]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_start_and_the_apprentice",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-120-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-121-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-I-60-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-120-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-121-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-II-60-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-120-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-121-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-III-60-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-IV-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-120-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-121-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-V-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-121-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VI-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-121-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-VII-60-15]"
       ],
       "remediation": "Recheck the linked tests against art. 251 when the text changes."
     },
@@ -2621,7 +2621,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_days_of_notice_missing"
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_days_of_notice_missing"
       ],
       "remediation": "Recheck the linked tests against art. 252 when the text changes."
     },
@@ -2638,7 +2638,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/period/test_confesercenti_other_clauses_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/period/test_confesercenti_other_clauses_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
       ],
       "remediation": "Recheck the linked test against arts. 246 (p. 161) and 252 when the text changes."
     },
@@ -2651,11 +2651,11 @@
         "section": "Art. 100"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.notice.starts",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.notice.starts",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_part_time_text.py::test_the_notice_of_art_100"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_part_time_text.py::test_the_notice_of_art_100"
       ],
       "remediation": "Recheck the linked tests against art. 100 when the text changes."
     },
@@ -2672,7 +2672,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[terziario-confesercenti]"
       ],
       "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
@@ -2689,7 +2689,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_days_of_notice_missing"
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_days_of_notice_missing"
       ],
       "remediation": "Recheck the linked tests against art. 256 when the text changes."
     },
@@ -2706,30 +2706,30 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-120-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-121-90]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-60-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-120-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-121-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-60-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-121-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-120-60]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-121-90]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-60-45]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-120-20]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-121-30]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-60-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-120-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-121-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-60-10]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-120-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-121-15]",
-        "tests/knowledge/ccnl_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-60-10]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-120-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-121-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-I-60-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-II-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-120-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-121-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-III-60-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-121-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-IV-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-120-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-121-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-Q-60-45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-120-20]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-121-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-V-60-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-120-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-121-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VI-60-10]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-120-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-121-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confesercenti_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-VII-60-10]"
       ],
       "remediation": "Recheck the linked tests against art. 256 when the text changes."
     },
@@ -2746,9 +2746,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[30-days]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[45-days]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[60-days]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[30-days]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[45-days]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_sales_operators_text.py::test_the_notice_not_given[60-days]"
       ],
       "remediation": "Recheck the linked tests against art. 19 of protocol 1 when the text changes."
     },
@@ -2765,7 +2765,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_conventional_seniority[two-titles]"
+        "tests/knowledge/italian_payroll_engine/termination/test_terziario_end_of_employment_text.py::test_the_conventional_seniority[two-titles]"
       ],
       "remediation": "Recheck the linked test when the text changes. It does not lengthen the notice of a resignation (declared reading)."
     },
@@ -2782,8 +2782,8 @@
       "calculation": "termination_residual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
       ],
       "remediation": "Recheck the linked tests against art. 165 and the chiarimento a verbale of art. 162 (a twenty-sixth of the monthly pay) when the text changes."
     },
@@ -2830,25 +2830,25 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[injury]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[paternity]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-terziario-confesercenti]",
-        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[injury]",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[paternity]",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_days_the_institutes_pay_count_whole[sickness]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-terziario-confesercenti]",
+        "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-terziario-confesercenti]"
       ],
       "remediation": "Recheck the linked tests against art. 253 when the text changes."
     },
@@ -2865,10 +2865,10 @@
       "calculation": "tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[holiday]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[overtime]",
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[regular-night]"
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_ferie_left_stay_out_of_the_base",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[holiday]",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[overtime]",
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_work_in_the_base[regular-night]"
       ],
       "remediation": "Recheck the list of art. 253 when the text changes. The notice indemnity and the shares of the funds are out too; the diarie and the benefits in kind the worker pays for have no test here."
     },
@@ -2885,7 +2885,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_terziario_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late[confesercenti]"
+        "tests/knowledge/italian_payroll_engine/termination/test_terziario_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late[confesercenti]"
       ],
       "remediation": "Recheck the linked test when the text changes. The caller states the official rate: the act that names it after 2003 (D.Lgs. 213/1998 art. 2) was not read."
     },
@@ -2932,7 +2932,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_confesercenti_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
+        "tests/knowledge/italian_payroll_engine/severance/test_confesercenti_tfr_text.py::test_the_end_in_the_probation_pays_ratei_ferie_and_tfr"
       ],
       "remediation": "Recheck the linked tests against art. 124 when the text changes."
     },
@@ -2949,8 +2949,8 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth[nine]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth[twelve]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth[nine]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth[twelve]"
       ],
       "remediation": "Recheck the linked tests against art. 224 when the text changes."
     },
@@ -2967,7 +2967,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth_of_a_part_timer"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_thirteenth_of_a_part_timer"
       ],
       "remediation": "Recheck the linked tests against art. 99 when the text changes."
     },
@@ -2980,12 +2980,12 @@
         "section": "Artt. 224-225"
       },
       "discriminant": "unpaid_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[confesercenti-operatori-di-vendita]",
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[confesercenti-operatori-di-vendita]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[terziario-confesercenti]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 153) when the text changes."
     },
@@ -3002,7 +3002,7 @@
       "calculation": "training_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadrifor]"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_monthly_funds_text.py::test_the_month_of_each_fund[quadrifor]"
       ],
       "remediation": "Recheck the linked tests against art. 111 when the text changes."
     },
@@ -3019,13 +3019,13 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_an_operatore_di_vendita_has_no_diaria_of_art_183",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[ferie]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[notice]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[quattordicesima]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[sickness]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[tredicesima]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_diaria_enters_the_tfr_base"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_an_operatore_di_vendita_has_no_diaria_of_art_183",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[ferie]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[notice]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[quattordicesima]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[sickness]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_average_is_pay[tredicesima]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_half_of_the_diaria_enters_the_tfr_base"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 11 when the text changes."
     },
@@ -3042,7 +3042,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_a_day_not_travelled_pays_two_fifths"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_a_day_not_travelled_pays_two_fifths"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 11 when the text changes. The higher costs of letter b) are a refund, which no run posts."
     },
@@ -3059,7 +3059,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[furniture]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[furniture]"
       ],
       "remediation": "Recheck the linked tests against art. 184 when the text changes. The travel time at the wheel is out of the clause: the caller states no event for it."
     },
@@ -3076,10 +3076,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[11]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[past-11]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[past-16]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[under-9]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[11]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[past-11]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[past-16]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_flat_shares_of_arts_184_and_185[under-9]"
       ],
       "remediation": "Recheck the linked tests against art. 185 when the text changes."
     },
@@ -3096,10 +3096,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[habitual]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[long-no-night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[night-away]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[no-night]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[habitual]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[long-no-night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[night-away]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confesercenti_travel_text.py::test_the_diaria_of_art_183[no-night]"
       ],
       "remediation": "Recheck the linked tests against art. 183 when the text changes."
     },
@@ -3161,7 +3161,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_confesercenti_funds_text.py::test_the_coresi_is_withheld_when_the_employer_names_it"
+        "tests/knowledge/italian_payroll_engine/fund/test_confesercenti_funds_text.py::test_the_coresi_is_withheld_when_the_employer_names_it"
       ],
       "remediation": "Art. 46: the rate of the employer is blank in the text; the rate of the worker is read on the monthly pay, without the overtime. Recheck both when a text gives the rate."
     },
@@ -3178,8 +3178,8 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[confesercenti]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[confesercenti]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[confesercenti]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[confesercenti]"
       ],
       "remediation": "Recheck the linked tests when the text changes. The clause does not say on how many payments: the twelve monthly payslips are a declared reading."
     },
@@ -3376,9 +3376,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[11-VII]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[12-VI]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[23-VI]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[11-VII]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[12-VI]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_the_sixth_level_from_the_middle_of_the_training[23-VI]"
       ],
       "remediation": "Recheck the linked tests against art. 54 when the text changes."
     },
@@ -3410,9 +3410,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]"
       ],
       "remediation": "Recheck the linked tests against arts. 50 and 65 when the text changes."
     },
@@ -3429,9 +3429,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[I]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[Q]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[VII]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[I]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[Q]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_no_apprentice_outside_the_levels_of_art_65[VII]"
       ],
       "remediation": "Recheck the linked tests against art. 65 when the text changes."
     },
@@ -3673,9 +3673,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[first-half]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[other-apprentice]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[second-half]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[first-half]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[other-apprentice]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_parafarmacia_text.py::test_the_farmacista_is_paid_at_the_second_level[second-half]"
       ],
       "remediation": "Recheck the agreement when the text changes."
     },
@@ -3722,9 +3722,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[30-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[60-days]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_training_text.py::test_a_long_illness_moves_the_end_of_the_training[none]"
       ],
       "remediation": "Recheck the linked tests against art. 50 when the text changes. The clause moves the end of the training, not the month of the halfway step."
     },
@@ -3752,15 +3752,15 @@
         "section": "Art. 69"
       },
       "discriminant": "artisan_apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[tabella_b_48_mesi,tabella_b_42_mesi].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[tabella_b_48_mesi,tabella_b_42_mesi].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-23-1257.46]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-24-1453.94]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-47-1453.94]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[III-23-1136.07]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[III-24-1257.46]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-23-1257.46]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-24-1453.94]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[II-47-1453.94]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[III-23-1136.07]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_long_profiles_of_art_69[III-24-1257.46]"
       ],
       "remediation": "Recheck the linked tests against art. 69 when the text changes."
     },
@@ -3792,8 +3792,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-23]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-end]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-23]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-end]"
       ],
       "remediation": "Recheck the linked tests when the text changes."
     },
@@ -3810,11 +3810,11 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-0]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-23]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-end]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-3-years-17]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-3-years-18]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-0]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-23]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-2-years-end]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-3-years-17]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_audit_apprentices_text.py::test_the_levels[audit-3-years-18]"
       ],
       "remediation": "Recheck the linked tests when the text changes."
     },
@@ -3846,10 +3846,10 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-24]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-17]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[end]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-24]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-17]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[end]"
       ],
       "remediation": "Recheck the linked tests against art. 2 of the annex on the consulenza specialistica (p. 321) when the text changes."
     },
@@ -3866,10 +3866,10 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-0]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-17]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-18]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-0]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-17]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-18]"
       ],
       "remediation": "Recheck the linked tests against art. 5 of the annex on the consulenza specialistica (pp. 321-322) when the text changes."
     },
@@ -3886,9 +3886,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_support_contract_of_art_81[seventh-month]",
-        "tests/knowledge/ccnl_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_support_contract_of_art_81[sixth-month]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[True-19.14]"
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_support_contract_of_art_81[seventh-month]",
+        "tests/knowledge/italian_payroll_engine/employment/test_confesercenti_level_and_elements_text.py::test_the_support_contract_of_art_81[sixth-month]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_confesercenti_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[True-19.14]"
       ],
       "remediation": "Recheck the linked tests against art. 81 when the text changes. The employer states the lowered level; the 24 months after the conversion are one level below, stated the same way."
     },
@@ -3905,8 +3905,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_alta_formazione[11-1257.46]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_alta_formazione[12-1453.94]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_alta_formazione[11-1257.46]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_alta_formazione[12-1453.94]"
       ],
       "remediation": "Recheck the linked tests against art. 70 when the text changes."
     },
@@ -3923,8 +3923,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_twelve_months_after_the_first_level[after]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_twelve_months_after_the_first_level[within-12-months]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_twelve_months_after_the_first_level[after]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_twelve_months_after_the_first_level[within-12-months]"
       ],
       "remediation": "Recheck the linked tests against art. 70 when the text changes."
     },
@@ -3941,9 +3941,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[0-395.20]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[24-507.47]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[36-544.90]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[0-395.20]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[24-507.47]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[36-544.90]"
       ],
       "remediation": "Recheck the linked tests against art. 70 when the text changes. The caller states the hours of the outside training, paid nothing, and those in the firm, paid 10%."
     },
@@ -3956,14 +3956,14 @@
         "section": "Art. 70"
       },
       "discriminant": "dual_apprentice_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#dual_apprenticeship[primo_livello].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/terziario-confesercenti.json#dual_apprenticeship[primo_livello].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[0-395.20]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[23-395.20]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[24-507.47]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[36-544.90]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[0-395.20]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[23-395.20]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[24-507.47]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_first_level[36-544.90]"
       ],
       "remediation": "Recheck the linked tests against art. 70 when the text changes."
     },
@@ -3995,10 +3995,10 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-24]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-18]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[end]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-23]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[2-years-24]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[3-years-18]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_consultants[end]"
       ],
       "remediation": "Recheck the linked tests against the profile of the consulente in Corporate Finance (p. 330), two or three years by degree, the tracks of the annex on the consulenza specialistica when the text changes."
     },
@@ -4015,7 +4015,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[terziario-confesercenti]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[terziario-confesercenti]"
       ],
       "remediation": "Recheck art. 116 (the pay of the duties done, definitive after 3 to 6 months by level); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -4257,9 +4257,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV1-17]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV1-18]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_protocol_holds_in_the_illness_and_for_the_permits"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV1-17]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV1-18]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_protocol_holds_in_the_illness_and_for_the_permits"
       ],
       "remediation": "Recheck the linked tests against points 2, 3 and 5 of the annex on the operatori di vendita (pp. 310-311) when the text changes."
     },
@@ -4291,8 +4291,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV2-17]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV2-18]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV2-17]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_annexed_apprentices_text.py::test_the_sales_operators[OV2-18]"
       ],
       "remediation": "Recheck the linked tests against points 2, 3 and 5 of the annex on the operatori di vendita (pp. 310-311) when the text changes."
     },
@@ -4309,8 +4309,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV1-1750.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confesercenti_pay_text.py::test_the_month_of_each_level[OV2-1552.06]"
       ],
       "remediation": "Recheck the linked tests against protocol 1 art. 1 (p. 337) when the text changes."
     },
@@ -4327,7 +4327,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_overtime_text.py::test_the_hour_of_a_week_of_45_hours"
       ],
       "remediation": "Recheck the linked tests against art. 150 when the text changes."
     },
@@ -4344,8 +4344,8 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[140]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_flexibility_text.py::test_the_permit_of_each_programme[140]"
       ],
       "remediation": "Recheck the linked tests against art. 140 when the text changes. The hours given back are no amount of the month; the caller states those not recovered as overtime in the month that pays them."
     },
@@ -4362,9 +4362,9 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-15]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[motorway-16]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confesercenti_motorway_fuel_text.py::test_the_week_absorbs_24_hours[other-16]"
       ],
       "remediation": "Recheck the linked tests against art. 133 when the text changes."
     },
@@ -4381,8 +4381,8 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[38-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[39-hours]"
       ],
       "remediation": "Recheck the linked tests against art. 136 when the text changes."
     },
@@ -4399,7 +4399,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confesercenti_reduced_week_text.py::test_the_permits_a_reduced_week_absorbs[large-shops]"
       ],
       "remediation": "Recheck the linked tests against art. 137 when the text changes. The employer states the sub-sector 'grande_distribuzione'."
     },
@@ -4431,7 +4431,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_injury_of_art_193"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confesercenti_apprentice_absence_text.py::test_the_injury_of_art_193"
       ],
       "remediation": "Recheck the linked tests against art. 193 when the text changes. The 90% from the 21st day is in the data (apprentice_bands)."
     },
@@ -4448,9 +4448,9 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_no_rateo_past_the_180th_day[ends-on-day-180]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_no_rateo_past_the_180th_day[whole-year]",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_no_top_up_past_the_180th_day"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_no_rateo_past_the_180th_day[ends-on-day-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_no_rateo_past_the_180th_day[whole-year]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_no_top_up_past_the_180th_day"
       ],
       "remediation": "Recheck the linked tests against arts. 192 and 193 when the text changes. The end of the job protection is a decision of the employer: no run ends the employment."
     },
@@ -4482,11 +4482,11 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_the_carenza_of_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_confesercenti_absence_text.py::test_the_top_up_of_an_injury",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-wednesday]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_the_carenza_of_an_injury",
+        "tests/knowledge/italian_payroll_engine/absence/test_confesercenti_absence_text.py::test_the_top_up_of_an_injury",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-tuesday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[terziario-confesercenti-wednesday]"
       ],
       "remediation": "Recheck the linked tests against art. 193 when the text changes."
     }

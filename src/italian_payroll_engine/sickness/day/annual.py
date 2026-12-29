@@ -22,8 +22,8 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _ZERO = Decimal(0)
 

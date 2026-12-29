@@ -11,21 +11,21 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.seniority.cohort.rules import (
+from italian_payroll_engine.seniority.cohort.rules import (
     frozen_increments_issue,
     frozen_unstated,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FISM, _LOGISTICA = "scuole-materne-fism", "logistica-trasporto-confetra"
 _OLD, _LATE = date(2015, 12, 31), date(2016, 1, 1)

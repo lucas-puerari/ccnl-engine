@@ -17,15 +17,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.equalisation.rules import owed_elements
-from ccnl_engine.compensation.equalisation.share import served
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.employer.option.models import GUARANTEE
-from ccnl_engine.employer.option.rules import OPTIONS_FACT
+from italian_payroll_engine.compensation.equalisation.rules import owed_elements
+from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.employer.option.models import GUARANTEE
+from italian_payroll_engine.employer.option.rules import OPTIONS_FACT
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["equalisation_issues"]
 

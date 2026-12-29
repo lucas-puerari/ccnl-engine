@@ -6,14 +6,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import ShiftWorkEvent
-from ccnl_engine.working_time.hourly.components import on_shift
+from italian_payroll_engine.event.facade import ShiftWorkEvent
+from italian_payroll_engine.working_time.hourly.components import on_shift
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import HolidayWorkEvent, NightShiftEvent
-    from ccnl_engine.working_time.hourly.base import HourlyBase
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.event.facade import HolidayWorkEvent, NightShiftEvent
+    from italian_payroll_engine.working_time.hourly.base import HourlyBase
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["band_base"]
 

@@ -12,13 +12,13 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fact.cohort.rules import cohort_allowance_issue
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fact.cohort.rules import cohort_allowance_issue
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _LAST = date(2025, 8, 31)
 _FIRST = date(2025, 9, 1)

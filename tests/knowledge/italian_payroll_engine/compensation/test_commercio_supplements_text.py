@@ -20,7 +20,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,14 +29,14 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     NoPensionFund,
@@ -45,7 +45,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED
+from italian_payroll_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _SUPPLEMENTS = None if _WORK is None else _WORK.time_supplements

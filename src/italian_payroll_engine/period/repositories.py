@@ -4,42 +4,44 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.bundle.loaders import bundle_version as _bundle_version
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.bundle.loaders import bundle_version as _bundle_version
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRates
-    from ccnl_engine.agreement.facade import CCNL, TaxSector
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.capability.registry.models import CapabilityCatalog
-    from ccnl_engine.catalog.loaders import ContractSummary
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.limitation.models import ModelLimitation
-    from ccnl_engine.sector.models import YearRules
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
-    from ccnl_engine.surtax.models import SurtaxRules
-    from ccnl_engine.territorial.models import TerritorialTable
-    from ccnl_engine.variable_pay.models import VariablePayRules
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
+    from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.capability.registry.models import CapabilityCatalog
+    from italian_payroll_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.limitation.models import ModelLimitation
+    from italian_payroll_engine.sector.models import YearRules
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.territorial.models import TerritorialTable
+    from italian_payroll_engine.variable_pay.models import VariablePayRules
 
 
 class BundledKnowledgeRepository:
     """Production implementation of the knowledge repository port.
 
-    Satisfies :class:`~ccnl_engine.period.ports.KnowledgeRepository`. Reads from the
+    Satisfies :class:`~italian_payroll_engine.period.ports.KnowledgeRepository`. Reads
+    from the
     versioned JSON files bundled inside
-    the ``ccnl_engine`` package.  All loader functions are cached, so repeated
+    the ``italian_payroll_engine`` package.  All loader functions are cached, so
+    repeated
     calls for the same arguments return the same (immutable) object without
     re-parsing.
     """
@@ -71,7 +73,7 @@ class BundledKnowledgeRepository:
         """Return resolved tax year rules for *year*, *sector*, *num_employees*.
 
         Returns:
-            A :class:`~ccnl_engine.sector.models.YearRules` with
+            A :class:`~italian_payroll_engine.sector.models.YearRules` with
             INPS rates resolved for the given headcount.
         """
         return load_year_rules(year, sector, num_employees)
@@ -80,7 +82,7 @@ class BundledKnowledgeRepository:
         """Return surtax rules for *year*.
 
         Returns:
-            A :class:`~ccnl_engine.surtax.models.SurtaxRules`
+            A :class:`~italian_payroll_engine.surtax.models.SurtaxRules`
             with regionale and comunale rate tables.
         """
         return load_surtax_rules(year)
@@ -89,7 +91,9 @@ class BundledKnowledgeRepository:
         """Return the capability catalog for *year*.
 
         Returns:
-            A :class:`~ccnl_engine.capability.registry.models.CapabilityCatalog`
+            A
+            :class:`~italian_payroll_engine.capability.registry.models.\
+CapabilityCatalog`
             with all declared capabilities for the requested year.
         """
         return load_capability_catalog(year)
@@ -106,7 +110,7 @@ class BundledKnowledgeRepository:
         """Return the statutory variable-pay rules for *year*.
 
         Returns:
-            A :class:`~ccnl_engine.variable_pay.models.VariablePayRules`
+            A :class:`~italian_payroll_engine.variable_pay.models.VariablePayRules`
             with fringe thresholds, PdR and L. 199/2025 regimes.
         """
         return load_variable_pay_rules(year)
@@ -115,7 +119,7 @@ class BundledKnowledgeRepository:
         """Return the Art. 12 TUIR family deduction rules for *year*.
 
         Returns:
-            A :class:`~ccnl_engine.family.models.FamilyDeductionRules`.
+            A :class:`~italian_payroll_engine.family.models.FamilyDeductionRules`.
         """
         return load_family_deduction_rules(year)
 

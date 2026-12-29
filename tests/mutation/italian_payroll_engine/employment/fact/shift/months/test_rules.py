@@ -9,16 +9,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.shift.months.rules import shift_months_issues
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.shift.months.rules import (
+    shift_months_issues,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

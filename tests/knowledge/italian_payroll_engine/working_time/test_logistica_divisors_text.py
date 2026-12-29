@@ -24,8 +24,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"

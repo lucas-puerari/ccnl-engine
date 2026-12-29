@@ -1,9 +1,9 @@
 """Handler of a parental leave taken by the hour: deduction and indemnity.
 
-As the leave by the day (:mod:`~ccnl_engine.absence.insured.parental.\
+As the leave by the day (:mod:`~italian_payroll_engine.absence.insured.parental.\
 handlers`), the run deducts the hours of its month as an unpaid absence,
 out of the INPS and TFR bases, at the CCNL hourly base of their day
-(:mod:`~ccnl_engine.absence.insured.hours.rules`), and pays back the INPS
+(:mod:`~italian_payroll_engine.absence.insured.hours.rules`), and pays back the INPS
 indemnity, half the daily base at the rate of each day (art. 34 c. 1 D.Lgs.
 151/2001; INPS circ. 152/2015 par. 2.2).  A collective rule on the hours
 that make a day of leave prevails over the general criterion of art. 32 c.
@@ -19,11 +19,11 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import _decision, _span
-from ccnl_engine.absence.insured.hours.rules import hours_pay
-from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
-from ccnl_engine.absence.insured.parental.handlers import (
+from italian_payroll_engine.absence.insured.base.rules import leave_base, run_daily_base
+from italian_payroll_engine.absence.insured.handlers import _decision, _span
+from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
+from italian_payroll_engine.absence.insured.parental.handlers import (
     PARENTAL,
     PARENTAL_BASE_LIMITATION,
     PARENTAL_BASE_UNKNOWN,
@@ -31,30 +31,36 @@ from ccnl_engine.absence.insured.parental.handlers import (
     _cohort_issue,
     _stated,
 )
-from ccnl_engine.absence.insured.parental.hourly.agreement import agreement_issue
-from ccnl_engine.absence.insured.parental.hourly.rules import (
+from italian_payroll_engine.absence.insured.parental.hourly.agreement import (
+    agreement_issue,
+)
+from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     allocate_hours,
     hourly_top_up,
     hours_indemnity,
 )
-from ccnl_engine.absence.insured.parental.income import income_check
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.parental.income import income_check
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+    from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import (
+    from italian_payroll_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["HOURLY_CCNL_LIMITATION", "HOURS_UNDERIVED", "_handle_hourly_parental"]
 

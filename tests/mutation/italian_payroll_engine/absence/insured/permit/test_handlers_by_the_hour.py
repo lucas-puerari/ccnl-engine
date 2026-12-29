@@ -10,9 +10,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisabilityPermitEvent, LeaveHours
-from tests.knowledge.ccnl_engine.portieri_cases import item, month
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisabilityPermitEvent, LeaveHours
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 
 _NINTH = LeaveHours(date(2026, 4, 9), Decimal(2))
 

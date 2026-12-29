@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.working_time.week.role.rules import with_role_week
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.working_time.week.role.rules import with_role_week
 
 
 def test_no_role_week_preserves_agreement() -> None:

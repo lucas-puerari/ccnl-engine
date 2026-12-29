@@ -16,34 +16,42 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import _decision, _span
-from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
-from ccnl_engine.absence.insured.parental.holiday import (
+from italian_payroll_engine.absence.insured.base.rules import leave_base, run_daily_base
+from italian_payroll_engine.absence.insured.handlers import _decision, _span
+from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
+from italian_payroll_engine.absence.insured.parental.holiday import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
     parental_target,
 )
-from ccnl_engine.absence.insured.parental.income import further_days_check
-from ccnl_engine.absence.insured.parental.rules import allocate, indemnity
-from ccnl_engine.absence.insured.parental.top_up import (
+from italian_payroll_engine.absence.insured.parental.income import further_days_check
+from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
+from italian_payroll_engine.absence.insured.parental.top_up import (
     sixth_month_days,
     sixth_month_integration,
     top_up_integration,
 )
-from ccnl_engine.absence.insured.parental.unpaid.handlers import post_unpaid_leave
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.payer.rules import day_cover
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.absence.insured.parental.unpaid.handlers import (
+    post_unpaid_leave,
+)
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import ParentalTopUp
-    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-    from ccnl_engine.absence.insured.parental.rules import ParentalDays
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.models import ParentalTopUp
+    from italian_payroll_engine.absence.insured.parental.inputs import (
+        ParentalLeaveEvent,
+    )
+    from italian_payroll_engine.absence.insured.parental.rules import ParentalDays
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = [
     "PARENTAL",

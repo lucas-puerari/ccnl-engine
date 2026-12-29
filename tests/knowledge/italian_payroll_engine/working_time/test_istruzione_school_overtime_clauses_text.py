@@ -11,9 +11,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 _DAY = date(2026, 3, 10)

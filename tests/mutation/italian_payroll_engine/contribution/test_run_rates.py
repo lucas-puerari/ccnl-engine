@@ -12,14 +12,14 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
-from ccnl_engine.contribution import services
-from ccnl_engine.contribution.results import ContributionBreakdown
-from ccnl_engine.contribution.special_fund.services import FundContributions
+from italian_payroll_engine.contribution import services
+from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.contribution.special_fund.services import FundContributions
 
 if TYPE_CHECKING:
     import pytest
 
-    from ccnl_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.amount.types import _AmountsInput
 
 _BREAKDOWN = ContributionBreakdown(Decimal(0), Decimal(0), ())
 _CONTRACT = object()

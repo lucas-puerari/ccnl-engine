@@ -8,7 +8,9 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.absence.test_wood_stone_unpaid_text import _run
+from tests.knowledge.italian_payroll_engine.absence.test_wood_stone_unpaid_text import (
+    _run,
+)
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 

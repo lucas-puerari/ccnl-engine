@@ -41,18 +41,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, ShiftWorkEvent
-from ccnl_engine.inputs import IndividualElement, TerminationCause
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from tests.knowledge.ccnl_engine.federmeccanica_cases import OPERAIO, run
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.events import NoticeIndemnityEvent, ShiftWorkEvent
+from italian_payroll_engine.inputs import IndividualElement, TerminationCause
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import OPERAIO, run
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

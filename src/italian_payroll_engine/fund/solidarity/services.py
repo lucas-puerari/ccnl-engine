@@ -15,17 +15,17 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.employment.inputs import Apprentice, Permanent
-    from ccnl_engine.fund.solidarity.models import SolidarityFund
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+    from italian_payroll_engine.fund.solidarity.models import SolidarityFund
 
 __all__ = [
     "EMPLOYEE_COMPONENT",
@@ -108,7 +108,7 @@ def with_solidarity_fund(
         their totals, and the employee rate; ``breakdown`` and zero when
         the CCNL has no fund on top of the sector rates or the contract is a
         fixed term (a fund in place of the FIS sits in the sector rates,
-        :func:`~ccnl_engine.fund.solidarity.models.with_solidarity_tiers`).
+        :func:`~italian_payroll_engine.fund.solidarity.models.with_solidarity_tiers`).
     """
     breakdown = _with_fixed(breakdown, inp.solidarity_fixed)
     rates = owed_rates(

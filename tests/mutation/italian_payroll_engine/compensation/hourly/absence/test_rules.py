@@ -18,19 +18,19 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.hourly.absence.models import (
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hourly.absence.models import (
     AbsenceBand,
     AbsencePercentage,
 )
-from ccnl_engine.compensation.hourly.absence.rules import (
+from italian_payroll_engine.compensation.hourly.absence.rules import (
     AbsenceTerms,
     absence_amounts,
     span_days,
 )
-from ccnl_engine.compensation.hourly.models import HourlyPercentage
+from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
 
 _MONDAY = date(2026, 3, 9)
 

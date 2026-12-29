@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.severance.models import TfrCompensation
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.severance.models import TfrCompensation
 
 _COMPENSATION = TfrCompensation(
     guarantee_fund_rate=Decimal("0.0020"),

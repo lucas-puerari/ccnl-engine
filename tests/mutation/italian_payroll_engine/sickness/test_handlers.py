@@ -23,46 +23,49 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import DataIntegrityError, InvalidInputError
-from ccnl_engine.event.facade import SickLeaveEvent
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import DataIntegrityError, InvalidInputError
+from italian_payroll_engine.event.facade import SickLeaveEvent
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sickness.issue.handlers import (
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.issue.handlers import (
     CUMULATION_LIMITATION,
     episode_limitations,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from tests.integration.ccnl_engine.sickness.builders import (
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from tests.integration.italian_payroll_engine.sickness.builders import (
     sickness_episode,
 )
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     contribution_base,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
 
 _FEB_TO_MAR = sickness_episode("2026-02-20", date(2026, 2, 20), date(2026, 3, 13))
 _MARCH = sickness_episode("2026-03-09", date(2026, 3, 9), date(2026, 3, 13))

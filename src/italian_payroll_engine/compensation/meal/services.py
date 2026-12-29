@@ -5,19 +5,19 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.inputs import WelfareEvent
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.inputs import WelfareEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def meal_benefit(ctx: RunContext) -> tuple[WelfareEvent, ...]:

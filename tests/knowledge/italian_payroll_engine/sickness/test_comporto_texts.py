@@ -44,10 +44,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 
 def _sickness(ccnl_id: str) -> SicknessRules:

@@ -3,10 +3,10 @@
 from dataclasses import replace
 from decimal import Decimal
 
-from ccnl_engine.sickness.comporto.models import ComportoWindow
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 def serious_window(

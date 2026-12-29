@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,11 +21,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import FringeEvent, WelfareEvent
-from ccnl_engine.inputs import FamilyComposition, PeriodState, Permanent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FringeBenefitItem
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import FringeEvent, WelfareEvent
+from italian_payroll_engine.inputs import FamilyComposition, PeriodState, Permanent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FringeBenefitItem
 
 _ENGINE = PayrollEngine.bundled()
 

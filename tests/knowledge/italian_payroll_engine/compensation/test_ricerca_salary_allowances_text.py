@@ -13,11 +13,17 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -25,8 +31,11 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 

@@ -6,9 +6,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.validators import require_bool, require_decimal, require_instance
-from ccnl_engine.variable_pay.inputs import check_amount
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.validators import (
+    require_bool,
+    require_decimal,
+    require_instance,
+)
+from italian_payroll_engine.variable_pay.inputs import check_amount
 
 if TYPE_CHECKING:
     from datetime import date

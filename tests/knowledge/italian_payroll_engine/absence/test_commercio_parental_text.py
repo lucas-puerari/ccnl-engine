@@ -16,20 +16,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _HIRED = date(2005, 1, 1)
 _APRIL = ParentalLeaveEvent(

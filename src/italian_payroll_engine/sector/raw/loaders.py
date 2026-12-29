@@ -6,36 +6,38 @@ import json
 from functools import cache
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.bundle.loaders import read_resource, resources
-from ccnl_engine.bundle.validators import (
+from italian_payroll_engine.bundle.loaders import read_resource, resources
+from italian_payroll_engine.bundle.validators import (
     as_ruleset,
     try_ruleset,
     verify_provenance_labels,
     verify_ruleset_hash,
 )
-from ccnl_engine.errors import UnsupportedTaxYearError
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.errors import UnsupportedTaxYearError
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import TaxSector
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.agreement.facade import TaxSector
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
 
 
 def _as_ruleset(raw: dict[str, Any]) -> RulesetIdentity | None:
-    """Delegate to :func:`~ccnl_engine.bundle.validators.as_ruleset`.
+    """Delegate to :func:`~italian_payroll_engine.bundle.validators.as_ruleset`.
 
     Returns:
-        The parsed :class:`~ccnl_engine.provenance.ruleset.models.RulesetIdentity`,
+        The parsed
+        :class:`~italian_payroll_engine.provenance.ruleset.models.RulesetIdentity`,
         or ``None`` when the dict carries no ``ruleset`` block.
     """
     return as_ruleset(raw)
 
 
 def _try_ruleset(raw: dict[str, Any]) -> RulesetIdentity | None:
-    """Delegate to :func:`~ccnl_engine.bundle.validators.try_ruleset`.
+    """Delegate to :func:`~italian_payroll_engine.bundle.validators.try_ruleset`.
 
     Returns:
-        The parsed :class:`~ccnl_engine.provenance.ruleset.models.RulesetIdentity`,
+        The parsed
+        :class:`~italian_payroll_engine.provenance.ruleset.models.RulesetIdentity`,
         or ``None`` when absent or invalid.
     """
     return try_ruleset(raw)
@@ -127,7 +129,7 @@ def read_tax_rules_raw(year: int, sector: TaxSector) -> dict[str, Any]:
         sector: INPS sector classification.
 
     A year missing from the bundle raises
-    :class:`~ccnl_engine.errors.UnsupportedTaxYearError`.
+    :class:`~italian_payroll_engine.errors.UnsupportedTaxYearError`.
 
     Returns:
         The ``knowledge/sector/<year>/<sector>.json`` payload.

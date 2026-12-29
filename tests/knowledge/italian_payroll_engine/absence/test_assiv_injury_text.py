@@ -14,10 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

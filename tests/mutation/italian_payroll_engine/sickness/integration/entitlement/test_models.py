@@ -7,7 +7,9 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
+from italian_payroll_engine.sickness.integration.entitlement.models import (
+    SicknessEntitlement,
+)
 
 _THREE = SicknessEntitlement(service_months=3)
 

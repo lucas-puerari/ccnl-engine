@@ -21,8 +21,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
@@ -30,7 +30,7 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO = "commercio-confcommercio"

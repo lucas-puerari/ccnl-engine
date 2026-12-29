@@ -13,25 +13,25 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.absence.insured.injury_models import (
     InjuryExtraMonthBand,
     InjuryRules,
 )
-from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _DAYS = (date(2026, 3, 9), date(2026, 3, 10))

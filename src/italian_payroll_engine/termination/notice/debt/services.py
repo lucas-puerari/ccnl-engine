@@ -1,12 +1,12 @@
 """The withholding of the indemnity a worker owes for leaving early.
 
 It is the notice not worked, or the pay left to the term of a fixed-term
-contract (:mod:`~ccnl_engine.termination.notice.fixed_term.debt.rules`).
+contract (:mod:`~italian_payroll_engine.termination.notice.fixed_term.debt.rules`).
 
 The run withholds it after every other line, the personal withholdings
 included, from the net pay they leave, the TFR settled in the run
 included: the employer sets off its own credit on the final pay
-(:mod:`~ccnl_engine.termination.notice.debt.rules`).  What the net does not
+(:mod:`~italian_payroll_engine.termination.notice.debt.rules`).  What the net does not
 cover is reported, never carried: the employment has ended.
 """
 
@@ -15,25 +15,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import EmployeeWithholdingItem
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.termination.notice.debt.rules import WITHHELD
-from ccnl_engine.termination.notice.selection import NOTICE
-from ccnl_engine.withholding.cap.services import run_net
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import EmployeeWithholdingItem
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.termination.notice.debt.rules import WITHHELD
+from italian_payroll_engine.termination.notice.selection import NOTICE
+from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["WorkerDebtPostings", "owed_by_worker", "withhold_worker_debt"]
 

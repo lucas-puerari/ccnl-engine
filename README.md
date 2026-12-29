@@ -1,4 +1,4 @@
-# ccnl-engine
+# italian-payroll-engine
 
 Italian payroll from versioned CCNL and tax rules: gross, net and employer
 cost, each amount traced to the clause or law it comes from.
@@ -6,7 +6,7 @@ cost, each amount traced to the clause or law it comes from.
 > **Alpha.** The API may change between minor versions. Check amounts
 > against official sources or a payroll professional.
 
-There are two ways to use it, in the [demo](https://lucas-puerari.github.io/ccnl-engine/demo/), which is in Italian, and in Python:
+There are two ways to use it, in the [demo](https://lucas-puerari.github.io/italian-payroll-engine/demo/), which is in Italian, and in Python:
 
 - **[Check a payslip](#check-a-payslip):** compare the totals printed on a
   payslip with those the engine calculates for the same month.
@@ -14,7 +14,7 @@ There are two ways to use it, in the [demo](https://lucas-puerari.github.io/ccnl
   to every payslip of the year, with gross, net and employer cost.
 
 ```bash
-pip install ccnl-engine
+pip install italian-payroll-engine
 ```
 
 Python 3.12 or later.
@@ -22,13 +22,13 @@ Python 3.12 or later.
 ## Check a payslip
 
 State the month, the CCNL, the level and the totals of the payslip.
-[Try it in the demo](https://lucas-puerari.github.io/ccnl-engine/demo/payslip.html), which reads them from the PDF.
+[Try it in the demo](https://lucas-puerari.github.io/italian-payroll-engine/demo/payslip.html), which reads them from the PDF.
 
 ```python
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -36,8 +36,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.results import compare_totals
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.results import compare_totals
 
 result = PayrollEngine.bundled().calculate_period(
     PeriodInput(
@@ -60,24 +60,24 @@ A difference is not yet an error of the payslip: `result.blockers` lists the
 facts the engine does not know, such as the municipality and the months before.
 
 If the amount of a contract looks wrong,
-[report it](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml):
+[report it](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml):
 a few short fields, no payslip and no personal data.
 
 ## Simulate a year of pay
 
 State the CCNL, the level and the type of contract.
-[Try it in the demo](https://lucas-puerari.github.io/ccnl-engine/demo/simulator.html).
+[Try it in the demo](https://lucas-puerari.github.io/italian-payroll-engine/demo/simulator.html).
 
 ```python
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
 )
-from ccnl_engine.catalog import search_ccnls
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.catalog import search_ccnls
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()  # mode="simulation", the default
 
@@ -101,17 +101,17 @@ for blocker in year.blockers[:3]:
 ```
 
 A year is not payable until the facts it lists in `blockers` are stated:
-[reading a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/).
+[reading a result](https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/reading-a-result/).
 
 CI runs both examples against the built wheel.
 
-Contributions: [quality and review](https://lucas-puerari.github.io/ccnl-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/ccnl-engine/releases).
+Contributions: [quality and review](https://lucas-puerari.github.io/italian-payroll-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/italian-payroll-engine/releases).
 
 ## Limits
 
 - Not legal or tax advice, a payroll provider or a filing service.
 - Few totals are compared with an independent payroll yet: see
-  [what is verified](https://lucas-puerari.github.io/ccnl-engine/docs/trust/what-is-verified/)
-  and the [validation matrix](https://lucas-puerari.github.io/ccnl-engine/docs/trust/validation-matrix/).
+  [what is verified](https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/what-is-verified/)
+  and the [validation matrix](https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/validation-matrix/).
 
-[Documentation](https://lucas-puerari.github.io/ccnl-engine/docs/) · [Demo](https://lucas-puerari.github.io/ccnl-engine/demo/) · [Contracts](https://lucas-puerari.github.io/ccnl-engine/docs/contracts/) · [MIT license](LICENSE)
+[Documentation](https://lucas-puerari.github.io/italian-payroll-engine/docs/) · [Demo](https://lucas-puerari.github.io/italian-payroll-engine/demo/) · [Contracts](https://lucas-puerari.github.io/italian-payroll-engine/docs/contracts/) · [MIT license](LICENSE)

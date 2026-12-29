@@ -1,7 +1,7 @@
-"""Only public engine errors escape the :class:`~ccnl_engine.PayrollEngine`.
+"""Only public engine errors escape the :class:`~italian_payroll_engine.PayrollEngine`.
 
 Whatever a caller passes, a facade method returns a result or raises a
-:class:`~ccnl_engine.CcnlEngineError` exported at the root, whose ``code``
+:class:`~italian_payroll_engine.PayrollEngineError` exported at the root, whose ``code``
 is one of the public codes.  A technical exception (``AttributeError``,
 ``TypeError``, ``KeyError``, a bare ``ValueError``, a ``decimal`` signal or
 an internal series lookup error) never does.
@@ -17,9 +17,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import ccnl_engine
-from ccnl_engine import (
-    CcnlEngineError,
+import italian_payroll_engine
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -28,11 +27,12 @@ from ccnl_engine import (
     InvalidInputError,
     MissingRuleError,
     PayrollEngine,
+    PayrollEngineError,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     ArrearsEvent,
     BilateralFundEvent,
@@ -47,7 +47,7 @@ from ccnl_engine.events import (
     TerminationTFREvent,
     WelfareEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     Dependent,
     DependentRelationship,
@@ -59,7 +59,9 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import SeniorityGapRepository
+from tests.knowledge.italian_payroll_engine.seniority.builders import (
+    SeniorityGapRepository,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -84,7 +86,7 @@ _PUBLIC_CODES = {
 }
 
 
-def _public_outcome(call: Callable[[], object]) -> CcnlEngineError | None:
+def _public_outcome(call: Callable[[], object]) -> PayrollEngineError | None:
     """Run ``call``; return the public error it raised, if any.
 
     Any exception that is not an engine error propagates and fails the
@@ -93,13 +95,13 @@ def _public_outcome(call: Callable[[], object]) -> CcnlEngineError | None:
     Returns:
         ``None`` for a result, the engine error otherwise.
     """
-    error: CcnlEngineError | None = None
+    error: PayrollEngineError | None = None
     try:
         call()
-    except CcnlEngineError as raised:
+    except PayrollEngineError as raised:
         error = raised
     if error is not None:
-        assert type(error).__name__ in ccnl_engine.__all__
+        assert type(error).__name__ in italian_payroll_engine.__all__
         assert error.code in _PUBLIC_CODES
     return error
 

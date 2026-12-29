@@ -4,7 +4,7 @@ The limitations a CCNL file declares travel with its notes; this loader
 reads the others, those of code paths several CCNLs share, from
 ``knowledge/limitation/engine.json``.  A malformed file or entry, or
 an id declared twice, raises
-:class:`~ccnl_engine.errors.DataIntegrityError`.
+:class:`~italian_payroll_engine.errors.DataIntegrityError`.
 """
 
 from __future__ import annotations
@@ -14,9 +14,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.limitation.models import ModelLimitation
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.limitation.models import ModelLimitation
 
 __all__ = ["load_engine_limitations", "parse_engine_limitations"]
 

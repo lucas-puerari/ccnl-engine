@@ -15,8 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.validators import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.validators import (
     reject,
     require_decimal,
     require_int,
@@ -101,7 +101,7 @@ class RecoveryPlan:
         """Validate field constraints on construction.
 
         A field that violates its invariant raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         require_str(self.kind, "RecoveryPlan.kind", feature=_FEATURE, non_blank=True)
         for name in ("original_amount", "installment_amount"):

@@ -2,19 +2,19 @@
 
 from datetime import date
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.entry.service import Absences, past_service
-from ccnl_engine.compensation.entry.step.rules import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.compensation.entry.service import Absences, past_service
+from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
     months_later,
     months_on_level,
     steps_on_months,
 )
-from ccnl_engine.compensation.models import Level
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.compensation.models import Level
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
 )

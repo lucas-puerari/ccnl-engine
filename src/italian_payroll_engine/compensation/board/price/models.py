@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
 
 __all__ = ["BoardPrices"]
 

@@ -9,18 +9,18 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.waiting.rules import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.waiting.rules import (
     on_injury_base,
     waiting_days_off,
     waiting_pay,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _INJURED = date(2026, 3, 9)
 _SPAN = date(2026, 3, 10), date(2026, 3, 12)

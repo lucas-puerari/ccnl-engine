@@ -19,7 +19,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,15 +29,15 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 
 pytestmark = pytest.mark.census("laterizi-industria-f021")
 

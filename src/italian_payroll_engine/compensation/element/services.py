@@ -6,43 +6,45 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
-from ccnl_engine.apprenticeship.completion import completed_contract
-from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.compensation.element.seniority_helpers import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.apprenticeship.cohort.rules import dual_cohort
+from italian_payroll_engine.apprenticeship.completion import completed_contract
+from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.compensation.element.seniority_helpers import (
     _cohort_rules,
     _reprices_on_promotion,
     _seniority_count,
 )
-from ccnl_engine.compensation.element.supplement.rules import apprentice_supplements
-from ccnl_engine.compensation.element.types import ApprenticeshipScaling
-from ccnl_engine.compensation.entry.rules import entry_level
-from ccnl_engine.compensation.entry.transition import (
+from italian_payroll_engine.compensation.element.supplement.rules import (
+    apprentice_supplements,
+)
+from italian_payroll_engine.compensation.element.types import ApprenticeshipScaling
+from italian_payroll_engine.compensation.entry.rules import entry_level
+from italian_payroll_engine.compensation.entry.transition import (
     require_preserved_seniority,
     transitioned_level,
 )
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.cadence.rules import months_before_change
-from ccnl_engine.seniority.repricing.rules import (
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.cadence.rules import months_before_change
+from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
     maxed_bonus,
     promoted_seniority,
 )
-from ccnl_engine.seniority.rules import term_excluded
+from italian_payroll_engine.seniority.rules import term_excluded
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 _DUAL = frozenset({
     ApprenticeshipProgramme.FIRST_LEVEL,
@@ -125,7 +127,8 @@ def _resolve_chain(
     retains old steps until the next one (:func:`promoted_seniority`).
 
     Returns:
-        :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
+        :class:`~italian_payroll_engine.compensation.element.types.MonthlyPayChain` with
+        each
         component rounded, and optional apprenticeship scaling.
 
     """

@@ -34,7 +34,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
@@ -45,12 +45,17 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     SicknessEpisode,
 )
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+    Permanent,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("turismo-federalberghi")
 

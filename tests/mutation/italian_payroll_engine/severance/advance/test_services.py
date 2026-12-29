@@ -15,14 +15,17 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent, TfrAdvanceEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     TfrAdvancePaid,
@@ -30,31 +33,34 @@ from ccnl_engine.inputs import (
     TfrQuotaYtd,
     WeeklyHours,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from ccnl_engine.run.models import PayrollRun, PayrollRunId, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.severance.advance.services import ADVANCE_PAID, pay_tfr
-from ccnl_engine.severance.revaluation.rules import YEAR_END, revalue
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.mutation.ccnl_engine.severance.revaluation.test_services import (
+from italian_payroll_engine.run.models import PayrollRun, PayrollRunId, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.severance.advance.services import ADVANCE_PAID, pay_tfr
+from italian_payroll_engine.severance.revaluation.rules import YEAR_END, revalue
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.mutation.italian_payroll_engine.severance.revaluation.test_services import (
     _with_december,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "lavoro-domestico-convivente"
 _OPEN = EmploymentPeriod(date(2025, 1, 1))

@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.day.rules import _Day
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.rules import _Day
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["denied_day", "recognised_share", "unrecognised"]
 

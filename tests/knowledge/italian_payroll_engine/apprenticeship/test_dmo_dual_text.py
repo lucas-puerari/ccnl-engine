@@ -21,13 +21,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
 

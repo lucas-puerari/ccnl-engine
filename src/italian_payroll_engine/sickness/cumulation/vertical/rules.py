@@ -5,14 +5,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.full_time.rules import is_vertical
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.vertical.models import VerticalWeek
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from italian_payroll_engine.sickness.cumulation.vertical.models import VerticalWeek
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
 
 __all__ = ["counts_agreed_days", "with_vertical_limits"]
 

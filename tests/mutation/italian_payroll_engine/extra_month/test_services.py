@@ -8,35 +8,35 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.irpef.computation.services import compute_tax
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.irpef.computation.services import compute_tax
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     calendar_schedule,
 )
-from tests.unit.ccnl_engine.builders import (
+from tests.unit.italian_payroll_engine.builders import (
     WORK_DEDUCTION_2026,
     make_year_rules,
     year_plan,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _COMMERCIO = "commercio-confcommercio"
 _METALMECCANICO = "metalmeccanico-federmeccanica"

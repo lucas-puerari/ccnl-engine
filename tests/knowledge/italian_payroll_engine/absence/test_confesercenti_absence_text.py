@@ -30,18 +30,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, PeriodFacts
-from ccnl_engine.events import AbsenceEvent, WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, Employment, PeriodFacts
+from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 _CCNL = "terziario-confesercenti"
 _HIRED = date(2020, 1, 1)

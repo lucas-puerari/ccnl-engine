@@ -13,9 +13,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.severance.loaders import load_tfr_settlement_rules
-from ccnl_engine.severance.services import settlement_rules
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
+from italian_payroll_engine.severance.services import settlement_rules
 
 _RULES = load_tfr_settlement_rules(2026)
 

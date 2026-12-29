@@ -12,9 +12,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import StandbyEvent, StandbyKind
-from tests.mutation.ccnl_engine.working_time.standby.test_handlers import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import StandbyEvent, StandbyKind
+from tests.mutation.italian_payroll_engine.working_time.standby.test_handlers import (
     _run,
     _standby,
 )

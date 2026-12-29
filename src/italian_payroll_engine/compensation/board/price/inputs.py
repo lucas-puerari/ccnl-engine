@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     reject,
     require_bool,
     require_date,
@@ -41,9 +41,9 @@ class BoardTakenEvent:
     """Meals, breakfasts and overnight stays a worker took and pays for.
 
     The engine withholds their CCNL price from the net pay of the run
-    (:mod:`~ccnl_engine.compensation.board.price.services`).  A live-in
+    (:mod:`~italian_payroll_engine.compensation.board.price.services`).  A live-in
     worker's board of the month (``live_in``) is valued by the CCNL
-    (:mod:`~ccnl_engine.compensation.board.live_in.rules`): withheld from
+    (:mod:`~italian_payroll_engine.compensation.board.live_in.rules`): withheld from
     the net pay when the worker pays it, else in the TFR base as a benefit
     in kind.  One event states either the counts or ``live_in``.
 

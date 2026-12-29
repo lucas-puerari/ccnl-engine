@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 1069 (Impiegati edili artigianato - Cedaiier), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-26",
-    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered in the program: the four elements are rows of its table of 1 January 2026 (minimo 1533.88, contingenza 520.12, EDR 10.33, premio di produzione 261.86), and the INPS row is its own for the clerks of the building firms of the artigianato (9.19% and 26.41%). The premio was stated to the engine from that table, so it is no evidence of its amount.",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from italian-payroll-engine. No amount of pay and no rate was entered in the program: the four elements are rows of its table of 1 January 2026 (minimo 1533.88, contingenza 520.12, EDR 10.33, premio di produzione 261.86), and the INPS row is its own for the clerks of the building firms of the artigianato (9.19% and 26.41%). The premio was stated to the engine from that table, so it is no evidence of its amount.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

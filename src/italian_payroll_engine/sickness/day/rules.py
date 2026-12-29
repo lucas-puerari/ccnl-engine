@@ -5,10 +5,11 @@ index decides, for that day:
 
 - the *carenza*: the first ``carenza_days``, at the CCNL ``carenza`` rate;
 - the INPS band and rate, while INPS covers the worker and the sick days of
-  the calendar year are within its maximum (:mod:`~ccnl_engine.sickness.day.annual`);
+  the calendar year are within its maximum
+  (:mod:`~italian_payroll_engine.sickness.day.annual`);
 - the CCNL treatment: the integration rate of the day and whether it is
   past the comporto, from the index or from the sickness of several
-  episodes (:mod:`~ccnl_engine.sickness.day.models`);
+  episodes (:mod:`~italian_payroll_engine.sickness.day.models`);
 - for a fixed-term contract (D.L. 463/1983 art. 5), whether the day is
   within the days of work of the 12 months before the episode (c. 1) or
   within 30 a year when they were 30 or fewer (c. 3), INPS paying directly
@@ -18,7 +19,7 @@ index decides, for that day:
 The worker receives the higher of the CCNL target and the INPS indemnity, the
 employer what INPS does not; days of the same treatment form a
 :class:`SickDaySegment`, payable by the CCNL divisor
-(:mod:`~ccnl_engine.sickness.day.unit.rules`).
+(:mod:`~italian_payroll_engine.sickness.day.unit.rules`).
 """
 
 from __future__ import annotations
@@ -29,28 +30,32 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.agricultural import rules as agricultural
-from ccnl_engine.sickness.day.annual import InpsDays, JobState, daily_share
-from ccnl_engine.sickness.day.condition import day_conditions
-from ccnl_engine.sickness.day.fixed_term.rules import (
+from italian_payroll_engine.sickness.agricultural import rules as agricultural
+from italian_payroll_engine.sickness.day.annual import InpsDays, JobState, daily_share
+from italian_payroll_engine.sickness.day.condition import day_conditions
+from italian_payroll_engine.sickness.day.fixed_term.rules import (
     FixedTermLimit,
     fixed_term_limit,
     paid_by_inps,
 )
-from ccnl_engine.sickness.day.previous import used_before
-from ccnl_engine.sickness.day.recognition import denied_day, recognised_share
-from ccnl_engine.sickness.day.worker import part_lost, rate_below_inps, worker_rate
-from ccnl_engine.sickness.history import unbroken_since
-from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
-from ccnl_engine.sickness.hospital.rules import paid_share
-from ccnl_engine.sickness.owed.rules import owed_treatment
+from italian_payroll_engine.sickness.day.previous import used_before
+from italian_payroll_engine.sickness.day.recognition import denied_day, recognised_share
+from italian_payroll_engine.sickness.day.worker import (
+    part_lost,
+    rate_below_inps,
+    worker_rate,
+)
+from italian_payroll_engine.sickness.history import unbroken_since
+from italian_payroll_engine.sickness.holiday.rules import gross_holiday_boundary
+from italian_payroll_engine.sickness.hospital.rules import paid_share
+from italian_payroll_engine.sickness.owed.rules import owed_treatment
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 __all__ = [
     "SickDayKind",

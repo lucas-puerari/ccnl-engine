@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.fund.models import FundContributionBase
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import contribute, resolve_terms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.fund.models import FundContributionBase
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import contribute, resolve_terms
 
 
 @pytest.mark.parametrize(

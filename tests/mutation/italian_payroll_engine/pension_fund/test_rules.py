@@ -14,12 +14,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import (
     PensionFundTerms,
     contractual_only,
     contribute,
@@ -28,7 +28,7 @@ from ccnl_engine.pension_fund.rules import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _RULES = ComplementaryPensionRules(
     deduction_cap=Decimal("5300.00"), solidarity_rate=Decimal("0.10")

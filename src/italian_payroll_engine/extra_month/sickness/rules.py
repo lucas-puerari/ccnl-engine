@@ -2,7 +2,8 @@
 
 A CCNL may accrue them "nei limiti del periodo di conservazione del posto"
 (lavoro domestico art. 39 c. 3, ``SicknessCumulation.extra_months_within_comporto``):
-the days past the comporto (:mod:`~ccnl_engine.sickness.cumulation.past.rules`) accrue
+the days past the comporto
+(:mod:`~italian_payroll_engine.sickness.cumulation.past.rules`) accrue
 nothing, nor do the days a certified disability adds to it.
 """
 
@@ -10,16 +11,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.past.rules import days_past_comporto
+from italian_payroll_engine.sickness.cumulation.past.rules import days_past_comporto
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["late_sickness_days"]
 

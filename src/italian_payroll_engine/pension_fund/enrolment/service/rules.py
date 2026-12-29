@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.models import EmployerFund
+    from italian_payroll_engine.fund.models import EmployerFund
 
 __all__ = ["first_due_month", "month_number"]
 

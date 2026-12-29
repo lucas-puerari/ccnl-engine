@@ -8,7 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.patron import PatronDay
+    from italian_payroll_engine.leave.accrual.patron import PatronDay
 
 __all__ = ["AccrualFacts", "MonthService"]
 

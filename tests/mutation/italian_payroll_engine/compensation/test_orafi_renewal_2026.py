@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _ORAFI = load_ccnl("orafi-argentieri-industria-federorafi")
 

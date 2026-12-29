@@ -6,16 +6,16 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.fund.models import EnrolmentFeeTiming
-from ccnl_engine.pension_fund.enrolment.service.rules import (
+from italian_payroll_engine.fund.models import EnrolmentFeeTiming
+from italian_payroll_engine.pension_fund.enrolment.service.rules import (
     month_number,
 )
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.models import EmployerFund
-    from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+    from italian_payroll_engine.fund.models import EmployerFund
+    from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 __all__ = ["NO_FEE", "EnrolmentFeeDue", "enrolment_fee_due"]
 
@@ -56,7 +56,7 @@ def enrolment_fee_due(
     """Return the fee of the enrolment the run of ``competence`` charges.
 
     The fee falls in the month the fund sets from the day of joining
-    (:class:`~ccnl_engine.fund.models.EnrolmentFeeTiming`); a member who
+    (:class:`~italian_payroll_engine.fund.models.EnrolmentFeeTiming`); a member who
     joined before the hiring, with an earlier employer, owes none.  A fund
     with a minimum service charges it no earlier than the contributions.  Without
     the day of joining, the run that would carry the fee of a worker who

@@ -6,18 +6,18 @@ from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.balance.rules import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.balance.rules import (
     reconciled_scale,
     window_matured,
     with_weighted_balance,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
 
 _MAY = tuple(date(2026, 5, 1) + timedelta(days=i) for i in range(31))
 

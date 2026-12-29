@@ -18,18 +18,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     PayrollEngine,
 )
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearPlan, PeriodResult
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine import CompetenceYearPlan, PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _ENGINE = PayrollEngine.bundled()
 _FULL = WeeklyHours(Decimal(40))

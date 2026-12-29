@@ -9,15 +9,18 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.limitation.models import (
+from italian_payroll_engine.limitation.models import (
     LimitationStatus,
     ModelLimitation,
     MonetaryImpact,
     NoteLimitation,
 )
-from ccnl_engine.limitation.scope.models import LimitationFacts, LimitationScope
-from ccnl_engine.limitation.search.models import SearchedDocument
-from ccnl_engine.limitation.types import ResultTotal
+from italian_payroll_engine.limitation.scope.models import (
+    LimitationFacts,
+    LimitationScope,
+)
+from italian_payroll_engine.limitation.search.models import SearchedDocument
+from italian_payroll_engine.limitation.types import ResultTotal
 
 _FACTS = LimitationFacts(
     ccnl_id="ccnl-a",

@@ -7,17 +7,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.payment_day.models import AccrualYear
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.schedule.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.payment_day.models import AccrualYear
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.rules import (
     check_accrual_month,
     extra_payment_date,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _FEDERMECCANICA = load_ccnl("metalmeccanico-federmeccanica")

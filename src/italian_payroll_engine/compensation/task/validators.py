@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.task.rules import defaulted_tasks, tasks_of
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.compensation.task.rules import defaulted_tasks, tasks_of
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["task_issues"]
 

@@ -2,12 +2,12 @@
 
 Everything here except :attr:`TaxCashState.obligations` belongs to a single
 tax year and restarts from zero when the next tax year opens
-(:func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year`).
+(:func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`).
 A tax year counts the payments made in it, whatever their competence:
 December 2026 paid on 13 January 2027 is a payment of 2027 (TUIR art. 51
 c. 1), so a tax year can hold more than fourteen payments and no maximum
 is set on them.  The competence months closed are counted by
-:class:`~ccnl_engine.balance.competence.models.EmploymentAccrualState`.
+:class:`~italian_payroll_engine.balance.competence.models.EmploymentAccrualState`.
 """
 
 from __future__ import annotations
@@ -15,31 +15,31 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.balance.cash.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
     EarningsYtd,
     FringeYtd,
     RegimeCapAccount,
     TaxYtd,
     WithholdingShortfall,
 )
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.employment.spell.models import EmploymentSpell, spells_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.tax_credit.account.models import (
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.employment.spell.models import EmploymentSpell, spells_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.tax_credit.account.models import (
     SommaEsenteAccount,
     TrattamentoAccount,
     UlterioreDetrazioneAccount,
 )
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     FieldSpec,
     require_instances,
     require_int,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = ["TaxCashState"]
 
@@ -92,7 +92,7 @@ class TaxCashState:
         employment_spells: Days in :attr:`tax_year` of each employment the
             payments paid, in order of first day: the art. 13 TUIR
             deduction counts their union
-            (:mod:`~ccnl_engine.employment.spell.models`).
+            (:mod:`~italian_payroll_engine.employment.spell.models`).
 
     Raises:
         InvalidInputError: When a field is not of its type, a payment

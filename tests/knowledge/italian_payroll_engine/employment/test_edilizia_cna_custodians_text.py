@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import pytest
 
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

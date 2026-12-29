@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.registry.models import CapabilityCatalog
+    from italian_payroll_engine.capability.registry.models import CapabilityCatalog
 
 __all__ = ["UnresolvedRequirement", "unresolved_requirements"]
 

@@ -9,10 +9,13 @@ from typing import Any, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.share import served
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 
 _ELEMENT = load_ccnl("metalmeccanica-cooperative").parameters.equalisation_elements[0]
 _OLD = date(2020, 1, 1)

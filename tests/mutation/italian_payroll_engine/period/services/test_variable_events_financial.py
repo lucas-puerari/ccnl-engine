@@ -10,32 +10,32 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     TerminationTFREvent,
 )
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.surtax.builders import (
+from tests.integration.italian_payroll_engine.surtax.builders import (
     opening_with_2025_surtax,
 )
 

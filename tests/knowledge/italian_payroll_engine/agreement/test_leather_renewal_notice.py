@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 @pytest.mark.parametrize(("month", "noticed"), [(11, False), (12, True)])

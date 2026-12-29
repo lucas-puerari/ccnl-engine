@@ -14,18 +14,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

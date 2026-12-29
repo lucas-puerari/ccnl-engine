@@ -5,7 +5,7 @@ employers of the zones "particolarmente svantaggiate (ex montani)" are cut
 by 75%, those of the "svantaggiate" by 68%; the cut does not apply to the
 0.30% of art. 25 c. 4 L. 845/1978.  Which zone the land lies in is known to
 the employer only:
-:attr:`~ccnl_engine.employer.inputs.EmployerProfile.agricultural_zone`
+:attr:`~italian_payroll_engine.employer.inputs.EmployerProfile.agricultural_zone`
 states it.
 """
 
@@ -17,11 +17,11 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate, PercentageRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate, PercentageRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 __all__ = ["AgriculturalZone", "ZoneReduction", "with_zone_reduction"]
 

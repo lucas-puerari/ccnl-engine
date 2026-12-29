@@ -13,12 +13,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.dual.models import DualTrack
-    from ccnl_engine.employment.apprentice.inputs import Apprentice
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.dual.models import DualTrack
+    from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 
 __all__ = ["held"]
 

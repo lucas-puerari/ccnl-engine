@@ -12,9 +12,9 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import LeaveHours, NursingRestEvent
-from ccnl_engine.pay_item.facade import AbsenceDeduction, MaternityItem
-from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+from italian_payroll_engine.events import LeaveHours, NursingRestEvent
+from italian_payroll_engine.pay_item.facade import AbsenceDeduction, MaternityItem
+from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers import (
     NO_HOURLY_BASE,
     NoHourlyBase,
     _ivs_base,

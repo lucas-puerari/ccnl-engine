@@ -5,7 +5,7 @@ wheel the knowledge manifest and every resource it lists.  A listed resource
 missing on disk would fail the build; one not listed would be left out of the
 wheel and unreadable at runtime.
 
-Demo glue: demo/app.py imports ccnl_engine modules that run inside Pyodide.
+Demo glue: demo/app.py imports italian_payroll_engine modules that run inside Pyodide.
 An obsolete import path lets the wheel build succeed but crashes the browser at
 runtime with ModuleNotFoundError.  The site itself is checked in
 site/test_build.py.
@@ -26,7 +26,7 @@ _BUILD_HOOK = _PROJECT_ROOT / "scripts" / "distribution" / "build.py"
 _APP_PY = _PROJECT_ROOT / "demo" / "app.py"
 
 
-_KNOWLEDGE = _PROJECT_ROOT / "src" / "ccnl_engine" / "knowledge"
+_KNOWLEDGE = _PROJECT_ROOT / "src" / "italian_payroll_engine" / "knowledge"
 
 
 def _hook_functions() -> set[str]:
@@ -61,18 +61,21 @@ class TestBuildHookKnowledge:
 
 
 def _ccnl_imports_in(source: str) -> list[str]:
-    """Return ccnl_engine module names from top-level ``from X import Y`` nodes.
+    (
+        """Return italian_payroll_engine module names from top-level """
+        """``from X import Y`` nodes.
 
     Returns:
-        Unique module name strings that start with ``ccnl_engine``.
-    """
+        Unique module name strings that start with ``italian_payroll_engine``.
+        """
+    )
     tree = ast.parse(source)
     return [
         node.module
         for node in ast.walk(tree)
         if isinstance(node, ast.ImportFrom)
         and node.module
-        and node.module.startswith("ccnl_engine")
+        and node.module.startswith("italian_payroll_engine")
     ]
 
 
@@ -80,8 +83,11 @@ class TestDemoGlue:
     """Demo startup must not be broken by stale imports."""
 
     def test_app_py_imports_resolve(self) -> None:
-        """Every ccnl_engine import in demo/app.py must exist in the package."""
+        (
+            """Every italian_payroll_engine import in demo/app.py must exist """
+            "in the package."
+        )
         modules = _ccnl_imports_in(_APP_PY.read_text(encoding="utf-8"))
-        assert modules, "No ccnl_engine imports found in demo/app.py"
+        assert modules, "No italian_payroll_engine imports found in demo/app.py"
         for module in modules:
             importlib.import_module(module)

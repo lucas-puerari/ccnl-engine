@@ -11,12 +11,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.apprenticeship.rules import first_level_employer_rate
-from ccnl_engine.contribution.rate.models import ApprenticeRates
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.termination.naspi.rules import is_due
+from italian_payroll_engine.contribution.apprenticeship.rules import (
+    first_level_employer_rate,
+)
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.termination.naspi.rules import is_due
 
 _LARGE = ApprenticeRates(
     employee_rate=Decimal("0.0584"),

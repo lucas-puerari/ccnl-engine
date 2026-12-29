@@ -13,19 +13,23 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime
 from typing import TYPE_CHECKING
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.employment.category.models import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.employment.category.models import (
     WorkerCategory,
     parse_worker_category,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.promotion.rules import moved, trail_of, with_promotion
-from ccnl_engine.validators import reject, require_instances, require_str
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.promotion.rules import (
+    moved,
+    trail_of,
+    with_promotion,
+)
+from italian_payroll_engine.validators import reject, require_instances, require_str
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.seniority.promotion.rules import LevelTrail
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.seniority.promotion.rules import LevelTrail
 
 __all__ = ["EmploymentChange", "timeline"]
 
@@ -41,7 +45,7 @@ class EmploymentChange:
     change applies from :attr:`effective_on`: from the first day of a month
     the runs of that month and after price it; from another day the month is
     paid by stretches, each at its terms (see
-    :class:`~ccnl_engine.CompetenceYearPlan`).
+    :class:`~italian_payroll_engine.CompetenceYearPlan`).
 
     Attributes:
         effective_on: First day of the new terms.
@@ -93,7 +97,8 @@ class EmploymentChange:
         """Return ``employment`` with the terms this change states.
 
         A change of level records it on the seniority as its last
-        promotion (:class:`~ccnl_engine.seniority.inputs.SeniorityPromotion`),
+        promotion
+        (:class:`~italian_payroll_engine.seniority.inputs.SeniorityPromotion`),
         for a CCNL that reprices the earlier increments at the next one; the
         return to the level that promotion left takes it away.
 
@@ -135,13 +140,13 @@ def timeline(
         order.
 
     The changes are rejected with
-    :class:`~ccnl_engine.errors.InvalidInputError` when one is not an
+    :class:`~italian_payroll_engine.errors.InvalidInputError` when one is not an
     :class:`EmploymentChange`, the dates are not strictly increasing, a
     change falls outside ``year`` or outside the employment period (on its
     first day included), or a change on a day other than the first of a
     month changes neither the level nor the weekly hours.  A month with
     changes inside it is paid by stretches
-    (:func:`~ccnl_engine.employment.change.services.month_segments`).
+    (:func:`~italian_payroll_engine.employment.change.services.month_segments`).
     """
     item = items_of_type(EmploymentChange, feature=_FEATURE)
     validated = tuple_of(changes, path, item, feature=_FEATURE)

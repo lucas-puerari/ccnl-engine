@@ -19,21 +19,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.comporto.disability import DisabilityExtension
-from ccnl_engine.sickness.cumulation.pay_count import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.comporto.disability import DisabilityExtension
+from italian_payroll_engine.sickness.cumulation.pay_count import (
     PayCountRules,
     doubled_short_days,
     excluded_pay_days,
 )
-from ccnl_engine.sickness.cumulation.results import cumulation_report
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.results import cumulation_report
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _START = date(2026, 7, 1)
 _HALF = Decimal("0.5")

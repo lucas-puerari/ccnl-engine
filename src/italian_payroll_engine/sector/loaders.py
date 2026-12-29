@@ -5,30 +5,34 @@ from __future__ import annotations
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.headcount.rules import (
+from italian_payroll_engine.contribution.headcount.rules import (
     _resolve_apprentice,
     _resolve_inps,
 )
-from ccnl_engine.contribution.rate.models import ApprenticeRates, InpsRates
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.irpef.work_deduction.loaders import load_work_deduction_rules
-from ccnl_engine.sector.models import YearRules, YearRulesRaw
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.irpef.work_deduction.loaders import (
+    load_work_deduction_rules,
+)
+from italian_payroll_engine.sector.models import YearRules, YearRulesRaw
+from italian_payroll_engine.sector.raw.loaders import (
     _as_ruleset,
     read_inps_rules_raw,
     read_tax_rules_raw,
 )
-from ccnl_engine.severance.loaders import (
+from italian_payroll_engine.severance.loaders import (
     load_tfr_revaluation_rules,
     load_tfr_settlement_rules,
 )
-from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
+from italian_payroll_engine.tax_credit.somma_esente.loaders import (
+    load_somma_esente_rules,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import TaxSector
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.agreement.facade import TaxSector
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
 
 
 def load_year_rules(
@@ -48,7 +52,7 @@ def load_year_rules(
     the INPS contribution block (aliquote, apprentice, domestic) comes from
     ``knowledge/contribution/<year>/<sector>.json``.  Both are
     merged and validated
-    against :class:`~ccnl_engine.sector.models.YearRulesRaw` before
+    against :class:`~italian_payroll_engine.sector.models.YearRulesRaw` before
     resolving tiers.
 
     The rules are frozen and cached: every call for the same arguments

@@ -12,21 +12,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.absence.insured.public.parental.handlers import (
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.parental.handlers import (
     handle_public_parental,
     handle_public_parental_hours,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
     LeaveHours,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from tests.mutation.ccnl_engine.absence.insured.public.builders import (
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     BORN,
     PAID_BY_CLAUSE,
     WEEK,
@@ -38,7 +38,7 @@ from tests.mutation.ccnl_engine.absence.insured.public.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 _RULE = clause(PublicLeave.PARENTAL, max_days=30)
 _ENDED = date(2025, 9, 1)

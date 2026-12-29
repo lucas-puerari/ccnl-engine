@@ -28,9 +28,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     apprentice_until,
     decision,

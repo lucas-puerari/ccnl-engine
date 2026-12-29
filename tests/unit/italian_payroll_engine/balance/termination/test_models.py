@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.balance.termination.models import TerminationState
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.balance.termination.models import TerminationState
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 
 _MARCH = PayrollRunId(2026, 3, RunKind.REGULAR)
 

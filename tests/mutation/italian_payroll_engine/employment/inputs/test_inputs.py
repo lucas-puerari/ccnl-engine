@@ -2,12 +2,12 @@
 
 import pytest
 
-from ccnl_engine.employment.inputs import (
+from italian_payroll_engine.employment.inputs import (
     Apprentice,
     FixedTerm,
     Permanent,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 
 class TestPermanent:

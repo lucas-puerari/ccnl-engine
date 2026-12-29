@@ -19,41 +19,47 @@ from calendar import monthrange
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.termination.death.rules import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.death.rules import (
     death_service_shortfall,
     survivor_unknown,
 )
-from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
-from ccnl_engine.termination.notice.early_end.rules import owed_period
-from ccnl_engine.termination.notice.end.validators import checked_end
-from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
-from ccnl_engine.termination.notice.intermittent.rules import intermittent_notice
-from ccnl_engine.termination.notice.ownership.handlers import ownership_change_effect
-from ccnl_engine.termination.notice.posting.services import decided, post
-from ccnl_engine.termination.notice.protection.rules import (
+from italian_payroll_engine.termination.notice.debt.rules import worker_debt_effect
+from italian_payroll_engine.termination.notice.early_end.rules import owed_period
+from italian_payroll_engine.termination.notice.end.validators import checked_end
+from italian_payroll_engine.termination.notice.fixed_term.handlers import (
+    handle_fixed_term_end,
+)
+from italian_payroll_engine.termination.notice.intermittent.rules import (
+    intermittent_notice,
+)
+from italian_payroll_engine.termination.notice.ownership.handlers import (
+    ownership_change_effect,
+)
+from italian_payroll_engine.termination.notice.posting.services import decided, post
+from italian_payroll_engine.termination.notice.protection.rules import (
     nil_reason,
     protected_reading,
 )
-from ccnl_engine.termination.notice.selection import (
+from italian_payroll_engine.termination.notice.selection import (
     NOTICE,
     _issue,
     _unstated,
 )
-from ccnl_engine.termination.notice.week.rules import week_issues
-from ccnl_engine.termination.notice.workdays import period_months
-from ccnl_engine.termination.notice.worker import resignation_period
-from ccnl_engine.types import present
+from italian_payroll_engine.termination.notice.week.rules import week_issues
+from italian_payroll_engine.termination.notice.workdays import period_months
+from italian_payroll_engine.termination.notice.worker import resignation_period
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.posting.services import Inputs
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.posting.services import Inputs
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
 

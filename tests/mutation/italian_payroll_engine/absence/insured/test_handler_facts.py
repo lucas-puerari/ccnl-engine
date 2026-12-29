@@ -15,18 +15,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.events import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.events import (
     InpsSicknessBase,
     MaternityLeaveEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _ALL_YEAR = (date(2026, 1, 9), date(2026, 12, 31))

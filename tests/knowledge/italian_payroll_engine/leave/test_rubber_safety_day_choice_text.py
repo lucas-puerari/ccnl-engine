@@ -16,7 +16,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_extra_safety_day_permit_declares_paid_vs_unpaid() -> None:
     """I eight-hour pay kept: 1614.73 / 173 * 8 = 74.67, not a bonus."""
     path = Path(
-        "src/ccnl_engine/knowledge/census/"
+        "src/italian_payroll_engine/knowledge/census/"
         "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text(encoding="utf-8"))["requirements"]

@@ -6,12 +6,12 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.leave.settlement.models import LeaveSettlement
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.leave.settlement.models import LeaveSettlement
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
 
 __all__ = ["RunLeave"]
 

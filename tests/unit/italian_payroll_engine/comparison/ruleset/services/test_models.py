@@ -8,12 +8,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.comparison.ruleset.services import (
+from italian_payroll_engine.comparison.ruleset.services import (
     RegressionStatus,
     RuleChange,
     RulesDiff,
 )
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 
 
 def _change(

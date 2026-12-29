@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,10 +19,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.contribution.cuaf.models import CuafExemption, with_cuaf_exemption
-from ccnl_engine.contribution.rate.models import InpsRates
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.contribution.cuaf.models import (
+    CuafExemption,
+    with_cuaf_exemption,
+)
+from italian_payroll_engine.contribution.rate.models import InpsRates
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import Permanent
 
 _CCNL = "consorzi-di-bonifica-snebi"
 

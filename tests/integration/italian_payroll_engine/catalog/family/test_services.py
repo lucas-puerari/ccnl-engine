@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog import list_families, search_ccnls
-from ccnl_engine.catalog.family.services import of_family
-from ccnl_engine.catalog.loaders import list_contracts
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.catalog import list_families, search_ccnls
+from italian_payroll_engine.catalog.family.services import of_family
+from italian_payroll_engine.catalog.loaders import list_contracts
+from italian_payroll_engine.errors import InvalidInputError
 
 _CONSTRUCTION = {
     "edilizia-ance",

@@ -24,13 +24,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import LeaveBucket, LeaveTakenEvent, TravelAllowanceEvent
-from ccnl_engine.inputs import CommissionFacts
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import (
+    LeaveBucket,
+    LeaveTakenEvent,
+    TravelAllowanceEvent,
+)
+from italian_payroll_engine.inputs import CommissionFacts
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

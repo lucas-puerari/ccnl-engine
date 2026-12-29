@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -40,14 +40,14 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import LeaveBalance, Weekday
-from tests.knowledge.ccnl_engine.anaste_cases import PART_TIME, anaste_run
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from italian_payroll_engine.inputs import LeaveBalance, Weekday
+from tests.knowledge.italian_payroll_engine.anaste_cases import PART_TIME, anaste_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 

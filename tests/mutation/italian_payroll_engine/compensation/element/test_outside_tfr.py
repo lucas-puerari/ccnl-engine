@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 
 
 def _chain(months: int | None, **flags: object) -> MonthlyPayChain:

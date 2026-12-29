@@ -10,16 +10,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts, PeriodResult
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PeriodFacts, PeriodResult
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     HomeWorkFacts,
     PensionFundEnrolment,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("tessile-smi")
 

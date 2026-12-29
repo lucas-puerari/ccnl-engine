@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,20 +25,24 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
     UnderClassificationPeriod,
 )
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.individual.rules import with_individual_elements
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.rules import (
+    with_individual_elements,
+)
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.second_level.rules import (
+    with_second_level_elements,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     IndividualElement,
@@ -47,8 +51,8 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.territorial.rules import with_territorial_elements
-from tests.mutation.ccnl_engine.territorial.builders import (
+from italian_payroll_engine.territorial.rules import with_territorial_elements
+from tests.mutation.italian_payroll_engine.territorial.builders import (
     FAMILY,
     element,
     its,
@@ -57,7 +61,7 @@ from tests.mutation.ccnl_engine.territorial.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _HIRED = date(2026, 1, 1)
 _SIR = SecondLevelElement(

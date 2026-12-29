@@ -19,9 +19,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
-from ccnl_engine.inputs import Weekday, WeeklyHours
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.events import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.inputs import Weekday, WeeklyHours
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 pytestmark = pytest.mark.census("turismo-federalberghi-alberghi-minori")
 
@@ -53,7 +58,9 @@ def _blocks(ccnl: str) -> dict[str, Any]:
         levels and one for each other block.
     """
     path = f"knowledge/agreement/{ccnl}.json"
-    data = json.loads(files("ccnl_engine").joinpath(path).read_text(encoding="utf-8"))
+    data = json.loads(
+        files("italian_payroll_engine").joinpath(path).read_text(encoding="utf-8")
+    )
     blocks = {
         f"{part}.{key}": _rules(value)
         for part in ("parameters", "work_rules")

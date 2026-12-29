@@ -17,8 +17,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _C = load_ccnl("turismo-federalberghi")
 

@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.termination.handlers import _handle_bilateral_fund
-from ccnl_engine.variable_pay.inputs import BilateralFundEvent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.termination.handlers import _handle_bilateral_fund
+from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 
 @pytest.mark.parametrize(

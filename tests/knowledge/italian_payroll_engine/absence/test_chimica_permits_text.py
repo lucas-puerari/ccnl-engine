@@ -19,13 +19,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     GenderViolenceLeaveEvent,
     InpsSicknessBase,
 )
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

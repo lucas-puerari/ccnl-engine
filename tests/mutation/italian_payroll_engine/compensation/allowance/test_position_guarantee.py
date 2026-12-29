@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,9 +22,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,

@@ -11,21 +11,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
-from ccnl_engine.compensation.category_months.rules import (
+from italian_payroll_engine.compensation.accrual_rule.rules import (
+    with_fixed_term_accrual,
+)
+from italian_payroll_engine.compensation.category_months.rules import (
     subsector_months,
     with_category_months,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.request.material.services import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.request.material.services import (
     employer_with_level_material,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["year_ccnl"]
 

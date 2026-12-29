@@ -6,30 +6,33 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.withholding.plan.services import standard_payments
-from ccnl_engine.withholding.schedule.models import WithholdingSlot
-from ccnl_engine.year.payment.order import validate_competence_order
-from ccnl_engine.year.payment.sequence.services import Engine, compute_payments
-from ccnl_engine.year.payment.services import (
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.withholding.plan.services import standard_payments
+from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
+from italian_payroll_engine.year.payment.order import validate_competence_order
+from italian_payroll_engine.year.payment.sequence.services import (
+    Engine,
+    compute_payments,
+)
+from italian_payroll_engine.year.payment.services import (
     PreparedYear,
     check_opening,
     prepare_year,
     tax_year_payments,
     tax_year_schedule,
 )
-from ccnl_engine.year.results import CompetenceYearResult
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
+from italian_payroll_engine.year.results import CompetenceYearResult
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 __all__ = ["calculate_competence_year"]
 
@@ -59,7 +62,8 @@ def calculate_competence_year(
     is no later than termination.  A partly employed month pays
     the daily quotas of its employed days under the CCNL partial-month
     rule, and is not payable when the CCNL defines none (see
-    :mod:`~ccnl_engine.compensation.proration.rules`).  Extra months accrue per
+    :mod:`~italian_payroll_engine.compensation.proration.rules`).  Extra months accrue
+    per
     qualifying month of their window; an absence with ``suspends_accrual``
     in any entry of ``plan.periods`` removes its days from every window,
     and the ratei of an extra month not paid before the termination are
@@ -68,12 +72,12 @@ def calculate_competence_year(
     A run whose competence date has no base salary of the level in the
     bundle (the pay tables start later in the year, or a declared gap) is
     not computed: it is listed in ``uncovered_runs`` with its
-    :class:`~ccnl_engine.errors.MissingRuleError`, adds a
+    :class:`~italian_payroll_engine.errors.MissingRuleError`, adds a
     ``run_not_computed`` blocker, and the other runs are computed on a
     withholding schedule without it.  It has no balances: the runs after
     it and the conguaglio of its year have a ``missing_fact opening_state``
     blocker, and the closing states keep it in
-    :attr:`~ccnl_engine.balance.models.PeriodState.uncomputed_runs`.  The
+    :attr:`~italian_payroll_engine.balance.models.PeriodState.uncomputed_runs`.  The
     extra months still accrue over the employed months the year left out,
     since the worker was employed in them.  ``ContractSummary.validity``
     tells the dates in advance.
@@ -83,13 +87,14 @@ def calculate_competence_year(
     payments of that tax year (those closed in the opening state, then
     these), so the conguaglio falls on the last of them; that tax year is
     then closed with
-    :func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year`.
+    :func:`~italian_payroll_engine.year.tax_year.closing.rules.close_tax_year`.
     The runs paid in a later tax year (December paid after 12 January)
     open it, on a schedule that projects the CCNL standard runs of that
     year after them.  A run the opening state already closed with the same
     payment is not computed again.  A run paid after the first payment of
     the next tax year belongs in
-    :func:`~ccnl_engine.year.tax_year.services.calculate_tax_year`, which orders it
+    :func:`~italian_payroll_engine.year.tax_year.services.calculate_tax_year`, which
+    orders it
     among the runs of that year.
 
     Args:
@@ -106,11 +111,11 @@ def calculate_competence_year(
         One result per run computed, in payment order, and the state that
         opens the next competence year (``next_opening_state``).
 
-    Errors: :class:`~ccnl_engine.errors.InvalidInputError`
+    Errors: :class:`~italian_payroll_engine.errors.InvalidInputError`
     when the calendar override, the employment period or the payment dates
     are rejected, or the opening state is of another tax year, holds totals
     of unidentified payments or closed a run of the year with another
-    payment; :class:`~ccnl_engine.errors.MissingRuleError`
+    payment; :class:`~italian_payroll_engine.errors.MissingRuleError`
     when no run of the year has a base salary.
     """
     effective_repo = repo

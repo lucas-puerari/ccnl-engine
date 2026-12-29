@@ -1,10 +1,10 @@
 """The service lodging in a run: its fringe benefit and its notices.
 
 The elements of the lodging the month keeps are chosen by
-:mod:`~ccnl_engine.employment.lodging.chain`.  A regular run adds the
+:mod:`~italian_payroll_engine.employment.lodging.chain`.  A regular run adds the
 fringe benefit of the lodging
-(:attr:`~ccnl_engine.employment.lodging.inputs.ServiceLodging.monthly_fringe`)
-as a :class:`~ccnl_engine.variable_pay.inputs.FringeEvent`, so it goes
+(:attr:`~italian_payroll_engine.employment.lodging.inputs.ServiceLodging.monthly_fringe`)
+as a :class:`~italian_payroll_engine.variable_pay.inputs.FringeEvent`, so it goes
 through the threshold of art. 51 c. 3 TUIR into the tax and the INPS base;
 without the rendita or the expenses it adds nothing and a notice says so.
 """
@@ -17,18 +17,18 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.lodging.chain import lodged_share
-from ccnl_engine.employment.lodging.inputs import LodgingHeating
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.inputs import FringeEvent
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.lodging.chain import lodged_share
+from italian_payroll_engine.employment.lodging.inputs import LodgingHeating
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.inputs import FringeEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.lodging.inputs import ServiceLodging
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "LODGING_FACT",

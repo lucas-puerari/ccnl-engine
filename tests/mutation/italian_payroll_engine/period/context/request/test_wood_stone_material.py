@@ -8,21 +8,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent, WeeklyHours, WorkerCategory
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.termination.notice.services import notice_terms
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent, WeeklyHours, WorkerCategory
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.termination.notice.services import notice_terms
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ID = "legno-lapidei-artigianato-confartigianato"
 

@@ -143,10 +143,12 @@ def test_snippet_imports_the_public_api_only(demo_app: types.ModuleType) -> None
     """The snippet is code a caller copies: no internal module."""
     code = json.loads(demo_app.scenario_snippet(json.dumps(_SCENARIOS[-1])))["code"]
     modules = {
-        line.split()[1] for line in code.splitlines() if line.startswith("from ccnl")
+        line.split()[1]
+        for line in code.splitlines()
+        if line.startswith("from italian_payroll_engine")
     }
 
-    assert modules == {"ccnl_engine", "ccnl_engine.inputs"}
+    assert modules == {"italian_payroll_engine", "italian_payroll_engine.inputs"}
 
 
 def test_a_level_reserved_to_a_subsector_names_it(demo_app: types.ModuleType) -> None:

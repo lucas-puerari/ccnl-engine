@@ -14,12 +14,12 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import Employment
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine import Employment
+from italian_payroll_engine.events import InpsSicknessBase, SicknessEpisode
+from italian_payroll_engine.inputs import Permanent
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
+    from italian_payroll_engine.inputs import WorkerCategory
 
 __all__ = [
     "C3_MONTHLY",

@@ -22,7 +22,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.sickness.comporto.models import HospitalComportoRule
+from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
 
 __all__ = ["ApprenticeComporto", "ChainComporto"]
 

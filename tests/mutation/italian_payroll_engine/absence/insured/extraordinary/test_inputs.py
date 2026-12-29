@@ -7,8 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.absence.insured.extraordinary.inputs import (
+    ExtraordinaryLeaveEvent,
+)
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def test_a_leave_is_dated_by_its_first_day_and_cut_to_the_month() -> None:

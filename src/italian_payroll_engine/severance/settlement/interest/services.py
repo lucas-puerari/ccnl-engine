@@ -13,26 +13,28 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from ccnl_engine.pay_item.facade import TfrSettlementItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.pay_item.facade import TfrSettlementItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.settlement.interest.models import (
+        LateTfrInterest,
+    )
 
 __all__ = ["RATE_UNSTATED", "LateInterest", "late_interest"]
 

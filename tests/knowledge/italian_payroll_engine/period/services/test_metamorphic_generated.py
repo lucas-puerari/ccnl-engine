@@ -13,10 +13,10 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
-from tests.knowledge.ccnl_engine.support import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import ContributableHours, Permanent, WeeklyHours
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     DOMESTIC,
     regular_period,

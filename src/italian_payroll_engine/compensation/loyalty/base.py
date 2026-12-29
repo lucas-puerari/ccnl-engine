@@ -20,15 +20,15 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.rules import monthly_pay
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.sunday_holiday.rules import monthly_pay
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["award_pay", "counted_months"]
 

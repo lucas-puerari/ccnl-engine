@@ -29,15 +29,18 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.compensation.rest_extension.rules import rests_past_term
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.termination.notice.rules import add_months
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.compensation.rest_extension.rules import rests_past_term
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.termination.notice.rules import add_months
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "converted_on",

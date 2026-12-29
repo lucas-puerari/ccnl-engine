@@ -1,6 +1,6 @@
 # Pacchetti di validazione
 
-Usa un pacchetto per registrare il confronto tra il motore e un risultato che non ha calcolato. Ogni confronto esterno utile allo stato di verifica richiede un JSON in `tests/knowledge/ccnl_engine/period/validation_packet/`. Il controllo `scripts/provenance/check.py --schema` rifiuta pacchetti incompleti.
+Usa un pacchetto per registrare il confronto tra il motore e un risultato che non ha calcolato. Ogni confronto esterno utile allo stato di verifica richiede un JSON in `tests/knowledge/italian_payroll_engine/period/validation_packet/`. Il controllo `scripts/provenance/check.py --schema` rifiuta pacchetti incompleti.
 
 ## Cosa dichiara un pacchetto { #what-a-packet-declares }
 
@@ -40,10 +40,10 @@ Per ogni totale coincidente o con differenza spiegata, un pacchetto valido aggiu
 
 Ogni CCNL verificato ha un pacchetto per scenario. I tre pilota sono `commercio-confcommercio` livello 4, `metalmeccanico-federmeccanica` C3 ed `edilizia-ance-impiegati` livello 4. Si aggiungono `pubblici-esercizi-fipe-angem-ristorazione-collettiva` livello 4, `turismo-federalberghi` livello 5 e `pubblici-esercizi-fipe-angem` livello 4: in tutto 42 pacchetti di input per un impiegato assunto il 1 gennaio 2025, residente in IT-25 / A005, pronti per un fornitore paghe. I casi `employer_cost` iscrivono il lavoratore al fondo pensione del CCNL e indicano 60 dipendenti, tranne il lavoro domestico con datore familiare; confrontano solo la quota del datore. I casi `variable` di `edilizia-ance-impiegati` e ristorazione collettiva dichiarano la base oraria dello straordinario, non verificata nel bundle. Un test controlla la presenza dei pacchetti: quando promuovi un CCNL da `draft`, aggiungili nella stessa modifica.
 
-Finché il fornitore non li calcola, sono `engine_provisional`, validi ma con `result` `pending` e senza copertura. `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py` li fissa ai valori odierni del motore. Se una modifica voluta cambia i valori, riscrivili spiegando il motivo e registra data e `rewritten_because` in `review`; lascia invariati quelli che coincidono:
+Finché il fornitore non li calcola, sono `engine_provisional`, validi ma con `result` `pending` e senza copertura. `tests/knowledge/italian_payroll_engine/period/validation_packet/test_packets.py` li fissa ai valori odierni del motore. Se una modifica voluta cambia i valori, riscrivili spiegando il motivo e registra data e `rewritten_because` in `review`; lascia invariati quelli che coincidono:
 
 ```bash
-uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
+uv run python -m tests.knowledge.italian_payroll_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
 

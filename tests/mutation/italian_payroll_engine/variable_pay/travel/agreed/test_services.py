@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     LeaveTakenEvent,
     PollingDutyEvent,
     StudyPermitEvent,
 )
-from ccnl_engine.leave.inputs import ferie_days_taken
-from ccnl_engine.leave.study.models import StudyPermitKind
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
-from ccnl_engine.variable_pay.travel.agreed.services import (
+from italian_payroll_engine.leave.inputs import ferie_days_taken
+from italian_payroll_engine.leave.study.models import StudyPermitKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
+from italian_payroll_engine.variable_pay.travel.agreed.services import (
     absence_pay,
     month_pay,
     request_pay_share,
@@ -32,9 +32,9 @@ from ccnl_engine.variable_pay.travel.agreed.services import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

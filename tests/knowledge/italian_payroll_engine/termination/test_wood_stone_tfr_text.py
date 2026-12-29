@@ -15,8 +15,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, terminate
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

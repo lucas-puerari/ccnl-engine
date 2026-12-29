@@ -1,10 +1,10 @@
 """Internal errors stay inside the engine.
 
-:class:`~ccnl_engine.agreement.validity.rules.SeriesGapError` is the
+:class:`~italian_payroll_engine.agreement.validity.rules.SeriesGapError` is the
 internal signal of a rule series without a value on a date.  It is a
 ``ValueError`` on purpose: only the modules below catch it, and
-:func:`~ccnl_engine.agreement.validity.rules.rule_scope` translates it into
-the public :class:`~ccnl_engine.MissingRuleError`.  A new module that
+:func:`~italian_payroll_engine.agreement.validity.rules.rule_scope` translates it into
+the public :class:`~italian_payroll_engine.MissingRuleError`.  A new module that
 handles it must be added here, so that every place it can escape from is
 reviewed; a module that stops using it must be removed.
 """
@@ -15,17 +15,17 @@ import ast
 import importlib.resources
 from pathlib import Path
 
-import ccnl_engine
-from ccnl_engine.agreement.validity.rules import SeriesGapError
-from ccnl_engine.errors import CcnlEngineError
+import italian_payroll_engine
+from italian_payroll_engine.agreement.validity.rules import SeriesGapError
+from italian_payroll_engine.errors import PayrollEngineError
 
-_PACKAGE = Path(str(importlib.resources.files("ccnl_engine")))
+_PACKAGE = Path(str(importlib.resources.files("italian_payroll_engine")))
 
 #: Modules that define, raise or catch ``SeriesGapError``.
 SERIES_GAP_MODULES: frozenset[str] = frozenset({
-    "ccnl_engine.agreement.validity.rules",
-    "ccnl_engine.agreement.validators",
-    "ccnl_engine.compensation.element.rules",
+    "italian_payroll_engine.agreement.validity.rules",
+    "italian_payroll_engine.agreement.validators",
+    "italian_payroll_engine.compensation.element.rules",
 })
 
 
@@ -66,5 +66,5 @@ def test_series_gap_error_is_handled_only_where_it_is_translated() -> None:
 
 def test_series_gap_error_is_not_public() -> None:
     """It is neither exported nor an engine error a caller could catch."""
-    assert SeriesGapError.__name__ not in ccnl_engine.__all__
-    assert not issubclass(SeriesGapError, CcnlEngineError)
+    assert SeriesGapError.__name__ not in italian_payroll_engine.__all__
+    assert not issubclass(SeriesGapError, PayrollEngineError)

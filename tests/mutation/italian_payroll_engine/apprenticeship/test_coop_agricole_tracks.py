@@ -13,14 +13,16 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.apprenticeship.ladder import category_ladders, pay_level
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
-from ccnl_engine.apprenticeship.selection import of_contract
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
+from italian_payroll_engine.apprenticeship.ladder import category_ladders, pay_level
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
+from italian_payroll_engine.apprenticeship.selection import of_contract
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeError
 
 _CCNL = load_ccnl("cooperative-consorzi-agricoli")
 _OPERAIO = WorkerCategory.OPERAIO

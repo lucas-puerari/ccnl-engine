@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 AGREEMENT = Path(__file__).resolve().parents[4] / (
-    "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json"
+    "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json"
 )
 
 

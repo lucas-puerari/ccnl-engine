@@ -6,8 +6,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.fixed_term.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+)
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def test_facts_default_to_unknown() -> None:

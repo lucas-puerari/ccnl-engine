@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fact.section.rules import main_subsector_issue
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fact.section.rules import main_subsector_issue
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _MAIN = SimpleNamespace(code="mill", apart={"forge": "annex 1", "kiln": "annex 2"})
 

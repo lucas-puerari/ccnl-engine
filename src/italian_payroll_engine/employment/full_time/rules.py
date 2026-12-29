@@ -12,7 +12,8 @@ values (table A) and no rule to proportion them, so its CCNL states no such
 week and keeps the fact, but for a job two workers share: each is paid "in
 ragione della prestazione lavorativa effettivamente eseguita" (art. 8 c. 4), the
 share of the monthly value its hours are of those of the job
-(:class:`~ccnl_engine.employment.sharing.inputs.SharedWeeklyHours`).  A stated
+(:class:`~italian_payroll_engine.employment.sharing.inputs.SharedWeeklyHours`).  A
+stated
 full time is kept; contracted hours above the CCNL week keep the missing full time
 (the excess is overtime or another regime, the caller states which).
 """
@@ -23,16 +24,16 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "hours_changes",

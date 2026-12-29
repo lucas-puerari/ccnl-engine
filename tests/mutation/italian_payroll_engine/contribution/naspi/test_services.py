@@ -5,22 +5,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.naspi.services import ISSUE_CODE
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.period.services import (
+from italian_payroll_engine.contribution.naspi.services import ISSUE_CODE
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _run(contract: Permanent | FixedTerm) -> PeriodResult:

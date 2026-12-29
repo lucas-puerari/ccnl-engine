@@ -13,10 +13,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TrainingHoursEvent
-from ccnl_engine.working_time.training.handlers import _rule
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TrainingHoursEvent
+from italian_payroll_engine.working_time.training.handlers import _rule
 
 _DAY = date(2026, 3, 10)
 

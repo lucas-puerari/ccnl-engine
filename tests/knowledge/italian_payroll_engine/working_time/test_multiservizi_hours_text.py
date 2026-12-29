@@ -29,7 +29,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     HolidayWorkEvent,
@@ -37,8 +37,8 @@ from ccnl_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import IndividualElement, Weekday, WeeklyHours
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from italian_payroll_engine.inputs import IndividualElement, Weekday, WeeklyHours
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     OPERAIO,

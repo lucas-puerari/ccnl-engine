@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.agreement.services import with_employer_sector
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.agreement.services import (
+    with_employer_sector,
+)
 
 _LOGISTICA = load_ccnl("logistica-trasporto-confetra")
 _METAL = load_ccnl("metalmeccanico-federmeccanica")

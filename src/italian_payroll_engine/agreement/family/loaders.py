@@ -7,9 +7,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.family.models import FamilyCatalog
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.agreement.family.models import FamilyCatalog
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.errors import DataIntegrityError
 
 __all__ = ["load_family_catalog"]
 

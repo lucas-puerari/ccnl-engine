@@ -161,11 +161,11 @@
         "section": "Parte operai art. 10"
       },
       "discriminant": "daily_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_daily_25 via src/ccnl_engine/absence/policies.py with the quoted values; no exact node id established."
+      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_daily_25 via src/italian_payroll_engine/absence/policies.py with the quoted values; no exact node id established."
     },
     {
       "id": "base_salary_half_month",
@@ -176,11 +176,11 @@
         "section": "Parte operai art. 9 c. 5"
       },
       "discriminant": "half_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.half_month_categories",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.half_month_categories",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Operai half-month threshold is encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_half_month via src/ccnl_engine/compensation/proration/services.py with the quoted values; no exact node id established."
+      "remediation": "Operai half-month threshold is encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_half_month via src/italian_payroll_engine/compensation/proration/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "base_salary_higher_duties",
@@ -221,11 +221,11 @@
         "section": "Parte impiegati art. 6"
       },
       "discriminant": "impiegato_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_impiegato_divisors via src/ccnl_engine/absence/policies.py with the quoted values; no exact node id established."
+      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_impiegato_divisors via src/italian_payroll_engine/absence/policies.py with the quoted values; no exact node id established."
     },
     {
       "id": "base_salary_legacy_2004",
@@ -281,13 +281,13 @@
         "section": "Art. 17 Minimi di Retribuzione"
       },
       "discriminant": "levels_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[eight_march]",
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_february]",
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_march]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[eight_march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[five_march]"
       ],
       "remediation": "Recheck the tables at the next renewal (31 March 2028)."
     },
@@ -300,11 +300,11 @@
         "section": "Parte operai artt. 9-10"
       },
       "discriminant": "monthly_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.hourly_divisor.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "173.33-hour divisor; compare the exact printed fraction. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_monthly_173 via src/ccnl_engine/compensation/hourly with the quoted values; no exact node id established."
+      "remediation": "173.33-hour divisor; compare the exact printed fraction. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_monthly_173 via src/italian_payroll_engine/compensation/hourly with the quoted values; no exact node id established."
     },
     {
       "id": "base_salary_scatti_25",
@@ -525,12 +525,12 @@
         "section": "Quadri; art. 15 c. 9"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro]",
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro_february]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_the_pay_of_a_month[quadro_february]"
       ],
       "remediation": "Recheck the 90.00 at the next renewal."
     },
@@ -678,11 +678,11 @@
         "section": "Art. 24 c. 9 e"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_holiday via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_holiday via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "night_work_outside_shifts",
@@ -693,11 +693,11 @@
         "section": "Art. 24 c. 9 b"
       },
       "discriminant": "outside_shifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_outside_shifts via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_outside_shifts via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "overtime_bank_hours",
@@ -783,11 +783,11 @@
         "section": "Art. 24 c. 9 d"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_holiday via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_holiday via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "overtime_ordinary",
@@ -798,11 +798,11 @@
         "section": "Art. 24 c. 9"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_ordinary via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_ordinary via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "overtime_underground",
@@ -1173,11 +1173,11 @@
         "section": "Scatti di anzianità"
       },
       "discriminant": "abolished_2017",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.seniority_increments.maximum_count",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.seniority_increments.maximum_count",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Maximum count zero disables new increments; previously matured personal amounts must be supplied separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and seniority_abolished_2017 via src/ccnl_engine/seniority with the quoted values; no exact node id established."
+      "remediation": "Maximum count zero disables new increments; previously matured personal amounts must be supplied separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and seniority_abolished_2017 via src/italian_payroll_engine/seniority with the quoted values; no exact node id established."
     },
     {
       "id": "seniority_apprentice",
@@ -1248,11 +1248,11 @@
         "section": "Art. 24 c. 10 a"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_day via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_day via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "shift_work_night_5_6",
@@ -1263,11 +1263,11 @@
         "section": "Art. 24 c. 10 b"
       },
       "discriminant": "night_5_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_5_6 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_5_6 via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "shift_work_night_7",
@@ -1278,11 +1278,11 @@
         "section": "Art. 24 c. 10 c"
       },
       "discriminant": "night_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_7 via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "shift_work_sunday_day_7",
@@ -1293,11 +1293,11 @@
         "section": "Art. 24 c. 10 d"
       },
       "discriminant": "sunday_day_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_day_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_day_7 via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "shift_work_sunday_night_7",
@@ -1308,11 +1308,11 @@
         "section": "Art. 24 c. 10 e"
       },
       "discriminant": "sunday_night_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_night_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_night_7 via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "sickness_apprentice",
@@ -1338,11 +1338,11 @@
         "section": "Apprendistato professionalizzante"
       },
       "discriminant": "apprentice_2017",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "2017 equal treatment has generic 100%/50% bands; no apprentice-specific collected test. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_apprentice_2017 via src/ccnl_engine/sickness/day/rules.py with the quoted values; no exact node id established."
+      "remediation": "2017 equal treatment has generic 100%/50% bands; no apprentice-specific collected test. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_apprentice_2017 via src/italian_payroll_engine/sickness/day/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "sickness_cumulative_36_months",
@@ -1353,11 +1353,11 @@
         "section": "Art. 40 cc. 16-17"
       },
       "discriminant": "cumulative_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_cumulative_36_months via src/ccnl_engine/sickness/cumulation with the quoted values; no exact node id established."
+      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_cumulative_36_months via src/italian_payroll_engine/sickness/cumulation with the quoted values; no exact node id established."
     },
     {
       "id": "sickness_insurer_offset",
@@ -1368,11 +1368,11 @@
         "section": "Art. 40 c. 15"
       },
       "discriminant": "insurer_offset",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Net-basis 100% then 50% integration is stored; check insurer deduction and pay base separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_insurer_offset via src/ccnl_engine/sickness/day with the quoted values; no exact node id established."
+      "remediation": "Net-basis 100% then 50% integration is stored; check insurer deduction and pay base separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_insurer_offset via src/italian_payroll_engine/sickness/day with the quoted values; no exact node id established."
     },
     {
       "id": "sickness_oncological_comporto",
@@ -1398,11 +1398,11 @@
         "section": "Art. 40 c. 13"
       },
       "discriminant": "over_six_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
-      "calculation": "src/ccnl_engine/sickness/day/rules.py:classify_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/italian_payroll_engine/sickness/day/rules.py:classify_days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[seven_years]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[seven_years]"
       ],
       "remediation": "Recheck the linked 100%/50% days against Art. 40 after any renewal."
     },
@@ -1445,11 +1445,11 @@
         "section": "Art. 40 c. 13"
       },
       "discriminant": "service_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_service_bands via src/ccnl_engine/sickness/cumulation with the quoted values; no exact node id established."
+      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_service_bands via src/italian_payroll_engine/sickness/cumulation with the quoted values; no exact node id established."
     },
     {
       "id": "sickness_up_to_three_years",
@@ -1460,11 +1460,11 @@
         "section": "Art. 40 c. 13"
       },
       "discriminant": "up_to_three_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
-      "calculation": "src/ccnl_engine/sickness/day/rules.py:classify_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/italian_payroll_engine/sickness/day/rules.py:classify_days",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[two_years]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[two_years]"
       ],
       "remediation": "Recheck the linked 100%/50% days against Art. 40 after any renewal."
     },
@@ -1567,11 +1567,11 @@
         "section": "Art. 26 c. 5"
       },
       "discriminant": "coincident_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_coincident_sunday via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_coincident_sunday via src/italian_payroll_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "sunday_holiday_moved_festivities",
@@ -1582,11 +1582,11 @@
         "section": "Art. 22 c. 9 A2"
       },
       "discriminant": "moved_festivities",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_moved_festivities via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_moved_festivities via src/italian_payroll_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "sunday_holiday_ordinary",
@@ -1597,11 +1597,11 @@
         "section": "Art. 24 c. 9 c"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_ordinary via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_ordinary via src/italian_payroll_engine/working_time/supplement with the quoted values; no exact node id established."
     },
     {
       "id": "sunday_holiday_rest_day_moved",
@@ -1627,11 +1627,11 @@
         "section": "Art. 26 c. 11"
       },
       "discriminant": "santa_barbara",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_santa_barbara via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_santa_barbara via src/italian_payroll_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "sunday_holiday_santa_barbara_all",
@@ -1657,12 +1657,12 @@
         "section": "Previdenza complementare"
       },
       "discriminant": "employer_2011",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_counts_the_function_allowance",
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_fondenergia_counts_the_function_allowance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
       ],
       "remediation": "Recheck the rates of Fondenergia at the next renewal."
     },
@@ -1690,11 +1690,11 @@
         "section": "Previdenza complementare; point 7 of the text of 2004"
       },
       "discriminant": "voluntary",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
+        "tests/knowledge/italian_payroll_engine/compensation/test_mining_renewal_text.py::test_fondenergia_on_the_mining_industry"
       ],
       "remediation": "Recheck the rates of Fondenergia at the next renewal."
     },
@@ -1707,11 +1707,11 @@
         "section": "Parte impiegati art. 14"
       },
       "discriminant": "impiegato",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_impiegato via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_impiegato via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_notice_intermedio",
@@ -1722,11 +1722,11 @@
         "section": "Parte intermedi art. 6"
       },
       "discriminant": "intermedio",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_intermedio via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_intermedio via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_notice_operai",
@@ -1737,11 +1737,11 @@
         "section": "Parte operai art. 20"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_operai via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_operai via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_tfr_eligible_components",
@@ -1857,11 +1857,11 @@
         "section": "Parte impiegati art. 8"
       },
       "discriminant": "impiegato",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_impiegato via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_impiegato via src/italian_payroll_engine/calendar/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "thirteenth_month_intermedio",
@@ -1872,11 +1872,11 @@
         "section": "Parte intermedi art. 8"
       },
       "discriminant": "intermedio",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_intermedio via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_intermedio via src/italian_payroll_engine/calendar/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "thirteenth_month_operai",
@@ -1887,11 +1887,11 @@
         "section": "Parte operai art. 11"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_operai via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_operai via src/italian_payroll_engine/calendar/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "thirteenth_month_operai_exclusions",
@@ -1917,11 +1917,11 @@
         "section": "Parte impiegati art. 10 c. 5"
       },
       "discriminant": "impiegato",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_impiegato via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_impiegato via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
     },
     {
       "id": "travel_allowance_intermedio",
@@ -1932,11 +1932,11 @@
         "section": "Parte intermedi art. 8"
       },
       "discriminant": "intermedio",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_intermedio via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_intermedio via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
     },
     {
       "id": "travel_allowance_operai",
@@ -1947,11 +1947,11 @@
         "section": "Parte operai art. 14"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_operai via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_operai via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
     },
     {
       "id": "trial_pay_impiegato",
@@ -2292,11 +2292,11 @@
         "section": "Art. 12"
       },
       "discriminant": "level_profile",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Nine level salaries are stored; 2025 figures are not proof of 2026 renewal or of full classification. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_level_profile via src/ccnl_engine/compensation with the quoted values; no exact node id established."
+      "remediation": "Nine level salaries are stored; 2025 figures are not proof of 2026 renewal or of full classification. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_level_profile via src/italian_payroll_engine/compensation with the quoted values; no exact node id established."
     },
     {
       "id": "worker_category_new_profiles_2010",
@@ -2337,11 +2337,11 @@
         "section": "Art. 15 c. 2"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Level 1S is assigned category quadro in notice; full classification rule is not encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_quadro via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Level 1S is assigned category quadro in notice; full classification rule is not encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_quadro via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
     },
     {
       "id": "working_time_discontinuous",

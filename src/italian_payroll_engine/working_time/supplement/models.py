@@ -8,11 +8,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.supplement.overtime.models import OvertimeHours
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.supplement.overtime.models import OvertimeHours
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 #: Work on a public holiday the worker is not given another day of rest for.
 PUBLIC_HOLIDAY_WORK = frozenset({"holiday", "night_holiday", "night_holiday_shift"})
@@ -202,7 +202,7 @@ class SupplementBand(BaseModel):
             on a Sunday, as festive night work: an ordinary night event on a
             Sunday is then paid with a notice naming the right one.
         tfr: Whether its pay enters the TFR base, in place of what
-            :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
+            :class:`~italian_payroll_engine.working_time.tfr.models.SupplementTfrRule`
             says of the premiums; ``None`` takes the rule.
         ordinary_tax: Whether its pay is taxed as ordinary pay: an allowance
             counted in turns that is no pay of a shift, a night or a holiday

@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.public import services
-from ccnl_engine.absence.insured.public.handlers import by_payer
-from ccnl_engine.absence.insured.public.rules import PublicPay, PublicPayer
-from ccnl_engine.absence.insured.public.services import post_public_leave
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.public import services
+from italian_payroll_engine.absence.insured.public.handlers import by_payer
+from italian_payroll_engine.absence.insured.public.rules import PublicPay, PublicPayer
+from italian_payroll_engine.absence.insured.public.services import post_public_leave
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -28,15 +28,17 @@ from ccnl_engine.events import (
     ParentalLeaveTaken,
     PaternityLeaveEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.types import present
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.mutation.ccnl_engine.absence.insured.public.builders import context
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
+    context,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.events import WorkEvent
 
 _WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
 _BORN = date(2025, 6, 1)

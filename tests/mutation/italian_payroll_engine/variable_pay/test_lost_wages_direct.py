@@ -5,8 +5,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.variable_pay.inputs import BilateralFundEvent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 
 @pytest.mark.parametrize(

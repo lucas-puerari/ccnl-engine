@@ -9,12 +9,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_pay import injury_pay
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _INJURED = date(2026, 3, 10)
 _WAITING = tuple(date(2026, 3, day) for day in (11, 12, 13))

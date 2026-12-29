@@ -14,13 +14,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.working_time.subsector.own.rules import own_parameters
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.working_time.subsector.own.rules import own_parameters
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
 
 
 @pytest.mark.parametrize(

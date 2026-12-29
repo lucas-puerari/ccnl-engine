@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.compensation.models import CCNLParameters
-from tests.unit.ccnl_engine.builders import TEST_PROV, make_ccnl_dict
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.compensation.models import CCNLParameters
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, make_ccnl_dict
 
 _SERIES = {"periods": [{"valid_from": "2020-01-01", "valid_until": None, "value": "1"}]}
 

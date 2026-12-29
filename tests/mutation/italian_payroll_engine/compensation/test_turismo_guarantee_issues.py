@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,12 +23,12 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import EmploymentPeriod, Permanent
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNLS = ("turismo-federalberghi", "turismo-federalberghi-alberghi-minori")
 _CODES = (

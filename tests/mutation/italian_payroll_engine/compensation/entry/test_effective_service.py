@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -25,17 +25,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.absences import daily_hours, run_absences
-from ccnl_engine.compensation.entry.service import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.absences import daily_hours, run_absences
+from italian_payroll_engine.compensation.entry.service import (
     Absences,
     months_later,
     past_service,
     service_end,
 )
-from ccnl_engine.compensation.entry.transition import transitioned_level
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,
     LeaveTakenEvent,
@@ -44,7 +44,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     InpsBaseYtd,
     OpeningBalances,
@@ -54,10 +54,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from tests.integration.ccnl_engine.withholding.builders import paid_before
+from tests.integration.italian_payroll_engine.withholding.builders import paid_before
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ENGINE = PayrollEngine.bundled()
 _ENTRY, _C4 = Decimal("1290.52"), Decimal("1512.61")

@@ -8,12 +8,12 @@ from typing import Literal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.fund.health.coverage.models import FundScope
-from ccnl_engine.fund.health.models import FundAmount
-from ccnl_engine.inputs import Apprentice, Permanent
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.fund.health.coverage.models import FundScope
+from italian_payroll_engine.fund.health.models import FundAmount
+from italian_payroll_engine.inputs import Apprentice, Permanent
 
 
 class _Fund(FundScope):

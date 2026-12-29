@@ -18,18 +18,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.fund.contractual.policies import falls_short
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.fund.contractual.policies import falls_short
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["IDLE_YEAR", "idle_months", "idle_year_notice", "opted_in_fixed_term"]
 

@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -35,8 +35,8 @@ from ccnl_engine import (
     PeriodFacts,
     TaxYearPlan,
 )
-from ccnl_engine.comparison.totals.models import read_total
-from ccnl_engine.inputs import (
+from italian_payroll_engine.comparison.totals.models import read_total
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FamilyComposition,
@@ -45,14 +45,14 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.interchange.result.serializers import result_to_json
-from ccnl_engine.results import compare_totals
+from italian_payroll_engine.interchange.result.serializers import result_to_json
+from italian_payroll_engine.results import compare_totals
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, TaxYearResult
+    from italian_payroll_engine import CompetenceYearResult, TaxYearResult
 
 _HIRED = date(2026, 1, 1)
-_SOURCE_DIR = Path(__file__).parents[4] / "src" / "ccnl_engine"
+_SOURCE_DIR = Path(__file__).parents[4] / "src" / "italian_payroll_engine"
 
 
 def _plan(

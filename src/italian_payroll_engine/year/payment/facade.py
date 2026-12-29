@@ -15,29 +15,29 @@ from dataclasses import replace
 from decimal import localcontext
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import ENGINE_CONTEXT
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.input.services import competence_plan
-from ccnl_engine.validators import require_instance
-from ccnl_engine.year.competence.services import calculate_competence_year
-from ccnl_engine.year.payment.closed.rules import check_closed_payments
-from ccnl_engine.year.payment.order import validate_competence_order
-from ccnl_engine.year.payment.services import prepare_year
+from italian_payroll_engine.amount.policies import ENGINE_CONTEXT
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.input.services import competence_plan
+from italian_payroll_engine.validators import require_instance
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from italian_payroll_engine.year.payment.closed.rules import check_closed_payments
+from italian_payroll_engine.year.payment.order import validate_competence_order
+from italian_payroll_engine.year.payment.services import prepare_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["PlanFacade"]
 
 
 class PlanFacade:
-    """The plan methods of :class:`~ccnl_engine.PayrollEngine`."""
+    """The plan methods of :class:`~italian_payroll_engine.PayrollEngine`."""
 
     _repo: KnowledgeRepository
     _resolver: PolicyResolver

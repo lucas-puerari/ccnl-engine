@@ -13,35 +13,35 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.compensation.holiday_bonus.services import pays_month
-from ccnl_engine.compensation.overrun.results import OverrunSurcharge
-from ccnl_engine.compensation.overrun.rules import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.holiday_bonus.services import pays_month
+from italian_payroll_engine.compensation.overrun.results import OverrunSurcharge
+from italian_payroll_engine.compensation.overrun.rules import (
     converted_on,
     in_scope,
     overrun_days,
     short_service,
     surcharge_units,
 )
-from ccnl_engine.compensation.sunday_holiday.rules import monthly_pay
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.sunday_holiday.rules import monthly_pay
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CONVERTED", "PAST_TERM", "overrun_surcharge"]
 

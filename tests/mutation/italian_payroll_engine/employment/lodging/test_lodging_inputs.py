@@ -4,9 +4,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import LodgingHeating, ServiceLodging
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import LodgingHeating, ServiceLodging
 
 
 def test_heating_is_parsed_from_its_value() -> None:

@@ -8,16 +8,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.violence.rules import (
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.violence.rules import (
     DayShare,
     accrued_profit,
     agreed_pay,
 )
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import LeaveHours
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import LeaveHours
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

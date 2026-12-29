@@ -33,24 +33,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.health.default import CAPABILITY
-from ccnl_engine.fund.health.enrolment.rules import (
+from italian_payroll_engine.fund.health.default import CAPABILITY
+from italian_payroll_engine.fund.health.enrolment.rules import (
     enrolment_fee,
     first_enrolment_notice,
     paid_by_employer,
 )
-from ccnl_engine.fund.health.models import FundAmount
+from italian_payroll_engine.fund.health.models import FundAmount
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["SUSPENDED", "WELFARE_IN_LEAVE", "suspend", "suspension_notice"]
 

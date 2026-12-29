@@ -15,23 +15,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.contribution.tfr.services import TfrAccrual
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.severance.models import TfrCompensation, TfrRules
-from ccnl_engine.severance.relief.services import (
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.severance.models import TfrCompensation, TfrRules
+from italian_payroll_engine.severance.relief.services import (
     GUARANTEE_FUND_COMPONENT,
     RELIEF_COMPONENT,
     with_tfr_compensation,
 )
-from tests.unit.ccnl_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.amount.types import _AmountsInput
 
 _COMPENSATION = TfrCompensation(
     guarantee_fund_rate=Decimal("0.0020"),

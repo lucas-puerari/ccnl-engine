@@ -5,13 +5,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.seniority.inputs import SeniorityFact
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 __all__ = ["terms_of"]
 

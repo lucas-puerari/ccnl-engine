@@ -9,8 +9,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 
 def test_the_notice_names_the_level() -> None:

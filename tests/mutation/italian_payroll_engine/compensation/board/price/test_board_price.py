@@ -16,31 +16,37 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.board.price.handlers import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.board.price.handlers import (
     BOARD_PRICE,
     _ccnl_price,
 )
-from ccnl_engine.compensation.board.price.services import board_due, withhold_board
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import BoardTakenEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.compensation.board.price.services import (
+    board_due,
+    withhold_board,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import BoardTakenEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 1, 15)
 

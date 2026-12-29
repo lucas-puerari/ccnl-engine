@@ -9,20 +9,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import TfrAdvancePaid, TfrQuotaYtd
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import TfrAdvancePaid, TfrQuotaYtd
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     interest,
     settled,
 )
-from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import _run
+from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wiring import (  # noqa: E501
+    _run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

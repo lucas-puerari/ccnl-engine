@@ -12,7 +12,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.inputs import Dependent, DependentRelationship
+from italian_payroll_engine.inputs import Dependent, DependentRelationship
 
 if TYPE_CHECKING:
     from datetime import date

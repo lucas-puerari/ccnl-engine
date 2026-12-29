@@ -22,22 +22,28 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollEngine, PayrollRun
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollEngine, PayrollRun
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     TaxSector,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.comunicazione_cases import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import (
     BOTH_FUNDS,
     CCNL_ID,
     artisan,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

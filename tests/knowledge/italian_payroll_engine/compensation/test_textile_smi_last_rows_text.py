@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,12 +22,17 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NightShiftEvent, SicknessEpisode
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NightShiftEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.census("tessile-smi")
 

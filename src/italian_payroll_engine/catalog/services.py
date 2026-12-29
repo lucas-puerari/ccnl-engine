@@ -3,7 +3,7 @@
 Each answers before any payroll run: which contracts exist, and how far the
 ruleset of one of them is cleared.  The readiness reported here is the one a
 run of the same CCNL reports in ``result.rulesets``: both are built by
-:func:`~ccnl_engine.catalog.models.ccnl_ruleset_assurance`.  Every use case
+:func:`~italian_payroll_engine.catalog.models.ccnl_ruleset_assurance`.  Every use case
 reads the injected repository, never the bundle directly.
 """
 
@@ -12,21 +12,23 @@ from __future__ import annotations
 from contextlib import suppress
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.family.services import of_family
-from ccnl_engine.catalog.level.models import LevelSummary
-from ccnl_engine.catalog.level.rules import competence_day, level_in_force
-from ccnl_engine.catalog.loaders import SLUG, resolve_contract
-from ccnl_engine.catalog.models import ccnl_ruleset_assurance
-from ccnl_engine.compensation.ladder.rules import levels_for
-from ccnl_engine.errors import DataIntegrityError, UnknownCcnlError
-from ccnl_engine.validators import require_str
+from italian_payroll_engine.catalog.family.services import of_family
+from italian_payroll_engine.catalog.level.models import LevelSummary
+from italian_payroll_engine.catalog.level.rules import competence_day, level_in_force
+from italian_payroll_engine.catalog.loaders import SLUG, resolve_contract
+from italian_payroll_engine.catalog.models import ccnl_ruleset_assurance
+from italian_payroll_engine.compensation.ladder.rules import levels_for
+from italian_payroll_engine.errors import DataIntegrityError, UnknownCcnlError
+from italian_payroll_engine.validators import require_str
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.catalog.loaders import ContractSummary
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.catalog.loaders import ContractSummary
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
+    from italian_payroll_engine.run.types import PeriodId
 
 __all__ = ["inspect_ruleset", "list_contracts", "list_levels", "resolve_ccnl"]
 
@@ -40,7 +42,7 @@ def list_contracts(
         repo: Repository the contracts are listed from.
         family: When given, only the contracts of this contract family; an
             id the catalog does not hold raises
-            :class:`~ccnl_engine.errors.InvalidInputError`.
+            :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         One summary per CCNL of the repository, with its readiness tier.
@@ -63,7 +65,7 @@ def resolve_ccnl(repo: KnowledgeRepository, ccnl_id: str) -> CCNL:
         The CCNL.
 
     An id that names no CCNL of *repo*, or a CNEL code shared by several of
-    them, raises :class:`~ccnl_engine.errors.UnknownCcnlError` with similar
+    them, raises :class:`~italian_payroll_engine.errors.UnknownCcnlError` with similar
     identifiers as suggestions.
     """
     require_str(ccnl_id, "ccnl_id", feature="catalog")
@@ -114,7 +116,7 @@ def list_levels(
             omitted, only the ordinary classification is listed.
         period: When given, only the levels a run of this competence period
             may pay, by the rule the payslip applies
-            (:func:`~ccnl_engine.catalog.level.rules.level_in_force`);
+            (:func:`~italian_payroll_engine.catalog.level.rules.level_in_force`);
             ``None`` lists every level, the ceased ones included, for the
             replay of past periods.
 

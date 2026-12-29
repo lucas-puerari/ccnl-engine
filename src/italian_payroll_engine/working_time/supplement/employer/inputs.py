@@ -15,9 +15,9 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.compensation.second_level.inputs import SecondLevelAgreement
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     parse_enum,
     reject,
     require_bool,
@@ -26,7 +26,7 @@ from ccnl_engine.validators import (
     require_instance,
     require_str,
 )
-from ccnl_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 __all__ = ["RateUnit", "SecondLevelRate", "check_second_level_rates"]
 

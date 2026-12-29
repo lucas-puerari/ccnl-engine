@@ -7,10 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
-from ccnl_engine.severance.advance.validators import tfr_advance_errors
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent, TfrAdvanceEvent
+from italian_payroll_engine.severance.advance.validators import tfr_advance_errors
 
 _DAY = date(2026, 3, 10)
 

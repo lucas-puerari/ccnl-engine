@@ -4,7 +4,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -13,7 +13,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     FamilyComposition,
     InpsBaseYtd,
     OpeningBalances,
@@ -22,7 +22,7 @@ from ccnl_engine.inputs import (
     SurtaxComponent,
     SurtaxObligation,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 

@@ -5147,7 +5147,7 @@
     "effective_from": "1993-11-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-    "source_hash": "907997c6de23a615adb8cf3ca87e2b950102f3e6b0806b686ae1dc55b058d816",
+    "source_hash": "15f6ed1a4b92f38c4eda7dea3c5b0338ac26db390cba37387c0821cc9f889c33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10252,13 +10252,13 @@
             "subject": "Annual deductions of p25: 1.621,58 printed against 1.606,30 computed by the engine before the fix (243 days, 65 euro proportioned).",
             "decision": "engine_bug",
             "cause": "The engine proportioned the 65 euro of art. 13 c. 1.1 TUIR to the days of work; circolare AdE 4/E/2022 grants it whole.",
-            "evidence": "tests/knowledge/ccnl_engine/period/services/test_observed_comparison.py::test_annual_deductions_match_the_conguaglio_of_p25"
+            "evidence": "tests/knowledge/italian_payroll_engine/period/services/test_observed_comparison.py::test_annual_deductions_match_the_conguaglio_of_p25"
           },
           {
             "subject": "Art. 13 deduction of p25 for 242 days: 977.62 printed against 977.63 computed (1.474,52 x 242 / 365 = 977.6267).",
             "decision": "accepted_external_variance",
             "cause": "No source states how the proportioned deduction is rounded: the payroll of p25 truncates, the engine rounds half-up. One cent. Two payslips printed by other payroll packages, p26 (969.4658 printed 969.47) and p27 (74.9863 printed 74.99), round half-up as the engine does: the rounding varies by package.",
-            "evidence": "tests/knowledge/ccnl_engine/period/services/test_observed_comparison.py::test_annual_deductions_match_the_conguaglio_of_p25 (tolerance 0.01) and ::test_other_payrolls_round_the_proportioned_deduction_half_up",
+            "evidence": "tests/knowledge/italian_payroll_engine/period/services/test_observed_comparison.py::test_annual_deductions_match_the_conguaglio_of_p25 (tolerance 0.01) and ::test_other_payrolls_round_the_proportioned_deduction_half_up",
             "review_by": "2027-03-31"
           }
         ]
@@ -10286,7 +10286,7 @@
           "The EBT rate reads the contingenza, which the tables list apart from the paga base: ContractualFund.rate_allowances names the CONTINGENZA_EDR allowance.",
           "L2: the INPS rates of the terziario are those the owner accepted on 2026-10-13 (allegato of INPS circ. 117/2022, FIS and CIGS of D.Lgs. 148/2015 arts. 29 and 23); the apprenticeship rules (Artt. 53, 62, 64) and every other payable rule were verified on 2026-10-11 and 2026-10-14; the TFR is statutory (art. 2120 c.c.).",
           "Reference case commercio-confcommercio_3_2026_observed.json verified on the observed payslip p06 (sha256 9d1a08fccc56e5d1cf61ec795d7e6f6d0682d2ad997cab7fe69573f0efc45de8): paga base 1453,94 for level 3 in April 2026, a value the engine did not produce.",
-          "Totals: gross, employee and employer contributions, tax, net pay, TFR and employer cost are compared with the hand oracles commercio-year and commercio-june (tests/knowledge/ccnl_engine/period/sector), level 4, 50 employees, a provincial element in force; base salary and gross with the reference cases. The oracles recompute the pipeline from the same sources: only the base salary has an independent output.",
+          "Totals: gross, employee and employer contributions, tax, net pay, TFR and employer cost are compared with the hand oracles commercio-year and commercio-june (tests/knowledge/italian_payroll_engine/period/sector), level 4, 50 employees, a provincial element in force; base salary and gross with the reference cases. The oracles recompute the pipeline from the same sources: only the base salary has an independent output.",
           "Not modelled: the one-off enrolment fees of Fondo Est (30 EUR) and Qu.A.S.; the payment month of the annual Qu.A.S. and Quadrifor amounts, charged a twelfth a month."
         ]
       },

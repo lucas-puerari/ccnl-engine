@@ -6,9 +6,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.sickness.comporto.models import ComportoCases, ComportoWindow
-from ccnl_engine.sickness.comporto.rules import excluded_days
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.comporto.models import (
+    ComportoCases,
+    ComportoWindow,
+)
+from italian_payroll_engine.sickness.comporto.rules import excluded_days
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _FIRST, _LAST = date(2026, 3, 1), date(2026, 3, 31)
 _STAY = (date(2026, 3, 2), date(2026, 3, 5))

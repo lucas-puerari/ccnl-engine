@@ -9,22 +9,22 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.deferral.rules import (
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.deferral.rules import (
     deferral_absences,
     deferred,
     ferie_span,
     notice_spans,
 )
-from ccnl_engine.termination.notice.rules import notice_period
-from ccnl_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.termination.notice.rules import notice_period
+from italian_payroll_engine.termination.notice.workdays import period_of
 
 _WORK = load_ccnl("agenzie-viaggio-fiavet").work_rules
 assert _WORK is not None

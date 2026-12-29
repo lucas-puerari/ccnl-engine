@@ -1,6 +1,6 @@
 # Tipi di rapporto di lavoro
 
-Scegli un tipo di `ccnl_engine.inputs` e passalo come `Employment.contract_type`. Non ha un default: determina la maggiorazione NASpI e il minimo della detrazione dell'art. 13 TUIR. I tre rapporti subordinati differiscono per durata, contributi INPS e calcolo retributivo. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
+Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.contract_type`. Non ha un default: determina la maggiorazione NASpI e il minimo della detrazione dell'art. 13 TUIR. I tre rapporti subordinati differiscono per durata, contributi INPS e calcolo retributivo. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
 
 ## Tempo indeterminato { #permanent-tempo-indeterminato }
 

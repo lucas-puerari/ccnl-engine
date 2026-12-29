@@ -20,17 +20,20 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.event.standard.handlers import _standard_event_gross
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.supplementary import missing_fact
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.event.standard.handlers import _standard_event_gross
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.supplementary import missing_fact
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 
 __all__ = ["MULTIWEEK_UNKNOWN", "MultiweekExcess", "with_multiweek_premium"]
 

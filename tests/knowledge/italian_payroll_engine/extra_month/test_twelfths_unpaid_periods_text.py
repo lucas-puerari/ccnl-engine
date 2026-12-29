@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.knowledge.ccnl_engine.extra_month.unpaid_period_cases import (
+from tests.knowledge.italian_payroll_engine.extra_month.unpaid_period_cases import (
     HALF,
     MONTH,
     STRIKE,

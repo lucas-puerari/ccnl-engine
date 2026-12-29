@@ -16,28 +16,33 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.inputs import Permanent, WeeklyHours
-from ccnl_engine.personal_withholding.fine.absence.models import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.inputs import Permanent, WeeklyHours
+from italian_payroll_engine.personal_withholding.fine.absence.models import (
     AbsenceFineBand,
     AbsenceFineCap,
 )
-from ccnl_engine.personal_withholding.fine.handlers import _handle_disciplinary_fine
-from ccnl_engine.personal_withholding.fine.rules import ccnl_cap, daily_pay
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.personal_withholding.fine.handlers import (
+    _handle_disciplinary_fine,
+)
+from italian_payroll_engine.personal_withholding.fine.rules import ccnl_cap, daily_pay
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.working_time.hourly.policies import HourlyBase
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.working_time.hourly.policies import HourlyBase
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

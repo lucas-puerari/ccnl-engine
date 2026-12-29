@@ -6,17 +6,17 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.models import CCNLParameters
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.compensation.models import CCNLParameters
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 
 def rates_of(

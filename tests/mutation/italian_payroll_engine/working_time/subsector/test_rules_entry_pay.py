@@ -8,11 +8,11 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.apprenticeship.models import UnderClassificationPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _CCNL = load_ccnl("logistica-trasporto-confetra")
 _GENERAL = EntryPay(

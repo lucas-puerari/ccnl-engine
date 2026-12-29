@@ -7,13 +7,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.compensation.element.indemnity import indemnity_allowances
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.context.request.chain import base_chain
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["bank_pay_change", "year_end_pay_change"]
 
@@ -45,7 +45,7 @@ def bank_pay_change(ctx: RunContext) -> Decimal:
 
     The hours carried into the next year are worth the pay of 31 December of
     their year when the CCNL says so
-    (:attr:`~ccnl_engine.leave.bank.models.OvertimeBank.year_end_pay`).  The
+    (:attr:`~italian_payroll_engine.leave.bank.models.OvertimeBank.year_end_pay`).  The
     level and the facts of the request are those of the run: only the amounts
     of the CCNL and the increments matured go back to that day.
 

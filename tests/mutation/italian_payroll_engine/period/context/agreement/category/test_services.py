@@ -7,20 +7,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.capability.rule.time.services import (
+from italian_payroll_engine.capability.rule.time.services import (
     _overtime_rules,
     _supplement_rules,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.events import NightShiftEvent, OvertimeEvent
-from ccnl_engine.period.context.agreement.category.services import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent
+from italian_payroll_engine.period.context.agreement.category.services import (
     _premiums_by_category,
 )
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from ccnl_engine.working_time.inputs import OvertimeKind
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from tests.mutation.ccnl_engine.working_time.category.builders import (
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.inputs import OvertimeKind
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     SUNDAY,
     TERME,
     WEEKDAY,
@@ -28,7 +28,7 @@ from tests.mutation.ccnl_engine.working_time.category.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _SUNDAY = OvertimeEvent(SUNDAY, Decimal(2), kind=OvertimeKind.REST_DAY)

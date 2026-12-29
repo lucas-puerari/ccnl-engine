@@ -7,20 +7,20 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.presence.inputs import (
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.presence.inputs import (
     validate_duty_days,
     validate_presence_days,
 )
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.event.facade import WORK_EVENT_TYPES
-from ccnl_engine.family.inputs import FamilyComposition
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
-from ccnl_engine.termination.notice.inputs import single_notice
-from ccnl_engine.territorial.province import check_province_code
-from ccnl_engine.validators import (
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.event.facade import WORK_EVENT_TYPES
+from italian_payroll_engine.family.inputs import FamilyComposition
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.surtax.jurisdiction.types import check_surtax_codes
+from italian_payroll_engine.termination.notice.inputs import single_notice
+from italian_payroll_engine.territorial.province import check_province_code
+from italian_payroll_engine.validators import (
     reject,
     require_date,
     require_decimal,
@@ -28,10 +28,10 @@ from ccnl_engine.validators import (
     require_int,
     require_str,
 )
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.facade import WorkEvent
 
 
 def _hours(value: object, path: str) -> Decimal:
@@ -161,7 +161,8 @@ class PeriodFacts:
             one never taken is paid: leave its code out.  Empty: each holiday
             is paid.
         events: Variable work events of the run, each one of the
-            :data:`~ccnl_engine.event.types.WorkEvent` types; a list becomes a tuple.
+            :data:`~italian_payroll_engine.event.types.WorkEvent` types; a list becomes
+            a tuple.
         regione: ISO 3166-2:IT region code for the regional surtax, e.g. ``"IT-45"``,
             ``"IT-BZ"`` / ``"IT-TN"`` for the autonomous provinces.  ``None`` is
             unknown: when the employer withholds, a ``residence_unknown`` decision and

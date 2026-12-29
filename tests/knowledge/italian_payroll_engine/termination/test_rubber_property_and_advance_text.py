@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.events import TfrAdvanceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.events import TfrAdvanceEvent
+from italian_payroll_engine.inputs import (
     DamageClaim,
     DamagedThing,
     EmploymentPeriod,
@@ -21,10 +21,10 @@ from ccnl_engine.inputs import (
     TerminationCause,
     TfrFundBalance,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _ID = "gomma-plastica-federazione-gomma-plastica"

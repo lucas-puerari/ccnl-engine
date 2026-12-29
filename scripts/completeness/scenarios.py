@@ -63,7 +63,7 @@ ALL: Final = "all"
 _NO_TESTS: Final = 5
 _NOT_SNAKE: Final = re.compile(r"[^a-z0-9]+")
 #: The CCNL files of the bundle, whose names are the CCNL ids.
-_AGREEMENTS: Final = "src/ccnl_engine/knowledge/agreement"
+_AGREEMENTS: Final = "src/italian_payroll_engine/knowledge/agreement"
 
 
 def scenario_files(scenarios: Iterable[str], root: Path = ROOT) -> tuple[str, ...]:

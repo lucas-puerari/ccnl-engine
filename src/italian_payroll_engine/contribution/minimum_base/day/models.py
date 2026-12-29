@@ -7,7 +7,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
+    from italian_payroll_engine.contribution.minimum_base.results import (
+        MinimumBaseReason,
+    )
 
 __all__ = ["NO_ABSENCE", "WHOLE_MONTH", "AbsentTime"]
 

@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-    from ccnl_engine.employment.inputs import Apprentice
+    from italian_payroll_engine.apprenticeship.models import (
+        ApprenticeshipUnderClassification,
+    )
+    from italian_payroll_engine.employment.inputs import Apprentice
 
 __all__ = ["levels_below"]
 

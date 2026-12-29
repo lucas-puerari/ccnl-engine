@@ -21,22 +21,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.overtime.band.rules import rate_on
-from ccnl_engine.working_time.overtime.day.rules import DailyCount, shift_known
-from ccnl_engine.working_time.overtime.week.rules import earlier_hours_unknown
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.models import WorkKind
+from italian_payroll_engine.working_time.overtime.band.rules import rate_on
+from italian_payroll_engine.working_time.overtime.day.rules import (
+    DailyCount,
+    shift_known,
+)
+from italian_payroll_engine.working_time.overtime.week.rules import (
+    earlier_hours_unknown,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-    from ccnl_engine.working_time.overtime.policies import OvertimeRate
-    from ccnl_engine.working_time.overtime.tier.rules import Slice
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.working_time.overtime.tier.rules import Slice
 
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
 NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"

@@ -3,7 +3,7 @@
 A day of the week of the worker has its hours (``WorkPattern.weekday_hours``),
 or the week over its days: those stated, else five.  The free days end the week
 with the weekly rest, the day before it too in a week of five
-(:mod:`ccnl_engine.compensation.proration.rules`).  Off those hours go:
+(:mod:`italian_payroll_engine.compensation.proration.rules`).  Off those hours go:
 
 - a holiday, paid a share of the week instead, whatever weekday it falls on: L.
   260/1949 art. 5 c. 1 owes it to who is paid "in relazione alle ore di lavoro",
@@ -27,25 +27,27 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.parental.hourly.inputs import HourlyParentalLeaveEvent
-from ccnl_engine.absence.insured.permit.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
+    HourlyParentalLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.permit.inputs import (
     DisabilityPermitEvent,
     InsuredPermitKind,
 )
-from ccnl_engine.absence.month.room.rules import (
+from italian_payroll_engine.absence.month.room.rules import (
     HOURLY_SUSPENSIONS,
     UNPAID_LEAVES,
     suspended_days,
     whole_days,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
 
 __all__ = ["MonthTime", "WorkerWeek", "month_time", "worker_week"]
 

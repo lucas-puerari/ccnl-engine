@@ -1,7 +1,7 @@
 """Independent annual IRPEF oracle for employees, tax year 2026.
 
 Written from the statutory text, deliberately without importing anything from
-``ccnl_engine``.  It answers one question: given the final annual taxable
+``italian_payroll_engine``.  It answers one question: given the final annual taxable
 employment income, what net ordinary IRPEF does the withholding agent owe
 for the year at the conguaglio?
 
@@ -27,7 +27,7 @@ figure returned here.
 Sources (formulas transcribed on 26 September 2026; the employment
 deduction cross-checked against the practitioner worked example CNDL of
 19 December 2025, 2,550.70 at 21,000 EUR, in
-``tests/mutation/ccnl_engine/irpef/deduction/rules/test_cndl_conguaglio_example.py``;
+``tests/mutation/italian_payroll_engine/irpef/deduction/rules/test_cndl_conguaglio_example.py``;
 not yet against an official one):
 
 - Brackets: art. 11 c. 1 TUIR as replaced by D.Lgs. 216/2023 art. 1 and

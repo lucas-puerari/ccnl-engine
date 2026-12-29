@@ -18,24 +18,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
-from tests.integration.ccnl_engine.surtax.residence.builders import resident
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
+from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _TWENTY_SIXTH = Decimal(26)

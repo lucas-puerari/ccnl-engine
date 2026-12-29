@@ -6,13 +6,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _START, _END = date(2020, 1, 1), date(2026, 3, 31)
 

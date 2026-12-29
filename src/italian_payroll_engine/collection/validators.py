@@ -4,7 +4,7 @@ A collection of a public input is validated element by element, each
 element reported by its position (``"PeriodFacts.events[2]"``) or its key
 (``"YearInput.periods[6]"``), and normalised to a tuple, a frozenset or a
 dict only after every element passed.  Rejections go through
-:func:`~ccnl_engine.validators.reject`, so they carry the
+:func:`~italian_payroll_engine.validators.reject`, so they carry the
 same field, feature and remediation as the scalar validators.
 """
 
@@ -13,7 +13,7 @@ from __future__ import annotations
 import reprlib
 from collections.abc import Callable, Mapping
 
-from ccnl_engine.validators import reject, type_names
+from italian_payroll_engine.validators import reject, type_names
 
 __all__ = ["Item", "frozenset_of", "items_of_type", "mapping_of", "tuple_of"]
 

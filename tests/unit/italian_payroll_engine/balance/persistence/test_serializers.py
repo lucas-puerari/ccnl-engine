@@ -7,21 +7,21 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.balance import serializers as state_codec
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.persistence import serializers
-from ccnl_engine.balance.persistence.models import (
+from italian_payroll_engine.balance import serializers as state_codec
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence import serializers
+from italian_payroll_engine.balance.persistence.models import (
     SchemaMigration,
     StateOrigin,
     StateProducer,
     StoredState,
 )
-from ccnl_engine.balance.persistence.serializers import (
+from italian_payroll_engine.balance.persistence.serializers import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.balance.serializers import DecodedState
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.balance.serializers import DecodedState
+from italian_payroll_engine.errors import InvalidInputError
 
 _CURRENT = PeriodState.SCHEMA_VERSION
 _PRODUCER = StateProducer(StateOrigin.ENGINE, "0.5.0", "audit-synthetic")

@@ -7,16 +7,16 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.handlers import LeaveTerms, _handle_leave_taken
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.handlers import LeaveTerms, _handle_leave_taken
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 _EVENT = LeaveTakenEvent(date(2026, 7, 6), LeaveBucket.FERIE, Decimal(10))
 

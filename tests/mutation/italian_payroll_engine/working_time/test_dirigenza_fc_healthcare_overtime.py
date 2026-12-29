@@ -5,11 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
 _AGREEMENT = "dirigenza-funzioni-centrali-aran"
 

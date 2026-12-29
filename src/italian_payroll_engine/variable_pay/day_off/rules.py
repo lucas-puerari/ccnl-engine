@@ -5,17 +5,17 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.study.inputs import StudyPermitEvent
+from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["day_off_pay"]
 

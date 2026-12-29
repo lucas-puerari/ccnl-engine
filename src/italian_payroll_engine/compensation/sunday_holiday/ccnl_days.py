@@ -13,12 +13,14 @@ from __future__ import annotations
 import datetime as dt
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.holiday.models import easter_sunday
-from ccnl_engine.compensation.sunday_holiday.rules import employed, rest_day
+from italian_payroll_engine.calendar.holiday.models import easter_sunday
+from italian_payroll_engine.compensation.sunday_holiday.rules import employed, rest_day
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["ASCENSION", "CORPUS_DOMINI", "GOOD_FRIDAY", "clause_days", "day_of"]
 

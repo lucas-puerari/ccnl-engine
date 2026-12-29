@@ -4,7 +4,7 @@ A night, holiday or shift event without ``supplement_amount`` is paid
 ``rate * hours * hourly base`` (or ``rate * hours`` for a fixed per-hour
 allowance): the band of its work in
 ``work_rules.time_supplements.supplement_bands`` and the hourly base of
-:mod:`~ccnl_engine.working_time.hourly.policies`.  The band is the one in
+:mod:`~italian_payroll_engine.working_time.hourly.policies`.  The band is the one in
 force on the event date, of the worker's level, and of a role the worker
 holds; without such a role, the band that names none.  When a CCNL has a
 band reserved to a role and the request does not state the roles, the band
@@ -25,34 +25,40 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
-from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
-from ccnl_engine.working_time.inputs import ShiftKind
-from ccnl_engine.working_time.supplement.bands import band_for
-from ccnl_engine.working_time.supplement.base.rules import band_base
-from ccnl_engine.working_time.supplement.daily import day_pay
-from ccnl_engine.working_time.supplement.models import SupplementWork
-from ccnl_engine.working_time.supplement.turn import shift_pay
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
+from italian_payroll_engine.working_time.hourly.validators import (
+    Unstated,
+    reject_underived,
+)
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from italian_payroll_engine.working_time.supplement.bands import band_for
+from italian_payroll_engine.working_time.supplement.base.rules import band_base
+from italian_payroll_engine.working_time.supplement.daily import day_pay
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.supplement.turn import shift_pay
 
 if TYPE_CHECKING:
     import datetime as dt
 
-    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
-    from ccnl_engine.working_time.supplement.daily import DailyQuota
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.hourly.policies import (
+        HourlyBase,
+        HourlyTerms,
+    )
+    from italian_payroll_engine.working_time.supplement.daily import DailyQuota
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = [
     "HOURS_NOT_POSTED",

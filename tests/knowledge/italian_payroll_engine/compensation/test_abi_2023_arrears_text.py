@@ -15,11 +15,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import ArrearsEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.events import ArrearsEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 pytestmark = pytest.mark.census("bancari-abi")
 

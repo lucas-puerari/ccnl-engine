@@ -29,11 +29,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodResult
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     terminate,
     tfr_quota,

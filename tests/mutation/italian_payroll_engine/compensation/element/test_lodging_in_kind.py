@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.compensation.element.indemnity import lodging_in_kind
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.element.indemnity import lodging_in_kind
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 
 
 def _allowance(code: str, *, in_kind: bool, lodging: str | None) -> Allowance:

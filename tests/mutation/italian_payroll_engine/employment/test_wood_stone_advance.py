@@ -5,9 +5,9 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.employment.inputs import Employment
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.employment.inputs import Employment
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
 
 
 def _employment(value: object) -> Employment:

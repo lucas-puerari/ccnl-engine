@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,10 +21,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import NightShiftEvent, TravelAllowanceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import NightShiftEvent, TravelAllowanceEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     Permanent,
@@ -33,11 +33,11 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.types import present
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

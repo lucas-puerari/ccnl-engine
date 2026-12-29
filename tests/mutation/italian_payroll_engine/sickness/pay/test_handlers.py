@@ -17,19 +17,19 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.pay.handlers import (
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.pay.handlers import (
     EpisodePay,
     _grossed,
     _segment_pay,
 )
-from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.pay.month.rules import month_quota, within_month
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _CHAIN = MonthlyPayChain(base=Decimal("2211.43"), seniority=Decimal(0), allowances=())
 _DIVISOR = Decimal(26)

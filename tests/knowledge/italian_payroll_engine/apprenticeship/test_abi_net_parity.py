@@ -27,13 +27,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
     from importlib.resources.abc import Traversable
 
-_CONTRIBUTION = files("ccnl_engine.knowledge").joinpath("contribution")
+_CONTRIBUTION = files("italian_payroll_engine.knowledge").joinpath("contribution")
 _YEARS = sorted(
     (
         entry

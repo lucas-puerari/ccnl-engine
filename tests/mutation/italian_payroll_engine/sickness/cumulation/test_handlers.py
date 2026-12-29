@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.sickness.cumulation.handlers import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.sickness.cumulation.handlers import (
     BAND_CHANGES,
     EXEMPTION_UNKNOWN,
     FIXED_TERM,
@@ -24,14 +24,18 @@ from ccnl_engine.sickness.cumulation.handlers import (
     cumulation_issues,
     year_issues,
 )
-from ccnl_engine.sickness.cumulation.hospital_issues import CONVALESCENCE_UNKNOWN
-from ccnl_engine.sickness.cumulation.results import CumulationReport
-from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.cumulation.hospital_issues import (
+    CONVALESCENCE_UNKNOWN,
+)
+from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+    from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 
 _EPISODE = SicknessEpisode("a", date(2026, 3, 2), date(2026, 3, 13))
 _QUIET = CumulationReport(

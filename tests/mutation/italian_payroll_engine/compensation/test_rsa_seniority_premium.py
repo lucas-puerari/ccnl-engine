@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,9 +21,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.census("rsa-aiop")
 

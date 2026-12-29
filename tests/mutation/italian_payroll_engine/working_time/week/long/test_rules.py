@@ -4,14 +4,18 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.working_time.models import OvertimeBand, TimeSupplementKind, WorkKind
-from ccnl_engine.working_time.week.long.rules import long_week_bands
-from ccnl_engine.working_time.week.rules import with_week_divisor
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.working_time.models import (
+    OvertimeBand,
+    TimeSupplementKind,
+    WorkKind,
+)
+from italian_payroll_engine.working_time.week.long.rules import long_week_bands
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
+from tests.unit.italian_payroll_engine.builders import _series
 
 _OPERAIO = (WorkerCategory.OPERAIO,)
 _IMPIEGATO = (WorkerCategory.IMPIEGATO,)

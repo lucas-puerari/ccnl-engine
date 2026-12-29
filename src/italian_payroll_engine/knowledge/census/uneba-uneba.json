@@ -11,13 +11,13 @@
         "section": "Art. 71"
       },
       "discriminant": "late",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[delay]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day-in-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[delay]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day-in-hours]"
       ],
       "remediation": "Recheck art. 71 (PDF p. 77)."
     },
@@ -30,11 +30,11 @@
         "section": "Art. 19"
       },
       "discriminant": "parity_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "agency_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]"
       ],
       "remediation": "Recheck art. 19 (PDF p. 29): the agency worker has the pay of the workers of the same job: the agency states this ccnl_id and level."
     },
@@ -47,12 +47,12 @@
         "section": "Art. 55"
       },
       "discriminant": "ferie",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
       ],
       "remediation": "Recheck art. 55 (PDF p. 61): 26 days, a twelfth a month."
     },
@@ -65,11 +65,11 @@
         "section": "Art. 55"
       },
       "discriminant": "ferie_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
       ],
       "remediation": "Recheck art. 55 (PDF p. 61): the 164 hours are the 26 days, 1,542.86 either way at level 4S."
     },
@@ -97,14 +97,14 @@
         "section": "Art. 50"
       },
       "discriminant": "rol_nine_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]"
       ],
       "remediation": "Recheck art. 50 (PDF p. 59): 57.66 hours. DECLARED READINGS: a month above 15 days counts whole, 45.20 at level 4S; for a full time of fewer than 38 hours, whose days are absorbed 'fino a concorrenza', the run grants them whole, since the text gives no measure."
     },
@@ -117,12 +117,12 @@
         "section": "Art. 55-56"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_fraction_of_the_last_month[16-days]"
       ],
       "remediation": "Recheck art. 55 (PDF p. 62): fractions 'superiori a 15 giorni' count whole."
     },
@@ -135,11 +135,11 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "administrative_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
       ],
       "remediation": "Recheck All. 4, profile 13 Impiegato amministrativo, level 4, 24 months (PDF p. 109), and the bands of art. 22 (pp. 36-37)."
     },
@@ -152,11 +152,11 @@
         "section": "All. 4 profile 1 and 4"
       },
       "discriminant": "animator_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]"
       ],
       "remediation": "Recheck All. 4, profile 4 Animatore professionale, 3S, 36 months (PDF p. 102), and the bands of art. 22 (pp. 36-37)."
     },
@@ -169,12 +169,12 @@
         "section": "All. 4 profiles 16-17"
       },
       "discriminant": "animator_helper_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 17 Animatore-accompagnatore, level 5, 18 months (PDF p. 112), and the bands of art. 22 (pp. 36-37)."
     },
@@ -187,12 +187,12 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "aux_coordinator_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]"
       ],
       "remediation": "Recheck All. 4, profile 11 Coordinatore servizi ausiliari, 4S, 24 months (PDF p. 107), and the bands of art. 22 (pp. 36-37)."
     },
@@ -205,12 +205,12 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "auxiliary_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]"
       ],
       "remediation": "Recheck All. 4, profile 24 Addetto servizi ausiliari, level 6, 18 months (PDF p. 118), and the bands of art. 22 (pp. 36-37)."
     },
@@ -223,12 +223,12 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "care_worker_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 16 Operatore generico di assistenza, level 5, 18 months (PDF p. 112), and the bands of art. 22 (pp. 36-37)."
     },
@@ -241,12 +241,12 @@
         "section": "All. 4 profiles 11-12"
       },
       "discriminant": "childcare_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]"
       ],
       "remediation": "Recheck All. 4, profile 12 Puericultrice, 4S, 24 months (PDF p. 108), and the bands of art. 22 (pp. 36-37)."
     },
@@ -259,11 +259,11 @@
         "section": "All. 4 profiles 4-5"
       },
       "discriminant": "clerical_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
       ],
       "remediation": "Recheck All. 4, profiles 5 and 6, level 3, 36 months (PDF p. 103-104), and the bands of art. 22 (pp. 36-37)."
     },
@@ -276,12 +276,12 @@
         "section": "All. 4 profile 20"
       },
       "discriminant": "clerk_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 20 Impiegato d'ordine, level 5, 18 months (PDF p. 115), and the bands of art. 22 (pp. 36-37)."
     },
@@ -294,11 +294,11 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "cook_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
       ],
       "remediation": "Recheck All. 4, profile 15 Cuoco, level 4, 24 months (PDF p. 111), and the bands of art. 22 (pp. 36-37)."
     },
@@ -311,12 +311,12 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "driver_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 22 Autista, level 5, 18 months (PDF p. 116), and the bands of art. 22 (pp. 36-37)."
     },
@@ -359,12 +359,12 @@
         "section": "Art. 21-22"
       },
       "discriminant": "eligible_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_levels_without_an_apprenticeship[Q]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_levels_without_an_apprenticeship[1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_levels_without_an_apprenticeship[Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_levels_without_an_apprenticeship[1]"
       ],
       "remediation": "Recheck art. 22 (PDF p. 34): levels 2 to 6; the durations (p. 37) do not list level 6S, which has no track."
     },
@@ -392,27 +392,27 @@
         "section": "Art. 22"
       },
       "discriminant": "first_band",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5S-None-9-1322.48]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5S-None-9-1322.48]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
       ],
       "remediation": "Recheck art. 22 (PDF pp. 36-37): 85% of the minimo in the first half of the training."
     },
@@ -425,11 +425,11 @@
         "section": "All. 4 profiles 6-8"
       },
       "discriminant": "head_cook_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
       ],
       "remediation": "Recheck All. 4, profile 8 Capo cuoco, level 3, 36 months (PDF p. 105), and the bands of art. 22 (pp. 36-37)."
     },
@@ -442,12 +442,12 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "kitchen_aide_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 23 Aiuto cuoco, level 5, 18 months (PDF p. 117), and the bands of art. 22 (pp. 36-37)."
     },
@@ -460,12 +460,12 @@
         "section": "All. 4 profiles 21-22"
       },
       "discriminant": "lifeguard_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 21 Bagnino, level 5, 18 months (PDF p. 116), and the bands of art. 22 (pp. 36-37)."
     },
@@ -478,12 +478,12 @@
         "section": "All. 4 profile 1 and 4"
       },
       "discriminant": "managerial_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]"
       ],
       "remediation": "Recheck All. 4, profile 1 Segretario con funzioni direttive, 36 months (PDF p. 102), and the bands of art. 22 (pp. 36-37)."
     },
@@ -496,14 +496,14 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "oss_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[oss]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[oss]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
       ],
       "remediation": "Recheck All. 4, profile 10 (PDF p. 107). DECLARED READING: 18 months for the OSS of level 4 too: 74.69 a month more in months 10 to 12 and 149.39 in months 19 to 24."
     },
@@ -516,12 +516,12 @@
         "section": "Art. 22"
       },
       "discriminant": "oss_4s",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[oss]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[oss]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]"
       ],
       "remediation": "Recheck art. 22, nota a verbale (PDF p. 37)."
     },
@@ -549,12 +549,12 @@
         "section": "All. 4 profiles 17-18"
       },
       "discriminant": "qualified_worker_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 18 Operaio qualificato, level 5, 18 months (PDF p. 113), and the bands of art. 22 (pp. 36-37)."
     },
@@ -567,27 +567,27 @@
         "section": "Art. 22"
       },
       "discriminant": "second_band",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5S-None-9-1322.48]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3S-None-18-1520.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-11-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-standard_24-12-1388.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5S-None-9-1322.48]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-8-1155.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[6-None-9-1223.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-8-1311.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4S-oss-9-1388.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-9-1344.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-oss-18-1493.89]"
       ],
       "remediation": "Recheck art. 22 (PDF pp. 36-37): 90% of the minimo in the second half."
     },
@@ -600,13 +600,13 @@
         "section": "All. 4 percorso formativo"
       },
       "discriminant": "secretary_level_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-0-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-17-1550.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[2-None-18-1642.04]"
       ],
       "remediation": "Recheck All. 4, profile 1 Segretario con funzioni direttive, 36 months (PDF p. 102), and the bands of art. 22 (pp. 36-37)."
     },
@@ -619,11 +619,11 @@
         "section": "All. 4 profiles 13-14"
       },
       "discriminant": "specialised_worker_24_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_24]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[4-standard_24-12-1344.50]"
       ],
       "remediation": "Recheck All. 4, profile 14 Operaio specializzato, level 4, 24 months (PDF p. 110), and the bands of art. 22 (pp. 36-37)."
     },
@@ -636,12 +636,12 @@
         "section": "All. 4 profiles 18-19"
       },
       "discriminant": "switchboard_18_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_18]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-8-1217.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[5-None-9-1289.39]"
       ],
       "remediation": "Recheck All. 4, profile 19 Centralinista, level 5, 18 months (PDF p. 114), and the bands of art. 22 (pp. 36-37)."
     },
@@ -654,11 +654,11 @@
         "section": "All. 4 profiles 8-9"
       },
       "discriminant": "workshop_master_36_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[standard_36]",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_increment[3-None-17-1384.28]"
       ],
       "remediation": "Recheck All. 4, profile 9 Maestro del lavoro, level 3, 36 months (PDF p. 106), and the bands of art. 22 (pp. 36-37)."
     },
@@ -671,11 +671,11 @@
         "section": "Art. 75"
       },
       "discriminant": "contractor_transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_a_new_contractor_keeps_the_increments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_a_new_contractor_keeps_the_increments"
       ],
       "remediation": "Recheck art. 75 b (PDF p. 81): the new contractor pays the tables of this contract and the increments already matured."
     },
@@ -688,11 +688,11 @@
         "section": "Art. 5, applicazione di altri CCNL"
       },
       "discriminant": "conversion_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[from-40-hours]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[from-40-hours]"
       ],
       "remediation": "Recheck art. 5 (PDF pp. 17-18): the hours past 38 of the old week are an ad personam element at the minimo of this contract; an old week above 38 hours paid less is withheld in the same way. The amount is set once, in the company agreement."
     },
@@ -705,11 +705,11 @@
         "section": "Art. 5, applicazione di altri CCNL"
       },
       "discriminant": "conversion_protected",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[other-ccnl]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[other-ccnl]"
       ],
       "remediation": "Recheck art. 5 (PDF p. 17): what exceeds the pay of the level becomes increments (SeniorityFact), then a superminimo, an individual element that the national increases absorb only with a second-level agreement of the first year (absorbable is the caller's)."
     },
@@ -722,11 +722,11 @@
         "section": "Art. 42"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
       ],
       "remediation": "Recheck art. 42 (PDF p. 52): the day is a 26th of the month, the hour a 164th."
     },
@@ -739,11 +739,11 @@
         "section": "Art. 41"
       },
       "discriminant": "disability_protected",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[unfit]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[unfit]"
       ],
       "remediation": "Recheck art. 41 (PDF pp. 51-52): the level of the new job, and the pay of fact kept as an individual element of the caller."
     },
@@ -756,21 +756,21 @@
         "section": "Art. 43"
       },
       "discriminant": "general_levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[Q]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6]"
       ],
       "remediation": "Recheck Tabella A, art. 43 (PDF p. 52)."
     },
@@ -798,11 +798,11 @@
         "section": "Art. 43"
       },
       "discriminant": "grandfathered_ermt",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_territorial_element_each_institution_pays"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_territorial_element_each_institution_pays"
       ],
       "remediation": "Recheck art. 43, E.R.M.T. (PDF p. 54): the amount is the one each institution already pays, with no table in the contract: the caller states it (EmployerProfile.second_level_elements)."
     },
@@ -815,11 +815,11 @@
         "section": "Art. 38"
       },
       "discriminant": "higher_duties",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_days_of_the_higher_duties_are_paid_at_their_level"
       ],
       "remediation": "Recheck art. 38 (PDF p. 50). The days are month segments of the caller; past three months the level is the caller's new level_code."
     },
@@ -862,11 +862,11 @@
         "section": "Art. 42"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: workplace_injury, overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_uneba"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -879,12 +879,12 @@
         "section": "Art. -2"
       },
       "discriminant": "promotion_ad_personam",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[promotion]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[above-the-minimo]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[promotion]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_pay_kept_at_a_change[above-the-minimo]"
       ],
       "remediation": "Recheck art. 40 (PDF p. 50): what exceeds the minimo of the new level is a non-absorbable individual element of the caller."
     },
@@ -897,11 +897,11 @@
         "section": "Art. 43"
       },
       "discriminant": "quadri_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[Q].fixed_allowances[IND_FUN]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[Q].fixed_allowances[IND_FUN]",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_quadri_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_quadri_allowance"
       ],
       "remediation": "Recheck art. 43, Indennità di funzione (PDF p. 53)."
     },
@@ -914,21 +914,21 @@
         "section": "Art. 43"
       },
       "discriminant": "regional_table_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[Q]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_three_tranches_of_the_minimo[6]"
       ],
       "remediation": "Recheck art. 43 (PDF p. 53). The increases of the regions with a second-level agreement are counted from the Tabella B of the CCNL 2017-2019 (art. 43, printed p. 50): level 4S 1,397.86 + 70.00 = 1,467.86, the Tabella A of every other region, since the 20.00 of the quota A were in the minimo everywhere from 1 January 2022. One table for all."
     },
@@ -956,11 +956,11 @@
         "section": "Art. 49"
       },
       "discriminant": "lodging",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.board_prices.lodging_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.board_prices.lodging_month",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
       ],
       "remediation": "Recheck art. 49 (PDF p. 57)."
     },
@@ -973,11 +973,11 @@
         "section": "Art. 49"
       },
       "discriminant": "meal",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.board_prices.meal",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.board_prices.meal",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_meals_and_the_lodging_come_off_the_net"
       ],
       "remediation": "Recheck art. 49 (PDF p. 57): a higher price of the second level is BoardTakenEvent.meal_price."
     },
@@ -1005,12 +1005,12 @@
         "section": "Art. 57"
       },
       "discriminant": "within_24_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "call_back",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[2-recalls]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_day_shift_without_the_recall_has_no_premium"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[2-recalls]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_day_shift_without_the_recall_has_no_premium"
       ],
       "remediation": "Recheck art. 57 (PDF p. 63): the caller states the service richiamo_in_servizio, and the hours as overtime."
     },
@@ -1023,11 +1023,11 @@
         "section": "All. 7"
       },
       "discriminant": "father_unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 125-126): no pay; the days count in the service, so the AbsenceEvent leaves the ratei whole. The number of days is a limit the firm checks."
     },
@@ -1040,11 +1040,11 @@
         "section": "All. 7"
       },
       "discriminant": "five_days_three_to_eight",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "child_sickness_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 125-126): no pay; the days count in the service, so the AbsenceEvent leaves the ratei whole. The number of days is a limit the firm checks."
     },
@@ -1057,11 +1057,11 @@
         "section": "All. 7"
       },
       "discriminant": "unlimited_under_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "child_sickness_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 125-126): no pay; the days count in the service, so the AbsenceEvent leaves the ratei whole. The number of days is a limit the firm checks."
     },
@@ -1074,11 +1074,11 @@
         "section": "All. 7"
       },
       "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 125-126): no pay; the days count in the service, so the AbsenceEvent leaves the ratei whole. The number of days is a limit the firm checks."
     },
@@ -1121,14 +1121,14 @@
         "section": "Art. 43"
       },
       "discriminant": "written_assignment",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].fixed_allowances[COORDINAMENTO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].fixed_allowances[COORDINAMENTO]",
       "calculation": "coordination_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[None-50.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[41.32-8.68]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[60.00-0.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance_is_in_the_14th_and_the_tfr"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[None-50.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[41.32-8.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance[60.00-0.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_coordination_allowance_is_in_the_14th_and_the_tfr"
       ],
       "remediation": "Recheck art. 43, Salario accessorio (PDF p. 53). The caller states the role coordinatore while the written task lasts; an amount already paid for the same title is the individual element coordinamento_in_atto."
     },
@@ -1141,11 +1141,11 @@
         "section": "Art. 62"
       },
       "discriminant": "parental_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]"
       ],
       "remediation": "Recheck art. 62 (PDF p. 69): 30% for the whole of the longer leave, a ParentalLeaveEvent (D.Lgs. 151/2001 art. 33)."
     },
@@ -1158,11 +1158,11 @@
         "section": "Art. 62"
       },
       "discriminant": "three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[disabled-relative]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[disabled-relative]"
       ],
       "remediation": "Recheck art. 62, Figli con disabilità grave (PDF p. 69): the three days of L. 104/1992 art. 33."
     },
@@ -1175,11 +1175,11 @@
         "section": "Art. 72"
       },
       "discriminant": "remitted_inps",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_a_fine_stops_at_three_hours"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_a_fine_stops_at_three_hours"
       ],
       "remediation": "Recheck art. 72 (PDF pp. 77-78): 'devoluto all'INPS': a net deduction the employer pays on to INPS."
     },
@@ -1192,11 +1192,11 @@
         "section": "Art. 72"
       },
       "discriminant": "three_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_a_fine_stops_at_three_hours"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_a_fine_stops_at_three_hours"
       ],
       "remediation": "Recheck art. 72 c (PDF p. 77). The fine is a net deduction the employer pays to INPS (PDF p. 78)."
     },
@@ -1209,11 +1209,11 @@
         "section": "Art. 72"
       },
       "discriminant": "precautionary",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]"
       ],
       "remediation": "Recheck art. 72, Sospensione cautelare (PDF p. 79): six working days at most, paid when the justifications are accepted: the caller states the absence only when they are not."
     },
@@ -1226,11 +1226,11 @@
         "section": "Art. 72"
       },
       "discriminant": "ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[day]"
       ],
       "remediation": "Recheck art. 72 d (PDF p. 77): the days, ten at most, are an AbsenceEvent of reason disciplinary_suspension with no pay due."
     },
@@ -1307,7 +1307,7 @@
       "calculation": "fixed_term_extension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_a_fixed_term_that_goes_on"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_a_fixed_term_that_goes_on"
       ],
       "remediation": "Recheck art. 18 g (PDF pp. 27-28), which repeats art. 22 c. 1 of D.Lgs. 81/2015."
     },
@@ -1324,7 +1324,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_a_fixed_term_that_goes_on"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_a_fixed_term_that_goes_on"
       ],
       "remediation": "Recheck art. 18 g (PDF pp. 27-28), which repeats art. 22 c. 1 of D.Lgs. 81/2015."
     },
@@ -1337,11 +1337,11 @@
         "section": "Art. 18-19"
       },
       "discriminant": "proportional_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules",
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_a_fixed_term_has_the_pay_and_the_ratei_of_the_others"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_a_fixed_term_has_the_pay_and_the_ratei_of_the_others"
       ],
       "remediation": "Recheck art. 18 i (PDF p. 28)."
     },
@@ -1354,13 +1354,13 @@
         "section": "Art. 46"
       },
       "discriminant": "annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[hired-in-the-tep]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[four-months]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_an_end_on_the_last_day_of_the_fourteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[hired-in-the-tep]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[four-months]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_an_end_on_the_last_day_of_the_fourteenth"
       ],
       "remediation": "Recheck art. 46 (PDF p. 56): the pay in force on 30 June, the twelve months before 1 July, paid in July (parameters.fourteenth_payment_day)."
     },
@@ -1373,13 +1373,13 @@
         "section": "Art. 46"
       },
       "discriminant": "offset",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_prior_extra_offset",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_prior_extra_offset",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[unstated]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[part]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[whole]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[unstated]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[part]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_pay_beyond_the_thirteenth_is_taken_off_the_14th[whole]"
       ],
       "remediation": "Recheck art. 46 (PDF p. 56): the caller states the pay beyond the tredicesima (Employment.prior_extra_month_amount); unstated, the quattordicesima is whole, with a notice."
     },
@@ -1392,11 +1392,11 @@
         "section": "Art. 80"
       },
       "discriminant": "tep_repealed_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.fourteenth_accrual",
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[hired-in-the-tep]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[hired-in-the-tep]"
       ],
       "remediation": "Recheck art. 80 (PDF p. 85): from 1 February 2025 no worker takes a share of the quattordicesima."
     },
@@ -1409,13 +1409,13 @@
         "section": "Art. 78"
       },
       "discriminant": "employee_share",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].employee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].employee",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[march]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[14th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[13th]"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[14th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[13th]"
       ],
       "remediation": "Recheck art. 78 (PDF p. 83): 1.00 for fourteen payments."
     },
@@ -1428,16 +1428,16 @@
         "section": "Art. 78"
       },
       "discriminant": "employer_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].employer",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].employer",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[march]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[14th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[13th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_health_fund_of_a_part_time",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_a_short_term_has_no_health_fund[three-months]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_a_short_term_has_no_health_fund[a-day-less]"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[14th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_on_fourteen_payments[13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_health_fund_of_a_part_time",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_a_short_term_has_no_health_fund[three-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_a_short_term_has_no_health_fund[a-day-less]"
       ],
       "remediation": "Recheck art. 78 (PDF p. 83). DECLARED READING: the 2.00 euro of 2026 are added to the 6.00, 8.00 a month; in place of the 1.00 of 2020 they would be 7.00, 14.00 a year less, on the employer alone. A term of exactly three months, neither 'inferiore' nor 'superiore', is in."
     },
@@ -1450,17 +1450,17 @@
         "section": "Art. 78"
       },
       "discriminant": "nonpayment_compensation",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].alternative",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.health_funds[sanita_uneba].alternative",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-march]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-14th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-13th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-march]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-14th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-13th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_element_is_in_the_hour_and_in_the_tfr"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-14th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[full-13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-14th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_of_who_is_not_enrolled[part-13th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_element_is_in_the_hour_and_in_the_tfr"
       ],
       "remediation": "Recheck art. 78 (PDF p. 83): due when the employer states that it pays no fund; not to who refused to enrol, for whom the employer names the fund."
     },
@@ -1503,13 +1503,13 @@
         "section": "Art. 23"
       },
       "discriminant": "new_hires",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.daily_presence_allowances[FLESSIBILITA_DOMICILIARE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.daily_presence_allowances[FLESSIBILITA_DOMICILIARE]",
       "calculation": "home_care_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_home_care_allowance_is_of_the_later_hires[hired0-allowance0]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_home_care_allowance_is_of_the_later_hires[hired1-allowance1]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_days_of_home_care_must_be_stated"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_home_care_allowance_is_of_the_later_hires[hired0-allowance0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_home_care_allowance_is_of_the_later_hires[hired1-allowance1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_days_of_home_care_must_be_stated"
       ],
       "remediation": "Recheck art. 23 (PDF p. 41). DECLARED READING: hires from 14 February 2020 on, when the CCNL 2017-2019 brought the clause in, not after 24 January 2025: 11.00 a month for 22 days. The caller states the role assistenza_domiciliare and the days (PeriodFacts.presence_days)."
     },
@@ -1522,14 +1522,14 @@
         "section": "Art. 66"
       },
       "discriminant": "annual_settlement",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.banked_overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.banked_overtime",
       "calculation": "hours_bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_premium_of_a_banked_overtime_hour",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[may]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_the_year_before_are_paid_in_june[june]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_premium_of_a_banked_overtime_hour",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
       ],
       "remediation": "Recheck arts. 52, 53 and 66 (PDF pp. 59-60, 72-73). The caller states the hours left of the years before in the opening balance; the hours in debt are an AbsenceEvent of the run of June, or of the last one. DECLARED READING: the premium paid on a banked hour is that of art. 52, 2.35 an hour at level 4S: 'prevista all'articolo seguente' points to art. 53, which has none for the overtime."
     },
@@ -1557,11 +1557,11 @@
         "section": "All. 7"
       },
       "discriminant": "annex_2025_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
       ],
       "remediation": "Recheck Allegato 7 (PDF p. 121): the leaves from 1 January 2025."
     },
@@ -1574,11 +1574,11 @@
         "section": "Art. 62"
       },
       "discriminant": "compulsory_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
       ],
       "remediation": "Recheck art. 62 (PDF p. 67). The whole indemnity of INPS, its part for the 13th and the 14th included, is set against the 100%: 'salvo che l'indennità economica dell'INPS non raggiunga un importo superiore' (PDF p. 121); without that part the top-up would be 267.43 in place of 54.86 in a month of 31 days at level 4S."
     },
@@ -1591,12 +1591,12 @@
         "section": "Art. 62"
       },
       "discriminant": "mandatory_five_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity.integration_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity.integration_months",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_top_up_lasts_five_months[fifth-month]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_top_up_lasts_five_months[sixth-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_top_up_lasts_five_months[fifth-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_top_up_lasts_five_months[sixth-month]"
       ],
       "remediation": "Recheck art. 62 (PDF pp. 66-67)."
     },
@@ -1609,11 +1609,11 @@
         "section": "Art. 62"
       },
       "discriminant": "thirteenth_20pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_maternity_reaches_the_whole_pay"
       ],
       "remediation": "Recheck art. 62 (PDF p. 67). The 20% of the CCNL 2017-2019 is no longer in the text: the months count whole for the 13th and the 14th."
     },
@@ -1641,11 +1641,11 @@
         "section": "Art. 61"
       },
       "discriminant": "callup",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.military_recall",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.military_recall",
       "calculation": "military_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_recall"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_recall"
       ],
       "remediation": "Recheck art. 61 (PDF p. 65). DECLARED READING: the indemnity of L. 653/1940, two months at the whole pay, for every worker (C. Cost. 136/1984), in place of one month whole and two at half; the clause is silent on the accruals: the recall stops the ferie and the ratei and stays in the TFR."
     },
@@ -1658,12 +1658,12 @@
         "section": "Art. 53"
       },
       "discriminant": "shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[night-in-shift]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[night-unplanned]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[night-in-shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[night-unplanned]"
       ],
       "remediation": "Recheck art. 53 a and b (PDF p. 60)."
     },
@@ -1676,11 +1676,11 @@
         "section": "Art. 53"
       },
       "discriminant": "unplanned",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
-      "calculation": "src/ccnl_engine/working_time: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
+      "calculation": "src/italian_payroll_engine/working_time: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[uneba-uneba-6S-event7-night_work-17.02]"
+        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[uneba-uneba-6S-event7-night_work-17.02]"
       ],
       "remediation": "Recheck the 25% premium when the text changes."
     },
@@ -1693,11 +1693,11 @@
         "section": "Art. 56"
       },
       "discriminant": "active_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[active-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[active-night]"
       ],
       "remediation": "Recheck art. 56 (PDF p. 63): the hours of the call are overtime of art. 52."
     },
@@ -1710,11 +1710,11 @@
         "section": "Art. 56"
       },
       "discriminant": "passive_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.standby_rules.night_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.standby_rules.night_rate",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[3-nights]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[3-nights]"
       ],
       "remediation": "Recheck art. 56 (PDF p. 63)."
     },
@@ -1727,12 +1727,12 @@
         "section": "Art. 56"
       },
       "discriminant": "standby",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.standby_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.standby_rules",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[4-hours]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[12-hours]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[4-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_on_call_and_recalled[12-hours]"
       ],
       "remediation": "Recheck art. 56 (PDF p. 62): 1.00 an hour, turns from 4 to 12 hours. An amount up to 2.00 agreed at the second level is a BonusEvent for the difference. DECLARED READING: in the TFR base, 7.11 a month of quota at 96 hours."
     },
@@ -1745,11 +1745,11 @@
         "section": "Art. 52"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1762,11 +1762,11 @@
         "section": "Art. 52"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1779,11 +1779,11 @@
         "section": "Art. 52"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1796,11 +1796,11 @@
         "section": "Art. 52"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1813,12 +1813,12 @@
         "section": "All. 7"
       },
       "discriminant": "30pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 122-123): the indemnities and the lengths of D.Lgs. 151/2001 arts. 32 and 34, with no top-up. The caller states the days already taken (ParentalLeaveTaken)."
     },
@@ -1831,12 +1831,12 @@
         "section": "All. 7"
       },
       "discriminant": "annex_father_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 123-124): the indemnities and the lengths of D.Lgs. 151/2001 arts. 32 and 34, with no top-up. The caller states the days already taken (ParentalLeaveTaken)."
     },
@@ -1849,12 +1849,12 @@
         "section": "All. 7"
       },
       "discriminant": "annex_mother_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 122-123): the indemnities and the lengths of D.Lgs. 151/2001 arts. 32 and 34, with no top-up. The caller states the days already taken (ParentalLeaveTaken)."
     },
@@ -1882,13 +1882,13 @@
         "section": "Art. 62"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[delay]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_an_absence_loses_its_pay[delay]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck art. 62, Congedo parentale a ore (PDF p. 68): the hour of art. 42, and the share of the law."
     },
@@ -1901,11 +1901,11 @@
         "section": "Art. 62"
       },
       "discriminant": "nursing_breaks",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[nursing]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[nursing]"
       ],
       "remediation": "Recheck art. 62, Riposi giornalieri (PDF pp. 68-69)."
     },
@@ -1918,11 +1918,11 @@
         "section": "All. 7"
       },
       "discriminant": "nursing_multiple",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[nursing]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[nursing]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 124-125): for a multiple birth the caller states the hours doubled."
     },
@@ -1935,12 +1935,12 @@
         "section": "All. 7"
       },
       "discriminant": "single_parent_10_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 124): the indemnities and the lengths of D.Lgs. 151/2001 arts. 32 and 34, with no top-up. The caller states the days already taken (ParentalLeaveTaken)."
     },
@@ -1953,12 +1953,12 @@
         "section": "All. 7"
       },
       "discriminant": "total_10_11_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_parental_leave[80]"
       ],
       "remediation": "Recheck Allegato 7 (PDF pp. 124): the indemnities and the lengths of D.Lgs. 151/2001 arts. 32 and 34, with no top-up. The caller states the days already taken (ParentalLeaveTaken)."
     },
@@ -1971,11 +1971,11 @@
         "section": "Art. 21"
       },
       "discriminant": "elastic_increase",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[added]"
       ],
       "remediation": "Recheck art. 21 H (PDF p. 33). DECLARED READING: the 'maggiorazione complessiva' of 36% is out of the TFR, as that of the supplementary hours: 9.48 of quota on ten hours at level 4S. Not for a part time planned in shifts (PDF p. 33): the caller sends no such hours."
     },
@@ -1988,11 +1988,11 @@
         "section": "Art. 21 lett. H"
       },
       "discriminant": "elastic_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[moved]"
       ],
       "remediation": "Recheck art. 21 H (PDF p. 33): 6% on the hours moved. Not for a part time planned in shifts (PDF p. 33): the caller sends no such hours."
     },
@@ -2005,16 +2005,16 @@
         "section": "Art. 21 lett. B"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[*].base_salary",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[moved]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[added]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[overtime]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[part]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[overtime]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[part]"
       ],
       "remediation": "Recheck art. 21 B (PDF p. 30): Employment.weekly_hours over the 38 of the CCNL."
     },
@@ -2027,12 +2027,12 @@
         "section": "Art. 21"
       },
       "discriminant": "supplemental",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[supplementary-banked]"
       ],
       "remediation": "Recheck art. 21 G (PDF p. 32). The 36% is 'comprensiva' of the later institutes, the TFR with them."
     },
@@ -2045,11 +2045,11 @@
         "section": "All. 7"
       },
       "discriminant": "annex_100",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
       "calculation": "paternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[father]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[father]"
       ],
       "remediation": "Recheck Allegato 7 (PDF p. 122)."
     },
@@ -2062,11 +2062,11 @@
         "section": "Art. 62"
       },
       "discriminant": "compulsory_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence",
       "calculation": "paternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[father]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[father]"
       ],
       "remediation": "Recheck art. 62 (PDF pp. 66-67): ten days, twenty for a multiple birth, at the 100% INPS pays."
     },
@@ -2094,11 +2094,11 @@
         "section": "Art. 17-18"
       },
       "discriminant": "payout_accruals",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
       "calculation": "probation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 17 (PDF p. 25). DECLARED READING: the hours of ROL, which the clause does not list, are paid with the ferie: 45.20 for a month at level 4S."
     },
@@ -2111,11 +2111,11 @@
         "section": "Art. 17-18"
       },
       "discriminant": "termination_accruals",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules.termination",
       "calculation": "probation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_an_end_in_the_probation"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_an_end_in_the_probation"
       ],
       "remediation": "Recheck art. 17 (PDF p. 25). DECLARED READING: the hours of ROL, which the clause does not list, are paid with the ferie: 45.20 for a month at level 4S."
     },
@@ -2128,12 +2128,12 @@
         "section": "Art. 59"
       },
       "discriminant": "family",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.relocation_child_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.relocation_child_share",
       "calculation": "relocation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_transfer[alone]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_transfer[family]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_transfer[alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_transfer[family]"
       ],
       "remediation": "Recheck art. 59 (PDF p. 64). The refunds of the journey, the furniture and the rent lost are costs, not pay."
     },
@@ -2266,11 +2266,11 @@
         "section": "All. 3 formazione"
       },
       "discriminant": "training_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "safety_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
       ],
       "remediation": "Recheck Allegato 3 on the training (PDF p. 101): the hours granted for a course the worker did not end 'verranno recuperate o trattenute': an AbsenceEvent with no pay due, the ratei whole."
     },
@@ -2313,12 +2313,12 @@
         "section": "Art. 80"
       },
       "discriminant": "tep_repealed_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments.freezes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments.freezes",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[day-after]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[of-the-tep]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[day-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[of-the-tep]"
       ],
       "remediation": "Recheck art. 80 (PDF p. 85): from 1 February 2025 the hire date counts for the first increment of the hires after 14 February 2020."
     },
@@ -2331,11 +2331,11 @@
         "section": "Art. 75-76"
       },
       "discriminant": "transfer_preserved",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_a_new_contractor_keeps_the_increments"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_a_new_contractor_keeps_the_increments"
       ],
       "remediation": "Recheck art. 75 b (PDF p. 81): the caller states the service from the first employer."
     },
@@ -2348,26 +2348,26 @@
         "section": "Art. 48"
       },
       "discriminant": "triennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[Q]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[3S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[4S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[5S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[6S]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[old-hire]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[last-day]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[day-after]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[of-the-tep]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[maximum]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[3S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[4S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[5S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[6S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_amount_of_an_increment[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[old-hire]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[last-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[day-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[of-the-tep]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_suspension_of_the_increments[maximum]"
       ],
       "remediation": "Recheck art. 48 (PDF p. 57). The seniority is suspended from 1 June 2020 to 31 December 2022, 31 months, for who was hired by 14 February 2020; months stated as recognised on a day are taken as they are."
     },
@@ -2380,15 +2380,15 @@
         "section": "Art. 22"
       },
       "discriminant": "apprentice_probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules.after_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules.after_probation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[apprentice-in-prova]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[apprentice-after]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[worker-in-prova]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_end_of_the_probation_is_asked_to_the_apprentices[True]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_end_of_the_probation_is_asked_to_the_apprentices[False]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[apprentice-in-prova]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[apprentice-after]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_sickness_in_the_probation[worker-in-prova]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_end_of_the_probation_is_asked_to_the_apprentices[True]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_end_of_the_probation_is_asked_to_the_apprentices[False]"
       ],
       "remediation": "Recheck art. 22, Malattia (PDF p. 37). DECLARED READING: the clause names the apprentices alone, the other workers have the treatment in the probation too: 350.11 on eleven days at level 4S."
     },
@@ -2401,14 +2401,14 @@
         "section": "Art. 69"
       },
       "discriminant": "comporto_365",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_place_is_kept_for_365_days[day-365]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_place_is_kept_for_365_days[day-366]",
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_the_top_up_follows_inps_over_two_years[4-498.06]",
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_the_top_up_follows_inps_over_two_years[7-0.00]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_place_is_kept_for_365_days[day-365]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_place_is_kept_for_365_days[day-366]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_uneba_sickness_text.py::test_the_top_up_follows_inps_over_two_years[4-498.06]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_uneba_sickness_text.py::test_the_top_up_follows_inps_over_two_years[7-0.00]"
       ],
       "remediation": "Recheck art. 69 (PDF p. 75)."
     },
@@ -2421,11 +2421,11 @@
         "section": "Art. 69"
       },
       "discriminant": "days_18_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_the_eighteenth_day_reaches_the_whole_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_uneba_sickness_text.py::test_the_eighteenth_day_reaches_the_whole_pay"
       ],
       "remediation": "Recheck art. 69 at the next renewal"
     },
@@ -2438,12 +2438,12 @@
         "section": "Art. 69"
       },
       "discriminant": "days_1_17",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent",
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_what_inps_denies_is_not_topped_up"
+        "tests/knowledge/italian_payroll_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent",
+        "tests/knowledge/italian_payroll_engine/sickness/test_uneba_sickness_text.py::test_what_inps_denies_is_not_topped_up"
       ],
       "remediation": "Recheck art. 69 (PDF pp. 75-76). DECLARED READING: the first three days keep their 90% when INPS denies the illness, 160.22 at level 4S for three working days."
     },
@@ -2456,12 +2456,12 @@
         "section": "Art. 35"
       },
       "discriminant": "annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.study_permits.right_to_study",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.study_permits.right_to_study",
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[full]",
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[part]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[full]",
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_paid_hours_of_study[part]"
       ],
       "remediation": "Recheck art. 35 (PDF p. 44): 30 hours a year, in proportion for a part time. For a fixed term the caller states the hours already used up by the shorter year."
     },
@@ -2474,12 +2474,12 @@
         "section": "Art. 54"
       },
       "discriminant": "holiday_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-rest]"
       ],
       "remediation": "Recheck arts. 53 and 54 (PDF p. 60): the rest set aside and the 15%, 25% at night."
     },
@@ -2492,12 +2492,12 @@
         "section": "Art. 54"
       },
       "discriminant": "holiday_work_no_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[no-rest]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-no-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[no-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-no-rest]"
       ],
       "remediation": "Recheck art. 54 (PDF pp. 60-61). DECLARED READING: at night the hours have the 60% of art. 52 d and not the 50% of its letter c: 7.53 on eight hours at level 4S. Where the hours are planned on the year, the holiday worked has the 15% and 25% of art. 53 (PDF p. 61): the caller states it as worked with a rest."
     },
@@ -2510,12 +2510,12 @@
         "section": "Art. 53"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-rest]"
       ],
       "remediation": "Recheck art. 53 d (PDF p. 60). DECLARED READING: the night of a Sunday is 'festivo-notturno' too, 25% and not 20%: 3.77 on eight hours at level 4S."
     },
@@ -2528,11 +2528,11 @@
         "section": "Art. 53"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[sunday]"
       ],
       "remediation": "Recheck art. 53 c (PDF p. 60)."
     },
@@ -2545,12 +2545,12 @@
         "section": "Art. 54"
       },
       "discriminant": "other_rest_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays.rest_day_banked",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays.rest_day_banked",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday-rest-in-week]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday-rest-in-week]"
       ],
       "remediation": "Recheck art. 54 (PDF p. 61): a banked day of rest and no pay. The run says so in the notice holiday_rest_day_banked and does not credit the day, which the caller counts."
     },
@@ -2563,13 +2563,13 @@
         "section": "Art. 54"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[4-october]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday-rest-in-week]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[4-october]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday-rest-in-week]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_a_holiday_on_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck art. 54 (PDF p. 61): one more day of pay, whatever the weekly rest day of the worker. 4 October is not in the closed list of the article: it pays nothing more."
     },
@@ -2582,12 +2582,12 @@
         "section": "Art. 79"
       },
       "discriminant": "employee_105",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
       ],
       "remediation": "Recheck art. 79 (PDF pp. 83-84) and the Laborfonds sheet when either changes. No agreement was found that names the national fund the clause waits for: its members, outside Trentino-Alto Adige, have no 1.05% of the employer until then."
     },
@@ -2600,12 +2600,12 @@
         "section": "Art. 79"
       },
       "discriminant": "fund_105",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
       ],
       "remediation": "Recheck art. 79 (PDF pp. 83-84) and the Laborfonds sheet when either changes. No agreement was found that names the national fund the clause waits for: its members, outside Trentino-Alto Adige, have no 1.05% of the employer until then."
     },
@@ -2618,11 +2618,11 @@
         "section": "Art. 22"
       },
       "discriminant": "apprentice_end",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.apprentice_end_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.apprentice_end_by_level",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_end_of_an_apprenticeship"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_end_of_an_apprenticeship"
       ],
       "remediation": "Recheck art. 22 (PDF p. 37)."
     },
@@ -2635,14 +2635,14 @@
         "section": "Art. 73"
       },
       "discriminant": "dismissal_low_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]"
       ],
       "remediation": "Recheck art. 73 (PDF p. 80): 15 days more. DECLARED READING: in the indemnity too, 900.00 at level 4S; the clause of the indemnity points to 'il periodo di cui al 2° comma', before the 15 days."
     },
@@ -2655,25 +2655,25 @@
         "section": "Art. 73"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[Q-3-91-7550.03]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[1-3-91-6771.45]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[2-2-61-4257.14]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3S-1-30-1971.41]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3-1-30-1899.99]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[3S-30-1971.41]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[4S-25-1500.00]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[6S-15-814.30]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_who_resigns_from_a_fixed_term[whole]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[Q-3-91-7550.03]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[1-3-91-6771.45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[2-2-61-4257.14]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3S-1-30-1971.41]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3-1-30-1899.99]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[3S-30-1971.41]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[4S-25-1500.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[6S-15-814.30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_who_resigns_from_a_fixed_term[whole]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_a_dismissal_for_a_cause_pays_no_notice"
       ],
       "remediation": "Recheck art. 73 (PDF p. 80): with the ratei of 13th and 14th, in a resignation too ('Parimenti si opererà nel caso di dimissioni')."
     },
@@ -2686,23 +2686,23 @@
         "section": "Art. 73"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[Q-3-91-7550.03]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[1-3-91-6771.45]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[2-2-61-4257.14]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3S-1-30-1971.41]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3-1-30-1899.99]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[3S-30-1971.41]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[4S-25-1500.00]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[6S-15-814.30]",
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_the_first_day_of_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[Q-3-91-7550.03]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[1-3-91-6771.45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[2-2-61-4257.14]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3S-1-30-1971.41]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[3-1-30-1899.99]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[4S-None-40-2400.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[5-None-40-2228.58]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6S-None-30-1628.60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_dismissal[6-None-30-1585.73]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[3S-30-1971.41]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[4S-25-1500.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_notice_of_a_resignation[6S-15-814.30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_the_first_day_of_the_notice"
       ],
       "remediation": "Recheck art. 73 (PDF p. 80)."
     },
@@ -2715,11 +2715,11 @@
         "section": "Art. 62"
       },
       "discriminant": "parental_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_a_resignation_in_the_protected_period"
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_end_text.py::test_a_resignation_in_the_protected_period"
       ],
       "remediation": "Recheck art. 62, Dimissioni (PDF p. 68): EmploymentPeriod.naspi_case protected_maternity."
     },
@@ -2732,14 +2732,14 @@
         "section": "Art. 76"
       },
       "discriminant": "base",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[pay]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[shift]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[on-call]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[pay]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[on-call]"
       ],
       "remediation": "Recheck art. 76 (PDF p. 81): the pay of art. 42 and the ratei of 13th and 14th; 'retribuzione di cui all'art. 41' is the number of the CCNL 2010-2012."
     },
@@ -2752,13 +2752,13 @@
         "section": "Art. 76"
       },
       "discriminant": "excluded_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[one-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[recall]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[one-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_what_enters_the_tfr[recall]"
       ],
       "remediation": "Recheck art. 76 (PDF p. 81): overtime, refunds and 'le indennità non continuative' are out."
     },
@@ -2771,14 +2771,14 @@
         "section": "Art. 76"
       },
       "discriminant": "late_interest",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.late_tfr_interest",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.late_tfr_interest",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[150-days]",
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_notice_asks_the_legal_rate"
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[150-days]",
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_notice_asks_the_legal_rate"
       ],
       "remediation": "Recheck art. 76 (PDF pp. 81-82). The caller states the legal rate of the year (TerminationTFREvent.official_rate)."
     },
@@ -2791,13 +2791,13 @@
         "section": "Art. 76"
       },
       "discriminant": "payment_deadline",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.late_tfr_interest.within_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.late_tfr_interest.within_months",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
-        "tests/mutation/ccnl_engine/severance/settlement/interest/test_uneba_interest.py::test_the_decision_names_the_term_and_the_days_since_the_end"
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
+        "tests/mutation/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_decision_names_the_term_and_the_days_since_the_end"
       ],
       "remediation": "Recheck art. 76 (PDF p. 81): three months from the end."
     },
@@ -2810,13 +2810,13 @@
         "section": "Art. 45"
       },
       "discriminant": "accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]"
       ],
       "remediation": "Recheck art. 45 (PDF pp. 55-56)."
     },
@@ -2829,13 +2829,13 @@
         "section": "Art. 45"
       },
       "discriminant": "partial_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_pay_text.py::test_the_thirteenth_by_twelfths[fourteen-days]"
       ],
       "remediation": "Recheck art. 45 (PDF p. 56): fifteen days are a whole month."
     },
@@ -2863,11 +2863,11 @@
         "section": "Art. 36"
       },
       "discriminant": "annual_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "training_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
       ],
       "remediation": "Recheck art. 36 (PDF p. 46): the hours to recover from who resigns within two years, or misses the title, are an AbsenceEvent of the last run with no pay due and the ratei whole; the caller states the hours."
     },
@@ -2895,12 +2895,12 @@
         "section": "Art. 58"
       },
       "discriminant": "diaria",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[night-away]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[habitual]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[night-away]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[habitual]"
       ],
       "remediation": "Recheck art. 58 d (PDF p. 63). The refund 'a piè di lista' in its place is stated on the event."
     },
@@ -2913,11 +2913,11 @@
         "section": "Art. 58"
       },
       "discriminant": "long_mission",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.long_mission_discount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.long_mission_discount",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[long-no-night]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[long-no-night]"
       ],
       "remediation": "Recheck art. 58 (PDF p. 63)."
     },
@@ -2930,12 +2930,12 @@
         "section": "Art. 58"
       },
       "discriminant": "no_overnight",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.daily_share.no_overnight_discount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance.daily_share.no_overnight_discount",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[no-night]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[long-no-night]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[no-night]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_uneba_travel_text.py::test_the_diaria_of_a_mission[long-no-night]"
       ],
       "remediation": "Recheck art. 58 d (PDF p. 63)."
     },
@@ -2978,13 +2978,13 @@
         "section": "Art. 12"
       },
       "discriminant": "delegated",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.union_dues",
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[march]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[14th]",
-        "tests/knowledge/ccnl_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[13th]"
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[march]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[14th]",
+        "tests/knowledge/italian_payroll_engine/fund/test_uneba_funds_text.py::test_the_dues_of_the_delegation[13th]"
       ],
       "remediation": "Recheck art. 12 (PDF pp. 22-23): from the first day of the month after the delegation is received (Employment.union_dues_from)."
     },
@@ -3057,11 +3057,11 @@
         "section": "Art. 11"
       },
       "discriminant": "union_officer",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "union_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[day]"
       ],
       "remediation": "Recheck art. 11 (PDF p. 22): the 24 or 52 paid hours leave the month whole; the eight days without pay are an AbsenceEvent each, 59.34 at level 4S, the ratei whole."
     },
@@ -3074,11 +3074,11 @@
         "section": "Art. 64"
       },
       "discriminant": "family_serious",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 64 C (PDF pp. 71-72): two years at most, out of the seniority. An AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months (SeniorityFact)."
     },
@@ -3091,11 +3091,11 @@
         "section": "Art. 31-34"
       },
       "discriminant": "licence_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 33 (PDF pp. 43-44): nine months 'senza percepire retribuzione alcuna né maturare altra indennità'. An AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months (SeniorityFact)."
     },
@@ -3108,11 +3108,11 @@
         "section": "Art. 68"
       },
       "discriminant": "personal",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 68 (PDF p. 74): six months 'senza decorrenza dell'anzianità ad alcun effetto'. An AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months (SeniorityFact)."
     },
@@ -3125,11 +3125,11 @@
         "section": "Art. 24"
       },
       "discriminant": "rehabilitation",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck arts. 24 and 25 (PDF pp. 41-42): 'non maturerà a favore degli stessi alcun istituto'. An AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months (SeniorityFact)."
     },
@@ -3142,11 +3142,11 @@
         "section": "Art. 34-35"
       },
       "discriminant": "training_11_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 35 (PDF pp. 44-45): the months are out of the seniority and mature no institute. An AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without those months (SeniorityFact)."
     },
@@ -3159,11 +3159,11 @@
         "section": "Art. 8 ter"
       },
       "discriminant": "statutory",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[violence]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_leaves_inps_pays[violence]"
       ],
       "remediation": "Recheck art. 8 ter (PDF pp. 20-21): the 90 working days of D.Lgs. 80/2015 art. 24, advanced for INPS."
     },
@@ -3176,11 +3176,11 @@
         "section": "Art. 8 ter"
       },
       "discriminant": "unpaid_extension",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
       "remediation": "Recheck art. 8 ter (PDF p. 21): the 90 days more, 'senza la maturazione di ratei', are an AbsenceEvent with no_pay_due and suspends_accrual."
     },
@@ -3208,11 +3208,11 @@
         "section": "Art. 37"
       },
       "discriminant": "care_worker_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[2].passages",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[2].passages",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_passages_after_24_months[5-5S]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_passages_after_24_months[5-5S]"
       ],
       "remediation": "Recheck art. 37 (PDF pp. 48-49): other jobs of level 5 have no passage, so the run names it and the caller changes the level (36.76 a month from March 2026)."
     },
@@ -3240,11 +3240,11 @@
         "section": "Art. 37"
       },
       "discriminant": "health_professionals",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels[8].passages",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#levels[8].passages",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_level_change_text.py::test_the_passages_after_24_months[2-1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_uneba_level_change_text.py::test_the_passages_after_24_months[2-1]"
       ],
       "remediation": "Recheck art. 37 (PDF p. 47): the medico specialista passes to level 1 past 24 months; the other jobs only say their level."
     },
@@ -3287,11 +3287,11 @@
         "section": "Art. 23"
       },
       "discriminant": "home_care_debt",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uneba_leaves_text.py::test_the_hours_without_pay[twenty-hours]"
       ],
       "remediation": "Recheck art. 23 (PDF p. 40): the hours in debt of four months, not made up in the next four, are an AbsenceEvent with no pay due that leaves the ratei whole. 'fino a capienza': the run withholds no more than the month's pay."
     },
@@ -3334,11 +3334,11 @@
         "section": "Art. 50"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_uneba"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -3351,11 +3351,11 @@
         "section": "Art. 69"
       },
       "discriminant": "first_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_uneba"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_uneba"
       ],
       "remediation": "Recheck art. 69 at the next renewal"
     },
@@ -3368,11 +3368,11 @@
         "section": "Art. 69"
       },
       "discriminant": "inail_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/uneba-uneba.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_uneba"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_uneba"
       ],
       "remediation": "Recheck art. 69 at the next renewal"
     }

@@ -18,8 +18,8 @@ from __future__ import annotations
 
 from decimal import ROUND_DOWN, Decimal
 
-from ccnl_engine.balance.obligation.models import RECOVERY_RULES
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.balance.obligation.models import RECOVERY_RULES
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 __all__ = ["SINGLE_RECOVERY_LIMIT", "open_plan"]
 

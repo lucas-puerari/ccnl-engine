@@ -23,14 +23,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     PayrollEngine,
     PeriodInput,
     PeriodResult,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     ExtraMonthKind,
     ImportedRatei,
@@ -41,7 +41,10 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled(mode="operational")
 

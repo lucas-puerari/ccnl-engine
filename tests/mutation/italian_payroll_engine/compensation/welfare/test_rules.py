@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.welfare.rules import welfare_issue
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import WelfareEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.welfare.rules import welfare_issue
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import WelfareEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     Permanent,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _HIRED = EmploymentPeriod(date(2025, 6, 1))
 

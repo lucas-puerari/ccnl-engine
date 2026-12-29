@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["FixedTermPay"]
 

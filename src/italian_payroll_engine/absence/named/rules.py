@@ -15,25 +15,29 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.paid import paid_share
-from ccnl_engine.absence.policies import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.paid import paid_share
+from italian_payroll_engine.absence.policies import (
     FEATURE,
     FIELD,
     pay_divided,
     stated_rules,
 )
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.absence.paid import AbsenceReason
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.paid import AbsenceReason
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "LEAVE_IN_SENIORITY",

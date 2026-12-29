@@ -18,19 +18,19 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.termination.notice.absences import suspended
-from ccnl_engine.termination.notice.rules import (
+from italian_payroll_engine.termination.notice.absences import suspended
+from italian_payroll_engine.termination.notice.rules import (
     NoticePeriod,
     first_day,
     notice_period,
 )
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.termination.notice.band.models import NoticeBand
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.termination.notice.band.models import NoticeBand
 
 __all__ = ["band_months", "period_months", "period_of"]
 
@@ -53,7 +53,7 @@ def period_of(
     """Return the notice of ``band`` on an act received on ``received_on``.
 
     Returns:
-        :func:`~ccnl_engine.termination.notice.rules.notice_period` for a
+        :func:`~italian_payroll_engine.termination.notice.rules.notice_period` for a
         band in calendar time; for one in working days, the period from its
         first day to the day that completes them (a fraction of a day, on
         a five-day week of a six-day band, ends on the day it falls in);

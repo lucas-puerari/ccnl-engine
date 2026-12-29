@@ -1,7 +1,7 @@
 """Additional sickness contribution of the employers of an INPS regime.
 
 INPS indemnifies the staff of some employers at the rates of a regime
-(:class:`~ccnl_engine.sickness.indemnity.models.SickPayRegime`), and those
+(:class:`~italian_payroll_engine.sickness.indemnity.models.SickPayRegime`), and those
 employers pay an additional sickness contribution on the INPS taxable pay:
 the pubblici esercizi pay 0.77% (INPS circ. 71/1985, from D.M. 1 febbraio
 1957; authorisation code 9P).  The CCNL names the regime in
@@ -9,7 +9,7 @@ the pubblici esercizi pay 0.77% (INPS circ. 71/1985, from D.M. 1 febbraio
 holds the rate; the contribution is the employer's alone and is not IVS,
 so the massimale does not cap it.  INPS charges it in the one contribution
 of the worker, so it joins the rounding of the whole rate
-(:func:`~ccnl_engine.contribution.rules.whole_rate_addition`).
+(:func:`~italian_payroll_engine.contribution.rules.whole_rate_addition`).
 """
 
 from __future__ import annotations
@@ -17,15 +17,15 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.contribution.rules import whole_rate_addition
-from ccnl_engine.errors import DataIntegrityError
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.contribution.rules import whole_rate_addition
+from italian_payroll_engine.errors import DataIntegrityError
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
 
 __all__ = ["EMPLOYER_COMPONENT", "with_sick_pay_supplement"]
 

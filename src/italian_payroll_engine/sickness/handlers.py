@@ -2,7 +2,8 @@
 
 The run that posts the monthly pay of a month pays the sick days of the episode in
 that month and in the employment. Each day is classified by
-:func:`~ccnl_engine.sickness.day.rules.classify_days`; the payable days of each class
+:func:`~italian_payroll_engine.sickness.day.rules.classify_days`; the payable days of
+each class
 are counted with the CCNL daily quota of an unpaid absence, so a hire, a termination,
 an absence and a sick day count the same days. For each class the run deducts the
 daily pay and pays back:
@@ -22,50 +23,55 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.absence.handlers import post_absence
-from ccnl_engine.compensation.hourly.absence.rules import span_days
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
+from italian_payroll_engine.compensation.hourly.absence.rules import span_days
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
     _treatment_deltas,
 )
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     PayItem,
     SicknessInpsItem,
     SicknessItem,
 )
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.pay_item.services import (
     _ZERO,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
-from ccnl_engine.sickness.day.condition import in_probation
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
-from ccnl_engine.sickness.holiday.rules import legacy_section_issue
-from ccnl_engine.sickness.issue.handlers import (
+from italian_payroll_engine.sickness.carenza_adjustment import carenza_adjustment
+from italian_payroll_engine.sickness.day.condition import in_probation
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.holiday.category.rules import (
+    holiday_category_issue,
+)
+from italian_payroll_engine.sickness.holiday.rules import legacy_section_issue
+from italian_payroll_engine.sickness.issue.handlers import (
     CUMULATION_LIMITATION,
     episode_decision,
     episode_issues,
     episode_limitations,
 )
-from ccnl_engine.sickness.notice.rules import episode_terms
-from ccnl_engine.sickness.owed.rules import kept_share
-from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
-from ccnl_engine.sickness.pay.handlers import EpisodePay, episode_pay
-from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
-from ccnl_engine.sickness.variant.rules import section_issue
-from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
+from italian_payroll_engine.sickness.notice.rules import episode_terms
+from italian_payroll_engine.sickness.owed.rules import kept_share
+from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
+from italian_payroll_engine.sickness.short.rules import (
+    short_notice,
+    with_short_deduction,
+)
+from italian_payroll_engine.sickness.variant.rules import section_issue
+from italian_payroll_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "CUMULATION_LIMITATION",

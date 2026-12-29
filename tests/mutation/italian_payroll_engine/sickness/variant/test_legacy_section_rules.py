@@ -12,23 +12,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.variant.rules import with_sickness_in_force
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.variant.rules import with_sickness_in_force
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _LOGISTICA = load_ccnl("logistica-trasporto-confetra")
 _MONTH = PeriodId(year=2026, month=3)

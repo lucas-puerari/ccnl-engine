@@ -16,7 +16,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _CCNL = load_ccnl("edilizia-ance")
 _TRANCHES = (date(2025, 2, 1), date(2026, 3, 1), date(2027, 3, 1))

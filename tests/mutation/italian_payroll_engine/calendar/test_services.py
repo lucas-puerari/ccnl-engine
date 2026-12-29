@@ -6,9 +6,9 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 
 @pytest.mark.parametrize(

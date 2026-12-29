@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from functools import cache
 
-from ccnl_engine.absence.insured.models import InsuredAbsenceRates
-from ccnl_engine.sector.raw.loaders import _as_ruleset, _read_json
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
+from italian_payroll_engine.sector.raw.loaders import _as_ruleset, _read_json
 
 __all__ = ["load_insured_absence_rates"]
 

@@ -13,15 +13,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog import supported_tax_years
-from ccnl_engine.catalog.loaders import list_contracts
+from italian_payroll_engine.catalog import supported_tax_years
+from italian_payroll_engine.catalog.loaders import list_contracts
 from scripts.distribution.site.build import DEMO, SiteError, assemble, main
 from tests.integration.scripts.distribution.site.test_runtime import write_runtime
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-_WHEEL = "ccnl_engine-9.8.7-py3-none-any.whl"
+_WHEEL = "italian_payroll_engine-9.8.7-py3-none-any.whl"
 _SANS = "@fontsource-variable/ibm-plex-sans"
 _MONO = "@fontsource/ibm-plex-mono"
 _PACKAGED = (
@@ -126,7 +126,7 @@ def test_exactly_one_wheel_is_needed(
     """No wheel or two: the page could not tell which one to load."""
     wheels, modules = inputs
     if wheels_found:
-        (wheels / "ccnl_engine-1.0.0-py3-none-any.whl").write_bytes(b"old")
+        (wheels / "italian_payroll_engine-1.0.0-py3-none-any.whl").write_bytes(b"old")
     else:
         (wheels / _WHEEL).unlink()
     with pytest.raises(SiteError, match=f"found {wheels_found}"):

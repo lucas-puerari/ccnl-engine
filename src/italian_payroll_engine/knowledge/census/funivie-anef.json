@@ -131,7 +131,7 @@
         "section": "Allegato 1, livello 1"
       },
       "discriminant": "level_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[1].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Allegato 1, livello 1s"
       },
       "discriminant": "level_1s",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1S].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[1S].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Allegato 1, livello 2"
       },
       "discriminant": "level_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[2].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[2].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Allegato 1, livello 3"
       },
       "discriminant": "level_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[3].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[3].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,11 +191,11 @@
         "section": "Allegato 1, livello 4"
       },
       "discriminant": "level_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[4].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[4].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle levels[4].base_salary.periods matches €1.504,59 Oct 2025 and €1.574,59 Mar 2027, but no collected specific test. Loader nodes tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche2 and tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche1 cover 2025/2026, but not the March 2027 tranche or salary calculation; collect those tests."
+      "remediation": "Bundle levels[4].base_salary.periods matches €1.504,59 Oct 2025 and €1.574,59 Mar 2027, but no collected specific test. Loader nodes tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche2 and tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche1 cover 2025/2026, but not the March 2027 tranche or salary calculation; collect those tests."
     },
     {
       "id": "base_salary_level_5",
@@ -206,7 +206,7 @@
         "section": "Allegato 1, livello 5"
       },
       "discriminant": "level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[5].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[5].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Allegato 1, livello 6"
       },
       "discriminant": "level_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[6].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[6].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Allegato 1, livello 7"
       },
       "discriminant": "level_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[7].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[7].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Art. 18"
       },
       "discriminant": "monthly_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Allegato 1"
       },
       "discriminant": "tranche_2025_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -356,7 +356,7 @@
         "section": "Art. 18"
       },
       "discriminant": "contingenza",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -371,7 +371,7 @@
         "section": "Allegato 2, livello 1"
       },
       "discriminant": "contingenza_level_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[1].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Allegato 2, livello 1s"
       },
       "discriminant": "contingenza_level_1s",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1S].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[1S].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -401,7 +401,7 @@
         "section": "Allegato 2, livello 2"
       },
       "discriminant": "contingenza_level_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[2].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[2].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -416,7 +416,7 @@
         "section": "Allegato 2, livello 3"
       },
       "discriminant": "contingenza_level_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[3].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[3].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -431,7 +431,7 @@
         "section": "Allegato 2, livello 4"
       },
       "discriminant": "contingenza_level_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[4].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[4].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -446,7 +446,7 @@
         "section": "Allegato 2, livello 5"
       },
       "discriminant": "contingenza_level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[5].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[5].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -461,7 +461,7 @@
         "section": "Allegato 2, livello 6"
       },
       "discriminant": "contingenza_level_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[6].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[6].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -476,7 +476,7 @@
         "section": "Allegato 2, livello 7"
       },
       "discriminant": "contingenza_level_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[7].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[7].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -491,7 +491,7 @@
         "section": "Allegato 2"
       },
       "discriminant": "contingenza_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -525,7 +525,7 @@
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
+        "tests/mutation/italian_payroll_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
       ],
       "remediation": "Verified 118.79 against signed 2025 Art. 5 and levels[1S,1].fixed_allowances[IND_FUNZIONE_QUADRO] (EUR 118.79)."
     },
@@ -538,7 +538,7 @@
         "section": "Art. 11 c. 15"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -553,11 +553,11 @@
         "section": "Art. 21"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle parameters.additional_months (14, no separate June calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
+      "remediation": "Bundle parameters.additional_months (14, no separate June calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
     },
     {
       "id": "healthcare_contributions_fontur",
@@ -583,11 +583,11 @@
         "section": "Art. 18"
       },
       "discriminant": "monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.hourly_divisor.periods",
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_hourly_divisor"
       ],
       "remediation": "Existing collected CCNL-specific node checks 173 in 2026; compensation/hourly/services.py uses the divisor."
     },
@@ -645,7 +645,7 @@
         "section": "Art. 14"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -660,12 +660,12 @@
         "section": "Art. 14"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -693,12 +693,12 @@
         "section": "Art. 14"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -711,12 +711,12 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "weekly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -804,7 +804,7 @@
         "section": "Art. 41 ter"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "unverified",
       "scenarios": [],
@@ -879,7 +879,7 @@
         "section": "Art. 11 c. 13"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.apprentice_level_amount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.apprentice_level_amount",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -894,11 +894,11 @@
         "section": "Art. 19"
       },
       "discriminant": "biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.cadence_months/maximum_count",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.cadence_months/maximum_count",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_seniority_cadence"
       ],
       "remediation": "Existing collected CCNL-specific node checks 24-month cadence, maximum five increments; compensation/element/services.py reads these parameters."
     },
@@ -911,7 +911,7 @@
         "section": "Allegato 3"
       },
       "discriminant": "level_amounts",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.amount_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -986,7 +986,7 @@
         "section": "Art. 31 p. 4"
       },
       "discriminant": "comporto_rolling",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sickness_rules.comporto_windows",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1061,7 +1061,7 @@
         "section": "Art. 14"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1076,7 +1076,7 @@
         "section": "Art. 26"
       },
       "discriminant": "holiday_on_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.on_rest_day/divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.on_rest_day/divisor",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1091,7 +1091,7 @@
         "section": "Art. 26"
       },
       "discriminant": "november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.ex_november_fourth",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.ex_november_fourth",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1106,7 +1106,7 @@
         "section": "Art. 15 c. 5"
       },
       "discriminant": "rest_missed",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_REST_DAY_2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_REST_DAY_2]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1196,11 +1196,11 @@
         "section": "Art. 34"
       },
       "discriminant": "level_four_seven",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/italian_payroll_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
     },
     {
       "id": "termination_notice_level_one_super_one",
@@ -1211,11 +1211,11 @@
         "section": "Art. 34"
       },
       "discriminant": "level_one_super_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/italian_payroll_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
     },
     {
       "id": "termination_notice_level_two_three",
@@ -1226,11 +1226,11 @@
         "section": "Art. 34"
       },
       "discriminant": "level_two_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/italian_payroll_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
     },
     {
       "id": "termination_tfr_fixed_term",
@@ -1286,7 +1286,7 @@
         "section": "Art. 11 c. 15"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1301,11 +1301,11 @@
         "section": "Art. 20"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle parameters.additional_months (14, no separate December calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
+      "remediation": "Bundle parameters.additional_months (14, no separate December calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
     },
     {
       "id": "travel_allowance_reimbursement",

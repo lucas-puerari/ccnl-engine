@@ -23,9 +23,9 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum.rules import una_tantum_events
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
@@ -33,11 +33,11 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WeeklyHours,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

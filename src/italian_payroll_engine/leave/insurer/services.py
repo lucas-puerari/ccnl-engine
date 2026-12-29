@@ -15,19 +15,22 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.extra_month.insurer.results import WithheldRatei, withholding
-from ccnl_engine.leave.inputs import ferie_days_taken
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.extra_month.insurer.results import (
+    WithheldRatei,
+    withholding,
+)
+from italian_payroll_engine.leave.inputs import ferie_days_taken
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.leave.balance.models import LeaveAccount
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.leave.balance.models import LeaveAccount
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["WithheldFerie", "withheld_ferie"]
 

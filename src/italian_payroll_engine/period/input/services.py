@@ -3,7 +3,7 @@
 A facade method may be called from an untyped caller (a JSON adapter, a
 notebook): what it receives is checked here before any calculation, so a
 value of the wrong type raises
-:class:`~ccnl_engine.errors.InvalidInputError`, never an
+:class:`~italian_payroll_engine.errors.InvalidInputError`, never an
 ``AttributeError``.
 """
 
@@ -11,17 +11,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.opening.provider.services import OpeningBalances
-from ccnl_engine.period.inputs import PeriodInput
-from ccnl_engine.validators import parse_enum, reject
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.opening.provider.services import OpeningBalances
+from italian_payroll_engine.period.inputs import PeriodInput
+from italian_payroll_engine.validators import parse_enum, reject
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "closing_state",

@@ -19,7 +19,7 @@ from functools import cache
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -31,7 +31,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     OpeningBalances,
     PaymentId,
@@ -42,7 +42,7 @@ from ccnl_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
 

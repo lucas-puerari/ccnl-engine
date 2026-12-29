@@ -31,15 +31,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

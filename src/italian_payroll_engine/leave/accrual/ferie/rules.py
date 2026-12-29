@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.models import LeaveRules
 
 __all__ = ["leave_year"]
 

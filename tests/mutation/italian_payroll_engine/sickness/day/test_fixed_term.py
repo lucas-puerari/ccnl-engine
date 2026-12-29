@@ -19,19 +19,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
-from ccnl_engine.sickness.day.fixed_term.rules import FixedTermLimit, fixed_term_limit
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import SickDayKind, classify_days
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.day.fixed_term.rules import (
+    FixedTermLimit,
+    fixed_term_limit,
+)
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import SickDayKind, classify_days
+from italian_payroll_engine.sickness.indemnity.models import (
     FixedTermSickLimit,
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _HALF = Decimal("0.50")
 _ONE = Decimal(1)

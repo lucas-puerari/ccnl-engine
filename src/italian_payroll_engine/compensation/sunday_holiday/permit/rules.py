@@ -13,13 +13,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
 
 __all__ = ["permit_days"]
 

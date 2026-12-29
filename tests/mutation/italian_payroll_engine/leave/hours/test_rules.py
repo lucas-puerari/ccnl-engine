@@ -6,7 +6,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.hours.rules import days_gap, hours_credited, hours_left
+from italian_payroll_engine.leave.hours.rules import (
+    days_gap,
+    hours_credited,
+    hours_left,
+)
 
 _D = Decimal
 

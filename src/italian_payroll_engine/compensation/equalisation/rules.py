@@ -7,7 +7,8 @@ over twelve.  A termination run of that year before its month pays it with
 the final settlement ("all'atto della liquidazione delle competenze"), so a
 worker who leaves before June is paid it once.  An element with
 ``termination_ratei`` also pays a termination run the months of its own
-year up to the last day (:mod:`~ccnl_engine.compensation.equalisation.ratei`).
+year up to the last day
+(:mod:`~italian_payroll_engine.compensation.equalisation.ratei`).
 
 The firm must have no second-level bargaining with economic content:
 ``EmployerProfile.second_level_premium`` false and no
@@ -21,7 +22,7 @@ December of the year before and the part-time fraction, for each month
 served in the year before, and the run names the missing fact.  A run
 without the employment period pays none.
 It is paid as an ordinary bonus
-(:class:`~ccnl_engine.variable_pay.inputs.BonusEvent`): in the INPS base,
+(:class:`~italian_payroll_engine.variable_pay.inputs.BonusEvent`): in the INPS base,
 taxed with the run as income of its year, out of the TFR base.
 """
 
@@ -32,31 +33,35 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.equalisation.ratei import (
+from italian_payroll_engine.compensation.equalisation.ratei import (
     bargained_in,
     ratei_elements,
     ratei_share,
 )
-from ccnl_engine.compensation.equalisation.reference.rules import reference_window
-from ccnl_engine.compensation.equalisation.share import served
-from ccnl_engine.compensation.individual.rules import monthly_on
-from ccnl_engine.compensation.seasonal.rules import seasonal_business
-from ccnl_engine.compensation.una_tantum.rules import _months
-from ccnl_engine.employer.option.models import (
+from italian_payroll_engine.compensation.equalisation.reference.rules import (
+    reference_window,
+)
+from italian_payroll_engine.compensation.equalisation.share import served
+from italian_payroll_engine.compensation.individual.rules import monthly_on
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_business
+from italian_payroll_engine.compensation.una_tantum.rules import _months
+from italian_payroll_engine.employer.option.models import (
     GUARANTEE,
     GUARANTEE_CASH,
     GUARANTEE_NOT_DUE,
     GUARANTEE_WELFARE,
 )
-from ccnl_engine.employer.option.rules import option_choice
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.inputs import BonusEvent, WelfareEvent
+from italian_payroll_engine.employer.option.rules import option_choice
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.inputs import BonusEvent, WelfareEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "EqualisationOutcome",

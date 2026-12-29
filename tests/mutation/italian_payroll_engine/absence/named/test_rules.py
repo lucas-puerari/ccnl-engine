@@ -11,30 +11,33 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.named.rules import (
+from italian_payroll_engine.absence.named.rules import (
     leave_seniority_issue,
     tfr_goes_on,
     with_named_leaves,
 )
-from ccnl_engine.absence.paid import AbsenceReason
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent, BonusEvent, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent, WorkEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("autoscuole-unasca")
 _LEAVE = AbsenceEvent(

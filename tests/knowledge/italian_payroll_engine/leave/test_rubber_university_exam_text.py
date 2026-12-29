@@ -15,7 +15,7 @@ def test_degree_exam_has_four_paid_days() -> None:
     """The signed four days preserve wages rather than paying a bonus."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

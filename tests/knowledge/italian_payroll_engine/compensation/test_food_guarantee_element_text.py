@@ -14,10 +14,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Allowance
+    from italian_payroll_engine.compensation.models import Allowance
 
 _CODES = ("1S", "1", "2", "3A", "3", "4", "5", "6")
 _UNTIL_2026 = "50.37 43.80 36.14 31.76 28.47 26.28 24.09 21.90"

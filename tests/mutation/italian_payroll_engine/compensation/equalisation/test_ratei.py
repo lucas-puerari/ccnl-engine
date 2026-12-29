@@ -9,28 +9,30 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.ratei import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.ratei import (
     bargained_in,
     ratei_elements,
     ratei_share,
 )
-from ccnl_engine.compensation.equalisation.rules import (
+from italian_payroll_engine.compensation.equalisation.rules import (
     elements_of,
     equalisation_outcome,
 )
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("igiene-ambientale-utilitalia")
 _IGIENE = elements_of(_CCNL)

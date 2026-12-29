@@ -13,7 +13,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _C = load_ccnl("pubblici-esercizi-fipe-angem")
 

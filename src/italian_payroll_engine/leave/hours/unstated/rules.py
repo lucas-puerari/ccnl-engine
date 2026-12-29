@@ -9,17 +9,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.leave.hours.services import day_ratio
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.leave.hours.services import day_ratio
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["LEAVE_HOURS_UNSTATED", "hours_notice"]
 

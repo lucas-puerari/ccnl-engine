@@ -13,9 +13,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.events import AbsenceEvent, LeaveBucket
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.events import AbsenceEvent, LeaveBucket
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -23,10 +23,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.leave.balance.models import LeaveAccount
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 _JANUARY = date(2026, 1, 1)
 _HOURS = Decimal(8)

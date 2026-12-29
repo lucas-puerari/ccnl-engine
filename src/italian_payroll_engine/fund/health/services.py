@@ -1,6 +1,6 @@
 """The contractual funds of a run: the shares, or the element instead.
 
-For every fund of the CCNL that covers the worker (:class:`~ccnl_engine.
+For every fund of the CCNL that covers the worker (:class:`~italian_payroll_engine.
 fund.health.models.ContractualFund`): a fund owed with no alternative is
 paid; for a fund with an elemento distinto, or one way of a group, the
 employer states whether it pays it (``EmployerProfile.contractual_funds``).
@@ -21,54 +21,57 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.fund.health.alternative.pay.rules import element_pay
-from ccnl_engine.fund.health.alternative.rules import (
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.fund.health.alternative.pay.rules import element_pay
+from italian_payroll_engine.fund.health.alternative.rules import (
     a_choice,
     element_holder,
     one_per_group,
 )
-from ccnl_engine.fund.health.coverage.rules import covers_worker
-from ccnl_engine.fund.health.default import (
+from italian_payroll_engine.fund.health.coverage.rules import covers_worker
+from italian_payroll_engine.fund.health.default import (
     CAPABILITY,
     FACT,
     by_default,
     fund_notices,
     unknown_issue,
 )
-from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
-from ccnl_engine.fund.health.event.rules import event_fund_notice, less_event_funds
-from ccnl_engine.fund.health.first_year.rules import first_year_shares
-from ccnl_engine.fund.health.fixed_term.rules import idle_months
-from ccnl_engine.fund.health.floor.rules import floored_share
-from ccnl_engine.fund.health.reduced.rules import owes_reduced_shares
-from ccnl_engine.fund.health.rules import (
+from italian_payroll_engine.fund.health.enrolment.rules import enrolment_fee
+from italian_payroll_engine.fund.health.event.rules import (
+    event_fund_notice,
+    less_event_funds,
+)
+from italian_payroll_engine.fund.health.first_year.rules import first_year_shares
+from italian_payroll_engine.fund.health.fixed_term.rules import idle_months
+from italian_payroll_engine.fund.health.floor.rules import floored_share
+from italian_payroll_engine.fund.health.reduced.rules import owes_reduced_shares
+from italian_payroll_engine.fund.health.rules import (
     cassa_edile_inps_delta,
     fund_rate_base,
     with_opt_ins,
 )
-from ccnl_engine.fund.health.stated.rules import with_stated_rates
-from ccnl_engine.fund.health.suspension.rules import suspend
-from ccnl_engine.fund.health.yearly.rules import yearly_share
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.models import (
+from italian_payroll_engine.fund.health.stated.rules import with_stated_rates
+from italian_payroll_engine.fund.health.suspension.rules import suspend
+from italian_payroll_engine.fund.health.yearly.rules import yearly_share
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.models import (
     EmployeeWithholdingItem,
     EmployerContributionItem,
     FixedAllowanceEarning,
     WelfareItem,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund, FundAmount
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CAPABILITY", "FACT", "FundOutcome", "contractual_funds"]
 

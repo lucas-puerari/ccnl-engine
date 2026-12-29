@@ -7,10 +7,10 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.coverage.models import CCNLCoverage, CCNLWorkRules
-from ccnl_engine.agreement.coverage.rules import assert_series_coverage
-from ccnl_engine.agreement.metadata.models import CCNLMeta, CCNLVerification
-from ccnl_engine.agreement.validators import (
+from italian_payroll_engine.agreement.coverage.models import CCNLCoverage, CCNLWorkRules
+from italian_payroll_engine.agreement.coverage.rules import assert_series_coverage
+from italian_payroll_engine.agreement.metadata.models import CCNLMeta, CCNLVerification
+from italian_payroll_engine.agreement.validators import (
     _assert_level_provenance,
     _assert_unique,
     _check_category_level_codes,
@@ -20,20 +20,24 @@ from ccnl_engine.agreement.validators import (
     _check_tier_level_codes,
     _collect_transition_dates,
 )
-from ccnl_engine.apprenticeship.dual.models import DualTrack
-from ccnl_engine.apprenticeship.ladder import category_ladders, ladder_level
-from ccnl_engine.apprenticeship.models import (
+from italian_payroll_engine.apprenticeship.dual.models import DualTrack
+from italian_payroll_engine.apprenticeship.ladder import category_ladders, ladder_level
+from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,
     ApprenticeshipUnderClassification,
 )
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.compensation.entry.term.models import FixedTermEntryPay
-from ccnl_engine.compensation.ladder.rules import level_below, levels_for, pay_ladders
-from ccnl_engine.compensation.models import CCNLParameters, Level
-from ccnl_engine.limitation.models import ModelLimitation
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.compensation.entry.term.models import FixedTermEntryPay
+from italian_payroll_engine.compensation.ladder.rules import (
+    level_below,
+    levels_for,
+    pay_ladders,
+)
+from italian_payroll_engine.compensation.models import CCNLParameters, Level
+from italian_payroll_engine.limitation.models import ModelLimitation
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 
 class CCNL(BaseModel):

@@ -22,7 +22,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,9 +32,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -43,7 +43,7 @@ from ccnl_engine.inputs import (
     Weekday,
     WorkerCategory,
 )
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 _HIRED = date(2026, 1, 1)
 _PAY = Decimal("1938.95")

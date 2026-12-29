@@ -5,14 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.standby.inputs import StandbyEvent
-    from ccnl_engine.working_time.standby.models import StandbyRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.standby.inputs import StandbyEvent
+    from italian_payroll_engine.working_time.standby.models import StandbyRules
 
 __all__ = [
     "MANAGER_UNKNOWN",

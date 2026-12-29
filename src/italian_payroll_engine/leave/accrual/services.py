@@ -7,29 +7,37 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.apprenticeship.progress.rules import request_half
-from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.extra_month.injury.rules import late_injury_days
-from ccnl_engine.leave.accrual.abolished.rules import festivities_served
-from ccnl_engine.leave.accrual.absence.services import month_absences
-from ccnl_engine.leave.accrual.models import AccrualFacts
-from ccnl_engine.leave.accrual.patron import patron_permit_day
-from ccnl_engine.leave.accrual.rules import month_service, worked_weeks
-from ccnl_engine.leave.accrual.sickness.months.rules import sick_month_adjustment
-from ccnl_engine.leave.accrual.sickness.services import leave_cut, ordinary_sick_days
-from ccnl_engine.leave.hours.services import month_ratio
-from ccnl_engine.seniority.services import seniority_months_at
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.apprenticeship.progress.rules import request_half
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.extra_month.injury.rules import late_injury_days
+from italian_payroll_engine.leave.accrual.abolished.rules import festivities_served
+from italian_payroll_engine.leave.accrual.absence.services import month_absences
+from italian_payroll_engine.leave.accrual.models import AccrualFacts
+from italian_payroll_engine.leave.accrual.patron import patron_permit_day
+from italian_payroll_engine.leave.accrual.rules import month_service, worked_weeks
+from italian_payroll_engine.leave.accrual.sickness.months.rules import (
+    sick_month_adjustment,
+)
+from italian_payroll_engine.leave.accrual.sickness.services import (
+    leave_cut,
+    ordinary_sick_days,
+)
+from italian_payroll_engine.leave.hours.services import month_ratio
+from italian_payroll_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["accrual_facts"]
 

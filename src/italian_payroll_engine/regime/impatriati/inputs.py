@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from ccnl_engine.validators import require_bool, require_date
+from italian_payroll_engine.validators import require_bool, require_date
 
 __all__ = ["ImpatriatiRegime"]
 

@@ -11,18 +11,18 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.inputs import WorkerCategory
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.inputs import WorkerCategory
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["SeniorityGapRepository", "new_hire", "pricing_category"]
 

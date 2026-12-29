@@ -25,14 +25,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisciplinaryFineEvent,
     NoticeIndemnityEvent,
     OvertimeEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from tests.knowledge.ccnl_engine.chimica_cases import HIRED, month
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.chimica_cases import HIRED, month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

@@ -5,10 +5,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.validators import reject
-from ccnl_engine.working_time.event_kinds import ShiftKind
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.validators import reject
+from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
@@ -19,9 +19,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.fixed_term.models import FixedTermPay
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
+    from italian_payroll_engine.compensation.models import Level
 
 __all__ = ["non_ordinary_tfr", "overtime_tfr"]
 

@@ -6,24 +6,24 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import SUNDAY
-from ccnl_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.compensation.proration.rules import SUNDAY
+from italian_payroll_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.models import DailyDivisorMethod
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.sickness.base.models import RegimeDailyBase
-    from ccnl_engine.sickness.cure.models import ThermalCure
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.notice.models import NoticeSickness
-    from ccnl_engine.sickness.short.models import ShortSicknessDeductions
+    from italian_payroll_engine.absence.models import DailyDivisorMethod
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.sickness.base.models import RegimeDailyBase
+    from italian_payroll_engine.sickness.cure.models import ThermalCure
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.notice.models import NoticeSickness
+    from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 
 __all__ = ["DailyQuota", "SicknessTerms"]
 
@@ -41,7 +41,7 @@ class DailyQuota:
             day of the week without a quota.
         days_off: Weekdays a vertical part time does not work, on which a
             waiting day takes nothing off
-            (:func:`~ccnl_engine.sickness.term.pattern.rules.with_days_off`).
+            (:func:`~italian_payroll_engine.sickness.term.pattern.rules.with_days_off`).
     """
 
     method: DailyDivisorMethod
@@ -85,7 +85,8 @@ class SicknessTerms:
         daily_base: The daily base of the INPS regime of the CCNL; ``None``
             for the general one, on the month before the illness.
         holidays: National holidays, which INPS does not pay as sick days
-            in the cases :func:`~ccnl_engine.sickness.base.rules.indemnified_days`
+            in the cases
+            :func:`~italian_payroll_engine.sickness.base.rules.indemnified_days`
             states; ``None`` when unknown.
         paid_by_the_hour: Whether the run pays the worker by the hour
             worked: the sick hours are not among them, so the sick days
@@ -103,7 +104,7 @@ class SicknessTerms:
             run pays the section in force.
         reference_wages: Contractual daily wage of each year the CCNL target
             is of, derived from the pay of the worker
-            (:func:`~ccnl_engine.sickness.wage.rules.derived_wages`); a wage
+            (:func:`~italian_payroll_engine.sickness.wage.rules.derived_wages`); a wage
             the episode states takes precedence.
         agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
             pay share of an agreed diaria, which no sick day is paid

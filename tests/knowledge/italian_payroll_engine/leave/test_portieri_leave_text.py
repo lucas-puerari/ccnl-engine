@@ -22,10 +22,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import LeaveBucket
-from ccnl_engine.inputs import PeriodState, WeeklyHours
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from tests.knowledge.ccnl_engine.portieri_cases import ended, item, month
+from italian_payroll_engine.events import LeaveBucket
+from italian_payroll_engine.inputs import PeriodState, WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from tests.knowledge.italian_payroll_engine.portieri_cases import ended, item, month
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

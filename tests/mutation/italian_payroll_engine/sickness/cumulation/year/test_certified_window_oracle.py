@@ -5,12 +5,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.comporto.disability import DisabilityBand, DisabilityExtension
-from ccnl_engine.sickness.comporto.models import ComportoWindow
-from ccnl_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.comporto.disability import (
+    DisabilityBand,
+    DisabilityExtension,
+)
+from italian_payroll_engine.sickness.comporto.models import ComportoWindow
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _FIRST = date(2026, 1, 1)
 

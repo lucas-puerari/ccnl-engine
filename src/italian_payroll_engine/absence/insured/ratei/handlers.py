@@ -17,24 +17,24 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.inail.earnings.rules import (
+from italian_payroll_engine.absence.insured.inail.earnings.rules import (
     daily_ratei,
     monthly_daily,
 )
-from ccnl_engine.absence.insured.injury_integration import tops_up
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
-    from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.models import InjuryRates, InjuryRules
+    from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["with_injury_ratei"]
 

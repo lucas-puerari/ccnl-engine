@@ -29,15 +29,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     TerminationCause,
 )
-from ccnl_engine.period.results import PeriodResult  # noqa: TC001
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.period.results import PeriodResult  # noqa: TC001
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 _HIRED = date(2023, 4, 1)
 _TRACK = "livelli_2_5"

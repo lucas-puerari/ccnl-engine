@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.diaria.rules import pays_lapsed_permits
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.diaria.rules import pays_lapsed_permits
+from italian_payroll_engine.event.facade import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
     NightShiftEvent,
@@ -17,13 +17,13 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.variable_pay.shift_premium.rules import holds_shift_premiums
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.variable_pay.shift_premium.rules import holds_shift_premiums
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["SHIFT_AVERAGE_FACT", "presence_average_issue", "shift_average_issue"]
 

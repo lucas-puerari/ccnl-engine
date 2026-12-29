@@ -13,19 +13,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase, SpettacoloSicknessBase
-from ccnl_engine.sickness.base.models import DailyBaseKind, RegimeDailyBase
-from ccnl_engine.sickness.base.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.base.inputs import (
+    InpsSicknessBase,
+    SpettacoloSicknessBase,
+)
+from italian_payroll_engine.sickness.base.models import DailyBaseKind, RegimeDailyBase
+from italian_payroll_engine.sickness.base.rules import (
     daily_base,
     episode_daily_base,
     indemnified_days,
     weekdays_only,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _PAY = Decimal("1800.00")
 _THIRTEEN = Decimal(13)

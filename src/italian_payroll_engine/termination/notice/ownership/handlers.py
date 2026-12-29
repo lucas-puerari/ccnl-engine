@@ -22,25 +22,30 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _require_resolution
-from ccnl_engine.pay_item.severance.models import OwnershipChangeItem
-from ccnl_engine.termination.notice.selection import NOTICE, _unstated
-from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.workdays import period_months, period_of
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _require_resolution
+from italian_payroll_engine.pay_item.severance.models import OwnershipChangeItem
+from italian_payroll_engine.termination.notice.selection import NOTICE, _unstated
+from italian_payroll_engine.termination.notice.service.rules import service_band
+from italian_payroll_engine.termination.notice.workdays import period_months, period_of
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.ownership.models import OwnershipChange
-    from ccnl_engine.termination.notice.rules import NoticePeriod
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.ownership.models import (
+        OwnershipChange,
+    )
+    from italian_payroll_engine.termination.notice.rules import NoticePeriod
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["KIND", "ownership_change_effect"]
 

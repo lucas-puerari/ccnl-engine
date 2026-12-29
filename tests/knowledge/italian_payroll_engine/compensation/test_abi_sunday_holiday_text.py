@@ -7,10 +7,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 

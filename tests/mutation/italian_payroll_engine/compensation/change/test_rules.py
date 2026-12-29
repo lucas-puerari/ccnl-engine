@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.change.rules import (
     MonthSegment,
     _by_the_hour,
     blended,
@@ -19,27 +19,27 @@ from ccnl_engine.compensation.change.rules import (
     month_change,
     segment_shares,
 )
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     without_daily_quota,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _SHARE = Decimal(1) / Decimal(3)
 

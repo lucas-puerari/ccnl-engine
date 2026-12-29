@@ -54,7 +54,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -64,8 +64,8 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import BilateralFundEvent
-from ccnl_engine.inputs import ContributableHours, Permanent, WorkerCategory
+from italian_payroll_engine.events import BilateralFundEvent
+from italian_payroll_engine.inputs import ContributableHours, Permanent, WorkerCategory
 
 _D = Decimal
 _CENT = _D("0.01")

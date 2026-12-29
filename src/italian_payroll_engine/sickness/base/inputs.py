@@ -8,7 +8,7 @@ recurring payments outside it, divided by 30 for an impiegato and by the
 days worked or paid for an operaio.  That pay is a fact of the payroll
 history, the *retribuzione teorica* the employer declared in the UniEmens
 flow of that month; the engine computes the base from it
-(:mod:`ccnl_engine.sickness.base.rules`).
+(:mod:`italian_payroll_engine.sickness.base.rules`).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.validators import require_decimal, require_int
+from italian_payroll_engine.validators import require_decimal, require_int
 
 __all__ = ["InpsSicknessBase", "SpettacoloSicknessBase"]
 

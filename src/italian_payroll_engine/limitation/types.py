@@ -1,8 +1,8 @@
 """The totals of a result that a limitation or a blocker leaves unreliable.
 
 They sit with the limitations, the lower of their two users, so that
-:mod:`ccnl_engine.limitation.models` names them without importing the
-assurance of a result (:mod:`ccnl_engine.assurance.models`).
+:mod:`italian_payroll_engine.limitation.models` names them without importing the
+assurance of a result (:mod:`italian_payroll_engine.assurance.models`).
 """
 
 from __future__ import annotations

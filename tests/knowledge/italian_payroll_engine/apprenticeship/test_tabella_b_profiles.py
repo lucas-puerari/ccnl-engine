@@ -13,11 +13,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.apprenticeship.completion import completed_contract
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.errors import OutOfScopeError
+from italian_payroll_engine.apprenticeship.completion import completed_contract
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.errors import OutOfScopeError
 
 if TYPE_CHECKING:
     from decimal import Decimal

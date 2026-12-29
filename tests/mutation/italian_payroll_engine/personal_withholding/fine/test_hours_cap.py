@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,16 +23,21 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import AbsenceEvent, DisciplinaryFineEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, WeeklyHours, WorkerCategory
-from ccnl_engine.personal_withholding.fine.models import FineCap
-from ccnl_engine.personal_withholding.fine.rules import cap_name
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent, DisciplinaryFineEvent
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
+from italian_payroll_engine.personal_withholding.fine.models import FineCap
+from italian_payroll_engine.personal_withholding.fine.rules import cap_name
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("aziende-termali-federterme")
 

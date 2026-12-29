@@ -13,16 +13,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     ExemptionMeasure,
 )
-from ccnl_engine.contribution.exemption.rules import (
+from italian_payroll_engine.contribution.exemption.rules import (
     measure_rule,
     month_cap,
     months_of,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _START = date(2026, 1, 1)
 

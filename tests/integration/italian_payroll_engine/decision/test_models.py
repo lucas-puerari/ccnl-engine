@@ -8,33 +8,33 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     DecisionOrigin,
     IssueCause,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import resident
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _FINAL = CalculationStatus.FINAL
 _PROVISIONAL = CalculationStatus.PROVISIONAL

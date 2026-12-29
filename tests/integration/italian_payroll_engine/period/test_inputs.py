@@ -10,7 +10,7 @@ from dataclasses import fields, replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,9 +18,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     ContributionHistory,
     DependentRelationship,
@@ -36,11 +36,11 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
 

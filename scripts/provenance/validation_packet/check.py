@@ -1,6 +1,7 @@
 """Check the validation packets: one certified comparison per output.
 
-A validation packet (``tests/knowledge/ccnl_engine/period/validation_packet/``)
+A validation packet
+(``tests/knowledge/italian_payroll_engine/period/validation_packet/``)
 records one case the engine is compared on, as the certification protocol
 of the validation review asks:
 
@@ -57,7 +58,9 @@ __all__ = [
 ]
 
 REPO_ROOT: Final = Path(__file__).resolve().parents[3]
-PACKETS_DIR: Final = REPO_ROOT / "tests/knowledge/ccnl_engine/period/validation_packet"
+PACKETS_DIR: Final = (
+    REPO_ROOT / "tests/knowledge/italian_payroll_engine/period/validation_packet"
+)
 #: The independence each kind of artifact stands for.
 INDEPENDENCE_OF: Final = {
     "provider_output": "provider output",

@@ -4,22 +4,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import month_change
-from ccnl_engine.errors import MissingRuleError, UnknownLevelError
-from ccnl_engine.period.context.agreement.hire_day import reading_day
-from ccnl_engine.year.competence.run.services import run_request
-from ccnl_engine.year.coverage.models import UncoveredRun
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import month_change
+from italian_payroll_engine.errors import MissingRuleError, UnknownLevelError
+from italian_payroll_engine.period.context.agreement.hire_day import reading_day
+from italian_payroll_engine.year.competence.run.services import run_request
+from italian_payroll_engine.year.coverage.models import UncoveredRun
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import RunKind
-    from ccnl_engine.year.payment.services import PlannedPayment
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import RunKind
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 __all__ = ["split_covered"]
 
@@ -33,18 +33,19 @@ def split_covered(
     """Return the payments whose pay tables are in force, and the others.
 
     The base salary of the level is the first rule every run reads (see
-    :func:`~ccnl_engine.period.context.agreement.services.load_contract`),
+    :func:`~italian_payroll_engine.period.context.agreement.services.load_contract`),
     and the seniority amount of the level the next one when the employment
     states a seniority: a run whose competence date has no value of either
     cannot be computed.  Such a run is set aside, so that the year computes
     its other runs on a withholding schedule without it.  When no payment
-    is in force, the :class:`~ccnl_engine.errors.MissingRuleError` of the first one is
+    is in force, the :class:`~italian_payroll_engine.errors.MissingRuleError` of the
+    first one is
     raised.
 
     Returns:
         The payments to compute, in their order, and the runs set aside.
 
-    An unknown level raises :class:`~ccnl_engine.errors.UnknownLevelError`.
+    An unknown level raises :class:`~italian_payroll_engine.errors.UnknownLevelError`.
     """
     covered: list[PlannedPayment] = []
     uncovered: list[UncoveredRun] = []
@@ -103,7 +104,7 @@ def _check_level(
 
     The series are read on the day the run reads them: the first of the
     month, or the hire day of a level whose table starts inside it
-    (:func:`~ccnl_engine.period.context.agreement.hire_day.reading_day`).
+    (:func:`~italian_payroll_engine.period.context.agreement.hire_day.reading_day`).
 
     Raises:
         UnknownLevelError: When the level is absent.

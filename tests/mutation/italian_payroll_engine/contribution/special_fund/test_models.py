@@ -12,19 +12,19 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.special_fund.models import (
+from italian_payroll_engine.contribution.special_fund.models import (
     FundAssistance,
     SpecialPensionFund,
     with_special_fund,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.severance.models import TfrIvsDeduction
-from tests.mutation.ccnl_engine.contribution.builders import inps_year_rules
-from tests.unit.ccnl_engine.builders import make_domestic_year_rules
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.severance.models import TfrIvsDeduction
+from tests.mutation.italian_payroll_engine.contribution.builders import inps_year_rules
+from tests.unit.italian_payroll_engine.builders import make_domestic_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
 _PROVENANCE = RuleProvenance.model_validate({"status": "assumed", "location": None})
 

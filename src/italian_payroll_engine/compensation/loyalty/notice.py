@@ -13,12 +13,15 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.loyalty.rules import LoyaltySettlement, loyalty_premium
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.compensation.loyalty.rules import (
+    LoyaltySettlement,
+    loyalty_premium,
+)
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CAREER_UNKNOWN", "career_notice", "loyalty_award"]
 
@@ -61,7 +64,7 @@ def loyalty_award(ctx: RunContext) -> LoyaltySettlement:
     """Return the loyalty award of the run, with the career notice if due.
 
     Returns:
-        :func:`~ccnl_engine.compensation.loyalty.rules.loyalty_premium`,
+        :func:`~italian_payroll_engine.compensation.loyalty.rules.loyalty_premium`,
         with :func:`career_notice` among its issues when it applies.
     """
     settlement = loyalty_premium(ctx)

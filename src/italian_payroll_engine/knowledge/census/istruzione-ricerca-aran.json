@@ -15,7 +15,7 @@
       "calculation": "additional_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_collaboration-65.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_collaboration-65.00]"
       ],
       "remediation": "Art. 132 p. 110: \"retribuibili, in sede di contrattazione d’istituto\"; the institution award is paid from the caller event."
     },
@@ -32,7 +32,7 @@
       "calculation": "additional_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_compensation-75.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_compensation-75.00]"
       ],
       "remediation": "Art. 133 p. 110: \"compenso per le attività aggiuntive\" refers to Art. 30; the assigned award is paid as an event."
     },
@@ -49,7 +49,7 @@
       "calculation": "additional_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_projects-85.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_projects-85.00]"
       ],
       "remediation": "Art. 130 p. 108: \"limiti delle risorse finanziarie disponibili\"; the institution project award is paid as an event."
     },
@@ -66,7 +66,7 @@
       "calculation": "additional_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[overseas_projects-95.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[overseas_projects-95.00]"
       ],
       "remediation": "Art. 104 p. 95: \"misura annua necessaria a compensare le attività\"; the awarded share of the collective fund is paid as an event."
     },
@@ -98,8 +98,8 @@
       "calculation": "allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_temporary_ata_cia_partial_month",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_temporary_ata_cia_partial_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]"
       ],
       "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5."
     },
@@ -116,7 +116,7 @@
       "calculation": "allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_nonresident_site_allowance_is_an_individual_monthly_fact"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_nonresident_site_allowance_is_an_individual_monthly_fact"
       ],
       "remediation": "Art. 106 p. 96: \"assegno di sede aggiuntivo, rapportato alla durata\"; the caller sets and pays the monthly site element."
     },
@@ -133,7 +133,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[True-False]"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[True-False]"
       ],
       "remediation": "2024 Art. 35 c. 2 p. 54: the days left of a fixed term are paid when the caller states EmploymentPeriod.leave_cashout_eligible."
     },
@@ -150,7 +150,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_overseas_leave_text.py::test_overseas_school_earns_four_days_in_march"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_overseas_leave_text.py::test_overseas_school_earns_four_days_in_march"
       ],
       "remediation": "Art. 105 c. 1 pp. 94-95: \"48 giorni lavorativi\"; the overseas_school role accrues 48/12 = four leave days in a full month."
     },
@@ -163,11 +163,11 @@
         "section": "Art. 13"
       },
       "discriminant": "school_32_days",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
       ],
       "remediation": "Art. 13 cc. 2-4 pp. 23-24: \"32 giorni lavorativi\" after three years, 30 before; March credits the corresponding twelfth."
     },
@@ -184,7 +184,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[False-True]"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[False-True]"
       ],
       "remediation": "2006-2009 Art. 45 c. 7 p. 49: the days accrued are paid to who leaves in the probation, stated by EmploymentPeriod.leave_cashout_eligible."
     },
@@ -197,11 +197,11 @@
         "section": "Art. 13"
       },
       "discriminant": "school_prorated",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
       ],
       "remediation": "Art. 13 c. 6 p. 24: \"in proporzione dei dodicesimi\"; over 15 days accrues one twelfth, 15 days accrues zero."
     },
@@ -233,7 +233,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_vertical_teacher_week_prorates_leave_not_just_wages"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_leave_pay_text.py::test_vertical_teacher_week_prorates_leave_not_just_wages"
       ],
       "remediation": "Art. 39 c. 11 p. 44: \"numero di giorni proporzionato\"; three of six weekdays accrue half the full-time leave."
     },
@@ -250,7 +250,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_declared_non_attributable_impossibility_pays"
+        "tests/knowledge/italian_payroll_engine/leave/test_istruzione_school_cashout_text.py::test_declared_non_attributable_impossibility_pays"
       ],
       "remediation": "2024 Art. 38 and joint declaration 2 p. 59: paid only for service needs or an impossibility not due to the worker, stated by EmploymentPeriod.leave_cashout_eligible; a day is 1/30, a declared reading."
     },
@@ -282,9 +282,9 @@
       "calculation": "ata_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[ASSISTENTE-104.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[ASSISTENTE-104.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]"
       ],
       "remediation": "Art. 73 c. 1 lett. c p. 91: \"compenso individuale accessorio\"; current 2027 Tabella A5 p. 17 pays 94.60/104.20/116.60 monthly."
     },
@@ -316,7 +316,7 @@
       "calculation": "back_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_reinstatement_salary_arrears_from_court_and_past_period"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_reinstatement_salary_arrears_from_court_and_past_period"
       ],
       "remediation": "Art. 28 c. 4 p. 43: \"tutti gli assegni\" less presence items; unpaid month supplied by employer pays tabellare as arrears event."
     },
@@ -329,11 +329,11 @@
         "section": "Art. 58"
       },
       "discriminant": "ata_part_time",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_ata_half_time_tabellare"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_ata_half_time_tabellare"
       ],
       "remediation": "Art. 58 c. 10 p. 59: \"proporzionale alla prestazione lavorativa\"; A2 p. 15 salary scales by 18/36 hours."
     },
@@ -350,7 +350,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_return_to_original_ata_qualification"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_return_to_original_ata_qualification"
       ],
       "remediation": "Art. 61 c. 2 p. 61: \"trattamento ... che gli sarebbe spettato\"; original ATA level supplied by caller pays its 2026 A2 p. 15 salary."
     },
@@ -367,7 +367,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_resident_overseas_local_salary_above_metropolitan_minimum"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_resident_overseas_local_salary_above_metropolitan_minimum"
       ],
       "remediation": "Art. 106 c. 2 p. 95: \"a quella locale, qualora più favorevole\"; caller supplies the local difference above metropolitan pay as an individual element."
     },
@@ -399,7 +399,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_remote_work_preserves_school_salary"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_remote_work_preserves_school_salary"
       ],
       "remediation": "Art. 11 c. 4 p. 21: \"trattamento economico non inferiore\"; unchanged monthly school salary is paid for remote work."
     },
@@ -412,11 +412,11 @@
         "section": "Art. 4"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_nine_to_fourteen_years"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_nine_to_fourteen_years"
       ],
       "remediation": "Art. 4 c. 2 p. 4: \"importi annui lordi\"; dated A2 pp. 15-16 annual salaries divided by 12 are paid for school staff."
     },
@@ -433,7 +433,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_2007_salary_structure_with_individual_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_2007_salary_structure_with_individual_element"
       ],
       "remediation": "Art. 77 c. 1 p. 71: \"stipendio tabellare\" and \"assegni ad personam\"; monthly school base and individual amount are paid separately."
     },
@@ -461,11 +461,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_assistants",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_dated_salary"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_dated_salary"
       ],
       "remediation": "Tabella A2 p. 15: \"ASSISTENTI\"; 2026 EUR 20,260 and 2027 EUR 20,606.44 annually are paid over 12 months."
     },
@@ -478,11 +478,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_ata",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_nine_to_fourteen_years"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_salary_text.py::test_assistant_nine_to_fourteen_years"
       ],
       "remediation": "Tabella A2 p. 15: \"9 - 14\"; the assistant 2026 seniority band EUR 22,243.12 / 12 is paid."
     },
@@ -495,7 +495,7 @@
         "section": "Tabella B1"
       },
       "discriminant": "school_ata_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0]",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0]",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -510,7 +510,7 @@
         "section": "Tabella E1.5"
       },
       "discriminant": "school_ata_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -525,7 +525,7 @@
         "section": "Tabella A1"
       },
       "discriminant": "school_ata_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -540,7 +540,7 @@
         "section": "Tabella C1"
       },
       "discriminant": "school_ata_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -570,11 +570,11 @@
         "section": "Tabella A1"
       },
       "discriminant": "school_ata_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
       ],
       "remediation": "A1 p. 13: gli \"Incrementi mensili\" ATA sono inclusi nella tabellare A2 p. 15; differenza assistente 2027/2026 EUR 28.87."
     },
@@ -587,11 +587,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_collaborators",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[COLLABORATORE_SCOLASTICO-2026-18175.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[COLLABORATORE_SCOLASTICO-2026-18175.08]"
       ],
       "remediation": "A2 p. 15: \"COLLABORATORI\" 0-8, EUR 18,175.08/12 nel 2026 ed EUR 18,485.88/12 nel 2027."
     },
@@ -604,11 +604,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_functionaries",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[FUNZIONARIO_ED_ESPERTO-2026-26537.29]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[FUNZIONARIO_ED_ESPERTO-2026-26537.29]"
       ],
       "remediation": "A2 p. 15: \"FUNZIONARI ED ELEVATA QUALIFICAZIONE\" 0-8, EUR 26,537.29/12 e 26,991.13/12."
     },
@@ -651,11 +651,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_operators",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[OPERATORE-2027-19384.86]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[OPERATORE-2027-19384.86]"
       ],
       "remediation": "A2 p. 15: \"OPERATORI\" 0-8, EUR 18,615.77/12 nel 2026 ed EUR 19,384.86/12 nel 2027."
     },
@@ -668,11 +668,11 @@
         "section": "Art. 39"
       },
       "discriminant": "school_part_time",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_school_part_time_tabellare"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_school_part_time_tabellare"
       ],
       "remediation": "Art. 39 c. 10 p. 45: \"proporzionale alla prestazione lavorativa\"; 18/36 ore dimezzano la tabellare A2 p. 15."
     },
@@ -685,11 +685,11 @@
         "section": "Tabella A1"
       },
       "discriminant": "school_teacher_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
       ],
       "remediation": "A1 p. 14: \"Incrementi mensili\" docenti inclusi in A2 p. 16; 9-14 laureato EUR 2,405.56 nel 2026, 2,446.70 nel 2027."
     },
@@ -702,11 +702,11 @@
         "section": "Tabella A2"
       },
       "discriminant": "school_teachers",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_teacher_a2_matrix_text.py::test_every_teacher_fascia_at_current_effective_dates[2026-0-DOCENTE_INFANZIA_PRIMARIA]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_teacher_a2_matrix_text.py::test_every_teacher_fascia_at_current_effective_dates[2026-0-DOCENTE_INFANZIA_PRIMARIA]"
       ],
       "remediation": "A2 p. 19: \"Docente scuola dell'infanzia ed elementare\"; all four teacher profiles and six bands use annual tabellare / 12 for 2026 and 2027."
     },
@@ -719,7 +719,7 @@
         "section": "Tabella B1"
       },
       "discriminant": "school_teachers_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0]",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[0]",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -749,7 +749,7 @@
         "section": "Tabella A1"
       },
       "discriminant": "school_teachers_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -764,7 +764,7 @@
         "section": "Tabella C1"
       },
       "discriminant": "school_teachers_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -813,7 +813,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_higher_post_text.py::test_higher_post_pays_its_own_tabellare"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_higher_post_text.py::test_higher_post_pays_its_own_tabellare"
       ],
       "remediation": "Art. 10 c. 10 p. 19: \"trattamento economico superiore\"; the assigned post level selects its table, and a partial assignment pays its stated hours share as an individual element."
     },
@@ -905,7 +905,7 @@
       "calculation": "bonus_lump_sum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_ata_una_tantum_text.py::test_eligible_ata_and_half_time"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_ata_una_tantum_text.py::test_eligible_ata_and_half_time"
       ],
       "remediation": "2025-2027 Art. 7 p. 5: EUR 110 in January 2027 in proportion to the part time, with the role ata_service_2025_26_eligible; nothing, with a notice, without it."
     },
@@ -922,7 +922,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[functional_roles-65.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[functional_roles-65.00]"
       ],
       "remediation": "Art. 33 p. 39 (2007): \"i relativi compensi sono definiti dalla contrattazione d’istituto\"; the negotiated EUR 65 is paid as a BonusEvent."
     },
@@ -939,7 +939,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[high_risk_projects-75.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[high_risk_projects-75.00]"
       ],
       "remediation": "Art. 9 p. 16 (2007): \"I compensi ... saranno definiti in sede di contrattazione d’istituto\"; the negotiated EUR 75 is paid as a BonusEvent."
     },
@@ -956,7 +956,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[school_local-85.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[school_local-85.00]"
       ],
       "remediation": "Art. 30 pp. 45-46 (2024): \"determinazione di compensi accessori\" at school level; the negotiated EUR 85 is paid as a BonusEvent."
     },
@@ -973,7 +973,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[tutor_research-95.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_awards_fine_text.py::test_school_negotiated_award[tutor_research-95.00]"
       ],
       "remediation": "Art. 46 p. 66 (2024): \"eventuali finanziamenti aggiuntivi\" under supplementary bargaining; the allocated EUR 95 is paid as a BonusEvent."
     },
@@ -986,12 +986,12 @@
         "section": "Art. 34"
       },
       "discriminant": "under_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 34 c. 4 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
     },
@@ -1019,12 +1019,12 @@
         "section": "Art. 68"
       },
       "discriminant": "ata",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 68 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 86)."
     },
@@ -1037,11 +1037,11 @@
         "section": "Art. 15"
       },
       "discriminant": "school",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]"
       ],
       "remediation": "Recheck CCNL Scuola 29 November 2007 art. 15 c. 6 (PDF p. 26): the three days \"sono retribuiti\"."
     },
@@ -1054,7 +1054,7 @@
         "section": "Art. 93"
       },
       "discriminant": "ata_four_hour_fine",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.fine_caps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
@@ -1133,7 +1133,7 @@
       "calculation": "expense_reimbursement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_mobility_first_installation_caller_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_mobility_first_installation_caller_amount"
       ],
       "remediation": "Art. 10 p. 19 (2007): \"indennità forfetaria di prima sistemazione\" is paid as a caller-supplied award under integrative bargaining."
     },
@@ -1150,7 +1150,7 @@
       "calculation": "expense_reimbursement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_telework_project_monthly_reimbursement_caller_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_telework_project_monthly_reimbursement_caller_amount"
       ],
       "remediation": "Art. 139 p. 115 (2007): \"progetto prevede l'entità dei rimborsi\"; the caller provides the school-approved monthly amount as an individual element."
     },
@@ -1182,8 +1182,8 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2027-104.20-210.40-269.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2027-104.20-210.40-269.08]"
       ],
       "remediation": "Art. 6 p. 8 (2027): \"indennità ... incrementate\"; dated RPD, DSGA fixed direction and ATA CIA paid monthly from Tables A3-A5."
     },
@@ -1200,7 +1200,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]"
       ],
       "remediation": "Art. 14 p. 25 (2025): \"incrementate\"; the 2025 RPD, DSGA fixed direction and CIA remain in the computed 2026 payroll month."
     },
@@ -1217,9 +1217,9 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[COLLABORATORE_SCOLASTICO-94.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[ASSISTENTE-104.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[FUNZIONARIO_ED_ESPERTO-116.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[COLLABORATORE_SCOLASTICO-94.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[ASSISTENTE-104.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_a5_2027_ata_cia[FUNZIONARIO_ED_ESPERTO-116.60]"
       ],
       "remediation": "Table A5 p. 20 (2027): \"Valori ... per 12 mensilità\"; the dated ATA CIA is paid by level at 94.60, 104.20 or 116.60."
     },
@@ -1236,7 +1236,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
       ],
       "remediation": "Table A4 p. 17: DSGA role receives 3,229.00 EUR a year from 2027, divided by twelve."
     },
@@ -1249,13 +1249,13 @@
         "section": "Tabella A3"
       },
       "discriminant": "school_rpd",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired3-RPD_0-210.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired4-RPD_15-258.70]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired3-RPD_0-210.40]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired4-RPD_15-258.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]"
       ],
       "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027."
     },
@@ -1272,7 +1272,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
       ],
       "remediation": "Tables A3-A5 p. 17: role and level pay RPD, fixed DSGA direction and CIA at their 2027 rates."
     },
@@ -1289,7 +1289,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2026-205.10-97.80-252.66]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2026-205.10-97.80-252.66]"
       ],
       "remediation": "Tables A3-A5 p. 50: 2025 RPD, fixed DSGA direction and CIA remain in force in March 2026."
     },
@@ -1306,7 +1306,7 @@
       "calculation": "hardship_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[ASSISTENTE-350.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[ASSISTENTE-350.00]"
       ],
       "remediation": "Art. 30 c. 4(a6) p. 47 and Art. 77 p. 91: the local fund pays the agreed 350 to 800 EUR annual award supplied as an event."
     },
@@ -1323,8 +1323,8 @@
       "calculation": "language_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
       ],
       "remediation": "Art. 80 c. 4 p. 94 and table E1.7 bis p. 256: local-fund bilingualism awards are paid from the supplied event."
     },
@@ -1341,7 +1341,7 @@
       "calculation": "language_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
       ],
       "remediation": "Table E1.7 bis p. 256: 214.50 EUR annual Slovenian ATA award is paid from the local-fund event."
     },
@@ -1358,7 +1358,7 @@
       "calculation": "language_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]"
       ],
       "remediation": "Table E1.7 bis p. 256: 343.75 EUR annual Slovenian primary teacher award is paid from the local-fund event."
     },
@@ -1371,12 +1371,12 @@
         "section": "Art. 35"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "marriage_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
@@ -1389,12 +1389,12 @@
         "section": "Art. 15"
       },
       "discriminant": "school",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "marriage_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[istruzione-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
@@ -1407,12 +1407,12 @@
         "section": "Art. 34"
       },
       "discriminant": "school",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-paternity]"
       ],
       "remediation": "Recheck Art. 34 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 54)."
     },
@@ -1459,7 +1459,7 @@
       "calculation": "medical_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_treatment_incapacity_is_sickness_for_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_treatment_incapacity_is_sickness_for_fixed_pay"
       ],
       "remediation": "Art. 69 cc. 11-12 PDF p. 88: \"la relativa assenza è imputata alla malattia\"; sickness event retains EUR 1,514.59 fixed pay."
     },
@@ -1472,18 +1472,18 @@
         "section": "Tabella E1.8"
       },
       "discriminant": "educational_shift",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[COLLABORATORE_SCOLASTICO-roles1-1-17.05]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[DOCENTE_SECONDARIA-roles2-2-41.80]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[COLLABORATORE_SCOLASTICO-roles1-1-17.05]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[DOCENTE_SECONDARIA-roles2-2-41.80]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
       ],
       "remediation": "Tabella E1.8 PDF p. 258: \"Personale educativo\" 20.90/41.25 and \"Collaboratori/Operatori/Assistenti\" 17.05/34.65 per turn; role selects band."
     },
@@ -1500,10 +1500,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
       ],
       "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates."
     },
@@ -1516,19 +1516,19 @@
         "section": "Art. 80"
       },
       "discriminant": "ata_rates",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
       ],
       "remediation": "Art. 80 c. 2 PDF p. 96: \"nuovi valori orari\" of E1.7; ATA area and night/festive category select 13.75-26.95 EUR/hour."
     },
@@ -1545,7 +1545,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_fund_authorized_dsga_hours_up_to_annual_limit"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_fund_authorized_dsga_hours_up_to_annual_limit"
       ],
       "remediation": "Art. 89 p. 80: \"massimo di 100 ore annue\" from the school fund; authorized DSGA hours pay the E1.7 functionary rate, EUR 20.35/hour."
     },
@@ -1562,7 +1562,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_overseas_teaching_uses_the_same_approved_teacher_hours"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_overseas_teaching_uses_the_same_approved_teacher_hours"
       ],
       "remediation": "Art. 107 cc. 1, 3 PDF p. 97: \"ore eccedenti\" follow ordinary teacher rules; approved teaching hours paid 38.50/hour under E1.6."
     },
@@ -1579,7 +1579,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_school_sports_project_lump_sum_is_supplied_by_school"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_school_sports_project_lump_sum_is_supplied_by_school"
       ],
       "remediation": "Art. 87 c. 2 PDF p. 78: \"ovvero in modo forfetario\"; the school supplies its project award and the payroll pays EUR 120 as an event."
     },
@@ -1611,15 +1611,15 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
       ],
       "remediation": "Art. 51 c. 4 PDF p. 53: \"In quanto autorizzate, compatibilmente con gli stanziamenti d’istituto\"; caller supplies approved hours, paid at E1.7."
     },
@@ -1632,19 +1632,19 @@
         "section": "Tabella E1.7"
       },
       "discriminant": "school_ata_area_rates",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
       ],
       "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours."
     },
@@ -1661,7 +1661,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_ata_unrecovered_authorized_hours_paid_in_cash"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_ata_unrecovered_authorized_hours_paid_in_cash"
       ],
       "remediation": "Art. 54 cc. 3-5 p. 55: \"le stesse devono comunque essere retribuite\"; approved, unrecovered ATA hours pay at E1.7 EUR 15.95/hour."
     },
@@ -1674,13 +1674,13 @@
         "section": "Tabella E1.6"
       },
       "discriminant": "school_teacher_activity_rates",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
       ],
       "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band."
     },
@@ -1697,7 +1697,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck the second and the third column; the text does not define the festive day."
     },
@@ -1714,7 +1714,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]"
       ],
       "remediation": "Art. 45 p. 65: \"ore eccedenti d’insegnamento\" retain existing rules; approved additional teaching pays EUR 38.50/hour under E1.6."
     },
@@ -1731,9 +1731,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
       ],
       "remediation": "Art. 43 c. 12 p. 63: \"retribuite, purché autorizzate\"; approved hours beyond obligations use E1.6 activity bands."
     },
@@ -1746,13 +1746,13 @@
         "section": "Art. 80"
       },
       "discriminant": "teacher_rates",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
       ],
       "remediation": "Art. 80 c. 1 p. 94: \"nuovi valori orari di cui all’allegata tabella E1.6\"; three teacher activity rates apply from 2024."
     },
@@ -1769,7 +1769,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_school_sports_project_amount_supplied_by_school"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_school_sports_project_amount_supplied_by_school"
       ],
       "remediation": "Art. 78 c. 7(b) p. 92: \"avviamento alla pratica sportiva\"; the school-approved project lump sum is paid as a caller award (2007 Art. 87 c. 2 p. 76)."
     },
@@ -1786,7 +1786,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_substitute_award_paid_from_school_fund"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_substitute_award_paid_from_school_fund"
       ],
       "remediation": "Art. 78 c. 7(e) p. 92: \"sostituzione dei colleghi assenti\"; the approved school-fund award is paid from the caller event, without assuming a rate."
     },
@@ -1803,7 +1803,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_tutor_training_lump_sum_supplied_by_school"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_tutor_training_lump_sum_supplied_by_school"
       ],
       "remediation": "2007 Art. 43 c. 4 pp. 45-46: \"anche con modalità forfetaria\"; an agreed tutor lump sum is paid from the caller award."
     },
@@ -1820,7 +1820,7 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_bereavement_keeps_assigned_personal_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_bereavement_keeps_assigned_personal_allowance"
       ],
       "remediation": "Art. 124 p. 104: \"per intero\"; the assigned monthly personal allowance remains in pay on bereavement leave."
     },
@@ -1837,7 +1837,7 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_personal_leave_pays_half_the_assigned_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_personal_leave_pays_half_the_assigned_allowance"
       ],
       "remediation": "Art. 124 p. 104: \"misura del 50%\"; the assigning body states the half allowance payable as an event."
     },
@@ -1854,7 +1854,7 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_site_allowance_continues_on_paid_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_site_allowance_continues_on_paid_days"
       ],
       "remediation": "Art. 101 c. 3 p. 93: \"assegno di sede ... spetta comunque per i sei giorni di ferie\"; the stated monthly allowance remains in pay."
     },
@@ -1871,7 +1871,7 @@
       "calculation": "paid_public_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[COLLABORATORE_SCOLASTICO-operaio-18175.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[COLLABORATORE_SCOLASTICO-operaio-18175.08]"
       ],
       "remediation": "Art. 60 c. 2 p. 60: \"Le domeniche e le festività infrasettimanali ... sono retribuite\"; fixed-term ATA keeps monthly pay."
     },
@@ -1903,7 +1903,7 @@
       "calculation": "paid_public_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[DOCENTE_SECONDARIA-impiegato-25267.04]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[DOCENTE_SECONDARIA-impiegato-25267.04]"
       ],
       "remediation": "Art. 40 c. 3 p. 45: \"Le domeniche, le festività infrasettimanali e il giorno libero ... sono retribuite\" in monthly pay."
     },
@@ -1976,12 +1976,12 @@
         "section": "Art. 34"
       },
       "discriminant": "first_thirty",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
     },
@@ -1998,7 +1998,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_top_rated_local_award_uses_school_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_top_rated_local_award_uses_school_amount"
       ],
       "remediation": "Art. 19 c. 2 p. 29: \"definita in sede di contrattazione collettiva integrativa\"; the locally approved award is paid from the caller event."
     },
@@ -2075,7 +2075,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[COLLABORATORE_SCOLASTICO-ata_position_collaborator-58.33]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[COLLABORATORE_SCOLASTICO-ata_position_collaborator-58.33]"
       ],
       "remediation": "Art. 52 cc. 1-2 p. 71: \"posizioni economiche\"; assigned permanent ATA roles receive the Table E1.9 monthly share."
     },
@@ -2092,7 +2092,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]"
       ],
       "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month."
     },
@@ -2109,7 +2109,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_promoted_ata_personal_protection"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_promoted_ata_personal_protection"
       ],
       "remediation": "Art. 52 c. 5 p. 72: \"conserva ad personam\"; the protected historical difference is paid as an individual monthly element."
     },
@@ -2126,7 +2126,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[OPERATORE-ata_position_operator-66.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[OPERATORE-ata_position_operator-66.67]"
       ],
       "remediation": "Art. 79 c. 4 p. 96: \"rivalutate\" at Art. 52 rates; assigned prior holders receive the same Table E1.9 monthly share."
     },
@@ -2158,7 +2158,7 @@
       "calculation": "relocation_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[95.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[95.00]"
       ],
       "remediation": "Art. 10 cc. 4, 8 pp. 18-19: \"indennità forfetaria di prima sistemazione\" is negotiated in \"contrattazione integrativa nazionale\"; the assigned lump sum is paid as an event."
     },
@@ -2175,7 +2175,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[75.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[75.00]"
       ],
       "remediation": "Art. 30 c. 4 p. 48: \"l’importo dell’indennità\" is negotiated; Art. 54 c. 2 p. 73: \"valore è definito\" locally; caller award paid as an event."
     },
@@ -2192,7 +2192,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[85.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[85.00]"
       ],
       "remediation": "Art. 54 c. 4 p. 73: \"valore varia sulla base dei criteri definiti\" nationally; assigned student-assistance award paid as a caller event."
     },
@@ -2209,7 +2209,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia"
       ],
       "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role."
     },
@@ -2226,7 +2226,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
       ],
       "remediation": "Art. 57 c. 5 p. 75: \"pari al 100%\" of the other school direction allowance; the caller supplies its fund award as an event, alongside the ordinary dsga role."
     },
@@ -2243,7 +2243,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_full_month_dsga_replacement_instead_of_cia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_full_month_dsga_replacement_instead_of_cia"
       ],
       "remediation": "Art. 57 c. 2 p. 74: \"per ogni giorno di effettivo servizio\"; for a full served month the assigned dsga role pays fixed direction instead of CIA, with the fund share supplied."
     },
@@ -2260,7 +2260,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_variable_minimum_and_interim_award"
       ],
       "remediation": "Art. 30 p. 48: \"incremento dell’indennità di direzione parte variabile\" comes from school bargaining; the approved fund amount is paid as a caller event."
     },
@@ -2277,7 +2277,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
       ],
       "remediation": "Allegato C p. 214: \"Azienda Agraria\" EUR 1,220/year plus the staff component; the approved school fund share is paid as a caller event."
     },
@@ -2294,7 +2294,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_school_type_and_staff_parameters_from_school_fund"
       ],
       "remediation": "Allegato C p. 214: \"€ 30,00\" per docente and ATA in the school staffing plan; the caller supplies the approved fund share as an event."
     },
@@ -2311,7 +2311,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[ASSISTENTE-impiegato-75.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[ASSISTENTE-impiegato-75.00]"
       ],
       "remediation": "Art. 47 c. 2 p. 50 (2007): \"compensi definiti dalla contrattazione d’istituto\"; the caller supplies the school-assigned task award as an event."
     },
@@ -2328,7 +2328,7 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[DOCENTE_SECONDARIA-impiegato-90.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_local_extra_tasks_and_deputy_awards[DOCENTE_SECONDARIA-impiegato-90.00]"
       ],
       "remediation": "Art. 34 p. 41 (2007): \"retribuibili, in sede di contrattazione d’istituto\"; the caller supplies the deputy award as an event."
     },
@@ -2345,7 +2345,7 @@
       "calculation": "salary_reinstatement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_precautionary_reinstatement_net_of_prior_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_precautionary_reinstatement_net_of_prior_allowance"
       ],
       "remediation": "Art. 97 c. 8 p. 89 (2007): \"quanto corrisposto ... sarà conguagliato\"; caller arrears pay only the difference after the suspension allowance."
     },
@@ -2358,11 +2358,11 @@
         "section": "Art. 51"
       },
       "discriminant": "ata_steps",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.seniority_increments.tiers",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.seniority_increments.tiers",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_direction_group_text.py::test_ata_ninth_year_step_2026"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_ata_ninth_year_step_2026"
       ],
       "remediation": "Art. 51 p. 69: \"incrementi stabili dello stipendio tabellare\"; Table A2 p. 15 (2027) yields the 2026 ATA ninth-year band difference, paid as seniority."
     },
@@ -2379,7 +2379,7 @@
       "calculation": "seniority_progression",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_school_delayed_step_uses_credited_seniority"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_school_delayed_step_uses_credited_seniority"
       ],
       "remediation": "Art. 79 p. 72: \"un anno di ritardo\"; the employer records credited seniority after the discretionary suspension deferral, retaining the lower step."
     },
@@ -2396,7 +2396,7 @@
       "calculation": "seniority_progression",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_union_secondment_counts_in_the_ninth_year"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_union_secondment_counts_in_the_ninth_year"
       ],
       "remediation": "Art. 145 p. 116 (2007): \"distacco o di aspettativa sindacale è considerato servizio effettivo\"; recognised service pays the ninth-year salary."
     },
@@ -2413,8 +2413,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_first_month_full",
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_second_and_fourth_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_first_month_full",
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_second_and_fourth_months"
       ],
       "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary."
     },
@@ -2431,8 +2431,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_first_month_half",
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_after_thirty_paid_days"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_first_month_half",
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_after_thirty_paid_days"
       ],
       "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary."
     },
@@ -2464,7 +2464,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
       ],
       "remediation": "Art. 62 c. 5, p. 79: stesso trattamento economico; ATA probation receives ordinary sickness pay."
     },
@@ -2481,7 +2481,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_illness_in_ata_probation_keeps_full_fixed_pay"
       ],
       "remediation": "Art. 45 c. 4, p. 48: stesso trattamento economico previsto per i dipendenti non in prova; Art. 62 c. 5 p. 79 retains it."
     },
@@ -2494,12 +2494,12 @@
         "section": "Art. 17"
       },
       "discriminant": "school_nine_three_six",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.sickness_rules.cumulation",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month",
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_accessory_sickness_text.py::test_six_and_fifteen_days"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_ordinary_tenth_to_twelfth_and_thirteenth_to_eighteenth_month",
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_accessory_sickness_text.py::test_six_and_fifteen_days"
       ],
       "remediation": "Art. 17 c. 8, p. 27: intera retribuzione for nine months, 90% for three, 50% for six; dated sick pay bands applied. First ten ordinary days exclude CIA (Art. 71 c. 1 D.L. 112/2008), tested for six and fifteen days."
     },
@@ -2516,7 +2516,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_school_sickness_text.py::test_certified_severe_therapy_keeps_full_pay_outside_ordinary_count"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_certified_severe_therapy_keeps_full_pay_outside_ordinary_count"
       ],
       "remediation": "Art. 17 c. 9, p. 27: per i giorni anzidetti spetta l’intera retribuzione; documented therapy episode is paid in full outside the ordinary count."
     },
@@ -2533,7 +2533,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
+        "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
       ],
       "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated."
     },
@@ -2546,13 +2546,13 @@
         "section": "Tabella E1.8"
       },
       "discriminant": "educational_shift",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
       ],
       "remediation": "Table E1.8 p. 256 (2024): \"Turno notturno o festivo\" 17.05 ATA or 20.90 educator, combined 34.65 or 41.25 per event in educational or special schools."
     },
@@ -2569,9 +2569,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_special_school_festive_ata_turn"
       ],
       "remediation": "Art. 80 c. 3 p. 94 (2024): \"indennità di lavoro notturno e/o festivo\" uses Table E1.8, paid by authorised shifts, not ordinary school work."
     },
@@ -2614,12 +2614,12 @@
         "section": "Art. 73"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
       "calculation": "teacher_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2027-104.20-210.40-269.08]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2026-97.80-205.10-252.66]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_arts_fixed_allowances_all_school_components[2027-104.20-210.40-269.08]"
       ],
       "remediation": "Art. 73 p. 89 (2024): \"retribuzione professionale docenti\" on twelve months; later Table A3 p. 16 (2027) pays 205.10 in 2026 and 210.40 in 2027."
     },
@@ -2636,7 +2636,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_salary_changes_notice_base_not_the_term"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_salary_changes_notice_base_not_the_term"
       ],
       "remediation": "Art. 4 p. 4 (2027) updates salary; Art. 23 p. 33 (2007) keeps the 2/3/4-month notice, priced at current pay."
     },
@@ -2653,9 +2653,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire0-3459.21]",
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire1-5188.82]",
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire2-7483.19]"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire0-3459.21]",
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire1-5188.82]",
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_school_notice_indefinite[hire2-7483.19]"
       ],
       "remediation": "Art. 23 p. 33 (2007) pays 2/3/4 months of notice through 5/10/over 10 years of service, including the thirteenth rateo."
     },
@@ -2672,7 +2672,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_ata_cia_is_paid_and_enters_tfr_once"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_ata_cia_is_paid_and_enters_tfr_once"
       ],
       "remediation": "Art. 82 c. 3 p. 73: ATA CIA enters TFR once; A5 p. 17 (2027) dates its twelve monthly rates."
     },
@@ -2689,7 +2689,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_dsga_fixed_replaces_cia"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_dsga_fixed_replaces_cia"
       ],
       "remediation": "Art. 56 c. 2 p. 73: DSGA fixed direction allowance replaces CIA and enters TFR once; A4 p. 17 (2027) updates it."
     },
@@ -2721,7 +2721,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_increase_is_only_from_its_effective_date"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_increase_is_only_from_its_effective_date"
       ],
       "remediation": "Art. 5 c. 2 p. 4 (2027): only salary increases matured by cessation enter TFR, not TFS; A2 p. 15 changes the base on 1 January 2027."
     },
@@ -2738,7 +2738,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_istruzione_school_notice_tfr_text.py::test_teacher_rpd_is_in_tfr_once"
+        "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_teacher_rpd_is_in_tfr_once"
       ],
       "remediation": "Art. 83 c. 2 p. 74: teacher RPD is included once in TFR, not TFS; Table A3 p. 17 (2027) dates its twelve monthly rates."
     },
@@ -2751,11 +2751,11 @@
         "section": "Art. 62"
       },
       "discriminant": "probation_exit",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
       ],
       "remediation": "Art. 62 c. 8 p. 79 (2024): \"compresi i ratei della tredicesima mensilità ove maturati\"; a March exit pays 143.10 for an assistant."
     },
@@ -2783,12 +2783,12 @@
         "section": "Art. 80"
       },
       "discriminant": "school_accrual",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.accrual_rule",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired0-12]",
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired1-11]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired0-12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_school_thirteenth_more_than_fifteen_days[hired1-11]"
       ],
       "remediation": "Art. 80 c. 4 p. 72 (2007): \"un dodicesimo per ogni mese ... o frazione ... superiore a 15 giorni\"; January 16 counts, January 17 does not."
     },
@@ -2801,11 +2801,11 @@
         "section": "Art. 45"
       },
       "discriminant": "school_ata_probation_exit",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_progression_ratei_group_text.py::test_ata_probation_exit_pays_accrued_thirteenth"
       ],
       "remediation": "Art. 45 c. 7 p. 49 (2007): \"compresi i ratei della tredicesima mensilità ove maturati\"; the 2024 Art. 62 c. 8 keeps the rateo on exit."
     },
@@ -2833,12 +2833,12 @@
         "section": "Art. 17"
       },
       "discriminant": "paid_maternity",
-      "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[istruzione-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
@@ -2855,7 +2855,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_selected_ata_35_hours_keeps_full_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_selected_ata_35_hours_keeps_full_monthly_pay"
       ],
       "remediation": "Art. 55 cc. 1-2 p. 57: \"35 ore settimanali\"; school-selected ATA at 35 full-time hours retains the entire monthly salary."
     },
@@ -2868,11 +2868,11 @@
         "section": "Art. 20"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.injury",
+      "rule": "ccnl/istruzione-ricerca-aran:repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_injury_continues_entire_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_injury_continues_entire_fixed_pay"
       ],
       "remediation": "Art. 20 cc. 1, 3 p. 32: \"intera retribuzione\"; the injury event retains all fixed pay through recovery, including waiting days."
     }

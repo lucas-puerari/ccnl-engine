@@ -4862,7 +4862,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "2542afcdb5e35d4ab5ab3dbd6b7c6e2af3373df08e2159f251c3682190eede10",
+    "source_hash": "3eaed0dab232e71011766bf58d00da0a93d4bef22f54b7c7a2129add69c1b554",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10024,7 +10024,7 @@
         "findings": [
           "5th level (scans read by OCR): 2.195,87 from 1 September 2025 and 2.245,87 from 1 June 2026 in both documents. Match.",
           "The 6 derived minimi of June 2024 and June 2025 stay derived: for each the verbale that set the tranche and the later accordo and renewal print amounts one to five cents apart (for example 1.752,96 against 1.752,97 at the 2nd level); the file keeps the verbale in force for the months it covers and records both. The derived absence and leave rules state their transformation of a cited text. No primary states any of them directly.",
-          "Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios confapi-year and confapi-june): a 5th level impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of June 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. The CCNL now covers every total of the definition of done."
+          "Hand oracle (tests/knowledge/italian_payroll_engine/period/sector, scenarios confapi-year and confapi-june): a 5th level impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of June 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. The CCNL now covers every total of the definition of done."
         ]
       },
       {

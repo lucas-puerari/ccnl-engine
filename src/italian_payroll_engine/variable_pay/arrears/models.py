@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 __all__ = ["ApartArrears"]
 

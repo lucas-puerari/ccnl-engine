@@ -15,10 +15,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import (
+    ExtraMonthAccrual,
+    MonthAccrualRule,
+)
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
 
 _TREDICESIMA = ExtraMonthSchedule(
     kind=ExtraMonthKind.THIRTEENTH,

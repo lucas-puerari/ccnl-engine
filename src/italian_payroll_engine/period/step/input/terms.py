@@ -6,29 +6,38 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.services import insured_terms
-from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
-from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.allocation.stretch.services import DayTerms, StretchTerms
-from ccnl_engine.period.context.agreement.category.services import with_premiums
-from ccnl_engine.period.context.agreement.services import load_contract
-from ccnl_engine.sickness.services import sickness_terms
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-from ccnl_engine.working_time.hourly.components import cash_pay, components, superminimi
-from ccnl_engine.working_time.hourly.services import hourly_terms
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.presence.handlers import PresenceTerms
-from ccnl_engine.working_time.standby.handlers import StandbyTerms
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.compensation.polling_duty.rules import polling_duty_terms
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.allocation.stretch.services import (
+    DayTerms,
+    StretchTerms,
+)
+from italian_payroll_engine.period.context.agreement.category.services import (
+    with_premiums,
+)
+from italian_payroll_engine.period.context.agreement.services import load_contract
+from italian_payroll_engine.sickness.services import sickness_terms
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.availability.handlers import AvailabilityTerms
+from italian_payroll_engine.working_time.hourly.components import (
+    cash_pay,
+    components,
+    superminimi,
+)
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.presence.handlers import PresenceTerms
+from italian_payroll_engine.working_time.standby.handlers import StandbyTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "availability_terms",

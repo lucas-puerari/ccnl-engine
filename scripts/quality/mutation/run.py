@@ -9,7 +9,7 @@ its tests fails, whatever the order, so no result changes.
 
 Usage, with the arguments of ``mutmut``::
 
-    python scripts/quality/mutation/run.py run 'ccnl_engine.irpef.rules.*'
+    python scripts/quality/mutation/run.py run 'italian_payroll_engine.irpef.rules.*'
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def nearest(mutant: str, tests: Iterable[str]) -> tuple[list[str], list[str]]:
 
     Args:
         mutant: The name mutmut gives it, such as
-            ``ccnl_engine.irpef.rules.x_tax__mutmut_1``.
+            ``italian_payroll_engine.irpef.rules.x_tax__mutmut_1``.
         tests: The node ids of its tests.
 
     Returns:

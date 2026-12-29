@@ -21,7 +21,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -31,9 +31,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TrainingHoursEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TrainingHoursEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,

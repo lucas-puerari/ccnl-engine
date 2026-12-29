@@ -16,15 +16,15 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.severance.provision.models import TfrAdvancePaid
-    from ccnl_engine.severance.revaluation.models import TfrRevaluationRules
+    from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
+    from italian_payroll_engine.severance.revaluation.models import TfrRevaluationRules
 
 __all__ = ["TERMINATION", "YEAR_END", "TfrRevaluation", "not_computed", "revalue"]
 

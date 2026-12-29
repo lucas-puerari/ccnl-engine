@@ -6,11 +6,11 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.inail.earnings.rules import counted_daily
+from italian_payroll_engine.absence.insured.inail.earnings.rules import counted_daily
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.models import InjuryRates, InjuryRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["netted_apart"]
 

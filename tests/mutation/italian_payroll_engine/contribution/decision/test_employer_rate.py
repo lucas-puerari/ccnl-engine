@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 def test_terziario_employer_decision_records_the_applied_rate() -> None:

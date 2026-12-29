@@ -14,9 +14,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

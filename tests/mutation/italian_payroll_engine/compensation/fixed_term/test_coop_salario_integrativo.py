@@ -22,13 +22,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_pay
-from ccnl_engine.compensation.fixed_term.tfr.rules import overtime_tfr
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_pay
+from italian_payroll_engine.compensation.fixed_term.tfr.rules import overtime_tfr
+from italian_payroll_engine.compensation.second_level.rules import (
+    with_second_level_elements,
+)
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     NoPensionFund,
@@ -37,9 +39,11 @@ from ccnl_engine.inputs import (
     SecondLevelElement,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _CCNL_ID = "cooperative-consorzi-agricoli"
 _DAY = date(2026, 1, 15)

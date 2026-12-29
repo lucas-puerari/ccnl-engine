@@ -16,20 +16,20 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.enrolment.rules import fund_of
-from ccnl_engine.pension_fund.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.enrolment.rules import fund_of
+from italian_payroll_engine.pension_fund.inputs import (
     PENSION_FEATURE,
     PensionFundEnrolment,
 )
-from ccnl_engine.seniority.rules import seniority_maximum
-from ccnl_engine.seniority.services import seniority_months_at
+from italian_payroll_engine.seniority.rules import seniority_maximum
+from italian_payroll_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.fund.models import SeniorityConversion
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.fund.models import SeniorityConversion
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["converted_seniority", "kept_seniority_months", "seniority_conversion"]
 

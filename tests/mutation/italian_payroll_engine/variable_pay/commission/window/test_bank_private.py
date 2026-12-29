@@ -5,12 +5,14 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
-from ccnl_engine.variable_pay.commission.window.rules import _read_commission_fields
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.commission.window.rules import (
+    _read_commission_fields,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def _request(level: str, facts: CommissionFacts | None) -> PeriodCalculationRequest:

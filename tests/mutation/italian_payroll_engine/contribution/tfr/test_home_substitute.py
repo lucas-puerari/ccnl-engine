@@ -5,9 +5,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.contribution.tfr.services import TfrAccrual, tfr_accrual
-from ccnl_engine.errors import InvalidInputError
-from tests.mutation.ccnl_engine.contribution.test_services import _breakdown, _tfr_inp
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual, tfr_accrual
+from italian_payroll_engine.errors import InvalidInputError
+from tests.mutation.italian_payroll_engine.contribution.test_services import (
+    _breakdown,
+    _tfr_inp,
+)
 
 
 def test_ern_substitute_is_a_fraction_of_net_tfr() -> None:

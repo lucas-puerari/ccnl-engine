@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.ledger.remittance.models import (
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.ledger.remittance.models import (
     ACCOUNT_CODES,
     CODED_ACCOUNTS,
     REGIME_CODES,
@@ -15,7 +15,7 @@ from ccnl_engine.ledger.remittance.models import (
     RemittanceLine,
     remittance_summary,
 )
-from ccnl_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
 
 _DEBIT = RemittanceColumn.DEBIT
 _CREDIT = RemittanceColumn.CREDIT

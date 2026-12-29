@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
-    from ccnl_engine.territorial.models import TerritorialTable
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+    from italian_payroll_engine.territorial.models import TerritorialTable
 
 __all__ = ["with_counted_allowances"]
 

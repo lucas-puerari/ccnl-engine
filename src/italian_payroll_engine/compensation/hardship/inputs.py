@@ -8,9 +8,9 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.types import FrozenDict
-from ccnl_engine.validators import require_date, require_decimal, require_int
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.validators import require_date, require_decimal, require_int
 
 if TYPE_CHECKING:
     from datetime import date

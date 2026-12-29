@@ -6,21 +6,21 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.models import FundContributionBase
-from ccnl_engine.pension_fund.rules import (
+from italian_payroll_engine.fund.models import FundContributionBase
+from italian_payroll_engine.pension_fund.rules import (
     contractual_only,
     contribute,
     upcoming_adjustment,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.pension_fund.rules import (
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.pension_fund.rules import (
         PensionContribution,
         PensionFundTerms,
     )

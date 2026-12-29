@@ -26,11 +26,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

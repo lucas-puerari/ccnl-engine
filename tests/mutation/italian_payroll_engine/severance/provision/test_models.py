@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
 
 
 def test_valid_balance_keeps_its_values() -> None:

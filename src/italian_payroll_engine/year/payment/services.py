@@ -16,35 +16,37 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.services import effective_calendar
-from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.leave_share import maternity_share
-from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.withholding.schedule.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.services import effective_calendar
+from italian_payroll_engine.catalog.services import resolve_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.leave_share import maternity_share
+from italian_payroll_engine.extra_month.qualification.services import (
+    worker_accrual_rule,
+)
+from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.withholding.schedule.models import (
     WithholdingSchedule,
     WithholdingSlot,
 )
-from ccnl_engine.year.competence.run.services import plan_year
-from ccnl_engine.year.payment.category.rules import year_ccnl
-from ccnl_engine.year.payment.settlement.rules import covered_payments
+from italian_payroll_engine.year.competence.run.services import plan_year
+from italian_payroll_engine.year.payment.category.rules import year_ccnl
+from italian_payroll_engine.year.payment.settlement.rules import covered_payments
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-    from ccnl_engine.year.competence.run.services import YearPlan
-    from ccnl_engine.year.coverage.models import UncoveredRun
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.year.competence.run.services import YearPlan
+    from italian_payroll_engine.year.coverage.models import UncoveredRun
 
 __all__ = [
     "PlannedPayment",
@@ -167,7 +169,7 @@ def _payment_of(plan: CompetenceYearPlan, run: PayrollRun, ccnl: CCNL) -> Paymen
     """Return the payment of ``run``: the plan's, or the CCNL day of the month.
 
     An extra month the plan gives no date is paid on the day
-    :func:`~ccnl_engine.extra_month.schedule.rules.extra_payment_date`
+    :func:`~italian_payroll_engine.extra_month.schedule.rules.extra_payment_date`
     resolves (the CCNL day, e.g. Christmas Eve and 1 July for the CCNL
     Terziario art. 220 and 221, else the plan's day of its month), or with
     the ordinary pay of the month the CCNL names, on the day the plan pays

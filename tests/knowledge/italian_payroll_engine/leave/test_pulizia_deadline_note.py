@@ -9,7 +9,7 @@ in September. This is a documentation correction, not a new pay rule.
 
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 def test_existing_ex_festivita_deadline_is_not_an_open_limitation() -> None:

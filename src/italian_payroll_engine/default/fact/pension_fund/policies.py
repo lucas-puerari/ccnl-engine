@@ -1,15 +1,22 @@
-"""Defaults of the fields of :class:`~ccnl_engine.inputs.PensionFundEnrolment`."""
+(
+    """Defaults of the fields of"""
+    """ :class:`~italian_payroll_engine.inputs.PensionFundEnrolment`."""
+)
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
+from italian_payroll_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["PENSION_FUND_DEFAULTS"]
 

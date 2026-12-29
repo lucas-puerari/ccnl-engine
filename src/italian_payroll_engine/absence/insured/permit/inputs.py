@@ -15,10 +15,10 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.validators import require_date, require_instance
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.validators import require_date, require_instance
 
 __all__ = ["FEATURE", "DisabilityPermitEvent", "InsuredPermitKind"]
 

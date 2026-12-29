@@ -14,7 +14,9 @@ from pathlib import Path
 
 import pytest
 
-from tests.integration.ccnl_engine.api.test_public_exports import EXPECTED_PUBLIC
+from tests.integration.italian_payroll_engine.api.test_public_exports import (
+    EXPECTED_PUBLIC,
+)
 
 _API_DOCS = Path(__file__).parents[4] / "docs" / "api"
 _DIRECTIVE = re.compile(r"^::: ([\w.]+)$", re.MULTILINE)
@@ -24,7 +26,7 @@ def _directives() -> set[str]:
     """Return the targets of every mkdocstrings directive of the reference.
 
     Returns:
-        Dotted paths, e.g. ``"ccnl_engine.inputs.Apprentice"``.
+        Dotted paths, e.g. ``"italian_payroll_engine.inputs.Apprentice"``.
     """
     return {
         target

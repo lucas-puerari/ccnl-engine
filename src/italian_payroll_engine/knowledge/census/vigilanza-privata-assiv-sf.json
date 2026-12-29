@@ -11,11 +11,11 @@
         "section": "SF art. 19"
       },
       "discriminant": "five_day_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.week_days_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[5-22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[5-22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -28,11 +28,11 @@
         "section": "SF art. 19"
       },
       "discriminant": "six_day_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[6-26]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[6-26]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -45,11 +45,11 @@
         "section": "General art. 87"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-sf-5-22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-sf-5-22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -62,11 +62,11 @@
         "section": "SF art. 10"
       },
       "discriminant": "daily_divisor_five_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.week_days_methods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[5-by_22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[5-by_22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -79,11 +79,11 @@
         "section": "SF art. 10"
       },
       "discriminant": "daily_divisor_six_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[None-by_26]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[None-by_26]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -111,8 +111,8 @@
         "section": "SF art. 10"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add specific collected 173-divisor test."
@@ -126,8 +126,8 @@
         "section": "SF table A"
       },
       "discriminant": "level_a_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test A €2,003.05 from April 2026, €2,032.24 from December 2026."
@@ -141,8 +141,8 @@
         "section": "SF signed pay table"
       },
       "discriminant": "level_b_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test B €1,822.65 from April 2026, €1,849.18 from December 2026."
@@ -156,8 +156,8 @@
         "section": "SF table C"
       },
       "discriminant": "level_c_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test C €1,534.00 from April 2026, €1,556.29 from December 2026."
@@ -171,8 +171,8 @@
         "section": "SF signed pay table"
       },
       "discriminant": "level_d_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test D €1,281.43 from April 2026, €1,300.00 from December 2026."
@@ -186,8 +186,8 @@
         "section": "SF signed pay table"
       },
       "discriminant": "level_e_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test E €1,188.57 from April 2026, €1,207.14 from December 2026."
@@ -201,8 +201,8 @@
         "section": "SF arts. 23-24"
       },
       "discriminant": "sf_historical_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for base_salary_sf_historical_levels and check the quoted value."
@@ -216,8 +216,8 @@
         "section": "SF signed pay tables"
       },
       "discriminant": "sf_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify every 2026/2027 level and effective date against legible table and add a table test."
@@ -231,8 +231,8 @@
         "section": "arts. 111-113"
       },
       "discriminant": "sf_normal_pay_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.hourly_base_method",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for base_salary_sf_normal_pay_basis and check the quoted value."
@@ -321,8 +321,8 @@
         "section": "SF art. 26 as amended"
       },
       "discriminant": "sf_from_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add test of July payment, July-to-June accrual and >15-day fractions."
@@ -396,8 +396,8 @@
         "section": "SF art. 11"
       },
       "discriminant": "holiday_50_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add holiday day/night overtime test at 50/60%."
@@ -411,8 +411,8 @@
         "section": "SF art. 11"
       },
       "discriminant": "holiday_day_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add exact collected holiday overtime day test."
@@ -426,8 +426,8 @@
         "section": "SF art. 11"
       },
       "discriminant": "holiday_night_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add exact collected holiday overtime night test."
@@ -441,8 +441,8 @@
         "section": "SF art. 11"
       },
       "discriminant": "night_35",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add an exact SF nocturnal-overtime calculation test."
@@ -456,11 +456,11 @@
         "section": "SF art. 11"
       },
       "discriminant": "weekday_above_48",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_overtime_beyond_the_48th_hour"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_overtime_beyond_the_48th_hour"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -473,8 +473,8 @@
         "section": "SF art. 11"
       },
       "discriminant": "weekday_to_48_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add exact collected weekday overtime <=48th-hour test."
@@ -759,7 +759,7 @@
       },
       "discriminant": "proportional_salary",
       "rule": "",
-      "calculation": "src/ccnl_engine: part_time",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
@@ -774,7 +774,7 @@
       },
       "discriminant": "prorated_leave",
       "rule": "",
-      "calculation": "src/ccnl_engine: part_time",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
@@ -788,11 +788,11 @@
         "section": "SF part time table"
       },
       "discriminant": "supplement_38_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_supplementary_hours_of_part_time"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_supplementary_hours_of_part_time"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -851,7 +851,7 @@
       },
       "discriminant": "base_pay_components",
       "rule": "",
-      "calculation": "src/ccnl_engine: seniority",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
@@ -865,8 +865,8 @@
         "section": "SF art. 25"
       },
       "discriminant": "level_e_no_increment",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments.amount_by_level.E",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments.amount_by_level.E",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "The SF art. 25 table does not list E; confirm 0 against applicable renewal and test."
@@ -880,8 +880,8 @@
         "section": "SF art. 25"
       },
       "discriminant": "levels_a_to_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add a level-specific collected test for A=21, B=19, C=17, D=15 and six triennia."
@@ -910,8 +910,8 @@
         "section": "General art. 125; SF art. 30"
       },
       "discriminant": "comporto_multiple_240_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules.max_duration_days",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules.max_duration_days",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add collected test spanning year and relapse periods proving calendar-year 240-day cap."
@@ -925,11 +925,11 @@
         "section": "General art. 124; SF art. 30"
       },
       "discriminant": "paid_180_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv-sf]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv-sf]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -942,8 +942,8 @@
         "section": "General art. 125; SF art. 30"
       },
       "discriminant": "same_illness_300_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[6] (limitation only; work_rules.sickness_rules.max_duration_days=240)",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[6] (limitation only; work_rules.sickness_rules.max_duration_days=240)",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add a certified same-illness 300-day comporto branch to the sickness engine and bundle; test the SF distinction against the 240-day multiple-episode rule."
@@ -957,11 +957,11 @@
         "section": "SF art. 11"
       },
       "discriminant": "day_and_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sixth_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sixth_day",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sixth_day_premium"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sixth_day_premium"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -974,11 +974,11 @@
         "section": "SF art. 11"
       },
       "discriminant": "holiday_day_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event2-SF_FESTIVO_DIURNO-23.36]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event2-SF_FESTIVO_DIURNO-23.36]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1006,11 +1006,11 @@
         "section": "SF art. 11"
       },
       "discriminant": "holiday_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event3-SF_FESTIVO_NOTTURNO-29.20]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event3-SF_FESTIVO_NOTTURNO-29.20]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1023,8 +1023,8 @@
         "section": "arts. 88-89"
       },
       "discriminant": "holiday_nonworked",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_holiday_nonworked and check the quoted value."
@@ -1038,11 +1038,11 @@
         "section": "SF art. 18"
       },
       "discriminant": "holiday_rest_collision",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_ognissanti_on_the_sunday_rest[5-58.25-22]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_ognissanti_on_the_sunday_rest[5-58.25-22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1055,8 +1055,8 @@
         "section": "arts. 88-89"
       },
       "discriminant": "holiday_worked",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands[2:4]",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands[2:4]",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_holiday_worked and check the quoted value."
@@ -1070,8 +1070,8 @@
         "section": "SF arts. 17-22"
       },
       "discriminant": "nonworking_collision",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_nonworking_collision and check the quoted value."
@@ -1085,11 +1085,11 @@
         "section": "SF art. 14"
       },
       "discriminant": "rest_day_late_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered_after_seven_days-SF_RIPOSO_SETTIMANALE_OLTRE_7-7.29]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered_after_seven_days-SF_RIPOSO_SETTIMANALE_OLTRE_7-7.29]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1102,11 +1102,11 @@
         "section": "SF art. 14"
       },
       "discriminant": "rest_day_recovered",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered-SF_RIPOSO_SETTIMANALE-4.86]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered-SF_RIPOSO_SETTIMANALE-4.86]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1119,8 +1119,8 @@
         "section": "arts. 87-88"
       },
       "discriminant": "statutory_dates",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays.holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_statutory_dates and check the quoted value."
@@ -1134,11 +1134,11 @@
         "section": "SF art. 11 renewed"
       },
       "discriminant": "sunday_day_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_DIURNO-day3-0.15]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_DIURNO-day3-0.15]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1151,11 +1151,11 @@
         "section": "SF art. 11 renewed"
       },
       "discriminant": "sunday_night_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_NOTTURNO-day7-0.20]"
+        "tests/mutation/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_NOTTURNO-day7-0.20]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1228,11 +1228,11 @@
         "section": "Art. 136 (PDF p. 95)"
       },
       "discriminant": "maternal_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
       ],
       "remediation": "Art. 136 (PDF p. 95); recheck at the next renewal."
     },
@@ -1260,17 +1260,17 @@
         "section": "SF art. 29"
       },
       "discriminant": "sf_a_b_c_to_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[1-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_days_of_every_level[200-resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]"
       ],
       "remediation": "SF art. 29; recheck at the next renewal."
     },
@@ -1283,14 +1283,14 @@
         "section": "SF art. 29 (PDF p. 119)"
       },
       "discriminant": "substitute_payment",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]",
-        "tests/knowledge/ccnl_engine/termination/test_assiv_sf_notice_text.py::test_the_worker_who_resigns_owes_the_same"
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[A-3070.46-2026-04-24]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[B-2095.47-2026-04-14]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_indemnity_of_a_dismissal[D-736.67-2026-03-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assiv_sf_notice_text.py::test_the_worker_who_resigns_owes_the_same"
       ],
       "remediation": "SF art. 29 (PDF p. 119); recheck at the next renewal."
     },
@@ -1349,7 +1349,7 @@
       },
       "discriminant": "probation",
       "rule": "",
-      "calculation": "src/ccnl_engine: termination_tfr",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
@@ -1379,7 +1379,7 @@
       },
       "discriminant": "probation",
       "rule": "",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "absent",
       "scenarios": [],
       "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
@@ -1393,8 +1393,8 @@
         "section": "SF art. 26 as amended"
       },
       "discriminant": "sf",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test accrual amount and 20 December due date."
@@ -1468,8 +1468,8 @@
         "section": "General title VI, apprenticeship annex reference"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Obtain referenced missing apprenticeship annex; current 100% destination-level rate is a maintainer decision, not a quoted signed rate; test."
@@ -1483,7 +1483,7 @@
         "section": "SF art. 6 (2013); renewed 2024 table"
       },
       "discriminant": "legacy_level_f",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -1513,8 +1513,8 @@
         "section": "SF art. 6"
       },
       "discriminant": "level_d_e_f_old",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify whether any pre-2023 F cohort retains F pay in 2026–2027; if so encode grandfathering and collect an exact SF test, otherwise document abolition and mark not_applicable."
@@ -1528,8 +1528,8 @@
         "section": "SF renewed level E"
       },
       "discriminant": "level_e_entry",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*]",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*]",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify that E persists for first nine months then D; add cohort-specific test."
@@ -1543,8 +1543,8 @@
         "section": "2023 agreement, Servizi di Sicurezza"
       },
       "discriminant": "level_f_abolished_from_june_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle omits F, consistent with June 2023 elimination; add collected SF classification test; confirm whether protected grandfathered F employees exist."
@@ -1558,8 +1558,8 @@
         "section": "General art. 127; SF art. 33"
       },
       "discriminant": "full_net_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify injury rule and offset of INAIL indemnity with exact SF test."

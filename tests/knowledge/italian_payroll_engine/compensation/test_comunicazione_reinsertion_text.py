@@ -19,24 +19,31 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.errors import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
     UnknownLevelError,
 )
-from ccnl_engine.events import InpsSicknessBase, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import InpsSicknessBase, SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
-from tests.knowledge.ccnl_engine.comunicazione_cases import CCNL_ID, artisan, issues
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import (
+    CCNL_ID,
+    artisan,
+    issues,
+)
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

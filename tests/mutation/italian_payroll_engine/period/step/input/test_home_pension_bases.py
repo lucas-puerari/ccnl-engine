@@ -5,13 +5,13 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.period.step.input.services import _home_pension_bases
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.period.step.input.services import _home_pension_bases
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def test_ern_substitute_is_two_percent_of_the_ern_tariff_only() -> None:

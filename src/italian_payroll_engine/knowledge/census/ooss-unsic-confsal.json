@@ -11,7 +11,7 @@
         "section": "Art. 44"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Appendice 1, durata convenzionale"
       },
       "discriminant": "apprentice_destination_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Appendice 1, durata convenzionale"
       },
       "discriminant": "apprentice_destination_four_first",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Appendice 1, durata convenzionale"
       },
       "discriminant": "apprentice_destination_four_second",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Appendice 1, durata convenzionale"
       },
       "discriminant": "apprentice_destination_three_first",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Appendice 1, durata convenzionale"
       },
       "discriminant": "apprentice_destination_three_second",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Appendice 1, disposizioni comuni, 5"
       },
       "discriminant": "apprentice_underclassification",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Art. 58, IV"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Art. 58, III"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Art. 58, V"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Art. 58, V"
       },
       "discriminant": "levels_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Art. 27"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -551,7 +551,7 @@
         "section": "Art. 62"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -626,7 +626,7 @@
         "section": "Art. 26, IV"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -881,7 +881,7 @@
         "section": "Art. 60"
       },
       "discriminant": "triennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -911,7 +911,7 @@
         "section": "Art. 52"
       },
       "discriminant": "comporto_200_730",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -926,7 +926,7 @@
         "section": "Art. 51, I"
       },
       "discriminant": "day_21_180",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.full_pay_integration_rate",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -971,7 +971,7 @@
         "section": "Art. 51, I"
       },
       "discriminant": "waiting_first_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.carenza_integration_rate",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1001,7 +1001,7 @@
         "section": "Art. 45"
       },
       "discriminant": "scheduled",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1091,7 +1091,7 @@
         "section": "Art. 71, III"
       },
       "discriminant": "employer_omission",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1121,11 +1121,11 @@
         "section": "Art. 71, I"
       },
       "discriminant": "level_one_five_to_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
     },
@@ -1138,11 +1138,11 @@
         "section": "Art. 71, I"
       },
       "discriminant": "level_six_over_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
     },
@@ -1155,7 +1155,7 @@
         "section": "Art. 71"
       },
       "discriminant": "levels_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1215,7 +1215,7 @@
         "section": "Art. 61"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1230,7 +1230,7 @@
         "section": "Art. 61, III"
       },
       "discriminant": "prorata",
-      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],

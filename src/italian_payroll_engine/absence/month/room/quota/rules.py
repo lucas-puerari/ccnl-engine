@@ -1,7 +1,8 @@
 """What the absences of a month deduct at most when its terms change inside it.
 
 Each payable day has the quota of its stretch.  The bound is the one of
-:func:`~ccnl_engine.absence.month.rules.deduction_limit` with the days counted
+:func:`~italian_payroll_engine.absence.month.rules.deduction_limit` with the days
+counted
 one by one: with a single quota the two are the same.
 """
 
@@ -14,8 +15,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.month.room.models import StretchQuota
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.month.room.models import StretchQuota
 
 __all__ = ["changed_limit", "day_quota"]
 
@@ -67,7 +68,7 @@ def changed_limit(
             that deducts by the hour.
         left: Payable days no absence holds whole.
         paid: How many quotas the absences leave at least
-            (:func:`~ccnl_engine.absence.month.rules.paid_quotas`).
+            (:func:`~italian_payroll_engine.absence.month.rules.paid_quotas`).
         out: Payable days out of the employment ``pay`` has lost already.
 
     Returns:

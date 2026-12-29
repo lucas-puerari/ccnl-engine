@@ -5,16 +5,16 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.extra_month.entitlement.models import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.extra_month.entitlement.models import (
     ExtraMonthEntitlement,
 )
-from ccnl_engine.extra_month.schedule.rules import check_accrual_month
+from italian_payroll_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.inputs import CalendarOverride
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.inputs import CalendarOverride
 
 __all__ = ["effective_calendar", "standard_calendar"]
 
@@ -58,13 +58,13 @@ def effective_calendar(
         The standard calendar read on 1 January, or on the first day of
         ``additional_months`` when the bundle starts it later in the year,
         or the override once
-        :meth:`~ccnl_engine.calendar.inputs.CalendarOverride.resolve`
+        :meth:`~italian_payroll_engine.calendar.inputs.CalendarOverride.resolve`
         accepts it against that standard calendar.  A CCNL whose data start
         within the year so computes the runs from that day, and a run before
         it reports the rule it misses (its base salary), not the calendar.
         An override that moves the quattordicesima out of the last month its
         clause accrues it over is refused
-        (:func:`~ccnl_engine.extra_month.schedule.rules.check_accrual_month`).
+        (:func:`~italian_payroll_engine.extra_month.schedule.rules.check_accrual_month`).
     """
     first = ccnl.parameters.additional_months.periods[0].valid_from
     as_of = first if first.year == year else date(year, 1, 1)

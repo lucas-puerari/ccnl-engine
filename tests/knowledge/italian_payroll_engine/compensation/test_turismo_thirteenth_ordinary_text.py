@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.ccnl_engine.turismo_cases import run
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 
 @pytest.mark.census("turismo-federalberghi")

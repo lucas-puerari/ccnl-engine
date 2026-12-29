@@ -12,10 +12,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.yearly.rules import partial_year_paths, yearly_share
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.fund.health.yearly.rules import (
+    partial_year_paths,
+    yearly_share,
+)
 
 
 def _fia() -> ContractualFund:

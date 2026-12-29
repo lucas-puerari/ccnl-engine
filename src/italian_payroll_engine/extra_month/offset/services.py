@@ -6,16 +6,20 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
-    from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.offset.models import (
+        FourteenthPriorExtraOffset,
+    )
+    from italian_payroll_engine.extra_month.settlement.services import (
+        ExtraMonthSettlement,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 _MISSING = CalculationIssue(

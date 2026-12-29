@@ -10,22 +10,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import SUNDAY
-from ccnl_engine.compensation.sunday_holiday.ccnl_days import day_of
-from ccnl_engine.compensation.sunday_holiday.coincidence import PATRON, patron_holiday
-from ccnl_engine.compensation.sunday_holiday.rules import employed
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.proration.rules import SUNDAY
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+    PATRON,
+    patron_holiday,
+)
+from italian_payroll_engine.compensation.sunday_holiday.rules import employed
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.employment.rest_day.models import RestDays
 
 if TYPE_CHECKING:
     import datetime as dt
 
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["REST_DAY_BANKED", "banked_day_issue"]
 

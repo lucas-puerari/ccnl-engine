@@ -5,14 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.hourly.validators import Unstated
-from ccnl_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.hourly.validators import Unstated
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 
 def _in_force(

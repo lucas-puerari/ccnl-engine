@@ -23,9 +23,9 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run as _run
 
 pytestmark = pytest.mark.census("chimica-affini-pmi-unionchimica")
 

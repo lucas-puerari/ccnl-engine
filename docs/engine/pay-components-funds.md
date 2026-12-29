@@ -116,4 +116,4 @@ Se il lavoratore aderisce, ogni calcolo registra:
 --8<-- "docs/examples/pension_fund/example.py"
 ```
 
-**Riferimenti API:** [`Employment`](../api/ccnl_engine.md), [`WorkerCategory`](../api/inputs.md)
+**Riferimenti API:** [`Employment`](../api/italian_payroll_engine.md), [`WorkerCategory`](../api/inputs.md)

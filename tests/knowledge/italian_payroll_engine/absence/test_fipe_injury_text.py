@@ -27,10 +27,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, amount, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.fipe_cases import (
+    CATERING,
+    MAIN,
+    amount,
+    run,
+)
 
 _WORK = load_ccnl("pubblici-esercizi-fipe-angem").work_rules
 

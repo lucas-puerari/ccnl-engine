@@ -12,11 +12,11 @@ import datetime as dt
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import parse_enum
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import parse_enum
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
 
 __all__ = ["Weekday", "check_rest_day"]
 

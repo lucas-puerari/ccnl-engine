@@ -6,17 +6,17 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pension_fund.enrolment.fee.rules import enrolment_fee_due
-from ccnl_engine.pension_fund.enrolment.service.rules import (
+from italian_payroll_engine.pension_fund.enrolment.fee.rules import enrolment_fee_due
+from italian_payroll_engine.pension_fund.enrolment.service.rules import (
     first_due_month,
     month_number,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-    from ccnl_engine.pension_fund.rules import PensionFundTerms
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+    from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["fee_inputs", "with_fee"]
 

@@ -6,14 +6,14 @@ import json
 from functools import cache
 from typing import Any
 
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.bundle.validators import (
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.bundle.validators import (
     verify_provenance_labels,
     verify_ruleset_hash,
 )
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.sector.raw.loaders import supported_tax_years
-from ccnl_engine.surtax.models import (
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.sector.raw.loaders import supported_tax_years
+from italian_payroll_engine.surtax.models import (
     ComunaleRaw,
     RegionaleRaw,
     SurtaxRules,
@@ -27,13 +27,13 @@ def load_surtax_rules(year: int) -> SurtaxRules:
     of the knowledge manifest. In installed
     wheels the compressed ``.json.gz`` variants are preferred; plain ``.json``
     files are used as fallback for editable installs (mirroring the behaviour
-    of :func:`~ccnl_engine.sector.loaders.load_year_rules`).
+    of :func:`~italian_payroll_engine.sector.loaders.load_year_rules`).
 
-    Each call returns a new :class:`~ccnl_engine.surtax.models.SurtaxRules`
+    Each call returns a new :class:`~italian_payroll_engine.surtax.models.SurtaxRules`
     whose ``regionale`` and ``comunale`` dicts are freshly allocated, so callers
     may add or remove keys without affecting subsequent loads. The individual
-    :class:`~ccnl_engine.surtax.table.models.RegionaleEntry` and
-    :class:`~ccnl_engine.surtax.table.models.ComunaleEntry` values are
+    :class:`~italian_payroll_engine.surtax.table.models.RegionaleEntry` and
+    :class:`~italian_payroll_engine.surtax.table.models.ComunaleEntry` values are
     shared with the internal cache; they are frozen and their ``brackets`` tuples
     are immutable, so in-place mutation is not possible.
 
@@ -42,7 +42,7 @@ def load_surtax_rules(year: int) -> SurtaxRules:
             exist in the bundle.
 
     Returns:
-        A :class:`~ccnl_engine.surtax.models.SurtaxRules` instance with
+        A :class:`~italian_payroll_engine.surtax.models.SurtaxRules` instance with
         ``regionale`` and ``comunale`` rate tables for the requested year.
     """
     cached = _load_surtax_rules_cached(year)
@@ -62,7 +62,7 @@ def _load_surtax_rules_cached(year: int) -> SurtaxRules:
     top-level dicts before returning so each caller gets isolated containers.
 
     Returns:
-        The shared, frozen :class:`~ccnl_engine.surtax.models.SurtaxRules`
+        The shared, frozen :class:`~italian_payroll_engine.surtax.models.SurtaxRules`
         object stored in the cache.
 
     Raises:

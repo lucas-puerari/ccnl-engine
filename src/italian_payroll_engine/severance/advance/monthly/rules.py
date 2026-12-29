@@ -10,18 +10,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.severance.advance.inputs import FEATURE, TfrAdvanceEvent
-from ccnl_engine.severance.advance.notice.rules import advance_notice
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.severance.advance.inputs import FEATURE, TfrAdvanceEvent
+from italian_payroll_engine.severance.advance.notice.rules import advance_notice
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["check_month_quota", "month_quota_clause", "pays_month_quota"]
 

@@ -8,11 +8,11 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.inputs import MaternityVariableKind
-from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.absence.insured.inputs import MaternityVariableKind
+from italian_payroll_engine.absence.insured.maternity_holiday import MaternityHoliday
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.window.rules import months_after
 
 type Share = Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
 
@@ -72,7 +72,7 @@ class MaternityRules(BaseModel):
         normal_pay_indemnity: Whether only the part of the INPS share for the
             normal pay is set against the top-up (Logistica art. 63 A c. 14,
             recalled by art. 64;
-            :mod:`~ccnl_engine.sickness.base.normal.rules`).
+            :mod:`~italian_payroll_engine.sickness.base.normal.rules`).
         extra_months_withheld: Whether the part of the INPS share for the
             ratei of the extra months is left out of what is set against the
             top-up and withheld when they are paid (Tessile art. 95, nota a

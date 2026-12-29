@@ -28,24 +28,30 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import (
     BilateralFundEvent,
     DisciplinaryFineEvent,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
     SecondLevelAgreement,
     SecondLevelElement,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    decision,
+    terminate,
+)
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

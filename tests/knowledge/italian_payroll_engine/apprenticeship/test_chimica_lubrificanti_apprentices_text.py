@@ -19,9 +19,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.inputs import Apprentice, WorkerCategory
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 if TYPE_CHECKING:
     from decimal import Decimal

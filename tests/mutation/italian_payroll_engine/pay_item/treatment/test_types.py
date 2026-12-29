@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import ccnl_engine.pay_item.facade as _pay_items
-from ccnl_engine.pay_item.treatment.types import (
+import italian_payroll_engine.pay_item.facade as _pay_items
+from italian_payroll_engine.pay_item.treatment.types import (
     ContributionTreatment,
     CostTreatment,
     TaxTreatment,

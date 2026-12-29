@@ -25,10 +25,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import CcnlEngineError
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import PayrollEngineError
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -90,7 +90,7 @@ def test_the_apprentice_is_paid_the_level_of_the_contract(
 
 def test_no_level_is_two_below_d1() -> None:
     """D2 alone is under it."""
-    with pytest.raises(CcnlEngineError):
+    with pytest.raises(PayrollEngineError):
         _paid("D1", "professionalizzante_2_sotto", 8)
     assert _paid("D1", "professionalizzante_1_sotto", 8)[0] == Decimal("1422.88")
 

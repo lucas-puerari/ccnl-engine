@@ -16,19 +16,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.fpls.services import fpls_days, with_minor_ceiling
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.fpls.services import (
+    fpls_days,
+    with_minor_ceiling,
+)
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sector.models import YearRules
 
 
 @dataclass(frozen=True)

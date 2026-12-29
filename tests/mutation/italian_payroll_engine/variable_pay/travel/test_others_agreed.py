@@ -14,10 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 _DAY = date(2026, 3, 10)
 _SHARE = TravelDailyShare(rate=Decimal("0.5"), base="pay", divisor=Decimal(25))

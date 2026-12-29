@@ -20,7 +20,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,10 +29,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -40,8 +40,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.pay_item.facade import OvertimeEarning
-from ccnl_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.pay_item.facade import OvertimeEarning
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 _HIRED = date(2025, 1, 1)
 _OVERTIME = OvertimeEvent(date(2026, 3, 10), Decimal(2), kind=OvertimeKind.WEEKDAY)

@@ -226,7 +226,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/ceramica-sanitaria-stoviglieria-confindustria.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json).
+Il file da cui nasce questa pagina: [`agreement/ceramica-sanitaria-stoviglieria-confindustria.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json).
 
 ## Esempio in Python
 

@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.inputs import FixedTerm, Permanent, WorkerCategory
-from ccnl_engine.year.payment.category.rules import year_ccnl
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.compensation.accrual_rule.rules import (
+    with_fixed_term_accrual,
+)
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.inputs import FixedTerm, Permanent, WorkerCategory
+from italian_payroll_engine.year.payment.category.rules import year_ccnl
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _TERME = load_ccnl("aziende-termali-federterme")
 _FIXED = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL)

@@ -19,18 +19,22 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, NoReturn
 
-from ccnl_engine.absence.insured.violence.inputs import FEATURE
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.absence.insured.violence.inputs import FEATURE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-    from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
+    from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.violence.inputs import (
+        GenderViolenceLeaveEvent,
+    )
+    from italian_payroll_engine.absence.insured.violence.models import (
+        GenderViolenceRules,
+    )
 
 __all__ = [
     "DayShare",

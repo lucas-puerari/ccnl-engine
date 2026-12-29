@@ -7,19 +7,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import UnsupportedTaxYearError
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.sector.raw import loaders as tax_resource_reader
-from ccnl_engine.sector.raw.loaders import (
+from italian_payroll_engine.errors import UnsupportedTaxYearError
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.sector.raw import loaders as tax_resource_reader
+from italian_payroll_engine.sector.raw.loaders import (
     read_tax_rules_raw,
     supported_tax_years,
 )
-from ccnl_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-from ccnl_engine.agreement.facade import TaxSector
+from italian_payroll_engine.agreement.facade import TaxSector
 
 
 @pytest.fixture

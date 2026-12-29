@@ -4,17 +4,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
-from ccnl_engine.default.request.apprentice_policies import APPRENTICE_DEFAULTS
-from ccnl_engine.default.request.period_facts import PERIOD_FACT_DEFAULTS
-from ccnl_engine.default.request.role_policies import ROLE_DEFAULTS
-from ccnl_engine.default.request.seniority.policies import SENIORITY_DEFAULTS
-from ccnl_engine.default.request.week.policies import WEEK_DEFAULTS
+from italian_payroll_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
+from italian_payroll_engine.default.request.apprentice_policies import (
+    APPRENTICE_DEFAULTS,
+)
+from italian_payroll_engine.default.request.period_facts import PERIOD_FACT_DEFAULTS
+from italian_payroll_engine.default.request.role_policies import ROLE_DEFAULTS
+from italian_payroll_engine.default.request.seniority.policies import SENIORITY_DEFAULTS
+from italian_payroll_engine.default.request.week.policies import WEEK_DEFAULTS
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.default.models import FieldDefault
+    from italian_payroll_engine.default.models import FieldDefault
 
 __all__ = ["REQUEST_DEFAULTS"]
 

@@ -19,13 +19,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
     EmploymentPeriod,
 )
-from tests.knowledge.ccnl_engine.employment.agri_builders import agri_run, posted
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    agri_run,
+    posted,
+)
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 

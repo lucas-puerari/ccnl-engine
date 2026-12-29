@@ -18,26 +18,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employer.option.models import PATRON_PERMITS
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employer.option.models import PATRON_PERMITS
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 _SLUG = "logistica-trasporto-confetra-viaggiante"
 _DAYS = LeaveBucket.GIORNATE_PERMESSO

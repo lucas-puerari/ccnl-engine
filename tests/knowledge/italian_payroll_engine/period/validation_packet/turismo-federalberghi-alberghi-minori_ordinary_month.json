@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 103 (CNEL H052, Aziende alberghiere, campeggi e villaggi turistici minori), level 5, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-25",
-    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of the small hotels stops at 1 October 2015; its divisors, 26 and 172, and its 14 payments a year are its own. Its 1430.65 is the row of level 5, October 2015, of the table of the hotels with one and two stars in the renewal of 18 January 2014 (p. 18). INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from italian-payroll-engine: no amount was typed. Its table of the small hotels stops at 1 October 2015; its divisors, 26 and 172, and its 14 payments a year are its own. Its 1430.65 is the row of level 5, October 2015, of the table of the hotels with one and two stars in the renewal of 18 January 2014 (p. 18). INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

@@ -21,12 +21,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.inputs import EmploymentPeriod, HomeWorkFacts, WorkerCategory
-from tests.knowledge.ccnl_engine.compensation import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    HomeWorkFacts,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.compensation import (
     test_textile_smi_category_rows_text,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _base = test_textile_smi_category_rows_text._base
 

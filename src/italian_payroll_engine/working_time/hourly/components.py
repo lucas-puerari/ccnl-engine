@@ -6,8 +6,8 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     IndividualInBase,
 )
@@ -15,12 +15,12 @@ from ccnl_engine.working_time.supplement.models import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
-    from ccnl_engine.working_time.hourly.base import HourlyBase
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.working_time.hourly.base import HourlyBase
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
 SENIORITY = "seniority"

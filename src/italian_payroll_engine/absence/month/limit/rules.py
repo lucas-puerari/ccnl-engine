@@ -1,6 +1,7 @@
 """The most the unpaid absences of a month deduct, of days and of hours.
 
-The limit on the days (:func:`~ccnl_engine.absence.month.rules.deduction_limit`)
+The limit on the days
+(:func:`~italian_payroll_engine.absence.month.rules.deduction_limit`)
 counts a day short of some hours as worked.  Those hours come on top of it at
 the hourly quota (Logistica art. 61 c. 3, 1/168 each): the rest of the day is
 paid as they leave it.  A day no absence touches is worked whole and keeps its
@@ -16,15 +17,15 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.hour.rules import beyond_its_dates
-from ccnl_engine.absence.month.rules import deduction_limit, paid_quotas
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.hour.rules import beyond_its_dates
+from italian_payroll_engine.absence.month.rules import deduction_limit, paid_quotas
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["MonthLimit", "hours_deducted", "touched"]
 

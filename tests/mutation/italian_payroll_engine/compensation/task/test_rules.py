@@ -9,18 +9,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.task.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.task.rules import (
     defaulted_tasks,
     tasks_of,
     with_assigned_tasks,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import WeeklyHours
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Allowance
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.models import Allowance
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _DAY = date(2026, 1, 1)
 _ID = "portieri-fabbricati-confedilizia"

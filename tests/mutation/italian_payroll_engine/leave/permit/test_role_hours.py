@@ -14,11 +14,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.permit.supplements import PermitExtraHours
+    from italian_payroll_engine.leave.permit.supplements import PermitExtraHours
 
 _DAY = date(2026, 3, 1)
 _ROLE = frozenset({"sottosettore_1979"})

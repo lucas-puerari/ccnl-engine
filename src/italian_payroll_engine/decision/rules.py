@@ -11,25 +11,25 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import completed_contract
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.apprenticeship.completion import completed_contract
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.employment.category.models import parse_worker_category
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.category.models import parse_worker_category
+from italian_payroll_engine.employment.inputs import Apprentice
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import ApprenticeshipScaling
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.variable_pay.models import PdRRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import ApprenticeshipScaling
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.variable_pay.models import PdRRules
 
 _NONE = "none"
 

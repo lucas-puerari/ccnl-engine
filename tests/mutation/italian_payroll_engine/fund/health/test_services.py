@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,10 +27,10 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.fund.health.models import ContractualFund, FundAmount
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -46,21 +46,21 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from ccnl_engine.results import AccountKind, BlockerCode
+from italian_payroll_engine.results import AccountKind, BlockerCode
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
+    from italian_payroll_engine.agreement.models import CCNL
 
 _HIRED = date(2026, 1, 1)
 _SOURCE = RuleProvenance(

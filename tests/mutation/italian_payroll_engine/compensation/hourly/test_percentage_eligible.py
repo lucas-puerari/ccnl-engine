@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.base import eligible
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.base import eligible
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Allowance
+    from italian_payroll_engine.compensation.models import Allowance
 
 
 @pytest.mark.parametrize(

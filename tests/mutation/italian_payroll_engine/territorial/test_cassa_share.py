@@ -6,10 +6,10 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.territorial.rules import with_territorial_elements
-from tests.mutation.ccnl_engine.territorial.builders import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.territorial.rules import with_territorial_elements
+from tests.mutation.italian_payroll_engine.territorial.builders import (
     FAMILY,
     element,
     series,
@@ -17,8 +17,8 @@ from tests.mutation.ccnl_engine.territorial.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 _DAY = date(2026, 3, 1)
 

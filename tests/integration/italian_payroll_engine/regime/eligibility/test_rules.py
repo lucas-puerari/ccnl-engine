@@ -7,18 +7,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.regime.eligibility.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.regime.eligibility.rules import (
     RegimeEligibility,
     RegimeFacts,
     assess_regime,
 )
-from ccnl_engine.regime.models import (
+from italian_payroll_engine.regime.models import (
     EmployerActivity,
     EmploymentSector,
     PreferentialTaxRegime,
 )
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _RULES = load_variable_pay_rules(2026)
 _RINNOVO = _RULES.rinnovo

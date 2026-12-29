@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import MaternityLeaveEvent, MaternityVariablePay
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import MaternityLeaveEvent, MaternityVariablePay
 
 _PAY = MaternityVariablePay("work_performed", Decimal(100))
 

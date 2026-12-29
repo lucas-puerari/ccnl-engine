@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -33,24 +33,26 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.territorial.models import TerritorialElement
-from ccnl_engine.territorial.rules import with_territorial_elements
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.support import ENGINE
-from tests.mutation.ccnl_engine.territorial.builders import (
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.models import TerritorialElement
+from italian_payroll_engine.territorial.rules import with_territorial_elements
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.support import ENGINE
+from tests.mutation.italian_payroll_engine.territorial.builders import (
     FAMILY,
     element,
     series,
@@ -58,9 +60,9 @@ from tests.mutation.ccnl_engine.territorial.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.fund.health.models import ContractualFund
 
 _DAY = date(2026, 3, 1)
 

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.category.models import parse_worker_category
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.category.models import parse_worker_category
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _FEATURE = "worker_category"
 

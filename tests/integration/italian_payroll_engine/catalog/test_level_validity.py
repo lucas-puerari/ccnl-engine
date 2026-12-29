@@ -6,7 +6,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -14,9 +14,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.errors import CcnlEngineError, InvalidInputError
-from ccnl_engine.events import PeriodId
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.errors import InvalidInputError, PayrollEngineError
+from italian_payroll_engine.events import PeriodId
+from italian_payroll_engine.inputs import Permanent
 
 _ENGINE = PayrollEngine.bundled()
 _FEDERDAT_SF = "vigilanza-privata-federdat-sf"
@@ -41,7 +41,7 @@ def _level_rejected(level_code: str, period: PeriodId) -> bool:
         _ENGINE.calculate_period(run)
     except InvalidInputError as error:
         return error.field == "Employment.level_code"
-    except CcnlEngineError:
+    except PayrollEngineError:
         return False
     return False
 

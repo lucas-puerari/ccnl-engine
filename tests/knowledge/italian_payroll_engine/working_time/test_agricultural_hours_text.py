@@ -22,15 +22,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     FLOWERS,
     PART_TIME,
     agri_run,

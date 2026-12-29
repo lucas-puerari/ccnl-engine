@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import InsuredPay
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.absence.payer.rules import day_cover
 
 _D = Decimal
 _DEDUCTED = _D("111.09")

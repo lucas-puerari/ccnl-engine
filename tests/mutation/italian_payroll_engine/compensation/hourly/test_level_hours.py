@@ -12,12 +12,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import ContributableHours, LevelHours
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import ContributableHours, LevelHours
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _AT_4 = (LevelHours("4", Decimal(40)),)
 _THIRD = "edilizia-ance 3 operaio"

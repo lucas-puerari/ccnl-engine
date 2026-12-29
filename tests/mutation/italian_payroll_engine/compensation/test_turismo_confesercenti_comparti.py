@@ -18,17 +18,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.working_time.models import WorkKind
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("turismo-confesercenti")
 

@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.variable_pay.arrears.handlers import RATE_FACTS_UNKNOWN
-from ccnl_engine.variable_pay.arrears.services import arrears_tax
+from italian_payroll_engine.variable_pay.arrears.handlers import RATE_FACTS_UNKNOWN
+from italian_payroll_engine.variable_pay.arrears.services import arrears_tax
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts, RunEvents
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts, RunEvents
 
 __all__ = ["run_arrears"]
 

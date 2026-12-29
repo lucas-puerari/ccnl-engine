@@ -23,39 +23,39 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
-from ccnl_engine.absence.insured.parental.hourly.rules import (
+from italian_payroll_engine.absence.insured.issue.rules import NOT_MODELLED
+from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     HourlyDays,
     hourly_top_up,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
     LeaveHours,
     ParentalLeaveTaken,
 )
-from tests.mutation.ccnl_engine.absence.insured.parental.test_handlers import (
+from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
     _amounts,
     _run,
 )
-from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers import (
     NO_HOURLY_BASE,
     NoHourlyBase,
 )
-from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers import (
     _run as _permit_run,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.period.results import PeriodResult
 
 _BORN = date(2025, 6, 1)
 _HALF_DAYS = HourlyDays({

@@ -7,7 +7,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-AGREEMENT_DIR = ROOT / "src/ccnl_engine/knowledge/agreement"
+AGREEMENT_DIR = ROOT / "src/italian_payroll_engine/knowledge/agreement"
 AGREEMENT = AGREEMENT_DIR / "gomma-plastica-federazione-gomma-plastica.json"
 
 

@@ -6,29 +6,29 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.seasonal.rules import seasonal_worker
-from ccnl_engine.employment.full_time.rules import is_vertical
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_worker
+from italian_payroll_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.overtime.day.rules import DayEvents
-from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusions
+from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
+from italian_payroll_engine.working_time.overtime.exclusion.rules import role_exclusions
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.rest_day.inputs import Weekday
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
-    from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
-    from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
-    from ccnl_engine.working_time.overtime.supplementary import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.rest_day.inputs import Weekday
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
+    from italian_payroll_engine.working_time.overtime.multiweek import MultiweekExcess
+    from italian_payroll_engine.working_time.overtime.quota import OvertimeExemptQuota
+    from italian_payroll_engine.working_time.overtime.supplementary import (
         SupplementaryExcess,
     )
 

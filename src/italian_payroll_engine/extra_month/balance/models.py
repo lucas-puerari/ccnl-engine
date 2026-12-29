@@ -17,18 +17,18 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.weight.rules import net_scale
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.validators import require_date
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.weight.rules import net_scale
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.validators import require_date
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.competence.models import EmploymentAccrualState
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = [
     "ExtraMonthWindow",

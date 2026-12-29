@@ -26,12 +26,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import FixedTerm, Permanent, WorkerCategory
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from tests.knowledge.ccnl_engine.chimica_cases import CCNL, month
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import FixedTerm, Permanent, WorkerCategory
+from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from tests.knowledge.italian_payroll_engine.chimica_cases import CCNL, month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

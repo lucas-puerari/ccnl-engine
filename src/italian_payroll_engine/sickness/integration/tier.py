@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 __all__ = ["SicknessTier"]
 

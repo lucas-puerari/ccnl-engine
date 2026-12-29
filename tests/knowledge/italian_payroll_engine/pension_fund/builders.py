@@ -6,19 +6,23 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import Employment, PayrollRun, PeriodInput
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodInput
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 __all__ = ["HIRED", "member_run", "posted", "shares"]
 

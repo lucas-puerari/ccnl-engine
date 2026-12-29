@@ -3,7 +3,7 @@
 Both read the INPS rules of the year (or the flat hourly contributions of
 a domestic CCNL) and record the base the contributions were computed on:
 the pay chain and events of the run raised to the minimum base
-(:mod:`~ccnl_engine.contribution.minimum_base.rules`), the year-to-date base
+(:mod:`~italian_payroll_engine.contribution.minimum_base.rules`), the year-to-date base
 and how the IVS massimale entered.  They carry no amount while the
 massimale or the minimum base is undetermined.
 """
@@ -12,24 +12,24 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.services import contract_rules
-from ccnl_engine.contribution.naspi.services import with_naspi
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.capability.rule.services import contract_rules
+from italian_payroll_engine.contribution.naspi.services import with_naspi
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.contribution.ceiling.services import IvsCeiling
-    from ccnl_engine.contribution.minimum_base.results import MinimumBase
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.contribution.ceiling.services import IvsCeiling
+    from italian_payroll_engine.contribution.minimum_base.results import MinimumBase
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts
 
 __all__ = ["inps_decisions"]
 

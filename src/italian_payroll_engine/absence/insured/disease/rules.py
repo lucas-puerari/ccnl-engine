@@ -12,13 +12,13 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 
 __all__ = ["DISEASE_UNSTATED", "disease_notice", "paid_span"]
 

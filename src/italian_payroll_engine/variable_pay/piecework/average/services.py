@@ -7,13 +7,16 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.variable_pay.piecework.average.rules import days_away, hours_within
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.variable_pay.piecework.average.rules import (
+    days_away,
+    hours_within,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["piecework_by_day"]
 

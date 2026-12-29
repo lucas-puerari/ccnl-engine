@@ -19,8 +19,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.table.rules import regional_surtax_amount
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.table.rules import regional_surtax_amount
 
 
 @pytest.mark.parametrize(

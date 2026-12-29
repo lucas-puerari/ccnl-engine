@@ -17,8 +17,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import AbsenceEvent
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
+from italian_payroll_engine.events import AbsenceEvent
+from tests.knowledge.italian_payroll_engine.turismo_cases import (
+    MAIN,
+    SMALL,
+    amount,
+    run,
+)
 
 _MARCH = date(2026, 3, 1)
 _FIVE = AbsenceEvent(

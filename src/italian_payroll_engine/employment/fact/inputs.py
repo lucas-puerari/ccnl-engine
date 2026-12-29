@@ -8,9 +8,9 @@ from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
 from typing import cast
 
-from ccnl_engine.collection.validators import frozenset_of, tuple_of
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.collection.validators import frozenset_of, tuple_of
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     require_decimal,
     require_int,
 )

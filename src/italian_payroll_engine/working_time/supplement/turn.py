@@ -14,18 +14,21 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.working_time.hourly.validators import (
+    Unstated,
+    reject_underived,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import (
+    from italian_payroll_engine.event.facade import (
         HolidayWorkEvent,
         NightShiftEvent,
         ShiftWorkEvent,
     )
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _HALF = Decimal("0.5")
 

@@ -13,14 +13,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employer.option.models import EmployerOption
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employer.option.models import EmployerOption
 
 __all__ = [
     "OPTIONS_FACT",

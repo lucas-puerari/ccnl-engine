@@ -1,7 +1,7 @@
 """The percentages a sick or injury day of a worker paid by the hour earns.
 
 A run that pays the worker by the hour pays the percentages on the hours
-worked alone (:mod:`~ccnl_engine.compensation.hourly.services`); a sick or
+worked alone (:mod:`~italian_payroll_engine.compensation.hourly.services`); a sick or
 injury day is not among them.  The clauses with an ``absence`` rule earn,
 on each such day, the hours of a normal day at the rate of the band the
 day falls in: the sickness handler passes the sick days within the
@@ -16,25 +16,25 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.compensation.hourly.base import (
+from italian_payroll_engine.compensation.hourly.base import (
     hour_pay,
     percentage_due,
     percentage_hourly_base,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.absence.models import (
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hourly.absence.models import (
         AbsenceBand,
         AbsencePercentage,
     )
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "AbsenceAmount",

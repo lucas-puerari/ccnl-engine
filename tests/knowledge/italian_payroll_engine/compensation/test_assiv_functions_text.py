@@ -7,10 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts, PeriodResult
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine import PayrollRun, PeriodFacts, PeriodResult
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

@@ -7,9 +7,10 @@ is the opening taxable plus the tredicesima and nothing is projected:
     opening taxable = employment income - taxable of the tredicesima
 
 The reddito complessivo adds the income of
-:class:`~ccnl_engine.inputs.CurrentYearTaxFacts`.  Expected deductions are computed
+:class:`~italian_payroll_engine.inputs.CurrentYearTaxFacts`.  Expected deductions
+are computed
 by hand from the text quoted in
-:mod:`tests.knowledge.ccnl_engine.family.oracles`.
+:mod:`tests.knowledge.italian_payroll_engine.family.oracles`.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -29,7 +30,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts,
     DependentRelationship,
     FamilyComposition,
@@ -39,18 +40,22 @@ from ccnl_engine.inputs import (
     PeriodState,
     Permanent,
 )
-from ccnl_engine.results import BlockerCode, CalculationDecision, CalculationStatus
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.results import (
+    BlockerCode,
+    CalculationDecision,
+    CalculationStatus,
+)
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_before,
 )
-from tests.knowledge.ccnl_engine.period.oracles import (
+from tests.knowledge.italian_payroll_engine.period.oracles import (
     C3_MINIMUM_FROM_JUNE_2026,
     employee_taxable,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _D = Decimal
 _ENGINE = PayrollEngine.bundled()

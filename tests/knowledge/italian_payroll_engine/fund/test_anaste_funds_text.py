@@ -21,11 +21,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun, PeriodResult
-from ccnl_engine.events import BoardTakenEvent, DisciplinaryFineEvent, OvertimeEvent
-from tests.knowledge.ccnl_engine.anaste_cases import PART_TIME, anaste_run
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun, PeriodResult
+from italian_payroll_engine.events import (
+    BoardTakenEvent,
+    DisciplinaryFineEvent,
+    OvertimeEvent,
+)
+from tests.knowledge.italian_payroll_engine.anaste_cases import PART_TIME, anaste_run
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 

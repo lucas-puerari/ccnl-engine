@@ -29,7 +29,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -39,9 +39,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     Permanent,
@@ -49,7 +49,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
 
 _ENGINE = PayrollEngine.bundled()
 

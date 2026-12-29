@@ -13,9 +13,9 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine, PayrollRun
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine, PayrollRun
+from italian_payroll_engine.inputs import EmploymentChange, WeeklyHours
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
     year,

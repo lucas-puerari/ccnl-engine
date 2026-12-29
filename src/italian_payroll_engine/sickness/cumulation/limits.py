@@ -10,19 +10,23 @@ import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.vertical.rules import counts_agreed_days
-from ccnl_engine.sickness.cumulation.year.vertical.rules import agreed_days
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.cumulation.vertical.rules import counts_agreed_days
+from italian_payroll_engine.sickness.cumulation.year.vertical.rules import agreed_days
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
-    from ccnl_engine.sickness.comporto.chain import ChainComporto
-    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.comporto.chain import ChainComporto
+    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.integration.band.models import (
+        SicknessSeniorityBand,
+    )
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "DayCount",

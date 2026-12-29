@@ -6,18 +6,18 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.travel.agreed.rules import at_level
-from ccnl_engine.working_time.travel.night.rules import night_amount
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.variable_pay.travel.agreed.rules import at_level
+from italian_payroll_engine.working_time.travel.night.rules import night_amount
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-    from ccnl_engine.working_time.travel.share.models import TravelDailyShare
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+    from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = ["TravelTerms"]
 

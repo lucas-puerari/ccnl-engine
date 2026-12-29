@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,11 +34,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import ContributableHours, Permanent, WorkerCategory
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.inputs import ContributableHours, Permanent, WorkerCategory
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
+    from italian_payroll_engine.agreement.models import CCNL
 
 _D = Decimal
 _CENT = _D("0.01")

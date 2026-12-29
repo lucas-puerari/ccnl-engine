@@ -6,14 +6,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.travel.agreed.rules import agreed_clause
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_clause
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["capped", "discounted_daily", "divided_band", "tfr_part"]
 

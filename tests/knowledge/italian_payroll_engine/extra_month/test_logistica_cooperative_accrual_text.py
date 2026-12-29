@@ -31,9 +31,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.events import AbsenceEvent
-from tests.knowledge.ccnl_engine.extra_month.builders_logistica import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import AbsenceEvent
+from tests.knowledge.italian_payroll_engine.extra_month.builders_logistica import (
     DRIVERS,
     STAFF,
     calculate,

@@ -135,7 +135,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[1AP-amounts10]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[1AP-amounts10]"
       ],
       "remediation": "Recheck /levels/10/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -152,7 +152,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP1-amounts9]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP1-amounts9]"
       ],
       "remediation": "Recheck /levels/9/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -169,7 +169,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP2-amounts8]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP2-amounts8]"
       ],
       "remediation": "Recheck /levels/8/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -186,7 +186,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP1-amounts7]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP1-amounts7]"
       ],
       "remediation": "Recheck /levels/7/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -203,7 +203,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP2-amounts6]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP2-amounts6]"
       ],
       "remediation": "Recheck /levels/6/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -220,7 +220,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP3-amounts5]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP3-amounts5]"
       ],
       "remediation": "Recheck /levels/5/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -237,7 +237,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP4-amounts4]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP4-amounts4]"
       ],
       "remediation": "Recheck /levels/4/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -464,7 +464,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD1-amounts3]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD1-amounts3]"
       ],
       "remediation": "Recheck /levels/3/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -481,7 +481,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD2-amounts2]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD2-amounts2]"
       ],
       "remediation": "Recheck /levels/2/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -498,7 +498,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD3-amounts1]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD3-amounts1]"
       ],
       "remediation": "Recheck /levels/1/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -515,7 +515,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD4-amounts0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD4-amounts0]"
       ],
       "remediation": "Recheck /levels/0/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -562,7 +562,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_thirteen_monthly_payments"
+        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_thirteen_monthly_payments"
       ],
       "remediation": "Recheck /parameters/additional_months against cited text and test when terms change."
     },
@@ -845,11 +845,11 @@
         "section": "Art. 128"
       },
       "discriminant": "overtime_holiday_night_65_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -862,11 +862,11 @@
         "section": "Art. 128"
       },
       "discriminant": "overtime_night_55_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -954,33 +954,33 @@
         "section": "Art. 98"
       },
       "discriminant": "quadri_self_managed",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night-sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[saturday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_quadri_overtime_text.py::test_the_aree_professionali_keep_their_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD1-night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD2-night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD3-night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_no_pay_past_the_normal_hours[QD4-night-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_a_free_day_not_given_back_is_the_plain_hour[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_ordinary_hours_on_a_free_day_take_no_premium[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_quadri_overtime_text.py::test_the_aree_professionali_keep_their_overtime"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1008,11 +1008,11 @@
         "section": "Art. 128"
       },
       "discriminant": "saturday_monday_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[saturday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[saturday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1025,11 +1025,11 @@
         "section": "Art. 128"
       },
       "discriminant": "weekday_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1451,7 +1451,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_bcc_1997_cohort.py::test_the_cohort_maximum[qd4-nine]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_bcc_1997_cohort.py::test_the_cohort_maximum[qd4-nine]"
       ],
       "remediation": "Recheck /parameters/seniority_increments against cited text and test when terms change."
     },
@@ -1618,7 +1618,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_bcc_pays_the_art_114_daily_pay[ognissanti]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_bcc_pays_the_art_114_daily_pay[ognissanti]"
       ],
       "remediation": "Recheck /work_rules/sunday_holidays against cited text and test when terms change."
     },
@@ -1631,12 +1631,12 @@
         "section": "Art. 128"
       },
       "discriminant": "non_overtime_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_bcc_aree_overtime_text.py::test_ordinary_hours_are_paid_with_the_premium[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },

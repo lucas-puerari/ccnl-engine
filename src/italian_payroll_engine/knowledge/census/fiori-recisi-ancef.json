@@ -11,11 +11,11 @@
         "section": "Articolo 32"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
     },
     {
       "id": "annual_leave_termination_accrual",
@@ -26,11 +26,11 @@
         "section": "Articolo 32"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules"
     },
     {
       "id": "base_salary_apprentice_level_5",
@@ -41,7 +41,7 @@
         "section": "Articolo 15"
       },
       "discriminant": "apprentice_level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Articolo 15"
       },
       "discriminant": "apprentice_levels_1_to_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -71,11 +71,11 @@
         "section": "Articolo 45"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
     },
     {
       "id": "base_salary_higher_duties",
@@ -101,11 +101,11 @@
         "section": "Articolo 45"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|apprenticeship|parameters.hourly_divisor|work_rules.absence_rules"
     },
     {
       "id": "base_salary_levels_2026",
@@ -116,7 +116,7 @@
         "section": "Articolo 45, tabella 1.01.2026"
       },
       "discriminant": "levels_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Articolo 17"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|parameters.hourly_divisor; src/ccnl_engine/period/context/request/chain.py#base_chain",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|parameters.hourly_divisor; src/italian_payroll_engine/period/context/request/chain.py#base_chain",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -341,11 +341,11 @@
         "section": "Articolo 47"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
     },
     {
       "id": "function_allowance_quadri",
@@ -386,13 +386,13 @@
         "section": "Articolo 54"
       },
       "discriminant": "fondo_est",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
       ],
-      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
+      "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
     {
       "id": "health_fund_fondo_est_substitute",
@@ -403,13 +403,13 @@
         "section": "Articolo 54"
       },
       "discriminant": "fondo_est_substitute",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
       ],
-      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
+      "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
     {
       "id": "marriage_leave_ordinary",
@@ -450,7 +450,7 @@
         "section": "Articolo 33"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -465,7 +465,7 @@
         "section": "Articolo 33"
       },
       "discriminant": "night_and_holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -510,7 +510,7 @@
         "section": "Articolo 33"
       },
       "discriminant": "weekday_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -525,11 +525,11 @@
         "section": "Articolo 29"
       },
       "discriminant": "annual_40_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
       "calculation": "paid_permits",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits"
     },
     {
       "id": "paid_permits_march_settlement",
@@ -540,13 +540,13 @@
         "section": "Articolo 29"
       },
       "discriminant": "march_settlement",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline",
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
+        "tests/mutation/italian_payroll_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
       ],
-      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline against Articolo 29"
+      "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline against Articolo 29"
     },
     {
       "id": "paid_permits_week_39_absorption",
@@ -557,7 +557,7 @@
         "section": "Articolo 29"
       },
       "discriminant": "week_39_absorption",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permits",
       "calculation": "paid_permits",
       "state": "unverified",
       "scenarios": [],
@@ -647,11 +647,11 @@
         "section": "Articolo 48"
       },
       "discriminant": "level_scatti",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.seniority_increments"
     },
     {
       "id": "sickness_apprentice",
@@ -692,7 +692,7 @@
         "section": "Articolo 56"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -782,13 +782,13 @@
         "section": "Articolo 31"
       },
       "discriminant": "holiday_sunday_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
       ],
-      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays against Articolo 31"
+      "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays against Articolo 31"
     },
     {
       "id": "sunday_holiday_holiday_work",
@@ -799,7 +799,7 @@
         "section": "Articolo 31"
       },
       "discriminant": "holiday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -814,7 +814,7 @@
         "section": "Articolo 31"
       },
       "discriminant": "national_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -829,7 +829,7 @@
         "section": "Articolo 30"
       },
       "discriminant": "weekly_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -904,7 +904,7 @@
         "section": "Articolo 64"
       },
       "discriminant": "levels_and_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -979,11 +979,11 @@
         "section": "Articolo 46"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.additional_months"
     },
     {
       "id": "travel_allowance_continuous_tfr_excess",
@@ -994,11 +994,11 @@
         "section": "Articolo 39"
       },
       "discriminant": "continuous_tfr_excess",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance"
     },
     {
       "id": "travel_allowance_domestic_abroad",
@@ -1009,13 +1009,13 @@
         "section": "Articolo 39 lett. d"
       },
       "discriminant": "domestic_abroad",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
       ],
-      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands against Articolo 39 lett. d"
+      "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands against Articolo 39 lett. d"
     },
     {
       "id": "union_contribution_local",
@@ -1101,11 +1101,11 @@
         "section": "Articolo 22"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Prove with a collected, text-specific test: src/ccnl_engine/knowledge/agreement/fiori-recisi-ancef.json#levels"
+      "remediation": "Prove with a collected, text-specific test: src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels"
     },
     {
       "id": "working_time_flexible_hours",

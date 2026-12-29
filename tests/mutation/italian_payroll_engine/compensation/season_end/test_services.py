@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,16 +17,16 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from tests.knowledge.ccnl_engine.support import ENGINE
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _ENDED = date(2026, 6, 9)
 _WORKER = Employment(

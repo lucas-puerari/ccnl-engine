@@ -13,21 +13,21 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.fund.contractual.rules import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.fund.contractual.rules import (
     PARTIAL_VARIANT,
     ContractualRun,
     contractual_run,
 )
-from ccnl_engine.pension_fund.inputs import NoPensionFund
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.pension_fund.inputs import NoPensionFund
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.fund.models import ContractualFundContribution
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.fund.models import ContractualFundContribution
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _series(amount: str) -> TimeSeries:

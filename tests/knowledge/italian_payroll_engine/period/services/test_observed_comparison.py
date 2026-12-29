@@ -37,12 +37,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.irpef.rules import irpef_gross
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.rules import ulteriore_detrazione_lavoro
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.irpef.rules import irpef_gross
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.rules import ulteriore_detrazione_lavoro
 
 pytestmark = pytest.mark.legal_scenario
 

@@ -25,16 +25,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import HolidayWorkEvent
-from ccnl_engine.events import FlexibilityWeekEvent, OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import IndividualElement, WorkerCategory
-from ccnl_engine.leave.flexibility.services import flexibility_premiums, payout_month
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.inputs import HolidayWorkKind
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import HolidayWorkEvent
+from italian_payroll_engine.events import (
+    FlexibilityWeekEvent,
+    OvertimeEvent,
+    OvertimeKind,
+)
+from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
+from italian_payroll_engine.leave.flexibility.services import (
+    flexibility_premiums,
+    payout_month,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _DAY, _SUNDAY = date(2026, 3, 10), date(2026, 3, 8)
 _ESTATE = "agenti_immobiliari"

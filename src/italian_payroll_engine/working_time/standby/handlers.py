@@ -6,28 +6,31 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import StandbyEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.types import present
-from ccnl_engine.working_time.standby.inputs import StandbyKind
-from ccnl_engine.working_time.standby.rules import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import StandbyEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO, _require_resolution
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.standby.inputs import StandbyKind
+from italian_payroll_engine.working_time.standby.rules import (
     reject_manager,
     standby_issues,
     travel_pay,
 )
-from ccnl_engine.working_time.standby.share.rules import share_pay
+from italian_payroll_engine.working_time.standby.share.rules import share_pay
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
-    from ccnl_engine.working_time.standby.inputs import StandbyEvent
-    from ccnl_engine.working_time.standby.models import (
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.working_time.standby.inputs import StandbyEvent
+    from italian_payroll_engine.working_time.standby.models import (
         StandbyBand,
         StandbyRates,
         StandbyRules,

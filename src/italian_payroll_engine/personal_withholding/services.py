@@ -1,12 +1,12 @@
 """Personal withholdings of one run: the lines, the decisions, the residual.
 
 The run withholds them last, from the net pay its other lines leave
-(:mod:`~ccnl_engine.personal_withholding.rules`):
+(:mod:`~italian_payroll_engine.personal_withholding.rules`):
 
 - a salary assignment, a delegation and a maintenance order withhold their
   monthly amount on the regular payslip of the month only;
 - an advance the employer recovers withholds its installment after them
-  (:mod:`~ccnl_engine.personal_withholding.advance.rules`);
+  (:mod:`~italian_payroll_engine.personal_withholding.advance.rules`);
 - the garnishments of a legal fraction apply to the net of every run but an
   adjustment: the extra months and the termination run are pay ("somme
   dovute ... comprese quelle dovute a causa di licenziamento", art. 545
@@ -33,35 +33,38 @@ from decimal import Decimal
 from itertools import starmap
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import EmployeeWithholdingItem
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.personal_withholding.advance.rules import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import EmployeeWithholdingItem
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.personal_withholding.advance.rules import (
     advance_withheld,
     is_advance,
     settled_whole,
 )
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.personal_withholding.inputs import (
     FEATURE,
     INSTALLMENT_KINDS,
 )
-from ccnl_engine.personal_withholding.issue.services import (
+from italian_payroll_engine.personal_withholding.issue.services import (
     residual_issue,
     unassigned_issue,
 )
-from ccnl_engine.personal_withholding.models import WithheldToDate
-from ccnl_engine.personal_withholding.rules import DueWithholding, allocate
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.withholding.cap.services import run_net
+from italian_payroll_engine.personal_withholding.models import WithheldToDate
+from italian_payroll_engine.personal_withholding.rules import DueWithholding, allocate
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.personal_withholding.inputs import PersonalWithholding
-    from ccnl_engine.personal_withholding.rules import Withheld
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.personal_withholding.inputs import PersonalWithholding
+    from italian_payroll_engine.personal_withholding.rules import Withheld
 
 __all__ = [
     "PersonalWithholdingPostings",

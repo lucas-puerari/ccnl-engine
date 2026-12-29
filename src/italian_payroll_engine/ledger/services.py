@@ -2,7 +2,7 @@
 
 The base lines of a run (salary chain, INPS, TFR, IRPEF, credits, surtax and
 PdR substitute tax) are collected as intents by
-:mod:`~ccnl_engine.ledger.line.base.services`; pay items and
+:mod:`~italian_payroll_engine.ledger.line.base.services`; pay items and
 ledger entries are two projections of the same intents.
 """
 
@@ -11,14 +11,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.line.base.services import _base_lines
-from ccnl_engine.ledger.models import LedgerEntry
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.ledger.line.base.services import _base_lines
+from italian_payroll_engine.ledger.models import LedgerEntry
+from italian_payroll_engine.pay_item.facade import (
     CompetencePeriod,
     FixedAllowanceEarning,
     PayItem,
 )
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
@@ -26,11 +26,11 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.ledger.line.services import _BaseLine
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.ledger.line.services import _BaseLine
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.run.types import PeriodId
 
 #: Kinds resolved once per run, before any entry is posted; any other kind
 #: is resolved only when a line of that kind is posted.
@@ -86,7 +86,7 @@ def _build_pay_items(
     """Build the base pay-item tuple from resolved period amounts and chain.
 
     Returns:
-        Tuple of :class:`~ccnl_engine.pay_item.facade.PayItem`
+        Tuple of :class:`~italian_payroll_engine.pay_item.facade.PayItem`
         instances for this period.
     """
     cp = CompetencePeriod(year=period_id.year, month=period_id.month)
@@ -109,7 +109,7 @@ def _project_ledger(
     """Project base pay items to ledger entries.
 
     Returns:
-        Tuple of :class:`~ccnl_engine.ledger.models.LedgerEntry`
+        Tuple of :class:`~italian_payroll_engine.ledger.models.LedgerEntry`
         instances.
     """
     cp = CompetencePeriod(year=period_id.year, month=period_id.month)

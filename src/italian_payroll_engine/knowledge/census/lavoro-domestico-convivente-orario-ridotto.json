@@ -11,12 +11,12 @@
         "section": "Chiarimenti a verbale n. 4"
       },
       "discriminant": "fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.accrual_rule",
       "calculation": "accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-14-156.20-ferie4]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-14-156.20-ferie4]"
       ],
       "remediation": "Recheck the linked tests against chiarimento a verbale 4 when the text changes"
     },
@@ -29,11 +29,11 @@
         "section": "Art. 17 cc. 1-2"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]"
       ],
       "remediation": "Recheck the linked tests against art. 17 cc. 1 and 6 when the text changes"
     },
@@ -61,12 +61,12 @@
         "section": "Art. 17 c. 9"
       },
       "discriminant": "termination_ratei",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.leave_rules.termination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-14-156.20-ferie4]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-15-234.30-ferie1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_a_month_of_fifteen_days_counts_whole[lavoro-domestico-convivente-orario-ridotto-14-156.20-ferie4]"
       ],
       "remediation": "Recheck the linked tests against art. 17 c. 9 when the text changes"
     },
@@ -79,11 +79,11 @@
         "section": "Art. 54 c. 2"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.assistance_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.assistance_contribution",
       "calculation": "assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_assistance_contribution_by_the_hour[lavoro-domestico-convivente-orario-ridotto-2.60-5.20]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_assistance_contribution_by_the_hour[lavoro-domestico-convivente-orario-ridotto-2.60-5.20]"
       ],
       "remediation": "Recheck the linked tests against art. 54 c. 2 when the text changes"
     },
@@ -96,11 +96,11 @@
         "section": "Art. 38"
       },
       "discriminant": "annual_adjustment",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]"
       ],
       "remediation": "The clause is applied by the table the Commissione signs each year: the bundle holds the one of 11 February 2026. The table of 2027 is awaited under the limitation annual_minimi_not_updated"
     },
@@ -113,11 +113,11 @@
         "section": "Art. 34 c. 3 / Tabella H"
       },
       "discriminant": "babysitter_under_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-convivente-orario-ridotto-BS-baby_sitter_under_6-97.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-convivente-orario-ridotto-BS-baby_sitter_under_6-97.06]"
       ],
       "remediation": "Recheck the linked tests against art. 34 c. 3 and Tabella H when the text changes"
     },
@@ -130,11 +130,11 @@
         "section": "Chiarimenti a verbale n. 1"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-convivente-orario-ridotto-36.05]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-convivente-orario-ridotto-36.05]"
       ],
       "remediation": "Recheck the linked tests against chiarimento a verbale 1 when the text changes"
     },
@@ -147,12 +147,12 @@
         "section": "Chiarimenti a verbale n. 5"
       },
       "discriminant": "global_actual_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-night-5.77]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-night-5.77]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
       ],
       "remediation": "Recheck the linked tests against chiarimento a verbale 5 when the text changes"
     },
@@ -165,12 +165,12 @@
         "section": "Art. 55 c. 1 / Appendice n. 1"
       },
       "discriminant": "calendar year 2027 and table/level",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_run_of_2027_waits_for_its_table[lavoro-domestico-convivente-orario-ridotto]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_a_run_of_2027_waits_for_its_table[lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]"
       ],
       "remediation": "Closed for 2026, when nothing of the 2027 increase is due. A run dated 2027 is not payable: the limitation annual_minimi_not_updated blocks it until the table of 2027 is published and added"
     },
@@ -183,13 +183,13 @@
         "section": "Art. 8 c. 4"
       },
       "discriminant": "job_sharing",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.flat_pay_max_weekly_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.flat_pay_max_weekly_hours",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-36.05-468.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-24.48-312.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-47.62-624.79]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-36.05-468.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-24.48-312.40]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-47.62-624.79]"
       ],
       "remediation": "Recheck the linked tests against art. 8 c. 4 when the text changes"
     },
@@ -202,11 +202,11 @@
         "section": "Tabella B, livello B"
       },
       "discriminant": "level_b_dispute",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-B-702.25]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-B-702.25]"
       ],
       "remediation": "Settled by the table annexed to the minutes of 11 February 2026: 702.25. Recheck when the table changes"
     },
@@ -219,12 +219,12 @@
         "section": "Tabella A/B/C 2026"
       },
       "discriminant": "level_minima_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-C-814.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-C-814.60]"
       ],
       "remediation": "Recheck the linked tests against the 2026 table when the text changes"
     },
@@ -267,11 +267,11 @@
         "section": "Art. 14 c. 2"
       },
       "discriminant": "under_30_flat",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_reduced_week_pays_the_whole_table_and_the_whole_board"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_reduced_week_pays_the_whole_table_and_the_whole_board"
       ],
       "remediation": "Recheck the linked tests against art. 14 c. 2 when the text changes"
     },
@@ -284,11 +284,11 @@
         "section": "Art. 34 c. 7 / Tabella L"
       },
       "discriminant": "uni_certificate",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-convivente-orario-ridotto-BS-certificazione_uni_11766-30.27]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_allowances_of_art_34[lavoro-domestico-convivente-orario-ridotto-BS-certificazione_uni_11766-30.27]"
       ],
       "remediation": "Recheck the linked tests against art. 34 c. 7 and Tabella L when the text changes"
     },
@@ -301,11 +301,11 @@
         "section": "Art. 36 c. 3 / Tabella F"
       },
       "discriminant": "daily_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 36 c. 3 and Tabella F when the text changes"
     },
@@ -318,11 +318,11 @@
         "section": "Art. 17 c. 7"
       },
       "discriminant": "holiday_not_consumed",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 17 c. 7 when the text changes"
     },
@@ -335,11 +335,11 @@
         "section": "Art. 29 c. 7"
       },
       "discriminant": "injury_not_at_home",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_days_outside_hospital_and_the_household_add_the_board[injury-lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_days_outside_hospital_and_the_household_add_the_board[injury-lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 29 c. 7 when the text changes"
     },
@@ -352,11 +352,11 @@
         "section": "Art. 14 c. 2"
       },
       "discriminant": "reduced_full_in_kind",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_reduced_week_pays_the_whole_table_and_the_whole_board"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_reduced_week_pays_the_whole_table_and_the_whole_board"
       ],
       "remediation": "Recheck the linked tests against art. 14 c. 2 when the text changes"
     },
@@ -384,11 +384,11 @@
         "section": "Art. 27 c. 9"
       },
       "discriminant": "sickness_not_at_home",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_days_outside_hospital_and_the_household_add_the_board[sickness-lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_days_outside_hospital_and_the_household_add_the_board[sickness-lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 27 c. 9 when the text changes"
     },
@@ -401,12 +401,12 @@
         "section": "Art. 19 c. 6"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.absence_rules",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-1-28.36-66.75-709.03]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-26-737.39-0.00-0.00]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-1-28.36-66.75-709.03]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-orario-ridotto-BS-26-737.39-0.00-0.00]"
       ],
       "remediation": "Recheck the linked tests against art. 19 c. 6 when the text changes"
     },
@@ -434,11 +434,11 @@
         "section": "Art. 24 c. 1"
       },
       "discriminant": "marriage",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 24 cc. 1-2 (15 days of paid leave, the month runs on unchanged; the board and lodging not taken is a BoardLodgingEvent) when the text changes"
     },
@@ -511,11 +511,11 @@
         "section": "Art. 21 c. 3"
       },
       "discriminant": "violence_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
       "calculation": "gender_violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_gender_violence_leave_is_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-49.16-69.42]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_gender_violence_leave_is_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-49.16-69.42]"
       ],
       "remediation": "Recheck the linked tests against art. 21 cc. 3-4 when the text changes"
     },
@@ -528,11 +528,11 @@
         "section": "Art. 25 c. 2"
       },
       "discriminant": "compulsory_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_a_month_of_maternity_is_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-737.39-69.42]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_a_month_of_maternity_is_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-737.39-69.42]"
       ],
       "remediation": "Recheck the linked tests against art. 25 c. 2 (INPS pays directly, D.L. 663/1979 art. 1 c. 6) when the text changes. The part of the tredicesima INPS pays (art. 39 c. 3) is in thirteenth_month_all, still open"
     },
@@ -545,11 +545,11 @@
         "section": "Art. 14 c. 6"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-night-5.77]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-night-5.77]"
       ],
       "remediation": "Recheck the linked tests against art. 14 c. 6 when the text changes"
     },
@@ -562,11 +562,11 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "day",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-weekday-18.02]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-weekday-18.02]"
       ],
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
@@ -579,11 +579,11 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-holiday-23.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-holiday-23.07]"
       ],
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
@@ -596,11 +596,11 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night-21.63]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night-21.63]"
       ],
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
@@ -613,12 +613,12 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "night_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_holiday-23.07]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_sunday-23.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_holiday-23.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_sunday-23.07]"
       ],
       "remediation": "A reading: the clause does not say whether 50% or 60% is due, and the 60% is taken. Recheck when the text changes"
     },
@@ -631,11 +631,11 @@
         "section": "Art. 14 c. 2"
       },
       "discriminant": "reduced_within_arrangement",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-supplementare-14.42]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-supplementare-14.42]"
       ],
       "remediation": "Recheck the linked tests against art. 14 c. 2 when the text changes"
     },
@@ -648,11 +648,11 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-sunday-23.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-sunday-23.07]"
       ],
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
@@ -665,11 +665,11 @@
         "section": "Art. 18 c. 1"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_the_days_without_board_and_lodging_pay_its_value[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 18 c. 1 (the pay runs on unchanged; the board and lodging not taken is a BoardLodgingEvent) when the text changes"
     },
@@ -682,11 +682,11 @@
         "section": "Art. 25 c. 7"
       },
       "discriminant": "unpaid_four_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.parental_unpaid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.parental_unpaid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_four_months_after_the_maternity_are_unpaid[lavoro-domestico-convivente-orario-ridotto-737.39-491.59-23.14]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_four_months_after_the_maternity_are_unpaid[lavoro-domestico-convivente-orario-ridotto-737.39-491.59-23.14]"
       ],
       "remediation": "Recheck the linked tests against art. 25 c. 7 when the text changes. The caller states the days: the limit of four months and the continuity with the maternity leave are not checked"
     },
@@ -699,11 +699,11 @@
         "section": "Art. 25 c. 3"
       },
       "discriminant": "ten_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.inps_pays_directly",
       "calculation": "paternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_ten_days_of_the_father_are_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-245.80-69.42]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_ten_days_of_the_father_are_paid_by_inps[lavoro-domestico-convivente-orario-ridotto-245.80-69.42]"
       ],
       "remediation": "Recheck the linked tests against art. 25 c. 3 (INPS pays directly, D.L. 663/1979 art. 1 c. 6) when the text changes"
     },
@@ -716,11 +716,11 @@
         "section": "Art. 52"
       },
       "discriminant": "proposed",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.employer_funds",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_domestic_laborfonds_text.py::test_a_member_of_laborfonds[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_domestic_laborfonds_text.py::test_a_member_of_laborfonds[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the rates of art. 52 c. 2 and the Laborfonds sheet when either changes"
     },
@@ -733,11 +733,11 @@
         "section": "Art. 37"
       },
       "discriminant": "biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_domestic_seniority_share.py::test_increment_is_four_percent_of_every_minimum[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_domestic_seniority_share.py::test_increment_is_four_percent_of_every_minimum[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against Art. 37 when the text changes"
     },
@@ -750,19 +750,19 @@
         "section": "Art. 27 c. 4"
       },
       "discriminant": "comporto_regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[12-45-68-lavoro-domestico-convivente-orario-ridotto]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente-orario-ridotto]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[36-180-270-lavoro-domestico-convivente-orario-ridotto]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-23-2026-01-02-2]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-24-2026-01-01-3]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-05-2]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-06-3]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-01-01-1]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-03-01-3]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[12-45-68-lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[36-180-270-lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-23-2026-01-02-2]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-24-2026-01-01-3]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-05-2]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-06-3]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-01-01-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-03-01-3]"
       ],
       "remediation": "Recheck the linked tests against arts. 27 c. 4 and 39 c. 3 when the text changes"
     },
@@ -775,11 +775,11 @@
         "section": "Art. 27 c. 6"
       },
       "discriminant": "oncology_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against Art. 27 c. 6 when the text changes"
     },
@@ -792,13 +792,13 @@
         "section": "Art. 27 c. 7"
       },
       "discriminant": "paid_days_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-3-36.87-122.90]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-12-36.87-172.06]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-36-38.35-306.76]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-3-36.87-122.90]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-12-36.87-172.06]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_paid_days_of_a_sickness_grow_with_the_service[lavoro-domestico-convivente-orario-ridotto-36-38.35-306.76]"
       ],
       "remediation": "Recheck the linked tests against art. 27 c. 7 when the text changes"
     },
@@ -811,11 +811,11 @@
         "section": "Art. 13 c. 2"
       },
       "discriminant": "half_day_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-rest_day-20.19]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-rest_day-20.19]"
       ],
       "remediation": "Recheck the linked tests against art. 13 c. 2 when the text changes"
     },
@@ -828,11 +828,11 @@
         "section": "Art. 16 cc. 1-3"
       },
       "discriminant": "paid_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-holiday-46.14]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-holiday-46.14]"
       ],
       "remediation": "Recheck the linked tests against art. 16 cc. 1 and 3 when the text changes"
     },
@@ -845,11 +845,11 @@
         "section": "Art. 16 c. 4"
       },
       "discriminant": "sunday_overlap",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-convivente-orario-ridotto-36.05]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_a_holiday_on_sunday_pays_a_twenty_sixth[lavoro-domestico-convivente-orario-ridotto-36.05]"
       ],
       "remediation": "Recheck the linked tests against art. 16 c. 4 when the text changes"
     },
@@ -862,11 +862,11 @@
         "section": "Art. 13 c. 4"
       },
       "discriminant": "sunday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-sunday-17.30]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_four_ordinary_hours_by_night_on_sunday_and_on_a_holiday[lavoro-domestico-convivente-orario-ridotto-sunday-17.30]"
       ],
       "remediation": "Recheck the linked tests against art. 13 c. 4 when the text changes"
     },
@@ -879,13 +879,13 @@
         "section": "Art. 40 c. 1"
       },
       "discriminant": "at_least_25_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2020-1111.16]",
-        "tests/mutation/ccnl_engine/termination/notice/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2020-1111.16]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 1 when the text changes"
     },
@@ -898,11 +898,11 @@
         "section": "Art. 42 c. 1"
       },
       "discriminant": "death_worker",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_death_of_the_worker_owes_the_notice[lavoro-domestico-convivente-orario-ridotto-507.64]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_death_of_the_worker_owes_the_notice[lavoro-domestico-convivente-orario-ridotto-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 42 c. 1 when the text changes"
     },
@@ -915,11 +915,11 @@
         "section": "Art. 40 c. 4"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 4 when the text changes"
     },
@@ -932,12 +932,12 @@
         "section": "Art. 40 c. 3"
       },
       "discriminant": "independent_lodging",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-03-11-1015.29]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-01-01-2030.58]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-03-11-1015.29]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-convivente-orario-ridotto-2025-01-01-2030.58]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 3 when the text changes"
     },
@@ -950,12 +950,12 @@
         "section": "Art. 40 c. 2"
       },
       "discriminant": "post_maternity_double",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-convivente-orario-ridotto-2026-02-08-1015.29]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-convivente-orario-ridotto-2026-02-07-507.64]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-convivente-orario-ridotto-2026-02-08-1015.29]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-convivente-orario-ridotto-2026-02-07-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 2 when the text changes"
     },
@@ -968,11 +968,11 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "probation_interregional",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_from_another_region_has_three_days_on_probation[lavoro-domestico-convivente-orario-ridotto-101.53]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_from_another_region_has_three_days_on_probation[lavoro-domestico-convivente-orario-ridotto-101.53]"
       ],
       "remediation": "Recheck the linked tests against art. 12 c. 4 when the text changes"
     },
@@ -985,11 +985,11 @@
         "section": "Art. 25 c. 5"
       },
       "discriminant": "resignation_post_birth",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_has_the_indemnity_of_a_dismissal[lavoro-domestico-convivente-orario-ridotto-BS-507.64]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_has_the_indemnity_of_a_dismissal[lavoro-domestico-convivente-orario-ridotto-BS-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 25 cc. 1 and 5 and D.Lgs. 151/2001 arts. 55 and 62 when the texts change"
     },
@@ -1002,11 +1002,11 @@
         "section": "Art. 32 c. 4"
       },
       "discriminant": "transfer_refusal",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-convivente-orario-ridotto-2025-507.64]"
       ],
       "remediation": "Recheck the linked tests against art. 32 c. 4 (the refusal without the 15 days of notice of the transfer is stated as a dismissal: the household owes the same indemnity) when the text changes"
     },
@@ -1019,13 +1019,13 @@
         "section": "Art. 41 c. 2"
       },
       "discriminant": "advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.tfr_advance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.tfr_advance",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_worker_may_ask_for_seventy_per_cent[lavoro-domestico-convivente-orario-ridotto-748.59]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_a_second_advance_of_the_year_has_a_notice[lavoro-domestico-convivente-orario-ridotto]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_end_of_the_same_year_pays_the_rest[lavoro-domestico-convivente-orario-ridotto]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_tfr_advance_text.py::test_the_worker_may_ask_for_seventy_per_cent[lavoro-domestico-convivente-orario-ridotto-748.59]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_tfr_advance_text.py::test_a_second_advance_of_the_year_has_a_notice[lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_tfr_advance_text.py::test_the_end_of_the_same_year_pays_the_rest[lavoro-domestico-convivente-orario-ridotto]"
       ],
       "remediation": "Recheck the linked tests against art. 41 c. 2 when the text changes"
     },
@@ -1038,12 +1038,12 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-convivente-orario-ridotto-69.42]",
-        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_tax_text.py::test_the_household_pays_the_tfr_whole[lavoro-domestico-convivente-orario-ridotto-80.99]"
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-convivente-orario-ridotto-69.42]",
+        "tests/knowledge/italian_payroll_engine/termination/test_domestic_tfr_tax_text.py::test_the_household_pays_the_tfr_whole[lavoro-domestico-convivente-orario-ridotto-80.99]"
       ],
       "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },
@@ -1056,12 +1056,12 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "overtime_and_premiums_in_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.supplement_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.supplement_tfr",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-nights]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-nights]"
       ],
       "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },
@@ -1074,11 +1074,11 @@
         "section": "Art. 39"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_five_months_of_maternity_leave_the_tredicesima_whole[lavoro-domestico-convivente-orario-ridotto-BS-937.19]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_five_months_of_maternity_leave_the_tredicesima_whole[lavoro-domestico-convivente-orario-ridotto-BS-937.19]"
       ],
       "remediation": "Recheck the linked test against art. 39 c. 3 when the text changes"
     },
@@ -1091,12 +1091,12 @@
         "section": "Art. 32 cc. 2-3"
       },
       "discriminant": "transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.travel_allowance.relocation_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.travel_allowance.relocation_share",
       "calculation": "travel_reimbursement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-orario-ridotto-15-93.72]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-orario-ridotto-7-43.74]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-orario-ridotto-15-93.72]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_night_text.py::test_a_transfer_pays_a_fifth_of_its_first_fifteen_days[lavoro-domestico-convivente-orario-ridotto-7-43.74]"
       ],
       "remediation": "Recheck the linked tests against art. 32 cc. 2-3. The refund of the travel and transport costs of c. 3 is the documented cost, not pay: no amount is posted when the text changes"
     },
@@ -1124,11 +1124,11 @@
         "section": "Art. 14 c. 2"
       },
       "discriminant": "regular_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.hourly_divisor",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-weekday-18.02]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-weekday-18.02]"
       ],
       "remediation": "Recheck the linked tests against art. 14 cc. 1-2, whose weekly hours give the hourly pay of the test when the text changes"
     },
@@ -1141,16 +1141,16 @@
         "section": "Art. 29 cc. 1-2"
       },
       "discriminant": "comporto_regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.injury.extra_month_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence.injury.extra_month_bands",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-05-2]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-06-3]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-03-01-3]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-01-01-1]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-23-2026-01-02-2]",
-        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-24-2026-01-01-3]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-05-2]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-5-2026-03-06-3]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-03-01-3]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-6-2026-01-01-1]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-23-2026-01-02-2]",
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-convivente-orario-ridotto-24-2026-01-01-3]"
       ],
       "remediation": "Recheck the linked tests against arts. 29 cc. 1-2 and 39 c. 3 when the text changes: the 10, 45 and 180 days end the tredicesima; the dismissal after them is an act of the household"
     },
@@ -1163,11 +1163,11 @@
         "section": "Art. 29 c. 6"
       },
       "discriminant": "first_three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.insured_absence",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_domestic_injury_sickness_text.py::test_the_three_days_after_the_injury_are_paid_in_full[lavoro-domestico-convivente-orario-ridotto-245.80-73.74]"
+        "tests/knowledge/italian_payroll_engine/absence/test_domestic_injury_sickness_text.py::test_the_three_days_after_the_injury_are_paid_in_full[lavoro-domestico-convivente-orario-ridotto-245.80-73.74]"
       ],
       "remediation": "Recheck the linked tests against art. 29 c. 6 when the text changes"
     }

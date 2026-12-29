@@ -2,7 +2,7 @@
 
 The four weeks of ferie of the law mature in any sickness; a CCNL may stop what it
 adds to them, and its permits, past the comporto
-(:class:`~ccnl_engine.sickness.comporto.leave.models.LeavePastComporto`).
+(:class:`~italian_payroll_engine.sickness.comporto.leave.models.LeavePastComporto`).
 """
 
 from __future__ import annotations
@@ -11,15 +11,15 @@ from dataclasses import dataclass
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.cumulation.past.rules import days_past_comporto
-from ccnl_engine.sickness.cumulation.worker import worker_of
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.cumulation.past.rules import days_past_comporto
+from italian_payroll_engine.sickness.cumulation.worker import worker_of
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["LeaveCut", "leave_cut", "ordinary_sick_days"]
 

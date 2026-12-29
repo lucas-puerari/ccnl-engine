@@ -10,11 +10,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.role.rules import with_role_transitions
-from ccnl_engine.compensation.entry.transition import transitioned_level
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
+from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 

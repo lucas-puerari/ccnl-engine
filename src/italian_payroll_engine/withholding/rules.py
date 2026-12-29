@@ -55,18 +55,18 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.rules import period_irpef_gross
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.irpef.rules import period_irpef_gross
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
+from italian_payroll_engine.provenance.statute.rules import WITHHOLDING_CODE_FROM
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.net.rules import NetIrpef
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.irpef.net.rules import NetIrpef
+    from italian_payroll_engine.sector.models import YearRules
 
 
 __all__ = [

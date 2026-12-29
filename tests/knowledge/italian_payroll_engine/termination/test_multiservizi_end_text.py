@@ -26,13 +26,13 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     DismissalGround,
     EmploymentPeriod,
     PersonalWithholding,
@@ -40,13 +40,13 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.employment.builders import (
+from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
     dismissed,
     notice_paid,
 )
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     IMPIEGATO,
@@ -54,7 +54,11 @@ from tests.knowledge.ccnl_engine.multiservizi_cases import (
     QUADRO,
     month,
 )
-from tests.knowledge.ccnl_engine.termination.builders import Leaver, length, terminate
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    Leaver,
+    length,
+    terminate,
+)
 
 pytestmark = [
     pytest.mark.census("multiservizi-anip"),

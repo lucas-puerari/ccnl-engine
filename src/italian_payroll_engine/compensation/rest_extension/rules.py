@@ -28,17 +28,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.compensation.seasonal.rules import seasonal_worker
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.leave.types import MonthCredit
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_worker
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.leave.types import MonthCredit
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["extended", "rests_past_term", "with_rest_extension"]
 

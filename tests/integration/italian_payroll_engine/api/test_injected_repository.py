@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,10 +21,10 @@ from ccnl_engine import (
     PeriodInput,
     bundle_version,
 )
-from ccnl_engine.agreement.family.models import FamilyAssignment
-from ccnl_engine.errors import InvalidInputError, UnknownCcnlError
-from ccnl_engine.inputs import Permanent
-from tests.integration.ccnl_engine.catalog.builders import (
+from italian_payroll_engine.agreement.family.models import FamilyAssignment
+from italian_payroll_engine.errors import InvalidInputError, UnknownCcnlError
+from italian_payroll_engine.inputs import Permanent
+from tests.integration.italian_payroll_engine.catalog.builders import (
     SYNTHETIC_BUNDLE_VERSION,
     SYNTHETIC_CNEL_CODE,
     SYNTHETIC_ID,
@@ -32,7 +32,7 @@ from tests.integration.ccnl_engine.catalog.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ENGINE = PayrollEngine(repository=SyntheticCcnlRepository())
 

@@ -23,10 +23,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 _DAY = date(2026, 6, 1)
 

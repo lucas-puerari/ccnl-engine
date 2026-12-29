@@ -1,7 +1,7 @@
 """The payslip settlement of the 730-4 statements of the worker.
 
 A regular run settles what the statements schedule for its month
-(:func:`~ccnl_engine.withholding.assistance.rules.schedule`) and what an
+(:func:`~italian_payroll_engine.withholding.assistance.rules.schedule`) and what an
 earlier month could not withhold:
 
 - a refund is paid whole and compensated by the employer (CREDITS, codes
@@ -25,24 +25,30 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import EmployeeWithholdingItem, TaxRefundItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.withholding.assistance.inputs import Form730Installment, Form730Kind
-from ccnl_engine.withholding.assistance.rules import schedule
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import (
+    EmployeeWithholdingItem,
+    TaxRefundItem,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.withholding.assistance.inputs import (
+    Form730Installment,
+    Form730Kind,
+)
+from italian_payroll_engine.withholding.assistance.rules import schedule
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["CAPABILITY", "Form730Postings", "settle_form730"]
 

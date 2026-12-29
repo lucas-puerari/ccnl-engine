@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import ApprenticeRates
+    from italian_payroll_engine.contribution.rate.models import ApprenticeRates
 
 _APPRENTICE_STEP_1: int = 12
 _APPRENTICE_STEP_2: int = 24

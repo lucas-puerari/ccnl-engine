@@ -18,10 +18,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

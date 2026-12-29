@@ -18,13 +18,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.sector.models import YearRules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.sector.models import YearRules
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["cigo_activity", "with_activity_cigo"]
 

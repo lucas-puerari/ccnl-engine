@@ -9,7 +9,7 @@ Crea il motore con `PayrollEngine.bundled()`. Chiama `calculate_period()` per un
 ```python
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,7 +17,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 employment = Employment(
@@ -48,8 +48,8 @@ Per aggiungere straordinari, assenze o benefit al periodo, passa gli eventi in `
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollRun, PeriodInput, PeriodFacts
-from ccnl_engine.events import OvertimeEvent
+from italian_payroll_engine import PayrollRun, PeriodInput, PeriodFacts
+from italian_payroll_engine.events import OvertimeEvent
 
 result = engine.calculate_period(
     PeriodInput(
@@ -70,7 +70,7 @@ result = engine.calculate_period(
 )
 ```
 
-`calculate_period()` restituisce stato di affidabilità, problemi, decisioni, lordo, netto, voci, stato finale e tutte le registrazioni contabili. Leggi [API: `ccnl_engine`](../api/ccnl_engine.md).
+`calculate_period()` restituisce stato di affidabilità, problemi, decisioni, lordo, netto, voci, stato finale e tutte le registrazioni contabili. Leggi [API: `italian_payroll_engine`](../api/italian_payroll_engine.md).
 
 ## Anno fiscale e data di pagamento { #tax-year-and-payment-date }
 
@@ -85,7 +85,7 @@ Indica sempre `payment_date` in `PeriodInput`. La data attribuisce l'anno fiscal
 
 - La cassa allargata vale solo per i cedolini dell'anno precedente. Dicembre 2025 pagato il 10 gennaio 2027 appartiene al 2027.
 - Pagare prima del primo giorno del mese di competenza causa `InvalidInputError`. Non c'è un limite massimo per la data. Il motore non modella la tassazione separata degli arretrati (art. 17 TUIR).
-- Tabelle fiscali, aliquote INPS, addizionali e stato progressivo sono quelli dell'anno fiscale attribuito. Il bundle include 2026 e tabelle provvisorie 2027 (`ccnl_engine.catalog.supported_tax_years()`). Le fonti 2027 non sono ancora pubblicate: il bundle ripete i valori 2026. Un calcolo che le usa, incluso dicembre 2026 pagato dopo il 12 gennaio 2027, non è liquidabile (`provisional_ruleset` o `provisional_inps_ruleset`). Ogni altro anno fiscale causa `UnsupportedTaxYearError`.
+- Tabelle fiscali, aliquote INPS, addizionali e stato progressivo sono quelli dell'anno fiscale attribuito. Il bundle include 2026 e tabelle provvisorie 2027 (`italian_payroll_engine.catalog.supported_tax_years()`). Le fonti 2027 non sono ancora pubblicate: il bundle ripete i valori 2026. Un calcolo che le usa, incluso dicembre 2026 pagato dopo il 12 gennaio 2027, non è liquidabile (`provisional_ruleset` o `provisional_inps_ruleset`). Ogni altro anno fiscale causa `UnsupportedTaxYearError`.
 - Se manca una regola CCNL alla data di competenza, perché la data precede la prima tranche del bundle o cade in una lacuna dichiarata, il motore causa `MissingRuleError`. L'errore indica CCNL (`ruleset`), `feature`, data (`as_of`), `gap_kind` e `remediation`. Per esempio mancano gli importi degli scatti di `grafica-editoria-aieg` prima di luglio 2026. Il motore legge la regola solo quando deve pagare quella voce: senza scatti dovuti può comunque calcolare il cedolino.
 - Se è impostato, `opening_state.tax_year` deve corrispondere all'anno fiscale attribuito. Dicembre 2026 pagato il 13 gennaio 2027 non chiude nello stato 2026: causa `InvalidInputError`. Apri il nuovo anno con `PayrollEngine.close_tax_year()` sullo stato finale dell'ultimo cedolino dell'anno precedente. Il metodo azzera lo stato fiscale di cassa e conserva gli obblighi, come un recupero rateale, e i cedolini di competenza già chiusi. Leggi [lo stato al cambio d'anno](payroll-state.md).
 - `opening_state` conserva la storia del rapporto. Lo stato zero è un dato valido solo per il primo cedolino se indichi la data di assunzione. Devi dichiarare anche l'imponibile INPS degli altri rapporti del lavoratore: senza questi dati il cedolino non è liquidabile. Leggi [i saldi iniziali importati](opening-state.md).
@@ -97,8 +97,8 @@ Indica sempre `payment_date` in `PeriodInput`. La data attribuisce l'anno fiscal
 L'esempio riusa `engine` ed `employer`:
 
 ```python
-from ccnl_engine import CompetenceYearPlan, Employment
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine import CompetenceYearPlan, Employment
+from italian_payroll_engine.inputs import Permanent
 
 commercio = Employment(
     ccnl_id="commercio-confcommercio",
@@ -141,7 +141,7 @@ Elenca in ordine di data in `CompetenceYearPlan.employment_changes` i cambi di l
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
+from italian_payroll_engine.inputs import EmploymentChange, WeeklyHours
 
 changes = (
     EmploymentChange(date(2026, 7, 1), weekly_hours=WeeklyHours(Decimal(20))),
@@ -183,7 +183,7 @@ Per ogni cedolino, il motore carica le regole, valorizza gli eventi, calcola imp
 | `WelfareEvent` | Importo annuale del welfare |
 | `BonusEvent` | Importo e tipo del premio: ordinario, PdR o rinnovo contrattuale con data della firma |
 
-Riferimento completo: [API: `ccnl_engine`](../api/ccnl_engine.md).
+Riferimento completo: [API: `italian_payroll_engine`](../api/italian_payroll_engine.md).
 
 ## Risultato: `PeriodResult` { #output-periodresult }
 

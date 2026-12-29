@@ -2,7 +2,7 @@
 
 A run reads the rule series of its CCNL on the competence date.  A date
 the bundle has no value for must reach the caller as
-:class:`~ccnl_engine.MissingRuleError`, never as a bare ``ValueError``.
+:class:`~italian_payroll_engine.MissingRuleError`, never as a bare ``ValueError``.
 The scan covers the first level of every CCNL, every level of the CCNLs
 whose pay tables start during 2026 or whose series declare a gap, each
 month of 2026, without seniority, with no month of service and with a
@@ -17,26 +17,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
-    CcnlEngineError,
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     MissingRuleError,
     PayrollEngine,
+    PayrollEngineError,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.validity.rules import SeriesGapError
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
-from ccnl_engine.inputs import Permanent, SeniorityFact, SenioritySource
+from italian_payroll_engine.agreement.validity.rules import SeriesGapError
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.inputs import Permanent, SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))
@@ -82,7 +82,7 @@ def _outcome(call: Callable[[], object]) -> str | None:
     except MissingRuleError as error:
         located = (error.ruleset, error.feature, error.as_of, error.remediation)
         return None if None not in located else f"unlocated {error!r}"
-    except CcnlEngineError:
+    except PayrollEngineError:
         return None
     except SeriesGapError as error:
         return f"series gap leaked untranslated: {error}"

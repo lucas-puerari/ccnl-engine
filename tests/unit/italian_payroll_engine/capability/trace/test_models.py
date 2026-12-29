@@ -7,13 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.capability.trace.models import DecisionTrace, TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.capability.trace.models import DecisionTrace, TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.event.total.policies import EVENT_FEATURES
+from italian_payroll_engine.event.total.policies import EVENT_FEATURES
 
 _D = Decimal
 _ZERO = _D(0)

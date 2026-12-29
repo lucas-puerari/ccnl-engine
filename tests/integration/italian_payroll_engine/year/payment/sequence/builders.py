@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,8 +20,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import PeriodState
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.inputs import PeriodState
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
 
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 __all__ = ["Payment", "PaymentSequence"]
 

@@ -8,21 +8,21 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.band.rules import covers
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.models import NoticeRules
-from ccnl_engine.termination.notice.rules import notice_period
-from ccnl_engine.termination.notice.selection import _band as _band_of
-from ccnl_engine.termination.notice.services import NoticeTerms
-from ccnl_engine.termination.notice.types import NoticeStart
-from ccnl_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.band.rules import covers
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.termination.notice.models import NoticeRules
+from italian_payroll_engine.termination.notice.rules import notice_period
+from italian_payroll_engine.termination.notice.selection import _band as _band_of
+from italian_payroll_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.workdays import period_of
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _WORK = load_ccnl("metalmeccanico-federmeccanica").work_rules

@@ -12,39 +12,43 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.event.facade import AbsenceEvent, BonusEvent
-from ccnl_engine.inputs import ContributableHours, WeeklyHours, WorkerCategory
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.event.facade import AbsenceEvent, BonusEvent
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    WeeklyHours,
+    WorkerCategory,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     contribution_base,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
 
 _METALMECCANICO = "metalmeccanico-federmeccanica"
 _DAY = date(2026, 3, 1)

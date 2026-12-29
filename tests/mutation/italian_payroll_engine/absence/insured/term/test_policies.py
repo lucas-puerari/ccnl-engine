@@ -8,14 +8,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.absence.insured.term.policies import DAYS_UNKNOWN, term_issues
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.services import bundled_repository
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.insured.term.policies import (
+    DAYS_UNKNOWN,
+    term_issues,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.services import bundled_repository
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     AGRI,
     FLOWERS,
     otd_run,
@@ -23,7 +26,7 @@ from tests.knowledge.ccnl_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 
 D = Decimal
 _LONG_AGO = date(2025, 9, 1)

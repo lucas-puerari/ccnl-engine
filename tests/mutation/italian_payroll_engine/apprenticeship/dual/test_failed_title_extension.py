@@ -11,14 +11,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.errors import (
+from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
     OutOfScopeError,

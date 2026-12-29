@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,9 +17,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.inputs import (
     DamageClaim,
     DamagedThing,
     EmploymentPeriod,
@@ -31,11 +31,13 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.personal_withholding.damage.services import post_with_damages
+from italian_payroll_engine.personal_withholding.damage.services import (
+    post_with_damages,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _ADVANCE = PersonalWithholdingKind.EMPLOYER_ADVANCE

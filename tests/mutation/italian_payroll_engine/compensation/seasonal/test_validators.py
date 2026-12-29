@@ -9,16 +9,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.seasonal.validators import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.seasonal.validators import (
     SEASONAL_RATE_EXCLUDED,
     SEASONAL_UNSTATED,
     seasonal_business_issue,
     seasonal_rate_excluded_issue,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -26,8 +26,8 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
 _TERM = date(2026, 9, 30)

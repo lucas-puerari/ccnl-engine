@@ -16,18 +16,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.period.services import (
+from italian_payroll_engine import PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.compensation.test_termali_pay_items_text import (
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.compensation.test_termali_pay_items_text import (  # noqa: E501
     _worker,
 )
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 
 def _elements(*segments: tuple[int, str]) -> dict[str, Decimal]:

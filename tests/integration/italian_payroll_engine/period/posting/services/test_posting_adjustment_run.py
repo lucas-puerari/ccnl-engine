@@ -23,32 +23,32 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.api import PayrollEngine
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.api import PayrollEngine
+from italian_payroll_engine.balance.obligation.models import (
     SOMMA_ESENTE_RECOVERY,
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
     EmploymentObligations,
     RecoveryObligation,
 )
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.event.facade import AbsenceEvent, BonusEvent, OvertimeEvent
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.event.facade import AbsenceEvent, BonusEvent, OvertimeEvent
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _ZERO = Decimal(0)

@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -33,13 +33,13 @@ from ccnl_engine import (
     TaxYearPlan,
     TaxYearResult,
 )
-from ccnl_engine.inputs import Permanent
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.inputs import Permanent
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import PaymentId
+    from italian_payroll_engine.inputs import PaymentId
 
 _ENGINE = PayrollEngine(repository=NextYearRepository())
 _COMMERCIO_L4 = Employment(

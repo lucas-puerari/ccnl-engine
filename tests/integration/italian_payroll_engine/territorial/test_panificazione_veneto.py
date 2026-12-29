@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     PayrollEngine,
     PayrollRun,
@@ -24,28 +24,30 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     PeriodState,
     Permanent,
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.results import result_to_json
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.territorial.rules import with_territorial_elements
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.results import result_to_json
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.rules import with_territorial_elements
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 _ENGINE = PayrollEngine.bundled()
 

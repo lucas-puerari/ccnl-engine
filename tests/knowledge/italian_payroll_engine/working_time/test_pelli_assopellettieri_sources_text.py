@@ -20,11 +20,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.coverage.basis import CapabilityBasisKind
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.agreement.coverage.basis import CapabilityBasisKind
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 pytestmark = pytest.mark.census("pelli-cuoio-industria-assopellettieri")
 

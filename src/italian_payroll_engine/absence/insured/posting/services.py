@@ -10,25 +10,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.handlers import EventEffect, _treatment_deltas
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.event.handlers import EventEffect, _treatment_deltas
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     AbsenceIntegrationItem,
     MaternityItem,
     PayItem,
     WorkInjuryItem,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _ZERO,
     _require_resolution,
     _treatment_from_resolution,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.pay_item.policies import PolicyResolution
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.pay_item.policies import PolicyResolution
 
 __all__ = ["post_lines"]
 

@@ -9,21 +9,24 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TfrAdvanceEvent
-from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.severance.advance.monthly.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TfrAdvanceEvent
+from italian_payroll_engine.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.severance.advance.monthly.rules import (
     check_month_quota,
     month_quota_clause,
     pays_month_quota,
 )
-from ccnl_engine.severance.advance.services import pay_tfr
-from tests.mutation.ccnl_engine.severance.advance.test_services import _event, _request
+from italian_payroll_engine.severance.advance.services import pay_tfr
+from tests.mutation.italian_payroll_engine.severance.advance.test_services import (
+    _event,
+    _request,
+)
 
 _QUOTA = TfrAdvanceEvent(date(2026, 1, 20))
 _SEASONAL = FixedTerm(naspi_exclusion=NaspiExclusion.SEASONAL)

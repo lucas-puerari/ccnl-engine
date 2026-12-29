@@ -17,7 +17,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _IN_FORCE = date(2025, 6, 1)
 _STAFF = {

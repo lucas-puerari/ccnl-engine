@@ -5,7 +5,7 @@ holds the time off, so the handler posts nothing.  It decides the ``leave``
 capability: final when the CCNL accrues the bucket the leave is taken from,
 incomplete otherwise, since its balance (and the indemnity of the residual
 at the end of the employment) cannot be kept.  The balance itself is
-consumed by :func:`~ccnl_engine.leave.services.run_leave`.
+consumed by :func:`~italian_payroll_engine.leave.services.run_leave`.
 """
 
 from __future__ import annotations
@@ -14,15 +14,18 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.hours.models import PeriodHours
-    from ccnl_engine.leave.inputs import LeaveTakenEvent
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.leave.hours.models import PeriodHours
+    from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE", "LeaveTerms", "_handle_leave_taken"]
 

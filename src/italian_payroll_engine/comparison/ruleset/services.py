@@ -1,9 +1,9 @@
 """Rules Diff domain types and computation.
 
 :func:`diff_ccnl` walks every date-indexed
-:class:`~ccnl_engine.agreement.validity.rules.TimeSeries` in a
-:class:`~ccnl_engine.agreement.facade.CCNL` (see
-:mod:`~ccnl_engine.comparison.ruleset.rules`) and reports which values
+:class:`~italian_payroll_engine.agreement.validity.rules.TimeSeries` in a
+:class:`~italian_payroll_engine.agreement.facade.CCNL` (see
+:mod:`~italian_payroll_engine.comparison.ruleset.rules`) and reports which values
 changed between two calendar dates.  The function is pure: it performs no
 I/O and does not depend on the knowledge-base loader.
 """
@@ -14,18 +14,18 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.comparison.ruleset.rules import dated_rules
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.comparison.ruleset.rules import dated_rules
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from datetime import datetime as _datetime
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import ValidityPeriod
-    from ccnl_engine.comparison.ruleset.rules import DatedRule
-    from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import ValidityPeriod
+    from italian_payroll_engine.comparison.ruleset.rules import DatedRule
+    from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 RegressionStatus = Literal["passed", "failed", "not_run"]
 
@@ -62,7 +62,7 @@ def diff_ccnl(ccnl: CCNL, from_date: date, to_date: date) -> RulesDiff:
     """Return every rule that changed between *from_date* and *to_date*.
 
     The diff is purely data-driven: it compares
-    :meth:`~ccnl_engine.agreement.validity.rules.TimeSeries.period_at`
+    :meth:`~italian_payroll_engine.agreement.validity.rules.TimeSeries.period_at`
     for every date-indexed field in the CCNL tree.  Salary tranches,
     allowances, hourly divisor, additional months, seniority amounts, and
     employer-fund rates are all covered.
@@ -73,9 +73,11 @@ def diff_ccnl(ccnl: CCNL, from_date: date, to_date: date) -> RulesDiff:
         to_date: Reference date representing the *after* state.
 
     Returns:
-        A :class:`~ccnl_engine.comparison.ruleset.services.RulesDiff` with
+        A :class:`~italian_payroll_engine.comparison.ruleset.services.RulesDiff` with
         ``affected_scenarios=0`` and ``regression_status="not_run"``.
-        Use :func:`~ccnl_engine.comparison.ruleset.services.count_affected_scenarios`
+        Use
+        :func:`~italian_payroll_engine.comparison.ruleset.services.\
+count_affected_scenarios`
         and ``dataclasses.replace`` to annotate those fields.
 
     Raises:

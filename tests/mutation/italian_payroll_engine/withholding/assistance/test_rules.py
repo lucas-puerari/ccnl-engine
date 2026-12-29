@@ -7,13 +7,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.withholding.assistance.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
     Form730Settlement,
 )
-from ccnl_engine.withholding.assistance.rules import first_month, schedule
+from italian_payroll_engine.withholding.assistance.rules import first_month, schedule
 
 _K = Form730Kind
 

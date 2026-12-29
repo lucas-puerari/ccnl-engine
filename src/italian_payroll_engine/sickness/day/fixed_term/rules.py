@@ -11,13 +11,13 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.agricultural import rules as agricultural
-from ccnl_engine.sickness.day.annual import InpsDays, take
-from ccnl_engine.sickness.window.rules import window_start
+from italian_payroll_engine.sickness.agricultural import rules as agricultural
+from italian_payroll_engine.sickness.day.annual import InpsDays, take
+from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["FixedTermLimit", "fixed_term_limit", "paid_by_inps"]
 

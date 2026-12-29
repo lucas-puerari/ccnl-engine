@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -29,19 +29,19 @@ from ccnl_engine import (
     PeriodInput,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.results import EvidenceStatus, ResultAssurance
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.results import EvidenceStatus, ResultAssurance
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.integration.ccnl_engine.year.payment.sequence.builders import (
+from tests.integration.italian_payroll_engine.year.payment.sequence.builders import (
     Payment,
     PaymentSequence,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult
-    from ccnl_engine.inputs import PeriodState
+    from italian_payroll_engine import CompetenceYearResult
+    from italian_payroll_engine.inputs import PeriodState
 
 _COMMERCIO_L4 = Employment(
     ccnl_id="commercio-confcommercio", level_code="4", contract_type=Permanent()

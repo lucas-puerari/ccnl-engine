@@ -14,14 +14,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
-from ccnl_engine.contribution.additional_ivs.rules import (
+from italian_payroll_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from italian_payroll_engine.contribution.additional_ivs.rules import (
     MONTHLY_COMPONENT,
     SETTLEMENT_COMPONENT,
     AdditionalIvsPosition,
     additional_ivs,
 )
-from ccnl_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.contribution.results import ContributionComponent
 
 _D = Decimal
 _RULE = AdditionalIvsRule(

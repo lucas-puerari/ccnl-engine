@@ -14,19 +14,21 @@ from typing import Literal
 
 import pytest
 
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.condition import (
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.condition import (
     day_conditions,
     in_probation,
     starts_after_probation,
 )
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import classify_days
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import classify_days
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.integration.entitlement.models import (
+    SicknessEntitlement,
+)
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _ZERO, _RATE, _STAY = Decimal(0), Decimal("0.65"), Decimal("0.60")
 _MONDAY = date(2026, 3, 2)

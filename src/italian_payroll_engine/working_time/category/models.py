@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.working_time.models import OvertimeBand
 
 __all__ = ["CategoryPremiums"]
 

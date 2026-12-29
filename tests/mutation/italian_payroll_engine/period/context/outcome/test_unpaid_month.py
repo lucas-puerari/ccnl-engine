@@ -16,7 +16,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -26,17 +26,17 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     FringeEvent,
     SicknessEpisode,
     WorkEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.fund.health.default import IDLE_SHARE
-from ccnl_engine.fund.health.suspension.rules import SUSPENDED
-from ccnl_engine.inputs import (
+from italian_payroll_engine.fund.health.default import IDLE_SHARE
+from italian_payroll_engine.fund.health.suspension.rules import SUSPENDED
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -44,7 +44,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.models import AccountKind
 
 _D = Decimal
 _HIRED = date(2015, 1, 1)

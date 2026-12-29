@@ -38,18 +38,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     PersonalWithholding,
     PersonalWithholdingKind,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _CCNLS = pytest.mark.parametrize("ccnl", [MAIN, SMALL])
 _LAST = date(2026, 8, 15)

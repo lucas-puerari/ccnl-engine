@@ -14,11 +14,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.quotas import share_amount
-from ccnl_engine.working_time.travel.share.models import TravelDailyShare
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.travel.quotas import share_amount
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 

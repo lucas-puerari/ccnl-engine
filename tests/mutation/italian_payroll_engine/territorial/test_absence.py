@@ -8,27 +8,29 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.insured.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
+from italian_payroll_engine.absence.insured.extraordinary.inputs import (
+    ExtraordinaryLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.hourly.inputs import (
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.absence.insured.permit.inputs import (
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.absence.insured.permit.inputs import (
     DisabilityPermitEvent,
     InsuredPermitKind,
 )
-from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.territorial.absence import (
+from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.territorial.absence import (
     MATERNITY_WORKED_MONTHS,
     daily_hours,
     deducted_days,

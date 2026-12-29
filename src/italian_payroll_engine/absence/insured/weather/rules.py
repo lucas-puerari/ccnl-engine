@@ -13,13 +13,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
-    from ccnl_engine.absence.insured.weather.models import WeatherStopRules
+    from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
+    from italian_payroll_engine.absence.insured.weather.models import WeatherStopRules
 
 __all__ = ["StopPay", "month_hours", "stop_pay"]
 

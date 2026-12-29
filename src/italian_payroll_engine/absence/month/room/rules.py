@@ -13,28 +13,34 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.insured.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.extraordinary.inputs import (
+    ExtraordinaryLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
 )
-from ccnl_engine.absence.insured.parental.hourly.inputs import HourlyParentalLeaveEvent
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
-from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
-from ccnl_engine.absence.month.rules import month_method, payable
-from ccnl_engine.absence.policies import verified_rules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
+    HourlyParentalLeaveEvent,
+)
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+from italian_payroll_engine.absence.insured.violence.inputs import (
+    GenderViolenceLeaveEvent,
+)
+from italian_payroll_engine.absence.month.rules import month_method, payable
+from italian_payroll_engine.absence.policies import verified_rules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.models import DailyDivisorMethod
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.models import DailyDivisorMethod
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "HOURLY_SUSPENSIONS",

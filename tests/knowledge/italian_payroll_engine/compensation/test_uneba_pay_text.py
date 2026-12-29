@@ -26,22 +26,25 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Headcount,
     PayrollRun,
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("uneba-uneba")
 

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,

@@ -10,13 +10,13 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.extra_month.injury.rules import late_injury_days
-from ccnl_engine.extra_month.qualification.services import non_accruing_days
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.types import present
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.extra_month.injury.rules import late_injury_days
+from italian_payroll_engine.extra_month.qualification.services import non_accruing_days
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")
 _WORK = present(_DOMESTIC.work_rules)

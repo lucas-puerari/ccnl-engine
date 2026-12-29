@@ -6,11 +6,11 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.causes import DismissalGround
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.causes import DismissalGround
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.types import NoticeStart
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO

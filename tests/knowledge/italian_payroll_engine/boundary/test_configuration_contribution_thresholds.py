@@ -19,11 +19,11 @@ from dataclasses import replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-from ccnl_engine import PayrollEngine, PeriodResult
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.results import BlockerCode
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine, PeriodResult
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.results import BlockerCode
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     federmeccanica_c3,
     period,

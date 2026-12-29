@@ -1,6 +1,7 @@
 """Enforce the dependency tiers of the concepts and the size of a module.
 
-Gates over ``src/ccnl_engine``, the last over the docs, scripts and tests too:
+Gates over ``src/italian_payroll_engine``, the last over the docs, scripts
+and tests too:
 
 - Import gate: every module belongs to the concept of its first path
   segment (``sickness/day/rules.py`` to ``sickness``, ``api.py`` to
@@ -55,12 +56,12 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "src" / "ccnl_engine"
+SOURCE = ROOT / "src" / "italian_payroll_engine"
 CONTRACT = ROOT / "docs" / "engine" / "architecture-contract.md"
 BASELINE = Path(__file__).resolve().with_name("baseline.json")
 NAMES = Path(__file__).resolve().with_name("names.json")
 
-PACKAGE = "ccnl_engine"
+PACKAGE = "italian_payroll_engine"
 MAX_LINES = 500
 TIERS = ("norms", "computation", "orchestration")
 #: The technical roles of docs/engine/architecture.md, "Layer" table.

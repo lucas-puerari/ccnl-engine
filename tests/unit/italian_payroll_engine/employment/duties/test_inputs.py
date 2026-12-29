@@ -6,8 +6,11 @@ from datetime import date, datetime
 
 import pytest
 
-from ccnl_engine.employment.duties.inputs import HigherDuties, check_higher_duties
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.duties.inputs import (
+    HigherDuties,
+    check_higher_duties,
+)
+from italian_payroll_engine.errors import InvalidInputError
 
 _FIRST, _LAST = date(2026, 3, 10), date(2026, 3, 20)
 

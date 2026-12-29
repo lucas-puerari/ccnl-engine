@@ -7,22 +7,24 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.rules import monthly_pay
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.compensation.sunday_holiday.rules import monthly_pay
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.legacy_holiday.models import (
+        LegacyHolidayPayment,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
 _HOLIDAY_ROLE = "former_legal_operaio"

@@ -11,7 +11,7 @@
         "section": "All. 7"
       },
       "discriminant": "carryover_30_months",
-      "rule": "No All. 7 carryover_30_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 7 carryover_30_months value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 29"
       },
       "discriminant": "impiegati_fixed_term_pro_rata",
-      "rule": "No Art. 29 impiegati_fixed_term_pro_rata value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 29 impiegati_fixed_term_pro_rata value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 60"
       },
       "discriminant": "otd_terzo_elemento_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 29"
       },
       "discriminant": "oti_26_days_or_22_short_week",
-      "rule": "No Art. 29 oti_26_days_or_22_short_week value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 29 oti_26_days_or_22_short_week value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 29"
       },
       "discriminant": "solidarity_transfer_10_days",
-      "rule": "No Art. 29 solidarity_transfer_10_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 29 solidarity_transfer_10_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -86,11 +86,11 @@
         "section": "Art. 24"
       },
       "discriminant": "permanent_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -103,11 +103,11 @@
         "section": "Art. 24"
       },
       "discriminant": "permanent_operai_and_level_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
       ],
       "remediation": "Check Art. 24 permanent_operai_and_level_6 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -120,11 +120,11 @@
         "section": "Art. 24"
       },
       "discriminant": "seasonal_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
       ],
       "remediation": "Check Art. 24 seasonal_impiegati against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -137,11 +137,11 @@
         "section": "Art. 24"
       },
       "discriminant": "seasonal_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -154,7 +154,7 @@
         "section": "Art. 60"
       },
       "discriminant": "daily_26_hourly_169_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -169,11 +169,11 @@
         "section": "All. n. 1"
       },
       "discriminant": "eight_levels_2024_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Check All. n. 1 eight_levels_2024_2025 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -186,11 +186,11 @@
         "section": "All. n. 1"
       },
       "discriminant": "eight_levels_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -203,7 +203,7 @@
         "section": "Art. 60"
       },
       "discriminant": "florovivaisti_superminimo_levels_3_4_6",
-      "rule": "No Art. 60 florovivaisti_superminimo_levels_3_4_6 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 60 florovivaisti_superminimo_levels_3_4_6 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -218,7 +218,7 @@
         "section": "Art. 48"
       },
       "discriminant": "impiegati_daily_26_hourly_169",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -233,7 +233,7 @@
         "section": "Art. 48"
       },
       "discriminant": "impiegati_salary_components",
-      "rule": "No Art. 48 impiegati_salary_components value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 48 impiegati_salary_components value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -248,7 +248,7 @@
         "section": "Art. 56"
       },
       "discriminant": "otd_hours_vs_oti_monthly",
-      "rule": "No Art. 56 otd_hours_vs_oti_monthly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 56 otd_hours_vs_oti_monthly value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -263,7 +263,7 @@
         "section": "All. n. 1"
       },
       "discriminant": "retroactive_2024_arrears_extra_months_tfr",
-      "rule": "No All. n. 1 retroactive_2024_arrears_extra_months_tfr value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. n. 1 retroactive_2024_arrears_extra_months_tfr value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -278,7 +278,7 @@
         "section": "Art. 60"
       },
       "discriminant": "second_level_terzo_elemento",
-      "rule": "No Art. 60 second_level_terzo_elemento value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 60 second_level_terzo_elemento value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -293,7 +293,7 @@
         "section": "Preambolo"
       },
       "discriminant": "worker_member_employment",
-      "rule": "No Preambolo worker_member_employment value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Preambolo worker_member_employment value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -308,7 +308,7 @@
         "section": "Art. 11"
       },
       "discriminant": "contractual_assistance_014_021",
-      "rule": "No Art. 11 contractual_assistance_014_021 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 11 contractual_assistance_014_021 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -323,7 +323,7 @@
         "section": "All. 5"
       },
       "discriminant": "contractual_assistance_employee_014",
-      "rule": "No All. 5 contractual_assistance_employee_014 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 5 contractual_assistance_employee_014 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -338,7 +338,7 @@
         "section": "All. 5"
       },
       "discriminant": "contractual_assistance_employer_021",
-      "rule": "No All. 5 contractual_assistance_employer_021 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 5 contractual_assistance_employer_021 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -353,7 +353,7 @@
         "section": "Art. 12"
       },
       "discriminant": "filcoop_otd_2025",
-      "rule": "No Art. 12 filcoop_otd_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 filcoop_otd_2025 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -368,7 +368,7 @@
         "section": "Art. 12"
       },
       "discriminant": "filcoop_oti",
-      "rule": "No FILCOOP Sanitario contribution (€100/year: €74 employer, €26 employee) in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; no fund path for this CCNL in src/ccnl_engine/fund.",
+      "rule": "No FILCOOP Sanitario contribution (€100/year: €74 employer, €26 employee) in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; no fund path for this CCNL in src/italian_payroll_engine/fund.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -383,7 +383,7 @@
         "section": "Art. 12"
       },
       "discriminant": "health_impiegati",
-      "rule": "No Art. 12 health_impiegati value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 health_impiegati value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -398,7 +398,7 @@
         "section": "All. 6"
       },
       "discriminant": "regional_safety_mutualisation",
-      "rule": "No All. 6 regional_safety_mutualisation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 6 regional_safety_mutualisation value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -413,7 +413,7 @@
         "section": "Art. 60"
       },
       "discriminant": "agricultural_oti_housing_value",
-      "rule": "No Art. 60 agricultural_oti_housing_value value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 60 agricultural_oti_housing_value value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
@@ -428,7 +428,7 @@
         "section": "Art. 18"
       },
       "discriminant": "canteen",
-      "rule": "No Art. 18 canteen value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 18 canteen value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
@@ -443,7 +443,7 @@
         "section": "Art. 3"
       },
       "discriminant": "company",
-      "rule": "No Art. 3 company value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 3 company value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -458,7 +458,7 @@
         "section": "Art. 20bis"
       },
       "discriminant": "cashier",
-      "rule": "No Art. 20bis cashier €35 allowance in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; the generic role allowance path src/ccnl_engine/compensation/element/rules.py has no value for this CCNL.",
+      "rule": "No Art. 20bis cashier €35 allowance in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; the generic role allowance path src/italian_payroll_engine/compensation/element/rules.py has no value for this CCNL.",
       "calculation": "cash_allowance",
       "state": "absent",
       "scenarios": [],
@@ -473,7 +473,7 @@
         "section": "Art. 3"
       },
       "discriminant": "territorial",
-      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
@@ -488,7 +488,7 @@
         "section": "All. 9"
       },
       "discriminant": "actual_hours_interpretation",
-      "rule": "No All. 9 actual_hours_interpretation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 9 actual_hours_interpretation value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "fixed_term_pay",
       "state": "absent",
       "scenarios": [],
@@ -503,7 +503,7 @@
         "section": "Art. 60"
       },
       "discriminant": "florovivaisti_terzo_elemento_30_44",
-      "rule": "No Art. 60 florovivaisti_terzo_elemento_30_44 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 60 florovivaisti_terzo_elemento_30_44 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "fixed_term_pay",
       "state": "absent",
       "scenarios": [],
@@ -518,7 +518,7 @@
         "section": "Art. 56"
       },
       "discriminant": "oti_full_month_excluding_sickness",
-      "rule": "No Art. 56 oti_full_month_excluding_sickness value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 56 oti_full_month_excluding_sickness value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "fixed_term_pay",
       "state": "absent",
       "scenarios": [],
@@ -533,11 +533,11 @@
         "section": "Art. 60"
       },
       "discriminant": "terzo_elemento_agricoli_30_44",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay",
       "calculation": "fixed_term_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
       ],
       "remediation": "Check Art. 60 terzo_elemento_agricoli_30_44 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -550,7 +550,7 @@
         "section": "Art. 34"
       },
       "discriminant": "oti_impiegati_august",
-      "rule": "No Art. 34 oti_impiegati_august value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 34 oti_impiegati_august value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "fourteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -565,11 +565,11 @@
         "section": "Art. 45"
       },
       "discriminant": "quadri_level_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=1].fixed_allowances[code=IND_FUNZIONE_1].monthly (230.00 from 2024-08-01, 14 months); read by src/ccnl_engine/compensation/element/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=1].fixed_allowances[code=IND_FUNZIONE_1].monthly (230.00 from 2024-08-01, 14 months); read by src/italian_payroll_engine/compensation/element/rules.py",
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadCooperativeConsorziAgricoli::test_a016_level_1_has_ind_funzione"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadCooperativeConsorziAgricoli::test_a016_level_1_has_ind_funzione"
       ],
       "remediation": "Amount-specific collected test confirms the €230 bundle value; add a payroll test for quadro eligibility, 14 months and TFR treatment."
     },
@@ -582,7 +582,7 @@
         "section": "Art. 45"
       },
       "discriminant": "quadri_level_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=2].fixed_allowances[code=IND_FUNZIONE_2].monthly (160.00 from 2024-08-01, 14 months); read by src/ccnl_engine/compensation/element/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#levels[code=2].fixed_allowances[code=IND_FUNZIONE_2].monthly (160.00 from 2024-08-01, 14 months); read by src/italian_payroll_engine/compensation/element/rules.py",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -597,7 +597,7 @@
         "section": "Art. 3"
       },
       "discriminant": "territorial",
-      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "harmful_work",
       "state": "absent",
       "scenarios": [],
@@ -612,7 +612,7 @@
         "section": "Art. 21"
       },
       "discriminant": "temporary_higher_level",
-      "rule": "No Art. 21 temporary_higher_level value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 21 temporary_higher_level value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
@@ -627,7 +627,7 @@
         "section": "Art. 59"
       },
       "discriminant": "florovivaisti",
-      "rule": "No Art. 59 florovivaisti value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 59 florovivaisti value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "interruption_pay",
       "state": "absent",
       "scenarios": [],
@@ -642,7 +642,7 @@
         "section": "All. 9"
       },
       "discriminant": "force_majeure_interpretation",
-      "rule": "No All. 9 force_majeure_interpretation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 9 force_majeure_interpretation value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "interruption_pay",
       "state": "absent",
       "scenarios": [],
@@ -657,7 +657,7 @@
         "section": "Art. 59"
       },
       "discriminant": "otd_force_majeure_standby",
-      "rule": "No Art. 59 otd_force_majeure_standby value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 59 otd_force_majeure_standby value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "interruption_pay",
       "state": "absent",
       "scenarios": [],
@@ -672,7 +672,7 @@
         "section": "Art. 30bis"
       },
       "discriminant": "otd_level_daily_topups_130_days",
-      "rule": "No Art. 30bis otd_level_daily_topups_130_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30bis otd_level_daily_topups_130_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
@@ -687,7 +687,7 @@
         "section": "Art. 30bis"
       },
       "discriminant": "oti_operai_and_impiegate_100_percent_net_5_months",
-      "rule": "No Art. 30bis oti_operai_and_impiegate_100_percent_net_5_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30bis oti_operai_and_impiegate_100_percent_net_5_months value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
@@ -702,7 +702,7 @@
         "section": "Art. 58"
       },
       "discriminant": "agricultural_regular_shift_10",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -717,7 +717,7 @@
         "section": "Art. 58"
       },
       "discriminant": "florovivaisti_regular_shift_15",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -732,7 +732,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -747,7 +747,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -762,7 +762,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_holiday_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -777,7 +777,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_weekday_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -792,7 +792,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_holiday_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -807,7 +807,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_weekday_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -826,8 +826,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-operaio]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-impiegato]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-impiegato]"
       ],
       "remediation": "Recheck 50% (operai) and 60% (impiegati), at night 65%."
     },
@@ -840,7 +840,7 @@
         "section": "Art. 22"
       },
       "discriminant": "annual_12_hours",
-      "rule": "No Art. 22 annual_12_hours value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 22 annual_12_hours value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -855,7 +855,7 @@
         "section": "Art. 8"
       },
       "discriminant": "assembly",
-      "rule": "No Art. 8 assembly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 8 assembly value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -870,7 +870,7 @@
         "section": "Art. 30"
       },
       "discriminant": "bereavement_and_serious_illness",
-      "rule": "No Art. 30 bereavement_and_serious_illness value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 bereavement_and_serious_illness value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -885,7 +885,7 @@
         "section": "Art. 30"
       },
       "discriminant": "birth_adoption_father_one_day",
-      "rule": "No Art. 30 birth_adoption_father_one_day value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 birth_adoption_father_one_day value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -900,7 +900,7 @@
         "section": "Art. 30"
       },
       "discriminant": "family_and_nursery_2024_2025",
-      "rule": "No Art. 30 family_and_nursery_2024_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 family_and_nursery_2024_2025 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -915,7 +915,7 @@
         "section": "Art. 30"
       },
       "discriminant": "family_hospitalisation_2025",
-      "rule": "No Art. 30 family_hospitalisation_2025 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 family_hospitalisation_2025 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -930,7 +930,7 @@
         "section": "Art. 12"
       },
       "discriminant": "fund_assembly",
-      "rule": "No Art. 12 fund_assembly value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 fund_assembly value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -945,7 +945,7 @@
         "section": "Art. 30"
       },
       "discriminant": "gender_violence_two_months",
-      "rule": "No Art. 30 gender_violence_two_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 gender_violence_two_months value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -960,7 +960,7 @@
         "section": "Art. 30"
       },
       "discriminant": "impiegati_5_days",
-      "rule": "No Art. 30 impiegati_5_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 impiegati_5_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -975,7 +975,7 @@
         "section": "Art. 30"
       },
       "discriminant": "marriage_otd_5_10_15_days",
-      "rule": "No Art. 30 marriage_otd_5_10_15_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 marriage_otd_5_10_15_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -990,7 +990,7 @@
         "section": "Art. 30"
       },
       "discriminant": "marriage_oti_and_impiegati_15_days",
-      "rule": "No Art. 30 marriage_oti_and_impiegati_15_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 marriage_oti_and_impiegati_15_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1005,7 +1005,7 @@
         "section": "Art. 30"
       },
       "discriminant": "parent_75_hospital_8_hours",
-      "rule": "No Art. 30 parent_75_hospital_8_hours value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 parent_75_hospital_8_hours value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1020,7 +1020,7 @@
         "section": "Art. 31"
       },
       "discriminant": "professional_training",
-      "rule": "No Art. 31 professional_training value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 31 professional_training value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1035,7 +1035,7 @@
         "section": "All. 6"
       },
       "discriminant": "safety_representative",
-      "rule": "No All. 6 safety_representative value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 6 safety_representative value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1050,7 +1050,7 @@
         "section": "Art. 7"
       },
       "discriminant": "safety_training",
-      "rule": "No Art. 7 safety_training value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 7 safety_training value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1065,7 +1065,7 @@
         "section": "Art. 32"
       },
       "discriminant": "school_recovery",
-      "rule": "No Art. 32 school_recovery value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 32 school_recovery value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1080,7 +1080,7 @@
         "section": "Art. 8"
       },
       "discriminant": "union_representative",
-      "rule": "No Art. 8 union_representative value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 8 union_representative value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1095,7 +1095,7 @@
         "section": "Art. 23"
       },
       "discriminant": "pro_rata_pay",
-      "rule": "No Art. 23 pro_rata_pay value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 23 pro_rata_pay value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -1110,7 +1110,7 @@
         "section": "Art. 12"
       },
       "discriminant": "previdenza_cooperativa_employer_1_5_percent",
-      "rule": "No Art. 12 previdenza_cooperativa_employer_1_5_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 previdenza_cooperativa_employer_1_5_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -1125,7 +1125,7 @@
         "section": "Art. 12"
       },
       "discriminant": "previdenza_cooperativa_tfr_2_or_100_percent",
-      "rule": "No Art. 12 previdenza_cooperativa_tfr_2_or_100_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 previdenza_cooperativa_tfr_2_or_100_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -1140,7 +1140,7 @@
         "section": "Art. 44"
       },
       "discriminant": "impiegati",
-      "rule": "No Art. 44 impiegati value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 44 impiegati value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "probation_pay",
       "state": "absent",
       "scenarios": [],
@@ -1155,7 +1155,7 @@
         "section": "Art. 55"
       },
       "discriminant": "operai",
-      "rule": "No Art. 55 operai value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 55 operai value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "probation_pay",
       "state": "absent",
       "scenarios": [],
@@ -1170,7 +1170,7 @@
         "section": "Art. 20"
       },
       "discriminant": "special_skills",
-      "rule": "No Art. 20 special_skills value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 20 special_skills value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "professional_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1185,7 +1185,7 @@
         "section": "Art. 15"
       },
       "discriminant": "moving_costs",
-      "rule": "No Art. 15 moving_costs value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 15 moving_costs value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "relocation_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1200,11 +1200,11 @@
         "section": "Art. 49"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
+        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -1217,7 +1217,7 @@
         "section": "Art. 49"
       },
       "discriminant": "impiegati_level_change_revaluation",
-      "rule": "No Art. 49 impiegati_level_change_revaluation value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 49 impiegati_level_change_revaluation value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1232,11 +1232,11 @@
         "section": "Art. 49"
       },
       "discriminant": "impiegati_twelve_biennia",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
+        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
       ],
       "remediation": "Check Art. 49 impiegati_twelve_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1249,11 +1249,11 @@
         "section": "Art. 61"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
+        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -1266,11 +1266,11 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_five_biennia",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
+        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
       ],
       "remediation": "Check Art. 61 operai_five_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1283,7 +1283,7 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_level_change",
-      "rule": "No Art. 61 operai_level_change value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 61 operai_level_change value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1298,7 +1298,7 @@
         "section": "Art. 58"
       },
       "discriminant": "agricultural_2x6_2x7_3x6_3x7_one_euro",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT_8] (€1 per shift, agricultural operai, six months, paid January); no collected exact-CCNL shift-allowance test.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT_8] (€1 per shift, agricultural operai, six months, paid January); no collected exact-CCNL shift-allowance test.",
       "calculation": "shift_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -1313,7 +1313,7 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_otd_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1328,7 +1328,7 @@
         "section": "Art. 62"
       },
       "discriminant": "agricultural_oti_180_in_12",
-      "rule": "No Art. 62 agricultural_oti_180_in_12 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 agricultural_oti_180_in_12 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1343,7 +1343,7 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_oti_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1358,7 +1358,7 @@
         "section": "Art. 62"
       },
       "discriminant": "agricultural_oti_oncological_12_in_18",
-      "rule": "No Art. 62 agricultural_oti_oncological_12_in_18 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 agricultural_oti_oncological_12_in_18 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1373,7 +1373,7 @@
         "section": "Art. 12"
       },
       "discriminant": "extra_legem_coverage",
-      "rule": "No Art. 12 extra_legem_coverage value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 extra_legem_coverage value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1388,7 +1388,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_30_days_45_paid",
-      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1403,7 +1403,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_after_30_days_45_days",
-      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1418,7 +1418,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_oti_25_percent_90_days",
-      "rule": "No Art. 62 florovivaisti_oti_25_percent_90_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_oti_25_percent_90_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1433,7 +1433,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_oti_oncological_12_in_18",
-      "rule": "No Art. 62 florovivaisti_oti_oncological_12_in_18 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_oti_oncological_12_in_18 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1448,7 +1448,7 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_comporto_12_in_18",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1463,11 +1463,11 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_paid_bands_3_5_6_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]"
       ],
       "remediation": "Check Art. 50 impiegati_paid_bands_3_5_6_months against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1480,7 +1480,7 @@
         "section": "Art. 28"
       },
       "discriminant": "abolished_holidays_oti",
-      "rule": "No Art. 28 abolished_holidays_oti value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 28 abolished_holidays_oti value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1495,7 +1495,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_holiday_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1510,7 +1510,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_night_holiday_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1525,7 +1525,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_holiday_40_from_august_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1540,7 +1540,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_night_holiday_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1555,7 +1555,7 @@
         "section": "Art. 28"
       },
       "discriminant": "otd_terzo_elemento_holiday",
-      "rule": "No Art. 28 otd_terzo_elemento_holiday value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 28 otd_terzo_elemento_holiday value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1570,7 +1570,7 @@
         "section": "Art. 28"
       },
       "discriminant": "oti_holiday_pay_and_worked",
-      "rule": "No Art. 28 oti_holiday_pay_and_worked value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 28 oti_holiday_pay_and_worked value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1585,7 +1585,7 @@
         "section": "Art. 12"
       },
       "discriminant": "filcoop_pension",
-      "rule": "No Art. 12 filcoop_pension value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 filcoop_pension value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -1600,7 +1600,7 @@
         "section": "Art. 12"
       },
       "discriminant": "previdenza_cooperativa_employee_1_percent",
-      "rule": "No Art. 12 previdenza_cooperativa_employee_1_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 12 previdenza_cooperativa_employee_1_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -1615,7 +1615,7 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_part_time_10",
-      "rule": "No Art. 46 impiegati_part_time_10 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 46 impiegati_part_time_10 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_work",
       "state": "absent",
       "scenarios": [],
@@ -1630,7 +1630,7 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_part_time_10",
-      "rule": "No Art. 58 operai_part_time_10 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 58 operai_part_time_10 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_work",
       "state": "absent",
       "scenarios": [],
@@ -1645,7 +1645,7 @@
         "section": "Art. 23"
       },
       "discriminant": "part_time",
-      "rule": "No Art. 23 part_time value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 23 part_time value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "supplementary_work",
       "state": "absent",
       "scenarios": [],
@@ -1660,7 +1660,7 @@
         "section": "Art. 37"
       },
       "discriminant": "otd_early_termination",
-      "rule": "No Art. 37 otd_early_termination value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 37 otd_early_termination value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_compensation",
       "state": "absent",
       "scenarios": [],
@@ -1675,7 +1675,7 @@
         "section": "Art. 39"
       },
       "discriminant": "death_or_just_cause_indemnity",
-      "rule": "No Art. 39 death_or_just_cause_indemnity value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 39 death_or_just_cause_indemnity value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1690,11 +1690,11 @@
         "section": "Art. 39"
       },
       "discriminant": "levels_1_2_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[cooperative-consorzi-agricoli-1-60-dismissal-impiegato-expected9]"
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[cooperative-consorzi-agricoli-1-60-dismissal-impiegato-expected9]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -1707,7 +1707,7 @@
         "section": "Art. 39"
       },
       "discriminant": "levels_3_4_impiegati_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1722,7 +1722,7 @@
         "section": "Art. 39"
       },
       "discriminant": "levels_5_6_7_np",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1737,7 +1737,7 @@
         "section": "Art. 39"
       },
       "discriminant": "substitute_indemnity",
-      "rule": "No Art. 39 substitute_indemnity value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 39 substitute_indemnity value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1752,7 +1752,7 @@
         "section": "Art. 36"
       },
       "discriminant": "advance_70_percent",
-      "rule": "No Art. 36 advance_70_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 36 advance_70_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1767,7 +1767,7 @@
         "section": "Art. 36"
       },
       "discriminant": "advance_calamity_50_percent",
-      "rule": "No Art. 36 advance_calamity_50_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 36 advance_calamity_50_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1782,7 +1782,7 @@
         "section": "Art. 36"
       },
       "discriminant": "advance_disbursement_40_30_30",
-      "rule": "No Art. 36 advance_disbursement_40_30_30 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 36 advance_disbursement_40_30_30 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1797,7 +1797,7 @@
         "section": "Art. 53"
       },
       "discriminant": "enpaia_payment",
-      "rule": "No Art. 53 enpaia_payment value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 53 enpaia_payment value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1812,7 +1812,7 @@
         "section": "Art. 53"
       },
       "discriminant": "impiegati_enpaia",
-      "rule": "No Art. 53 impiegati_enpaia value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 53 impiegati_enpaia value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1827,11 +1827,11 @@
         "section": "Art. 66"
       },
       "discriminant": "otd",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.tfr_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.tfr_rate",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
       ],
       "remediation": "The collected test checks 8.63% of the minimum and excludes terzo elemento; separate tests of overtime/integrativo are collected in the same suite."
     },
@@ -1844,11 +1844,11 @@
         "section": "Art. 66"
       },
       "discriminant": "otd_continuous_overtime",
-      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.overtime_tfr_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#parameters.fixed_term_pay.overtime_tfr_rate",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
+        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
       ],
       "remediation": "Check Art. 66 otd_continuous_overtime against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1861,7 +1861,7 @@
         "section": "Art. 66"
       },
       "discriminant": "oti_yearly_base_divided_13_5",
-      "rule": "No Art. 66 oti_yearly_base_divided_13_5 value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 66 oti_yearly_base_divided_13_5 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1876,7 +1876,7 @@
         "section": "All. 8"
       },
       "discriminant": "pre_1982_seniority_legacy",
-      "rule": "No All. 8 pre_1982_seniority_legacy value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No All. 8 pre_1982_seniority_legacy value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1891,7 +1891,7 @@
         "section": "Art. 34"
       },
       "discriminant": "oti_impiegati_december",
-      "rule": "No Art. 34 oti_impiegati_december value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 34 oti_impiegati_december value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -1906,7 +1906,7 @@
         "section": "Art. 3"
       },
       "discriminant": "territorial",
-      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "transport_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1921,7 +1921,7 @@
         "section": "Art. 15"
       },
       "discriminant": "reimbursement",
-      "rule": "No Art. 15 reimbursement value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 15 reimbursement value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -1936,7 +1936,7 @@
         "section": "Art. 3"
       },
       "discriminant": "territorial",
-      "rule": "No Art. 3 territorial value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 3 territorial value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -1951,7 +1951,7 @@
         "section": "Art. 30"
       },
       "discriminant": "post_comporto_six_months",
-      "rule": "No Art. 30 post_comporto_six_months value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 post_comporto_six_months value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1966,7 +1966,7 @@
         "section": "Art. 13"
       },
       "discriminant": "rehabilitation_no_seniority",
-      "rule": "No Art. 13 rehabilitation_no_seniority value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 13 rehabilitation_no_seniority value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1981,7 +1981,7 @@
         "section": "Art. 30"
       },
       "discriminant": "sick_child_8_days",
-      "rule": "No Art. 30 sick_child_8_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 30 sick_child_8_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1996,7 +1996,7 @@
         "section": "Art. 64"
       },
       "discriminant": "cisoa_employer_10_percent",
-      "rule": "No Art. 64 cisoa_employer_10_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 64 cisoa_employer_10_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "wage_support",
       "state": "absent",
       "scenarios": [],
@@ -2011,7 +2011,7 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_otd_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2026,7 +2026,7 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_oti_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2041,7 +2041,7 @@
         "section": "Art. 62"
       },
       "discriminant": "agricultural_oti_until_clinical_recovery",
-      "rule": "No Art. 62 agricultural_oti_until_clinical_recovery value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 agricultural_oti_until_clinical_recovery value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2056,7 +2056,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_30_days_45_paid",
-      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2071,7 +2071,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_after_30_days_45_days",
-      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2086,7 +2086,7 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_oti_top_up_180_days",
-      "rule": "No Art. 62 florovivaisti_oti_top_up_180_days value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 62 florovivaisti_oti_top_up_180_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2101,7 +2101,7 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_comporto_24_in_36",
-      "rule": "No impiegati workplace-injury 24-month/36-month rolling comporto in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; sickness_rules_by_category models sickness, not the distinct occupational-injury window.",
+      "rule": "No impiegati workplace-injury 24-month/36-month rolling comporto in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json; sickness_rules_by_category models sickness, not the distinct occupational-injury window.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2116,7 +2116,7 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_enpaia_3_90_and_later",
-      "rule": "No Art. 50 impiegati_enpaia_3_90_and_later value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 50 impiegati_enpaia_3_90_and_later value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2131,7 +2131,7 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_enpaia_daily_base_26_and_13th_14th",
-      "rule": "No Art. 50 impiegati_enpaia_daily_base_26_and_13th_14th value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 50 impiegati_enpaia_daily_base_26_and_13th_14th value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2146,7 +2146,7 @@
         "section": "Art. 50"
       },
       "discriminant": "impiegati_enpaia_employer_advance",
-      "rule": "No Art. 50 impiegati_enpaia_employer_advance value/conditional rule identified in src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "No Art. 50 impiegati_enpaia_employer_advance value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],

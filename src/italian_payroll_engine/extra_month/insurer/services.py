@@ -24,25 +24,28 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.extra_month.balance.services import calendar_extras
-from ccnl_engine.extra_month.insurer.results import WithheldRatei, withholding
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.extra_month.balance.services import calendar_extras
+from italian_payroll_engine.extra_month.insurer.results import (
+    WithheldRatei,
+    withholding,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = [
     "RATEI_UNKNOWN",

@@ -7,20 +7,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
 )
-from ccnl_engine.balance.opening.provider.services import OpeningBalances
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.surtax.obligation.models import (
+from italian_payroll_engine.balance.opening.provider.services import OpeningBalances
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
 )
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 
 _PLAN = RecoveryPlan(
     kind="trattamento_integrativo",

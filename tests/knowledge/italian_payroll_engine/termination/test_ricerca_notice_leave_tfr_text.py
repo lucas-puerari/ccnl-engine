@@ -14,10 +14,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PayrollEngine, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -25,10 +31,13 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.working_time.week.rules import with_week_days
-from tests.knowledge.ccnl_engine.support import EMPLOYER
-from tests.knowledge.ccnl_engine.termination.builders import length, tfr_quota
-from tests.knowledge.ccnl_engine.termination.test_ricerca_selected_notice_text import (
+from italian_payroll_engine.working_time.week.rules import with_week_days
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    length,
+    tfr_quota,
+)
+from tests.knowledge.italian_payroll_engine.termination.test_ricerca_selected_notice_text import (  # noqa: E501
     _run as research_run,
 )
 

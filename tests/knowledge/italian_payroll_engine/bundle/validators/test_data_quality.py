@@ -4,11 +4,11 @@ Every payable rule of the bundled knowledge data carries a provenance record
 with a known status; the inventory lives in :mod:`scripts.provenance.rules`,
 shared with ``scripts/provenance/check.py``.
 
-The JSON files in ``tests/knowledge/ccnl_engine/period/reference_case/`` each
+The JSON files in ``tests/knowledge/italian_payroll_engine/period/reference_case/`` each
 declare a known
 ``verification`` status consistent with their ``source`` block, and carry the
 inputs and expected values that
-``tests/integration/ccnl_engine/test_reference_cases.py`` executes. The rules
+``tests/integration/italian_payroll_engine/test_reference_cases.py`` executes. The rules
 live in :mod:`scripts.provenance.reference_case.check`, shared with the
 provenance gate.
 """
@@ -90,7 +90,7 @@ _LINKED: dict[str, object] = {
 _PAYSLIP: dict[str, object] = {
     "kind": "observed_payslip",
     "document": "Observed payslip p23",
-    "path": "tests/knowledge/ccnl_engine/period/observed_payslip/p23.json",
+    "path": "tests/knowledge/italian_payroll_engine/period/observed_payslip/p23.json",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-10",
     "independence": "issued by the payroll of the employer",

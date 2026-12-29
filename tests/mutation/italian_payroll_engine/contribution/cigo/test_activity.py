@@ -8,28 +8,31 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.cigo.activity import cigo_activity, with_activity_cigo
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import ContributableHours
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.cigo.activity import (
+    cigo_activity,
+    with_activity_cigo,
+)
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import ContributableHours
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _run(

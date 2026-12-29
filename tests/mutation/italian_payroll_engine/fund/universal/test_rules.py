@@ -13,29 +13,29 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.fund.contractual.rules import (
+from italian_payroll_engine.fund.contractual.rules import (
     ContractualRun,
     contractual_rules,
     contractual_run,
 )
-from ccnl_engine.fund.models import EmployerFund, FundContributionBase
-from ccnl_engine.fund.universal.rules import (
+from italian_payroll_engine.fund.models import EmployerFund, FundContributionBase
+from italian_payroll_engine.fund.universal.rules import (
     contractual_clause,
     universal_amount,
     universal_fund,
     universal_rules,
 )
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FUND_SOURCE = RuleProvenance.model_validate({"status": "missing"})
 _RATE_SOURCE = RuleProvenance.model_validate({

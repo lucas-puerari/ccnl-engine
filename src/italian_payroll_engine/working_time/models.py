@@ -7,26 +7,31 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.hourly.models import HourlyBaseElements, HourlyVariants
-from ccnl_engine.working_time.overlap import rules as overlap
-from ccnl_engine.working_time.overtime.day.rules import DailyCount
-from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
-from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
-from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
-from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
-from ccnl_engine.working_time.overtime.supplementary import SupplementaryExcess
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.hourly.models import (
+    HourlyBaseElements,
+    HourlyVariants,
+)
+from italian_payroll_engine.working_time.overlap import rules as overlap
+from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
+from italian_payroll_engine.working_time.overtime.elastic.models import ElasticAllowance
+from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
+from italian_payroll_engine.working_time.overtime.multiweek import MultiweekExcess
+from italian_payroll_engine.working_time.overtime.quota import OvertimeExemptQuota
+from italian_payroll_engine.working_time.overtime.supplementary import (
+    SupplementaryExcess,
+)
+from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     IndividualElementsRule,
     SupplementBand,
 )
-from ccnl_engine.working_time.tfr.models import SupplementTfr
-from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
-from ccnl_engine.working_time.week.normal.models import NormalWeek
-from ccnl_engine.working_time.week.role.models import RoleWeek
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.working_time.week.divisor import WeekDivisor, overlapping
+from italian_payroll_engine.working_time.week.normal.models import NormalWeek
+from italian_payroll_engine.working_time.week.role.models import RoleWeek
 
 
 class TimeSupplementKind(StrEnum):

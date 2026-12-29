@@ -17,14 +17,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
     Employment,
     Headcount,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EarnedIncrements,
     EmploymentChange,
     EmploymentPeriod,
@@ -35,8 +35,10 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.mutation.ccnl_engine.seniority.promotion.test_pilots import _ENGINE
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.mutation.italian_payroll_engine.seniority.promotion.test_pilots import (
+    _ENGINE,
+)
 
 _NOTICE = "seniority_kept_from_higher_level"
 _COMMERCIO, _TURISMO = "commercio-confcommercio", "turismo-federalberghi"

@@ -14,17 +14,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.allocation.stretch.services import MEAN_PAY
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.event.allocation.stretch.services import MEAN_PAY
+from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -40,31 +40,31 @@ from ccnl_engine.events import (
     TravelAllowanceEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.availability.inputs import (
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
-from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
+from italian_payroll_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.facade import WorkEvent
 
 _FULL = WeeklyHours(Decimal(40))
 _HALF = WeeklyHours(Decimal(20))

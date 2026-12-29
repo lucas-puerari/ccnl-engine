@@ -18,32 +18,32 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.sunday_holiday.services import CAPABILITY
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _LOGISTICA = "logistica-trasporto-confetra"
 _CENT = Decimal("0.01")

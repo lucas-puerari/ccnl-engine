@@ -17,15 +17,15 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.extra_month.models import MonthAccrualRule
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.extra_month.models import MonthAccrualRule
+    from italian_payroll_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["check_accrual_month", "due_at_the_end", "extra_payment_date"]
 

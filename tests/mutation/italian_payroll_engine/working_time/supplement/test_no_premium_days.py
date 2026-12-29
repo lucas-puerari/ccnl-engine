@@ -10,12 +10,12 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import HolidayWorkEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.models import SupplementWork
-from ccnl_engine.working_time.supplement.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import HolidayWorkEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+from italian_payroll_engine.working_time.supplement.policies import (
     SupplementPay,
     resolve_supplement,
 )

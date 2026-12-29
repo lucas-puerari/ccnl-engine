@@ -26,16 +26,16 @@
         "section": "Art. 6, commi 3-5"
       },
       "discriminant": "first_three_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/services.py",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-0-26]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-35-26]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-36-28]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-0-30]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-35-30]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-36-32]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-0-26]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-35-26]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-36-28]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-0-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-35-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-36-32]"
       ],
       "remediation": "Art. 6 cc. 3-5, 2017 collection p. 30: \"30 giorni\" then 32 after three years; on five days \"28 e 26\"; weekly tiers use stated service history."
     },
@@ -48,11 +48,11 @@
         "section": "Art. 142, comma 1(a)"
       },
       "discriminant": "fixed_term_prorated",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/services.py",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_fixed_term_months_are_proportional_not_a_second_annual_grant"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_fixed_term_months_are_proportional_not_a_second_annual_grant"
       ],
       "remediation": "Art. 142 c. 1(a), 2024 p. 167: \"ferie maturano in proporzione alla durata del servizio prestato\"; each credited month earns one twelfth."
     },
@@ -65,11 +65,11 @@
         "section": "Art. 142, comma 1(a)"
       },
       "discriminant": "fixed_term_three_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/services.py",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_fixed_term_months_are_proportional_not_a_second_annual_grant"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_fixed_term_months_are_proportional_not_a_second_annual_grant"
       ],
       "remediation": "Art. 142 c. 1(a), 2024 pp. 167-168: \"precedenti contratti\" and \"più di tre anni\"; prior service selects 28 or 32 days, prorated by months."
     },
@@ -82,7 +82,7 @@
         "section": "Art. 125, comma 1"
       },
       "discriminant": "payout_at_termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -97,7 +97,7 @@
         "section": "Art. 124, comma 9 (replaces Art. 4, comma 9)"
       },
       "discriminant": "probation_exit",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -112,14 +112,14 @@
         "section": "Art. 6, comma 16"
       },
       "discriminant": "radiation_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-0-41]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-36-43]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-0-45]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-36-47]"
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-0-41]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[5-36-43]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-0-45]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_radiation_recovery_entitlement[6-36-47]"
       ],
       "remediation": "Art. 6 c. 16, 2002 p. 32: \"ulteriori quindici giorni di ferie, non frazionabili\"; the radiation_recovery role earns 41/43 or 45/47 annual days; caller schedules the block."
     },
@@ -136,7 +136,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_does_not_reduce_leave_accrual"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_does_not_reduce_leave_accrual"
       ],
       "remediation": "Art. 6 c. 14, p. 32: \"non riducono il periodo di ferie spettanti\"; the sickness month leaves ferie accrual unchanged."
     },
@@ -149,16 +149,16 @@
         "section": "Art. 6, commi 2 e 5"
       },
       "discriminant": "standard_five_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/services.py",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-0-26]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-35-26]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-36-28]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-0-30]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-35-30]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-36-32]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-0-26]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-35-26]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[5-36-28]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-0-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-35-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_annual_paid_leave_with_earlier_service[6-36-32]"
       ],
       "remediation": "Art. 6 cc. 2-5, 2002 p. 30: \"32 giorni lavorativi\" and \"ridotti, rispettivamente, a 28 e 26\"; 30/32 six-day and 26/28 five-day leave accrues by seniority."
     },
@@ -171,11 +171,11 @@
         "section": "Art. 19, comma 10"
       },
       "discriminant": "vertical_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.vertical_week_prorated",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_vertical_week_prorates_days_not_horizontal_hours"
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_vertical_week_prorates_days_not_horizontal_hours"
       ],
       "remediation": "Art. 19 c. 10, 2006 p. 61: \"proporzionato alle giornate di lavoro prestate nell’anno\"; three of five workdays accrue 1.4 days monthly, horizontal retains 28/12."
     },
@@ -192,7 +192,7 @@
       "calculation": "back_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[criminal_acquittal-1085.07-1085.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[criminal_acquittal-1085.07-1085.06]"
       ],
       "remediation": "Art. 27 c. 8 p. 40: \"quanto corrisposto ... verrà conguagliato\"; the body states prior pay and excluded presence sums, and a dated arrears event pays the EUR 1,085.06 difference for one VI month."
     },
@@ -209,7 +209,7 @@
       "calculation": "back_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[reinstatement-0-2170.13]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[reinstatement-0-2170.13]"
       ],
       "remediation": "Art. 28 c. 4 p. 41: \"tutti gli assegni ... escluse le indennità ... legati alla presenza\"; the body states past pay and a dated arrears event pays EUR 2,170.13 for one unpaid VI month."
     },
@@ -222,7 +222,7 @@
         "section": "Tabelle F-G"
       },
       "discriminant": "enea_historical_2009",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -237,7 +237,7 @@
         "section": "Art. 69-71"
       },
       "discriminant": "historical_1999",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -252,7 +252,7 @@
         "section": "Tabelle A-B"
       },
       "discriminant": "historical_2009",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -282,7 +282,7 @@
         "section": "Art. 2"
       },
       "discriminant": "increases_historical_2009",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -297,20 +297,20 @@
         "section": "Art. 12; Tabelle C1, C3"
       },
       "discriminant": "levels_iv_viii",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
       ],
       "remediation": "Art. 12 p. 9, C3 p. 24: \"Nuova retribuzione tabellare annua\"; all five levels in 2026 and 2027 pay annual table divided by 12."
     },
@@ -323,20 +323,20 @@
         "section": "Art. 12"
       },
       "discriminant": "research",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
-        "tests/knowledge/ccnl_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-IV-31148.85-31646.97]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-V-28301.78-28754.30]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VI-26041.51-26457.91]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VII-23853.54-24234.90]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2026-VIII-22563.12-22923.96]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-IV-31148.85-31646.97]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-V-28301.78-28754.30]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VI-26041.51-26457.91]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VII-23853.54-24234.90]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_salary_vertical_text.py::test_tabella_c3_monthly_base[2027-VIII-22563.12-22923.96]"
       ],
       "remediation": "Art. 12 p. 9, C3 p. 24: \"con le decorrenze ivi stabilite\"; monthly base at levels IV-VIII follows each 2026 and 2027 annual table divided by 12."
     },
@@ -364,7 +364,7 @@
         "section": "Art. 71-73"
       },
       "discriminant": "researcher_historical_1999",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -379,7 +379,7 @@
         "section": "Tabelle D-E"
       },
       "discriminant": "researcher_historical_2009",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
@@ -394,12 +394,12 @@
         "section": "Art. 12; Tabelle C2, C4"
       },
       "discriminant": "researchers_i_iii",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[I-2026-0-56695.61]",
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[III-2027-30-58961.99]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[I-2026-0-56695.61]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_researcher_service_band_salary[III-2027-30-58961.99]"
       ],
       "remediation": "Table C4 p. 25: annual tabellare over 12 plus the 13th, \"Nuova retribuzione tabellare annua\"; all seven bands in I-III for 2026-27 are paid."
     },
@@ -416,7 +416,7 @@
       "calculation": "bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_agency_worker_locally_agreed_bonus"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_agency_worker_locally_agreed_bonus"
       ],
       "remediation": "Art. 143(4) p. 170: \"secondo i criteri definiti in contrattazione integrativa\"; caller supplies the agreed performance amount as a BonusEvent."
     },
@@ -478,7 +478,7 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
       ],
       "remediation": "Art. 24 c. 1(d-e), pp. 32-33: \"privazione della retribuzione\" for the imposed days; the disciplinary absence deducts the stated daily pay."
     },
@@ -495,7 +495,7 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
       ],
       "remediation": "Art. 24 c. 1(d-e), pp. 32-33 supersedes the older art. 27: \"privazione della retribuzione\" is deducted for the sanctioned days."
     },
@@ -512,7 +512,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
       ],
       "remediation": "Art. 14(1) p. 10, C5 p. 26: \"Incrementi annui dal 1.1.2027\"; the caller posts the annual body amount including the IV EUR 313.80 rise in June."
     },
@@ -525,7 +525,7 @@
         "section": "Art. 69-71"
       },
       "discriminant": "entity_historical_1999",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "fixed_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -540,7 +540,7 @@
         "section": "Art. 6; Tabella C"
       },
       "discriminant": "entity_historical_2009",
-      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "rule": "historical rates not in src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
       "calculation": "fixed_allowance",
       "state": "not_applicable",
       "scenarios": [],
@@ -559,7 +559,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance"
       ],
       "remediation": "Art. 44(3) p. 101: \"valore differenziale è conservato ed erogato contestualmente\"; caller posts the unabsorbed personal difference with June entity pay."
     },
@@ -576,8 +576,8 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance",
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_salary_allowances_text.py::test_monthly_entity_component_is_the_bodys_stated_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_locally_determined_and_legacy_entity_allowance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_salary_allowances_text.py::test_monthly_entity_component_is_the_bodys_stated_amount"
       ],
       "remediation": "Art. 44(1,4) p. 101: \"nel mese di giugno\" and \"mensilmente per 12 mensilità\"; June event and monthly individual element pay both parts."
     },
@@ -624,7 +624,7 @@
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_entity_2024_increment_paid_from_employer_entitlement"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_selected_allowances_text.py::test_entity_2024_increment_paid_from_employer_entitlement"
       ],
       "remediation": "2022-2024 C5 p. 58: IV increases EUR 625.70 yearly; the employer states its annual entitlement and the bonus event pays it."
     },
@@ -637,13 +637,13 @@
         "section": "Art. 14; Tabella C6"
       },
       "discriminant": "valorizzazione",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_VALORIZZAZIONE].monthly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_VALORIZZAZIONE].monthly",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[I-173.95-8.20]",
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[II-144.56-6.80]",
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[III-124.26-5.90]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[I-173.95-8.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[II-144.56-6.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_selected_allowances_text.py::test_2027_valorizzazione_increment[III-124.26-5.90]"
       ],
       "remediation": "2025-2027 art. 14 and C6 p. 26: I-III receive EUR 8.20, 6.80, 5.90 more monthly from 1 January 2027 for 13 months."
     },
@@ -750,7 +750,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ricerca_selected_overtime_text.py::test_annual_ceiling_notices_but_pays_hours_worked"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ricerca_selected_overtime_text.py::test_annual_ceiling_notices_but_pays_hours_worked"
       ],
       "remediation": "Art. 34(3)(o) p. 38: \"limite individuale massimo di 200 ore annue\"; a notice marks excess hours, and worked hours are paid."
     },
@@ -767,7 +767,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ricerca_selected_overtime_text.py::test_supplementary_hours_use_locally_set_overtime_rate"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ricerca_selected_overtime_text.py::test_supplementary_hours_use_locally_set_overtime_rate"
       ],
       "remediation": "Art. 19(15), collection p. 61: \"retribuite in misura pari a quella stabilita per le ore di lavoro straordinario\"; the employer rate pays the event."
     },
@@ -784,7 +784,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_vertical_part_time_overtime_uses_employer_rate"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_vertical_part_time_overtime_uses_employer_rate"
       ],
       "remediation": "Collection p. 61, art. 19(14): \"sono consentite prestazioni di lavoro straordinario\". Two hours beyond normal time pay EUR 40 at the employer rate."
     },
@@ -827,12 +827,12 @@
         "section": "Art. 129, comma 1"
       },
       "discriminant": "disability_18_hours_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104-by-the-hour]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 129 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 155)."
     },
@@ -890,12 +890,12 @@
         "section": "Art. 127, comma 2"
       },
       "discriminant": "marriage_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[enti-ricerca-aran]",
-        "tests/knowledge/ccnl_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[enti-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[enti-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_sixteenth_day_of_marriage_leave_is_refused[enti-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 127 cc. 2 and 4 (permessi retribuiti), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 153-154)."
     },
@@ -953,12 +953,12 @@
         "section": "Art. 9, comma 5"
       },
       "discriminant": "child_sickness_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[enti-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[enti-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 132 c. 4 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
@@ -971,12 +971,12 @@
         "section": "Art. 132, commi 3-4"
       },
       "discriminant": "first_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[enti-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[enti-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 132 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
@@ -989,12 +989,12 @@
         "section": "Art. 132, comma 8"
       },
       "discriminant": "hourly_six_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.parental_hourly; engine: src/ccnl_engine/absence/insured/parental/hourly/handlers.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.parental_hourly; engine: src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_six_hours_keep_first_month_whole",
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_part_time_scales_day_to_three_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_six_hours_keep_first_month_whole",
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_hourly_and_overtime_text.py::test_parental_part_time_scales_day_to_three_hours"
       ],
       "remediation": "Art. 132(8), PDF p. 159: \"6 ore di congedo parentale\" equal one day, scaled for part time; six paid-whole hours keep EUR 2,170.13 gross, three keep EUR 1,085.07."
     },
@@ -1007,12 +1007,12 @@
         "section": "Art. 132, comma 2"
       },
       "discriminant": "maternity_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-paternity]"
       ],
       "remediation": "Recheck Art. 132 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 158)."
     },
@@ -1029,7 +1029,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_multiple_birth_rest_preserves_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_multiple_birth_rest_preserves_monthly_pay"
       ],
       "remediation": "2002 art. 9 c. 9, p. 14: doubled rest hours are recorded as paid nursing rests; monthly salary remains whole."
     },
@@ -1042,11 +1042,11 @@
         "section": "Art. 19, comma 9"
       },
       "discriminant": "prorated_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: src/ccnl_engine/employment/fact/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: src/italian_payroll_engine/employment/fact/services.py",
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_half_time_scales_fixed_salary_and_accessory_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_half_time_scales_fixed_salary_and_accessory_element"
       ],
       "remediation": "2002 art. 19 c. 9, p. 22: tabellare and duration-linked individual accessory pay scale with 18/36 hours."
     },
@@ -1059,11 +1059,11 @@
         "section": "Art. 38"
       },
       "discriminant": "fundamental_accessory",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: bonus events",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: bonus events",
       "calculation": "pay_components",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_fundamental_salary_and_accessory_are_separate_items"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_fundamental_salary_and_accessory_are_separate_items"
       ],
       "remediation": "1996 art. 38, p. 89: tabellare is a separate fundamental earning; employer-supplied accessory awards are bonus earnings."
     },
@@ -1076,11 +1076,11 @@
         "section": "Art. 22"
       },
       "discriminant": "perseo_sirio",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.employer_funds[PERSEO_SIRIO]; engine: src/ccnl_engine/pension_fund/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.employer_funds[PERSEO_SIRIO]; engine: src/italian_payroll_engine/pension_fund/rules.py",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
+        "tests/mutation/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
       ],
       "remediation": "1% employee and 1% employer on TFR base match Art. 22. Exact CCNL pytest node collected (not run)."
     },
@@ -1112,7 +1112,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_locally_determined_top_rating_increment"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_locally_determined_top_rating_increment"
       ],
       "remediation": "2019-2021 art. 19 cc. 1-4, p. 27: the local top-rating award of at least 30% of the average is paid from the body-supplied bonus."
     },
@@ -1129,7 +1129,7 @@
       "calculation": "personal_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
       ],
       "remediation": "2002 art. 57 bis c. 1, p. 54: the body-supplied preserved allowance is paid as a non-absorbable individual element."
     },
@@ -1146,7 +1146,7 @@
       "calculation": "personal_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
       ],
       "remediation": "1996 art. 40 c. 4, p. 71: the preserved ad-personam amount supplied for the former director is paid without absorption."
     },
@@ -1163,7 +1163,7 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
       ],
       "remediation": "1996 art. 46 cc. 1-3, p. 80: an appointed IV/V worker receives the employer-stated position element, EUR 1,032.91 yearly."
     },
@@ -1210,7 +1210,7 @@
       "calculation": "project_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_external_project_fund_award_is_employer_supplied"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_external_project_fund_award_is_employer_supplied"
       ],
       "remediation": "2006 art. 19, collection p. 88: the body supplies the net project-fund allocation for each worker as a bonus event."
     },
@@ -1223,12 +1223,12 @@
         "section": "Art. 17, comma 3"
       },
       "discriminant": "violence_paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "protected_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[enti-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[enti-ricerca-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[enti-ricerca-aran]"
       ],
       "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
@@ -1275,7 +1275,7 @@
       "calculation": "research_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_research_leave_below_host_threshold_keeps_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_research_leave_below_host_threshold_keeps_fixed_pay"
       ],
       "remediation": "2024 art. 139(1) p. 163: \"mantiene la retribuzione fissa mensile\" below 75% of mission; ordinary monthly tabellare is retained."
     },
@@ -1292,7 +1292,7 @@
       "calculation": "researcher_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_special_researcher_duty_paid_as_locally_awarded_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_special_researcher_duty_paid_as_locally_awarded_element"
       ],
       "remediation": "2002 art. 9, collection p. 109: \"criteri ... contrattazione decentrata\"; caller supplies local monthly award on 13 months."
     },
@@ -1305,11 +1305,11 @@
         "section": "Art. 15; Tabelle N e G"
       },
       "discriminant": "historical_2009",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances",
       "calculation": "researcher_ivp",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_historical_researcher_ivp_survives_in_2026"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_historical_researcher_ivp_survives_in_2026"
       ],
       "remediation": "2002 art. 8 table N, collection p. 111: \"indennità professionale mensile\" x13; historical IVP and later increases are in IND_VALORIZZAZIONE."
     },
@@ -1341,7 +1341,7 @@
       "calculation": "responsibility_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_responsibility_award_is_employer_stated_for_twelve_months"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_responsibility_award_is_employer_stated_for_twelve_months"
       ],
       "remediation": "2006 art. 10, collection p. 103: \"contrattazione integrativa nazionale di Ente\" defines the 12-month allowance; caller supplies amount."
     },
@@ -1358,7 +1358,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_prior_same_body_fixed_term_service_counts"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_prior_same_body_fixed_term_service_counts"
       ],
       "remediation": "2024 art. 142(7) p. 169: \"periodi di lavoro con contratto a tempo determinato\" count; recognised earlier service selects the C4 band. The caller recognises only service in the same body and professional Area."
     },
@@ -1375,7 +1375,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_awarded_iv_progression_differential"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_awarded_iv_progression_differential"
       ],
       "remediation": "2002 art. 53, collection pp. 41-42: \"procedure selettive\" determine positions; body records awarded differential as personal pay."
     },
@@ -1392,7 +1392,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_remaining_clauses_text.py::test_preserved_ria_is_personal_fixed_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_preserved_ria_is_personal_fixed_pay"
       ],
       "remediation": "1996 art. 38(1)(A)(2), collection p. 89: \"retribuzione individuale di anzianità\" matured before 1996 stays in fixed pay."
     },
@@ -1409,7 +1409,7 @@
       "calculation": "shift_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day1-40.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day1-40.00]"
       ],
       "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"pari al 50%\"; eight holiday hours at the body-stated EUR 10 rate yield EUR 40 as a shift event. The hourly minimum of EUR 3.62 never applies: 50% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 5.88."
     },
@@ -1426,7 +1426,7 @@
       "calculation": "shift_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[night-day2-64.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[night-day2-64.00]"
       ],
       "remediation": "Art. 47 cc. 2-3, 2017 collection p. 103: \"pari all’80%\"; eight night-holiday hours yield EUR 64 at EUR 10/hour; 22-06, ten nights monthly. The hourly minimum of EUR 5.16 never applies: 80% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 9.40."
     },
@@ -1443,7 +1443,7 @@
       "calculation": "shift_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day0-16.00]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day0-16.00]"
       ],
       "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"20% della misura oraria\"; eight hours at the body-stated EUR 10 rate yield EUR 16 as a shift event. The hourly minimum of EUR 1.81 never applies: 20% of the lowest hourly pay of 2024 (1833.29 / 156 = 11.75) is EUR 2.35."
     },
@@ -1471,11 +1471,11 @@
         "section": "Art. 17, comma 1"
       },
       "discriminant": "eighteen_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands; engine: src/ccnl_engine/sickness/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands; engine: src/italian_payroll_engine/sickness/services.py",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
       ],
       "remediation": "Art. 17 cc. 1, 9, pp. 66-67: \"diciotto mesi\" in the prior three years, paid 270 days full, 90 at 90%, 180 at 50%."
     },
@@ -1522,7 +1522,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_during_research_probation_is_paid_like_other_sickness"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sickness_during_research_probation_is_paid_like_other_sickness"
       ],
       "remediation": "Art. 124 cc. 3, 5, p. 148: \"stesso trattamento economico\" for sickness during probation, paid at the ordinary sickness rate."
     },
@@ -1539,8 +1539,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_certified_therapy_keeps_full_pay_outside_comporto",
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_severe_pathology_preserves_caller_supplied_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_certified_therapy_keeps_full_pay_outside_comporto",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_severe_pathology_preserves_caller_supplied_accessory_pay"
       ],
       "remediation": "Art. 17 c. 3, p. 66: \"intera retribuzione, ivi compresa quella accessoria\"; certified therapy days outside comporto receive full sickness rate."
     },
@@ -1553,11 +1553,11 @@
         "section": "Art. 17, comma 9"
       },
       "discriminant": "staged_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands[0].steps; engine: src/ccnl_engine/sickness/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands[0].steps; engine: src/italian_payroll_engine/sickness/services.py",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
       ],
       "remediation": "Art. 17 c. 9, pp. 66-67: \"primi 9 mesi\", then 90% for three and 50% for six; rolling three-year boundaries pay at those rates."
     },
@@ -1574,7 +1574,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
       ],
       "remediation": "Art. 13 c. 2 p. 9: \"solo gli aumenti maturati alla data di cessazione\"; March 2026 notice uses the 2026 tabellare."
     },
@@ -1591,7 +1591,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
       ],
       "remediation": "Art. 24 c. 3 p. 85: \"agli aventi diritto l’indennità sostitutiva\"; death pays two months at the current rate."
     },
@@ -1638,7 +1638,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
       ],
       "remediation": "Art. 17 c. 5 p. 66: \"corrispondendo al dipendente l’indennità sostitutiva\"; employer-certified discharge pays dismissal notice."
     },
@@ -1670,7 +1670,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_failure_to_return_forfeits_employer_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_failure_to_return_forfeits_employer_notice"
       ],
       "remediation": "Art. 15 c. 3 p. 71: \"senza diritto ad alcuna indennità sostitutiva\"; unjustified failure to return has no notice indemnity."
     },
@@ -1687,7 +1687,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_trial_exit_and_expiry_owe_no_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_trial_exit_and_expiry_owe_no_notice"
       ],
       "remediation": "Art. 124 c. 6 p. 148: \"senza obbligo di preavviso né di indennità\"; trial-period dismissal pays no notice."
     },
@@ -1715,18 +1715,18 @@
         "section": "Art. 25, commi 1-4"
       },
       "discriminant": "two_three_four_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.notice.bands; engine: src/ccnl_engine/termination/notice/band/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.notice.bands; engine: src/italian_payroll_engine/termination/notice/band/rules.py",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[60-dismissal-expected0]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[61-dismissal-expected1]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[120-dismissal-expected2]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[121-dismissal-expected3]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[60-resignation-expected4]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[61-resignation-expected5]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[120-resignation-expected6]",
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[121-resignation-expected7]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[60-dismissal-expected0]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[61-dismissal-expected1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[120-dismissal-expected2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[121-dismissal-expected3]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[60-resignation-expected4]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[61-resignation-expected5]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[120-resignation-expected6]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_notice_bands_from_art_25[121-resignation-expected7]"
       ],
       "remediation": "Art. 25 cc. 1-3, 2017 collection p. 86: \"fino a 5 anni\" 2 months, over 5 to 10 3, over 10 4; resignation \"ridotti della metà\", start \"primo o sedicesimo\"."
     },
@@ -1743,7 +1743,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_current_salary_in_tfr_is_not_added_twice"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_current_salary_in_tfr_is_not_added_twice"
       ],
       "remediation": "Art. 13 c. 2, 2026 p. 9: \"solo gli aumenti maturati alla data di cessazione\"; current tabellare enters the TFR accrual once. TFS is an alternative regime, not an additional TFR."
     },
@@ -1760,7 +1760,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_current_salary_in_tfr_is_not_added_twice"
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_notice_leave_tfr_text.py::test_current_salary_in_tfr_is_not_added_twice"
       ],
       "remediation": "Art. 12 cc. 1-2, 2026 p. 9 and table C3 p. 24: \"Dal 1.1.2026\" level VI EUR 26,041.51 annual; current monthly pay enters TFR accrual once."
     },
@@ -1792,7 +1792,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event0]"
       ],
       "remediation": "Art. 129 c. 1, 2024 p. 153: \"utili ai fini delle ferie e della tredicesima\"; paid permit preserves EUR 180.84 accrued on EUR 2170.13."
     },
@@ -1809,7 +1809,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_probation_exit_settles_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_probation_exit_settles_thirteenth"
       ],
       "remediation": "Art. 124 c. 9, 2024 p. 149: \"compresi i ratei della tredicesima mensilità\"; one month of EUR 2170.13 settles EUR 180.84."
     },
@@ -1826,7 +1826,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event1]"
       ],
       "remediation": "Art. 17 c. 4, 2024 p. 28: \"utile ai fini della tredicesima mensilità\"; protected day preserves the EUR 180.84 monthly accrual."
     },
@@ -1843,7 +1843,7 @@
       "calculation": "training_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-25.82-51.64]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-25.82-51.64]"
       ],
       "remediation": "Art. 51 c. 13, 2017 collection p. 116: \"€ 25.82\" hourly, \"40 %\" during hours; body-funded amount is paid as a bonus event."
     },
@@ -1860,7 +1860,7 @@
       "calculation": "training_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-51.65-103.30]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-51.65-103.30]"
       ],
       "remediation": "Art. 61 c. 8, 2017 collection p. 117: \"€ 51.65\" hourly; body-funded amount, including local increases, is paid as a bonus event."
     },
@@ -1873,11 +1873,11 @@
         "section": "Art. 6"
       },
       "discriminant": "pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
       "calculation": "transfer",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_starts_with_new_grade_salary"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_starts_with_new_grade_salary"
       ],
       "remediation": "Art. 6 cc. 1-3, 2017 unsigned collection pp. 39-40: \"livello economico e gradone\"; destination grade VI pays EUR 2170.13."
     },
@@ -1890,11 +1890,11 @@
         "section": "Art. 6"
       },
       "discriminant": "personal_differential",
-      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
       "calculation": "transfer",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_excess_as_individual_element"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_excess_as_individual_element"
       ],
       "remediation": "Art. 6 c. 3, 2017 unsigned collection pp. 39-40: \"assegno personale riassorbibile\"; caller supplies EUR 100 excess as an absorbable individual element."
     },
@@ -2001,7 +2001,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_written_union_delegation_withholds_the_individually_set_share"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_unpaid_dues_text.py::test_written_union_delegation_withholds_the_individually_set_share"
       ],
       "remediation": "2002 art. 44 cc. 1-4 p. 25: \"quota mensile dello stipendio\"; the written delegation supplies EUR 17, withheld monthly from net."
     },
@@ -2033,7 +2033,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[family_recovery]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[family_recovery]"
       ],
       "remediation": "2002 art. 18 bis c. 2, 2017 collection p. 76: \"aspettativa per motivi di famiglia\"; the approved month takes off EUR 2,170.13."
     },
@@ -2050,7 +2050,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_fixed_term_unpaid_permission_uses_signed_fifteen_day_limit"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_unpaid_dues_text.py::test_fixed_term_unpaid_permission_uses_signed_fifteen_day_limit"
       ],
       "remediation": "2024 art. 142 c. 1(d) p. 168: \"massimo di 15 giorni complessivi\" (not ten); the approved 80 hours take off EUR 1,085.07."
     },
@@ -2067,7 +2067,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[personal_family]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[personal_family]"
       ],
       "remediation": "2002 art. 12 c. 1, 2017 collection p. 70: \"senza retribuzione e senza decorrenza dell’anzianità\"; approved March takes off EUR 2,170.13."
     },
@@ -2084,7 +2084,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[phd_scholarship]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[phd_scholarship]"
       ],
       "remediation": "2024 art. 133 c. 1 p. 157: \"aspettativa per motivi di studio senza assegni\"; approved March deducts EUR 2,170.13."
     },
@@ -2101,7 +2101,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[spouse_abroad]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[spouse_abroad]"
       ],
       "remediation": "2002 art. 14 c. 2, 2017 collection p. 72: \"in aspettativa senza assegni\"; approved March deducts EUR 2,170.13."
     },
@@ -2118,7 +2118,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[other_work]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[other_work]"
       ],
       "remediation": "2024 art. 133 cc. 1-2 pp. 157-158: \"aspettativa senza assegni\"; approved other-work March deducts EUR 2,170.13."
     },
@@ -2135,7 +2135,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
       ],
       "remediation": "2024 art. 135 c. 3 p. 159 supersedes 2002 art. 50: \"proporzionale decurtazione della retribuzione\"; six hours deduct EUR 83.47."
     },
@@ -2152,7 +2152,7 @@
       "calculation": "unpaid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
       ],
       "remediation": "2024 art. 135 c. 3 p. 159: \"in caso di mancato recupero\" proportionate deduction; six hours deduct EUR 83.47."
     },
@@ -2184,7 +2184,7 @@
       "calculation": "welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_body_agreed_welfare_is_supplied_as_an_event"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_body_agreed_welfare_is_supplied_as_an_event"
       ],
       "remediation": "2024 art. 144 cc. 1-2 p. 172: \"in sede di contrattazione integrativa\"; the locally agreed EUR 40 benefit posts as a welfare event."
     },
@@ -2201,7 +2201,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
       ],
       "remediation": "2024 art. 136 c. 1 p. 160: \"è da considerarsi a tutti gli effetti orario di lavoro\"; authorized two-hour travel adds EUR 30 as worked overtime."
     },
@@ -2218,7 +2218,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
       ],
       "remediation": "2002 art. 48 c. 1, 2017 collection p. 33: \"36 ore settimanali\"; 36 ordinary hours precede the EUR 30 worked-time event."
     },
@@ -2280,7 +2280,7 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_injury_shift_text.py::test_locally_approved_35_hour_shift_is_full_time"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_injury_shift_text.py::test_locally_approved_35_hour_shift_is_full_time"
       ],
       "remediation": "2002 art. 48 c. 5, 2017 collection pp. 34-35: \"riduzione d’orario a 35 ore settimanali\"; employer-stated full-time schedule pays EUR 2,170.13."
     },
@@ -2297,7 +2297,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_ricerca_injury_shift_text.py::test_injury_keeps_full_fixed_monthly_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_injury_shift_text.py::test_injury_keeps_full_fixed_monthly_pay"
       ],
       "remediation": "2002 art. 18 c. 1, 2017 collection p. 68: \"spetta l’intera retribuzione\"; four injured days retain EUR 289.35 of fixed pay."
     }

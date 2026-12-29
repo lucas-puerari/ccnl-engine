@@ -20,22 +20,22 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PeriodInput
-from ccnl_engine.events import AbsenceEvent, MaternityLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine, PeriodInput
+from italian_payroll_engine.events import AbsenceEvent, MaternityLeaveEvent
+from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
     WeeklyHours,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,
     year,
 )
-from tests.knowledge.ccnl_engine.paths import four_paths
+from tests.knowledge.italian_payroll_engine.paths import four_paths
 
 _ANASTE = replace(
     commercio_l4(),

@@ -8,19 +8,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.termination.naspi.rules import naspi_rules
-from ccnl_engine.termination.naspi.services import _case_issue
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.termination.naspi.rules import naspi_rules
+from italian_payroll_engine.termination.naspi.services import _case_issue
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _NAME = "law/2026/naspi-dismissal"
 

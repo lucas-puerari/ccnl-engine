@@ -6,7 +6,7 @@ import json
 import shutil
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 from scripts.knowledge.national.sync import NATIONAL_BLOCKS, SECTOR_DIR, SOURCE, main
 
 if TYPE_CHECKING:

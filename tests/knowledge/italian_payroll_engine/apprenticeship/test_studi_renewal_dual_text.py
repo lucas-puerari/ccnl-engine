@@ -24,14 +24,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
     EmploymentPeriod,
 )
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 

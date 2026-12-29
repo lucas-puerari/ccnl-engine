@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Headcount,
     PayrollEngine,
@@ -23,18 +23,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import NoticeIndemnityEvent, TravelAllowanceEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent, TravelAllowanceEvent
+from italian_payroll_engine.inputs import (
     CommissionFacts,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
-from tests.knowledge.ccnl_engine.variable_pay.test_textile_smi_sales_reps_text import (
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.variable_pay.test_textile_smi_sales_reps_text import (  # noqa: E501
     _employment,
 )
 

@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.integration.tier import SicknessTier
 
 _ZERO = Decimal(0)
 

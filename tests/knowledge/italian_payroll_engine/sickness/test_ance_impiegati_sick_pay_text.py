@@ -23,7 +23,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -32,9 +32,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import SicknessEpisode, WorkEvent, WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import SicknessEpisode, WorkEvent, WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -42,7 +42,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 _HIRED = date(2025, 3, 1)
 _ILLNESS = SicknessEpisode("may", date(2026, 5, 4), date(2026, 5, 29))

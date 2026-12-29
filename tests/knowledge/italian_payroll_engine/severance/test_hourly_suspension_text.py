@@ -18,16 +18,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     MaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census(
     "edilizia-ance",

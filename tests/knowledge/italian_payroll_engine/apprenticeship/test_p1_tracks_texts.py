@@ -11,8 +11,10 @@
 
 from __future__ import annotations
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 
 def test_abi_terza_area_destinations() -> None:

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,14 +25,21 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.health.default import ON_STATEMENT, by_default, statement_notice
-from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.stated.rules import RATE_UNSTATED, with_stated_rates
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.health.default import (
+    ON_STATEMENT,
+    by_default,
+    statement_notice,
+)
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.fund.health.stated.rules import (
+    RATE_UNSTATED,
+    with_stated_rates,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FundRate,
     FundRateBase,
@@ -44,7 +51,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _NATIONAL = "ascom_covelco"

@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.apprenticeship.rules import apprentice_pay_level
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
 
 _GOMMA = load_ccnl("gomma-plastica-federazione-gomma-plastica")
 

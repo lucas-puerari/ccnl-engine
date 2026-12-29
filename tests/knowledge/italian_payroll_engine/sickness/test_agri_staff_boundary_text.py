@@ -2,8 +2,8 @@
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from tests.knowledge.ccnl_engine.sickness.test_seniority_thresholds import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from tests.knowledge.italian_payroll_engine.sickness.test_seniority_thresholds import (
     _months,
     _ten_days,
 )

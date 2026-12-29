@@ -9,16 +9,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.cohort.rules import in_service_on
-from ccnl_engine.compensation.legacy_section.rules import with_section_elements
-from ccnl_engine.compensation.legacy_section.services import section_element_issue
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.cohort.rules import in_service_on
+from italian_payroll_engine.compensation.legacy_section.rules import (
+    with_section_elements,
+)
+from italian_payroll_engine.compensation.legacy_section.services import (
+    section_element_issue,
+)
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _SLUG = "logistica-trasporto-confetra"
 _ONE, _TWO = "EDR_2011", "EDR_2011_SEZIONE_SECONDA"

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import require_date, require_decimal, require_int
+from italian_payroll_engine.validators import require_date, require_decimal, require_int
 
 if TYPE_CHECKING:
     from datetime import date

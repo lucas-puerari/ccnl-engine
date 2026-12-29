@@ -9,15 +9,19 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.piecework.rules import piecework_issue
-from ccnl_engine.events import LeaveTakenEvent, PieceworkEvent, SicknessEpisode
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.piecework.rules import piecework_issue
+from italian_payroll_engine.events import (
+    LeaveTakenEvent,
+    PieceworkEvent,
+    SicknessEpisode,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 3, 2)
 _SICK = SicknessEpisode("a", _DAY, _DAY)

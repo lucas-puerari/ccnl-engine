@@ -3,8 +3,8 @@
 from calendar import monthrange
 from datetime import date
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
 
 
 def check_level_start(

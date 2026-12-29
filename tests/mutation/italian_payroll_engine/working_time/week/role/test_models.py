@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.working_time.week.role.models import RoleWeek
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.working_time.week.role.models import RoleWeek
 
 
 def _week() -> RoleWeek:

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import get_args
 
-from ccnl_engine.event.facade import WorkEvent
-from ccnl_engine.event.registry.handlers import _HANDLER_REGISTRY
+from italian_payroll_engine.event.facade import WorkEvent
+from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
 
 
 def test_registry_covers_all_work_event_types() -> None:

@@ -14,12 +14,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.elastic_allowance.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.elastic_allowance.rules import (
     ALLOWANCE_CODE,
     with_elastic_allowance,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _DAY = date(2026, 3, 1)
 

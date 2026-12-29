@@ -31,13 +31,13 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import PercentageRate
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import PercentageRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = [
     "SolidarityFund",

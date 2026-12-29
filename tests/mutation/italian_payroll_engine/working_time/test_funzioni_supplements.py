@@ -14,14 +14,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.inputs import ShiftKind
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 _DERIVED = frozenset({"ccnl_hourly_rate_derived", "ccnl_supplement_applied"})

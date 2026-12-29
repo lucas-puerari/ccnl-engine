@@ -14,15 +14,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.contribution.minimum_base.day.models import WHOLE_MONTH, AbsentTime
-from ccnl_engine.contribution.minimum_base.models import (
+from italian_payroll_engine.contribution.minimum_base.day.models import (
+    WHOLE_MONTH,
+    AbsentTime,
+)
+from italian_payroll_engine.contribution.minimum_base.models import (
     HourlyMinimum,
     MinimumBaseRule,
     MonthPosition,
 )
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
-from ccnl_engine.contribution.minimum_base.rules import resolve_minimum_base
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.contribution.minimum_base.rules import resolve_minimum_base
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 _D = Decimal
 _RULE = MinimumBaseRule(

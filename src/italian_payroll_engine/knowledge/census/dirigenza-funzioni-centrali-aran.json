@@ -41,11 +41,11 @@
         "section": "Art. 15 cc. 2, 5"
       },
       "discriminant": "five_day",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days; Bundle work_rules.leave_rules 28 days after 36 months; need five-day schedule-specific collected test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days; Bundle work_rules.leave_rules 28 days after 36 months; need five-day schedule-specific collected test."
     },
     {
       "id": "annual_leave_healthcare_four_day",
@@ -71,11 +71,11 @@
         "section": "Art. 15 cc. 4-5"
       },
       "discriminant": "new_hire",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days; Bundle 26 days before 36 months on five-day week; missing six-day 30 days, both need tests; split variants at final review."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days; Bundle 26 days before 36 months on five-day week; missing six-day 30 days, both need tests; split variants at final review."
     },
     {
       "id": "annual_leave_professional_medical_four_day",
@@ -146,11 +146,11 @@
         "section": "Art. 34 c. 3"
       },
       "discriminant": "healthcare",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods; Bundle levels.DIRIGENTE_SANITARIO.base_salary.periods 3846.60/month and level.hourly_divisor 156; annual €50005.77 is €0.03 less than 13 rounded monthly payments. A collected test checks the monthly value/divisor but not exact annual payroll reconciliation."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods; Bundle levels.DIRIGENTE_SANITARIO.base_salary.periods 3846.60/month and level.hourly_divisor 156; annual €50005.77 is €0.03 less than 13 rounded monthly payments. A collected test checks the monthly value/divisor but not exact annual payroll reconciliation."
     },
     {
       "id": "base_salary_prima_fascia",
@@ -161,11 +161,11 @@
         "section": "Art. 23 cc. 1, 3"
       },
       "discriminant": "prima_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Bundle levels.PRIMA_FASCIA.base_salary.periods 4908.30 monthly, annual text 63807.87 differs by €0.03 when multiplied by 13; no collected matching test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Bundle levels.PRIMA_FASCIA.base_salary.periods 4908.30 monthly, annual text 63807.87 differs by €0.03 when multiplied by 13; no collected matching test."
     },
     {
       "id": "base_salary_professional_enac",
@@ -386,11 +386,11 @@
         "section": "Art. 26 cc. 1, 3"
       },
       "discriminant": "seconda_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Bundle levels.SECONDA_FASCIA.base_salary.periods 3846.60 monthly, x13 €50005.80 versus annual €50005.77; collect test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Bundle levels.SECONDA_FASCIA.base_salary.periods 3846.60 monthly, x13 €50005.80 versus annual €50005.77; collect test."
     },
     {
       "id": "bilingual_allowance_bolzano_trento_valle",
@@ -416,12 +416,12 @@
         "section": "Congedi dei genitori c. 4"
       },
       "discriminant": "first_30_days_under_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-child-sickness]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 15 c. 4 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 24)."
     },
@@ -539,12 +539,12 @@
         "section": "Congedi dei genitori c. 2"
       },
       "discriminant": "full_fixed_position",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-maternity]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-paternity]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-maternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-paternity]"
       ],
       "remediation": "Recheck Art. 15 c. 2 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 23)."
     },
@@ -677,11 +677,11 @@
         "section": "Art. 71 cc. 1, 3-4"
       },
       "discriminant": "healthcare_day",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_dirigenza_fc_healthcare_overtime.py::test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor"
+        "tests/mutation/italian_payroll_engine/working_time/test_dirigenza_fc_healthcare_overtime.py::test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor"
       ],
       "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
     },
@@ -694,11 +694,11 @@
         "section": "Art. 71 cc. 1, 3-4"
       },
       "discriminant": "healthcare_night_holiday",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_dirigenza_night_holiday_overtime_from_march_2020[day0-1.50]"
+        "tests/mutation/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_dirigenza_night_holiday_overtime_from_march_2020[day0-1.50]"
       ],
       "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
     },
@@ -711,7 +711,7 @@
         "section": "Art. 71 cc. 1, 3-4"
       },
       "discriminant": "healthcare_night_or_holiday",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_O_FESTIVO].rate",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_O_FESTIVO].rate",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -730,7 +730,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-funzioni-centrali-aran]"
       ],
       "remediation": "Recheck 30%, at night 50%."
     },
@@ -758,12 +758,12 @@
         "section": "Congedi dei genitori c. 3"
       },
       "discriminant": "first_30_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-parental]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-parental]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Art. 15 c. 3 (congedi dei genitori), CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 23)."
     },
@@ -926,11 +926,11 @@
         "section": "Art. 23 cc. 4-5"
       },
       "discriminant": "prima_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
       "calculation": "position_pay",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.PRIMA_FASCIA.fixed_allowances.POSIZIONE_FISSA monthly 3276.78 rounds annual €42598.14, €0.06 below exact annual; collect text-specific test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.PRIMA_FASCIA.fixed_allowances.POSIZIONE_FISSA monthly 3276.78 rounds annual €42598.14, €0.06 below exact annual; collect text-specific test."
     },
     {
       "id": "position_pay_professional_medical",
@@ -971,11 +971,11 @@
         "section": "Art. 26 cc. 4-5"
       },
       "discriminant": "seconda_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
       "calculation": "position_pay",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.SECONDA_FASCIA.fixed_allowances.POSIZIONE_FISSA €1116.55 x13 = €14515.15 versus annual €14515.11; collect test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.SECONDA_FASCIA.fixed_allowances.POSIZIONE_FISSA €1116.55 x13 = €14515.15 versus annual €14515.11; collect test."
     },
     {
       "id": "position_pay_seconda_fascia_cap",
@@ -1196,11 +1196,11 @@
         "section": "Assenze per malattia cc. 1-2"
       },
       "discriminant": "comporto_36_month_window",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]; Bundle work_rules.sickness_rules.comporto_windows 36 months/540 days; collect matching test for rolling lookback."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]; Bundle work_rules.sickness_rules.comporto_windows 36 months/540 days; collect matching test for rolling lookback."
     },
     {
       "id": "sickness_lifesaving",
@@ -1226,11 +1226,11 @@
         "section": "Assenze per malattia c. 10"
       },
       "discriminant": "pay_tiers",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers; Bundle work_rules.sickness_rules.tiers 1/0.9/0.5 for 9/3/6 months, but verify composition of pay including position and hospital first-ten-day deductions; collect test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers; Bundle work_rules.sickness_rules.tiers 1/0.9/0.5 for 9/3/6 months, but verify composition of pay including position and hospital first-ten-day deductions; collect test."
     },
     {
       "id": "specificity_allowance_medical_veterinary",
@@ -1361,11 +1361,11 @@
         "section": "Art. 24 cc. 1-3"
       },
       "discriminant": "prima_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Verify TFR base includes both tabellare and fixed/variable position with proper end-of-service revaluation; collect test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Verify TFR base includes both tabellare and fixed/variable position with proper end-of-service revaluation; collect test."
     },
     {
       "id": "termination_tfr_professional_enac",
@@ -1421,11 +1421,11 @@
         "section": "Art. 27 cc. 1-3"
       },
       "discriminant": "seconda_fascia",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Verify TFR/end-of-service base includes first and second-tier components; collect test."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Verify TFR/end-of-service base includes first and second-tier components; collect test."
     },
     {
       "id": "termination_tfr_transferred_seniority",
@@ -1466,11 +1466,11 @@
         "section": "Art. 34 c. 1"
       },
       "discriminant": "healthcare",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; collect healthcare-specific payroll thirteenth scenario."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; collect healthcare-specific payroll thirteenth scenario."
     },
     {
       "id": "thirteenth_month_managers",
@@ -1481,11 +1481,11 @@
         "section": "Art. 23 c. 1; Art. 26 c. 1"
       },
       "discriminant": "managers",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; loader test checks configured number, not computed thirteenth amount; collect a calculation scenario."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; loader test checks configured number, not computed thirteenth amount; collect a calculation scenario."
     },
     {
       "id": "thirteenth_month_professionals",
@@ -1571,12 +1571,12 @@
         "section": "Congedi per le donne vittime di violenza cc. 1-4"
       },
       "discriminant": "ninety_days_paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-violence]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-centrali-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-centrali-aran-violence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-centrali-aran]"
       ],
       "remediation": "Recheck Congedi per le donne vittime di violenza, c. 3, CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023 (PDF p. 25)."
     },

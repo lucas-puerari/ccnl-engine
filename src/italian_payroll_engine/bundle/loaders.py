@@ -1,12 +1,12 @@
 """Readers of the knowledge bundle: the manifest and the resources it lists.
 
 ``knowledge/manifest.json`` lists every JSON resource of the bundle once,
-with its path relative to ``ccnl_engine/knowledge``, its dataset, year and
+with its path relative to ``italian_payroll_engine/knowledge``, its dataset, year and
 scope.  The loaders find a resource here, never by globbing directories, so
 a file the manifest does not list is not read, and a listed one that is
 missing fails loudly.  In a wheel each resource is stored compressed under
 the same path with ``.gz``
-(:func:`~ccnl_engine.bundle.loaders.read_bundled`).
+(:func:`~italian_payroll_engine.bundle.loaders.read_bundled`).
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.bundle.facade import SERIES
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.bundle.facade import SERIES
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
 if TYPE_CHECKING:
     from importlib.resources.abc import Traversable
@@ -52,7 +52,7 @@ def read_bundled(pkg: Traversable, filename: str) -> str:
     Args:
         pkg: A :class:`~importlib.resources.abc.Traversable` pointing to the
             package data directory (e.g. the result of
-            ``importlib.resources.files("ccnl_engine.knowledge")`` joined to
+            ``importlib.resources.files("italian_payroll_engine.knowledge")`` joined to
             the directory of a manifest resource).
         filename: The uncompressed filename to look up (e.g. ``"foo.json"``).
             The ``.gz`` variant is tried first; ``filename`` itself is the
@@ -78,7 +78,7 @@ class Resource:
     """One resource the manifest lists.
 
     Attributes:
-        path: Path relative to ``ccnl_engine/knowledge``.
+        path: Path relative to ``italian_payroll_engine/knowledge``.
         dataset: Dataset of the resource, e.g. ``sector``.
         year: Year of the resource, ``None`` when it has none.
         scope: Last dimension of the path (sector, slug, ...), ``None`` when
@@ -99,7 +99,7 @@ class Resource:
 
 
 def _root() -> Traversable:
-    return importlib.resources.files("ccnl_engine.knowledge")
+    return importlib.resources.files("italian_payroll_engine.knowledge")
 
 
 @functools.cache
@@ -187,7 +187,7 @@ def read_resource(path: str) -> str:
 
 
 #: How to recover a damaged bundle.
-_REINSTALL = "reinstall ccnl-engine: the bundled knowledge is damaged"
+_REINSTALL = "reinstall italian-payroll-engine: the bundled knowledge is damaged"
 
 
 #: Resources whose content matched the manifest hash in this process.

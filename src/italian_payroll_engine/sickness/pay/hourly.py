@@ -6,15 +6,17 @@ from decimal import Decimal
 from functools import partial
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.integration.hourly import hourly_employer_pay
-from ccnl_engine.sickness.owed.rules import hourly_share
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.integration.hourly import hourly_employer_pay
+from italian_payroll_engine.sickness.owed.rules import hourly_share
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.sickness.integration.hourly import (
+        HourlyEmployerIntegration,
+    )
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _ZERO = Decimal(0)
 

@@ -16,16 +16,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.rules import whole_rate_addition
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.mutation.ccnl_engine.contribution.builders import first_run_contributions
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.rules import whole_rate_addition
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.mutation.italian_payroll_engine.contribution.builders import (
+    first_run_contributions,
+)
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.sector.models import YearRules
 
 _D = Decimal
 #: The fixed-term industria impiegato of 2026: IVS 23.81%, the rest of the

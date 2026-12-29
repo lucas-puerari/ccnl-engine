@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError
 
 _D = Decimal
 

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.assurance.models import (
+from italian_payroll_engine.assurance.models import (
     BlockerCode,
     CoverageStatus,
     EvidenceStatus,
@@ -16,13 +16,15 @@ from ccnl_engine.assurance.models import (
     ResultBlocker,
     decide_payability,
 )
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.limitation.types import ResultTotal
-from tests.unit.ccnl_engine.provenance.ruleset.builders import tax_ruleset
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.limitation.types import ResultTotal
+from tests.unit.italian_payroll_engine.provenance.ruleset.builders import tax_ruleset
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
 
 _GAP = ResultBlocker(
     BlockerCode.CAPABILITY_NOT_COMPUTED, "inail", "unsupported", "compute it"

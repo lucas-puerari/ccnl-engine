@@ -12,17 +12,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.fund.models import EmployerFund
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.fund.models import EmployerFund
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "contractual_clause",

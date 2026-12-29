@@ -6,17 +6,17 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
 
 __all__ = ["TFR_TREASURY_FUND_CODE", "TfrAccrual", "ivs_employer_base", "tfr_accrual"]
 

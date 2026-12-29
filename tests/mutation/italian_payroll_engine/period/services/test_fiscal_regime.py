@@ -26,23 +26,23 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd, TaxYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd, TaxYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.facade import BonusEvent
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.tax_credit.account.models import TrattamentoAccount
-from tests.integration.ccnl_engine.withholding.builders import (
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.tax_credit.account.models import TrattamentoAccount
+from tests.integration.italian_payroll_engine.withholding.builders import (
     identified,
     paid_before,
 )

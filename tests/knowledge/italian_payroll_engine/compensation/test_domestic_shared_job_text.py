@@ -11,13 +11,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import OvertimeEvent, OvertimeKind, TravelAllowanceEvent
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    TravelAllowanceEvent,
+)
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

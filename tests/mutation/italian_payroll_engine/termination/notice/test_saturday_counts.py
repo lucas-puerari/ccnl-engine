@@ -14,10 +14,10 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.types import NoticeStart
-from ccnl_engine.termination.notice.workdays import band_months, period_of
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.workdays import band_months, period_of
 
 _BAND = NoticeBand(
     levels=("3",),

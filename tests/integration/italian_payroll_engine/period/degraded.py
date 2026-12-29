@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 #: The CCNL the tests degrade.
 DEGRADED = "tessile-pmi-uniontessile"

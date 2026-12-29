@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,11 +22,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _RATE = Decimal("9.50")

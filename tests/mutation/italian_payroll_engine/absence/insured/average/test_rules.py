@@ -13,15 +13,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.average.rules import average_top_up
-from ccnl_engine.absence.insured.injury_pay import injury_pay
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.models import InjuryRules
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.average.rules import average_top_up
+from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.models import InjuryRules
+from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _DAY = date(2026, 3, 19)
 _NEXT = date(2026, 3, 20)

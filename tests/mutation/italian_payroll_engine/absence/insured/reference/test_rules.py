@@ -13,23 +13,23 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.absence.insured.reference.rules import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.absence.insured.reference.rules import (
     WAGE_UNKNOWN,
     on_february_wage,
     paid_by_fund,
 )
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.services import InsuredTerms
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.sickness.term.rules import DailyQuota
-from tests.knowledge.ccnl_engine.employment.agri_builders import (
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     AGRI,
     FLOWERS,
     PART_TIME,
@@ -40,8 +40,8 @@ from tests.knowledge.ccnl_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
 
 D = Decimal
 _YEAR = 2026

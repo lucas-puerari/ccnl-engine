@@ -6,18 +6,18 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
     require_date,
     require_decimal,
 )
-from ccnl_engine.working_time.event_kinds import (
+from italian_payroll_engine.working_time.event_kinds import (
     HolidayWorkKind,
     OvertimeKind,
     ShiftKind,
 )
-from ccnl_engine.working_time.supplement.checks import check_supplement
+from italian_payroll_engine.working_time.supplement.checks import check_supplement
 
 if TYPE_CHECKING:
     from datetime import date

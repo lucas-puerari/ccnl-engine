@@ -5,12 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import ShiftWorkEvent
+from italian_payroll_engine.event.facade import ShiftWorkEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.compensation.hourly.absorption.models import ShiftAbsorption
+    from italian_payroll_engine.compensation.hourly.absorption.models import (
+        ShiftAbsorption,
+    )
 
 __all__ = ["absorbed_hours"]
 

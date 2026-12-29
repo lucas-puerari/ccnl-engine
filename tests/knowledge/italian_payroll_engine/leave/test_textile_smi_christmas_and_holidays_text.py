@@ -12,8 +12,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 pytestmark = pytest.mark.census("tessile-smi")
 

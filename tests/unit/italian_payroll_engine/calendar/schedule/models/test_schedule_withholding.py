@@ -6,13 +6,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.calendar.schedule.models import PayrollRunCount, PayrollSchedule
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.entitlement.models import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.calendar.schedule.models import (
+    PayrollRunCount,
+    PayrollSchedule,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.entitlement.models import (
     ExtraMonthEntitlement,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 _YEAR = 2026
 

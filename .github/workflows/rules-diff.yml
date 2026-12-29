@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "src/ccnl_engine/knowledge/**"
+      - "src/italian_payroll_engine/knowledge/**"
 
 concurrency:
   group: rules-diff-${{ github.head_ref }}

@@ -18,10 +18,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 
 
 def _rules(slug: str) -> CCNLWorkRules:

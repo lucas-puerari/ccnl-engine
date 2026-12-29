@@ -7,8 +7,8 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
     require_bool,
     require_code,
     require_date,
@@ -193,7 +193,7 @@ class SickLeaveEvent:
     """Sick pay amount set by the caller: an explicit, never payable override.
 
     The engine computes sickness from a
-    :class:`~ccnl_engine.sickness.models.SicknessEpisode`.  This
+    :class:`~italian_payroll_engine.sickness.models.SicknessEpisode`.  This
     event overrides that computation with an employer-paid amount the
     caller computed; the run records a caller-supplied decision for the
     ``sickness`` capability, so its result is not payable.  The amount is

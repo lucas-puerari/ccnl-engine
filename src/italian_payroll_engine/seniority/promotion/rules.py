@@ -4,7 +4,7 @@ A worker put on the duties of a higher level for some days goes back to the
 level of the contract.  The return is no promotion: the increments are again
 those of that level, matured on their dates at its amounts, with the promotion
 that was in force on it before, if any.  A CCNL that keeps the increments at the
-amounts of the level left (:class:`~ccnl_engine.seniority.definitions.
+amounts of the level left (:class:`~italian_payroll_engine.seniority.definitions.
 PromotionRepricing`) would else pay those of the higher level from the return on.
 """
 
@@ -13,12 +13,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
+from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["LevelTrail", "before_promotion", "moved", "trail_of", "with_promotion"]
 

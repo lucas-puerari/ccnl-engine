@@ -42,17 +42,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     InpsSicknessBase,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import Weekday, WorkerCategory
-from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+from italian_payroll_engine.inputs import Weekday, WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import MAIN, SMALL, run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ALL_SAINTS = date(2026, 11, 1)
 _MONTH = Decimal("1695.69")

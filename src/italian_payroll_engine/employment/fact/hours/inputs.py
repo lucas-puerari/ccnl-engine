@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import cast
 
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_decimal, require_str
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal, require_str
 
 __all__ = ["ContributableHours", "LevelHours"]
 

@@ -12,13 +12,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.event.facade import BonusEvent
-from ccnl_engine.inputs import CommissionFacts, EmploymentPeriod, WorkerCategory
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.event.facade import BonusEvent
+from italian_payroll_engine.inputs import (
+    CommissionFacts,
+    EmploymentPeriod,
+    WorkerCategory,
+)
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import (
     WorkerCategory,
     parse_worker_category,
 )
-from ccnl_engine.employment.category.rules import resolve_worker_category
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.employment.category.rules import resolve_worker_category
+from italian_payroll_engine.errors import InvalidInputError
 
 _FISE = load_ccnl("servizi-postali-appalto-fise")
 _COMMERCIO = load_ccnl("commercio-confcommercio")

@@ -28,12 +28,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 _ID = "informatica-pmi-unimatica"
 

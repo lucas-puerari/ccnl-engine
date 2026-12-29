@@ -13,18 +13,18 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import EmploymentPeriod, PeriodState, WorkerCategory
-from ccnl_engine.pay_item.models import ExtraMonthEarning
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import EmploymentPeriod, PeriodState, WorkerCategory
+from italian_payroll_engine.pay_item.models import ExtraMonthEarning
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     federmeccanica_c3,
     period,
     year,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.pay_item.models import PayItem
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.pay_item.models import PayItem
 
 _THIRTEENTH = Decimal("2211.43")
 

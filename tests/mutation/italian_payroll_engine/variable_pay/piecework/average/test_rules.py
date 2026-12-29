@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     LeaveHours,
     LeaveTakenEvent,
@@ -20,20 +20,22 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import Apprentice, Permanent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.piecework.average.policies import profit_between
-from ccnl_engine.variable_pay.piecework.average.rules import (
+from italian_payroll_engine.inputs import Apprentice, Permanent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.variable_pay.piecework.average.policies import (
+    profit_between,
+)
+from italian_payroll_engine.variable_pay.piecework.average.rules import (
     check_piecework_average,
     days_away,
     hours_within,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _MON, _TUE, _WED = (date(2026, 3, day) for day in (2, 3, 4))
 _FULL = Decimal(173)

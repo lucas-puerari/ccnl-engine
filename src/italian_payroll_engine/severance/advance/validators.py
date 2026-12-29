@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["tfr_advance_errors"]
 

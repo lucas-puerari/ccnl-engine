@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,16 +22,16 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     WeeklyHours,
     WorkPattern,
 )
-from tests.mutation.ccnl_engine.working_time.overtime.test_supplementary import (
+from tests.mutation.italian_payroll_engine.working_time.overtime.test_supplementary import (  # noqa: E501
     _pay,
     _run,
 )

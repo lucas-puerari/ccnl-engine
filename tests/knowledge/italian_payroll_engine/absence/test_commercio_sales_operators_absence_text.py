@@ -19,8 +19,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import AbsenceEvent
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.events import AbsenceEvent
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 @pytest.mark.census("commercio-confcommercio")

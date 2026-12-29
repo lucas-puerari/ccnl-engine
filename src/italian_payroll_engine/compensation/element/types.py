@@ -6,14 +6,14 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
-from ccnl_engine.compensation.allowance.rate import apprentice_share
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.allowance.rate import apprentice_share
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection
     from datetime import date
 
-    from ccnl_engine.compensation.models import Allowance
+    from italian_payroll_engine.compensation.models import Allowance
 
 _ZERO = Decimal(0)
 
@@ -120,7 +120,8 @@ class MonthlyPayChain:
 
         Base salary and seniority are always proportionable.  Allowances are
         scaled only when
-        :attr:`~ccnl_engine.compensation.models.Allowance.part_time_proportionable` is
+        :attr:`~italian_payroll_engine.compensation.models.\
+Allowance.part_time_proportionable` is
         ``True``; the others retain their full contractual value.
 
         Returns:

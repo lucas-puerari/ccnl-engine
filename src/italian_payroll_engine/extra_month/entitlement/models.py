@@ -3,8 +3,8 @@
 The CCNL ``additional_months`` parameter is an :class:`ExtraMonthEntitlement`:
 equivalent months of pay per year, possibly fractional (13.5).  It is not a
 count of payslips; see
-:class:`~ccnl_engine.calendar.schedule.models.PayrollRunCount`
-and :class:`~ccnl_engine.calendar.schedule.models.WithholdingSchedule`.
+:class:`~italian_payroll_engine.calendar.schedule.models.PayrollRunCount`
+and :class:`~italian_payroll_engine.calendar.schedule.models.WithholdingSchedule`.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.validators import reject, require_decimal
+from italian_payroll_engine.validators import reject, require_decimal
 
 __all__ = [
     "MAX_ADDITIONAL_MONTHS",

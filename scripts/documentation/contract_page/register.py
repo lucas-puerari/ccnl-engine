@@ -12,8 +12,8 @@ import functools
 from pathlib import Path
 from typing import Any
 
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
 from scripts.documentation.contract_page.italian import READINESS
@@ -31,8 +31,8 @@ from scripts.provenance.rules import STATUSES, count_by_file, inventory
 ROOT = Path(__file__).resolve().parents[3]
 #: Where a page links the contract file it is generated from.
 REPOSITORY_FILE_URL = (
-    "https://github.com/lucas-puerari/ccnl-engine/blob/main/"
-    "src/ccnl_engine/knowledge/agreement/{ccnl_id}.json"
+    "https://github.com/lucas-puerari/italian-payroll-engine/blob/main/"
+    "src/italian_payroll_engine/knowledge/agreement/{ccnl_id}.json"
 )
 
 EXTRACTION_BADGE: dict[str, str] = {

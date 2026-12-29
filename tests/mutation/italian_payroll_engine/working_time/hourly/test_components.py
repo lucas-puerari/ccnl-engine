@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.working_time.hourly.components import counts_individual
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.working_time.hourly.components import counts_individual
+from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     IndividualInBase,
 )

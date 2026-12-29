@@ -19,10 +19,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
-from ccnl_engine.events import BilateralFundEvent, PieceworkEvent
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.events import BilateralFundEvent, PieceworkEvent
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 pytestmark = pytest.mark.census("edilizia-ance")
 

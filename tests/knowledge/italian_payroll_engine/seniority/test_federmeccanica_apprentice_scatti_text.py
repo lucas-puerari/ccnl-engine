@@ -17,8 +17,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid, run
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

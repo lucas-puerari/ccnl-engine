@@ -6,55 +6,60 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.board.price.services import withhold_board
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.prior.rules import taken_in_now
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.services import (
+from italian_payroll_engine.compensation.board.price.services import withhold_board
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.prior.rules import taken_in_now
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.services import (
     _build_pay_items,
     _project_ledger,
 )
-from ccnl_engine.pay_item.facade import TaxCreditItem
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.pay_item.facade import TaxCreditItem
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
-from ccnl_engine.personal_withholding.damage.services import post_with_damages
-from ccnl_engine.personal_withholding.fine.services import withhold_fine
-from ccnl_engine.personal_withholding.net.services import withhold_in_turn
-from ccnl_engine.personal_withholding.services import (
+from italian_payroll_engine.personal_withholding.damage.services import (
+    post_with_damages,
+)
+from italian_payroll_engine.personal_withholding.fine.services import withhold_fine
+from italian_payroll_engine.personal_withholding.net.services import withhold_in_turn
+from italian_payroll_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
 )
-from ccnl_engine.personal_withholding.union.services import post_union_dues
-from ccnl_engine.tax_credit.recovery.services import (
+from italian_payroll_engine.personal_withholding.union.services import post_union_dues
+from italian_payroll_engine.tax_credit.recovery.services import (
     CarriedRecoveries,
     post_carried_recoveries,
 )
-from ccnl_engine.tax_credit.somma_esente.services import (
+from italian_payroll_engine.tax_credit.somma_esente.services import (
     SommaEsenteOutcome,
     SommaEsentePosting,
     resolve_somma_esente,
 )
-from ccnl_engine.termination.notice.debt.services import withhold_worker_debt
-from ccnl_engine.withholding.assistance.services import Form730Postings, settle_form730
-from ccnl_engine.withholding.cap.services import cap_withholding, run_net
-from ccnl_engine.withholding.deferral.services import (
+from italian_payroll_engine.termination.notice.debt.services import withhold_worker_debt
+from italian_payroll_engine.withholding.assistance.services import (
+    Form730Postings,
+    settle_form730,
+)
+from italian_payroll_engine.withholding.cap.services import cap_withholding, run_net
+from italian_payroll_engine.withholding.deferral.services import (
     DeferredPostings,
     defer_shortfall,
     post_deferred,
 )
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.withholding.rules import (
     WithholdingTopic,
     withholding_rule,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.irpef.results import TaxComputation
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.withholding.cap.services import CappedWithholding
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.irpef.results import TaxComputation
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.withholding.cap.services import CappedWithholding
 
 
 @dataclass(frozen=True)

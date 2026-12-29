@@ -6,7 +6,7 @@ Facts keyed to a run outside the calendar of the year (an adjustment the
 year does not run, an extra month the CCNL does not grant, a month outside
 the employment) would cut the ratei and pay no item of their own, so the
 plan is rejected before the first run is computed.  Scenario: the Concia D2
-of :mod:`tests.knowledge.ccnl_engine.period.builders`, whose calendar has a
+of :mod:`tests.knowledge.italian_payroll_engine.period.builders`, whose calendar has a
 tredicesima paid in December and no quattordicesima.
 """
 
@@ -19,21 +19,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine, TaxYearPlan
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.period.builders import (
+from italian_payroll_engine import PayrollEngine, TaxYearPlan
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine import CompetenceYearPlan
+    from italian_payroll_engine import CompetenceYearPlan
 
 _ENGINE = PayrollEngine.bundled()
 #: 160 hours of March that suspend the accrual of the ratei.

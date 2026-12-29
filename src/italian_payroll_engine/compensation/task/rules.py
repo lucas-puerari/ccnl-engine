@@ -6,18 +6,21 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.compensation.task.models import TaskAllowance, TaskAllowances
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.task.models import (
+        TaskAllowance,
+        TaskAllowances,
+    )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["defaulted_tasks", "tasks_of", "with_assigned_tasks"]
 
@@ -66,7 +69,7 @@ def with_assigned_tasks(
     Every level with a price of the task pays it at its own price, so a
     month split by a promotion pays each level's.  A stated task the CCNL
     does not pay at the level, or units it does not admit, are refused with
-    :class:`~ccnl_engine.errors.InvalidInputError`.
+    :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         ``ccnl`` unchanged when no task is stated or owed by default; else a

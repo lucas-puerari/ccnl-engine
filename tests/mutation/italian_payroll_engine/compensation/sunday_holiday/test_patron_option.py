@@ -9,23 +9,25 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.coincidence import patron_holiday
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employer.option.models import PATRON_PERMITS
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+    patron_holiday,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employer.option.models import PATRON_PERMITS
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 _SLUG = "logistica-trasporto-confetra-viaggiante"
 _DECLARED = load_ccnl(_SLUG).parameters.employer_options

@@ -15,15 +15,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.comporto.chain import ApprenticeComporto, ChainComporto
-from ccnl_engine.sickness.comporto.models import HospitalComportoRule
-from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.comporto.chain import (
+    ApprenticeComporto,
+    ChainComporto,
+)
+from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _ONE = Decimal(1)
 _THERAPY = SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY

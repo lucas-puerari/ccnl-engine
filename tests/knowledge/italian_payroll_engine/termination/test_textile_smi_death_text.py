@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -25,9 +25,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
@@ -38,10 +38,13 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.termination.builders import apprentice_until, decision
+from tests.knowledge.italian_payroll_engine.termination.builders import (
+    apprentice_until,
+    decision,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("tessile-smi")
 _DEATH = TerminationCause.DEATH

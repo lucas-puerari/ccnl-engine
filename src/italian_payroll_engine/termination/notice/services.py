@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import training_end
-from ccnl_engine.compensation.board.live_in.rules import free_board_value
-from ccnl_engine.compensation.element.indemnity import (
+from italian_payroll_engine.apprenticeship.completion import training_end
+from italian_payroll_engine.compensation.board.live_in.rules import free_board_value
+from italian_payroll_engine.compensation.element.indemnity import (
     extra_months_unpaid,
     hourly_month,
     in_tfr,
@@ -16,36 +16,44 @@ from ccnl_engine.compensation.element.indemnity import (
     lodging_in_kind,
     outside_tfr,
 )
-from ccnl_engine.compensation.intermittent.rules import yearly_payments
-from ccnl_engine.compensation.seasonal.rules import seasonal_business
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.termination.notice.absences import notice_absences, open_absences
-from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
-from ccnl_engine.termination.notice.deferral.rules import deferral_absences
-from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
-from ccnl_engine.termination.notice.period.rules import period_terms
-from ccnl_engine.termination.notice.protection.rules import housed_notice
-from ccnl_engine.termination.notice.regime.rules import regime_unknown
-from ccnl_engine.variable_pay.commission.window.rules import Window
-from ccnl_engine.variable_pay.reflection.services import notice_shift_pay, run_pay_share
-from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.compensation.intermittent.rules import yearly_payments
+from italian_payroll_engine.compensation.seasonal.rules import seasonal_business
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.notice.absences import (
+    notice_absences,
+    open_absences,
+)
+from italian_payroll_engine.termination.notice.apprentice.rules import apprentice_notice
+from italian_payroll_engine.termination.notice.deferral.rules import deferral_absences
+from italian_payroll_engine.termination.notice.fixed_term.rules import closure_covered
+from italian_payroll_engine.termination.notice.period.rules import period_terms
+from italian_payroll_engine.termination.notice.protection.rules import housed_notice
+from italian_payroll_engine.termination.notice.regime.rules import regime_unknown
+from italian_payroll_engine.variable_pay.commission.window.rules import Window
+from italian_payroll_engine.variable_pay.reflection.services import (
+    notice_shift_pay,
+    run_pay_share,
+)
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    shift_average_outside_tfr,
+)
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import DismissalGround
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.seniority.inputs import SeniorityFact
-    from ccnl_engine.termination.notice.models import NoticeRules
+    from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.period.inputs import DismissalGround
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.termination.notice.models import NoticeRules
 
 __all__ = ["NoticeTerms", "notice_terms"]
 

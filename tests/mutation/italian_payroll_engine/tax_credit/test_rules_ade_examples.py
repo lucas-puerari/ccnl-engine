@@ -27,8 +27,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.tax_credit.rules import somma_esente
-from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
+from italian_payroll_engine.tax_credit.rules import somma_esente
+from italian_payroll_engine.tax_credit.somma_esente.loaders import (
+    load_somma_esente_rules,
+)
 
 _D = Decimal
 _RULES = load_somma_esente_rules(2026)

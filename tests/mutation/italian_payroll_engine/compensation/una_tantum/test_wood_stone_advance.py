@@ -5,8 +5,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.una_tantum.rules import _deduct_advance
-from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+from italian_payroll_engine.compensation.una_tantum.rules import _deduct_advance
+from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
 
 
 @pytest.mark.parametrize(

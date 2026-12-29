@@ -22,12 +22,12 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.run.models import PayrollRun
+    from italian_payroll_engine.employment.inputs import Employment
+    from italian_payroll_engine.run.models import PayrollRun
 
 __all__ = [
     "hours_ratio",
@@ -63,7 +63,7 @@ def terms_day(run: PayrollRun, paid_on: date) -> date:
 
     A regular or termination run pays its month at the terms of its last
     day, whose promotion inside the month splits it
-    (:mod:`~ccnl_engine.compensation.change.rules`).  A quattordicesima
+    (:mod:`~italian_payroll_engine.compensation.change.rules`).  A quattordicesima
     pays the retribuzione in atto on the last day of its month even when
     paid earlier: the Commercio one of June takes the pay in force on 30
     June (art. 221), so an advance on 18 June keeps a promotion of 25 June

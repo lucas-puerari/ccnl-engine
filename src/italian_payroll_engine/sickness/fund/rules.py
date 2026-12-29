@@ -19,12 +19,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
 __all__ = ["MEMBER_FACT", "fund_issues", "fund_rules"]
 

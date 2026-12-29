@@ -11,7 +11,7 @@ The worker owes it on a resignation without just cause, and on a dismissal
 for just cause the caller states as disciplinary
 (``EmploymentPeriod.disciplinary_dismissal``): the just cause alone does not
 tell whose fault it is.  It is a debt like the one of the notice
-(:mod:`~ccnl_engine.termination.notice.debt.rules`): the run takes it from
+(:mod:`~italian_payroll_engine.termination.notice.debt.rules`): the run takes it from
 the net pay only when the employer states it withholds it, and no base moves.
 """
 
@@ -20,22 +20,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.period.causes import TerminationCause
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.termination.notice.debt.rules import WITHHELD
-from ccnl_engine.termination.notice.selection import NOTICE, _issue
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.termination.notice.debt.rules import WITHHELD
+from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.fixed_term.models import FixedTermEnd
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["early_end_debt", "fault_notice", "worker_owes"]
 

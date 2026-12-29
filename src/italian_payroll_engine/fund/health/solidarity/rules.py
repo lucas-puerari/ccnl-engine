@@ -10,18 +10,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.pay_item.models import PayItem
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.pay_item.models import PayItem
 
 __all__ = ["SOLIDARITY_DISPUTED", "solidarity_notice"]
 

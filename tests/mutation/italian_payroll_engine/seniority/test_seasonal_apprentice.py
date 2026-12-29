@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,10 +22,10 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 
 @pytest.mark.parametrize(("fixed_term", "amount"), [(False, "12.50"), (True, "0")])

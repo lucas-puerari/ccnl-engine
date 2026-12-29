@@ -13,10 +13,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.pension_fund.decision.services import paid_share
+from italian_payroll_engine.pension_fund.decision.services import paid_share
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _ctx(monthly: str, regular: str) -> RunContext:

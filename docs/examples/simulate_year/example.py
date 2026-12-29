@@ -1,14 +1,14 @@
 """Simulate a year of pay: every payslip, from a CCNL and a level."""
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
 )
-from ccnl_engine.catalog import search_ccnls
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.catalog import search_ccnls
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()  # mode="simulation", the default
 

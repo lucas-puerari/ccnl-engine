@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,13 +21,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 _HIRED = date(2016, 1, 1)
 

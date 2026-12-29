@@ -23,9 +23,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,

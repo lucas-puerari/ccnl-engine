@@ -9,7 +9,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -18,18 +18,18 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pay_item.facade import OvertimeEarning
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.pay_item.facade import OvertimeEarning
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _DAY = date(2026, 3, 10)
 _AGREEMENT = "portieri-fabbricati-confedilizia"

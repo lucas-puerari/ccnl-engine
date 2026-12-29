@@ -17,9 +17,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import MilitaryRecallEvent
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.federmeccanica_cases import (
+from italian_payroll_engine.events import MilitaryRecallEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
     IMPIEGATO,
     OPERAIO,
     paid,

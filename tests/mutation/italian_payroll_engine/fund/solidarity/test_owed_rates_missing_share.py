@@ -4,10 +4,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.fund.solidarity.models import SolidarityFund
-from ccnl_engine.fund.solidarity.services import owed_rates
-from ccnl_engine.inputs import Permanent, WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.fund.solidarity.models import SolidarityFund
+from italian_payroll_engine.fund.solidarity.services import owed_rates
+from italian_payroll_engine.inputs import Permanent, WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 
 @pytest.mark.parametrize(

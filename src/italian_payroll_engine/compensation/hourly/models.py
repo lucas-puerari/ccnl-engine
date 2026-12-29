@@ -16,18 +16,18 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.hardship.models import HardshipAllowances
-from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
-from ccnl_engine.compensation.hourly.absorption.models import ShiftAbsorption
-from ccnl_engine.compensation.hourly.month.models import MonthHours
-from ccnl_engine.compensation.hourly.rate.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
+from italian_payroll_engine.compensation.hourly.absence.models import AbsencePercentage
+from italian_payroll_engine.compensation.hourly.absorption.models import ShiftAbsorption
+from italian_payroll_engine.compensation.hourly.month.models import MonthHours
+from italian_payroll_engine.compensation.hourly.rate.models import (
     HourlyRate,
     PrintedHour,
     SubsectorRise,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "HourlyPay",
@@ -88,7 +88,7 @@ class HourlyPercentage(BaseModel):
         worked_hours_only: Whether it is paid on the hours worked, the overtime
             in and the holidays out (Art. 21 B: "di effettivo lavoro").
         absence: Its rates on the normal hours of the sick and injury
-            days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
+            days (:mod:`~italian_payroll_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
         absorbed: Hours of it the shifts of a shorter week take off, if any.
         provenance: Source of the clause.
@@ -164,7 +164,7 @@ class HourlyPay(BaseModel):
             them (:class:`~.month.models.MonthHours`); ``None`` asks for them.
         every_worker: Whether the pay is by the hour whatever the category:
             the CCNL of an intermittent worker
-            (:mod:`~ccnl_engine.compensation.intermittent.rules`).
+            (:mod:`~italian_payroll_engine.compensation.intermittent.rules`).
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.

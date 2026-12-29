@@ -7,17 +7,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
-from ccnl_engine.absence.insured.models import MaternityHoliday
-from ccnl_engine.absence.insured.paternity.rules import paternity_pay
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay, maternity_pay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.maternity_holiday import holiday_quota
+from italian_payroll_engine.absence.insured.models import MaternityHoliday
+from italian_payroll_engine.absence.insured.paternity.rules import paternity_pay
+from italian_payroll_engine.absence.insured.rules import (
+    InsuredPay,
+    MonthPay,
+    maternity_pay,
+)
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 
 def _pay(ccnl_id: str, year: int = 2026) -> InsuredPay:

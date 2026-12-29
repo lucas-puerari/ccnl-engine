@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import maternity_daily_base
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.absence.insured.rules import maternity_daily_base
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 _BASE = InpsSicknessBase(Decimal(1800), Decimal(0))
 _THIRTEEN = Decimal(13)

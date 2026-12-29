@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.withholding.agent.rules import (
+from italian_payroll_engine.withholding.agent.rules import (
     not_withholding_agent_decision,
 )
 

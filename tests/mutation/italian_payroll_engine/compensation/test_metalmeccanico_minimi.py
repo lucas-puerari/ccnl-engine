@@ -15,7 +15,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 #: Level, minimi from 1 June 2026, 2027 and 2028, as printed.

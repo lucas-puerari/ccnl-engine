@@ -6,23 +6,23 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.agent.validators import (
+from italian_payroll_engine.reconciliation.agent.validators import (
     check_non_agent_untaxed,
 )
-from ccnl_engine.reconciliation.types import RunFacts
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.reconciliation.types import RunFacts
+from italian_payroll_engine.run.types import PeriodId
 
 _INVARIANT = "non_agent_untaxed"
 _NOT_AGENT = RunFacts(withholding_agent=False)

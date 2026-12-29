@@ -13,14 +13,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.pay_item.facade import TravelAllowanceItem
-from ccnl_engine.variable_pay.travel.relocation.rules import relocated
-from ccnl_engine.working_time.travel.relocation.models import RelocationDays
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from italian_payroll_engine.variable_pay.travel.relocation.rules import relocated
+from italian_payroll_engine.working_time.travel.relocation.models import RelocationDays
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 
 _CLAUSE = RelocationDays(levels=("OV1",), alone=10, family=20, per_child=1)
 

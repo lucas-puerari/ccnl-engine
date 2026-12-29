@@ -17,18 +17,18 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.sunday_holiday.services import CAPABILITY
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
 
 _CENT = Decimal("0.01")
 

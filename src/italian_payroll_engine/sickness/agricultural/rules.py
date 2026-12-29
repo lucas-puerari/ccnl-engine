@@ -22,8 +22,8 @@ from typing import TYPE_CHECKING, Protocol
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.agricultural.inputs import AgriculturalDays
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.sickness.agricultural.inputs import AgriculturalDays
+    from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
 
 __all__ = ["AgriculturalLimit", "agricultural_limit"]
 

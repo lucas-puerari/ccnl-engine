@@ -8,8 +8,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["PieceworkGuarantee", "PieceworkRules"]
 
@@ -57,7 +57,7 @@ class PieceworkRules(BaseModel):
             ``None`` when the CCNL has no such rule.
         element: Code of the individual element that states the profit, in a
             CCNL whose hourly percentages count it
-            (:mod:`~ccnl_engine.variable_pay.piecework.element.rules`): a
+            (:mod:`~italian_payroll_engine.variable_pay.piecework.element.rules`): a
             ``PieceworkEvent`` is then refused; ``None`` pays the event.
         provenance: Source of the clause.
     """

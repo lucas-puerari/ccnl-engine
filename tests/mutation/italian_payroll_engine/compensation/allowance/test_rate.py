@@ -15,14 +15,17 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.agreement.validity.rules import (
+from italian_payroll_engine.agreement.validity.rules import (
     SalaryGapKind,
     TimeSeries,
     ValidityPeriod,
 )
-from ccnl_engine.compensation.allowance.rate import apprentice_share, scaled_rate
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.allowance.rate import (
+    apprentice_share,
+    scaled_rate,
+)
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 
 _JANUARY = date(2026, 1, 1)
 _MARCH = date(2026, 3, 1)

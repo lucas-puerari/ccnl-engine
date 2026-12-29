@@ -59,7 +59,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -68,11 +68,13 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
-from ccnl_engine.compensation.service_percentage.validators import INDEMNITY_ON_TABLE
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
+from italian_payroll_engine.compensation.service_percentage.validators import (
+    INDEMNITY_ON_TABLE,
+)
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     LeaveBucket,
     LeaveTakenEvent,
@@ -83,7 +85,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -95,7 +97,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _CCNL = "pubblici-esercizi-fipe-angem"
 _WAITER = "percentualista"

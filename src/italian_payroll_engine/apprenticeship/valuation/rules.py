@@ -11,16 +11,19 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.period import period_index
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["VALUATION_FACT", "valuation_issue"]
 

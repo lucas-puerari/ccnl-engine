@@ -71,7 +71,7 @@
         "section": "Art. 84"
       },
       "discriminant": "operai four weeks; Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.leave_rules.default_annual_days — Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.leave_rules.default_annual_days — Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -86,13 +86,13 @@
         "section": "Art. 23"
       },
       "discriminant": "objective one rates; a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato;",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[2:4].periods — a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato;",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[2:4].periods — a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato;",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -105,7 +105,7 @@
         "section": "Art. 23"
       },
       "discriminant": "professionalizzante duration; Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:4].periods — Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:4].periods — Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -120,13 +120,13 @@
         "section": "Art. 23"
       },
       "discriminant": "standard rates; a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato;",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:2].periods — a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato;",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:2].periods — a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato;",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
-        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -139,7 +139,7 @@
         "section": "Art. 43"
       },
       "discriminant": "factual basis; Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_base_method — Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_base_method — Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -154,7 +154,7 @@
         "section": "Art. 112"
       },
       "discriminant": "first level 2025 special; la retribuzione del 1° livello sarà pari a euro 1502,46 a partire da gennaio 2025.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=1].base_salary.periods — la retribuzione del 1° livello sarà pari a euro 1502,46 a partire da gennaio 2025.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=1].base_salary.periods — la retribuzione del 1° livello sarà pari a euro 1502,46 a partire da gennaio 2025.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -184,7 +184,7 @@
         "section": "Art. 44"
       },
       "discriminant": "hourly divisors 173 169 156; Con riferimento a quanto previsto al punto A) dell’art. 29 la retribuzione oraria si ottiene dividendo la retribuzione mensile per:",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.week_divisors; parameters.hourly_divisor.periods — Con riferimento a quanto previsto al punto A) dell’art. 29 la retribuzione oraria si ottiene dividendo la retribuzione mensile per:",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.week_divisors; parameters.hourly_divisor.periods — Con riferimento a quanto previsto al punto A) dell’art. 29 la retribuzione oraria si ottiene dividendo la retribuzione mensile per:",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -214,7 +214,7 @@
         "section": "Art. 112"
       },
       "discriminant": "levels all tranches; Di conseguenza i nuovi minimi contrattuali assumeranno i seguenti valori mensili alle scadenze sotto indicate:",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[*].base_salary.periods — Di conseguenza i nuovi minimi contrattuali assumeranno i seguenti valori mensili alle scadenze sotto indicate:",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[*].base_salary.periods — Di conseguenza i nuovi minimi contrattuali assumeranno i seguenti valori mensili alle scadenze sotto indicate:",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -229,13 +229,13 @@
         "section": "Art. 78; Art. 44"
       },
       "discriminant": "operai monthly actual hours; La retribuzione normale sarà corrisposta agli operai in misura mensile, fermo restando",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a day of July]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[all July but a day]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a week of February]"
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_calzaturiero[a day of July]",
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_calzaturiero[all July but a day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_month_hours_text.py::test_calzaturiero[a week of February]"
       ],
       "remediation": "Recheck arts. 44 and 78 at the next renewal."
     },
@@ -473,7 +473,7 @@
         "section": "Art. 112"
       },
       "discriminant": "quadri 41 31; L’indennità di funzione pari ad € 41,31 mensili prevista ai lavoratori con qualifica di quadro dal 1° Settembre 1995 viene mantenuta.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=8].fixed_allowances — L’indennità di funzione pari ad € 41,31 mensili prevista ai lavoratori con qualifica di quadro dal 1° Settembre 1995 viene mantenuta.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=8].fixed_allowances — L’indennità di funzione pari ad € 41,31 mensili prevista ai lavoratori con qualifica di quadro dal 1° Settembre 1995 viene mantenuta.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -668,11 +668,11 @@
         "section": "Art. 34"
       },
       "discriminant": "night 35 percent; Lavoro notturno                          35%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate — Lavoro notturno                          35%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate — Lavoro notturno                          35%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -685,11 +685,11 @@
         "section": "Art. 34"
       },
       "discriminant": "shift 30 percent; Lavoro notturno a turno                  30%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT].rate — Lavoro notturno a turno                  30%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT].rate — Lavoro notturno a turno                  30%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -702,12 +702,12 @@
         "section": "Art. 34"
       },
       "discriminant": "six by six 38 percent; Lavoro notturno nel regime 6 x 6         38%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_6X6].rate — Lavoro notturno nel regime 6 x 6         38%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_6X6].rate — Lavoro notturno nel regime 6 x 6         38%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -720,7 +720,7 @@
         "section": "Art. 34"
       },
       "discriminant": "night 45 percent; Lavoro straordinario notturno            45%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate — Lavoro straordinario notturno            45%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate — Lavoro straordinario notturno            45%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -735,12 +735,12 @@
         "section": "Art. 34"
       },
       "discriminant": "ordinary 27 percent; Lavoro straordinario                      27%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate — Lavoro straordinario                      27%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate — Lavoro straordinario                      27%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -757,7 +757,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[calzaturiero-assocalzaturifici]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[calzaturiero-assocalzaturifici]"
       ],
       "remediation": "Recheck 50% and 60%, the rates of the festive overtime. The 38% of the workers of discontinuous work (PDF p. 123) is not modelled."
     },
@@ -845,7 +845,7 @@
         "section": "Art. 22 C"
       },
       "discriminant": "all categories; Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_PT].rate — Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_PT].rate — Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -860,7 +860,7 @@
         "section": "Art. 34 Chiarimento"
       },
       "discriminant": "six by six extra; tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_6X6].rate — tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_6X6].rate — tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -875,12 +875,12 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "contribution basis 13 months; contributo mensile verrà calcolato e trattenuto sul minimo contrattuale afferente i singoli periodi mensili, per 13 mensilità;",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining",
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_on_the_thirteenth_payment"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_calzature_on_the_thirteenth_payment"
       ],
       "remediation": "Recheck Protocollo n. 2 at the next renewal."
     },
@@ -908,11 +908,11 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "ordinary employer 2 worker 1 5; il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
       ],
       "remediation": "Recheck Protocollo n. 2 at the next renewal."
     },
@@ -925,11 +925,11 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "registration ten eur; All’atto dell’adesione di ogni lavoratore al Fondo è prevista una quota di iscrizione di euro",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
       ],
       "remediation": "Recheck Protocollo n. 2 and the scheda dei costi of Previmoda."
     },
@@ -957,11 +957,11 @@
         "section": "Protocollo n. 2"
       },
       "discriminant": "additional 0 24 percent; contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_previmoda_text.py::test_calzature_in_the_month_of_joining"
       ],
       "remediation": "Recheck Protocollo n. 2 at the next renewal. The employer rate of the bundle, 2.24%, holds the 0.24%."
     },
@@ -1034,7 +1034,7 @@
         "section": "Art. 23"
       },
       "discriminant": "apprentice; L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.apprentice_level_amount; parameters.seniority_increments.apprentice_pct_scaled — L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.apprentice_level_amount; parameters.seniority_increments.apprentice_pct_scaled — L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1064,7 +1064,7 @@
         "section": "Art. 46"
       },
       "discriminant": "five increments; Il lavoratore avrà diritto a maturare un massimo di cinque aumenti periodici di anzianità, di cui i primi quattro con cadenza biennale ed il quinto dopo un quadriennio.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.tiers — Il lavoratore avrà diritto a maturare un massimo di cinque aumenti periodici di anzianità, di cui i primi quattro con cadenza biennale ed il quinto dopo un quadriennio.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.tiers — Il lavoratore avrà diritto a maturare un massimo di cinque aumenti periodici di anzianità, di cui i primi quattro con cadenza biennale ed il quinto dopo un quadriennio.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1124,11 +1124,11 @@
         "section": "Art. 30"
       },
       "discriminant": "ordinary 1 05 percent; Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT].rate — Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT].rate — Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
+        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1186,11 +1186,11 @@
         "section": "Art. 58 B"
       },
       "discriminant": "certified disability 455 days; Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio.disabled_comporto_days — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio.disabled_comporto_days — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/pay/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
+        "tests/mutation/italian_payroll_engine/sickness/pay/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1218,22 +1218,22 @@
         "section": "Art. 58 B"
       },
       "discriminant": "comporto 394 days 909 window; Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.comporto_windows; work_rules.sickness_rules_by_category.operaio.comporto_windows — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.comporto_windows; work_rules.sickness_rules_by_category.operaio.comporto_windows — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-operai]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-operai]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-operai]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-operai]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-operai]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-impiegati]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-operai]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[94-False-operai]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_two_illnesses_sum_in_the_window[95-True-operai]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[124-False-operai]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_the_hospital_stays_leave_the_count[125-True-operai]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[394-False-operai]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-impiegati]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_comporto_window_text.py::test_an_illness_before_the_window_does_not_count[395-True-operai]"
       ],
       "remediation": "Art. 58 B (renewal of 17 July 2024, PDF pp. 16-17): 394 days of one illness or several in the 909 days up to the sick day, hospital stays left out, tested over two illnesses, a hospital stay of the earlier one and an illness before the window, for the general rules and the operai. Recheck when the text changes."
     },
@@ -1261,13 +1261,13 @@
         "section": "Art. 107"
       },
       "discriminant": "impiegati six months full then half; l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[july]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[december]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[past-month-six]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[july]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[december]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[past-month-six]"
       ],
       "remediation": "Art. 108 (CCNL 2013, PDF p. 158): 'l'intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa' past the sixth month, tested month by month over an illness of 200 days without INPS indemnity. Recheck when the text changes."
     },
@@ -1295,7 +1295,7 @@
         "section": "Art. 97"
       },
       "discriminant": "intermedi six months full then half; In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1340,15 +1340,15 @@
         "section": "Art. 85"
       },
       "discriminant": "operai short and long; Per malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di fatto netta verrà corrisposto a decorrere dal primo giorno di malattia.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio — Per malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di fatto netta verrà corrisposto a decorrere dal primo giorno di malattia.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio — Per malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di fatto netta verrà corrisposto a decorrere dal primo giorno di malattia.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[three-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[ten-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[long-july]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[long-december]",
-        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[past-month-six]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[three-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[ten-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[long-july]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[long-december]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_calzaturiero_operai_long_sickness_text.py::test_the_operaio_schedule[past-month-six]"
       ],
       "remediation": "Art. 86 (CCNL 2013, PDF p. 143) tested over the whole schedule on gross amounts: 50% days 1-3, 90% days 4-16, 100% from the first day past 16 days, and 50% of the employer from the seventh month when INPS ends, month by month on a synthetic INPS of 50%. Open: the 100% band is 'della retribuzione netta di fatto' (the bundle's net_basis), and no test runs a period that brings the integration to the net pay. Remediation: a run-level case of an operaio with tax facts, checking the integration against the net of a month worked."
     },
@@ -1391,7 +1391,7 @@
         "section": "Art. 42"
       },
       "discriminant": "coincidence one twenty sixth; verrà corrisposto, in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sunday_holidays.divisor; work_rules.sunday_holidays.on_coincident_holiday — verrà corrisposto, in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sunday_holidays.divisor; work_rules.sunday_holidays.on_coincident_holiday — verrà corrisposto, in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1406,7 +1406,7 @@
         "section": "Art. 34"
       },
       "discriminant": "day 50 percent; Lavoro festivo diurno                    50%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate — Lavoro festivo diurno                    50%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate — Lavoro festivo diurno                    50%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1421,7 +1421,7 @@
         "section": "Art. 34"
       },
       "discriminant": "night 60 percent; Lavoro festivo notturno                  60%",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_HOLIDAY_4].rate — Lavoro festivo notturno                  60%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_HOLIDAY_4].rate — Lavoro festivo notturno                  60%",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1436,7 +1436,7 @@
         "section": "Art. 41"
       },
       "discriminant": "sunday rest; oltre alla paga normale la maggiorazione prevista per il lavoro festivo e di concedere ai lavoratore un’altra giornata di riposo nel corso della settimana.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_SUNDAY_2].rate — oltre alla paga normale la maggiorazione prevista per il lavoro festivo e di concedere ai lavoratore un’altra giornata di riposo nel corso della settimana.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_SUNDAY_2].rate — oltre alla paga normale la maggiorazione prevista per il lavoro festivo e di concedere ai lavoratore un’altra giornata di riposo nel corso della settimana.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1631,7 +1631,7 @@
         "section": "Art. 103"
       },
       "discriminant": "impiegati; L’azienda corrisponderà all’impiegato per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile percepita dall’impiegato stesso.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà all’impiegato per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile percepita dall’impiegato stesso.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà all’impiegato per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile percepita dall’impiegato stesso.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1646,7 +1646,7 @@
         "section": "Art. 93"
       },
       "discriminant": "intermedi; L’azienda corrisponderà al lavoratore, per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile normale di fatto percepita dal lavoratore stesso.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà al lavoratore, per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile normale di fatto percepita dal lavoratore stesso.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà al lavoratore, per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile normale di fatto percepita dal lavoratore stesso.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -1661,7 +1661,7 @@
         "section": "Art. 83"
       },
       "discriminant": "operai; La liquidazione della tredicesima mensilità sarà effettuata nella misura annua di una mensilità della retribuzione di fatto.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — La liquidazione della tredicesima mensilità sarà effettuata nella misura annua di una mensilità della retribuzione di fatto.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — La liquidazione della tredicesima mensilità sarà effettuata nella misura annua di una mensilità della retribuzione di fatto.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -2096,7 +2096,7 @@
         "section": "Art. 29 A"
       },
       "discriminant": "normal 39 or 40; La durata dell’orario normale contrattuale è di 39 ore settimanali.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_divisor_weekly_hours; work_rules.time_supplements.week_divisors — La durata dell’orario normale contrattuale è di 39 ore settimanali.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_divisor_weekly_hours; work_rules.time_supplements.week_divisors — La durata dell’orario normale contrattuale è di 39 ore settimanali.",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
@@ -2111,11 +2111,11 @@
         "section": "Art. 55"
       },
       "discriminant": "inail net 100 percent; Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.",
-      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_calzaturiero"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_net_pay_text.py::test_calzaturiero"
       ],
       "remediation": "Recheck art. 55 at the next renewal"
     }

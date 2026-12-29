@@ -13,14 +13,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import (
+from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     NaspiCase,
     TerminationCause,
 )
-from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.termination.naspi.rules import (
+from italian_payroll_engine.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.termination.naspi.rules import (
     contribution_terms,
     dismissal_contribution,
     is_due,

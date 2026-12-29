@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
-from ccnl_engine.variable_pay.commission.guarantee import with_commission_guarantee
-from ccnl_engine.variable_pay.commission.rules import paid_absence_commission
-from ccnl_engine.variable_pay.commission.window.rules import (
+from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.variable_pay.commission.guarantee import (
+    with_commission_guarantee,
+)
+from italian_payroll_engine.variable_pay.commission.rules import paid_absence_commission
+from italian_payroll_engine.variable_pay.commission.window.rules import (
     check_commission,
     month_commissions,
 )
@@ -15,8 +17,8 @@ from ccnl_engine.variable_pay.commission.window.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["with_commission_pay"]
 

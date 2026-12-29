@@ -16,8 +16,8 @@ import calendar
 from dataclasses import dataclass
 from datetime import date
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_int
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_date, require_int
 
 __all__ = ["BoardLodgingEvent"]
 

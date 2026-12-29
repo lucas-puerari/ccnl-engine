@@ -1,11 +1,11 @@
-"""ccnl_engine.knowledge — versioned dataset bundle (data only).
+"""italian_payroll_engine.knowledge — versioned dataset bundle (data only).
 
 Passive JSON resources consumed by the capability loaders (contract, tax,
 payroll), ordered as ``domain/dataset/year/scope.json`` and indexed by
 ``manifest.json``: every resource is listed there once, with its identity,
 model, validity, ruleset and wheel name.  The JSON carries no Python logic,
 so it can be upgraded or redistributed independently of the engine.  The
-only code is :mod:`ccnl_engine.bundle.loaders`, which reads the resources
+only code is :mod:`italian_payroll_engine.bundle.loaders`, which reads the resources
 through the manifest.
 
 Datasets:
@@ -19,7 +19,7 @@ Datasets:
   ``pay_item/italy.json``.
 
 The version of the bundled data is :data:`SERIES` followed by a digest of
-the manifest (:func:`ccnl_engine.bundle.loaders.bundle_version`): two
+the manifest (:func:`italian_payroll_engine.bundle.loaders.bundle_version`): two
 bundles that differ in any resource never share a version.
 """
 

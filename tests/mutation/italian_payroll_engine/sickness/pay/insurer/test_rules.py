@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.pay.insurer.rules import inps_share, ratei_of
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.pay.insurer.rules import inps_share, ratei_of
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _SEGMENT = SickDaySegment(
     date(2026, 6, 4),

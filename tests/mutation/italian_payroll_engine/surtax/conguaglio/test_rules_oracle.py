@@ -3,7 +3,7 @@
 Commercio L4, resident in Sassari (Sardegna), employed since 2020 and
 computed by the engine from January 2026, with no surtax imported from the
 previous provider.  The expected amounts come from the independent oracle
-:mod:`tests.knowledge.ccnl_engine.surtax.oracles` on the annual
+:mod:`tests.knowledge.italian_payroll_engine.surtax.oracles` on the annual
 taxable
 income each conguaglio reports; the IRPEF oracle confirms that net IRPEF
 is due.
@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -33,8 +33,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     InailCoverage,
     NoPensionFund,
@@ -42,21 +42,21 @@ from ccnl_engine.inputs import (
     Permanent,
     SurtaxComponent,
 )
-from ccnl_engine.results import CalculationStatus
-from tests.integration.ccnl_engine.surtax.open_list import OpenListRepository
-from tests.integration.ccnl_engine.year.builders import (
+from italian_payroll_engine.results import CalculationStatus
+from tests.integration.italian_payroll_engine.surtax.open_list import OpenListRepository
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.oracles import net_irpef
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.oracles import net_irpef
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.surtax.oracles import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.surtax.oracles import (
     ADVANCE_MONTHS,
     BALANCE_MONTHS,
     installments,
@@ -66,7 +66,7 @@ from tests.knowledge.ccnl_engine.surtax.oracles import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, PeriodResult
+    from italian_payroll_engine import CompetenceYearResult, PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 

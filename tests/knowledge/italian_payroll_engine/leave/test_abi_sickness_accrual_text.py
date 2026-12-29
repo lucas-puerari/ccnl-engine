@@ -9,10 +9,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import LeaveBucket, SicknessEpisode
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import LeaveBucket, SicknessEpisode
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 

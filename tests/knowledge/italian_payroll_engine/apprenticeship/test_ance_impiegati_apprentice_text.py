@@ -26,7 +26,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -36,9 +36,12 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
-from ccnl_engine.events import SicknessEpisode, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
+from italian_payroll_engine.events import SicknessEpisode, WorkEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     NoPensionFund,
@@ -47,7 +50,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 pytestmark = pytest.mark.census("edilizia-ance-impiegati")
 

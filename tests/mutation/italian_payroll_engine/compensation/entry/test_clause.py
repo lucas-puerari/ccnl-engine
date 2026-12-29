@@ -7,13 +7,13 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.compensation.entry.rules import entry_level
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.apprenticeship.models import UnderClassificationPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.compensation.entry.rules import entry_level
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 
 _PERIODS = (UnderClassificationPeriod(months_from=0, months_until=12, levels_below=1),)
 _CRAFT = EntryPay(periods=_PERIODS, clause="craft")

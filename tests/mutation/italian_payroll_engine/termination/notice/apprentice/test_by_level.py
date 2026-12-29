@@ -15,18 +15,22 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.models import NoticeRules
-from ccnl_engine.termination.notice.types import NoticeStart
-from tests.mutation.ccnl_engine.termination.notice.apprentice.builders import terms_of
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.apprentice.rules import (
+    apprentice_end_period,
+)
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.models import NoticeRules
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from tests.mutation.italian_payroll_engine.termination.notice.apprentice.builders import (  # noqa: E501
+    terms_of,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _END = date(2026, 3, 20)

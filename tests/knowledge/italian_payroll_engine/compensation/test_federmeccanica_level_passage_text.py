@@ -23,12 +23,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.employment.fact.passage.rules import LEVEL_PASSAGE_REACHED
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, OPERAIO, run
+from italian_payroll_engine.employment.fact.passage.rules import LEVEL_PASSAGE_REACHED
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
+    IMPIEGATO,
+    OPERAIO,
+    run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.inputs import WorkerCategory
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.inputs import WorkerCategory
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 

@@ -9,16 +9,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.integration.entitlement.models import (
+    SicknessEntitlement,
+)
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.issue.condition import condition_issues
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _START, _END = date(2026, 3, 2), date(2026, 3, 13)
 _EPISODE = SicknessEpisode("e", _START, _END)

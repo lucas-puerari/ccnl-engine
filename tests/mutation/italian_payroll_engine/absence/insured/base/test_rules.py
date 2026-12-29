@@ -7,16 +7,16 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.absence.insured.base.rules import (
+from italian_payroll_engine.absence.insured.base.rules import (
     LeaveBase,
     leave_base,
     payments_before,
 )
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 
 def _terms(series: TimeSeries | None) -> InsuredTerms:

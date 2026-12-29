@@ -11,7 +11,7 @@
         "section": "Art. 26"
       },
       "discriminant": "entitlement",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 28"
       },
       "discriminant": "paid_basis",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -41,12 +41,12 @@
         "section": "Art. 29"
       },
       "discriminant": "termination_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.ferie_accrual.month_credit",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[farmacie-private-h121]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[farmacie-private-h121]"
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[farmacie-private-h121]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
@@ -59,7 +59,7 @@
         "section": "Art. 57"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -74,7 +74,7 @@
         "section": "Art. 58, Tabella A"
       },
       "discriminant": "urban_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -179,7 +179,7 @@
         "section": "Art. 54"
       },
       "discriminant": "contingency_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -194,13 +194,13 @@
         "section": "Tabella C"
       },
       "discriminant": "q3_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired0-isq-100.00]",
-        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired1-isq_12-130.00]",
-        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_career_months_decide_the_tier"
+        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired0-isq-100.00]",
+        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired1-isq_12-130.00]",
+        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_career_months_decide_the_tier"
       ],
       "remediation": "Recheck Q3 career-tenure tier and 14-month frequency."
     },
@@ -213,7 +213,7 @@
         "section": "Art. 3, Tabella C"
       },
       "discriminant": "quadri_isq",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -258,7 +258,7 @@
         "section": "Art. 63"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -348,12 +348,12 @@
         "section": "Art. 19"
       },
       "discriminant": "closed",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_2,U_NIGHT_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_2,U_NIGHT_3]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
-        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
       ],
       "remediation": "working_time/supplement; test both first-eight and beyond-eight bases (existing collected test only checks closed first eight and beyond eight with the same hourly base)."
     },
@@ -366,7 +366,7 @@
         "section": "Art. 19"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_4]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_4]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -396,11 +396,11 @@
         "section": "Art. 19"
       },
       "discriminant": "open",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0,U_NIGHT_1]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0,U_NIGHT_1]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
       ],
       "remediation": "working_time/supplement; test first eight and beyond eight hours with separate normal/factual hourly bases."
     },
@@ -413,11 +413,11 @@
         "section": "Art. 18"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -430,12 +430,12 @@
         "section": "Art. 18"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-night]",
-        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -448,12 +448,12 @@
         "section": "Art. 18"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -511,7 +511,7 @@
         "section": "Art. 24"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "paid_permits",
       "state": "unverified",
       "scenarios": [],
@@ -526,11 +526,11 @@
         "section": "Art. 24"
       },
       "discriminant": "parental_leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_parental_leave_matures_no_permit_where_the_text_names_it[farmacie-private-h121]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_parental_leave_matures_no_permit_where_the_text_names_it[farmacie-private-h121]"
       ],
       "remediation": "The other reading, art. 34 c. 5 D.Lgs. 151/2001 without the agreement, is in the note of the rule with its amounts. Recheck the linked tests against the clause (PDF p. 16) when the text changes."
     },
@@ -543,7 +543,7 @@
         "section": "Art. 24"
       },
       "discriminant": "rol_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "paid_permits",
       "state": "unverified",
       "scenarios": [],
@@ -558,7 +558,7 @@
         "section": "Art. 24"
       },
       "discriminant": "rol_new_hire_small_pharmacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "paid_permits",
       "state": "unverified",
       "scenarios": [],
@@ -573,11 +573,11 @@
         "section": "Art. 24"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits",
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[farmacie-private-h121]"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_month_without_pay_matures_no_permit[farmacie-private-h121]"
       ],
       "remediation": "The days without any pay are not served. Recheck the linked tests against the clause (PDF p. 16) when the text changes."
     },
@@ -605,7 +605,7 @@
         "section": "Art. 14"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -635,7 +635,7 @@
         "section": "Arts. 54-55"
       },
       "discriminant": "normal_actual",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "pay_basis",
       "state": "unverified",
       "scenarios": [],
@@ -650,11 +650,11 @@
         "section": "Allegato II, punto N"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_an_apprentice_has_the_same_conditions"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_farmacie_private_fonte_text.py::test_an_apprentice_has_the_same_conditions"
       ],
       "remediation": "Recheck Allegato II, lettera N at the next renewal."
     },
@@ -667,12 +667,12 @@
         "section": "Art. 81"
       },
       "discriminant": "fonte",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_the_private_pharmacies_from_the_seventh_month",
-        "tests/knowledge/ccnl_engine/pension_fund/test_farmacie_private_fonte_text.py::test_a_worker_long_in_service_owes_from_the_joining"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_farmacie_private_fonte_text.py::test_the_private_pharmacies_from_the_seventh_month",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_farmacie_private_fonte_text.py::test_a_worker_long_in_service_owes_from_the_joining"
       ],
       "remediation": "Recheck art. 81 at the next renewal."
     },
@@ -700,7 +700,7 @@
         "section": "Art. 53"
       },
       "discriminant": "biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -730,7 +730,7 @@
         "section": "Tabella D"
       },
       "discriminant": "increments_per_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -745,12 +745,12 @@
         "section": "Art. 51"
       },
       "discriminant": "month_fraction",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.ferie_accrual.month_credit",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[farmacie-private-h121]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[farmacie-private-h121]"
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[farmacie-private-h121]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
@@ -793,7 +793,7 @@
         "section": "Arts. 43-44"
       },
       "discriminant": "employer_integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -853,7 +853,7 @@
         "section": "Art. 23"
       },
       "discriminant": "holiday_calendar",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -868,7 +868,7 @@
         "section": "Art. 23"
       },
       "discriminant": "holiday_on_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.fourth_november_on_sunday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.fourth_november_on_sunday",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -883,7 +883,7 @@
         "section": "Art. 22"
       },
       "discriminant": "sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_5,U_REST_DAY_6]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_5,U_REST_DAY_6]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -962,7 +962,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/mutation/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
       ],
       "remediation": "Art. 69; recheck at the next renewal."
     },
@@ -975,20 +975,20 @@
         "section": "Art. 73"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
-        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
       ],
       "remediation": "Extend tests to Q1,Q3,3,5; sampled bands and 1st/16th start are exercised."
     },
@@ -1035,7 +1035,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/mutation/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
       ],
       "remediation": "Art. 75; recheck at the next renewal."
     },
@@ -1108,7 +1108,7 @@
         "section": "Art. 79"
       },
       "discriminant": "base_exclusions",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -1198,7 +1198,7 @@
         "section": "Art. 62"
       },
       "discriminant": "standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1213,11 +1213,11 @@
         "section": "Artt. 62-63"
       },
       "discriminant": "unpaid_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[farmacie-private-h121]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[farmacie-private-h121]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 25) when the text changes."
     },
@@ -1320,7 +1320,7 @@
         "section": "Art. 11"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1335,7 +1335,7 @@
         "section": "Allegato II, punto C"
       },
       "discriminant": "apprentice_progression",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1350,7 +1350,7 @@
         "section": "Art. 3"
       },
       "discriminant": "impiegati_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1365,7 +1365,7 @@
         "section": "Art. 3"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#levels",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1380,7 +1380,7 @@
         "section": "Art. 16"
       },
       "discriminant": "weekly_averaging",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "working_time",
       "state": "unverified",
       "scenarios": [],
@@ -1395,7 +1395,7 @@
         "section": "Art. 44"
       },
       "discriminant": "inail_integration",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],

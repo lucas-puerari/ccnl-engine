@@ -36,10 +36,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import SicknessEpisode
-from ccnl_engine.inputs import FixedTerm
-from tests.knowledge.ccnl_engine.federmeccanica_cases import IMPIEGATO, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.inputs import FixedTerm
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO, run
 
 _ID = "informatica-pmi-unimatica"
 _FULL = (39, 39)

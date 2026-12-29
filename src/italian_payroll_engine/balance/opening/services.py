@@ -1,7 +1,7 @@
 """The state that opens a run after balances imported from another provider.
 
-:meth:`~ccnl_engine.api.PayrollEngine.import_opening_balances` checks
-the :class:`~ccnl_engine.balance.opening.provider.services.OpeningBalances`
+:meth:`~italian_payroll_engine.api.PayrollEngine.import_opening_balances` checks
+the :class:`~italian_payroll_engine.balance.opening.provider.services.OpeningBalances`
 and maps them here onto the competence and tax cash state.
 """
 
@@ -10,27 +10,27 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.account.models import (
+from italian_payroll_engine.balance.cash.account.models import (
     EarningsYtd,
     FringeYtd,
     RegimeCapAccount,
     TaxYtd,
     WithholdingShortfall,
 )
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.extra_month.balance.models import windows_known_from
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.tax_credit.account.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.extra_month.balance.models import windows_known_from
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.tax_credit.account.models import (
     SommaEsenteAccount,
     TrattamentoAccount,
     UlterioreDetrazioneAccount,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.opening.provider.services import OpeningBalances
+    from italian_payroll_engine.balance.opening.provider.services import OpeningBalances
 
 __all__ = ["opening_state"]
 

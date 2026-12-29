@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityEntry,
     CapabilityHandler,

@@ -17,14 +17,14 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.welfare.rules import welfare_issue
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, WeeklyHours
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.welfare.rules import welfare_issue
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WeeklyHours
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _notice(

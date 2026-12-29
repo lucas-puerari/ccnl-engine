@@ -26,7 +26,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,9 +34,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     IndividualElement,
@@ -45,14 +45,14 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, HIRED, anaste_run
-from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL, HIRED, anaste_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 

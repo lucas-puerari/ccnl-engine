@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -17,8 +17,8 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     EmploymentSector,
@@ -34,12 +34,12 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.balance.models import LeaveAccount
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import SicknessEpisode, WorkEvent
-    from ccnl_engine.inputs import IndividualElement
-    from ccnl_engine.leave.balance.models import LeaveBalance
+    from italian_payroll_engine.events import SicknessEpisode, WorkEvent
+    from italian_payroll_engine.inputs import IndividualElement
+    from italian_payroll_engine.leave.balance.models import LeaveBalance
 
 #: The categories whose statutory pay in sickness differs.
 OPERAIO = WorkerCategory.OPERAIO

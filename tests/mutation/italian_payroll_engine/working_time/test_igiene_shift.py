@@ -17,13 +17,13 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.facade import ShiftWorkEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.inputs import ShiftKind
-from ccnl_engine.working_time.supplement.models import SupplementBand
-from ccnl_engine.working_time.supplement.turn import shift_pay
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.facade import ShiftWorkEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.inputs import ShiftKind
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
+from italian_payroll_engine.working_time.supplement.turn import shift_pay
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
 

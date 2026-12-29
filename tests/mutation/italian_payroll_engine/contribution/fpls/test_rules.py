@@ -10,10 +10,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.fpls.models import FplsRules
-from ccnl_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.fpls.models import FplsRules
+from italian_payroll_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 
 def _rules() -> FplsRules:

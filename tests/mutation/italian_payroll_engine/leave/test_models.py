@@ -13,15 +13,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.models import (
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
+from italian_payroll_engine.leave.models import (
     LeaveEntitlementTier,
     LeaveRules,
 )
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.permit.ramp import NewHireRamp, RampStep
+from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
 
 _RULES = LeaveRules(
     default_annual_days=Decimal(28),

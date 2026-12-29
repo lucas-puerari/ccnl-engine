@@ -26,9 +26,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import Apprentice, TerminationCause
-from tests.knowledge.ccnl_engine.federmeccanica_cases import (
+from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import Apprentice, TerminationCause
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
     IMPIEGATO,
     OPERAIO,
     paid,
@@ -36,7 +40,7 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.inputs import WorkerCategory
+    from italian_payroll_engine.inputs import WorkerCategory
 
 _RECEIVED = NoticeIndemnityEvent(date(2026, 8, 31))
 _ENDED = date(2026, 9, 30)

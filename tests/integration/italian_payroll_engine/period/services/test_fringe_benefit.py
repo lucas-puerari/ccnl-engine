@@ -24,7 +24,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,31 +34,31 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.cash.account.models import FringeYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.account.models import FringeYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.events import FringeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import FringeEvent
+from italian_payroll_engine.inputs import (
     DependentRelationship,
     FamilyComposition,
     PeriodState,
     Permanent,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FringeBenefitItem
-from ccnl_engine.period.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import FringeBenefitItem
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.integration.ccnl_engine.family.builders import (
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     account_total,
     period_request,
 )

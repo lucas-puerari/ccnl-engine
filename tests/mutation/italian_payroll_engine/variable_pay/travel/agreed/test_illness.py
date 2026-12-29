@@ -11,12 +11,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.knowledge.ccnl_engine.variable_pay import (
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_agreed_diaria_illness_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
+    from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.option.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.option.models import (
     KNOWN_OPTIONS,
     PATRON_HOLIDAY,
     PATRON_PERMITS,

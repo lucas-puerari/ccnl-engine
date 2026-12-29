@@ -24,7 +24,7 @@ except that the last run of the employment withholds every residual at
 once ("in caso di cessazione del rapporto l'importo è trattenuto in unica
 soluzione", art. 50 c. 4; "l'addizionale residua dovuta è prelevata in
 unica soluzione", art. 1 c. 5).  The installment arithmetic is the one of
-:class:`~ccnl_engine.tax_credit.recovery.models.RecoveryPlan`.
+:class:`~italian_payroll_engine.tax_credit.recovery.models.RecoveryPlan`.
 """
 
 from __future__ import annotations
@@ -35,17 +35,17 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import TYPE_CHECKING, final
 
-from ccnl_engine.ledger.remittance.models import (
+from italian_payroll_engine.ledger.remittance.models import (
     MUNICIPAL_SURTAX_ADVANCE,
     MUNICIPAL_SURTAX_BALANCE,
     REGIONAL_SURTAX,
 )
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     PostedInstallment,
     RecoveryPlan,
 )
-from ccnl_engine.validators import (
+from italian_payroll_engine.validators import (
     parse_enum,
     reject,
     require_instance,
@@ -180,7 +180,7 @@ class SurtaxObligation:
         A ``tax_year`` before 2020, an empty ``jurisdiction``, a
         ``plan.kind`` other than the component value or a plan with more
         installments than the window raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
         """
         owner, feature = "SurtaxObligation", "surtax_recovery"
         component = parse_enum(

@@ -24,8 +24,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import (
     BonusEvent,
     DisabilityPermitEvent,
     HardshipWorkEvent,
@@ -35,11 +35,13 @@ from ccnl_engine.events import (
     WeatherStopDay,
     WeatherStopEvent,
 )
-from ccnl_engine.inputs import LevelHours
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from italian_payroll_engine.inputs import LevelHours
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

@@ -13,17 +13,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from decimal import Decimal
 
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.compensation.models import CCNLParameters
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.compensation.models import CCNLParameters
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = [
     "proportional_changes",

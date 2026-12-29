@@ -8,28 +8,40 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.leave.types import MonthCredit
-from ccnl_engine.personal_withholding.fine.models import FineCap
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.variable_pay.commission.models import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.compensation.accrual_rule.models import (
+    ExtraMonthAccrualRule,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.types import MonthCredit
+from italian_payroll_engine.personal_withholding.fine.models import FineCap
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionPay,
 )
-from ccnl_engine.variable_pay.crew.models import CrewCover
-from ccnl_engine.working_time.standby.models import StandbyRules
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from ccnl_engine.working_time.subsector.rules import subsectors_of, with_subsector
+from italian_payroll_engine.variable_pay.crew.models import CrewCover
+from italian_payroll_engine.working_time.standby.models import StandbyRules
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.working_time.subsector.rules import (
+    subsectors_of,
+    with_subsector,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 _LOGISTICA = load_ccnl("logistica-trasporto-confetra")

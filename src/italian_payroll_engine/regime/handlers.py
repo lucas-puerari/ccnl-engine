@@ -6,28 +6,28 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     BonusEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     ShiftWorkEvent,
 )
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.ledger.remittance.models import REGIME_CODES
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.regime.eligibility.rules import (
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.ledger.remittance.models import REGIME_CODES
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.regime.eligibility.rules import (
     RegimeFacts,
     assess_regime,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.regime.models import (
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.regime.models import (
         PreferentialTaxRegime,
     )
 

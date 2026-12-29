@@ -19,9 +19,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.equalisation.models import EqualisationElement
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
 
 _C = load_ccnl("turismo-federalberghi")
 

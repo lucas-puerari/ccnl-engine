@@ -8,21 +8,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent, BonusEvent, WorkEvent
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import AbsenceEvent, BonusEvent, WorkEvent
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.knowledge.ccnl_engine.balance.builders import (
+from tests.knowledge.italian_payroll_engine.balance.builders import (
     fresh_tax_year,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, year_plan
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

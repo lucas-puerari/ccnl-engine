@@ -5,20 +5,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import payments_before, run_daily_base
-from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
-from ccnl_engine.absence.insured.permit.inputs import FEATURE
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.base.rules import (
+    payments_before,
+    run_daily_base,
+)
+from italian_payroll_engine.absence.insured.maternity_base import maternity_daily_base
+from italian_payroll_engine.absence.insured.permit.inputs import FEATURE
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
-    from ccnl_engine.absence.insured.permit.models import MarriageLeaveRates
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.insured.permit.inputs import (
+        DisabilityPermitEvent,
+    )
+    from italian_payroll_engine.absence.insured.permit.models import MarriageLeaveRates
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "PERMIT_BASE_UNKNOWN",

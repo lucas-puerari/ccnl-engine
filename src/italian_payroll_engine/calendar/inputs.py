@@ -13,10 +13,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.validators import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.validators import (
     parse_enum,
     require_instance,
     require_str,

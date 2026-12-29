@@ -4,19 +4,19 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.extra_month.liquidation.services import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.extra_month.liquidation.services import (
     run_settlements,
     settlement_issues,
 )
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 _CCNL = load_ccnl("commercio-confcommercio")
 

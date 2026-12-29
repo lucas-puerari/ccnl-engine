@@ -8,19 +8,19 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.issue.continuous.rules import continuous_issues
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.issue.continuous.rules import continuous_issues
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.pay.handlers import EpisodePay
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _START = date(2025, 10, 1)
 _END = date(2026, 7, 31)

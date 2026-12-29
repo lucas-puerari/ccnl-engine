@@ -65,7 +65,7 @@ La decisione fornita non traccia la capacità: lo fa l'evento, se ha prodotto un
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -74,8 +74,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 result = engine.calculate_period(
@@ -114,14 +114,14 @@ Qui `1.25` (`caller_supplement` `0.25`) corrisponde alla fascia feriale metalmec
 - `CASH_EARNINGS`, `NON_CASH_BENEFITS`, `EMPLOYEE_DEDUCTIONS` seguono il tipo di voce: paga base, indennità e ratei di mensilità aggiuntive a `base_salary`; straordinario a `overtime`; trattenuta per assenza a `absence` o `sickness`.
 - Gli altri movimenti seguono il conto: `EMPLOYEE_CONTRIBUTIONS` a `inps_employee`; `ORDINARY_TAX` a `irpef`, `withholding_shortfall` o `shortfall_deferral`; `SURTAX` alle addizionali regionale e comunale o a `withholding_shortfall` per addizionali rinviate da un'esecuzione precedente; `TFR_ACCRUAL`, `TFR_TREASURY_FUND`, `PENSION_FUND_TFR` a `tfr`.
 
-Anche una voce o un conto senza capacità associata viola il controllo. Per una nuova registrazione indica la capacità che la decide in `ccnl_engine.reconciliation.attribution.validators`.
+Anche una voce o un conto senza capacità associata viola il controllo. Per una nuova registrazione indica la capacità che la decide in `italian_payroll_engine.reconciliation.attribution.validators`.
 
 ## Versioni {#versioning}
 
 Ogni calcolo conserva le versioni esatte dei ruleset. Con il `result` dell'esempio precedente:
 
 ```python
-from ccnl_engine import engine_version
+from italian_payroll_engine import engine_version
 
 print(result.bundle_version)  # knowledge-base version of the calculation
 print(engine_version)  # engine package version
@@ -129,4 +129,4 @@ for decision in result.decisions:
     print(decision.capability, decision.rule, decision.rule_version)
 ```
 
-Ogni decisione indica `rule` e `rule_version`, per esempio `tax/variable-pay-rules/2026` alla versione `2026.1`. Per riprodurre il risultato fissa la stessa versione di `ccnl-engine`: contiene anche il bundle.
+Ogni decisione indica `rule` e `rule_version`, per esempio `tax/variable-pay-rules/2026` alla versione `2026.1`. Per riprodurre il risultato fissa la stessa versione di `italian-payroll-engine`: contiene anche il bundle.

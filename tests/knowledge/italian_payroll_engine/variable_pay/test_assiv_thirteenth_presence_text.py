@@ -14,17 +14,20 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.employment.fact.shift.rules import presence_average_issue
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.run.models import PayrollRun, RunKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.employment.fact.shift.rules import presence_average_issue
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 

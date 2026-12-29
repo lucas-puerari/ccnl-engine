@@ -5,7 +5,7 @@ of June 2026 with no event, for a worker resident in Milan with no
 dependant, no role, not enrolled in a pension fund, hired on 1 January 2026
 with no month lost of the period an una tantum covers, and who waived the
 renewal regime of L. 199/2025 art. 1 c. 7 in writing
-(:mod:`tests.integration.ccnl_engine.irpef.declaration.builders`).  A run the
+(:mod:`tests.integration.italian_payroll_engine.irpef.declaration.builders`).  A run the
 engine rejects before
 producing a result is left out: it exposes no amount to pay.
 """
@@ -17,32 +17,32 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
-    CcnlEngineError,
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
+    PayrollEngineError,
     PayrollRun,
     PeriodFacts,
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FamilyComposition,
     NoPensionFund,
     Permanent,
 )
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.results import BlockerCode
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from italian_payroll_engine.results import BlockerCode
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _WEAK = frozenset({"assumed", "missing"})
 _MINIMUM_UNDETERMINED = "inps_minimum_base_undetermined"
@@ -86,7 +86,7 @@ def _june(engine: PayrollEngine, slug: str, level: str) -> PeriodResult | None:
                 prior_year=RENEWAL_WAIVED,
             )
         )
-    except (CcnlEngineError, ValueError):
+    except (PayrollEngineError, ValueError):
         return None
 
 
@@ -241,7 +241,7 @@ def test_no_bundled_result_is_payable_today(
 
     The request states neither the INAIL rate nor the first employment with
     a pension scheme; which pilot CCNLs a fully stated request can pay is pinned by
-    ``tests/integration/ccnl_engine/api/test_gate_a_pilots.py``.
+    ``tests/integration/italian_payroll_engine/api/test_gate_a_pilots.py``.
     """
     assert not any(result.is_payable for result in results.values())
     assert all(

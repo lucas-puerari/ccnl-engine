@@ -15,14 +15,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.proration.hourly_rules import selected_hourly_rate
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.proration.hourly_rules import (
+    selected_hourly_rate,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.proration.results import RunProration
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.proration.results import RunProration
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "all_inclusive",

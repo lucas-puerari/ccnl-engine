@@ -4,10 +4,17 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import EmploymentPeriod, PeriodState, TerminationCause
-from ccnl_engine.severance.provision.models import TfrAdvancePaid, TfrQuotaYtd
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    PeriodState,
+    TerminationCause,
+)
+from italian_payroll_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrQuotaYtd,
+)
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 
 def test_death_with_advances_above_tfr_is_not_computed() -> None:

@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.irpef.computation.services import compute_tax
-from ccnl_engine.irpef.models import SterilizzazioneDetrazioniRules
-from ccnl_engine.tax_credit.models import (
+from italian_payroll_engine.irpef.computation.services import compute_tax
+from italian_payroll_engine.irpef.models import SterilizzazioneDetrazioniRules
+from italian_payroll_engine.tax_credit.models import (
     SommaEsenteBand,
     SommaEsenteRules,
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
 )
-from ccnl_engine.withholding.rules import PayPeriod
-from tests.unit.ccnl_engine.builders import make_year_rules
+from italian_payroll_engine.withholding.rules import PayPeriod
+from tests.unit.italian_payroll_engine.builders import make_year_rules
 
 _ZERO = Decimal(0)
 

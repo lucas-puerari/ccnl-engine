@@ -7,7 +7,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from ccnl_engine.agreement.census.loaders import load_census
+from italian_payroll_engine.agreement.census.loaders import load_census
 
 LABELS_PATH = Path(__file__).with_name("institutes.json")
 

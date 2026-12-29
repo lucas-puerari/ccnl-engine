@@ -15,11 +15,11 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[first-second]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[third-fourth]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_keep_the_rules_of_the_balneari",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_take_the_table_of_the_aziende_minori",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-low-category]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[first-second]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[third-fourth]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_keep_the_rules_of_the_balneari",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_take_the_table_of_the_aziende_minori",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-low-category]"
       ],
       "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria for the bar and restaurant staff alone (art. 249) and stabilimenti_balneari for the others; its table is the one of the aziende minori: update both together at the next renewal"
     },
@@ -51,7 +51,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_minimum_is_1692_69_in_june_2026"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_minimum_is_1692_69_in_june_2026"
       ],
       "remediation": "Recheck the linked test against Livello when the text changes"
     },
@@ -68,7 +68,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_minimum_includes_524_94_contingency"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_minimum_includes_524_94_contingency"
       ],
       "remediation": "Recheck the linked test against Articolo 163 when the text changes"
     },
@@ -81,11 +81,11 @@
         "section": "Articolo 159"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -98,14 +98,14 @@
         "section": "Livello"
       },
       "discriminant": "general_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2024-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2026-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-12-01]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2024-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2026-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-12-01]"
       ],
       "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
@@ -118,11 +118,11 @@
         "section": "Articolo 160"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -139,7 +139,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_maitre_has_the_fixed_integration_on_top"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_maitre_has_the_fixed_integration_on_top"
       ],
       "remediation": "Art. 175 (PDF pp. 123-124): the fixed monthly integration is only territorial, stated as an IndividualElement on top of the percentage received; that a maitre has 5-20% more than each waiter (c. 2) is not checked, the engine sees one worker"
     },
@@ -156,9 +156,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue-overtime]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[night-venue]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[night-venue]"
       ],
       "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 16% and 18% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The role percentualista_locale_notturno leaves out the 25% of art. 124, held in the percentage (c. 2); the 60% of the night overtime stays owed"
     },
@@ -175,8 +175,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[fourteenth]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[month]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[month]"
       ],
       "remediation": "Recheck the linked test against art. 176 (PDF pp. 124-125) when the text changes: a waiter on fixed pay is a worker of the level without a role of the percentage-paid staff"
     },
@@ -193,18 +193,18 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[ferie]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[permits]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_end_pays_the_ratei_and_the_notice_on_the_table",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[fourteenth]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[thirteenth]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[holiday]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-overtime]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[overtime]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_seasonal_supplement_is_measured_on_the_table",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_sickness_is_integrated_on_the_table_without_a_deduction"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[ferie]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[permits]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_end_pays_the_ratei_and_the_notice_on_the_table",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_seasonal_supplement_is_measured_on_the_table",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_sickness_is_integrated_on_the_table_without_a_deduction"
       ],
       "remediation": "Art. 179 (PDF p. 125). The notice indemnity is on the table pay (c. 3) with a notice, since the run does not hold the three-year average of art. 2121 c.c. that c. 2 asks for; the TFR accrues on the pay of each month, percentage included"
     },
@@ -217,11 +217,11 @@
         "section": "Articolo 154"
       },
       "discriminant": "quadri_allowance",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_function_allowance_of_art_154"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_function_allowance_of_art_154"
       ],
       "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
@@ -238,7 +238,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[banquets]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[banquets]"
       ],
       "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 12% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The part a territorial agreement gives to the internal staff (c. 2) is stated in the amount of each"
     },
@@ -255,7 +255,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[bar]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[bar]"
       ],
       "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-22% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
@@ -272,7 +272,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
       ],
       "remediation": "Art. 173 (PDF p. 123) gives the relatives of the employer who serve at the tables the percentage 'nella misura dovuta al percentualista dipendente': no pay of their own, the same role and amount received as an employee. The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
@@ -289,7 +289,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
       ],
       "remediation": "Art. 174 (PDF p. 123) freezes the measures of the provincial agreements in force on 31 October 1973: a worker paid by one of them states the amount received like any other. The frozen measures are not collected: no calculation would read them"
     },
@@ -306,8 +306,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_scatti_are_paid_on_top_of_the_percentage"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_scatti_are_paid_on_top_of_the_percentage"
       ],
       "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. A worker of role percentualista without the amount has a missing_fact blocker; a month below the table pay a notice, no article from 166 to 179 setting a guaranteed minimum"
     },
@@ -324,7 +324,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
       ],
       "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-15% (12% and 17% in the bottiglierie and birrerie) of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
@@ -337,12 +337,12 @@
         "section": "Articolo 162"
       },
       "discriminant": "small_firms",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2024-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2025-06-01]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2024-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2025-06-01]"
       ],
       "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
@@ -359,9 +359,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2026-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-06-01]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-12-01]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2026-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-06-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-12-01]"
       ],
       "remediation": "Recheck the linked tests against the reduced tables of the aziende minori (accordo integrativo of 26 June 2024, pp. 5-6) when the text changes"
     },
@@ -393,7 +393,7 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -410,8 +410,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2026]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2026]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -443,8 +443,8 @@
       "calculation": "bonus_pdr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_counts_for_no_other_institute",
-        "tests/knowledge/ccnl_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_takes_the_substitute_tax"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_counts_for_no_other_institute",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_fipe_result_bonus_text.py::test_the_premio_takes_the_substitute_tax"
       ],
       "remediation": "Recheck the linked tests against art. 11 (PDF p. 27) at the next renewal: c. 1 leaves the amount to the second-level agreement, stated by the caller as a BonusEvent; c. 4 keeps it out of every institute; c. 6 gives a seasonal business the supplement of art. 95 in its place. The amount due without an agreement is the row equalisation_element_company_2027"
     },
@@ -491,7 +491,7 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[other-reason-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[other-reason-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 144 c. 1 c) (2018 text, p. 110) when the text changes"
     },
@@ -508,10 +508,10 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 145 c. 2 (2018 text, p. 112) when the text changes"
     },
@@ -524,17 +524,17 @@
         "section": "Articolo 13"
       },
       "discriminant": "company_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[2-158.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[4-140.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[6s-112.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[Qa-186.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[hired-in-july]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[2-158.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[4-140.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[6s-112.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[Qa-186.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[hired-in-july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]"
       ],
       "remediation": "Recheck the linked tests against art. 13 cc. 5-11 of the 2024 renewal when the text changes"
     },
@@ -562,19 +562,19 @@
         "section": "Art. 13"
       },
       "discriminant": "renewal_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[2-158.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[4-140.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[6s-112.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[Qa-186.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[hired-in-july]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-beach]",
-        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-seasonal]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[2-158.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[4-140.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[6s-112.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[Qa-186.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[hired-in-july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-beach]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 13 cc. 5-11 of the 2024 renewal when the text changes"
     },
@@ -587,12 +587,12 @@
         "section": "Art. 13"
       },
       "discriminant": "renewal_welfare_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_options.guarantee_element",
-      "calculation": "src/ccnl_engine/compensation/equalisation/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_options.guarantee_element",
+      "calculation": "src/italian_payroll_engine/compensation/equalisation/rules.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_welfare_of_comma_11[no-platform]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_welfare_of_comma_11[welfare]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_welfare_of_comma_11[no-platform]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_guarantee_element_text.py::test_the_welfare_of_comma_11[welfare]"
       ],
       "remediation": "Recheck the linked tests against art. 13 cc. 5-11 of the 2024 renewal when the text changes"
     },
@@ -669,7 +669,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[alberghi-diurni]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[alberghi-diurni]"
       ],
       "remediation": "Recheck the linked tests against art. 255 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -686,7 +686,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[alberghi-diurni]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[alberghi-diurni]"
       ],
       "remediation": "Recheck the linked tests against art. 256 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -718,8 +718,8 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari]",
-        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari-low-category]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari-low-category]"
       ],
       "remediation": "Recheck the linked tests against art. 241 c. 1 (2018 text, pp. 165-166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -736,7 +736,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[balneari]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[balneari]"
       ],
       "remediation": "Recheck the linked tests against art. 242 c. 1 (2018 text, p. 166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
@@ -753,16 +753,16 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_a_better_provincial_rate_takes_the_place_of_the_band",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[one-month-20]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[ordinary-business]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[day-hotel]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-low-category]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-stated-rate]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_a_better_provincial_rate_takes_the_place_of_the_band",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[one-month-20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[ordinary-business]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[day-hotel]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-low-category]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-stated-rate]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside]"
       ],
       "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate, paid in place of a lower band."
     },
@@ -794,10 +794,10 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[closure]",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[not-seasonal]",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[staff-reduction]",
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[worker-fault]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[closure]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[not-seasonal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[staff-reduction]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[worker-fault]"
       ],
       "remediation": "Recheck work_rules.notice.fixed_term_end.closure_share against art. 96 c. 1 (PDF p. 88) at the next renewal: half the pay left to the term, read as the pay the closure takes away; art. 96 c. 2 (epidemics, left to the unions) is not modelled."
     },
@@ -814,7 +814,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_the_term_left_on_an_unjustified_early_end"
+        "tests/knowledge/italian_payroll_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_the_term_left_on_an_unjustified_early_end"
       ],
       "remediation": "Recheck work_rules.notice.fixed_term_end against art. 97 c. 1 (PDF p. 88) at the next renewal; another like occupation for the same time and pay owes nothing: the employer states no event."
     },
@@ -827,13 +827,13 @@
         "section": "Articolo 184"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
-        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
+        "tests/integration/italian_payroll_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
+        "tests/integration/italian_payroll_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -850,7 +850,7 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_parental_leave_accrues_fourteenth_from_december_2027"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_parental_and_ferie_text.py::test_parental_leave_accrues_fourteenth_from_december_2027"
       ],
       "remediation": "Recheck the linked test against Articolo 184 when the text changes"
     },
@@ -863,13 +863,13 @@
         "section": "Articolo 186"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[full-time]",
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[hired-before]",
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[part-time]"
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[hired-before]",
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[part-time]"
       ],
       "remediation": "Recheck the linked tests against art. 186 when the text changes"
     },
@@ -886,7 +886,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -903,7 +903,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_153"
+        "tests/knowledge/italian_payroll_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_153"
       ],
       "remediation": "Recheck the linked test against art. 153 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
     },
@@ -920,7 +920,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_quas_of_the_quadri"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_quas_of_the_quadri"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -937,7 +937,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -954,8 +954,8 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[fourth-of-november-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[ognissanti-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[fourth-of-november-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_disciplinary_suspension[ognissanti-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 131 c. 6 (2018 text, p. 103) when the text changes"
     },
@@ -972,9 +972,9 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
     },
@@ -991,8 +991,8 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-the-fourth]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-another-day]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-the-fourth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-another-day]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1009,9 +1009,9 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },
@@ -1024,13 +1024,13 @@
         "section": "Articolo 131"
       },
       "discriminant": "rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: holiday_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[april-sunday-rest]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[easter-monday-rest]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[november-sunday]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[april-sunday-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[easter-monday-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[november-sunday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1047,7 +1047,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-holiday]"
       ],
       "remediation": "Recheck the linked tests against art. 264 (PDF p. 175) of the CCNL of 8 February 2018 when the text changes"
     },
@@ -1064,7 +1064,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-holiday]"
       ],
       "remediation": "Recheck the linked tests against art. 247 (PDF p. 167) of the CCNL of 8 February 2018 when the text changes"
     },
@@ -1077,11 +1077,11 @@
         "section": "Articolo 132"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: holiday_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[holiday]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[holiday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1098,7 +1098,7 @@
       "calculation": "injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_injury_inail_is_topped_up_to_full_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_insured_absence_text.py::test_injury_inail_is_topped_up_to_full_pay"
       ],
       "remediation": "Recheck the linked test against Articolo 191 when the text changes"
     },
@@ -1111,11 +1111,11 @@
         "section": "Articolo 191"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_the_injury_of_arts_191_and_193"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_injury_text.py::test_the_injury_of_arts_191_and_193"
       ],
       "remediation": "Recheck the linked test against arts. 191 and 193 when the text changes; the full pay of the day of the injury is the row injury_employer_full_wage"
     },
@@ -1129,12 +1129,12 @@
       },
       "discriminant": "Employment.work_pattern",
       "rule": "work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: injury",
+      "calculation": "src/italian_payroll_engine: injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-monday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-tuesday]",
-        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-wednesday]"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-monday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-tuesday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-wednesday]"
       ],
       "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
@@ -1162,12 +1162,12 @@
         "section": "Articolo 114"
       },
       "discriminant": "ex_festivita",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ex_festivita_are_due_from_the_hire"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ex_festivita_are_due_from_the_hire"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1180,11 +1180,11 @@
         "section": "Articolo 134"
       },
       "discriminant": "ferie",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_ferie_of_art_134"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_ferie_of_art_134"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1231,7 +1231,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[leaves-138-140]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[leaves-138-140]"
       ],
       "remediation": "Art. 141 (PDF p. 108): the working days of the leaves of arts. 138-140 are stated as a LeaveTakenEvent of the bucket giornate_permesso, paid a 26th of the table pay each and without a balance"
     },
@@ -1248,8 +1248,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[ex-festivita-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[rol-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[ex-festivita-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_permit_deadline_text.py::test_the_hours_left_are_paid_in_september[rol-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 114 c. 12 (2018 text, p. 95) when the text changes"
     },
@@ -1266,7 +1266,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_ferie_credits_cumulate_calendar_day_fractions"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_parental_and_ferie_text.py::test_ferie_credits_cumulate_calendar_day_fractions"
       ],
       "remediation": "Recheck the linked test against Articolo 135 when the text changes"
     },
@@ -1279,16 +1279,16 @@
         "section": "Articolo 114"
       },
       "discriminant": "rol_balneari",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[stabilimenti_balneari-rol1]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[stabilimenti_balneari-76]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on3-stabilimenti_balneari-0]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on4-stabilimenti_balneari-38]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on6-stabilimenti_balneari-76]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[stabilimenti_balneari-rol1]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[stabilimenti_balneari-76]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on3-stabilimenti_balneari-0]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on4-stabilimenti_balneari-38]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on6-stabilimenti_balneari-76]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1301,15 +1301,15 @@
         "section": "Articolo 114"
       },
       "discriminant": "rol_general",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[None-72]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on0-None-0]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on1-None-36]",
-        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[None-72]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on0-None-0]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on1-None-36]",
+        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1326,14 +1326,14 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "The renewal of 5 June 2024 (p. 15) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 114 cc. 13-14 (2018 text, PDF p. 95) when the text changes"
     },
@@ -1350,7 +1350,7 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_maternity_receives_full_net_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_insured_absence_text.py::test_maternity_receives_full_net_pay"
       ],
       "remediation": "Recheck the linked test against Articolo 200 when the text changes"
     },
@@ -1363,11 +1363,11 @@
         "section": "Articolo 200"
       },
       "discriminant": "compulsory",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.maternity",
+      "calculation": "src/italian_payroll_engine: maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_maternity_text.py::test_the_top_up_of_art_200"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_maternity_text.py::test_the_top_up_of_art_200"
       ],
       "remediation": "Recheck the linked test against art. 200 when the text changes"
     },
@@ -1384,7 +1384,7 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 199 c. 10 (renewal of 5 June 2024, p. 21) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
@@ -1416,7 +1416,7 @@
       "calculation": "meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
+        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
       ],
       "remediation": "Recheck work_rules.board_prices.meal against Allegato C c. 2 (p. 201: 0.85 plus four increases of 0.20, 1.65 from 2021) at the next renewal"
     },
@@ -1448,8 +1448,8 @@
       "calculation": "board_price",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_daily_meals_text.py::test_two_meals_a_day_come_off_the_net_alone",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_daily_meals_text.py::test_a_worker_who_opted_out_pays_no_meal"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_daily_meals_text.py::test_two_meals_a_day_come_off_the_net_alone",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_daily_meals_text.py::test_a_worker_who_opted_out_pays_no_meal"
       ],
       "remediation": "Recheck the linked tests against art. 151 (PDF p. 114) and Allegato C (p. 201) at the next renewal: up to two meals a day, each at the price withheld from the net pay (row meal_benefit_annex_c_price); c. 3 keeps the supply out of the pay and the contributions. The caller states the meals taken; a worker who opted out in writing takes none"
     },
@@ -1466,7 +1466,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night-work]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night-work]"
       ],
       "remediation": "Recheck the linked tests against art. 261 (PDF p. 174) of the CCNL of 8 February 2018 when the text changes"
     },
@@ -1509,11 +1509,11 @@
         "section": "Articolo 124"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1530,9 +1530,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[alberghi_diurni]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[alberghi_diurni]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night]"
       ],
       "remediation": "Recheck the linked tests against art. 263 (PDF p. 175) of the CCNL of 8 February 2018 when the text changes"
     },
@@ -1549,10 +1549,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[stabilimenti_balneari]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-impiegato]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[stabilimenti_balneari]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-night]"
       ],
       "remediation": "Recheck the linked tests against arts. 160, 245 and 246 (PDF pp. 116, 166-167) of the CCNL of 8 February 2018 when the text changes"
     },
@@ -1565,12 +1565,12 @@
         "section": "Articolo 126"
       },
       "discriminant": "day_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night-overtime]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[overtime]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[overtime]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1587,17 +1587,17 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_contract_ended_at_its_term_cumulates_the_fractions",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_late_end_in_an_ordinary_business_cumulates_the_fractions",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_permanent_worker_has_no_seasonal_rest",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_extension_never_pays_less_than_the_cumulated_days",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_overtime_in_an_ordinary_business_is_paid",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_extends_the_contract_and_its_ratei_by_26ths",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[ordinary-business]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[reason-not-stated]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[replacement]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[opted-out]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_contract_ended_at_its_term_cumulates_the_fractions",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_late_end_in_an_ordinary_business_cumulates_the_fractions",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_permanent_worker_has_no_seasonal_rest",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_extension_never_pays_less_than_the_cumulated_days",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_overtime_in_an_ordinary_business_is_paid",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_extends_the_contract_and_its_ratei_by_26ths",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[ordinary-business]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[reason-not-stated]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business[replacement]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[opted-out]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
       ],
       "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0, overtime_bank_seasonal_only and rest_extension_26ths against arts. 89 and 127 (PDF pp. 85 and 100) at the next renewal; the caller states the rested hours banked and the extended last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on); the 13th and 14th of the extended term take the higher of 26ths and cumulated days over their window, the ferie month by month (worker-favourable reading); the TFR keeps its own rule and accrues on the extension (c. 4, worker-favourable reading)."
     },
@@ -1610,11 +1610,11 @@
         "section": "Articolo 201"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_hourly_text.py::test_the_hourly_leave_follows_the_statutory_criterion"
+        "tests/knowledge/italian_payroll_engine/leave/test_fipe_parental_hourly_text.py::test_the_hourly_leave_follows_the_statutory_criterion"
       ],
       "remediation": "Recheck the linked test against art. 201 c. 2-3 when the text changes: the CCNL repeats the statutory criterion of art. 32 c. 1-ter D.Lgs. 151/2001 and sets no hours to a day of leave"
     },
@@ -1631,7 +1631,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_nursing_text.py::test_the_daily_rests_of_art_202"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_nursing_text.py::test_the_daily_rests_of_art_202"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
@@ -1644,11 +1644,11 @@
         "section": "Articolo 201"
       },
       "discriminant": "renewal_indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.parental_none",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_takes_the_statutory_indemnity_only"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_takes_the_statutory_indemnity_only"
       ],
       "remediation": "The quoted indemnity is art. 199 cc. 2 d), 9 and 12 of the 2024 renewal (pp. 19-21), which restate D.Lgs. 151/2001 art. 34 as of June 2024 and owe no employer indemnity (work_rules.insured_absence.parental_none): the run pays the statutory indemnity of the run date. Recheck the linked test when the text or art. 34 changes"
     },
@@ -1665,14 +1665,14 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota"
       ],
       "remediation": "Recheck the linked tests against art. 83 c. 2 (2018 text, p. 81) when the text changes; the caller states the yearly amount agreed in Employment.elastic_clause_allowance"
     },
@@ -1689,8 +1689,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[moved]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[added]"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[moved]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[added]"
       ],
       "remediation": "Recheck the linked tests against arts. 82-83 when the text changes"
     },
@@ -1707,8 +1707,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-24.98]",
-        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.46]"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-24.98]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.46]"
       ],
       "remediation": "Recheck the linked tests against art. 79 c. 5 when the text changes"
     },
@@ -1725,7 +1725,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_a_weekend_part_time_of_eight_hours_is_paid_by_its_share"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_part_time_text.py::test_a_weekend_part_time_of_eight_hours_is_paid_by_its_share"
       ],
       "remediation": "Recheck the linked test against art. 84 c. 1 (PDF p. 82) when the text changes: the clause admits weekend part time of at least eight hours a week below the 15 hours of art. 78 c. 2; the eligible workers (students, income-support recipients) are a hiring condition, not a payroll amount"
     },
@@ -1742,9 +1742,9 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side",
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_fee_falls_in_the_month_of_joining_alone[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_enrolment_fee_text.py::test_the_month_of_hiring_asks_for_the_day_of_joining[pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 185 c. 3 (PDF p. 129) and the operating instructions of Fon.Te. when either changes: 0.55% each side and the fee of 15.50 EUR at the enrolment, 11.88 of the employer and 3.62 of the worker"
     },
@@ -1757,11 +1757,11 @@
         "section": "Articolo 185"
       },
       "discriminant": "fonte",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_uses_tfr_base_for_complementary_pension"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_uses_tfr_base_for_complementary_pension"
       ],
       "remediation": "Recheck the linked test against Articolo 185 when the text changes"
     },
@@ -1778,11 +1778,11 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fondo_est",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_term_of_three_months_cannot_join"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fondo_est",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_term_of_three_months_cannot_join"
       ],
       "remediation": "Named after art. 185 but about art. 186 c. 8 of the renewal of 5 June 2024 (p. 18), Fondo Est: recheck health_funds.fondo_est.fixed_term_opt_in at the next renewal. The months of the year not worked are read as those left after the end; the regulation of Fondo Est may set another year"
     },
@@ -1799,9 +1799,9 @@
       "calculation": "protected_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_a_day_past_the_ninety_added_is_refused[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninetieth_day_is_split[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_gender_violence_text.py::test_the_ninety_days_added_are_paid_by_the_employer[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_a_day_past_the_ninety_added_is_refused[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_the_ninetieth_day_is_split[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_gender_violence_text.py::test_the_ninety_days_added_are_paid_by_the_employer[pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against the renewal of 5 June 2024 (p. 3) when the text changes"
     },
@@ -1814,13 +1814,13 @@
         "section": "Articolo 182"
       },
       "discriminant": "all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired0-amount0]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired1-amount1]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[7-hired2-amount2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired0-amount0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired1-amount1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[7-hired2-amount2]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1852,7 +1852,7 @@
       "calculation": "seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_seniority_adds_33_05_each_four_years"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_seniority_adds_33_05_each_four_years"
       ],
       "remediation": "Recheck the linked test against Articolo 182 when the text changes"
     },
@@ -1869,7 +1869,7 @@
       "calculation": "seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_station_cafe_service_text.py::test_the_service_with_the_former_concessionaire_counts"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_station_cafe_service_text.py::test_the_service_with_the_former_concessionaire_counts"
       ],
       "remediation": "Art. 238 (PDF p. 161): 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' of the FS stations, or with the same concessionaire in another. The caller states the first day of that service in SeniorityFact.since, apart from the hire; recheck at the next renewal"
     },
@@ -1886,14 +1886,14 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[fipe]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-increase]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-placement]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-month]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-overtime]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[fipe]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-increase]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-placement]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-month]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-supplementary]"
       ],
       "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so what is regular is in, and that the part-time hours of arts. 79 and 82 stay out."
     },
@@ -1906,15 +1906,15 @@
         "section": "Articolo 266"
       },
       "discriminant": "alberghi_diurni",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.alberghi_diurni",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.alberghi_diurni",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[alberghi_diurni]",
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[alberghi_diurni]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
-        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[alberghi_diurni]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[alberghi_diurni]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
+        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1927,16 +1927,16 @@
         "section": "Articolo 250"
       },
       "discriminant": "balneari",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[stabilimenti_balneari]",
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[stabilimenti_balneari]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
-        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
-        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[stabilimenti_balneari]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[stabilimenti_balneari]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
+        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
+        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1949,12 +1949,12 @@
         "section": "Articolo 190"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_comporto_of_art_194",
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_measures_of_art_190"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_comporto_of_art_194",
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_measures_of_art_190"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1971,7 +1971,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_carenza_is_paid_only_when_illness_exceeds_five_days"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_insured_absence_text.py::test_carenza_is_paid_only_when_illness_exceeds_five_days"
       ],
       "remediation": "Recheck the linked test against Articolo 190 when the text changes"
     },
@@ -1988,7 +1988,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 190 c. 3 a) (2018 text, p. 134) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
@@ -2005,11 +2005,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-whole-week]"
       ],
       "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
@@ -2022,11 +2022,11 @@
         "section": "Articolo 130"
       },
       "discriminant": "rest_elsewhere",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[sunday]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[sunday]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2043,9 +2043,9 @@
       "calculation": "temporary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[elements]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[level-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[low-category]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[elements]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[low-category]"
       ],
       "remediation": "Recheck parameters.hourly_pay.subsector_rise against art. 164 c. 4 (PDF p. 120) at the next renewal. The clause does not name the pay it raises: the rate of c. 3 with the hourly elements the caller states. The 20% is not to be stated again in PeriodFacts.hourly_pay_elements"
     },
@@ -2062,9 +2062,9 @@
       "calculation": "temporary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_each_service_is_paid_at_least_four_hours",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_a_territorial_rate_adds_to_the_national_one",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_a_seasonal_business_adds_no_supplement_to_the_rate"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_each_service_is_paid_at_least_four_hours",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_a_territorial_rate_adds_to_the_national_one",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_a_seasonal_business_adds_no_supplement_to_the_rate"
       ],
       "remediation": "Recheck the linked tests against art. 164 cc. 1 and 3 (PDF pp. 119-120) at the next renewal. The rates of 2018-2021 are replaced by those of temporary_work_renewal_extra_hourly; each service is paid at least four hours (maintainer decision of 2026-12-07 on the same words of the CCNL Turismo). A territorial or better rate is what PeriodFacts.hourly_pay_elements adds; c. 2, the share of the service percentage, belongs to the percentage-paid staff (rows base_salary_service_percentage and following)"
     },
@@ -2081,7 +2081,7 @@
       "calculation": "temporary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_rate_pays_the_ratei_the_leave_and_the_tfr"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_rate_pays_the_ratei_the_leave_and_the_tfr"
       ],
       "remediation": "Recheck the linked test against arts. 104 and 164 c. 3 at the next renewal. Art. 104 (PDF pp. 90-91) sets when a worker may be hired as an extra ('una durata non superiore a tre giorni', for special services): the caller states the role; the pay is the all-inclusive rate of art. 164"
     },
@@ -2098,10 +2098,10 @@
       "calculation": "temporary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_extras_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]"
       ],
       "remediation": "Recheck parameters.hourly_pay.rates against the table of the accordo integrativo of 26 June 2024 (p. 7) at the next renewal: the printed totals are kept where the rounded increments differ by a cent"
     },
@@ -2114,11 +2114,11 @@
         "section": "Articolo 208"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_notice_of_art_208"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_notice_of_art_208"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2135,7 +2135,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck work_rules.notice.apprentice_end_days against art. 60 c. 4 (30 days from the end of the apprenticeship, art. 209 indemnity) at the next renewal"
     },
@@ -2148,11 +2148,11 @@
         "section": "Articolo 209"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_first_notice_band_for_quadro_pays_four_months"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_apprentice_notice_text.py::test_first_notice_band_for_quadro_pays_four_months"
       ],
       "remediation": "Recheck the linked test against Articolo 209 when the text changes"
     },
@@ -2169,7 +2169,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_the_employer_pays_the_days_it_took_off_a_resignation[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_the_employer_pays_the_days_it_took_off_a_resignation[pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 210 c. 3 (2018 text, p. 145) when the text changes"
     },
@@ -2186,8 +2186,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[sickness-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fipe_notice_start_and_early_end_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[sickness-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 209 c. 4 (2018 text, pp. 144-145) when the text changes"
     },
@@ -2234,7 +2234,7 @@
       "calculation": "termination_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_fipe_tfr_text.py::test_the_month_accrues_the_tfr_of_law_297"
+        "tests/knowledge/italian_payroll_engine/severance/test_fipe_tfr_text.py::test_the_month_accrues_the_tfr_of_law_297"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2247,13 +2247,13 @@
         "section": "Articolo 183"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
-        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
+        "tests/integration/italian_payroll_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
+        "tests/integration/italian_payroll_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2285,7 +2285,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_keeps_the_whole_thirteenth"
+        "tests/knowledge/italian_payroll_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_keeps_the_whole_thirteenth"
       ],
       "remediation": "Recheck parameters.parental_leave_accrual against arts. 183 c. 4 and 184 c. 6 (tredicesima from the signature, quattordicesima from 1 December 2027) at the next renewal"
     },
@@ -2302,9 +2302,9 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_the_end_adds_up_the_days_of_two_months"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_calendar_unpaid_periods_text.py::test_the_end_adds_up_the_days_of_two_months"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
@@ -2321,10 +2321,10 @@
       "calculation": "training_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_a_firm_that_does_not_name_it_posts_nothing",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_a_twelfth_of_each_share_when_named",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[4-False]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[Qa-True]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_quadrifor_text.py::test_a_firm_that_does_not_name_it_posts_nothing",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_quadrifor_text.py::test_a_twelfth_of_each_share_when_named",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[4-False]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[Qa-True]"
       ],
       "remediation": "Art. 155 c. 3 leaves the start to a convention that was not found: the fund is posted only when the employer names it, with a notice when no funds are stated. If the convention is found, set its date"
     },
@@ -2416,9 +2416,9 @@
       "calculation": "union_contributions",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_a_worker_who_refused_pays_nothing",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[fourteenth]",
-        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[june]"
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_covelco_text.py::test_a_worker_who_refused_pays_nothing",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[june]"
       ],
       "remediation": "Recheck the linked tests against arts. 38-42 (2018 text, pp. 51-52) when the text changes. The employer names covelco for each worker who did not refuse in writing; whether the INPS convention of art. 39 still collects it in 2026 is not confirmed by an independent source"
     },
@@ -2435,7 +2435,7 @@
       "calculation": "union_contributions",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 53 c. 1 (p. 56: at least 1% of paga base and contingenza on 1 January, 14 payments) at the next renewal; a higher share agreed with the union is not modelled"
     },
@@ -2553,11 +2553,11 @@
         "section": "Articolo 68"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_apprentice_pay_rises_80_85_90_95_by_year"
+        "tests/knowledge/italian_payroll_engine/employment/test_fipe_apprentice_notice_text.py::test_apprentice_pay_rises_80_85_90_95_by_year"
       ],
       "remediation": "Recheck the linked test against Articolo 68 when the text changes"
     },
@@ -2574,7 +2574,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fipe_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
       ],
       "remediation": "Recheck work_rules.paid_training and the linked test against art. 65 c. 3 (PDF p. 72) when the text changes"
     },
@@ -2591,8 +2591,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[first-level-third-year]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[third-level-second-year]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[first-level-third-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[third-level-second-year]"
       ],
       "remediation": "Recheck the linked tests against art. 75 cc. 1-4 (PDF p. 77) and art. 68 c. 1 when the text changes"
     },
@@ -2609,7 +2609,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_text.py::test_the_fipe_month_pays_the_higher_level_for_its_days"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_text.py::test_the_fipe_month_pays_the_higher_level_for_its_days"
       ],
       "remediation": "Recheck the linked test against art. 58 c. 1 when the text changes. The higher duties are paid by month_segments at the daily quota of 1/26; after at most three months (not when replacing an absent worker) the assignment becomes definitive and the caller states the higher level"
     },
@@ -2641,8 +2641,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[fourth-season]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[second-season]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[fourth-season]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[second-season]"
       ],
       "remediation": "Recheck the linked tests against arts. 68 c. 1 and 74 (PDF pp. 74 and 76) when the text changes; the year of the path counts from the first hire, the gaps between seasons included (worker-favourable reading)"
     },
@@ -2655,11 +2655,11 @@
         "section": "Articolo 245"
       },
       "discriminant": "balneari_non_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+        "tests/mutation/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2676,9 +2676,9 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_hours_past_the_programme_are_overtime",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[saturday]",
-        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_multiperiod_text.py::test_the_hours_past_the_programme_are_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[weekday]"
       ],
       "remediation": "Recheck the linked tests against art. 117 cc. 4-8 (PDF pp. 96-97) when the text changes: band OT_PLURISETTIMANALE at 0% for the programme hours, overtime of art. 126 past them"
     },
@@ -2691,12 +2691,12 @@
         "section": "Articolo 111"
       },
       "discriminant": "weekly",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160",
-        "tests/mutation/ccnl_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160",
+        "tests/mutation/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     }

@@ -5,10 +5,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.services import _check_overtime_bank_tier
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.services import _check_overtime_bank_tier
 
 
 @pytest.mark.parametrize(

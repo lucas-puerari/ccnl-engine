@@ -1,7 +1,7 @@
 """Monthly pay of a first- or third-level apprentice.
 
 Each pay element of the level the hours are paid at is weighed by the
-hours of the month (:mod:`~ccnl_engine.apprenticeship.dual.share`): the
+hours of the month (:mod:`~italian_payroll_engine.apprenticeship.dual.share`): the
 school hours are unpaid, the training at the employer takes the training
 share, the work the rate of the period.
 """
@@ -11,12 +11,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.dual.held import held
-from ccnl_engine.apprenticeship.dual.models import BASE, SENIORITY
-from ccnl_engine.apprenticeship.dual.share import weighed, weighed_allowance
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.compensation.ladder.rules import level_below
-from ccnl_engine.errors import (
+from italian_payroll_engine.apprenticeship.dual.held import held
+from italian_payroll_engine.apprenticeship.dual.models import BASE, SENIORITY
+from italian_payroll_engine.apprenticeship.dual.share import weighed, weighed_allowance
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.compensation.ladder.rules import level_below
+from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
     OutOfScopeError,
@@ -25,12 +25,12 @@ from ccnl_engine.errors import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.apprenticeship.dual.models import DualPeriod, DualTrack
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.apprentice.inputs import Apprentice
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.dual.models import DualPeriod, DualTrack
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["dual_chain"]
 

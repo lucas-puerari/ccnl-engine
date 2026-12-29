@@ -19,7 +19,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -27,14 +27,14 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 
 pytestmark = pytest.mark.census("logistica-trasporto-confetra")
 

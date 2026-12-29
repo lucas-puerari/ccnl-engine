@@ -26,7 +26,7 @@
         "section": "Art. 49 cc. 12-13"
       },
       "discriminant": "five_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 72, tabella p. 65"
       },
       "discriminant": "c_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#levels",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 72, tabella p. 64"
       },
       "discriminant": "q_a_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#levels",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Art. 4 B cc. 5-8"
       },
       "discriminant": "elapsed vacancy months and forecast IPCA",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#levels.fixed_allowances",
       "calculation": "contract_vacancy_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 76 cc. 2, 4"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Art. 71 c. 5"
       },
       "discriminant": "fourteen_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.hourly_base_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "hourly_base",
       "state": "unverified",
       "scenarios": [],
@@ -251,13 +251,13 @@
         "section": "Art. 44 c. 5 b-d"
       },
       "discriminant": "holiday_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -300,12 +300,12 @@
         "section": "Art. 44 c. 5 a"
       },
       "discriminant": "weekday",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -393,7 +393,7 @@
         "section": "Art. 53 c. 13"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -438,7 +438,7 @@
         "section": "Art. 18 c. 11"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels; #parameters.additional_months; #work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#levels; #parameters.additional_months; #work_rules.leave_rules",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -543,7 +543,7 @@
         "section": "Art. 73 cc. 1-4"
       },
       "discriminant": "post_2018",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "unverified",
       "scenarios": [],
@@ -558,7 +558,7 @@
         "section": "Art. 73 c. 4"
       },
       "discriminant": "pre_2018",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
       "state": "absent",
       "scenarios": [],
@@ -573,7 +573,7 @@
         "section": "Art. 51 c. 4"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -618,7 +618,7 @@
         "section": "Art. 49 c. 9"
       },
       "discriminant": "easter",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -648,7 +648,7 @@
         "section": "Art. 49 c. 6"
       },
       "discriminant": "sunday_falling_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -678,7 +678,7 @@
         "section": "Art. 68 c. 1"
       },
       "discriminant": "employer_by_area",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -693,7 +693,7 @@
         "section": "Art. 68 c. 4"
       },
       "discriminant": "indemnity",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -708,7 +708,7 @@
         "section": "Art. 68 c. 2"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -768,7 +768,7 @@
         "section": "Art. 79 c. 1"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels.base_salary; #parameters.additional_months (generic statutory TFR engine)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#levels.base_salary; #parameters.additional_months (generic statutory TFR engine)",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -783,7 +783,7 @@
         "section": "Art. 76 cc. 1, 4"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -918,7 +918,7 @@
         "section": "Art. 41 c. 1"
       },
       "discriminant": "general_36",
-      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#parameters",
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],

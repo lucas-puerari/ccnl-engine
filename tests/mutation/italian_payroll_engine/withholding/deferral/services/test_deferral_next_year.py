@@ -22,12 +22,12 @@ from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import remittance_summary
-from tests.mutation.ccnl_engine.withholding.deferral.builders import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import remittance_summary
+from tests.mutation.italian_payroll_engine.withholding.deferral.builders import (
     decision_amount,
     deferred_lines,
     opening_with_deferral,
@@ -35,7 +35,7 @@ from tests.mutation.ccnl_engine.withholding.deferral.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _YEAR = 2026

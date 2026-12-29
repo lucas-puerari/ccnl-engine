@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -30,10 +30,10 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum.rules import una_tantum_events
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -42,12 +42,12 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
 
 _ID = "autoscuole-unasca"
 _HIRED = date(2025, 11, 3)

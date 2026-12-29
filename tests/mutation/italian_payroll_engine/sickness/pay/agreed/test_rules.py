@@ -10,15 +10,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.pay.agreed.rules import ccnl_rate, treatment_pay
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.agreed.rules import ccnl_rate, treatment_pay
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.models import SicknessHistory
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.models import SicknessHistory
 
 _EPISODE = SicknessEpisode("e", date(2026, 3, 2), date(2026, 3, 10))
 _FIRST = date(2026, 3, 5)

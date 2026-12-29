@@ -4,18 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
-from ccnl_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employment.fact.category.rules import CATEGORY_FACT
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["HOLIDAY_CATEGORY_UNKNOWN", "category_holidays", "holiday_category_issue"]
 

@@ -11,15 +11,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from tests.integration.ccnl_engine.period.builders import (
+from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
 

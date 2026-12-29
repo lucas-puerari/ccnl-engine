@@ -17,59 +17,59 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.event.standard.handlers import (
+from italian_payroll_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.overtime.policies import (
     CALLER_MULTIPLIER_DIFFERS,
     CCNL_BAND_APPLIED,
     TIER_NOT_APPLIED,
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )
-from tests.integration.ccnl_engine.irpef.declaration.builders import (
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
-from tests.integration.ccnl_engine.period.degraded import (
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
     without_overtime_bands,
 )
-from tests.integration.ccnl_engine.surtax.residence.builders import (
+from tests.integration.italian_payroll_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
 )
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.results import PeriodResult
 
 _DAY = date(2026, 3, 10)
 _METAL = "metalmeccanico-federmeccanica"

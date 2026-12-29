@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "src/ccnl_engine/knowledge/**"
+      - "src/italian_payroll_engine/knowledge/**"
       - "scripts/documentation/coverage/listing.py"
       - "scripts/documentation/coverage/loaders.py"
       - "scripts/documentation/contract_page/italian.py"

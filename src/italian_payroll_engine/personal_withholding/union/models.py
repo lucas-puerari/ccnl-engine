@@ -32,8 +32,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["UnionDues", "UnionDuesReference"]
 

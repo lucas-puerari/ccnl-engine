@@ -9,39 +9,39 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.proration.hourly import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.hourly import (
     HOURS_UNKNOWN,
     PAID_BY_THE_HOUR,
 )
-from ccnl_engine.compensation.proration.results import (
+from italian_payroll_engine.compensation.proration.results import (
     FULL_MONTH,
     MONTH_NOT_WORKED,
     POSTED_BY_ANOTHER_RUN,
     PRORATED,
     RULE_MISSING,
 )
-from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.run.models import PayrollRun, RunKind
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     without_daily_quota,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import PayrollRunId
 
 _FEDERMECCANICA = "metalmeccanico-federmeccanica"
 _LAPIDEI = "lapidei-industria"

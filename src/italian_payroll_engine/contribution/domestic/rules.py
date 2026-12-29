@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.contribution.domestic.models import DomesticInpsRates
+    from italian_payroll_engine.contribution.domestic.models import DomesticInpsRates
 
 
 def resolve_domestic_inps_rate(

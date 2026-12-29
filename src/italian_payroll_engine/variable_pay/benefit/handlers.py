@@ -6,24 +6,24 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.facade import FringeEvent, WelfareEvent
-from ccnl_engine.event.handlers import (
+from italian_payroll_engine.event.facade import FringeEvent, WelfareEvent
+from italian_payroll_engine.event.handlers import (
     EventEffect,
     FringeThreshold,
     _EventHandlerCtx,
 )
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import FringeBenefitItem, WelfareItem
-from ccnl_engine.pay_item.services import _ZERO, _require_resolution
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import FringeBenefitItem, WelfareItem
+from italian_payroll_engine.pay_item.services import _ZERO, _require_resolution
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.models import FringeBenefitRules
+    from italian_payroll_engine.variable_pay.models import FringeBenefitRules
 
 _FRINGE = "fringe_benefit"
 

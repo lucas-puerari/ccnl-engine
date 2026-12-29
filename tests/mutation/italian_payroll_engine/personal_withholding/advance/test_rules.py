@@ -13,25 +13,28 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.personal_withholding.advance.rules import (
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.personal_withholding.advance.rules import (
     advance_withheld,
     is_advance,
     settled_whole,
 )
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.period.results import PeriodResult
 
 _ADVANCE = PersonalWithholding(
     "anticipo",

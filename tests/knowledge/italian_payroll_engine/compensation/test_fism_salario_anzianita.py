@@ -19,10 +19,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.seniority.earned import EarnedIncrements
-from tests.knowledge.ccnl_engine.fism_cases import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.earned import EarnedIncrements
+from tests.knowledge.italian_payroll_engine.fism_cases import (
     NO_ROLES,
     item,
     items,

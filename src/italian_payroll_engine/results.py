@@ -1,4 +1,4 @@
-"""What a :class:`~ccnl_engine.PeriodResult` reports beyond its amounts.
+"""What a :class:`~italian_payroll_engine.PeriodResult` reports beyond its amounts.
 
 Assurance and blockers, decisions and issues, model limitations, capability
 gaps, unresolved requirements, runs a year left out and the remittance lines;
@@ -10,7 +10,7 @@ public field that supplies it.
 
 from __future__ import annotations
 
-from ccnl_engine.assurance.models import (
+from italian_payroll_engine.assurance.models import (
     BlockerCode,
     CoverageStatus,
     EvidenceStatus,
@@ -18,41 +18,44 @@ from ccnl_engine.assurance.models import (
     ResultAssurance,
     ResultBlocker,
 )
-from ccnl_engine.capability.requirement.rules import UnresolvedRequirement
-from ccnl_engine.capability.results import CapabilityGap, CapabilityScope
-from ccnl_engine.comparison.totals.items import ProviderItem, UnreconciledItem
-from ccnl_engine.comparison.totals.models import (
+from italian_payroll_engine.capability.requirement.rules import UnresolvedRequirement
+from italian_payroll_engine.capability.results import CapabilityGap, CapabilityScope
+from italian_payroll_engine.comparison.totals.items import (
+    ProviderItem,
+    UnreconciledItem,
+)
+from italian_payroll_engine.comparison.totals.models import (
     TOTALS,
     TotalDifference,
     TotalsComparison,
 )
-from ccnl_engine.comparison.totals.services import compare_totals
-from ccnl_engine.decision.fact.models import PUBLIC_FACTS
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.comparison.totals.services import compare_totals
+from italian_payroll_engine.decision.fact.models import PUBLIC_FACTS
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     DecisionOrigin,
     IssueCause,
 )
-from ccnl_engine.default.models import FactEnforcement
-from ccnl_engine.default.services import RequiredFact
-from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-from ccnl_engine.interchange.result.serializers import result_to_json
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import (
+from italian_payroll_engine.default.models import FactEnforcement
+from italian_payroll_engine.default.services import RequiredFact
+from italian_payroll_engine.extra_month.progress.models import ExtraMonthProgress
+from italian_payroll_engine.interchange.result.serializers import result_to_json
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import (
     RemittanceColumn,
     RemittanceLine,
 )
-from ccnl_engine.limitation.models import (
+from italian_payroll_engine.limitation.models import (
     LimitationStatus,
     ModelLimitation,
     MonetaryImpact,
 )
-from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.pay_item.voce.rules import VoceSide, VoceUnit
-from ccnl_engine.period.payslip.line.models import PayslipLine, Progressives
-from ccnl_engine.year.coverage.models import UncoveredRun
+from italian_payroll_engine.limitation.types import ResultTotal
+from italian_payroll_engine.pay_item.voce.rules import VoceSide, VoceUnit
+from italian_payroll_engine.period.payslip.line.models import PayslipLine, Progressives
+from italian_payroll_engine.year.coverage.models import UncoveredRun
 
 __all__ = [
     "PUBLIC_FACTS",

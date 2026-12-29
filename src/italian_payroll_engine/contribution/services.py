@@ -4,41 +4,45 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.domestic.services import (
+from italian_payroll_engine.contribution.domestic.services import (
     compute_domestic_breakdown,
 )
-from ccnl_engine.contribution.fpls.services import with_minor_ceiling
-from ccnl_engine.contribution.occupational_fund.services import with_occupational_fund
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.contribution.rules import resolve_contributions
-from ccnl_engine.contribution.sick_pay_supplement.services import (
+from italian_payroll_engine.contribution.fpls.services import with_minor_ceiling
+from italian_payroll_engine.contribution.occupational_fund.services import (
+    with_occupational_fund,
+)
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.contribution.rules import resolve_contributions
+from italian_payroll_engine.contribution.sick_pay_supplement.services import (
     with_sick_pay_supplement,
 )
-from ccnl_engine.contribution.special_fund.services import with_fund_contributions
-from ccnl_engine.contribution.tfr.services import ivs_employer_base
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.special_fund.services import (
+    with_fund_contributions,
+)
+from italian_payroll_engine.contribution.tfr.services import ivs_employer_base
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.end_of_service.services import (
+from italian_payroll_engine.end_of_service.services import (
     end_of_service_employee_rate,
     with_enam,
     with_end_of_service,
     with_life_insurance,
     with_public_credit,
 )
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.fund.solidarity.services import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.fund.solidarity.services import (
     with_solidarity_fund,
 )
-from ccnl_engine.pay_item.rounding.policies import contribution_base
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pay_item.rounding.policies import contribution_base
+from italian_payroll_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
 
 #: An employer of up to five employees in the FIS must say whether its rate
 #: is cut (D.Lgs. 148/2015 art. 29 c. 8-bis).
@@ -139,7 +143,7 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
     contributions apply and no employee rate is projected on the slots
     still to come.  The tredicesima of a domestic worker is spread over
     the hours of the year in the effective hourly pay that bands them
-    (:func:`~ccnl_engine.contribution.domestic.services._domestic_hourly_rate`),
+    (:func:`~italian_payroll_engine.contribution.domestic.services._domestic_hourly_rate`),
     so its own run charges no hours.
 
     Returns:

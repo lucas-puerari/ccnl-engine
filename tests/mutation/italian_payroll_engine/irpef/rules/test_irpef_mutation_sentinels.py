@@ -21,14 +21,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.irpef.deduction import rules as _deductions
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.models import TrattamentoIntegrativoRules
-from ccnl_engine.tax_credit.rules import (
+from italian_payroll_engine.irpef.deduction import rules as _deductions
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.models import TrattamentoIntegrativoRules
+from italian_payroll_engine.tax_credit.rules import (
     trattamento_integrativo,
 )
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026
+from tests.unit.italian_payroll_engine.builders import WORK_DEDUCTION_2026
 
 _ZERO = Decimal(0)
 

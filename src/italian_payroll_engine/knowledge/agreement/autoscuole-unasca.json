@@ -863,7 +863,7 @@
             "subject": "Net pay of March 2026, level 4: 1369.31 in PagheOpen, 1358.27 in the engine.",
             "decision": "accepted_external_variance",
             "cause": "The tax-free sum of L. 207/2024 art. 1 c. 4. PagheOpen pays a twelfth of 4.8% of the year it presumes (77.26); the engine 4.8% of the pay of the month (66.22), and the rest with the 13th and the 14th, as AdE circ. 4/E of 16 May 2025, par. 1.2, says: 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'.",
-            "evidence": "tests/knowledge/ccnl_engine/period/reference_case/autoscuole-unasca_4_2026_generated.json, and its packet, run by tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py",
+            "evidence": "tests/knowledge/italian_payroll_engine/period/reference_case/autoscuole-unasca_4_2026_generated.json, and its packet, run by tests/knowledge/italian_payroll_engine/period/validation_packet/test_packets.py",
             "review_by": "2027-06-23"
           }
         ]
@@ -1118,7 +1118,7 @@
           "Flagged: the top-up of an early interdiction does not follow from the words of c. 2. Checked on art. 4 and art. 5 L. 1204/1971: declared now with the other reading and its amount.",
           "Flagged: the longer band at exactly 60 months. The clause says 'superiore a 5 anni': the two differ on the day of the fifth anniversary alone. Declared before.",
           "UNVERIFIABLE from the text, declared: months of 30 days, the division by one less the INPS rate, the days of ferie that hold the part of INAIL.",
-          "Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py)."
+          "Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/italian_payroll_engine/sickness/test_autoscuole_ratei_text.py)."
         ]
       },
       {
@@ -5021,7 +5021,7 @@
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
-    "source_hash": "1ba84f905fea483df4040cd521df17b0bc526979038f678e0abbd9a019547589",
+    "source_hash": "68907dcdabbb20f062a91336b6081580bba4461ba14632608c3b6b73c6131f15",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

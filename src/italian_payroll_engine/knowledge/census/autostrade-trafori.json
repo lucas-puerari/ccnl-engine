@@ -11,7 +11,7 @@
         "section": "Art. 38 c. 1"
       },
       "discriminant": "june",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
       "calculation": "annual_bonus",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 18 c. 1"
       },
       "discriminant": "five_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Art. 18 c. 13"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Art. 79 c. 1"
       },
       "discriminant": "section_1_seniority_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Art. 10 c. 8"
       },
       "discriminant": "apprentice_first_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 10 c. 8"
       },
       "discriminant": "apprentice_second_third_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Tabella B"
       },
       "discriminant": "contingency_level_values",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Art. 33 E.D.R. 1992"
       },
       "discriminant": "edr_1992",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Art. 75 c. 3"
       },
       "discriminant": "edr_1997_exclusions",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Tabella I.D.R. 2021"
       },
       "discriminant": "idr_2021_level_values",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Art. 75 c. 5"
       },
       "discriminant": "idr_2021_tfr_from_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Art. 8 c. 7"
       },
       "discriminant": "part_time_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Tabella minimi"
       },
       "discriminant": "section_1_2025_table",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Parte economica"
       },
       "discriminant": "section_1_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -386,7 +386,7 @@
         "section": "Art. 4 quadri"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -401,7 +401,7 @@
         "section": "Art. 73 quadri"
       },
       "discriminant": "section_1_quadri_72_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
       "calculation": "function_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -446,36 +446,36 @@
         "section": "Una tantum 26 giugno 2026"
       },
       "discriminant": "july_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.una_tantum",
-      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#parameters.una_tantum",
+      "calculation": "src/italian_payroll_engine/compensation/una_tantum/rules.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[D-472.97]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C1-638.51]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C-700.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C+-733.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1-799.32]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1+-832.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B-875.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B+-908.11]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A1-993.24]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A-1111.49]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[AQ-1111.49]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_and_a_hire_of_another_section",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[10-420.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.4-420.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.5-490.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[36-490.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_counts_the_months_of_service",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_a_permanent_worker_in_force_on_the_signature",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_taxes_the_half_of_2025_apart",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_enters_the_inps_base_and_not_the_tfr",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_the_section_in_july_2026_alone",
-        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_nothing_when_nothing_can_be_owed"
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[D-472.97]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C1-638.51]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C-700.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C+-733.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1-799.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1+-832.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B-875.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B+-908.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A1-993.24]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A-1111.49]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[AQ-1111.49]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_and_a_hire_of_another_section",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[10-420.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.4-420.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.5-490.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[36-490.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_counts_the_months_of_service",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_a_permanent_worker_in_force_on_the_signature",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_taxes_the_half_of_2025_apart",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_enters_the_inps_base_and_not_the_tfr",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_the_section_in_july_2026_alone",
+        "tests/knowledge/italian_payroll_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_nothing_when_nothing_can_be_owed"
       ],
       "remediation": "The five tables of pp. 49-50 by EmployerProfile.subsector; the section not stated, none is paid and the run asks for it. The other pay is that of sezione 1."
     },
@@ -503,7 +503,7 @@
         "section": "Art. 68 c. 10"
       },
       "discriminant": "continuous_shift_40_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_2,U_NIGHT_HOLIDAY_SHIFT_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_2,U_NIGHT_HOLIDAY_SHIFT_3]",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
@@ -563,16 +563,16 @@
         "section": "Art. 68 c. 7"
       },
       "discriminant": "four_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -585,13 +585,13 @@
         "section": "Art. 35 c. 1"
       },
       "discriminant": "shift_divisor_170",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.hourly_variants",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.hourly_variants",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[off-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[on-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[part-time]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[off-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[on-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[part-time]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -920,7 +920,7 @@
         "section": "Art. 21 c. 5"
       },
       "discriminant": "seniority_over_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -935,7 +935,7 @@
         "section": "Art. 21 c. 5"
       },
       "discriminant": "seniority_upto_ten",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -980,11 +980,11 @@
         "section": "Art. 45 c. 1 lett. c"
       },
       "discriminant": "over_ten_b_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autostrade-trafori-B-2-15-2026-03-16-2026-05-30]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autostrade-trafori-B-2-15-2026-03-16-2026-05-30]"
       ],
       "remediation": "Recheck age and level groups independently."
     },
@@ -997,7 +997,7 @@
         "section": "Art. 45 c. 2"
       },
       "discriminant": "resignation_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -1012,7 +1012,7 @@
         "section": "Art. 37 c. 1"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -1042,11 +1042,11 @@
         "section": "Art. 40 c. 1 lett. c"
       },
       "discriminant": "over_twelve_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[over-12h]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[over-12h]"
       ],
       "remediation": "Recheck the over-12h band on renewal."
     },
@@ -1059,11 +1059,11 @@
         "section": "Art. 40 c. 1 lett. c"
       },
       "discriminant": "overnight",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[overnight]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[overnight]"
       ],
       "remediation": "Recheck 30 euro on renewal."
     },

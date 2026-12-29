@@ -16,9 +16,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
     StateOrigin,
@@ -29,17 +29,20 @@ from ccnl_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from ccnl_engine.repository import BundledKnowledgeRepository
-from tests.knowledge.ccnl_engine.period.builders import competence_year, regular_run
+from italian_payroll_engine.repository import BundledKnowledgeRepository
+from tests.knowledge.italian_payroll_engine.period.builders import (
+    competence_year,
+    regular_run,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.inputs import PeriodState
-    from ccnl_engine.year.results import PaymentsResult
+    from italian_payroll_engine.inputs import PeriodState
+    from italian_payroll_engine.year.results import PaymentsResult
 
-_PRODUCING = "ccnl_engine.interchange.state.services.engine_version"
-_READING = "ccnl_engine.balance.persistence.serializers.engine_version"
+_PRODUCING = "italian_payroll_engine.interchange.state.services.engine_version"
+_READING = "italian_payroll_engine.balance.persistence.serializers.engine_version"
 _ENGINE_A = "0.5.0"
 _ENGINE_B = "9.9.0"
 _REPO_A = "audit-synthetic-a"

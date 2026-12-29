@@ -5,31 +5,31 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.contribution.naspi.rules import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.contribution.naspi.rules import (
     SurchargeReason,
     naspi_surcharge,
 )
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.errors import (
+from italian_payroll_engine.errors import (
     DataIntegrityError,
     MissingRequiredFactError,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO
 
 _WEEKS = 52
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.contribution.domestic.models import DomesticInpsRates
-    from ccnl_engine.employment.inputs import Contract
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.contribution.domestic.models import DomesticInpsRates
+    from italian_payroll_engine.employment.inputs import Contract
+    from italian_payroll_engine.sector.models import YearRules
 
 
 def _pick_domestic_per_hour(
@@ -82,7 +82,7 @@ def compute_domestic_breakdown(
     """Compute domestic flat-rate INPS contributions.
 
     Returns:
-        :class:`~ccnl_engine.contribution.results.ContributionBreakdown`
+        :class:`~italian_payroll_engine.contribution.results.ContributionBreakdown`
         with employee and employer flat-rate contributions and per-component audit.
 
     Raises:

@@ -23,13 +23,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PeriodResult
-from ccnl_engine.events import NoticeIndemnityEvent, OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount, PeriodResult
+from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
+    OvertimeEvent,
+    OvertimeKind,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
 

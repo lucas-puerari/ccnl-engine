@@ -1,7 +1,8 @@
 """Contractual contribution a CCNL owes a fund for every worker.
 
 The amount is fixed per level and month
-(:class:`~ccnl_engine.fund.models.ContractualFundContribution`): a run that posts
+(:class:`~italian_payroll_engine.fund.models.ContractualFundContribution`): a run that
+posts
 the pay of its month owes it, an extra-month run only when the clause says so, in
 proportion to its ratei, and so do the ratei of the extra months a termination
 settles with the last month.  The clause may set the categories it covers, a
@@ -20,10 +21,13 @@ from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.fund.contractual.deferral.rules import deferred_ratei, new_hire
-from ccnl_engine.fund.contractual.models import (
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.fund.contractual.deferral.rules import (
+    deferred_ratei,
+    new_hire,
+)
+from italian_payroll_engine.fund.contractual.models import (
     CATEGORY_UNKNOWN,
     EARLIER_HOURS_UNKNOWN,
     FEATURE,
@@ -31,27 +35,27 @@ from ccnl_engine.fund.contractual.models import (
     UNCOVERED,
     ContractualRun,
 )
-from ccnl_engine.fund.contractual.policies import (
+from italian_payroll_engine.fund.contractual.policies import (
     contributing,
     not_permanent,
     worked_days,
 )
-from ccnl_engine.fund.universal.rules import (
+from italian_payroll_engine.fund.universal.rules import (
     universal_amount,
     universal_fund,
     universal_rules,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.fund.contractual.deferral.rules import NewHire
-    from ccnl_engine.fund.models import (
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.fund.contractual.deferral.rules import NewHire
+    from italian_payroll_engine.fund.models import (
         ContractualFundContribution,
     )
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "PARTIAL_VARIANT",

@@ -23,8 +23,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import WorkInjuryEvent
-from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import (
+from italian_payroll_engine.events import WorkInjuryEvent
+from tests.knowledge.italian_payroll_engine.leave.unpaid_absence_cases import (
     accrued,
     month,
     paid,

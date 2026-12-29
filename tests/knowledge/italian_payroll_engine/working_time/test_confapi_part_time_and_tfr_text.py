@@ -14,10 +14,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

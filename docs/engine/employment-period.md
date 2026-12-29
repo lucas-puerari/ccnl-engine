@@ -77,8 +77,8 @@ La detrazione per lavoro (art. 13 TUIR), l'ulteriore detrazione (L. 207/2024 art
 ```python
 from datetime import date
 
-from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine
-from ccnl_engine.inputs import EmploymentPeriod, Permanent
+from italian_payroll_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
 
 engine = PayrollEngine.bundled()
 employer = EmployerProfile(headcount=Headcount(50))

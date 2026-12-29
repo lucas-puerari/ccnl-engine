@@ -7,12 +7,12 @@ from itertools import starmap
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.term.rules import part_starts
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.term.rules import part_starts
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _RULE = load_ccnl("comunicazione-artigianato-confartigianato").fixed_term_entry_pay
 

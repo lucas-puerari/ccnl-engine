@@ -22,7 +22,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -30,15 +30,15 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.events import AbsenceEvent, OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from tests.knowledge.ccnl_engine.turismo_cases import amount, run
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 _HIRED = date(2025, 1, 1)
 

@@ -17,7 +17,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_training_priority_is_not_exclusive_and_paid_time_is_declared() -> None:
     """D 12 hours keep 149.97 ordinary pay vs zero off-schedule unpaid."""
     path = Path(
-        "src/ccnl_engine/knowledge/census/"
+        "src/italian_payroll_engine/knowledge/census/"
         "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text(encoding="utf-8"))["requirements"]

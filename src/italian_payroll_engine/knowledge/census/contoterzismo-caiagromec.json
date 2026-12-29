@@ -11,7 +11,7 @@
         "section": "Art. 14"
       },
       "discriminant": "weekly_five_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 40"
       },
       "discriminant": "national_underclassification",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "apprentice_pay",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 40"
       },
       "discriminant": "territorial_percentage",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "apprentice_pay",
       "state": "absent",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 19"
       },
       "discriminant": "daily_hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.hourly_divisor,work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.hourly_divisor,work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Allegato 1"
       },
       "discriminant": "national_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Allegato 1"
       },
       "discriminant": "seasonal_agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Art. 2"
       },
       "discriminant": "without_territorial_contract",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Art. 15 bis"
       },
       "discriminant": "annual_twenty_four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "care_leave",
       "state": "absent",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 10bis"
       },
       "discriminant": "agricultural",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "cisoa_supplement",
       "state": "absent",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Art. 42"
       },
       "discriminant": "daily_shared",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "contract_assistance",
       "state": "absent",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Art. 20"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Art. 23"
       },
       "discriminant": "territorial_legacy",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "hardship_allowance",
       "state": "absent",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Art. 13"
       },
       "discriminant": "paid_nonworking_and_working",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_1],work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_1],work_rules.sunday_holidays",
       "calculation": "holiday_pay",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Art. 16"
       },
       "discriminant": "permanent_fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -281,11 +281,11 @@
         "section": "Art. 32"
       },
       "discriminant": "five_months_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[contoterzismo-caiagromec]"
+        "tests/knowledge/italian_payroll_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[contoterzismo-caiagromec]"
       ],
       "remediation": "100% for five months of the calendar from the first day of the leave."
     },
@@ -298,7 +298,7 @@
         "section": "Art. 11"
       },
       "discriminant": "festive",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -313,7 +313,7 @@
         "section": "Art. 11"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -343,13 +343,13 @@
         "section": "Art. 11"
       },
       "discriminant": "festive",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -362,11 +362,11 @@
         "section": "Art. 11"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_contoterzismo_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -379,7 +379,7 @@
         "section": "Art. 32"
       },
       "discriminant": "one_month_full_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -394,7 +394,7 @@
         "section": "Art. 41"
       },
       "discriminant": "changed_schedule",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "part_time_elastic",
       "state": "absent",
       "scenarios": [],
@@ -409,7 +409,7 @@
         "section": "Art. 41"
       },
       "discriminant": "ordinary",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "part_time_supplement",
       "state": "absent",
       "scenarios": [],
@@ -439,7 +439,7 @@
         "section": "Allegato 2"
       },
       "discriminant": "company_size",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "safety_representative_leave",
       "state": "absent",
       "scenarios": [],
@@ -454,7 +454,7 @@
         "section": "Allegato 2"
       },
       "discriminant": "paid_ten_minutes",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "screen_break",
       "state": "absent",
       "scenarios": [],
@@ -469,11 +469,11 @@
         "section": "Art. 20 bis"
       },
       "discriminant": "continuity",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].fixed_allowances[PREMIO_CONTINUITA_5YR/10YR/15YR]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].fixed_allowances[PREMIO_CONTINUITA_5YR/10YR/15YR]",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Paid a twelfth a month (PDF p. 22: 'mese per mese'), tested in tests/knowledge/ccnl_engine/compensation/test_contoterzismo_continuity_premium_text.py. Still to model: the single sum of September, and the difference alone where a territorial agreement has its own premium."
+      "remediation": "Paid a twelfth a month (PDF p. 22: 'mese per mese'), tested in tests/knowledge/italian_payroll_engine/compensation/test_contoterzismo_continuity_premium_text.py. Still to model: the single sum of September, and the difference alone where a territorial agreement has its own premium."
     },
     {
       "id": "sickness_impiegati",
@@ -484,7 +484,7 @@
         "section": "Art. 27"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.impiegato",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -499,7 +499,7 @@
         "section": "Art. 27"
       },
       "discriminant": "operai_carence",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -514,7 +514,7 @@
         "section": "Art. 27"
       },
       "discriminant": "operai_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -529,7 +529,7 @@
         "section": "Art. 11"
       },
       "discriminant": "festive",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -544,7 +544,7 @@
         "section": "Art. 21"
       },
       "discriminant": "alifond",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -574,7 +574,7 @@
         "section": "Art. 38"
       },
       "discriminant": "fixed_term_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -589,7 +589,7 @@
         "section": "Art. 38"
       },
       "discriminant": "fixed_term_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -604,11 +604,11 @@
         "section": "Art. 38"
       },
       "discriminant": "permanent_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
       ],
       "remediation": "work_rules.notice; impiegato level-four test; remaining bands untested."
     },
@@ -621,11 +621,11 @@
         "section": "Art. 38"
       },
       "discriminant": "permanent_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
       ],
       "remediation": "work_rules.notice; operaio level-four collected test."
     },
@@ -653,7 +653,7 @@
         "section": "Art. 19"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -668,7 +668,7 @@
         "section": "Art. 35"
       },
       "discriminant": "seventy_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "tfr_advance",
       "state": "absent",
       "scenarios": [],
@@ -683,7 +683,7 @@
         "section": "Art. 19"
       },
       "discriminant": "fixed_term_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "third_element",
       "state": "absent",
       "scenarios": [],
@@ -698,7 +698,7 @@
         "section": "Art. 20"
       },
       "discriminant": "permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -713,7 +713,7 @@
         "section": "Art. 10"
       },
       "discriminant": "annual_twelve_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "training_leave",
       "state": "absent",
       "scenarios": [],
@@ -728,7 +728,7 @@
         "section": "Art. 29"
       },
       "discriminant": "three_year_two_hundred_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "training_leave",
       "state": "absent",
       "scenarios": [],
@@ -743,7 +743,7 @@
         "section": "Art. 24"
       },
       "discriminant": "own_vehicle",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "transport_reimbursement",
       "state": "absent",
       "scenarios": [],
@@ -758,14 +758,14 @@
         "section": "Art. 25"
       },
       "discriminant": "distance_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
       ],
       "remediation": "work_rules.travel_allowance: 16/28/38/44; collected band boundary tests."
     },
@@ -853,7 +853,7 @@
         "section": "Art. 33"
       },
       "discriminant": "four_months_paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "violence_leave",
       "state": "absent",
       "scenarios": [],
@@ -883,7 +883,7 @@
         "section": "Art. 27"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -898,7 +898,7 @@
         "section": "Art. 27"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],

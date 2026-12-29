@@ -3,7 +3,7 @@
 A regular run outside the employment is described here, so that the
 request raises ``InvalidInputError`` at construction instead of a silent
 result deep in the calculation.  Field types are checked with
-:mod:`ccnl_engine.validators`.
+:mod:`italian_payroll_engine.validators`.
 """
 
 from __future__ import annotations
@@ -11,23 +11,28 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.weather.validators import weather_stop_errors
-from ccnl_engine.compensation.presence.inputs import (
+from italian_payroll_engine.absence.insured.weather.validators import (
+    weather_stop_errors,
+)
+from italian_payroll_engine.compensation.presence.inputs import (
     validate_duty_days,
     validate_presence_days,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.validators import imported_window_errors
-from ccnl_engine.period.request.events.validators import event_errors, settled_errors
-from ccnl_engine.period.request.meal import validate_meal_days
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.validators import require_decimal
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.validators import imported_window_errors
+from italian_payroll_engine.period.request.events.validators import (
+    event_errors,
+    settled_errors,
+)
+from italian_payroll_engine.period.request.meal import validate_meal_days
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.validators import require_decimal
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.run.models import PayrollRun
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.models import PayrollRun
+    from italian_payroll_engine.run.types import PeriodId
 
 __all__ = [
     "check_day_counts",
@@ -72,11 +77,11 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     Raises:
         InvalidInputError: When the regular run has no day of employment
             (:func:`employment_gap`), an event does not fit the employment
-            (:func:`~ccnl_engine.period.request.events.validators.event_errors`),
+            (:func:`~italian_payroll_engine.period.request.events.validators.event_errors`),
             states a settlement or a notice a closed run paid
-            (:func:`~ccnl_engine.period.request.events.validators.settled_errors`)
+            (:func:`~italian_payroll_engine.period.request.events.validators.settled_errors`)
             or an imported extra-month window holds more than it could
-            (:func:`~ccnl_engine.extra_month.balance.validators.imported_window_errors`).
+            (:func:`~italian_payroll_engine.extra_month.balance.validators.imported_window_errors`).
     """
     period = request.employment_period
     gap = employment_gap(request.period_id, request.run, period)

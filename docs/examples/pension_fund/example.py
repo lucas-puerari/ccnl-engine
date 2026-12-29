@@ -3,7 +3,7 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -11,7 +11,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import NoPensionFund, PensionFundEnrolment, Permanent
+from italian_payroll_engine.inputs import NoPensionFund, PensionFundEnrolment, Permanent
 
 engine = PayrollEngine.bundled()
 

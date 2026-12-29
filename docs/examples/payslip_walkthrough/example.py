@@ -5,7 +5,7 @@ Every amount in the public payslip guides comes from this calculation.
 
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -13,7 +13,7 @@ from ccnl_engine import (
     PayrollEngine,
     PeriodFacts,
 )
-from ccnl_engine.inputs import FamilyComposition, Permanent
+from italian_payroll_engine.inputs import FamilyComposition, Permanent
 
 
 def amounts() -> dict[str, Decimal]:

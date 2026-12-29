@@ -2,7 +2,7 @@
 
 Every coverage cell comes from one derivation: the capability registry of
 the fiscal year, lowered for a CCNL by the ``missing`` notes of its file
-(``ccnl_engine.capability.support.services``).  The index and the
+(``italian_payroll_engine.capability.support.services``).  The index and the
 matrix render the same :func:`coverage_cells`, so they cannot disagree.
 
 Functional coverage, source quality, completeness and readiness are separate
@@ -22,27 +22,27 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.census.loaders import load_census
-from ccnl_engine.agreement.facade import NoteKind
-from ccnl_engine.bundle.loaders import resources
-from ccnl_engine.capability.loaders import (
+from italian_payroll_engine.agreement.census.loaders import load_census
+from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.bundle.loaders import resources
+from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
     CapabilityImplementation,
 )
-from ccnl_engine.capability.support.services import ccnl_capabilities
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.limitation.models import LimitationStatus
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.capability.support.services import ccnl_capabilities
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.limitation.models import LimitationStatus
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.completeness.survey import load_survey
 from scripts.documentation.workers.rules import by_workers, workers_text
 from scripts.provenance.rules import inventory
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.registry.models import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.registry.models import (
         CapabilityCatalog,
         CapabilityEntry,
     )

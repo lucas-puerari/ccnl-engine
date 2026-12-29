@@ -9,14 +9,14 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.week.divisor import WeekDivisor
-from ccnl_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.week.divisor import WeekDivisor
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _DAY = date(2026, 3, 10)
 

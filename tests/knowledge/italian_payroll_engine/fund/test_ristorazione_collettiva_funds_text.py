@@ -24,8 +24,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import FixedTerm, WeeklyHours
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, run
+from italian_payroll_engine.inputs import FixedTerm, WeeklyHours
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

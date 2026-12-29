@@ -1,4 +1,4 @@
-# `ccnl_engine.results`
+# `italian_payroll_engine.results`
 
 Leggi qui i tipi del risultato quando devi controllare stato di verifica, blocchi, decisioni, problemi, limiti del modello, funzioni mancanti, esecuzioni escluse dall'anno, conti contabili e righe di versamento.
 
@@ -6,67 +6,67 @@ Leggi qui i tipi del risultato quando devi controllare stato di verifica, blocch
 
 Per pagabilità, blocchi, decisioni e dimensioni dello stato di verifica, leggi [come leggere un risultato](../trust/reading-a-result.md).
 
-::: ccnl_engine.results.PUBLIC_FACTS
+::: italian_payroll_engine.results.PUBLIC_FACTS
 
-::: ccnl_engine.results.AccountKind
+::: italian_payroll_engine.results.AccountKind
 
-::: ccnl_engine.results.BlockerCode
+::: italian_payroll_engine.results.BlockerCode
 
-::: ccnl_engine.results.CalculationDecision
+::: italian_payroll_engine.results.CalculationDecision
 
-::: ccnl_engine.results.CalculationIssue
+::: italian_payroll_engine.results.CalculationIssue
 
-::: ccnl_engine.results.CalculationStatus
+::: italian_payroll_engine.results.CalculationStatus
 
-::: ccnl_engine.results.IssueCause
+::: italian_payroll_engine.results.IssueCause
 
-::: ccnl_engine.results.CapabilityGap
+::: italian_payroll_engine.results.CapabilityGap
 
-::: ccnl_engine.results.CapabilityScope
+::: italian_payroll_engine.results.CapabilityScope
 
-::: ccnl_engine.results.CoverageStatus
+::: italian_payroll_engine.results.CoverageStatus
 
-::: ccnl_engine.results.DecisionOrigin
+::: italian_payroll_engine.results.DecisionOrigin
 
-::: ccnl_engine.results.EvidenceStatus
+::: italian_payroll_engine.results.EvidenceStatus
 
-::: ccnl_engine.results.LimitationStatus
+::: italian_payroll_engine.results.LimitationStatus
 
-::: ccnl_engine.results.ModelLimitation
+::: italian_payroll_engine.results.ModelLimitation
 
-::: ccnl_engine.results.MonetaryImpact
+::: italian_payroll_engine.results.MonetaryImpact
 
-::: ccnl_engine.results.Payability
+::: italian_payroll_engine.results.Payability
 
-::: ccnl_engine.results.RemittanceColumn
+::: italian_payroll_engine.results.RemittanceColumn
 
-::: ccnl_engine.results.RemittanceLine
+::: italian_payroll_engine.results.RemittanceLine
 
-::: ccnl_engine.results.ResultAssurance
+::: italian_payroll_engine.results.ResultAssurance
 
-::: ccnl_engine.results.ResultBlocker
+::: italian_payroll_engine.results.ResultBlocker
 
-::: ccnl_engine.results.ResultTotal
+::: italian_payroll_engine.results.ResultTotal
 
-::: ccnl_engine.results.UncoveredRun
+::: italian_payroll_engine.results.UncoveredRun
 
-::: ccnl_engine.results.UnresolvedRequirement
+::: italian_payroll_engine.results.UnresolvedRequirement
 
 ## Risultato in JSON { #json-form-of-a-result }
 
 Usa `result_to_json` per esportare `PeriodResult`, `CompetenceYearResult` o `TaxYearResult`. Il JSON usa gli stessi valori con tag della richiesta. Contiene tutti i campi sotto `result` e, sotto `derived`, `is_payable`, `is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices` e i totali, che chi legge fuori da Python non potrebbe calcolare. È solo un formato di uscita: per ottenere un risultato, ricalcola la richiesta, non rileggere il JSON.
 
-::: ccnl_engine.results.result_to_json
+::: italian_payroll_engine.results.result_to_json
 
-::: ccnl_engine.results.ExtraMonthProgress
+::: italian_payroll_engine.results.ExtraMonthProgress
 
-::: ccnl_engine.results.PayslipLine
+::: italian_payroll_engine.results.PayslipLine
 
-::: ccnl_engine.results.Progressives
+::: italian_payroll_engine.results.Progressives
 
-::: ccnl_engine.results.VoceUnit
+::: italian_payroll_engine.results.VoceUnit
 
-::: ccnl_engine.results.VoceSide
+::: italian_payroll_engine.results.VoceSide
 
 ## Confronto con un altro cedolino { #comparing-with-another-payroll }
 
@@ -80,18 +80,18 @@ Per confrontare un'esecuzione con un cedolino calcolato sugli stessi fatti, crea
 --8<-- "docs/examples/comparison/example.py"
 ```
 
-::: ccnl_engine.results.compare_totals
+::: italian_payroll_engine.results.compare_totals
 
-::: ccnl_engine.results.TOTALS
+::: italian_payroll_engine.results.TOTALS
 
-::: ccnl_engine.results.TotalsComparison
+::: italian_payroll_engine.results.TotalsComparison
 
-::: ccnl_engine.results.TotalDifference
+::: italian_payroll_engine.results.TotalDifference
 
-::: ccnl_engine.results.ProviderItem
+::: italian_payroll_engine.results.ProviderItem
 
-::: ccnl_engine.results.UnreconciledItem
+::: italian_payroll_engine.results.UnreconciledItem
 
-::: ccnl_engine.results.RequiredFact
+::: italian_payroll_engine.results.RequiredFact
 
-::: ccnl_engine.results.FactEnforcement
+::: italian_payroll_engine.results.FactEnforcement

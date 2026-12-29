@@ -9,13 +9,13 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.apprenticeship.period import _find_period_index
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import OutOfScopeError
-from tests.unit.ccnl_engine.builders import make_ccnl_dict, make_minimal_ccnl
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.apprenticeship.period import _find_period_index
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import OutOfScopeError
+from tests.unit.italian_payroll_engine.builders import make_ccnl_dict, make_minimal_ccnl
 
 _AS_OF = date(2026, 6, 1)
 

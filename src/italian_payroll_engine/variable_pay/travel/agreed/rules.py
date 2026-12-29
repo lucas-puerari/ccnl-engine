@@ -23,16 +23,16 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
 
 __all__ = [
     "AGREED_DIARIA",

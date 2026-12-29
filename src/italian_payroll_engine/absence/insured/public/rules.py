@@ -27,23 +27,23 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.absence.insured.extraordinary.models import (
+    from italian_payroll_engine.absence.insured.extraordinary.models import (
         ExtraordinaryLeaveRates,
     )
-    from ccnl_engine.absence.insured.public.models import (
+    from italian_payroll_engine.absence.insured.public.models import (
         EmployerPaidLeave,
         PublicLeave,
     )
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "PublicPay",

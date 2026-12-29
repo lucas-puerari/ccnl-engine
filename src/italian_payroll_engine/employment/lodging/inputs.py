@@ -11,7 +11,7 @@ what the worker pays for it ("ad esempio, quello concesso al portiere di uno
 stabile": Min. Finanze circ. 326/E of 23 December 1997, par. 2.3.2.3).
 
 The engine adds that fringe benefit itself: a caller who states the lodging
-here sends no :class:`~ccnl_engine.variable_pay.inputs.FringeEvent` for it,
+here sends no :class:`~italian_payroll_engine.variable_pay.inputs.FringeEvent` for it,
 or the benefit is counted twice (a fringe event carries no marker of what it
 values).  The extra allowances of art. 115 (lifts, staircases, intercoms,
 cleaning, boilers, mail, door, standby, entrances, keys) depend on the
@@ -26,8 +26,8 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import cast
 
-from ccnl_engine.collection.validators import frozenset_of
-from ccnl_engine.validators import (
+from italian_payroll_engine.collection.validators import frozenset_of
+from italian_payroll_engine.validators import (
     parse_enum,
     require_date,
     require_decimal,

@@ -12,11 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.services import month_deductions, month_without_pay
-from ccnl_engine.events import AbsenceEvent, BonusEvent
-from tests.mutation.ccnl_engine.absence.month.quota_builders import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.services import (
+    month_deductions,
+    month_without_pay,
+)
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent
+from tests.mutation.italian_payroll_engine.absence.month.quota_builders import (
     CHAIN,
     days_off,
     month_terms,

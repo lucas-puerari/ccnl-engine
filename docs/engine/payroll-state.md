@@ -40,7 +40,7 @@ Alla cessazione, il motore liquida le mensilità aggiuntive che sarebbero pagate
 
 Due casi bloccano invece la liquidazione: `extra_month_paid_before_termination` se una mensilità della finestra era già pagata, perché il residuo non è calcolato; `termination_window_absences_unknown` se mancano le assenze dei mesi precedenti della finestra, che possono sospendere la maturazione. `CompetenceYearPlan` risolve entrambi.
 
-Per conservare lo stato tra esecuzioni usa `ccnl_engine.inputs.stored_state_to_json` e `stored_state_from_json`. Un `StoredState` contiene stato, produttore e migrazioni. Al primo salvataggio `stored_closing_state(result)` registra il motore e la `bundle_version` del repository letto dal risultato, anche se iniettato e diverso dal bundle installato. Se un piano annuale ripetuto sullo stato finale non produce pagamenti né stato, questa funzione lo rifiuta: conserva il `StoredState` iniziale e il suo produttore. `stored_imported_state(state)` registra invece saldi di un altro fornitore (`StateOrigin.OPENING_BALANCES`, senza versione del bundle).
+Per conservare lo stato tra esecuzioni usa `italian_payroll_engine.inputs.stored_state_to_json` e `stored_state_from_json`. Un `StoredState` contiene stato, produttore e migrazioni. Al primo salvataggio `stored_closing_state(result)` registra il motore e la `bundle_version` del repository letto dal risultato, anche se iniettato e diverso dal bundle installato. Se un piano annuale ripetuto sullo stato finale non produce pagamenti né stato, questa funzione lo rifiuta: conserva il `StoredState` iniziale e il suo produttore. `stored_imported_state(state)` registra invece saldi di un altro fornitore (`StateOrigin.OPENING_BALANCES`, senza versione del bundle).
 
 Il JSON contiene `PeriodState.SCHEMA_VERSION`, produttore e migrazioni. La lettura verifica solo lo schema; conserva il produttore per la revisione, anche dopo aggiornamenti del motore o del bundle. Anche un nuovo salvataggio non lo sostituisce. Un JSON con `engine_version` e `bundle_version` al livello superiore viene letto come prodotto da quelle versioni. Gli schemi precedenti vengono migrati un passo alla volta, tramite una tabella interna, prima della decodifica; `StoredState.migrations` registra ogni passaggio con la versione del motore, distinta dal produttore. Ogni nuovo schema richiede il proprio passaggio, verificato da un test. Lo schema 15 ha aggiunto le quote TFR: per uno stato di schema 14 sono note solo dall'anno successivo all'ultima esecuzione chiusa. Schemi futuri o anteriori al primo schema conservato sono rifiutati: ricalcola o importa i totali con `OpeningBalances`. Un registro interno esplicito identifica ogni valore per nome di tipo, mai per percorso di modulo, e lo ricostruisce col costruttore. Dati malformati o estranei causano `InvalidInputError`.
 
@@ -71,11 +71,11 @@ IRPEF previsionale e conguaglio usano `WithholdingSchedule`: uno slot per pagame
 ```python
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine,
     TaxYearPlan,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 employment = Employment(

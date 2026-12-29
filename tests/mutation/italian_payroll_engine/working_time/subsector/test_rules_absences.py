@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 _CCNL = "logistica-trasporto-confetra"
 _MEMBERS = "cooperazione_soci"

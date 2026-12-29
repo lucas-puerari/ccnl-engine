@@ -6,7 +6,7 @@ no systematic error. Amounts are owned by the reference cases, the oracle
 tests and the per-contract loader tests.
 
 The same scan checks the minimum INPS base of every level
-(:mod:`tests.knowledge.ccnl_engine.contribution.oracles`): a full month
+(:mod:`tests.knowledge.italian_payroll_engine.contribution.oracles`): a full month
 of a full-time worker is contributed on at least 26 daily floors, unless
 art. 7 c. 5 D.L. 463/1983 excludes the worker or a blocker on the INPS
 amounts says the minimum is undetermined.
@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -31,10 +31,10 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.facade import CCNL, TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     AgriculturalZone,
     ContributableHours,
     CurrentYearTaxFacts,
@@ -44,21 +44,21 @@ from ccnl_engine.inputs import (
     PublicEndOfService,
     WeeklyHours,
 )
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.results import BlockerCode, CalculationStatus
-from tests.integration.ccnl_engine.surtax.residence.builders import resident
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.results import BlockerCode, CalculationStatus
+from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     AGRICULTURAL_OPERAIO_MONTHLY_FLOOR,
     FULL_TIME_MONTHLY_CONTRIBUTION_FLOOR,
     contribution_base,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import (
     new_hire,
     pricing_category,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.models import Level
 
 _ENGINE = PayrollEngine.bundled()
 _SLUGS = [info.ccnl_id for info in PayrollEngine.bundled().list_contracts()]

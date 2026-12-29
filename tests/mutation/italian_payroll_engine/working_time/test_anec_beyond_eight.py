@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,9 +23,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import HolidayWorkEvent, NightShiftEvent
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from ccnl_engine.working_time.inputs import HolidayWorkKind
+from italian_payroll_engine.events import HolidayWorkEvent, NightShiftEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind
 
 
 def _decision(event: NightShiftEvent | HolidayWorkEvent) -> tuple[str, Decimal | None]:

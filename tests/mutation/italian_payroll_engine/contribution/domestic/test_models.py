@@ -5,11 +5,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.contribution.domestic.models import DomesticInpsRates
-from ccnl_engine.contribution.domestic.rules import (
+from italian_payroll_engine.contribution.domestic.models import DomesticInpsRates
+from italian_payroll_engine.contribution.domestic.rules import (
     resolve_domestic_inps_rate,
 )
-from tests.unit.ccnl_engine.builders import (
+from tests.unit.italian_payroll_engine.builders import (
     DOMESTIC_CONTRIBUTIONS,
 )
 

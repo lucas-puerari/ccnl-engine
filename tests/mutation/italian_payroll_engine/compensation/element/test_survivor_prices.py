@@ -3,18 +3,18 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.seniority.definitions import PromotionRepricing
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 
 def test_earned_increment_uses_employees_category_price() -> None:

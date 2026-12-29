@@ -11,10 +11,13 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.holiday.rules import covered_target_holidays
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+from italian_payroll_engine.sickness.holiday.rules import covered_target_holidays
 
 
 def _november_fourths(year: int, *, named: bool | None) -> set[date]:

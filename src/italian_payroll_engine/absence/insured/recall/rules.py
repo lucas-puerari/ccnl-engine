@@ -13,16 +13,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.extra_month.days import absence_days
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.days import absence_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 __all__ = ["paid_directly", "unpaid_days"]
 

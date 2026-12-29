@@ -14,31 +14,39 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodInput
-from ccnl_engine.compensation.raccordo.services import (
+from italian_payroll_engine import Employment, PayrollRun, PeriodInput
+from italian_payroll_engine.compensation.raccordo.services import (
     ERC_UNKNOWN,
     erc_decisions,
     erc_of,
     erc_rules,
     erc_settlement,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import CompetencePeriod, RaccordoElementEarning
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import (
+    CompetencePeriod,
+    RaccordoElementEarning,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.legal_scenario
 

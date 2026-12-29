@@ -11,9 +11,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.overtime.day.rules import DayEvents
-from ccnl_engine.working_time.overtime.week.rules import (
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
+from italian_payroll_engine.working_time.overtime.week.rules import (
     earlier_hours_unknown,
     extra_hours_before,
 )

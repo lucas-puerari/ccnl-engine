@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _LEVELS = {level.code: level for level in load_ccnl("commercio-confcommercio").levels}
 _DATES = (date(2025, 10, 1), date(2025, 11, 1), date(2026, 11, 1), date(2027, 2, 1))

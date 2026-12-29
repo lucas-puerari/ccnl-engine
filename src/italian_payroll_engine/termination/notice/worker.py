@@ -3,7 +3,7 @@
 A resignation without just cause owes the notice to the
 employer: worked in full it settles nothing, so only the
 unworked days of the notice of the CCNL band make the worker owe the
-indemnity (art. 2118 c.c.): :mod:`~ccnl_engine.termination.notice.debt`.
+indemnity (art. 2118 c.c.): :mod:`~italian_payroll_engine.termination.notice.debt`.
 """
 
 from __future__ import annotations
@@ -11,20 +11,22 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
-from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
-from ccnl_engine.termination.notice.protection.rules import probation_period
-from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.workdays import period_of
-from ccnl_engine.types import present
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.apprentice.rules import (
+    apprentice_end_period,
+)
+from italian_payroll_engine.termination.notice.fixed_term.rules import held_to_term
+from italian_payroll_engine.termination.notice.protection.rules import probation_period
+from italian_payroll_engine.termination.notice.service.rules import service_band
+from italian_payroll_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.rules import NoticePeriod
-    from ccnl_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from italian_payroll_engine.termination.notice.rules import NoticePeriod
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["resignation_period", "resignation_unworked_days"]
 

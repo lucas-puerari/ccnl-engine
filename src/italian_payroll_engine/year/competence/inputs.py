@@ -8,44 +8,44 @@ from datetime import date, datetime
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.inputs import CalendarOverride
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.calendar.tax_year.rules import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.inputs import CalendarOverride
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.tax_year.rules import (
     DEFAULT_PAYMENT_DAY,
     LAST_PAYMENT_DAY,
     monthly_payment_date,
 )
-from ccnl_engine.collection.validators import (
+from italian_payroll_engine.collection.validators import (
     items_of_type,
 )
-from ccnl_engine.employer.inputs import EmployerProfile
-from ccnl_engine.employment.change.inputs import EmploymentChange, timeline
-from ccnl_engine.employment.change.services import Timeline
-from ccnl_engine.employment.inputs import Employment
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.leave.study.validators import study_permit_errors
-from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.period.request.events.validators import (
+from italian_payroll_engine.employer.inputs import EmployerProfile
+from italian_payroll_engine.employment.change.inputs import EmploymentChange, timeline
+from italian_payroll_engine.employment.change.services import Timeline
+from italian_payroll_engine.employment.inputs import Employment
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.leave.study.validators import study_permit_errors
+from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.request.events.validators import (
     once_per_employment_errors,
     paternity_errors,
     repeated_paternity_errors,
     shared_day_errors,
 )
-from ccnl_engine.run.models import PayrollRun, PayrollRunId
-from ccnl_engine.types import FrozenDict
-from ccnl_engine.validators import (
+from italian_payroll_engine.run.models import PayrollRun, PayrollRunId
+from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.validators import (
     reject,
     require_instances,
     require_int,
 )
-from ccnl_engine.year.competence.apprentice import employment_on
-from ccnl_engine.year.competence.validators import run_key, runs_keyed
+from italian_payroll_engine.year.competence.apprentice import employment_on
+from italian_payroll_engine.year.competence.validators import run_key, runs_keyed
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.facade import WorkEvent
 
 __all__ = ["CompetenceYearPlan"]
 
@@ -130,7 +130,7 @@ class CompetenceYearPlan:
             :attr:`periods` or :attr:`payment_dates` is not a month or a
             run id of :attr:`year`, two keys name the same run, an
             employment change is not valid (see
-            :func:`~ccnl_engine.employment.change.inputs.timeline`),
+            :func:`~italian_payroll_engine.employment.change.inputs.timeline`),
             :attr:`default_facts` carries events, a payment date precedes
             its run month, or ``payment_day`` is outside 1-28.
     """
@@ -232,7 +232,7 @@ class CompetenceYearPlan:
         """Return the employment of ``run`` paid on ``paid_on``.
 
         Returns:
-            :func:`~ccnl_engine.year.competence.apprentice.employment_on`.
+            :func:`~italian_payroll_engine.year.competence.apprentice.employment_on`.
         """
         return employment_on(self._timeline, run, paid_on, self.year)
 

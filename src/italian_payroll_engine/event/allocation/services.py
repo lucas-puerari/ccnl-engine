@@ -6,8 +6,10 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.parental.hourly.cumulation import check_cumulation
-from ccnl_engine.absence.month.room.rules import (
+from italian_payroll_engine.absence.insured.parental.hourly.cumulation import (
+    check_cumulation,
+)
+from italian_payroll_engine.absence.month.room.rules import (
     HOURLY_SUSPENSIONS,
     PAID_SUSPENSIONS,
     UNPAID_LEAVES,
@@ -15,67 +17,69 @@ from ccnl_engine.absence.month.room.rules import (
     absent_days,
     deduction_order,
 )
-from ccnl_engine.absence.month.room.services import (
+from italian_payroll_engine.absence.month.room.services import (
     insured_in_room,
 )
-from ccnl_engine.absence.month.room.validators import check_days_held_once
-from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.employment.context.models import EffectiveDateContext
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.allocation.rules import processing_order
-from ccnl_engine.event.allocation.stretch.services import (
+from italian_payroll_engine.absence.month.room.validators import check_days_held_once
+from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
+from italian_payroll_engine.employment.context.models import EffectiveDateContext
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.allocation.rules import processing_order
+from italian_payroll_engine.event.allocation.stretch.services import (
     by_stretch,
     changed_absences,
     changed_room,
     on_its_days,
     stretch_issues,
 )
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
     NoticeIndemnityEvent,
     WorkEvent,
 )
-from ccnl_engine.event.registry.handlers import (
+from italian_payroll_engine.event.registry.handlers import (
     _HANDLER_REGISTRY,
     _EventHandlerCtx,
     _EventHandlerFn,
 )
-from ccnl_engine.event.total.handlers import (
+from italian_payroll_engine.event.total.handlers import (
     _EventAccumulator,
     _EventTotals,
 )
-from ccnl_engine.ledger.models import LedgerEntry
-from ccnl_engine.ledger.posting.services import post as _post
-from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.regime.eligibility.rules import RegimeFacts
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.month.validators import (
+from italian_payroll_engine.ledger.models import LedgerEntry
+from italian_payroll_engine.ledger.posting.services import post as _post
+from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.month.validators import (
     check_absences_off_sick_days,
     month_issues,
 )
-from ccnl_engine.sickness.term.rules import SicknessTerms
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
-    from ccnl_engine.event.allocation.stretch.services import StretchTerms
-    from ccnl_engine.event.handlers import FringeThreshold
-    from ccnl_engine.leave.handlers import LeaveTerms
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.regime.models import PreferentialTaxRegime
-    from ccnl_engine.regime.room.rules import SubstituteRoom
-    from ccnl_engine.termination.notice.services import NoticeTerms
-    from ccnl_engine.variable_pay.models import TravelAllowanceRules
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-    from ccnl_engine.working_time.presence.handlers import PresenceTerms
-    from ccnl_engine.working_time.standby.handlers import StandbyTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.compensation.polling_duty.rules import PollingDutyTerms
+    from italian_payroll_engine.event.allocation.stretch.services import StretchTerms
+    from italian_payroll_engine.event.handlers import FringeThreshold
+    from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.regime.models import PreferentialTaxRegime
+    from italian_payroll_engine.regime.room.rules import SubstituteRoom
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.availability.handlers import (
+        AvailabilityTerms,
+    )
+    from italian_payroll_engine.working_time.presence.handlers import PresenceTerms
+    from italian_payroll_engine.working_time.standby.handlers import StandbyTerms
 
 
 _NO_FACTS = RegimeFacts()

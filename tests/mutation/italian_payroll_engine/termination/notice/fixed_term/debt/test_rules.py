@@ -7,23 +7,29 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.causes import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.termination.notice.debt.services import owed_by_worker
-from ccnl_engine.termination.notice.fixed_term.debt.rules import (
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.termination.notice.debt.services import owed_by_worker
+from italian_payroll_engine.termination.notice.fixed_term.debt.rules import (
     early_end_debt,
     fault_notice,
     worker_owes,
 )
-from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-from ccnl_engine.termination.notice.services import NoticeTerms
+from italian_payroll_engine.termination.notice.fixed_term.models import FixedTermEnd
+from italian_payroll_engine.termination.notice.services import NoticeTerms
 
 _DISMISSED = TerminationCause.DISMISSAL
 _RESIGNED = TerminationCause.RESIGNATION

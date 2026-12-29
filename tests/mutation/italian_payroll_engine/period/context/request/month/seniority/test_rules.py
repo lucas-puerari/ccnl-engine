@@ -12,14 +12,16 @@ from itertools import starmap
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import SeniorityPromotion
-from ccnl_engine.period.context.request.month.seniority.rules import stretch_seniorities
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import SeniorityPromotion
+from italian_payroll_engine.period.context.request.month.seniority.rules import (
+    stretch_seniorities,
+)
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _SENIORITY = new_hire(2020)
 _IN_2024 = SeniorityPromotion(date(2024, 1, 1), "5")

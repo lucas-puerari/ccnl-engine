@@ -3,13 +3,13 @@
 The surtax of tax year N is determined once, by the conguaglio (the run
 that closes the last withholding slot of N, or the last run of the
 employment), and withheld on the payslips of N+1 by statutory
-installments (:mod:`~ccnl_engine.surtax.obligation.models`).  A
+installments (:mod:`~italian_payroll_engine.surtax.obligation.models`).  A
 run therefore withholds:
 
 - the installments due on it of the surtax determined by an earlier
   conguaglio, carried in the opening obligations;
 - on the last run of the employment, the whole surtax of its own tax year
-  as well (:mod:`~ccnl_engine.surtax.conguaglio.rules`);
+  as well (:mod:`~italian_payroll_engine.surtax.conguaglio.rules`);
 - the surtax an earlier run of the year could not withhold for lack of
   pay, first.
 
@@ -23,31 +23,31 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.prior.rules import surtax_withheld
-from ccnl_engine.surtax.conguaglio.rules import (
+from italian_payroll_engine.irpef.prior.rules import surtax_withheld
+from italian_payroll_engine.surtax.conguaglio.rules import (
     ConguaglioSurtax,
     conguaglio_surtax,
     installment_decision,
 )
-from ccnl_engine.surtax.obligation.models import (
+from italian_payroll_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxPart,
 )
-from ccnl_engine.surtax.residence.rules import (
+from italian_payroll_engine.surtax.residence.rules import (
     residence_unknown_decisions,
 )
-from ccnl_engine.surtax.stage.rules import (
+from italian_payroll_engine.surtax.stage.rules import (
     SurtaxOutcome,
     compute_surtax,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.surtax.obligation.models import SurtaxObligation
+    from italian_payroll_engine.surtax.obligation.models import SurtaxObligation
 
 __all__ = ["RunSurtax", "run_surtax"]
 

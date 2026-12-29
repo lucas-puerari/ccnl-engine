@@ -6,9 +6,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def stated_opening(request: PeriodCalculationRequest) -> PeriodState:

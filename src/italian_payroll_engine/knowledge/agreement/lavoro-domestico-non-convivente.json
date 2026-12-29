@@ -110,7 +110,7 @@
           "applies_when": {
             "effective_from": "2027-01-01"
           },
-          "remediation": "Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/ccnl_engine/seniority/test_domestic_seniority_share.py.",
+          "remediation": "Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/italian_payroll_engine/seniority/test_domestic_seniority_share.py.",
           "status": "resolved"
         }
       },
@@ -3053,7 +3053,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "8c5de71f8cfc24a4531f0bbe5e9f077ccb56611ba72f7446a8d7d37bad4fb7ae",
+    "source_hash": "479c22bc37a2aed57a5c40a439ed0224145b61f6b77055130e6bf2d3904d599b",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

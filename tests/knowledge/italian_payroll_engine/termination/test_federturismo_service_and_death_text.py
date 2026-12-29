@@ -21,11 +21,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from tests.knowledge.ccnl_engine.federturismo_cases import items, run
-from tests.knowledge.ccnl_engine.termination.builders import decision
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.federturismo_cases import items, run
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

@@ -14,7 +14,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,20 +24,20 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.assurance.rules import assess
-from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.capability.trace.models import TraceState
-from ccnl_engine.capability.trace.services import build_traces
-from ccnl_engine.contribution.inail.services import INAIL_RATE_UNKNOWN
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.assurance.rules import assess
+from italian_payroll_engine.capability.results import CapabilityReport
+from italian_payroll_engine.capability.trace.models import TraceState
+from italian_payroll_engine.capability.trace.services import build_traces
+from italian_payroll_engine.contribution.inail.services import INAIL_RATE_UNKNOWN
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     EngineMode,
@@ -45,9 +45,9 @@ from ccnl_engine.inputs import (
     Permanent,
     WeeklyHours,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.results import BlockerCode, ResultTotal
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.results import BlockerCode, ResultTotal
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
 _COST = frozenset({ResultTotal.EMPLOYER_COST})

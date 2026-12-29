@@ -11,19 +11,19 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.types import present
-from ccnl_engine.working_time.week.long.rules import long_week_bands
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.week.long.rules import long_week_bands
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.part_time.models import (
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.part_time.models import (
         PermitIndemnity,
         WeekendPartTime,
     )
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["with_part_time_pay"]
 

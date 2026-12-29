@@ -7,10 +7,10 @@ carries its ``valid_until``; ``period=`` lists only the levels a run of that
 competence month accepts.
 """
 
-from ccnl_engine import Employment, PayrollEngine
-from ccnl_engine.catalog import get_ccnl, search_ccnls
-from ccnl_engine.events import PeriodId
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine import Employment, PayrollEngine
+from italian_payroll_engine.catalog import get_ccnl, search_ccnls
+from italian_payroll_engine.events import PeriodId
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 

@@ -5,22 +5,22 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import (
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import (
     calculate_competence_year,
 )
-from tests.knowledge.ccnl_engine.period.builders import (
+from tests.knowledge.italian_payroll_engine.period.builders import (
     competence_year,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import TaxSector
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import TaxSector
+    from italian_payroll_engine.sector.models import YearRules
 
 
 class _RehashingRepository(BundledKnowledgeRepository):

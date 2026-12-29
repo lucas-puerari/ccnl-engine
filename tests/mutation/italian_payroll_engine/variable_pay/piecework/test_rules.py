@@ -9,21 +9,21 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import PieceworkEvent
-from ccnl_engine.variable_pay.piecework.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import PieceworkEvent
+from italian_payroll_engine.variable_pay.piecework.models import (
     PieceworkGuarantee,
     PieceworkRules,
 )
-from ccnl_engine.variable_pay.piecework.rules import (
+from italian_payroll_engine.variable_pay.piecework.rules import (
     piecework_floor,
     piecework_in_premiums,
     piecework_rules,
 )
-from ccnl_engine.working_time.hourly.policies import PIECEWORK, HourlyTerms
+from italian_payroll_engine.working_time.hourly.policies import PIECEWORK, HourlyTerms
 
 _DAY = date(2026, 9, 30)
 _EVENT = PieceworkEvent(_DAY, Decimal(100), Decimal(0))

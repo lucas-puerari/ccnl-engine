@@ -14,12 +14,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import HolidayWorkEvent, StandbyEvent, StandbyKind
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.inputs import HolidayWorkKind
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    StandbyEvent,
+    StandbyKind,
+)
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _DAY = date(2026, 3, 10)
 

@@ -13,11 +13,15 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.models import AccrualFacts
-    from ccnl_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.accrual.models import AccrualFacts
+    from italian_payroll_engine.leave.models import LeaveRules
 
 __all__ = ["OPERAIO_SERVICE", "ferie_months", "operaio_service_notice"]
 

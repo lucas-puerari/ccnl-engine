@@ -6,20 +6,22 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.second_level.inputs import SecondLevelAgreement
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
     DecisionOrigin,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.second_level.inputs import (
+        SecondLevelElement,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "CAPABILITY",

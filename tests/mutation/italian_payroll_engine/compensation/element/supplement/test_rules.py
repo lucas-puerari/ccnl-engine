@@ -9,15 +9,15 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.compensation.element.supplement.rules import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.compensation.element.supplement.rules import (
     apprentice_supplements,
     monthly_equivalent,
     percentage_supplement,
     role_supplements,
 )
-from ccnl_engine.compensation.models import Allowance
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.compensation.models import Allowance
+from tests.unit.italian_payroll_engine.builders import _series
 
 _DAY = date(2026, 6, 1)
 

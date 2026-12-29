@@ -5,22 +5,25 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from ccnl_engine.pay_item.facade import TfrAdvanceItem
-from ccnl_engine.pay_item.services import _make_entry, _require_resolution
-from ccnl_engine.severance.advance.inputs import FEATURE
-from ccnl_engine.severance.settlement.decision.services import _location, _ruleset_name
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.pay_item.facade import TfrAdvanceItem
+from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.severance.advance.inputs import FEATURE
+from italian_payroll_engine.severance.settlement.decision.services import (
+    _location,
+    _ruleset_name,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.severance.advance.tax.rules import AdvanceTax
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.severance.advance.tax.rules import AdvanceTax
 
 __all__ = [
     "ADVANCE_TAXED",

@@ -12,12 +12,12 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.offset.services import offset_fourteenth
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.pay_item.facade import ExtraMonthEarning, PayItem
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.extra_month.offset.services import offset_fourteenth
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import ExtraMonthEarning, PayItem
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _ZERO,
     _apply_extra_month_policy,
     _make_entry,
@@ -28,14 +28,19 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
-    from ccnl_engine.pay_item.facade import CompetencePeriod
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.decision.models import (
+        CalculationDecision,
+        CalculationIssue,
+    )
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.offset.models import (
+        FourteenthPriorExtraOffset,
+    )
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
 
 __all__ = ["ExtraMonthSettlement", "settle_extra_months"]
 

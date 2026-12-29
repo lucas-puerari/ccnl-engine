@@ -6,28 +6,30 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import in_engine_context
-from ccnl_engine.assurance.models import ResultAssurance
-from ccnl_engine.assurance.rules import assess_nothing_computed
-from ccnl_engine.ledger.remittance.models import remittance_summary
-from ccnl_engine.year.coverage.models import PaymentsCoverage
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
+from italian_payroll_engine.amount.policies import in_engine_context
+from italian_payroll_engine.assurance.models import ResultAssurance
+from italian_payroll_engine.assurance.rules import assess_nothing_computed
+from italian_payroll_engine.ledger.remittance.models import remittance_summary
+from italian_payroll_engine.year.coverage.models import PaymentsCoverage
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.models import ResultBlocker
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.calendar.inputs import CalendarOverride
-    from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.calendar.payment.models import PaymentId
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.assurance.models import ResultBlocker
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.calendar.inputs import CalendarOverride
+    from italian_payroll_engine.calendar.models import WorkCalendar
+    from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.ledger.remittance.models import RemittanceLine
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
-    from ccnl_engine.year.coverage.models import UncoveredRun
+    from italian_payroll_engine.ledger.remittance.models import RemittanceLine
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.provenance.ruleset.assurance.models import (
+        RulesetAssurance,
+    )
+    from italian_payroll_engine.year.coverage.models import UncoveredRun
 
 __all__ = ["CompetenceYearResult", "PaymentsResult", "TaxYearResult"]
 
@@ -108,7 +110,7 @@ class PaymentsResult:
         run of :attr:`uncovered_runs`.  The result is payable only when
         every run computed is and none was left out; with no run computed
         it is not payable (see
-        :func:`~ccnl_engine.assurance.rules.assess_nothing_computed`).
+        :func:`~italian_payroll_engine.assurance.rules.assess_nothing_computed`).
         """
         if self.period_results:
             combined = ResultAssurance.combine(r.assurance for r in self.period_results)

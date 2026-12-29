@@ -5,23 +5,23 @@ from __future__ import annotations
 from decimal import localcontext
 from typing import TYPE_CHECKING
 
-from ccnl_engine.amount.policies import ENGINE_CONTEXT
-from ccnl_engine.default.services import required_facts
-from ccnl_engine.period.input.services import period_request
-from ccnl_engine.period.services import calculate_period
+from italian_payroll_engine.amount.policies import ENGINE_CONTEXT
+from italian_payroll_engine.default.services import required_facts
+from italian_payroll_engine.period.input.services import period_request
+from italian_payroll_engine.period.services import calculate_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.assurance.policies import EngineMode
-    from ccnl_engine.default.services import RequiredFact
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.inputs import PeriodInput
-    from ccnl_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.assurance.policies import EngineMode
+    from italian_payroll_engine.default.services import RequiredFact
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.inputs import PeriodInput
+    from italian_payroll_engine.period.ports import KnowledgeRepository
 
 __all__ = ["FactFacade"]
 
 
 class FactFacade:
-    """The fact check of :class:`~ccnl_engine.PayrollEngine`."""
+    """The fact check of :class:`~italian_payroll_engine.PayrollEngine`."""
 
     _repo: KnowledgeRepository
     _resolver: PolicyResolver

@@ -2,7 +2,8 @@
 
 The reddito complessivo is the employment income of the year this run
 projects plus the income of
-:class:`~ccnl_engine.irpef.other_income.inputs.CurrentYearTaxFacts`.  When no dependent
+:class:`~italian_payroll_engine.irpef.other_income.inputs.CurrentYearTaxFacts`.  When no
+dependent
 gives right to a
 deduction in any month, or this employment alone takes every deduction past
 its phase-out, the deductions are zero whatever the other income and the
@@ -22,22 +23,22 @@ from dataclasses import dataclass
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.family.deduction.rules import compute_family_deductions
-from ccnl_engine.family.inputs import DependentRelationship
-from ccnl_engine.irpef.other_income.inputs import IncomeEstimateQuality
+from italian_payroll_engine.family.deduction.rules import compute_family_deductions
+from italian_payroll_engine.family.inputs import DependentRelationship
+from italian_payroll_engine.irpef.other_income.inputs import IncomeEstimateQuality
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.family.deduction.rules import FamilyDeductions
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.family.deduction.rules import FamilyDeductions
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 
 __all__ = ["CAPABILITY", "FACT", "RunFamily", "resolve_family"]
 

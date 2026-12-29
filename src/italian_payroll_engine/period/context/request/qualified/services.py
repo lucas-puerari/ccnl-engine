@@ -6,14 +6,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.period.context.request.chain import base_chain
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["qualified_chain"]
 

@@ -66,7 +66,7 @@ def days_gap(days: Decimal, held: Decimal, ratio: Decimal, *, floored: bool) -> 
         held: Their weight.
         ratio: Part-time ratio they are paid at.
         floored: Whether they are never worth less than the pay in force
-            (:meth:`~ccnl_engine.leave.hours.models.PeriodHours.floors`).
+            (:meth:`~italian_payroll_engine.leave.hours.models.PeriodHours.floors`).
 
     Returns:
         The difference in days at ``ratio``, below zero for days matured at

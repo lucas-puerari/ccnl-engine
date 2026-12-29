@@ -14,7 +14,7 @@ _HOST = re.compile(r"https?://([^\s\"\\/,;)>]*)")
 
 def test_no_address_is_cut() -> None:
     """The host of each address has a dot, in values and in notes."""
-    folder = files("ccnl_engine.knowledge") / "agreement"
+    folder = files("italian_payroll_engine.knowledge") / "agreement"
     cut = [
         (file.name, host)
         for file in folder.iterdir()

@@ -24,9 +24,9 @@ from typing import TYPE_CHECKING, Literal
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     CallBackEvent,
     DisciplinaryFineEvent,
     HardshipWorkEvent,
@@ -35,10 +35,12 @@ from ccnl_engine.events import (
     StudyPermitKind,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.employment.builders import amounts
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,
@@ -47,8 +49,8 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census(
     "edilizia-cooperative-ancpl", "edilizia-pmi-confapi-aniem"

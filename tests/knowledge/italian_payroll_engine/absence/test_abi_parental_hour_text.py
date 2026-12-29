@@ -7,12 +7,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import HourlyParentalLeaveEvent
-from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import HourlyParentalLeaveEvent
+from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
+    _run,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 

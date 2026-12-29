@@ -13,22 +13,22 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.cash.account.models import EarningsYtd, TaxYtd
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.event.facade import BilateralFundEvent, BonusEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.cash.account.models import EarningsYtd, TaxYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.event.facade import BilateralFundEvent, BonusEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from tests.integration.ccnl_engine.period.builders import (
+from italian_payroll_engine.run.models import PayrollRun
+from tests.integration.italian_payroll_engine.period.builders import (
     account_total,
     period_request,
 )
-from tests.integration.ccnl_engine.withholding.builders import (
+from tests.integration.italian_payroll_engine.withholding.builders import (
     identified,
     paid_before,
 )

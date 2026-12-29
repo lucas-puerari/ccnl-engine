@@ -4,18 +4,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.fixed_term.tfr.rules import (
+from italian_payroll_engine.compensation.fixed_term.tfr.rules import (
     non_ordinary_tfr,
     overtime_tfr,
 )
-from ccnl_engine.compensation.home_work.policies import home_work_tfr
-from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.compensation.home_work.policies import home_work_tfr
+from italian_payroll_engine.compensation.hourly.supplementary.rules import (
+    supplementary_tfr,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["extra_tfr_quota"]
 

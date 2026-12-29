@@ -7,8 +7,11 @@ from typing import TYPE_CHECKING, Any, Final
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity, source_hash
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.ruleset.models import (
+    RulesetIdentity,
+    source_hash,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -46,7 +49,7 @@ def verify_ruleset_hash(payload: dict[str, Any], filename: str = "<unknown>") ->
                 "Regenerate the source_hash of the modified file: run "
                 "make rehash (scripts/knowledge/update.py) for the CCNL files, "
                 "or set it to "
-                "ccnl_engine.provenance.ruleset.models.source_hash "
+                "italian_payroll_engine.provenance.ruleset.models.source_hash "
                 "of the payload for the other files."
             ),
         )

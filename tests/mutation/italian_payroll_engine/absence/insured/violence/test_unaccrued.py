@@ -11,10 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.absence.insured.violence.rules import unaccrued_leave
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import GenderViolenceLeaveEvent
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.absence.insured.violence.rules import unaccrued_leave
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import GenderViolenceLeaveEvent
 
 _DAYS = tuple(date(2026, 3, day) for day in (2, 3, 4))
 _LEAVE = GenderViolenceLeaveEvent(days=_DAYS, days_taken_before=Decimal("88.5"))

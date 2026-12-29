@@ -8,15 +8,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.leave.accrual.abolished.rules import festivities_served
-from ccnl_engine.leave.accrual.absence.rules import unpaid_absences, working_days
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.accrual.rules import accrue_month
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.leave.accrual.abolished.rules import festivities_served
+from italian_payroll_engine.leave.accrual.absence.rules import (
+    unpaid_absences,
+    working_days,
+)
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.accrual.rules import accrue_month
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
 
 _NONE: frozenset[date] = frozenset()
 _HOLIDAYS = frozenset({date(2026, 4, 6), date(2026, 4, 25)})

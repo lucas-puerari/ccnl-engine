@@ -5,9 +5,9 @@ from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
-from ccnl_engine import PayrollEngine, PeriodInput
-from ccnl_engine.inputs import request_from_json
-from ccnl_engine.results import compare_totals
+from italian_payroll_engine import PayrollEngine, PeriodInput
+from italian_payroll_engine.inputs import request_from_json
+from italian_payroll_engine.results import compare_totals
 
 case = Path(__file__).resolve().parents[1] / "compare-case"
 request = request_from_json((case / "request.json").read_text(), PeriodInput)

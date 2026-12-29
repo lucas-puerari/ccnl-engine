@@ -6,17 +6,17 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.variable_pay.piecework.inputs import FEATURE
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.piecework.inputs import FEATURE
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
-    from ccnl_engine.variable_pay.piecework.models import PieceworkRules
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+    from italian_payroll_engine.variable_pay.piecework.models import PieceworkRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "PieceworkFloor",

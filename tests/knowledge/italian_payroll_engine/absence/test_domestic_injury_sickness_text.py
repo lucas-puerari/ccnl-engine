@@ -15,13 +15,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import BoardLodgingEvent, SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import EmploymentPeriod, SeniorityFact, SenioritySource
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.events import (
+    BoardLodgingEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+)
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _REDUCED = "lavoro-domestico-convivente-orario-ridotto"

@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -17,25 +17,30 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
-from ccnl_engine.balance.termination.models import TerminationState
-from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.inputs import PaternityLeaveEvent
+from italian_payroll_engine.balance.termination.models import TerminationState
+from italian_payroll_engine.events import (
+    ArrearsEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    WorkEvent,
+)
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     PriorYearTaxFacts,
     TerminationCause,
 )
-from ccnl_engine.period.request.events.validators import (
+from italian_payroll_engine.period.request.events.validators import (
     WORK_DAY_EVENTS,
     event_errors,
     settled_errors,
 )
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 
 _HIRED = date(2026, 1, 16)
 

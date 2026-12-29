@@ -1,6 +1,6 @@
 """Each invariant of the seniority rules rejects its own case.
 
-The checks of :mod:`ccnl_engine.seniority.validators` run when the rules
+The checks of :mod:`italian_payroll_engine.seniority.validators` run when the rules
 load: every one names the field at fault.
 """
 
@@ -9,8 +9,10 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.apprenticeship.models import (
+    ApprenticeshipUnderClassification,
+)
+from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _SERIES = {
     "periods": [{"valid_from": date(2026, 1, 1), "valid_until": None, "value": "10"}]

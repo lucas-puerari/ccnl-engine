@@ -26,11 +26,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.withholding.rules import (
     WithholdingTopic,
     withholding_rule,
 )

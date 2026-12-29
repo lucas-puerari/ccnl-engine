@@ -24,7 +24,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,8 +34,8 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.events import OvertimeEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import OvertimeEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     IndividualElement,
@@ -45,7 +45,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.termination.builders import (
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,

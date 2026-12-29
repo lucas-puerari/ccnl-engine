@@ -166,7 +166,8 @@ def mutant_glob(module: str) -> str:
     """Return the mutmut name pattern of the mutants of ``module``.
 
     Returns:
-        ``ccnl_engine.irpef.rules.*`` for ``src/ccnl_engine/irpef/rules.py``.
+        ``italian_payroll_engine.irpef.rules.*`` for
+        ``src/italian_payroll_engine/irpef/rules.py``.
     """
     dotted = module.removeprefix("src/").removesuffix(".py").replace("/", ".")
     return f"{dotted}.*"
@@ -176,7 +177,7 @@ def mutant_names(module: str, root: Path = ROOT) -> tuple[str, ...]:
     """Return the full names of the mutants mutmut generates for ``module``.
 
     Returns:
-        ``ccnl_engine.irpef.rules.x_tax__mutmut_1`` and so on, none for a
+        ``italian_payroll_engine.irpef.rules.x_tax__mutmut_1`` and so on, none for a
         module of declarations only.
     """
     code = (root / module).read_text(encoding="utf-8")
@@ -251,7 +252,7 @@ def matching_modules(
     """Return the modules of ``perimeter`` a mutmut run filtered by ``globs`` mutates.
 
     mutmut matches each pattern with :func:`fnmatch.fnmatch` against the
-    full mutant name (``ccnl_engine.irpef.rules.x_tax__mutmut_1``); the
+    full mutant name (``italian_payroll_engine.irpef.rules.x_tax__mutmut_1``); the
     same rule, applied to the mutants mutmut's generator yields, tells
     which modules the run measured.
 

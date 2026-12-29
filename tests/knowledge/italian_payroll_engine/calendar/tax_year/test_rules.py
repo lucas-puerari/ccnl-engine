@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     InvalidInputError,
     PayrollEngine,
@@ -17,8 +17,8 @@ from ccnl_engine import (
     PeriodInput,
     UnsupportedTaxYearError,
 )
-from ccnl_engine.catalog import supported_tax_years
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog import supported_tax_years
+from italian_payroll_engine.inputs import (
     ContributableHours,
     InpsBaseYtd,
     NoPensionFund,
@@ -29,16 +29,16 @@ from ccnl_engine.inputs import (
     RecoveryPlan,
     WeeklyHours,
 )
-from ccnl_engine.results import BlockerCode
-from tests.integration.ccnl_engine.withholding.builders import (
+from italian_payroll_engine.results import BlockerCode
+from tests.integration.italian_payroll_engine.withholding.builders import (
     paid_before,
 )
-from tests.integration.ccnl_engine.year.builders import (
+from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import (
     COMMERCIO,
     EMPLOYER,
     ENGINE,
@@ -46,7 +46,7 @@ from tests.knowledge.ccnl_engine.support import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.legal_scenario
 

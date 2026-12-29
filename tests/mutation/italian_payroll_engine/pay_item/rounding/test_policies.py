@@ -5,7 +5,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine.pay_item.rounding.policies import (
+from italian_payroll_engine.pay_item.rounding.policies import (
     MONETARY,
     RoundingPolicy,
     contribution_base,

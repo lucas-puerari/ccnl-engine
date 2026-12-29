@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 117 (CNEL H011, Commercio e terziario), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-25",
-    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. The three amounts of its table, 1257.46 of paga base from November 2025, 524.22 of contingenza and 2.07 of terzo elemento, its divisors, 26 and 168, and its 14 payments a year are its own. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from italian-payroll-engine: no amount was typed. The three amounts of its table, 1257.46 of paga base from November 2025, 524.22 of contingenza and 2.07 of terzo elemento, its divisors, 26 and 168, and its 14 payments a year are its own. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },

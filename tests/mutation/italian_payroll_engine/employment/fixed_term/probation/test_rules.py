@@ -8,17 +8,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.fixed_term.probation.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.fixed_term.probation.rules import (
     longest_probation,
     probation_length_issue,
 )
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _HIRED = date(2026, 1, 1)
 _SIX = FixedTerm(planned_months=6)

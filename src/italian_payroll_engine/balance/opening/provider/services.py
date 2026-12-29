@@ -2,7 +2,7 @@
 
 An integration taking over an employment states the totals of the previous
 provider here and imports them with
-:meth:`~ccnl_engine.api.PayrollEngine.import_opening_balances`, the
+:meth:`~italian_payroll_engine.api.PayrollEngine.import_opening_balances`, the
 one way to build a state the engine did not compute.  Each payment behind
 the totals is identified, so the engine never computes it again.
 """
@@ -14,31 +14,31 @@ from datetime import date
 from decimal import Decimal
 from typing import final
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.competence.hours import checked_hours
-from ccnl_engine.balance.obligation.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.hours import checked_hours
+from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
 )
-from ccnl_engine.balance.opening.provider.validators import (
+from italian_payroll_engine.balance.opening.provider.validators import (
     FEATURE,
     check_bases,
     check_carried,
     check_scalar_fields,
     items,
 )
-from ccnl_engine.balance.opening.services import opening_state
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.employment.spell.models import EmploymentSpell
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.inputs import ImportedRatei
-from ccnl_engine.leave.balance.models import LeaveBalance
-from ccnl_engine.run.models import PayrollRunId
-from ccnl_engine.severance.provision.models import TfrQuotaYtd
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.surtax.obligation.models import SurtaxObligation
-from ccnl_engine.validators import require_instance
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.balance.opening.services import opening_state
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
+from italian_payroll_engine.leave.balance.models import LeaveBalance
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.severance.provision.models import TfrQuotaYtd
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.surtax.obligation.models import SurtaxObligation
+from italian_payroll_engine.validators import require_instance
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 
 __all__ = ["OpeningBalances"]
 
@@ -54,7 +54,7 @@ class OpeningBalances:
     Every amount is in EUR, non-negative and with at most two decimals; an
     amount left ``None`` (a ``*_due``) is not known.  The totals are
     validated by the same rules as the state the engine produces
-    (:class:`~ccnl_engine.balance.models.PeriodState`); a
+    (:class:`~italian_payroll_engine.balance.models.PeriodState`); a
     violation is raised as ``InvalidInputError``.  A tax-year total without
     the payments that produced it is rejected: it could not be told apart
     from the payments the engine would compute again.  The INPS bases and
@@ -65,7 +65,7 @@ class OpeningBalances:
     Attributes:
         tax_year: Tax year of the totals.
         payments: The payments already made this tax year, in payment order
-            (:meth:`~ccnl_engine.calendar.payment.models.PaymentId.parse`
+            (:meth:`~italian_payroll_engine.calendar.payment.models.PaymentId.parse`
             reads ``"2026-12-regular@2027-01-13"``), whatever their
             competence year.  Each must belong to ``tax_year``; its run is
             closed, so it is rejected if computed again, and each takes a

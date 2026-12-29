@@ -8,8 +8,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _RULES = load_ccnl(
     "turismo-confesercenti"

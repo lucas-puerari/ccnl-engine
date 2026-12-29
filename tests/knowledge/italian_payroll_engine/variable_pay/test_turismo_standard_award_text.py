@@ -25,13 +25,13 @@ from typing import TYPE_CHECKING, Literal
 
 import pytest
 
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import PriorYearTaxFacts
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import PriorYearTaxFacts
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("turismo-federalberghi")
 

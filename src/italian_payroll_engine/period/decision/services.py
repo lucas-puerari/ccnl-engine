@@ -3,7 +3,7 @@
 One decision per stage: the pay chain (``base_salary``), the INPS
 contributions of the worker and of the employer, the TFR accrual and the
 ordinary IRPEF withholding.  Each names the payable rule it read, as listed
-by :mod:`~ccnl_engine.capability.rule.services`, and its
+by :mod:`~italian_payroll_engine.capability.rule.services`, and its
 source when the rule records one.  The decisions other capabilities take on
 the same amounts (apprenticeship scaling, seniority, credits, surtax, the
 withholding cap) are referenced by capability, not repeated.
@@ -13,26 +13,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.capability.rule.services import (
+from italian_payroll_engine.capability.rule.services import (
     contract_rules,
     tax_rules,
 )
-from ccnl_engine.contribution.decision.services import inps_decisions
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.decision.services import inps_decisions
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.step.services import RunAmounts
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.step.services import RunAmounts
+    from italian_payroll_engine.sector.models import YearRules
 
 __all__ = ["base_stage_decisions"]
 
@@ -199,7 +199,7 @@ def base_stage_decisions(
 
     An employer that is not a withholding agent computes no IRPEF: its
     ``irpef`` capability keeps the not-applicable decision of
-    :mod:`~ccnl_engine.withholding.agent.rules`.
+    :mod:`~italian_payroll_engine.withholding.agent.rules`.
 
     Returns:
         The ``base_salary``, ``inps_employee``, ``inps_employer`` and

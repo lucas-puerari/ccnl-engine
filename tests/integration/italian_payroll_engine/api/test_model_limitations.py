@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,21 +24,21 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.coverage.models import CoverageNote
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import _level_chain
-from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.coverage.models import CoverageNote
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.results import BlockerCode
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.results import BlockerCode
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _ENGINE = PayrollEngine.bundled()
 _MIDPOINT = "legno-arredamento-federlegno/apprenticeship_midpoint_components"

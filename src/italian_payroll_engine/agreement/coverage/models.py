@@ -1,7 +1,7 @@
 """Coverage of a CCNL: coverage notes and work rules.
 
 The series a run reads and the dates they must cover are in
-:mod:`~ccnl_engine.agreement.coverage.rules`.
+:mod:`~italian_payroll_engine.agreement.coverage.rules`.
 """
 
 from __future__ import annotations
@@ -11,63 +11,74 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
-from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
-from ccnl_engine.absence.models import AbsenceRules
-from ccnl_engine.agreement.cohort.models import HireCohort
-from ccnl_engine.agreement.coverage.basis import CapabilityBasis
-from ccnl_engine.agreement.types import NoteKind
-from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
-from ccnl_engine.compensation.board.price.models import BoardPrices
-from ccnl_engine.compensation.duties.models import HigherDutiesPay, ReplacementRetention
-from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
-from ccnl_engine.compensation.part_time.models import PartTimePay
-from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fixed_term.probation.models import FixedTermProbation
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.study.models import StudyPermits
-from ccnl_engine.limitation.models import (
+from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.absence.insured.parental.hourly.models import (
+    ParentalHourlyClause,
+)
+from italian_payroll_engine.absence.models import AbsenceRules
+from italian_payroll_engine.agreement.cohort.models import HireCohort
+from italian_payroll_engine.agreement.coverage.basis import CapabilityBasis
+from italian_payroll_engine.agreement.types import NoteKind
+from italian_payroll_engine.compensation.board.live_in.models import LiveInBoardShares
+from italian_payroll_engine.compensation.board.price.models import BoardPrices
+from italian_payroll_engine.compensation.duties.models import (
+    HigherDutiesPay,
+    ReplacementRetention,
+)
+from italian_payroll_engine.compensation.legacy_holiday.models import (
+    LegacyHolidayPayment,
+)
+from italian_payroll_engine.compensation.part_time.models import PartTimePay
+from italian_payroll_engine.compensation.probation_exit.models import ProbationExitPay
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.probation.models import (
+    FixedTermProbation,
+)
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.study.models import StudyPermits
+from italian_payroll_engine.limitation.models import (
     ModelLimitation,
     MonetaryImpact,
     NoteLimitation,
 )
-from ccnl_engine.personal_withholding.damage.models import (
+from italian_payroll_engine.personal_withholding.damage.models import (
     DamageCharge,
     DamageInstalments,
 )
-from ccnl_engine.personal_withholding.fine.absence.models import (
+from italian_payroll_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
-from ccnl_engine.personal_withholding.fine.models import FineCap
-from ccnl_engine.personal_withholding.union.models import UnionDues
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.severance.advance.models import TfrAdvanceRule
-from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
-from ccnl_engine.sickness.cure.models import ThermalCure
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.notice.models import NoticeSickness
-from ccnl_engine.termination.notice.models import NoticeRules
-from ccnl_engine.variable_pay.commission.models import (
+from italian_payroll_engine.personal_withholding.fine.models import FineCap
+from italian_payroll_engine.personal_withholding.union.models import UnionDues
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.severance.advance.models import TfrAdvanceRule
+from italian_payroll_engine.severance.settlement.interest.models import LateTfrInterest
+from italian_payroll_engine.sickness.cure.models import ThermalCure
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.notice.models import NoticeSickness
+from italian_payroll_engine.termination.notice.models import NoticeRules
+from italian_payroll_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionLevels,
     CommissionPay,
 )
-from ccnl_engine.variable_pay.crew.models import CrewCover
-from ccnl_engine.variable_pay.piecework.models import PieceworkRules
-from ccnl_engine.variable_pay.shift_average.models import ShiftAverage
-from ccnl_engine.working_time.availability.models import IntermittentAvailability
-from ccnl_engine.working_time.call_back.models import CallBack
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.presence.models import PresenceWork
-from ccnl_engine.working_time.separate.models import SeparateWork
-from ccnl_engine.working_time.standby.models import StandbyRules
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from ccnl_engine.working_time.tfr.models import SupplementTfrRule
-from ccnl_engine.working_time.training.models import PaidTraining
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+from italian_payroll_engine.variable_pay.crew.models import CrewCover
+from italian_payroll_engine.variable_pay.piecework.models import PieceworkRules
+from italian_payroll_engine.variable_pay.shift_average.models import ShiftAverage
+from italian_payroll_engine.working_time.availability.models import (
+    IntermittentAvailability,
+)
+from italian_payroll_engine.working_time.call_back.models import CallBack
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.presence.models import PresenceWork
+from italian_payroll_engine.working_time.separate.models import SeparateWork
+from italian_payroll_engine.working_time.standby.models import StandbyRules
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.working_time.tfr.models import SupplementTfrRule
+from italian_payroll_engine.working_time.training.models import PaidTraining
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 
 class CoverageNote(BaseModel):
@@ -80,7 +91,7 @@ class CoverageNote(BaseModel):
 
     A ``simplification`` note states its ``monetary_impact``.  When it can
     move an amount (``yes`` or ``unknown``) it must name its capability and
-    declare the :class:`~ccnl_engine.limitation.models.NoteLimitation`
+    declare the :class:`~italian_payroll_engine.limitation.models.NoteLimitation`
     the engine records on the runs it concerns: no monetary simplification
     stays free text. ``provenance`` records the checked source and extraction
     for a coverage-note interpretation.
@@ -291,7 +302,7 @@ class CCNLCoverage(BaseModel):
     The coverage of each capability is not declared here: it derives from
     the capability registry of the fiscal year and from the ``missing``
     notes, which lower the capability they name to partial for this CCNL
-    (``ccnl_engine.capability.support.services``).  For human-review
+    (``italian_payroll_engine.capability.support.services``).  For human-review
     who checked the values, use :class:`CCNLVerification`.
     """
 

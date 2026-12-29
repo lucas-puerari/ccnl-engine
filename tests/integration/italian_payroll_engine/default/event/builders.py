@@ -11,12 +11,12 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 __all__ = ["absence_cases", "child_sickness_cases"]
 

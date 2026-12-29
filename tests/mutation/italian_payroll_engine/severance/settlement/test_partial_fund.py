@@ -13,15 +13,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
     TfrAdvancePaid,
     TfrQuotaYtd,
 )
-from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import (
+from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wiring import (  # noqa: E501
     _run,
     _settlement,
 )

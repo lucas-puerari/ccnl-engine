@@ -19,7 +19,7 @@ def _rows() -> dict[str, dict[str, object]]:
     Returns:
         Rows indexed by requirement identifier.
     """
-    path = ROOT / "src/ccnl_engine/knowledge/census" / NAME
+    path = ROOT / "src/italian_payroll_engine/knowledge/census" / NAME
     return {row["id"]: row for row in json.loads(path.read_text())["requirements"]}
 
 
@@ -53,7 +53,7 @@ def test_safety_training_does_not_consume_twelve_hours() -> None:
 def test_h_and_g_apprentices_move_to_h_after_twelve_months_at_i() -> None:
     """Renewal 2025 Art. 2 c. 6 p. 19 requires H after twelve I months."""
     agreement = json.loads(
-        (ROOT / "src/ccnl_engine/knowledge/agreement" / NAME).read_text()
+        (ROOT / "src/italian_payroll_engine/knowledge/agreement" / NAME).read_text()
     )
     stages = {stage["name"]: stage["periods"] for stage in agreement["apprenticeship"]}
     assert stages["professionalizzante_h"] == [

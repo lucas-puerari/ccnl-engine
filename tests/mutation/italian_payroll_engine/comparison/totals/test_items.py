@@ -13,11 +13,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollEngine
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.results import ProviderItem, compare_totals
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollEngine
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.results import ProviderItem, compare_totals
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _STATED = _ENGINE.calculate_period(period(commercio_l4(), 1))

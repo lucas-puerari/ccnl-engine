@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.surtax.residence.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.surtax.residence.rules import (
     RESIDENCE_UNKNOWN,
     residence_unknown_decisions,
 )

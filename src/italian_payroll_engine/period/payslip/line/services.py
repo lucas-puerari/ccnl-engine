@@ -1,7 +1,7 @@
 """The payslip of a run as lines, from its ledger.
 
 Each ledger entry of an account the net pay reads
-(:func:`~ccnl_engine.withholding.cap.services.run_net`) is one line: an
+(:func:`~italian_payroll_engine.withholding.cap.services.run_net`) is one line: an
 earning account fills the competenze column, a deduction account the
 trattenute one, so the competenze less the trattenute are the net of the
 run with no arithmetic of the caller.  A line of a pay item carries its
@@ -16,15 +16,15 @@ from collections.abc import Mapping
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.payslip.line.models import PayslipLine, Progressives
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.payslip.line.models import PayslipLine, Progressives
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.models import PayItem
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.extra_month.progress.models import ExtraMonthProgress
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.models import PayItem
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["DEDUCTION_ACCOUNTS", "EARNING_ACCOUNTS", "payslip_lines", "progressives"]
 

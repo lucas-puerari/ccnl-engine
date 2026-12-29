@@ -23,7 +23,7 @@ it is never derived by dividing another sub-sector's monthly wage. A date
 without a sourced hourly floor requires the caller's contractual hourly rate.
 
 Otherwise the event needs the caller's value and the run is rejected with
-:class:`~ccnl_engine.errors.MissingRuleError` naming the reason.
+:class:`~italian_payroll_engine.errors.MissingRuleError` naming the reason.
 
 The individual elements of the worker (``Employment.individual_elements``:
 superminimi, aumenti di merito, assegni ad personam) enter the base as the
@@ -43,10 +43,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
-from ccnl_engine.working_time.hourly.base import HourlyBase
-from ccnl_engine.working_time.hourly.components import (
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.variable_pay.piecework.rules import piecework_in_premiums
+from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.hourly.components import (
     base_record,
     components,
     counts_individual,
@@ -56,24 +56,24 @@ from ccnl_engine.working_time.hourly.components import (
     week_mismatch,
     with_hourly_rates,
 )
-from ccnl_engine.working_time.hourly.validators import reject_underived
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.working_time.hourly.validators import reject_underived
+from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
 )
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.inputs import AbsenceEvent
-    from ccnl_engine.absence.month.models import MonthDeduction
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.fact.inputs import WorkPattern
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.working_time.category.models import CategoryPremiums
-    from ccnl_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.absence.month.models import MonthDeduction
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.working_time.category.models import CategoryPremiums
+    from italian_payroll_engine.working_time.models import TimeSupplements
 
 __all__ = ["BASE_PATH", "PIECEWORK", "HourlyBase", "HourlyTerms"]
 
@@ -112,7 +112,7 @@ class HourlyTerms:
         full_time_week_days: Days of the full-time week, when stated.
         employed: First and last employed day of the month of the run.
         deduction: What the absence being paid deducts, when the month of
-            the run settles it (:mod:`~ccnl_engine.absence.month.services`).
+            the run settles it (:mod:`~italian_payroll_engine.absence.month.services`).
         holiday_paid: Whether the month pays a holiday quota of its own.
         absences: The unpaid absences of the run without the caller's rate.
     """

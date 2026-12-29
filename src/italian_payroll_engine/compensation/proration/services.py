@@ -12,7 +12,8 @@ closes the month first:
 
 The run that posts it for a month the employment covers only in part pays
 the daily quotas of its employed days
-(:mod:`~ccnl_engine.compensation.proration.rules`), read from the unpaid-absence
+(:mod:`~italian_payroll_engine.compensation.proration.rules`), read from the
+unpaid-absence
 rule of the CCNL (``work_rules.absence_rules``) and, for ``by_hourly``, its
 hourly divisor.  Without that rule the month is never paid in full: the pay
 chain posts nothing, the ``base_salary`` decision carries no amount and an
@@ -20,7 +21,7 @@ incomplete issue makes the result not payable.  Extra-month runs keep their
 own chain, scaled by the ratei.
 
 A month outside the months of a vertical part time
-(:attr:`~ccnl_engine.employment.fact.inputs.WorkPattern.months`) is not
+(:attr:`~italian_payroll_engine.employment.fact.inputs.WorkPattern.months`) is not
 worked: the run that would post its monthly pay posts nothing, whatever the
 CCNL rules (D.Lgs. 81/2015 art. 7 c. 1: the pay is proportioned to the work
 done).
@@ -39,17 +40,17 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.duties.rules import duties_rules
-from ccnl_engine.compensation.home_work.policies import home_work_basis
-from ccnl_engine.compensation.probation_exit.rules import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.compensation.duties.rules import duties_rules
+from italian_payroll_engine.compensation.home_work.policies import home_work_basis
+from italian_payroll_engine.compensation.probation_exit.rules import (
     owed_clause,
     paid_until,
     probation_unknown,
 )
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
     paid_holiday_hours,
     paid_hourly_rate,
@@ -57,30 +58,37 @@ from ccnl_engine.compensation.proration.hourly_rules import (
     selected_hourly_rate,
     service_hours,
 )
-from ccnl_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
-from ccnl_engine.compensation.proration.month.services import counted_month
-from ccnl_engine.compensation.proration.policies import (
+from italian_payroll_engine.compensation.proration.month.services import counted_month
+from italian_payroll_engine.compensation.proration.policies import (
     PAYING_KINDS,
     partial_span,
     unposted,
 )
-from ccnl_engine.compensation.proration.results import FULL_MONTH, RunProration
-from ccnl_engine.compensation.proration.rules import MonthProration
-from ccnl_engine.compensation.service_percentage.policies import percentage_basis
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.types import present
+from italian_payroll_engine.compensation.proration.results import (
+    FULL_MONTH,
+    RunProration,
+)
+from italian_payroll_engine.compensation.proration.rules import MonthProration
+from italian_payroll_engine.compensation.service_percentage.policies import (
+    percentage_basis,
+)
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.models import AbsenceRules
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.absence.models import AbsenceRules
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.probation_exit.models import (
+        ProbationExitPay,
+    )
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["run_proration"]
 

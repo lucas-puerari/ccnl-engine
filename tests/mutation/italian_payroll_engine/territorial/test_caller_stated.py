@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,13 +24,16 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.second_level.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from ccnl_engine.employment.fact.province import CALLER_STATED, caller_stated_issue
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.fact.province import (
+    CALLER_STATED,
+    caller_stated_issue,
+)
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
@@ -38,13 +41,15 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.services import bundled_repository
-from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
-from tests.knowledge.ccnl_engine.support import ENGINE
+from italian_payroll_engine.period.services import bundled_repository
+from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
+    RENEWAL_WAIVED,
+)
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 1, 1)
 _ITS = SecondLevelElement("its", Decimal(200), SecondLevelAgreement.TERRITORIAL, _DAY)

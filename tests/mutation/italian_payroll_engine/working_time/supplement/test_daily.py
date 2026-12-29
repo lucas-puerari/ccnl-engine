@@ -15,22 +15,22 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind
-from ccnl_engine.working_time.hourly.base import HourlyBase
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.daily import DailyQuota, day_pay
-from ccnl_engine.working_time.supplement.models import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.daily import DailyQuota, day_pay
+from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     SupplementBand,
 )
-from ccnl_engine.working_time.week.rules import with_week_days
+from italian_payroll_engine.working_time.week.rules import with_week_days
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _SF = load_ccnl("vigilanza-privata-assiv-sf")
 _DAY = date(2026, 3, 15)

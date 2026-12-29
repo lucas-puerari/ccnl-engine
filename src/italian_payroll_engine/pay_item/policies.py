@@ -2,7 +2,7 @@
 
 :class:`PolicyResolver` maps pay-item kinds to per-axis treatment outcomes
 from an ordered list of rules. Loading the bundled ruleset is a service
-concern: see :func:`~ccnl_engine.pay_item.loaders.load_policy_resolver`.
+concern: see :func:`~italian_payroll_engine.pay_item.loaders.load_policy_resolver`.
 
 Each axis independently reports one of its concrete treatment values,
 ``NOT_APPLICABLE`` (the concept does not apply to this item type), or

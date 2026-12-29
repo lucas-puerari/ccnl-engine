@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.level.rules import competence_day, level_in_force
-from ccnl_engine.compensation.models import Level
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.level.rules import competence_day, level_in_force
+from italian_payroll_engine.compensation.models import Level
+from italian_payroll_engine.run.types import PeriodId
 
 
 def _level(code: str, valid_until: date | None) -> Level:

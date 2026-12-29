@@ -24,27 +24,27 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.api import PayrollEngine
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.api import PayrollEngine
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.irpef.declaration.inputs import (
     ShortfallDeferralRequest,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
-from ccnl_engine.run.models import PayrollRun, RunKind
-from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
-from tests.mutation.ccnl_engine.withholding.deferral.builders import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
+from tests.mutation.italian_payroll_engine.withholding.deferral.builders import (
     DEFERRAL_REQUEST,
     decision_amount,
     deferred_lines,
@@ -54,10 +54,10 @@ from tests.mutation.ccnl_engine.withholding.deferral.builders import (
     year_n_with_request,
     year_n_without_request,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _CCNL = "metalmeccanico-federmeccanica"
 _YEAR = 2026

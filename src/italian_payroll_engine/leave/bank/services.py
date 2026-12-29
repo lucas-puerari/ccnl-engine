@@ -1,7 +1,7 @@
 """Banked overtime hours: credited to their account, those left paid.
 
 The hours accrue in the year of the overtime to the bucket the CCNL names
-(:class:`~ccnl_engine.leave.bank.models.OvertimeBank`).  Those of an own
+(:class:`~italian_payroll_engine.leave.bank.models.OvertimeBank`).  Those of an own
 account are paid with the December pay of their year, or the month of a later
 year the CCNL names.  A run takes the events of its own month alone, so hours
 worked after the last pay was prepared are stated by calculating that month again
@@ -15,28 +15,31 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.accrual.ferie.rules import leave_year
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
-from ccnl_engine.leave.settlement.services import settle_leave
-from ccnl_engine.working_time.inputs import OvertimeEvent
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.settlement.models import PERMIT_DEADLINE
+from italian_payroll_engine.leave.settlement.services import settle_leave
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.leave.bank.models import OvertimeBank
-    from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
-    from ccnl_engine.leave.types import LeaveBucket
-    from ccnl_engine.run.types import PeriodId
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.leave.bank.models import OvertimeBank
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.settlement.models import (
+        LeaveSettlement,
+        SettlementTerms,
+    )
+    from italian_payroll_engine.leave.types import LeaveBucket
+    from italian_payroll_engine.run.types import PeriodId
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 
 __all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout", "bank_premiums"]
 

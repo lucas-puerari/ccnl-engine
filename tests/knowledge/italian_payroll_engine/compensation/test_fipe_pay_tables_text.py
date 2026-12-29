@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _LEVELS = {lv.code: lv for lv in load_ccnl("pubblici-esercizi-fipe-angem").levels}
 _ORDER = ("Qa", "Qb", "1", "2", "3", "4", "5", "6s", "6", "7")

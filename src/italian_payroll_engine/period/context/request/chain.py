@@ -5,42 +5,42 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
-from ccnl_engine.compensation.change.rules import MonthSegment, blended
-from ccnl_engine.compensation.change.stretch.models import MonthChains
-from ccnl_engine.compensation.duties.rules import terms_day, with_duties
-from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.compensation.entry.step.rules import step_started_on
-from ccnl_engine.compensation.seasonal.rules import with_seasonal_supplement
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.lodging.chain import with_lodging
-from ccnl_engine.pay_item.services import _hours_value
-from ccnl_engine.pension_fund.conversion.services import (
+from italian_payroll_engine.apprenticeship.dual.settlement import ratei_apprentice
+from italian_payroll_engine.compensation.change.rules import MonthSegment, blended
+from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties
+from italian_payroll_engine.compensation.element.services import _resolve_chain
+from italian_payroll_engine.compensation.entry.step.rules import step_started_on
+from italian_payroll_engine.compensation.seasonal.rules import with_seasonal_supplement
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.lodging.chain import with_lodging
+from italian_payroll_engine.pay_item.services import _hours_value
+from italian_payroll_engine.pension_fund.conversion.services import (
     kept_seniority_months,
     seniority_conversion,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.seniority.age.rules import age_rule, months_from_age
-from ccnl_engine.seniority.credit import credited_increment_months
-from ccnl_engine.seniority.freeze.rules import (
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.seniority.age.rules import age_rule, months_from_age
+from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.freeze.rules import (
     freezes_at,
     freezes_of_hire,
     months_in_cohort,
     months_without_freeze,
 )
-from ccnl_engine.seniority.promotion.rules import before_promotion
-from ccnl_engine.seniority.services import seniority_months_at
-from ccnl_engine.working_time.flat_pay.rules import job_shared
+from italian_payroll_engine.seniority.promotion.rules import before_promotion
+from italian_payroll_engine.seniority.services import seniority_months_at
+from italian_payroll_engine.working_time.flat_pay.rules import job_shared
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.change.rules import MonthChange
-    from ccnl_engine.compensation.element.types import (
+    from italian_payroll_engine.compensation.change.rules import MonthChange
+    from italian_payroll_engine.compensation.element.types import (
         ApprenticeshipScaling,
         MonthlyPayChain,
     )
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["base_chain", "ratei_chain", "with_change"]
 

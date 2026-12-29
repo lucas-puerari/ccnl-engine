@@ -11,7 +11,7 @@
         "section": "Art. 31"
       },
       "discriminant": "seniority, vacation balance cleared by 31 March, year",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 31"
       },
       "discriminant": "Exclude Saturdays and art. 30 holidays from annual-leave debit.",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 31"
       },
       "discriminant": "seniority at ten years",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 31"
       },
       "discriminant": "sickness/injury absence duration",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Art. 32"
       },
       "discriminant": "annual fourteen months",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Art. 34"
       },
       "discriminant": "crisis startup increase deferral",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Art. 34"
       },
       "discriminant": "engineering/construction, levels 4–6, first three years",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Art. 3"
       },
       "discriminant": "Contract term and same-grade pro-rata across eligible contractual pay and accruals.",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/ccnl_engine/compensation/proration/services.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/italian_payroll_engine/compensation/proration/services.py",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 34, trattamento economico minimo"
       },
       "discriminant": "level, CREA step, pay date",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Art. 32"
       },
       "discriminant": "global monthly components",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Art. 33"
       },
       "discriminant": "monthly gross",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Art. 9"
       },
       "discriminant": "previous CREA salary and lower reassessment",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "absent",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Art. 12"
       },
       "discriminant": "Compute 14-element CREA average: round above 0.640, first step above 0.570.",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "fixed_allowances",
       "state": "absent",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Art. 34, EDR IPCA"
       },
       "discriminant": "level and calendar date",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Art. 40"
       },
       "discriminant": "petroleum research company",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "fixed_allowances",
       "state": "absent",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Art. 35"
       },
       "discriminant": "quadro, date",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowances",
       "state": "unverified",
       "scenarios": [],
@@ -296,7 +296,7 @@
         "section": "Parte IX"
       },
       "discriminant": "all workers, insured death or permanent disability",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
@@ -311,7 +311,7 @@
         "section": "Parte IX, Linee di finanziamento"
       },
       "discriminant": "FASIE enrollment, January 2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "healthcare_fund",
       "state": "absent",
       "scenarios": [],
@@ -326,7 +326,7 @@
         "section": "Art. 48"
       },
       "discriminant": "marriage or civil union after probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -341,11 +341,11 @@
         "section": "Art. 59"
       },
       "discriminant": "mandatory parental maternity/paternity absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[energia-petrolio-confindustria]"
+        "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[energia-petrolio-confindustria]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
@@ -358,7 +358,7 @@
         "section": "Art. 28"
       },
       "discriminant": "non-shift occasional night work",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -373,7 +373,7 @@
         "section": "Art. 28"
       },
       "discriminant": "not shift worker, systematic nights",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -403,7 +403,7 @@
         "section": "Art. 30"
       },
       "discriminant": "december 24 31 non shift after 13",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -418,7 +418,7 @@
         "section": "Art. 30"
       },
       "discriminant": "december 24 31 shift four hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -448,7 +448,7 @@
         "section": "Art. 19"
       },
       "discriminant": "hours exceeding contracted week within flexible schedule, Saturday",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.supplement_bands[U_SATURDAY_SIXTH_DAY_13]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.supplement_bands[U_SATURDAY_SIXTH_DAY_13]",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -463,7 +463,7 @@
         "section": "Art. 20"
       },
       "discriminant": "multiweek over eight hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -478,17 +478,17 @@
         "section": "Art. 55"
       },
       "discriminant": "quadro, express employer request, holiday/night/Saturday",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[weekday]",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[saturday]",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[night]",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_a_quadro_on_shifts_keeps_the_weekday_overtime",
-        "tests/knowledge/ccnl_engine/working_time/test_energia_quadri_overtime_text.py::test_level_two_keeps_the_weekday_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_four_overtime_hours_of_a_quadro[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_a_quadro_on_shifts_keeps_the_weekday_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_energia_quadri_overtime_text.py::test_level_two_keeps_the_weekday_overtime"
       ],
       "remediation": "Arts. 28 and 55. The express request of the company is taken from the event."
     },
@@ -501,7 +501,7 @@
         "section": "Art. 28"
       },
       "discriminant": "weekly hours and weekday/night/Sunday/holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -516,7 +516,7 @@
         "section": "Arts. 28-29"
       },
       "discriminant": "weekly overtime, individual choice of remaining 50%, expiry",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -561,7 +561,7 @@
         "section": "Art. 4"
       },
       "discriminant": "temporary elastic clause hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -576,7 +576,7 @@
         "section": "Art. 4"
       },
       "discriminant": "Reduced contractual hours divided by corresponding full-time hours; prorate eligible compensation.",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/ccnl_engine/compensation/proration/hourly_rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/italian_payroll_engine/compensation/proration/hourly_rules.py",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -606,7 +606,7 @@
         "section": "Art. 25"
       },
       "discriminant": "disability or family-care leave of shift worker",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -636,7 +636,7 @@
         "section": "Art. 25"
       },
       "discriminant": "shift worker, absence over 15 working days, workplace injury or eligible disability leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.absence_rules",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -651,7 +651,7 @@
         "section": "Art. 20bis"
       },
       "discriminant": "assigned logistics/aviation scheme, monthly gross and cancelled shift notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -666,7 +666,7 @@
         "section": "Art. 20 bis"
       },
       "discriminant": "logistics late cancellation",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -681,7 +681,7 @@
         "section": "Art. 20 bis"
       },
       "discriminant": "logistics shift moved hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -696,7 +696,7 @@
         "section": "Art. 25"
       },
       "discriminant": "training union daily work twelve half",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -726,7 +726,7 @@
         "section": "Art. 25"
       },
       "discriminant": "type A shift, day/night, weekday/Sunday/holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "shift_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -741,7 +741,7 @@
         "section": "Art. 25"
       },
       "discriminant": "type b company negotiated",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -756,7 +756,7 @@
         "section": "Art. 25"
       },
       "discriminant": "type C day hours and holiday/Sunday hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "shift_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -771,7 +771,7 @@
         "section": "Art. 47"
       },
       "discriminant": "seniority, duration, INPS benefit",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -786,7 +786,7 @@
         "section": "Art. 47"
       },
       "discriminant": "insurer advance and offset",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -801,7 +801,7 @@
         "section": "Art. 28"
       },
       "discriminant": "shift type, in-week holiday, hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -816,7 +816,7 @@
         "section": "Art. 30"
       },
       "discriminant": "holiday, Sunday collision, day worker or shift group B/A/C",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -831,7 +831,7 @@
         "section": "Parte X"
       },
       "discriminant": "enrollment and TFR-eligible wages",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -846,7 +846,7 @@
         "section": "Art. 51"
       },
       "discriminant": "level, tenure, dismissal or resignation, month day",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
@@ -876,7 +876,7 @@
         "section": "Art. 52"
       },
       "discriminant": "component and termination timing",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -891,7 +891,7 @@
         "section": "Art. 41"
       },
       "discriminant": "early lease termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "termination_transfer",
       "state": "absent",
       "scenarios": [],
@@ -921,7 +921,7 @@
         "section": "Art. 41"
       },
       "discriminant": "requested by worker travel only",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "termination_transfer",
       "state": "absent",
       "scenarios": [],
@@ -936,7 +936,7 @@
         "section": "Art. 41"
       },
       "discriminant": "travel and household effects",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "termination_transfer",
       "state": "absent",
       "scenarios": [],
@@ -951,7 +951,7 @@
         "section": "Art. 36"
       },
       "discriminant": "December, service months",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -966,7 +966,7 @@
         "section": "Art. 42"
       },
       "discriminant": "mission duration, overnight and holiday travel",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -981,7 +981,7 @@
         "section": "Sezione A j"
       },
       "discriminant": "signed annual union delegation",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
@@ -996,7 +996,7 @@
         "section": "Art. 7"
       },
       "discriminant": "destination level and training month",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
@@ -1011,7 +1011,7 @@
         "section": "Art. 11"
       },
       "discriminant": "Non-apprentice workers performing basic executive tasks: level 6 for first twelve months then level 5 without CREA.",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -1026,11 +1026,11 @@
         "section": "Art. 47"
       },
       "discriminant": "seniority, injury duration, INAIL coordination",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_sickness_measure_text.py::test_energia_petrolio"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_energia_petrolio"
       ],
       "remediation": "Recheck arts. 45-47 at the next renewal"
     },
@@ -1043,7 +1043,7 @@
         "section": "Art. 45"
       },
       "discriminant": "rescue overtime hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],

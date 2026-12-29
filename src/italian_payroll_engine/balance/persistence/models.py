@@ -1,4 +1,6 @@
-"""A persisted :class:`~ccnl_engine.balance.models.PeriodState` and its provenance.
+(
+    """A persisted :class:`~italian_payroll_engine.balance.models.PeriodState`"""
+    """ and its provenance.
 
 A state is stored with who produced it: the engine and the knowledge
 repository of the run that closed it, or the import of another provider's
@@ -6,6 +8,7 @@ totals.  The producer is fixed when the state is first stored and never
 rewritten: a later engine that reads the state and stores it again keeps
 it, and records a schema migration it applied as a separate step.
 """
+)
 
 from __future__ import annotations
 
@@ -13,8 +16,8 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import final
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.validators import require_instance
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.validators import require_instance
 
 __all__ = ["SchemaMigration", "StateOrigin", "StateProducer", "StoredState"]
 
@@ -63,7 +66,7 @@ class StateProducer:
         """Validate the versions against the origin.
 
         An ``origin`` that is not a :class:`StateOrigin` raises
-        :class:`~ccnl_engine.errors.InvalidInputError`.
+        :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
         Raises:
             ValueError: When a version is not a non-empty string, or
@@ -145,7 +148,7 @@ class StoredState:
         """Validate the types and the chain of migrations.
 
         A field that is not of its type raises
-        :class:`~ccnl_engine.errors.InvalidInputError` with its path.
+        :class:`~italian_payroll_engine.errors.InvalidInputError` with its path.
 
         Raises:
             ValueError: When the migrations do not chain up to the current

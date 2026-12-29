@@ -349,7 +349,7 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
 
     **Quando:** si applica `seniority`; dal 2027-01-01.
 
-    **Come si risolve:** Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/ccnl_engine/seniority/test_domestic_seniority_share.py.
+    **Come si risolve:** Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/italian_payroll_engine/seniority/test_domestic_seniority_share.py.
 
 !!! note "lavoro-domestico-non-convivente/extra_month_hours · assistance_contribution · effetto sugli importi: unknown · resolved"
     The INPS and Cas.Sa.Colf contributions of the tredicesima are paid on the hours of the year: INPS bands them on the paga oraria effettiva, which spreads the tredicesima over the hours (INPS, scheda "Contributi e agevolazioni fiscali per chi assume un lavoratore domestico", sha256 c24c2b4d...: "la tredicesima mensilità (gratifica natalizia), ripartita per ore"), and Cas.Sa.Colf charges the hours of the same quarterly INPS bollettino (Cas.Sa.Colf, "Versamento contributi", text sha256 56f318e6...: "La quota dei contributi si calcola moltiplicando il numero di ore retribuite nel trimestre per 0,06€"; Regolamento Lavoratori art. 5, text sha256 b8612cf6...: "codice F2 (FONDO COLF) all’interno del bollettino trimestrale dell’INPS"). A tredicesima run charges neither.
@@ -446,7 +446,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ## Dati
 
-Il file da cui nasce questa pagina: [`agreement/lavoro-domestico-non-convivente.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json).
+Il file da cui nasce questa pagina: [`agreement/lavoro-domestico-non-convivente.json`](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/agreement/lavoro-domestico-non-convivente.json).
 
 ## Esempio in Python
 

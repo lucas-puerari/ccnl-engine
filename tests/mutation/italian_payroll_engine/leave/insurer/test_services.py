@@ -14,22 +14,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import LeaveTakenEvent
-from ccnl_engine.extra_month.insurer.results import WithheldRatei
-from ccnl_engine.inputs import OpeningBalances
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.insurer.services import _withholds, withheld_ferie
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
+from italian_payroll_engine import PayrollEngine, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.extra_month.insurer.results import WithheldRatei
+from italian_payroll_engine.inputs import OpeningBalances
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.insurer.services import _withholds, withheld_ferie
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 _AUGUST = PayrollRun.regular(2026, 8)
 

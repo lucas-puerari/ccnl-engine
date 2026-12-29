@@ -27,19 +27,19 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.fund.health.enrolment.rules import paid_by_employer
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.fund.health.enrolment.rules import paid_by_employer
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["YEAR_PAID_UNSTATED", "first_year_notice", "first_year_shares"]
 

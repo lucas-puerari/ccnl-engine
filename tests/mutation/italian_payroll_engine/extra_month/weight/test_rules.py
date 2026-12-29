@@ -9,10 +9,13 @@ from typing import cast
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
-from ccnl_engine.extra_month.weight.rules import WindowWeight, window_weight
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
+from italian_payroll_engine.extra_month.weight.rules import WindowWeight, window_weight
 
 _SCHEDULE = ExtraMonthSchedule(
     kind=ExtraMonthKind.THIRTEENTH,

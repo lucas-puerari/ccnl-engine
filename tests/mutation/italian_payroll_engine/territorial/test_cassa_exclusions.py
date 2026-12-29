@@ -13,10 +13,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
 
 if TYPE_CHECKING:
-    from ccnl_engine.territorial.models import TerritorialElement
+    from italian_payroll_engine.territorial.models import TerritorialElement
 
 _EXCLUDED = {
     "IT-BS": ("fondo_mutualizzazione_prevedi",),

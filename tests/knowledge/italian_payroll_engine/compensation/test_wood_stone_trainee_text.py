@@ -11,10 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.rules import entry_level
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.entry.rules import entry_level
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

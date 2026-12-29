@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ccnl_engine.api import PayrollEngine
+from italian_payroll_engine.api import PayrollEngine
 
 
 class TestMiscCoverageGaps:

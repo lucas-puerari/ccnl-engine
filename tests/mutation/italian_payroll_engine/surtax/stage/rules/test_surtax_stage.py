@@ -6,18 +6,18 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.surtax.jurisdiction.types import REGION_CODES
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.models import SurtaxRules
-from ccnl_engine.surtax.stage.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.surtax.jurisdiction.types import REGION_CODES
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.models import SurtaxRules
+from italian_payroll_engine.surtax.stage.rules import (
     MUNICIPAL_SURTAX,
     REGIONAL_SURTAX,
     SurtaxOutcome,
     compute_surtax,
 )
-from ccnl_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
+from italian_payroll_engine.types import Bracket
 
 _D = Decimal
 _TAXABLE = _D("30000")

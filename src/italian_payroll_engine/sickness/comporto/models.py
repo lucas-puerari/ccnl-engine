@@ -8,8 +8,10 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
-from ccnl_engine.sickness.window.rules import (
+from italian_payroll_engine.sickness.integration.contract.models import (
+    ContractShareComporto,
+)
+from italian_payroll_engine.sickness.window.rules import (
     day_after_months,
     months_after,
     window_start,

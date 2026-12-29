@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -33,8 +33,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -46,7 +46,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 _HIRED = date(2025, 1, 1)
 _HOURS = {

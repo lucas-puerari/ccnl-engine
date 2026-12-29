@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -34,39 +34,42 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.parental.handlers import _deducted, _top_up_days
-from ccnl_engine.absence.insured.parental.holiday import (
+from italian_payroll_engine.absence.insured.parental.handlers import (
+    _deducted,
+    _top_up_days,
+)
+from italian_payroll_engine.absence.insured.parental.holiday import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
 )
-from ccnl_engine.absence.insured.parental.rules import ParentalDays
-from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.parental.rules import ParentalDays
+from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     InpsSicknessBase,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     WorkEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import InsuredAbsenceRules
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+    from italian_payroll_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
 _FEBRUARY = InpsSicknessBase(Decimal(2400), Decimal(0))

@@ -5,18 +5,20 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
-from ccnl_engine.employer.option.rules import option_choice
-from ccnl_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
+from italian_payroll_engine.employer.option.rules import option_choice
+from italian_payroll_engine.employment.rest_day.models import RestDays
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.calendar.holiday.models import NationalHoliday
-    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employer.option.models import EmployerOption
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.calendar.holiday.models import NationalHoliday
+    from italian_payroll_engine.compensation.sunday_holiday.models import (
+        SundayHolidayPay,
+    )
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employer.option.models import EmployerOption
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def unworked_weekdays(
@@ -86,7 +88,7 @@ def patron_holiday(
 
     Logistica Confetra art. 60 c. 7 lets the employer replace the patron
     saint holiday of the travelling staff with paid permits
-    (:data:`~ccnl_engine.employer.option.models.PATRON_PERMITS`): the day
+    (:data:`~italian_payroll_engine.employer.option.models.PATRON_PERMITS`): the day
     is then a working day, whose coincidence pays nothing.
 
     Returns:

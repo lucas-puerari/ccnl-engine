@@ -2,18 +2,18 @@
 
 from decimal import Decimal
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.handlers import FringeThreshold
-from ccnl_engine.variable_pay.benefit.handlers import (
+from italian_payroll_engine.event.handlers import FringeThreshold
+from italian_payroll_engine.variable_pay.benefit.handlers import (
     FringeAssessment,
     fringe_threshold_of,
 )
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _RULES = load_variable_pay_rules(2026).fringe_benefit
 _SOURCE = _RULES.provenance.location if _RULES.provenance else None

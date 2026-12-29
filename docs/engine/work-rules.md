@@ -2,7 +2,7 @@
 
 Passa gli eventi in `PeriodFacts.events` per valorizzare il lavoro oltre la paga mensile di base. Qui trovi gli input e il trattamento di straordinari, assenze, malattia, permessi e altre voci.
 
-Per una singola elaborazione usa `PeriodInput.facts`; per l'anno usa `CompetenceYearPlan.periods`, indicizzato per mese o identificativo dell'elaborazione. Gli straordinari aumentano `period_gross`, le assenze non pagate compaiono in `unpaid_absence_deduction`; il fondo bilaterale cambia solo `period_net` e `period_employer_cost`. Ogni evento produce voci in `result.pay_items`. Importa i tipi da `ccnl_engine.events` e `PeriodFacts` e `PeriodInput` da `ccnl_engine`.
+Per una singola elaborazione usa `PeriodInput.facts`; per l'anno usa `CompetenceYearPlan.periods`, indicizzato per mese o identificativo dell'elaborazione. Gli straordinari aumentano `period_gross`, le assenze non pagate compaiono in `unpaid_absence_deduction`; il fondo bilaterale cambia solo `period_net` e `period_employer_cost`. Ogni evento produce voci in `result.pay_items`. Importa i tipi da `italian_payroll_engine.events` e `PeriodFacts` e `PeriodInput` da `italian_payroll_engine`.
 
 ```python
 --8<-- "docs/examples/event/example.py"
@@ -225,7 +225,7 @@ Per aliquote proprie dei turnisti (Telecomunicazioni: notte 40% invece di 50%; E
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
 
 # Metalmeccanico OT_NOTTURNO 50%: 2 h x 15.00 EUR x 1.50 = 45.00 EUR.
 night = OvertimeEvent(

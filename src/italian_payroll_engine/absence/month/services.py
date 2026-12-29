@@ -11,15 +11,15 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.decision.rules import absence_decision
-from ccnl_engine.absence.hour.services import hour_notices
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.public.child.rules import other_absence
-from ccnl_engine.absence.month.limit.services import OnItsDays, month_limit
-from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import five_day_notice
-from ccnl_engine.absence.month.room.rules import held_days
-from ccnl_engine.absence.month.rules import (
+from italian_payroll_engine.absence.decision.rules import absence_decision
+from italian_payroll_engine.absence.hour.services import hour_notices
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.insured.public.child.rules import other_absence
+from italian_payroll_engine.absence.month.limit.services import OnItsDays, month_limit
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.policies import five_day_notice
+from italian_payroll_engine.absence.month.room.rules import held_days
+from italian_payroll_engine.absence.month.rules import (
     month_in_kind,
     month_method,
     month_pay,
@@ -29,27 +29,30 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     whole_month_pay,
 )
-from ccnl_engine.absence.named.rules import paid_share_of, unpaid_part
-from ccnl_engine.absence.part_time.hours.rules import hours_notices
-from ccnl_engine.absence.part_time.rules import absence_notices
-from ccnl_engine.absence.policies import (
+from italian_payroll_engine.absence.named.rules import paid_share_of, unpaid_part
+from italian_payroll_engine.absence.part_time.hours.rules import hours_notices
+from italian_payroll_engine.absence.part_time.rules import absence_notices
+from italian_payroll_engine.absence.policies import (
     RULE_PATH,
     applied_rules,
     resolve_absence,
     verified_rules,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
-from ccnl_engine.working_time.hourly.components import SENIORITY
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.components import SENIORITY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.policies import AbsenceQuota
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.absence.policies import AbsenceQuota
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "REST_OF_MONTH_ABSENCE",
@@ -73,7 +76,8 @@ def _whole_month(
     """Return the deductions of the absences that together cover the month.
 
     Returns:
-        The pay of the month (:func:`~ccnl_engine.absence.month.rules.whole_month_pay`)
+        The pay of the month
+        (:func:`~italian_payroll_engine.absence.month.rules.whole_month_pay`)
         shared by the days of each absence with ``no_pay_due`` and no
         share paid by the employer (``AbsenceRules.reasons``); empty when
         a payable day of ``month`` is in none of them.  A Sunday left out, or

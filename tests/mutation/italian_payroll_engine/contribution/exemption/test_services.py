@@ -16,25 +16,25 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, InvalidInputError
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine import Employment, InvalidInputError
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption,
     ExemptionMeasure,
 )
-from ccnl_engine.contribution.exemption.services import (
+from italian_payroll_engine.contribution.exemption.services import (
     EXCLUSION_UNKNOWN,
     EXEMPTION_COMPONENT,
     OTHER_RUN,
     ExemptionRun,
     with_exemption,
 )
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
@@ -42,15 +42,15 @@ from ccnl_engine.inputs import (
     Permanent,
     WeeklyHours,
 )
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _HIRED = date(2026, 1, 1)
 

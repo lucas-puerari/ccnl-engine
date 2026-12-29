@@ -8,8 +8,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.family.inputs import Dependent, DependentRelationship
-from ccnl_engine.family.rules import phase_out, prorate, truncated
+from italian_payroll_engine.family.inputs import Dependent, DependentRelationship
+from italian_payroll_engine.family.rules import phase_out, prorate, truncated
 
 _D = Decimal
 

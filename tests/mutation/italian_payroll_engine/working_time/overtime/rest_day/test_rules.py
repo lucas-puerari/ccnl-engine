@@ -16,19 +16,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     WorkKind,
 )
-from ccnl_engine.working_time.overtime.day.rules import DailyCount
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
-from ccnl_engine.working_time.overtime.rest_day.rules import rest_day_notices
+from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.working_time.overtime.rest_day.rules import rest_day_notices
 
 _SUNDAY = date(2026, 3, 15)
 _FEDER = "metalmeccanico-federmeccanica"

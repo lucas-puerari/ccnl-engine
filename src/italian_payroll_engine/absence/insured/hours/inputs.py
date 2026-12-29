@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.validators import require_date, require_decimal
+from italian_payroll_engine.validators import require_date, require_decimal
 
 __all__ = ["LeaveHours"]
 

@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,8 +16,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.events import (
     BoardTakenEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
@@ -43,7 +46,7 @@ from ccnl_engine.events import (
     WeatherStopDay,
     WeatherStopEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CommissionFacts,
     ContributableHours,
     EmploymentPeriod,
@@ -60,17 +63,17 @@ from ccnl_engine.inputs import (
     TaxSector,
     WorkerCategory,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.run.models import RunKind
-from tests.integration.ccnl_engine.withholding.builders import paid_before
-from tests.knowledge.ccnl_engine.period.builders import CONCIA_D2
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.run.models import RunKind
+from tests.integration.italian_payroll_engine.withholding.builders import paid_before
+from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine.event.types import WorkEvent
 
 
 __all__ = ["fixed_term_cases"]

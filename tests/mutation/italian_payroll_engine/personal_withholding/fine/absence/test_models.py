@@ -8,16 +8,16 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.personal_withholding.fine.absence.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.personal_withholding.fine.absence.models import (
     AbsenceFineBand,
     AbsenceFineCap,
 )
-from ccnl_engine.personal_withholding.fine.absence.rules import absence_cap
-from ccnl_engine.personal_withholding.fine.rules import ccnl_cap
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.personal_withholding.fine.absence.rules import absence_cap
+from italian_payroll_engine.personal_withholding.fine.rules import ccnl_cap
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _SHARE = Decimal("0.05")
 

@@ -6,8 +6,8 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.models import Level
-    from ccnl_engine.run.types import PeriodId
+    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.run.types import PeriodId
 
 __all__ = ["competence_day", "level_in_force"]
 

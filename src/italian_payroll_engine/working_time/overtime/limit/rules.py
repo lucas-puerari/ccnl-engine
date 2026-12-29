@@ -4,14 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
 
 __all__ = [
     "CONSENT_NEEDED",

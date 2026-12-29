@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["MonthHours"]
 
@@ -16,7 +16,8 @@ class MonthHours(BaseModel):
     orario, utilizzando il coefficiente 173 [...] e moltiplicati per le ore da
     retribuire".  The hours are those of the week of the worker on the days
     employed, less the holidays and the time an absence leaves without pay
-    (:mod:`ccnl_engine.compensation.proration.month.rules`): the ferie and the
+    (:mod:`italian_payroll_engine.compensation.proration.month.rules`): the ferie and
+    the
     paid permits stay in them (art. 81 c. 3: "una retribuzione corrispondente a
     quella che percepirebbe se prestasse servizio").
 

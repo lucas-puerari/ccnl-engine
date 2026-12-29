@@ -11,8 +11,8 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
-from tests.mutation.ccnl_engine.irpef.prior import test_conguaglio as base
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
+from tests.mutation.italian_payroll_engine.irpef.prior import test_conguaglio as base
 
 if TYPE_CHECKING:
     import pytest

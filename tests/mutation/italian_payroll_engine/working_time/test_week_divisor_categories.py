@@ -12,11 +12,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.working_time.models import TimeSupplements
-from ccnl_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.working_time.models import TimeSupplements
+from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 _GRAFICA = load_ccnl("grafica-editoria-aieg")
 _WEEK = WeeklyHours(Decimal(36))

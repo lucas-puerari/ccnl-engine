@@ -14,15 +14,18 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.balance.cash.account.models import TaxYtd
-    from ccnl_engine.employment.spell.models import EmploymentSpell
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-    from ccnl_engine.tax_credit.account.models import CreditAccount
+    from italian_payroll_engine.balance.cash.account.models import TaxYtd
+    from italian_payroll_engine.employment.spell.models import EmploymentSpell
+    from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.tax_credit.account.models import CreditAccount
 
 __all__ = [
     "ADDITIONAL_IRPEF_BASE",

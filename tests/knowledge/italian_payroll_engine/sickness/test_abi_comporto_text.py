@@ -15,20 +15,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.sickness.counting.rules import with_window_counting
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import classify_days
-from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import classify_days
+from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 pytestmark = pytest.mark.census("bancari-abi")
 

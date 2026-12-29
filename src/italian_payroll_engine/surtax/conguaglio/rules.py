@@ -1,7 +1,7 @@
 """The surtax a conguaglio determines, and the decisions of its installments.
 
 The conguaglio of tax year N takes the annual surtax of N
-(:func:`~ccnl_engine.surtax.stage.rules.compute_surtax`) and:
+(:func:`~italian_payroll_engine.surtax.stage.rules.compute_surtax`) and:
 
 - regional: the whole amount, deferred to eleven installments of N+1
   (D.Lgs. 446/1997 art. 50 c. 4);
@@ -31,26 +31,26 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.surtax.obligation.models import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.surtax.obligation.models import (
     SURTAX_WINDOWS,
     SurtaxComponent,
     SurtaxObligation,
     SurtaxPart,
 )
-from ccnl_engine.surtax.stage.rules import (
+from italian_payroll_engine.surtax.stage.rules import (
     MUNICIPAL_SURTAX,
     REGIONAL_SURTAX,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.cash.account.models import TaxYtd
-    from ccnl_engine.surtax.stage.rules import SurtaxOutcome
-    from ccnl_engine.tax_credit.recovery.models import PostedInstallment
+    from italian_payroll_engine.balance.cash.account.models import TaxYtd
+    from italian_payroll_engine.surtax.stage.rules import SurtaxOutcome
+    from italian_payroll_engine.tax_credit.recovery.models import PostedInstallment
 
 __all__ = ["ConguaglioSurtax", "conguaglio_surtax", "installment_decision"]
 

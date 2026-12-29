@@ -9,13 +9,17 @@ from typing import Any, cast
 
 import pytest
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.events import HolidayWorkEvent, NightShiftEvent, ShiftWorkEvent
-from ccnl_engine.working_time.supplement.sunday.rules import (
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.working_time.supplement.sunday.rules import (
     SUNDAY_NIGHT_AS_ORDINARY,
     sunday_night_issue,
 )

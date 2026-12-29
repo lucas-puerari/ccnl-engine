@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     EmployerProfile,
     Employment,
@@ -33,25 +33,25 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.events import BonusEvent, OvertimeEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent
+from italian_payroll_engine.inputs import (
     ContributionHistory,
     EmploymentPeriod,
     Permanent,
     PriorYearTaxFacts,
 )
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.irpef.rules import irpef_gross
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.tax_credit.rules import trattamento_integrativo_outcome
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.irpef.rules import irpef_gross
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.tax_credit.rules import trattamento_integrativo_outcome
 from scripts.provenance.rules import KNOWLEDGE_DIR
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
 
 _D = Decimal
 _REPO = BundledKnowledgeRepository()

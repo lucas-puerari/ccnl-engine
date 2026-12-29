@@ -7,28 +7,32 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.errors import DataIntegrityError, InvalidInputError
-from ccnl_engine.event.facade import AbsenceEvent, ArrearsEvent, OvertimeEvent
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.pay_item.services import _require_resolution
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.errors import DataIntegrityError, InvalidInputError
+from italian_payroll_engine.event.facade import (
+    AbsenceEvent,
+    ArrearsEvent,
+    OvertimeEvent,
+)
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.services import _require_resolution
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation import validators as _reconcile_mod
-from ccnl_engine.reconciliation.validators import (
+from italian_payroll_engine.reconciliation import validators as _reconcile_mod
+from italian_payroll_engine.reconciliation.validators import (
     ReconciliationResult,
     ReconciliationViolation,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.period.builders import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
-from tests.unit.ccnl_engine.builders import EMPLOYER_50
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50
 
 _CCNL = "metalmeccanico-federmeccanica"
 _LEVEL = "C3"

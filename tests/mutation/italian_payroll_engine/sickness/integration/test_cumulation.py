@@ -10,12 +10,16 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.integration.contract.models import (
+    ContractShareComporto,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from italian_payroll_engine.sickness.integration.cumulation import (
+        SicknessCumulation,
+    )
 
 
 def _cumulation(ccnl_id: str) -> SicknessCumulation:

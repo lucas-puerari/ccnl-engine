@@ -15,13 +15,13 @@ from __future__ import annotations
 import importlib.resources
 import re
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.models import AccrualComparison
 
 _FILES = sorted(
     entry.name.removesuffix(".json")
     for entry in importlib.resources
-    .files("ccnl_engine.knowledge")
+    .files("italian_payroll_engine.knowledge")
     .joinpath("agreement")
     .iterdir()
     if entry.name.endswith(".json")

@@ -6,16 +6,16 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.injury_integration import tops_up
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.insured.models import InjuryRules
-    from ccnl_engine.absence.insured.rules import InsuredPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.models import InjuryRules
+    from italian_payroll_engine.absence.insured.rules import InsuredPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = [
     "advance_line",

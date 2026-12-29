@@ -8,20 +8,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employer.option.models import PATRON_PERMITS
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import RunKind
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employer.option.models import PATRON_PERMITS
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import RunKind
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _LOGISTICA = "logistica-trasporto-confetra-viaggiante"
 

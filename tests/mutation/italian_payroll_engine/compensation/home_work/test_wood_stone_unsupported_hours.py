@@ -5,11 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.home_work.policies import home_work_basis
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import WorkerCategory
-from tests.mutation.ccnl_engine.compensation.home_work.test_policies import (
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.home_work.policies import home_work_basis
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.mutation.italian_payroll_engine.compensation.home_work.test_policies import (
     _CCNL,
     _request,
 )

@@ -34,22 +34,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import (
+from italian_payroll_engine import PayrollRun, PeriodFacts
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import (
     LeaveTakenEvent,
     NoticeIndemnityEvent,
     SicknessEpisode,
     TravelAllowanceEvent,
 )
-from ccnl_engine.inputs import CommissionFacts, EmploymentPeriod
-from ccnl_engine.leave.types import LeaveBucket
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.inputs import CommissionFacts, EmploymentPeriod
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
 

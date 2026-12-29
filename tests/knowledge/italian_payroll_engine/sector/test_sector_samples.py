@@ -38,8 +38,8 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import Employment, Headcount, PeriodResult
-from ccnl_engine.inputs import (
+from italian_payroll_engine import Employment, Headcount, PeriodResult
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     FixedTerm,
@@ -48,12 +48,12 @@ from ccnl_engine.inputs import (
     WorkerCategory,
 )
 from scripts.provenance.rules import KNOWLEDGE_DIR
-from tests.knowledge.ccnl_engine.contribution.oracles import (
+from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     AGRICULTURAL_OPERAIO_MONTHLY_FLOOR,
     contribution_base,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

@@ -11,9 +11,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 _YEAR = 2026
 _PRIVATE = [

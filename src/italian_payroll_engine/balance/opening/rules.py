@@ -16,11 +16,11 @@ The history is missing when:
 - the state descends from a run whose closing state misses it: a run that
   opened without it, or a conguaglio that could not determine the surtax
   of the year for lack of the residence
-  (:attr:`~ccnl_engine.balance.models.PeriodState.history_known`
+  (:attr:`~italian_payroll_engine.balance.models.PeriodState.history_known`
   is ``False``);
 - a run due before the run was not computed: a year calculation left it
   out because the bundle holds no pay rules on its date
-  (:attr:`~ccnl_engine.balance.models.PeriodState.uncomputed_runs`, or
+  (:attr:`~italian_payroll_engine.balance.models.PeriodState.uncomputed_runs`, or
   ``uncovered_runs`` of the request), so the progressive totals miss its
   amounts;
 - the run settles the conguaglio of its tax year and a run of the year
@@ -39,16 +39,16 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = ["FACT", "opening_gap", "opening_state_issue"]
 

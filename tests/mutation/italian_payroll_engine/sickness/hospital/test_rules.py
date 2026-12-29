@@ -14,19 +14,19 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import SickDaySegment, classify_days
-from ccnl_engine.sickness.hospital.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import SickDaySegment, classify_days
+from italian_payroll_engine.sickness.hospital.rules import (
     before_reduction,
     dependants_issue,
     in_hospital,
     paid_share,
 )
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import EpisodePay
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
 _ONE = Decimal(1)
 _SPAN = (date(2026, 3, 2), date(2026, 3, 12))

@@ -9,10 +9,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.results import PeriodResult
-from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.results import PeriodResult
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
+    _trip,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

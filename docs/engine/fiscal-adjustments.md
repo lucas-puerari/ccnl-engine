@@ -31,10 +31,10 @@ Esempio: i 3.000 € della CU vanno in entrambi i campi, ma nel totale contano u
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CurrentYearTaxFacts, EmploymentSpell, IncomeEstimateQuality,
 )
-from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 
 zero = Decimal(0)
 current_year = CurrentYearTaxFacts(

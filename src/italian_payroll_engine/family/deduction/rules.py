@@ -14,15 +14,15 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.family.ascendant.rules import ascendant_deductions
-from ccnl_engine.family.child.rules import children_deductions
-from ccnl_engine.family.inputs import DependentRelationship
-from ccnl_engine.family.spouse.rules import spouse_deduction
+from italian_payroll_engine.family.ascendant.rules import ascendant_deductions
+from italian_payroll_engine.family.child.rules import children_deductions
+from italian_payroll_engine.family.inputs import DependentRelationship
+from italian_payroll_engine.family.spouse.rules import spouse_deduction
 
 if TYPE_CHECKING:
-    from ccnl_engine.family.inputs import FamilyComposition
-    from ccnl_engine.family.models import FamilyDeductionRules
-    from ccnl_engine.family.rules import DependentDeduction
+    from italian_payroll_engine.family.inputs import FamilyComposition
+    from italian_payroll_engine.family.models import FamilyDeductionRules
+    from italian_payroll_engine.family.rules import DependentDeduction
 
 __all__ = ["FamilyDeductions", "compute_family_deductions"]
 

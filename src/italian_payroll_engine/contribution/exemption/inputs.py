@@ -26,7 +26,12 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 
-from ccnl_engine.validators import parse_enum, reject, require_bool, require_date
+from italian_payroll_engine.validators import (
+    parse_enum,
+    reject,
+    require_bool,
+    require_date,
+)
 
 __all__ = [
     "EXEMPTION_FEATURE",

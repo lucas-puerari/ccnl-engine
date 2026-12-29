@@ -6,7 +6,7 @@
     "sha256": null
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
+    "source": "Input packet written for an independent payroll provider; the values are computed by italian-payroll-engine while no provider output exists.",
     "obtained_on": "2026-12-27",
     "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
     "anonymisation": "Synthetic worker and employer: no personal data.",

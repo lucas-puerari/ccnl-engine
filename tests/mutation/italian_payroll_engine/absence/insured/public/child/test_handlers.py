@@ -8,12 +8,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.public.child.handlers import handle_public_absence
-from ccnl_engine.absence.insured.public.models import PublicLeave
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.types import present
-from tests.mutation.ccnl_engine.absence.insured.public.builders import (
+from italian_payroll_engine.absence.insured.public.child.handlers import (
+    handle_public_absence,
+)
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.types import present
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     BORN,
     PAID_BY_CLAUSE,
     WEEK,

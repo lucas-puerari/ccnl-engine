@@ -13,10 +13,10 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 _PAY = cast("MonthPay", SimpleNamespace(monthly=Decimal(3000)))
 

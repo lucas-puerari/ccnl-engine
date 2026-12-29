@@ -11,20 +11,23 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.base.rules import run_daily_base
-from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.injury_integration import tops_up
-from ccnl_engine.absence.insured.injury_pay import injury_pay
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.sickness.term.rules import DailyQuota
-from tests.unit.ccnl_engine.builders import _series
+from italian_payroll_engine.absence.insured.base.rules import run_daily_base
+from italian_payroll_engine.absence.insured.days.rules import deducted_days
+from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.models import (
+    InjuryIntegrationBand,
+    InjuryRules,
+)
+from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.unit.italian_payroll_engine.builders import _series
 
 _EDR = Allowance(
     code="EDR",

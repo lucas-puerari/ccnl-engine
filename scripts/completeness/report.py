@@ -46,18 +46,21 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ccnl_engine.agreement.census.loaders import load_census
-from ccnl_engine.agreement.census.models import RuleState
-from ccnl_engine.agreement.types import NoteKind
-from ccnl_engine.agreement.validity.models import ValidityWindow, model_window
-from ccnl_engine.capability.loaders import load_capability_catalog
-from ccnl_engine.capability.registry.models import CapabilityImplementation
-from ccnl_engine.capability.support.services import ccnl_capabilities
-from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.limitation.models import LimitationStatus, ModelLimitation
-from ccnl_engine.limitation.scope.models import LimitationTrigger
-from ccnl_engine.sector.raw.loaders import supported_tax_years
+from italian_payroll_engine.agreement.census.loaders import load_census
+from italian_payroll_engine.agreement.census.models import RuleState
+from italian_payroll_engine.agreement.types import NoteKind
+from italian_payroll_engine.agreement.validity.models import (
+    ValidityWindow,
+    model_window,
+)
+from italian_payroll_engine.capability.loaders import load_capability_catalog
+from italian_payroll_engine.capability.registry.models import CapabilityImplementation
+from italian_payroll_engine.capability.support.services import ccnl_capabilities
+from italian_payroll_engine.catalog.loaders import list_contracts, load_ccnl
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import LimitationStatus, ModelLimitation
+from italian_payroll_engine.limitation.scope.models import LimitationTrigger
+from italian_payroll_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
 from scripts.completeness.survey import load_survey, survey_gaps
@@ -67,13 +70,13 @@ from scripts.provenance.rules import CLEARED, PayableRule, inventory
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from ccnl_engine.agreement.census.models import Census, Requirement
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.census.models import Census, Requirement
+    from italian_payroll_engine.agreement.facade import CCNL
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "docs" / "trust" / "completeness.md"
 SURVEY_BASELINE = ROOT / "scripts" / "completeness" / "survey-baseline.json"
-MANIFEST = ROOT / "src" / "ccnl_engine" / "knowledge" / "manifest.json"
+MANIFEST = ROOT / "src" / "italian_payroll_engine" / "knowledge" / "manifest.json"
 WEAK = frozenset({"assumed", "missing"})
 #: Implementations that leave an amount to the caller or do not compute it.
 NOT_NATIVE = frozenset({
@@ -762,7 +765,7 @@ Serve anche un esame del testo firmato. Ogni istituto e variante applicabile
 deve avere una riga nel censimento con scenari. Le esclusioni richiedono
 clausole e motivi. Il perimetro va verificato esplicitamente, anche se il
 censimento è vuoto. Testi e clausole esaminati sono in
-[surveys](https://github.com/lucas-puerari/ccnl-engine/blob/main/scripts/completeness/surveys/README.md).
+[surveys](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/README.md).
 La lista iniziale dei controlli documentali mancanti ammette le mancanze già
 note nei controlli automatici, ma non rende completi quei contratti. Può solo
 ridursi.

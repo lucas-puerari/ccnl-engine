@@ -14,11 +14,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.models import OvertimeBand, TimeSupplements
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.models import OvertimeBand, TimeSupplements
+from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     band_decision,
     resolve_overtime_rate,

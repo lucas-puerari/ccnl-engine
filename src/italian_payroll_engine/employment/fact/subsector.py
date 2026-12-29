@@ -4,19 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.fact.roles import ROLES_FACT
-from ccnl_engine.event.facade import OvertimeEvent
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.employment.fact.roles import ROLES_FACT
+from italian_payroll_engine.event.facade import OvertimeEvent
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.variable_pay.travel.agreed.rules import clause_of
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 SUBSECTOR_FACT = "subsector"
 SECTOR_FACT = "inps_sector"

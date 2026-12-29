@@ -8,13 +8,17 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.inputs import ContributableHours, TfrFundBalance, WeeklyHours
-from ccnl_engine.ledger.models import AccountKind
-from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    TfrFundBalance,
+    WeeklyHours,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wiring import (  # noqa: E501
     _codes,
     _ledger,
     _run,
@@ -22,7 +26,7 @@ from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _END = date(2026, 1, 31)
 _HIRED = date(2024, 1, 1)

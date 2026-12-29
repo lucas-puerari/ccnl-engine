@@ -13,32 +13,32 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.rules import divisor as _divisor
-from ccnl_engine.compensation.sunday_holiday.services import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.sunday_holiday.rules import divisor as _divisor
+from italian_payroll_engine.compensation.sunday_holiday.services import (
     CAPABILITY,
     CLAUSE_LIMITATION,
     SundayHoliday,
 )
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.event.total.handlers import _EventTotals
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     calculate_period,
 )
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.results import PeriodResult
 
 #: A CCNL whose Sunday-holiday clause the test removes, absences by 26.
 _NO_CLAUSE = ("agenzie-viaggio-fiavet", "1")

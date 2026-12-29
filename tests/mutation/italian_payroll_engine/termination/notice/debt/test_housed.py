@@ -13,10 +13,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     LodgingHeating,
     SeniorityFact,
@@ -24,11 +24,13 @@ from ccnl_engine.inputs import (
     ServiceLodging,
     TerminationCause,
 )
-from ccnl_engine.termination.notice.protection.rules import halved_housed_notice
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.termination.notice.protection.rules import (
+    halved_housed_notice,
+)
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.decision.models import CalculationIssue
 
 _CCNL = "lavoro-domestico-convivente"
 _HIRED = date(2025, 1, 1)

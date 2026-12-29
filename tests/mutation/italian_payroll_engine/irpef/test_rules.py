@@ -22,20 +22,23 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 if TYPE_CHECKING:
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.sector.models import YearRules
 
-from ccnl_engine.irpef.deduction.rules import work_income_deduction
-from ccnl_engine.irpef.rules import irpef_gross, surtax_from_brackets
-from ccnl_engine.surtax.table.models import SurtaxBracket
-from ccnl_engine.tax_credit.models import (
+from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
+from italian_payroll_engine.irpef.rules import irpef_gross, surtax_from_brackets
+from italian_payroll_engine.surtax.table.models import SurtaxBracket
+from italian_payroll_engine.tax_credit.models import (
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
 )
-from ccnl_engine.tax_credit.rules import (
+from italian_payroll_engine.tax_credit.rules import (
     trattamento_integrativo,
     ulteriore_detrazione_lavoro,
 )
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026, make_year_rules
+from tests.unit.italian_payroll_engine.builders import (
+    WORK_DEDUCTION_2026,
+    make_year_rules,
+)
 
 # ---------------------------------------------------------------------------
 # 2026 IRPEF bracket schedule (Art. 11 TUIR as amended by D.Lgs. 216/2023)

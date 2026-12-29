@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.decision.rules import absence_decision
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.paid import AbsenceReason
-from ccnl_engine.absence.policies import resolve_absence
-from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.absence.decision.rules import absence_decision
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.policies import resolve_absence
+from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.allowance.models import Allowance
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 3, 16)

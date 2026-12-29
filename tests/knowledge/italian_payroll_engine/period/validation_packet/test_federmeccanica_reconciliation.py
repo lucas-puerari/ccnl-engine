@@ -11,8 +11,8 @@ from typing import Any, cast
 
 import pytest
 
-from ccnl_engine.results import TOTALS, compare_totals
-from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
+from italian_payroll_engine.results import TOTALS, compare_totals
+from tests.knowledge.italian_payroll_engine.period.validation_packet.runner import (
     FOLDER,
     compute_result,
 )
@@ -29,7 +29,7 @@ def _money(amount: Decimal) -> Decimal:
 def _source(path: str) -> dict[str, Any]:
     return cast(
         "dict[str, Any]",
-        json.loads((_ROOT / "src/ccnl_engine/knowledge" / path).read_text()),
+        json.loads((_ROOT / "src/italian_payroll_engine/knowledge" / path).read_text()),
     )
 
 

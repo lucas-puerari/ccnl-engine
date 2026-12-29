@@ -14,23 +14,29 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.calendar.holiday.models import NationalHoliday, NationalHolidays
-from ccnl_engine.compensation.sunday_holiday.further.rules import (
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.calendar.holiday.models import (
+    NationalHoliday,
+    NationalHolidays,
+)
+from italian_payroll_engine.compensation.sunday_holiday.further.rules import (
     FORMER_DAY_PAID,
     ferie_dates,
     former_day_issue,
     further_days,
 )
-from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.events import AbsenceEvent, LeaveTakenEvent, SicknessEpisode
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.events import AbsenceEvent, LeaveTakenEvent, SicknessEpisode
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _JOSEPH = ("03-19", date(2026, 3, 19))
 _CORPUS = ("corpus_domini", date(2026, 6, 4))

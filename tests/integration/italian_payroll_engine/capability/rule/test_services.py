@@ -6,26 +6,29 @@ from datetime import date
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.assurance.rule_source.services import run_rule_sources
-from ccnl_engine.capability.rule.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.assurance.rule_source.services import run_rule_sources
+from italian_payroll_engine.capability.rule.services import (
     LOADED,
     contract_rules,
     tax_rules,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.proration.results import FULL_MONTH
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.proration.results import FULL_MONTH
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.surtax.models import SurtaxRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.surtax.models import SurtaxRules
 
 _YEAR = 2026
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")

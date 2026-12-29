@@ -40,9 +40,9 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.regime.models import EmployerActivity, EmploymentSector
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.regime.models import EmployerActivity, EmploymentSector
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -55,8 +55,8 @@ from ccnl_engine.working_time.inputs import (
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.regime.requirement.rules import RegimeFacts
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.regime.requirement.rules import RegimeFacts
 
 __all__ = ["SpecialSupplement", "special_supplement"]
 

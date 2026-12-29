@@ -9,10 +9,10 @@ sets no statutory rate, so the engine has no default multiplier:
 - without a multiplier, known ``weekly_hours_before`` splits the event
   across the weekly bands of its kind, the overtime events of its day across
   the daily ones, and pays their weighted rate
-  (:mod:`~ccnl_engine.working_time.overtime.tier.rules`); otherwise the
+  (:mod:`~italian_payroll_engine.working_time.overtime.tier.rules`); otherwise the
   unthresholded first-tier CCNL band gives ``1 + band``;
 - without a multiplier and without such a band the run is rejected with
-  :class:`~ccnl_engine.errors.MissingRuleError`.
+  :class:`~italian_payroll_engine.errors.MissingRuleError`.
 
 The band of a kind is the single percentage overtime band (code ``OT_*``)
 that applies to it with no hour threshold and no context condition: the
@@ -31,25 +31,31 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
-from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
-from ccnl_engine.working_time.overtime.band.rules import rate_on
-from ccnl_engine.working_time.overtime.day.rules import follows_night_shift
-from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
-from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.tier.rules import tier_position, tier_rate
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
+from italian_payroll_engine.working_time.models import TimeSupplementKind, WorkKind
+from italian_payroll_engine.working_time.overtime.band.rules import rate_on
+from italian_payroll_engine.working_time.overtime.day.rules import follows_night_shift
+from italian_payroll_engine.working_time.overtime.decisions import (
+    CCNL_BAND_APPLIED,
+    band_decision,
+)
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from italian_payroll_engine.working_time.overtime.tier.rules import (
+    tier_position,
+    tier_rate,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.overtime.day.rules import DayEvents
-    from ccnl_engine.working_time.overtime.tier.rules import Slice
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
+    from italian_payroll_engine.working_time.overtime.tier.rules import Slice
 
 __all__ = [
     "CALLER_MULTIPLIER_DIFFERS",

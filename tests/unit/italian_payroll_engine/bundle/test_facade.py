@@ -1,6 +1,6 @@
 """Tests for the knowledge base version metadata."""
 
-from ccnl_engine.bundle.facade import SERIES
+from italian_payroll_engine.bundle.facade import SERIES
 
 
 class TestKnowledgeVersion:

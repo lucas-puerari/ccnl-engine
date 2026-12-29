@@ -7,28 +7,32 @@ from dataclasses import replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import training_end
-from ccnl_engine.compensation.change.rules import (
+from italian_payroll_engine.apprenticeship.completion import training_end
+from italian_payroll_engine.compensation.change.rules import (
     MonthSegment,
     blended_segments,
     segment_shares,
 )
-from ccnl_engine.compensation.change.stretch.models import MonthChains
-from ccnl_engine.compensation.duties.rules import terms_day, with_duties
-from ccnl_engine.employment.contract.types import Permanent
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.request.chain import base_chain, with_change
-from ccnl_engine.period.context.request.month.seniority.rules import stretch_seniorities
-from ccnl_engine.period.context.request.net_cap.services import stretch_capped
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.compensation.change.stretch.models import MonthChains
+from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties
+from italian_payroll_engine.employment.contract.types import Permanent
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.context.request.chain import base_chain, with_change
+from italian_payroll_engine.period.context.request.month.seniority.rules import (
+    stretch_seniorities,
+)
+from italian_payroll_engine.period.context.request.net_cap.services import (
+    stretch_capped,
+)
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.change.rules import MonthChange
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.agreement.services import RunContract
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.change.rules import MonthChange
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.agreement.services import RunContract
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["month_chains", "training_end_in_month", "training_stretch"]
 
@@ -132,9 +136,9 @@ def with_segments(
 
     Each stretch of ``request.month_segments`` is priced at its level and
     weekly hours, with the increments of
-    :func:`~ccnl_engine.period.context.request.month.seniority.rules.stretch_seniorities`,
+    :func:`~italian_payroll_engine.period.context.request.month.seniority.rules.stretch_seniorities`,
     and weighs its share of the payable days of the month
-    (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).  An
+    (:func:`~italian_payroll_engine.compensation.change.rules.segment_shares`).  An
     apprenticeship whose training ends on ``training_end`` adds a stretch
     from the next day, unless one starts on it, and every stretch from it
     is priced as an ordinary employment (D.Lgs. 81/2015 art. 42 c. 4).

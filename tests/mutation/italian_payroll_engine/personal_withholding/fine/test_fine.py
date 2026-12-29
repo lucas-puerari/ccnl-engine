@@ -17,33 +17,36 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.decision.models import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.inputs import Permanent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.personal_withholding.fine.handlers import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.personal_withholding.fine.handlers import (
     CAP_HOURS,
     FINE_WITHHELD,
     _handle_disciplinary_fine,
 )
-from ccnl_engine.personal_withholding.fine.services import fine_due, withhold_fine
-from ccnl_engine.personal_withholding.net.services import withhold_in_turn
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.personal_withholding.fine.services import (
+    fine_due,
+    withhold_fine,
+)
+from italian_payroll_engine.personal_withholding.net.services import withhold_in_turn
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.personal_withholding.net.services import NetPostings
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.personal_withholding.net.services import NetPostings
 
 pytestmark = pytest.mark.legal_scenario
 

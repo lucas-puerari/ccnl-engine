@@ -4,19 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.severance.advance.inputs import FEATURE
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.severance.advance.inputs import FEATURE
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.severance.advance.models import TfrAdvanceRule
-    from ccnl_engine.severance.settlement.gap.models import _Gap
+    from italian_payroll_engine.severance.advance.models import TfrAdvanceRule
+    from italian_payroll_engine.severance.settlement.gap.models import _Gap
 
 __all__ = ["advance_notice", "beyond_clause", "unchecked"]
 

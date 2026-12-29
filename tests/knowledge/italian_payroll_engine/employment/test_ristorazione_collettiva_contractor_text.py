@@ -28,15 +28,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, amount, run
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, amount, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

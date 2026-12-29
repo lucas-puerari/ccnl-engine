@@ -24,13 +24,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import FlexibilityWeekEvent
-from ccnl_engine.leave.flexibility.services import flexibility_premiums, payout_month
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import FlexibilityWeekEvent
+from italian_payroll_engine.leave.flexibility.services import (
+    flexibility_premiums,
+    payout_month,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 _WEEKS = tuple(
     FlexibilityWeekEvent(date(2026, 1, day), Decimal(hours))

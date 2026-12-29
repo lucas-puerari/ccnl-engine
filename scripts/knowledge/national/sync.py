@@ -27,12 +27,16 @@ from typing import Any, Final
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
 __all__ = ["NATIONAL_BLOCKS", "SOURCE", "main", "stale"]
 
 SECTOR_DIR: Final = (
-    Path(__file__).resolve().parents[3] / "src" / "ccnl_engine" / "knowledge" / "sector"
+    Path(__file__).resolve().parents[3]
+    / "src"
+    / "italian_payroll_engine"
+    / "knowledge"
+    / "sector"
 )
 #: The sector file whose blocks are the source of the others.
 SOURCE: Final = "industria.json"

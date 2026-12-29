@@ -8,14 +8,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.fund.health.coverage.rules import excluded
-from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.yearly.rules import yearly_share
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.fund.health.coverage.rules import excluded
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.fund.health.yearly.rules import yearly_share
+from italian_payroll_engine.inputs import Permanent
 
 
 def _fund(**update: object) -> ContractualFund:

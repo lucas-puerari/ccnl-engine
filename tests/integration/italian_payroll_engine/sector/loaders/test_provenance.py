@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _YEAR = 2026
 

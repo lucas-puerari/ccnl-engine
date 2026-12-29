@@ -5,10 +5,10 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
 
 if TYPE_CHECKING:
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = [
     "freezes_at",

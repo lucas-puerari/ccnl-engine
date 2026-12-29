@@ -7,14 +7,14 @@ from unittest.mock import patch
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError, UnsupportedTaxYearError
-from ccnl_engine.surtax.loaders import (
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
+from italian_payroll_engine.surtax.loaders import (
     _load_surtax_rules_cached,
     load_surtax_rules,
 )
-from ccnl_engine.surtax.models import SurtaxRules
-from ccnl_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
-from ccnl_engine.types import Bracket
+from italian_payroll_engine.surtax.models import SurtaxRules
+from italian_payroll_engine.surtax.table.models import ComunaleEntry, RegionaleEntry
+from italian_payroll_engine.types import Bracket
 
 
 class TestLoadSurtaxRules:
@@ -107,7 +107,7 @@ class TestSurtaxLoaderIdentity:
         _load_surtax_rules_cached.cache_clear()
         with (
             patch(
-                "ccnl_engine.surtax.loaders.read_resource",
+                "italian_payroll_engine.surtax.loaders.read_resource",
                 side_effect=[tampered_reg, valid_com],
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),
@@ -122,7 +122,7 @@ class TestSurtaxLoaderIdentity:
         _load_surtax_rules_cached.cache_clear()
         with (
             patch(
-                "ccnl_engine.surtax.loaders.read_resource",
+                "italian_payroll_engine.surtax.loaders.read_resource",
                 side_effect=[valid_reg, tampered_com],
             ),
             pytest.raises(DataIntegrityError, match="does not match requested year"),

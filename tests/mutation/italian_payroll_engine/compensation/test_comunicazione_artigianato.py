@@ -18,23 +18,23 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import TravelAllowanceEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
-from ccnl_engine.variable_pay.travel.rules import capped
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from italian_payroll_engine.variable_pay.travel.rules import capped
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.legal_scenario
 

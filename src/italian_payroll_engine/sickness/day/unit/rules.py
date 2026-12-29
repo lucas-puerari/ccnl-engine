@@ -6,14 +6,14 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.proration.rules import payable_days
-from ccnl_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.compensation.proration.rules import payable_days
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.term.rules import DailyQuota
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 __all__ = ["segment_units"]
 
@@ -26,12 +26,13 @@ def segment_units(
     """Return the payable units of each segment under the CCNL divisor.
 
     Days are counted as the CCNL counts a partial month
-    (:func:`~ccnl_engine.compensation.proration.rules.payable_days`), from the
+    (:func:`~italian_payroll_engine.compensation.proration.rules.payable_days`), from
+    the
     first sick day; hours for ``by_hourly``.  The running total never
     exceeds the divisor: a month of sickness is worth one monthly pay.  A
     waiting day the CCNL does not pay whole (none, for a worker its sick pay
     leaves out: ``unpaid``) counts for nothing on one of the
-    :attr:`~ccnl_engine.sickness.term.rules.DailyQuota.days_off`.
+    :attr:`~italian_payroll_engine.sickness.term.rules.DailyQuota.days_off`.
 
     Returns:
         One unit count per segment, in segment order.

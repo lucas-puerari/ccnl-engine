@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.month.room.rules import deduction_order
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.month.room.rules import deduction_order
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.facade import WorkEvent
+    from italian_payroll_engine.event.facade import WorkEvent
 
 __all__ = ["processing_order"]
 
@@ -18,7 +18,7 @@ def processing_order(events: tuple[WorkEvent, ...]) -> list[tuple[int, WorkEvent
 
     The absences fill the places they hold in ``events``: the sickness, then
     the suspensions the employer pays, the leaves it does not, and the unpaid
-    absences (:func:`~ccnl_engine.absence.month.room.rules.deduction_order`),
+    absences (:func:`~italian_payroll_engine.absence.month.room.rules.deduction_order`),
     each kind by its first day and the unpaid absences as given.  What a month
     counts past its pay is so always the last of it, whatever order the caller
     gave; every other event keeps its place.

@@ -28,23 +28,29 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from decimal import Decimal
 
-from ccnl_engine.compensation.raccordo.services import erc_decisions, erc_rules
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.raccordo.services import (
+    erc_decisions,
+    erc_rules,
+)
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.decision.rules import _ccnl_rule
-from ccnl_engine.extra_month.liquidation.services import (
+from italian_payroll_engine.decision.rules import _ccnl_rule
+from italian_payroll_engine.extra_month.liquidation.services import (
     ABSENCES_UNKNOWN,
     settlement_issues,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.extra_month.models import (
+        ExtraMonthAccrual,
+        MonthAccrualRule,
+    )
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["accrual_decisions", "accrual_issue", "accrual_rules", "run_accruals"]
 

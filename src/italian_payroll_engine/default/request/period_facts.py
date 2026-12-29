@@ -1,6 +1,6 @@
 """Default policies for facts supplied for one payroll period."""
 
-from ccnl_engine.default.models import (
+from italian_payroll_engine.default.models import (
     FactEnforcement,
     FieldDefault,
     absence_is_fact,

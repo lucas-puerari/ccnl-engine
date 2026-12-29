@@ -13,7 +13,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,8 +22,8 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import FringeEvent, SickLeaveEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import FringeEvent, SickLeaveEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     FixedTerm,
     NaspiExclusion,
@@ -31,8 +31,8 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.withholding.oracles import (
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.withholding.oracles import (
     regular_month_withholding,
 )
 

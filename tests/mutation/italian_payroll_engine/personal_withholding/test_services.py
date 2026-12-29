@@ -12,29 +12,32 @@ from datetime import date
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.obligation.models import EmploymentObligations
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.events import TerminationTFREvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.personal_withholding.inputs import (
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
-from ccnl_engine.personal_withholding.issue.services import UNASSIGNED
-from ccnl_engine.personal_withholding.limit.rules import ASSIGNMENT_LIMIT, FIFTH_LIMIT
-from ccnl_engine.personal_withholding.models import WithheldToDate
-from ccnl_engine.year.competence.services import calculate_competence_year
-from ccnl_engine.year.tax_year.closing.rules import close_tax_year
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.personal_withholding.issue.services import UNASSIGNED
+from italian_payroll_engine.personal_withholding.limit.rules import (
+    ASSIGNMENT_LIMIT,
+    FIFTH_LIMIT,
+)
+from italian_payroll_engine.personal_withholding.models import WithheldToDate
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from italian_payroll_engine.year.tax_year.closing.rules import close_tax_year
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.results import CompetenceYearResult
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.year.results import CompetenceYearResult
 
 _YEAR = 2026
 _ASSIGNMENT = PersonalWithholding(

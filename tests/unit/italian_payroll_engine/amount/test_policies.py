@@ -18,7 +18,7 @@ from operator import truediv
 
 import pytest
 
-from ccnl_engine.amount.policies import ENGINE_CONTEXT, in_engine_context
+from italian_payroll_engine.amount.policies import ENGINE_CONTEXT, in_engine_context
 
 
 def test_engine_context_is_the_decimal_default() -> None:

@@ -6,22 +6,27 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import StandbyEarning
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.types import present
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import StandbyEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _ZERO, _require_resolution
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.working_time.availability.inputs import (
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.working_time.availability.inputs import (
         IntermittentAvailabilityEvent,
     )
-    from ccnl_engine.working_time.availability.models import IntermittentAvailability
+    from italian_payroll_engine.working_time.availability.models import (
+        IntermittentAvailability,
+    )
 
 __all__ = ["AvailabilityTerms", "_handle_availability"]
 

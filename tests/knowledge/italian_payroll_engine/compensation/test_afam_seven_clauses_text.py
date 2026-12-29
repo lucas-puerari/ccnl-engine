@@ -12,11 +12,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.inputs import EmploymentPeriod, IndividualElement
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("afam-aran")
 

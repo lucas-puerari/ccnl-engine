@@ -15,9 +15,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("turismo-confesercenti")
 

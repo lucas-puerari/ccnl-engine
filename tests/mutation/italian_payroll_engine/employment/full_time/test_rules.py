@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,24 +23,24 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.employment.full_time.rules import (
+from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employment.full_time.rules import (
     hours_changes,
     is_vertical,
     part_time_ratio,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     ContributableHours,
     Permanent,
     SharedWeeklyHours,
     WeeklyHours,
     WorkPattern,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _ENGINE = PayrollEngine.bundled()
 

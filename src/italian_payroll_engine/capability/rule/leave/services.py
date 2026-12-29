@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 def _name(ruleset: RulesetIdentity | None, fallback: str) -> str:

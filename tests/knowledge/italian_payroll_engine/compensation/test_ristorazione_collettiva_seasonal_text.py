@@ -28,9 +28,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Permanent
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, run
+from italian_payroll_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
+from italian_payroll_engine.inputs import FixedTerm, NaspiExclusion, Permanent
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, run
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

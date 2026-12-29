@@ -12,7 +12,7 @@ Serve anche un esame del testo firmato. Ogni istituto e variante applicabile
 deve avere una riga nel censimento con scenari. Le esclusioni richiedono
 clausole e motivi. Il perimetro va verificato esplicitamente, anche se il
 censimento è vuoto. Testi e clausole esaminati sono in
-[surveys](https://github.com/lucas-puerari/ccnl-engine/blob/main/scripts/completeness/surveys/README.md).
+[surveys](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/README.md).
 La lista iniziale dei controlli documentali mancanti ammette le mancanze già
 note nei controlli automatici, ma non rende completi quei contratti. Può solo
 ridursi.

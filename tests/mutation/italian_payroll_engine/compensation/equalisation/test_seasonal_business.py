@@ -13,15 +13,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.rules import owed_elements
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.equalisation.rules import owed_elements
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _TURISMO = "turismo-federalberghi"
 _FIPE = "pubblici-esercizi-fipe-angem"

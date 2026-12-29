@@ -10,12 +10,12 @@ from typing import TYPE_CHECKING, Any, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.models import CCNL
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.home_work.policies import (
+from italian_payroll_engine.agreement.models import CCNL
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.home_work.policies import (
     EXPENSES,
     HOURS_UNKNOWN,
     INCAPACITY,
@@ -26,21 +26,21 @@ from ccnl_engine.compensation.home_work.policies import (
     home_work_basis,
     home_work_tfr,
 )
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.provenance.source.models import SourceLocation
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.services import run_proration
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.provenance.source.models import SourceLocation
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("comunicazione-artigianato-confartigianato")
 _RULES = present(_CCNL.parameters.home_work)

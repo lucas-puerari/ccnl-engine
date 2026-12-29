@@ -24,30 +24,30 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.end_of_service.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.end_of_service.services import (
     end_of_service_base,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.settlement.services import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.settlement.services import (
     ExtraMonthSettlement,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import PublicTfrReduction
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import PublicTfrReduction
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["public_tfr_reduction"]
 

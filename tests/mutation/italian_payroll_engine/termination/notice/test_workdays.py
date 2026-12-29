@@ -18,15 +18,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import EmploymentPeriod, NaspiCase, WorkerCategory
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.types import NoticeStart
-from ccnl_engine.termination.notice.workdays import band_months, period_of
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, NaspiCase, WorkerCategory
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from italian_payroll_engine.termination.notice.workdays import band_months, period_of
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
     period,

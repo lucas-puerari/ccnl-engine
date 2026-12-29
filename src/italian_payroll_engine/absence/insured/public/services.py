@@ -5,24 +5,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.absence.insured.posting.services import post_lines
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.public.rules import PublicPay
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.event.handlers import _EventHandlerCtx
-    from ccnl_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.absence.insured.public.rules import PublicPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = [
     "CLAUSE_UNREAD",

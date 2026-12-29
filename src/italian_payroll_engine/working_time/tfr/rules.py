@@ -4,7 +4,8 @@ Art. 2120 c. 2 c.c.: "Salvo diversa previsione dei contratti collettivi la
 retribuzione annua, ai fini del comma precedente, comprende tutte le somme
 [...] corrisposte in dipendenza del rapporto di lavoro, a titolo non
 occasionale".  The CCNL comes first, by the band and then by its rule
-(:class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`); where it is
+(:class:`~italian_payroll_engine.working_time.tfr.models.SupplementTfrRule`); where it
+is
 silent, the pay is in when it is regular.
 """
 
@@ -14,14 +15,18 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.event.facade import OvertimeEvent, ShiftWorkEvent
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.event.facade import OvertimeEvent, ShiftWorkEvent
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.event.facade import HolidayWorkEvent, NightShiftEvent
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.event.facade import HolidayWorkEvent, NightShiftEvent
 
 __all__ = [
     "SUPPLEMENT_REGULARITY_UNSTATED",
@@ -104,7 +109,7 @@ def _has_own_rate(ccnl: CCNL, event: _PaidEvent) -> bool:
     Returns:
         ``True`` for the overtime of a fixed-term worker of the operai
         agricoli (art. 58: 10% when "svolto a titolo non occasionale",
-        :func:`~ccnl_engine.compensation.fixed_term.rules.overtime_tfr`).
+        :func:`~italian_payroll_engine.compensation.fixed_term.rules.overtime_tfr`).
     """
     rule = ccnl.parameters.fixed_term_pay
     return (

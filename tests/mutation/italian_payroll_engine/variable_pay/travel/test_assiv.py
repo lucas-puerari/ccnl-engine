@@ -16,15 +16,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.inputs import NightShiftEvent
-from ccnl_engine.working_time.overtime.policies import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.inputs import NightShiftEvent
+from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
 _SLUG = "vigilanza-privata-assiv"

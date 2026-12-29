@@ -25,7 +25,7 @@ from scripts.documentation.contract_page.card import card_page
 from scripts.documentation.contract_page.register import register_page
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = ROOT / "src" / "ccnl_engine" / "knowledge" / "agreement"
+DATA_DIR = ROOT / "src" / "italian_payroll_engine" / "knowledge" / "agreement"
 OUT_DIR = ROOT / "docs" / "contracts"
 
 

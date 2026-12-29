@@ -21,12 +21,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from tests.knowledge.italian_payroll_engine.builders_configuration import commercio_l4
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

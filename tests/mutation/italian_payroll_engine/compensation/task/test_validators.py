@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -16,8 +16,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
-from ccnl_engine.inputs import IndividualElement, NoPensionFund, Permanent
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.inputs import IndividualElement, NoPensionFund, Permanent
 
 _WORKER = Employment(
     ccnl_id="portieri-fabbricati-confedilizia",

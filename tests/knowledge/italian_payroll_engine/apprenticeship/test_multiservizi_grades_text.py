@@ -17,8 +17,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.multiservizi_cases import (
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.multiservizi_cases import (
     ANIP,
     COOP,
     IMPIEGATO,

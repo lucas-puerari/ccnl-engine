@@ -20,12 +20,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.balance.cash.account.models import WithholdingShortfall
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.hourly.absence.handlers import ACCRUED_ON_ABSENCE
-from ccnl_engine.events import SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.balance.cash.account.models import WithholdingShortfall
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.hourly.absence.handlers import (
+    ACCRUED_ON_ABSENCE,
+)
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
     Permanent,
@@ -33,16 +35,16 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.legal_scenario
 

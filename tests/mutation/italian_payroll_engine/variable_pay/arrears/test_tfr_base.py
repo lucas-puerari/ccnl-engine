@@ -17,16 +17,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.facade import ArrearsEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.services import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.facade import ArrearsEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.mutation.ccnl_engine.period.services.test_variable_events_financial import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.mutation.italian_payroll_engine.period.services.test_variable_events_financial import (  # noqa: E501
     _MONTH,
     _YEAR,
     _base,

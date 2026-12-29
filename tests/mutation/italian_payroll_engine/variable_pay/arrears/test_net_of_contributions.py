@@ -19,13 +19,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.contribution.base.models import InpsBaseYtd
-from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.events import ArrearsEvent, NoticeIndemnityEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import ArrearsEvent, NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
     ContributableHours,
     PeriodState,
     SeniorityFact,
@@ -33,21 +33,21 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.mutation.ccnl_engine.termination.notice.test_handlers import _TFR
-from tests.mutation.ccnl_engine.termination.notice.test_handlers import (
+from italian_payroll_engine.run.types import PeriodId
+from tests.mutation.italian_payroll_engine.termination.notice.test_handlers import _TFR
+from tests.mutation.italian_payroll_engine.termination.notice.test_handlers import (
     _run as _termination,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D = Decimal
 

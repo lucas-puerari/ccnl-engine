@@ -12,7 +12,7 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -21,7 +21,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
 
 
 @pytest.mark.census("dmo-federdistribuzione")

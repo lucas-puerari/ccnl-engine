@@ -17,24 +17,28 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.additional_ivs.rules import (
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.additional_ivs.rules import (
     AdditionalIvsPosition,
     additional_ivs,
 )
-from ccnl_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.contribution.results import (
+from italian_payroll_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.rules import ContributionRates
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.contribution.rate.rules import ContributionRates
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.inputs import (
+        Apprentice,
+        FixedTerm,
+        Permanent,
+    )
+    from italian_payroll_engine.sector.models import YearRules
 
 _ZERO = Decimal(0)
 #: Sectors whose employers declare each worker in the <DenunciaIndividuale>
@@ -238,11 +242,12 @@ def resolve_contributions(
         ivs_ceiling_applies: Whether the massimale applies to the worker.
             When False all contributions are applied to the full base.
         additional: Position of the run toward the additional 1% IVS
-            (:mod:`~ccnl_engine.contribution.additional_ivs.rules`); by default
+            (:mod:`~italian_payroll_engine.contribution.additional_ivs.rules`); by
+            default
             the first run of its month, settling nothing.
 
     Returns:
-        :class:`~ccnl_engine.contribution.results.ContributionBreakdown`
+        :class:`~italian_payroll_engine.contribution.results.ContributionBreakdown`
         with employee/employer totals and per-component trace.
     """
     rates = resolve_rates(rules, contract_type, category)

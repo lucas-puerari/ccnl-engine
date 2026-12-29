@@ -16,20 +16,20 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import MISCONDUCT_REASONS, AbsenceEvent
-from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.services import sickness_terms
+from italian_payroll_engine.absence.inputs import MISCONDUCT_REASONS, AbsenceEvent
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.sickness.day.rules import SickDayKind
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.services import sickness_terms
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.event.facade import WorkEvent
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["UNPAID_KINDS", "in_unpaid_leave"]
 

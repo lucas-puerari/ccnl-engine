@@ -17,13 +17,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.compensation.home_work.rules import home_work_clause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.severance.advance.monthly.rules import pays_month_quota
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.compensation.home_work.rules import home_work_clause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.severance.advance.monthly.rules import pays_month_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["tfr_treasury_fund"]
 

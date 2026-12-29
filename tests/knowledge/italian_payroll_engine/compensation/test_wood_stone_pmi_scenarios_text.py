@@ -8,20 +8,25 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.seniority.inputs import (
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _trip
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import (
+    _trip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"

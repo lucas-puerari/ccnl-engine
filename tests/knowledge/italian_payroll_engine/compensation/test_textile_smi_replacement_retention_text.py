@@ -10,23 +10,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.duties.rules import duties_rules
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.duties.inputs import HigherDuties
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.duties.rules import duties_rules
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.duties.inputs import HigherDuties
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.pay_item.models import (
+    BaseSalaryEarning,
+    FixedAllowanceEarning,
+)
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 pytestmark = pytest.mark.census("tessile-smi")
 

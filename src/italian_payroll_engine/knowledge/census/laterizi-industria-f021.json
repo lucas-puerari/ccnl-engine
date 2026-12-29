@@ -41,11 +41,11 @@
         "section": "Art. 88"
       },
       "discriminant": "impiegati_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules_by_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules_by_category",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_88[impiegato]"
+        "tests/knowledge/italian_payroll_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_88[impiegato]"
       ],
       "remediation": "Recheck the tiers of art. 88 against the signed text when it changes."
     },
@@ -58,11 +58,11 @@
         "section": "Art. 81"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.leave_rules",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
+        "tests/knowledge/italian_payroll_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
       ],
       "remediation": "Recheck the four weeks of art. 81 when the text changes."
     },
@@ -135,11 +135,11 @@
         "section": "Art. 8"
       },
       "discriminant": "categoria_f_superminimo",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded)",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded)",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 8 (Ai lavoratori della Categoria F, oltre al minimo tabellare, sono dovute, a titolo di superminimo collettivo, E). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=F].base_salary (4.13 embedded) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 8 (Ai lavoratori della Categoria F, oltre al minimo tabellare, sono dovute, a titolo di superminimo collettivo, E). No collected clause-specific test exists."
     },
     {
       "id": "base_salary_commission_floor_impiegati",
@@ -165,11 +165,11 @@
         "section": "Art. 24"
       },
       "discriminant": "contingency_edr",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 24 (è corrisposta a tutti i lavoratori una somma forfetaria a titolo di Elemento Distinto dalla Retribuzione di li). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[*].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 24 (è corrisposta a tutti i lavoratori una somma forfetaria a titolo di Elemento Distinto dalla Retribuzione di li). No collected clause-specific test exists."
     },
     {
       "id": "base_salary_discontinuous_divisor",
@@ -180,12 +180,12 @@
         "section": "Art. 23"
       },
       "discriminant": "discontinuous_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.week_divisors",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[discontinuous-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[discontinuous-45]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[discontinuous-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[discontinuous-45]"
       ],
       "remediation": "Recheck art. 23 when the text changes. A normal week with a fraction of an hour keeps 174."
     },
@@ -198,17 +198,17 @@
         "section": "Art. 68"
       },
       "discriminant": "discontinuous_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.week_divisors",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hours_beyond_forty_are_paid[discontinuous-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hours_beyond_forty_are_paid[discontinuous-45]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_thirteenth_follows_the_week",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[cycle-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[cycle-45]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[not-cycle]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_hourly_quota_leaves_it_out"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hours_beyond_forty_are_paid[discontinuous-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hours_beyond_forty_are_paid[discontinuous-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_thirteenth_follows_the_week",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[cycle-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[cycle-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_five_percent_of_the_hours_past_forty[not-cycle]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_cycle_supplement_text.py::test_the_hourly_quota_leaves_it_out"
       ],
       "remediation": "Recheck art. 68 when the text changes. The overtime beyond 50 and 60 hours is the row overtime_discontinuous_operai. The 5% of minimo and contingenza on the hours past 40 is paid to the role ciclo_produttivo (Employment.roles) as the allowance LONG_WEEK_RATE, out of the hourly base; it absorbs 'analoghi trattamenti aziendalmente in atto', a company treatment the caller states."
     },
@@ -236,11 +236,11 @@
         "section": "Art. 23"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[ordinary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_is_the_same_for_every_week[ordinary]"
       ],
       "remediation": "Recheck the divisor 174 of art. 23 when the text changes."
     },
@@ -253,13 +253,13 @@
         "section": "Art. 21, tranches 2025-2028"
       },
       "discriminant": "minimum_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=AS/ASQ].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_the_as_minimo",
-        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[AS]",
-        "tests/knowledge/ccnl_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[F]"
+        "tests/knowledge/italian_payroll_engine/agreement/test_laterizi_minimi_2025_text.py::test_the_as_minimo",
+        "tests/knowledge/italian_payroll_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[AS]",
+        "tests/knowledge/italian_payroll_engine/agreement/test_laterizi_minimi_2025_text.py::test_each_tranche_adds_its_increase[F]"
       ],
       "remediation": "Recheck the minimi when the renewal is signed in its final text."
     },
@@ -422,11 +422,11 @@
         "section": "Art. 7"
       },
       "discriminant": "quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances",
-      "calculation": "src/ccnl_engine: function_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 7 (Ai suddetti lavoratori verrà corrisposta un’indennità di funzione pari ad un importo mensile di € 51,65.). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#levels[code=ASQ].fixed_allowances is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 7 (Ai suddetti lavoratori verrà corrisposta un’indennità di funzione pari ad un importo mensile di € 51,65.). No collected clause-specific test exists."
     },
     {
       "id": "health_fund_altea_employer_2025",
@@ -452,12 +452,12 @@
         "section": "Art. 55, assistenza sanitaria"
       },
       "discriminant": "altea_employer_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[joined]",
-        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[not-joined]"
+        "tests/knowledge/italian_payroll_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[joined]",
+        "tests/knowledge/italian_payroll_engine/fund/test_laterizi_arco_altea_text.py::test_altea_only_for_the_worker_who_joins[not-joined]"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },
@@ -575,12 +575,12 @@
         "section": "Art. 35ter"
       },
       "discriminant": "company_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[march]",
-        "tests/knowledge/ccnl_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[july]"
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[march]",
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_maternity_text.py::test_the_top_up_reaches_the_ordinary_pay[july]"
       ],
       "remediation": "Recheck the 100% of art. 35 ter against the signed text when it changes."
     },
@@ -593,11 +593,11 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (2 - lavoro notturno in turni avvicendati                                                  20%). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (2 - lavoro notturno in turni avvicendati                                                  20%). No collected clause-specific test exists."
     },
     {
       "id": "night_work_operai_unshifted",
@@ -608,11 +608,11 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_unshifted",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (4 - lavoro notturno non in turni                                                          35%). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (4 - lavoro notturno non in turni                                                          35%). No collected clause-specific test exists."
     },
     {
       "id": "overtime_discontinuous_operai",
@@ -623,14 +623,14 @@
         "section": "Art. 68"
       },
       "discriminant": "discontinuous_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.long_week_overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.long_week_overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-27]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[straddling-60]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[continuous-30]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-27]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[straddling-60]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[continuous-30]"
       ],
       "remediation": "Recheck art. 68 when the text changes. The 5% of the hours from the 41st to the 50th of the workers tied to the production cycle is ordinary pay: row base_salary_discontinuous_operai."
     },
@@ -658,14 +658,14 @@
         "section": "Art. 87"
       },
       "discriminant": "impiegati_weekly_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-27]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-52]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-55]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-27]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-52]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-55]"
       ],
       "remediation": "Recheck arts. 67 and 87 at the next renewal."
     },
@@ -678,16 +678,16 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_weekly_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-27]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-30]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-47]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-straddling-48]",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_without_the_hours_of_the_week_the_lower_rate_with_a_notice"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-27]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-47]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-straddling-48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_overtime_48_text.py::test_without_the_hours_of_the_week_the_lower_rate_with_a_notice"
       ],
       "remediation": "Recheck arts. 67 and 87 at the next renewal."
     },
@@ -700,12 +700,12 @@
         "section": "Art. 10(6)"
       },
       "discriminant": "preparatory_27",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands[OT_DIURNO_OP]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands[OT_DIURNO_OP]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_preparatory_hour_pays_27_percent_on_minimo_and_contingenza",
-        "tests/knowledge/ccnl_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_hour_a_day_for_a_week_stays_within_48"
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_preparatory_hour_pays_27_percent_on_minimo_and_contingenza",
+        "tests/knowledge/italian_payroll_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_hour_a_day_for_a_week_stays_within_48"
       ],
       "remediation": "Art. 10(6): at most one hour a day over 40 weekly hours, within 48, at the 27% of the weekday overtime on minimo and contingenza; recheck at the next renewal."
     },
@@ -823,11 +823,11 @@
         "section": "Art. 35ter"
       },
       "discriminant": "permitted",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_hourly",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 35ter (Al padre e alla madre lavoratori sarà concesso, anche in unità orarie, l’utilizzo dei congedi di cui all’artic). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.parental_hourly is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 35ter (Al padre e alla madre lavoratori sarà concesso, anche in unità orarie, l’utilizzo dei congedi di cui all’artic). No collected clause-specific test exists."
     },
     {
       "id": "part_time_proportional_pay",
@@ -838,11 +838,11 @@
         "section": "Art. 12"
       },
       "discriminant": "proportional_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 12 (La retribuzione diretta e indiretta e tutti gli istituti del presente contratto saranno proporzionati all’orar). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 12 (La retribuzione diretta e indiretta e tutti gli istituti del presente contratto saranno proporzionati all’orar). No collected clause-specific test exists."
     },
     {
       "id": "pension_contribution_arco_employer_2020",
@@ -853,12 +853,12 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2020",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_enrolment_fees_text.py::test_arco_of_the_worker_alone"
+        "tests/knowledge/italian_payroll_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[march-2026]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_enrolment_fees_text.py::test_arco_of_the_worker_alone"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },
@@ -871,11 +871,11 @@
         "section": "Art. 55"
       },
       "discriminant": "arco_employer_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.employer_funds",
       "calculation": "pension_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[july-2026]"
+        "tests/knowledge/italian_payroll_engine/fund/test_laterizi_arco_altea_text.py::test_arco_on_the_minimum_contingenza_and_edr[july-2026]"
       ],
       "remediation": "Recheck art. 55 at the next renewal."
     },
@@ -993,11 +993,11 @@
         "section": "Art. 22"
       },
       "discriminant": "post_1980",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 22 (a 5 aumenti periodici biennali complessivi del valore sotto indicato e riferito alla categoria di appartenenza). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.seniority_increments is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 22 (a 5 aumenti periodici biennali complessivi del valore sotto indicato e riferito alla categoria di appartenenza). No collected clause-specific test exists."
     },
     {
       "id": "seniority_pre_1980_impiegati",
@@ -1068,11 +1068,11 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_laterizi_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: shift_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: shift_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (3 - lavoro diurno in turni avvicendati (per il settore laterizi)                          4%). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (3 - lavoro diurno in turni avvicendati (per il settore laterizi)                          4%). No collected clause-specific test exists."
     },
     {
       "id": "sickness_apprentice",
@@ -1098,12 +1098,12 @@
         "section": "Art. 33"
       },
       "discriminant": "comporto_425_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-421]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-421]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_six_months_in_full_six_at_half[day-421]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_six_months_in_full_six_at_half[day-421]"
       ],
       "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal. The comporto is 420 days, 14 months of 30."
     },
@@ -1131,13 +1131,13 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
       ],
       "remediation": "Recheck the 6 + 6 months of artt. 77 and 93 against the signed text when it changes."
     },
@@ -1165,13 +1165,13 @@
         "section": "Art. 33"
       },
       "discriminant": "life_saving_eight_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.changes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-240]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-241]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-421]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-240]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-241]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-421]"
       ],
       "remediation": "Recheck the 8 + 6 months of art. 33 (2025) when the text changes."
     },
@@ -1184,13 +1184,13 @@
         "section": "Art. 77"
       },
       "discriminant": "operai_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_laterizi_sickness_text.py::test_six_months_full_and_six_half[day-361]"
       ],
       "remediation": "Recheck the 6 + 6 months of artt. 77 and 93 against the signed text when it changes."
     },
@@ -1263,11 +1263,11 @@
         "section": "Art. 80"
       },
       "discriminant": "operai_coincidence_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 80 (è dovuto, in aggiunta alla retribuzione mensile, un compenso pari a 1/26 della stessa.). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 80 (è dovuto, in aggiunta alla retribuzione mensile, un compenso pari a 1/26 della stessa.). No collected clause-specific test exists."
     },
     {
       "id": "sunday_holiday_operai_sunday_compensatory",
@@ -1278,11 +1278,11 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_sunday_compensatory",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (15 - lavoro domenicale con riposo compensativo                                             23%). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (15 - lavoro domenicale con riposo compensativo                                             23%). No collected clause-specific test exists."
     },
     {
       "id": "sunday_holiday_patron_coincidence",
@@ -1293,11 +1293,11 @@
         "section": "Art. 16"
       },
       "discriminant": "patron_coincidence",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays; patron and divisor 26 are modeled, but patron-day coincidence/alternative compensatory day is not; add rule and test the F021 coincidence choice. No collected exact F021 clause-specific pytest node ID."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sunday_holidays; patron and divisor 26 are modeled, but patron-day coincidence/alternative compensatory day is not; add rule and test the F021 coincidence choice. No collected exact F021 clause-specific pytest node ID."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -1308,11 +1308,11 @@
         "section": "Art. 9"
       },
       "discriminant": "apprentice_end",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
       ],
       "remediation": "Art. 9; recheck at the next renewal."
     },
@@ -1325,11 +1325,11 @@
         "section": "Art. 63"
       },
       "discriminant": "company_closure",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_comporto_and_the_closure_pay_the_indemnity[closure]"
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_comporto_and_the_closure_pay_the_indemnity[closure]"
       ],
       "remediation": "Art. 63; recheck at the next renewal."
     },
@@ -1372,13 +1372,13 @@
         "section": "Art. 96"
       },
       "discriminant": "impiegati_tiers",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[impiegato]"
       ],
       "remediation": "Art. 96; recheck at the next renewal."
     },
@@ -1391,12 +1391,12 @@
         "section": "Art. 83"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[operaio]"
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_indemnity[operaio]"
       ],
       "remediation": "Art. 83; recheck at the next renewal."
     },
@@ -1409,13 +1409,13 @@
         "section": "Art. 83"
       },
       "discriminant": "operai_dismissal_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py::test_the_operaio_who_resigns_owes_the_six_days"
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py::test_the_operaio_who_resigns_owes_the_six_days"
       ],
       "remediation": "Art. 83; recheck at the next renewal."
     },
@@ -1447,7 +1447,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The indemnity of a dismissal past the comporto is paid: tests/knowledge/ccnl_engine/termination/test_laterizi_notice_text.py. Still to model: the worker who resigns past the comporto owes no notice."
+      "remediation": "The indemnity of a dismissal past the comporto is paid: tests/knowledge/italian_payroll_engine/termination/test_laterizi_notice_text.py. Still to model: the worker who resigns past the comporto owes no notice."
     },
     {
       "id": "termination_tfr_included_earnings",
@@ -1473,11 +1473,11 @@
         "section": "Art. 26"
       },
       "discriminant": "general",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 26 (hanno diritto ad una tredicesima mensilità di retribuzione globale di fatto, da corrispondersi normalmente all). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.additional_months is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 26 (hanno diritto ad una tredicesima mensilità di retribuzione globale di fatto, da corrispondersi normalmente all). No collected clause-specific test exists."
     },
     {
       "id": "thirteenth_month_prorated",
@@ -1488,11 +1488,11 @@
         "section": "Art. 26"
       },
       "discriminant": "prorated",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule; more_than 15 days accrual is encoded and consumed by extra_month/qualification/services.py; add an exact F021 test of the 15/16-day boundary and monthly twelfths. No collected exact F021 clause-specific pytest node ID."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.accrual_rule; more_than 15 days accrual is encoded and consumed by extra_month/qualification/services.py; add an exact F021 test of the 15/16-day boundary and monthly twelfths. No collected exact F021 clause-specific pytest node ID."
     },
     {
       "id": "thirteenth_month_shift_and_cottimo",
@@ -1533,12 +1533,12 @@
         "section": "Art. 89"
       },
       "discriminant": "impiegati_above_twelve_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[14h]",
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[no-travel]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[14h]",
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[no-travel]"
       ],
       "remediation": "Recheck the collected test against the cited signed text on renewal."
     },
@@ -1551,11 +1551,11 @@
         "section": "Art. 89"
       },
       "discriminant": "impiegati_travel_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[10h]"
+        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[10h]"
       ],
       "remediation": "Recheck the collected test against the cited signed text on renewal."
     },
@@ -1718,11 +1718,11 @@
         "section": "Art. 9"
       },
       "discriminant": "apprentice_step_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 9 (nel terzo ed ultimo periodo: fermo l’inquadramento di cui al secondo periodo di apprendistato, la retribuzione). No collected clause-specific test exists."
+      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#apprenticeship is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 9 (nel terzo ed ultimo periodo: fermo l’inquadramento di cui al secondo periodo di apprendistato, la retribuzione). No collected clause-specific test exists."
     },
     {
       "id": "worker_category_categoria_f_promotion",

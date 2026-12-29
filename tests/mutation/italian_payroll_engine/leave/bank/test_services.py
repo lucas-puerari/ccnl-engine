@@ -14,12 +14,12 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.bank.services import accrue_banked
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.bank.services import accrue_banked
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.types import LeaveBucket
 
 
 def _rules() -> LeaveRules:

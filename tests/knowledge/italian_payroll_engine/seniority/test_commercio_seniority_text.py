@@ -12,7 +12,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.catalog.loaders import load_ccnl
 
 _INCREMENTS = load_ccnl("commercio-confcommercio").parameters.seniority_increments
 _AMOUNTS = {

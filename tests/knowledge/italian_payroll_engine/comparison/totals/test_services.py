@@ -12,9 +12,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import InvalidInputError
-from ccnl_engine.results import TOTALS, compare_totals
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.results import TOTALS, compare_totals
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _RUN = regular_period()
 _CENT = Decimal("0.01")

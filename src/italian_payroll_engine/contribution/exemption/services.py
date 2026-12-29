@@ -1,7 +1,7 @@
 """The contribution exemption of one run.
 
 The exemption cuts the employer contributions of the run less the part of
-the rate no exemption cuts (:class:`~ccnl_engine.contribution.exemption.
+the rate no exemption cuts (:class:`~italian_payroll_engine.contribution.exemption.
 models.ReliefExclusion`), by the share of the measure, up to the cap of the
 month.  INPS circ. 90/2025 par. 4 and 91/2025 par. 4 compute it on the
 contributions due net of the compensations of the TFR conferred (D.Lgs.
@@ -18,44 +18,44 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.exemption.inputs import EXEMPTION_FEATURE
-from ccnl_engine.contribution.exemption.mothers import mothers_decisions
-from ccnl_engine.contribution.exemption.rules import (
+from italian_payroll_engine.contribution.exemption.inputs import EXEMPTION_FEATURE
+from italian_payroll_engine.contribution.exemption.mothers import mothers_decisions
+from italian_payroll_engine.contribution.exemption.rules import (
     measure_rule,
     month_cap,
     months_of,
 )
-from ccnl_engine.contribution.exemption.social import social_decisions
-from ccnl_engine.contribution.results import ContributionComponent
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.exemption.social import social_decisions
+from italian_payroll_engine.contribution.results import ContributionComponent
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.employment.inputs import Apprentice, FixedTerm
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.fund.solidarity.services import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.fund.solidarity.services import (
     EMPLOYER_COMPONENT as SOLIDARITY_EMPLOYER,
 )
-from ccnl_engine.fund.solidarity.services import (
+from italian_payroll_engine.fund.solidarity.services import (
     FIXED_COMPONENT as SOLIDARITY_FIXED,
 )
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.run.types import RunKind
-from ccnl_engine.sickness.window.rules import months_after
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.contribution.exemption.inputs import (
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.contribution.exemption.inputs import (
         ContributionExemption,
         ExemptionMeasure,
     )
-    from ccnl_engine.contribution.rate.models import InpsRates
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = [
     "EXEMPTION_COMPONENT",

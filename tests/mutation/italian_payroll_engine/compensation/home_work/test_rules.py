@@ -9,27 +9,27 @@ from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.home_work.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.home_work.rules import (
     check_home_worker,
     home_work_clause,
     with_home_work,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     BonusEvent,
     LeaveBucket,
     LeaveTakenEvent,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import PaidHolidayDays, WeeklyHours
-from ccnl_engine.types import present
+from italian_payroll_engine.inputs import PaidHolidayDays, WeeklyHours
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("comunicazione-artigianato-confartigianato")
 _ROLE = frozenset({"lavorante_a_domicilio"})

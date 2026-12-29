@@ -6,20 +6,20 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind, LedgerEntry
-from ccnl_engine.ledger.remittance.models import SOMMA_ESENTE_CREDIT
-from ccnl_engine.pay_item.facade import PayItem, TaxCreditItem
-from ccnl_engine.pay_item.services import (
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.ledger.remittance.models import SOMMA_ESENTE_CREDIT
+from italian_payroll_engine.pay_item.facade import PayItem, TaxCreditItem
+from italian_payroll_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.pay_item.facade import CompetencePeriod
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.pay_item.facade import CompetencePeriod
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
 
 __all__ = ["SommaEsentePosting", "postings"]
 

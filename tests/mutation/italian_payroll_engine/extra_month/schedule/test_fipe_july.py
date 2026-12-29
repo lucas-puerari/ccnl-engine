@@ -14,10 +14,10 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.extra_month.schedule.rules import extra_payment_date
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _ENGINE = PayrollEngine.bundled()
 _FIPE = (

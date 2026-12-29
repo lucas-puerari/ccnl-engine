@@ -35,20 +35,23 @@ def test_the_perimeter_is_the_mutmut_source_paths() -> None:
     """The money-moving modules the campaigns mutate exist."""
     paths = source_paths()
 
-    assert "src/ccnl_engine/irpef/deduction/rules.py" in paths
-    assert all(path.startswith("src/ccnl_engine/") for path in paths)
+    assert "src/italian_payroll_engine/irpef/deduction/rules.py" in paths
+    assert all(path.startswith("src/italian_payroll_engine/") for path in paths)
 
 
 def test_a_module_maps_to_the_pattern_of_its_mutants() -> None:
     """Mutmut names a mutant by the dotted module, then the function."""
-    assert mutant_glob("src/ccnl_engine/irpef/rules.py") == "ccnl_engine.irpef.rules.*"
+    assert (
+        mutant_glob("src/italian_payroll_engine/irpef/rules.py")
+        == "italian_payroll_engine.irpef.rules.*"
+    )
 
 
 @pytest.mark.parametrize(
     ("module", "expected"),
     [
-        ("src/ccnl_engine/irpef/rules.py", True),
-        ("src/ccnl_engine/ledger/models.py", False),
+        ("src/italian_payroll_engine/irpef/rules.py", True),
+        ("src/italian_payroll_engine/ledger/models.py", False),
     ],
 )
 def test_a_module_of_declarations_only_yields_no_mutant(
@@ -258,13 +261,19 @@ def test_modules_matching_no_pattern_is_an_error(
 @pytest.mark.parametrize(
     ("glob", "expected"),
     [
-        ("ccnl_engine.irpef.rules.*", ("src/ccnl_engine/irpef/rules.py",)),
         (
-            "ccnl_engine.irpef.rules.x__marginal_tax__mutmut_1",
-            ("src/ccnl_engine/irpef/rules.py",),
+            "italian_payroll_engine.irpef.rules.*",
+            ("src/italian_payroll_engine/irpef/rules.py",),
         ),
-        ("ccnl_engine.ledger.models.*", ()),
-        ("ccnl_engine.irpef.r*", ("src/ccnl_engine/irpef/rules.py",)),
+        (
+            "italian_payroll_engine.irpef.rules.x__marginal_tax__mutmut_1",
+            ("src/italian_payroll_engine/irpef/rules.py",),
+        ),
+        ("italian_payroll_engine.ledger.models.*", ()),
+        (
+            "italian_payroll_engine.irpef.r*",
+            ("src/italian_payroll_engine/irpef/rules.py",),
+        ),
     ],
 )
 def test_a_pattern_selects_the_modules_whose_mutants_it_matches(
@@ -272,9 +281,9 @@ def test_a_pattern_selects_the_modules_whose_mutants_it_matches(
 ) -> None:
     """The rule of mutmut's filter: fnmatch on the full mutant name."""
     perimeter = (
-        "src/ccnl_engine/irpef/rules.py",
-        "src/ccnl_engine/irpef/deduction/rules.py",
-        "src/ccnl_engine/ledger/models.py",
+        "src/italian_payroll_engine/irpef/rules.py",
+        "src/italian_payroll_engine/irpef/deduction/rules.py",
+        "src/italian_payroll_engine/ledger/models.py",
     )
     assert matching_modules((glob,), perimeter) == expected
 

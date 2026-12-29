@@ -13,19 +13,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
     InsuredPermitKind,
     LeaveHours,
     NursingRestEvent,
 )
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _IMPIEGATO, _DIRIGENTE = WorkerCategory.IMPIEGATO, WorkerCategory.DIRIGENTE
 _NOTICE = "public_leave_hours_paid_whole"

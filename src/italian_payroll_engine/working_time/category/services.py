@@ -15,30 +15,30 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
-from ccnl_engine.errors import CcnlEngineError
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.employment.fact.category.rules import CATEGORY_FACT
+from italian_payroll_engine.errors import PayrollEngineError
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
 )
-from ccnl_engine.event.standard.handlers import _standard_event_gross
-from ccnl_engine.types import present
-from ccnl_engine.working_time.results import WorkResolution
-from ccnl_engine.working_time.services import resolve_work_event
-from ccnl_engine.working_time.tfr.policies import in_tfr_terms
-from ccnl_engine.working_time.tfr.rules import tfr_share
+from italian_payroll_engine.event.standard.handlers import _standard_event_gross
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.results import WorkResolution
+from italian_payroll_engine.working_time.services import resolve_work_event
+from italian_payroll_engine.working_time.tfr.policies import in_tfr_terms
+from italian_payroll_engine.working_time.tfr.rules import tfr_share
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-    from ccnl_engine.working_time.results import TimeWorkEvent
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+    from italian_payroll_engine.working_time.results import TimeWorkEvent
 
 __all__ = ["PREMIUM_CATEGORY_UNKNOWN", "premium_terms", "resolve_worked_event"]
 
@@ -84,7 +84,7 @@ def _priced(event: TimeWorkEvent, terms: _Terms) -> WorkResolution | None:
     """
     try:
         return resolve_work_event(event, *terms)
-    except CcnlEngineError:
+    except PayrollEngineError:
         return None
 
 
@@ -140,7 +140,7 @@ def _resolved(
 
     Returns:
         The resolution of
-        :func:`~ccnl_engine.working_time.services.resolve_work_event`; for a
+        :func:`~italian_payroll_engine.working_time.services.resolve_work_event`; for a
         premium that depends on the unknown category, that of the hours
         without the premium, with an incomplete issue.
     """

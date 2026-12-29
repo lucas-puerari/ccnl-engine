@@ -13,10 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.regime.models import EmployerActivity, EmploymentSector
-from ccnl_engine.regime.requirement.rules import RegimeFacts
-from ccnl_engine.working_time.inputs import (
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.regime.models import EmployerActivity, EmploymentSector
+from italian_payroll_engine.regime.requirement.rules import RegimeFacts
+from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -25,7 +28,10 @@ from ccnl_engine.working_time.inputs import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.tourism.rules import SpecialSupplement, special_supplement
+from italian_payroll_engine.working_time.tourism.rules import (
+    SpecialSupplement,
+    special_supplement,
+)
 
 _FACTS = RegimeFacts(
     prior_income=Decimal(30_000),

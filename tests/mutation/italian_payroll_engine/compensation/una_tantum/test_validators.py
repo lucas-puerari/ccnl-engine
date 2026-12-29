@@ -12,23 +12,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.validators import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum.validators import (
     una_tantum_hire_issue,
     una_tantum_issues,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     Permanent,
     PriorYearTaxFacts,
     TerminationCause,
 )
-from ccnl_engine.run.models import RunKind
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 _FIAIP = "agenti-immobiliari-fiaip"
 

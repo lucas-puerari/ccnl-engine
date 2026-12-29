@@ -5,9 +5,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
 
 _AS_OF = date(2024, 8, 1)
 

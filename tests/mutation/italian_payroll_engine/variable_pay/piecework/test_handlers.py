@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import PieceworkEvent
-from tests.knowledge.ccnl_engine.confapi_cases import run
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import PieceworkEvent
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
 
 
 @pytest.mark.census("metalmeccanico-confapi")

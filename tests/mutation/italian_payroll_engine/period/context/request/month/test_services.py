@@ -13,17 +13,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentChange,
     EmploymentPeriod,
     Permanent,
     WeeklyHours,
 )
-from ccnl_engine.period.context.request.month import services
-from tests.knowledge.ccnl_engine.builders_configuration import (
+from italian_payroll_engine.period.context.request.month import services
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
     year,

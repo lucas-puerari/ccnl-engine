@@ -18,17 +18,20 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.event.facade import HolidayWorkEvent
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.working_time.inputs import HolidayWorkKind
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.event.facade import HolidayWorkEvent
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 _BETTING = EmployerProfile(headcount=Headcount(20), subsector="agenzie_scommesse")
 _OTHER = EmployerProfile(headcount=Headcount(20))

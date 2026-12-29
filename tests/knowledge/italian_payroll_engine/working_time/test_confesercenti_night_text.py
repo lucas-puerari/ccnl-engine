@@ -16,9 +16,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import NightShiftEvent
-from ccnl_engine.inputs import IndividualElement
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.inputs import IndividualElement
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _SUPERMINIMO = IndividualElement(
     "superminimo", Decimal(200), absorbable=True, as_of=date(2026, 1, 1)

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.withholding.rules import (
+from italian_payroll_engine.withholding.rules import (
     WithholdingTopic,
     withholding_rule,
 )

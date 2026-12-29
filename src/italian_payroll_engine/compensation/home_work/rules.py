@@ -11,16 +11,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final, NoReturn
 
-from ccnl_engine.compensation.hourly.inclusive import without_indirect_pay
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.seniority.models import SeniorityIncrements
-from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
-from ccnl_engine.termination.inputs import TerminationTFREvent
-from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
-from ccnl_engine.variable_pay.inputs import (
+from italian_payroll_engine.compensation.hourly.inclusive import without_indirect_pay
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
+from italian_payroll_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
@@ -28,9 +28,9 @@ from ccnl_engine.variable_pay.inputs import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.home_work.models import HomeWorkRules
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "check_home_worker",

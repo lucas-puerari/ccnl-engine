@@ -11,10 +11,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.day.unit.rules import segment_units
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.day.unit.rules import segment_units
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _HALF = Decimal("0.5")
 _ONE = Decimal(1)

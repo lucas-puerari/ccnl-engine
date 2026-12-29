@@ -15,9 +15,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[fifteen-days]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[sixteen-days]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_what_is_left_at_the_end"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[sixteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_what_is_left_at_the_end"
       ],
       "remediation": "Recheck the ferie left at the end, a day of eight hours over 173, and that more than fifteen days of a month are a month."
     },
@@ -34,8 +34,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_leave_of_a_first_level_apprentice[four-weeks]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_leave_of_a_first_level_apprentice[up-to-sixteen-years]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_leave_of_a_first_level_apprentice[four-weeks]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_leave_of_a_first_level_apprentice[up-to-sixteen-years]"
       ],
       "remediation": "Recheck four weeks, and 30 days up to sixteen years with the role apprendista_primo_livello_fino_16_anni."
     },
@@ -67,7 +67,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_a_day_of_ferie_is_a_sixth_of_the_week"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_a_day_of_ferie_is_a_sixth_of_the_week"
       ],
       "remediation": "Recheck the day of ferie of a discontinuous worker, a sixth of the week."
     },
@@ -84,7 +84,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_in_the_hours_not_worked[ferie]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_in_the_hours_not_worked[ferie]"
       ],
       "remediation": "Recheck the average profit of the quarter before in the hours of ferie, which the caller states."
     },
@@ -98,12 +98,12 @@
       },
       "discriminant": "seniority_four_five",
       "rule": "work_rules.leave_rules.entitlement_tiers",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[four-weeks]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[past-eighteen-years]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[past-ten-years]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[four-weeks]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[past-eighteen-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_ferie_of_a_year[past-ten-years]"
       ],
       "remediation": "Recheck 20 days, 21 past ten years and 25 past eighteen."
     },
@@ -120,7 +120,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/individual/test_pilots.py::test_the_december_run_pays_the_absorbed_superminimo[metalmeccanico-confapi-5-150.00]"
+        "tests/mutation/italian_payroll_engine/compensation/individual/test_pilots.py::test_the_december_run_pays_the_absorbed_superminimo[metalmeccanico-confapi-5-150.00]"
       ],
       "remediation": "Recheck the increases of the minimi taken from an element the caller states as absorbable, and the others left whole."
     },
@@ -137,11 +137,11 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[diploma-65]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[diploma-70]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[ifts-70]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[qualifica-55]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[qualifica-60]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[diploma-65]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[diploma-70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[ifts-70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[qualifica-55]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_first_level_by_school_year[qualifica-60]"
       ],
       "remediation": "Recheck 55 to 70% of level 3 by school year for the work and 10% for the training in the firm."
     },
@@ -158,9 +158,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[first-half]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[one-year]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[second-half]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[first-half]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[one-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_third_level[second-half]"
       ],
       "remediation": "Recheck two levels below in the first half and one in the second, one below up to a year."
     },
@@ -174,18 +174,18 @@
       },
       "discriminant": "apprentice_three_stages",
       "rule": "apprenticeship",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-third]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-third]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-third]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-third]"
       ],
       "remediation": "Recheck two levels below, one below and the destination, in periods of 12, 10 or 8 months."
     },
@@ -202,7 +202,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/legacy_holiday/test_services.py::test_annual_december_only"
+        "tests/mutation/italian_payroll_engine/compensation/legacy_holiday/test_services.py::test_annual_december_only"
       ],
       "remediation": "Recheck 11 hours and 10 minutes with the December pay of who was under the Parte prima on 31 December 2008 (role former_part_one_2008)."
     },
@@ -216,19 +216,19 @@
       },
       "discriminant": "contingency",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi"
       ],
       "remediation": "The minimi hold the former contingenza (art. 38, \"conglobati\"); the EDR of 10.33 is paid apart, 2,245.87 + 10.33 at level 5."
     },
@@ -245,7 +245,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[metalmeccanico-confapi]"
       ],
       "remediation": "Recheck art. 12 (a sum not below the difference from the higher category, definitive after the days the clause sets); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -259,12 +259,12 @@
       },
       "discriminant": "hourly_divisor_173",
       "rule": "parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-15-minutes]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-30-minutes]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[a-20]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-15-minutes]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-30-minutes]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[a-20]"
       ],
       "remediation": "Recheck the 173 on the minimo, the scatti and the EDR."
     },
@@ -278,18 +278,18 @@
       },
       "discriminant": "ipca_escalator",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the verbali of June 2024, 2025 and 2026. In June 2027 and 2028 the minimi rise again only for the IPCA above 2.653% and 2.729%, which is not published yet: the open note ipca_top_up awaits it."
     },
@@ -306,15 +306,15 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_an_apprentice_on_the_lines_has_the_raise_of_the_level_that_pays",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[another-worker]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[line-worker]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[not-stated]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-1]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5-may]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-8]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_raise_of_the_line_workers_is_in_the_thirteenth"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_an_apprentice_on_the_lines_has_the_raise_of_the_level_that_pays",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[another-worker]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[line-worker]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[not-stated]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-1]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5-may]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-8]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_raise_of_the_line_workers_is_in_the_thirteenth"
       ],
       "remediation": "Recheck 30% of the minimo less the former contingenza of the table annexed to the ipotesi of 25 January 2008."
     },
@@ -328,18 +328,18 @@
       },
       "discriminant": "levels_2024",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels against the signed table. The accordo of 24 July 2025 restates some values one to five cents apart: the verbale is kept."
     },
@@ -353,18 +353,18 @@
       },
       "discriminant": "levels_2025",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels against the signed table. The accordo of 24 July 2025 restates some values one to five cents apart: the verbale is kept."
     },
@@ -378,18 +378,18 @@
       },
       "discriminant": "levels_2026_2028",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels against the signed table."
     },
@@ -403,18 +403,18 @@
       },
       "discriminant": "levels_june_2026",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels against the signed table."
     },
@@ -428,18 +428,18 @@
       },
       "discriminant": "levels_september_2025",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels against the signed table."
     },
@@ -471,8 +471,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-15-minutes]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-30-minutes]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-15-minutes]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_a_late_arrival[up-to-30-minutes]"
       ],
       "remediation": "Recheck a quarter of an hour up to 15 minutes and half an hour up to 30: the caller states the hours."
     },
@@ -504,9 +504,9 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_short_part_timer_pays_the_reduced_share"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_short_part_timer_pays_the_reduced_share"
       ],
       "remediation": "Recheck 6 a month, 5 with an internal RLS, 5.75 and 4.75 up to 20 hours a week."
     },
@@ -523,8 +523,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]"
       ],
       "remediation": "The shares of the single funds are inside the monthly contribution to the EBM, which the firm pays as one sum."
     },
@@ -541,10 +541,10 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]"
       ],
       "remediation": "Recheck 25 a month for 13 months from a firm that does not adhere."
     },
@@ -561,12 +561,12 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-False-34.43-0.17]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-True-88.60-0.44]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_does_not_adhere_owes_the_ear_once",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[metalmeccanico-confapi-ebm-150.21]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[metalmeccanico-confapi-ebm-25.00-12.50]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[metalmeccanico-confapi-ebm-6.25-0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-False-34.43-0.17]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-confapi-ebm-True-88.60-0.44]"
       ],
       "remediation": "Recheck p. 131 point 2: 25 a month, pay of the month, and in the 13th, by the hours of a part time and out of the TFR."
     },
@@ -583,8 +583,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
-        "tests/mutation/ccnl_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds0-employer0]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_confapi.py::test_a_firm_that_adheres[funds1-employer1]"
       ],
       "remediation": "The 8 and the 12 euro a year of the Osservatorio are inside the monthly contribution to the EBM."
     },
@@ -646,7 +646,7 @@
       "calculation": "cash_handling",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_cash_handling_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_cash_handling_allowance"
       ],
       "remediation": "Recheck 6% of the minimo for the role that handles cash."
     },
@@ -678,7 +678,7 @@
       "calculation": "complementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi"
       ],
       "remediation": "The base is the month paid, which an absence without pay lowers. Recheck the hours that count at the next renewal."
     },
@@ -695,7 +695,7 @@
       "calculation": "complementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi"
       ],
       "remediation": "Recheck 2% of the firm from 2020."
     },
@@ -712,12 +712,12 @@
       "calculation": "complementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[cat-9]",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[not-a-quadro]",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[oreficeria]",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[quadro-a]",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[quadro-b]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[cat-9]",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[not-a-quadro]",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[oreficeria]",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[quadro-a]",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_counts_the_quadri_allowance[quadro-b]"
       ],
       "remediation": "Recheck 2% on the minimo, the EDR and the quadri allowance. The \"elemento retributivo per la 8a e la 9a categoria\" has no amount in the texts: the caller states it, as an element of the pay."
     },
@@ -734,8 +734,8 @@
       "calculation": "complementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi",
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[metalmeccanico]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi",
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[metalmeccanico]"
       ],
       "remediation": "Recheck 1.2% at least, the share the worker chooses."
     },
@@ -767,8 +767,8 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[cut]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[whole]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[cut]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[whole]"
       ],
       "remediation": "Recheck three hours of minimo and contingenza at most."
     },
@@ -785,8 +785,8 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[cut]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[whole]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[cut]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[whole]"
       ],
       "remediation": "For an absence the fine is a share of the day, below three hours: the caller states the amount and the run keeps it within the three hours."
     },
@@ -818,7 +818,7 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_the_suspension_as_a_sanction_takes_off_its_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_the_suspension_as_a_sanction_takes_off_its_pay"
       ],
       "remediation": "Recheck the pay of three days at most: the caller states the hours, the run does not check the three days."
     },
@@ -831,12 +831,12 @@
         "section": "Art. 48"
       },
       "discriminant": "no_second_level",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#parameters.equalisation_element",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#parameters.equalisation_element",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/ccnl_engine/compensation/equalisation/test_bundled.py::test_the_data_pays_485_a_year_in_june[metalmeccanico-confapi-5]",
-        "tests/unit/ccnl_engine/compensation/equalisation/test_bundled.py::test_june_pays_the_months_of_the_year_before[metalmeccanico-confapi-5]"
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_bundled.py::test_the_data_pays_485_a_year_in_june[metalmeccanico-confapi-5]",
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_bundled.py::test_june_pays_the_months_of_the_year_before[metalmeccanico-confapi-5]"
       ],
       "remediation": "Recheck exact prior-year eligibility and offset against non-contractual pay."
     },
@@ -853,7 +853,7 @@
       "calculation": "family_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_the_parental_leave_by_the_hour"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_the_parental_leave_by_the_hour"
       ],
       "remediation": "Recheck the hour of leave taken off at 1/173 and the INPS indemnity on its own base. Other reading, 30% of 1/173: at level 5 3.96 an hour and not 3.09."
     },
@@ -870,7 +870,7 @@
       "calculation": "family_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_the_parental_leave_by_the_hour"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_the_parental_leave_by_the_hour"
       ],
       "remediation": "The CCNL names no pay of the firm: the INPS indemnity alone, a declared reading."
     },
@@ -887,7 +887,7 @@
       "calculation": "family_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_a_sick_child_in_2027"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_a_sick_child_in_2027"
       ],
       "remediation": "Recheck 50% in 2027 and 80% from 2028. The caller keeps it within three days a year and four years of age."
     },
@@ -904,7 +904,7 @@
       "calculation": "family_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_fourth_month_of_the_leave_for_violence"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_fourth_month_of_the_leave_for_violence"
       ],
       "remediation": "Recheck the three months the firm pays after those of the law."
     },
@@ -921,8 +921,8 @@
       "calculation": "flexible_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_hours_of_a_flexible_week[saturday-20]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_hours_of_a_flexible_week[weekday-15]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_hours_of_a_flexible_week[saturday-20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_hours_of_a_flexible_week[weekday-15]"
       ],
       "remediation": "Recheck 15% and, on Saturday, 20% of the minimo alone, on a month whose pay is unchanged."
     },
@@ -936,13 +936,13 @@
       },
       "discriminant": "quadri_a_b",
       "rule": "levels[*].allowances",
-      "calculation": "src/ccnl_engine: base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[no-role]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-a]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b-goldsmith]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[no-role]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-a]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b-goldsmith]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b]"
       ],
       "remediation": "Recheck 69.72, 49.06 and 32.75 for the oreficeria."
     },
@@ -974,8 +974,8 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2026]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2026]"
       ],
       "remediation": "Recheck 8 a month in 2026, 10 from 2027 and 11 from 2029, by the firm."
     },
@@ -992,9 +992,9 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2029]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_table_of_the_health_fund[2029]"
       ],
       "remediation": "Recheck 8 a month in 2026, 10 from 2027 and 11 from 2029, by the firm."
     },
@@ -1026,7 +1026,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_health_fund_of_a_month"
       ],
       "remediation": "Recheck the whole share for a part time. An apprentice and a fixed term of five months or more are enrolled as the others; the employer names the funds of a shorter one."
     },
@@ -1073,8 +1073,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[impiegato-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[operaio-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confapi[impiegato-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confapi[operaio-2]"
       ],
       "remediation": "Recheck the two notices (36 months on the assembly lines, 18 for the administrative work) and their amount, 198.37 a month from June 2026. The caller states the level. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone."
     },
@@ -1091,8 +1091,8 @@
       "calculation": "marriage_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_marriage_leave[impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_marriage_leave[operaio]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_marriage_leave[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_marriage_leave[operaio]"
       ],
       "remediation": "Recheck the fifteen days, whole pay for both categories."
     },
@@ -1105,11 +1105,11 @@
         "section": "Art. 57"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[metalmeccanico-confapi]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
@@ -1126,7 +1126,7 @@
       "calculation": "military_recall",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_a_month_of_recall_to_arms"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_a_month_of_recall_to_arms"
       ],
       "remediation": "Recheck the indemnity of L. 653/1940 advanced."
     },
@@ -1140,14 +1140,14 @@
       },
       "discriminant": "night_25_35",
       "rule": "work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shift-event]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-from-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-to-22]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-to-22]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shift-event]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-from-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-shifts-to-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[b-to-22]"
       ],
       "remediation": "Recheck 25% to 22:00, 35% after and 25% on shifts."
     },
@@ -1164,7 +1164,7 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_an_hour_and_a_call_of_the_standby"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_an_hour_and_a_call_of_the_standby"
       ],
       "remediation": "Recheck 5 for each call."
     },
@@ -1178,17 +1178,17 @@
       },
       "discriminant": "duration_groups",
       "rule": "work_rules.standby_rules.bands",
-      "calculation": "src/ccnl_engine: on_call",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
       ],
       "remediation": "Recheck the six measures of the three groups of levels."
     },
@@ -1202,17 +1202,17 @@
       },
       "discriminant": "ipca",
       "rule": "work_rules.standby_rules.bands",
-      "calculation": "src/ccnl_engine: on_call",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
       ],
       "remediation": "Recheck the tables the verbali of June 2025 and 2026 print."
     },
@@ -1226,12 +1226,12 @@
       },
       "discriminant": "rates_2024",
       "rule": "work_rules.standby_rules.bands",
-      "calculation": "src/ccnl_engine: on_call",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[1-to-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[4-and-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[6-to-9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[1-to-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[4-and-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table_of_2024[6-to-9]"
       ],
       "remediation": "Recheck the values against the verbale; no payroll run has a 2024 tax table."
     },
@@ -1245,12 +1245,12 @@
       },
       "discriminant": "rates_2025",
       "rule": "work_rules.standby_rules.bands",
-      "calculation": "src/ccnl_engine: on_call",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2025-6]"
       ],
       "remediation": "Recheck the table paid to May 2026."
     },
@@ -1264,14 +1264,14 @@
       },
       "discriminant": "rates_2026",
       "rule": "work_rules.standby_rules.bands",
-      "calculation": "src/ccnl_engine: on_call",
+      "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_standby_table[2026-6]"
       ],
       "remediation": "Recheck the table paid from June 2026."
     },
@@ -1288,7 +1288,7 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_standby_text.py::test_the_travel_of_the_calls_and_the_tfr"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_standby_text.py::test_the_travel_of_the_calls_and_the_tfr"
       ],
       "remediation": "Recheck 85% of the hour for the travel of a call."
     },
@@ -1305,10 +1305,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-december]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-november]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2025-in-december]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_hours_put_in_the_bank"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-december]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-november]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2025-in-december]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_hours_put_in_the_bank"
       ],
       "remediation": "Recheck half the premium in the month, the hours at rest and what is left paid after 24 months."
     },
@@ -1322,10 +1322,10 @@
       },
       "discriminant": "daytime_20",
       "rule": "work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[a-20]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[a-20]"
       ],
       "remediation": "Recheck 20% on the hour of 173."
     },
@@ -1342,9 +1342,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[40]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[44]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[48]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_pay_follows_the_week[48]"
       ],
       "remediation": "Recheck the pay of weeks of 40, 44 and 48 hours and the overtime past them."
     },
@@ -1361,7 +1361,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[rest-day-55]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[rest-day-55]"
       ],
       "remediation": "Recheck the 55% of the work on the day of rest moved by exception, in the place of the premium of a holiday."
     },
@@ -1378,9 +1378,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_holiday_with_a_rest[metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_kind_stated_on_the_weekly_rest_day"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_holiday_with_a_rest[metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_kind_stated_on_the_weekly_rest_day"
       ],
       "remediation": "Recheck rows f) and m): SUNDAY and NIGHT_SUNDAY are the Sunday with the rest on another day (35%, at night 55%, in shifts 50%); REST_DAY and NIGHT_HOLIDAY the day without it."
     },
@@ -1427,9 +1427,9 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-december]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-november]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2025-in-december]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-december]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2024-in-november]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2025-in-december]"
       ],
       "remediation": "Recheck the hours left paid in December two years later, at the pay in force."
     },
@@ -1506,9 +1506,9 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[general]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_permits_of_a_month_in_part[ended-12-sept]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_permits_of_a_month_in_part[hired-18-june]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[general]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_permits_of_a_month_in_part[ended-12-sept]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_discontinuous_weeks_text.py::test_the_permits_of_a_month_in_part[hired-18-june]"
       ],
       "remediation": "Recheck 104 hours a year, by twelfths."
     },
@@ -1540,9 +1540,9 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[across]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[after]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[before]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[across]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[after]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_leaves_text.py::test_the_medical_permits_from_the_renewal[before]"
       ],
       "remediation": "Recheck the ten hours, the INPS share and the top-up to the whole pay from the renewal."
     },
@@ -1589,8 +1589,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[unit-of-50-2026]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[unit-of-50-2027]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[unit-of-50-2026]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[unit-of-50-2027]"
       ],
       "remediation": "Recheck 4 hours more in 2027 and 2028 in a unit of 50 workers (role production_unit_50)."
     },
@@ -1607,8 +1607,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[fifteen-shifts]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[steel]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[fifteen-shifts]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[steel]"
       ],
       "remediation": "Recheck 8 hours more on fifteen shifts a week, out of the steel, where they are paid."
     },
@@ -1625,10 +1625,10 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[automotive-offices]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[automotive-production]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[special-sector]",
-        "tests/mutation/ccnl_engine/working_time/subsector/test_rules.py::test_the_subsectors_of_the_extra_permits_are_accepted"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[automotive-offices]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[automotive-production]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_of_a_year[special-sector]",
+        "tests/mutation/italian_payroll_engine/working_time/subsector/test_rules.py::test_the_subsectors_of_the_extra_permits_are_accepted"
       ],
       "remediation": "Recheck 8 hours more in the ten sectors, in some for the production and maintenance alone."
     },
@@ -1645,9 +1645,9 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[other-shifts]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[steel-no-shifts]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[steel]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[other-shifts]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[steel-no-shifts]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hours_of_the_steel_shifts_with_the_thirteenth[steel]"
       ],
       "remediation": "Recheck eight hours of pay with the thirteenth in the steel, 105.70 at level 5."
     },
@@ -1724,7 +1724,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[added]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[added]"
       ],
       "remediation": "Recheck 15% on the hours added to the week."
     },
@@ -1741,7 +1741,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[moved]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[moved]"
       ],
       "remediation": "Recheck 10% on the hours moved."
     },
@@ -1758,8 +1758,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[supplementary]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_the_month_of_a_part_time"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_the_month_of_a_part_time"
       ],
       "remediation": "Recheck the pay and the permits by the hours of the week over 40."
     },
@@ -1776,8 +1776,8 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[across-it]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[past-the-half]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[across-it]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[past-the-half]"
       ],
       "remediation": "Recheck 20% past half of the hours of the year."
     },
@@ -1794,7 +1794,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_ten_hours_of_a_part_time[supplementary]"
       ],
       "remediation": "Recheck 10% up to half of the hours of the year."
     },
@@ -1811,14 +1811,14 @@
       "calculation": "sickness, injury, maternity, tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-confapi-0]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_follows_the_rate_of_the_band[metalmeccanico-confapi-0]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[injury-month-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-month-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[maternity-week-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[paternity-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-month-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[sickness-week-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_piecework_absence_text.py::test_the_average_is_in_the_pay_and_in_the_tfr[violence-metalmeccanico-confapi]"
       ],
       "remediation": "Recheck that the pay of the absences is still what the worker 'avrebbe percepito se avesse lavorato', and the window of the average in the ferie."
     },
@@ -1865,9 +1865,9 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[fifth]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[seventh-has-none]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[fifth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[seventh-has-none]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third]"
       ],
       "remediation": "Recheck 1, 1.1 and 1.2% of the minimo by level."
     },
@@ -1884,10 +1884,10 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[fifth-goldsmith]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[sixth-goldsmith-has-none]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third-goldsmith]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third-role-not-stated]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[fifth-goldsmith]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[sixth-goldsmith-has-none]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third-goldsmith]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_least_profit_of_a_month[third-role-not-stated]"
       ],
       "remediation": "Recheck 1.3 and 1.5% for the role oreficeria."
     },
@@ -1904,10 +1904,10 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[moved-on-a-low-average]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[moved-to-time-work]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[settling-under-the-minimum]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[settling]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[moved-on-a-low-average]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[moved-to-time-work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[settling-under-the-minimum]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_before[settling]"
       ],
       "remediation": "Recheck the average of the quarter before on a settling tariff and on time work."
     },
@@ -1969,8 +1969,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[65-of-36-and-one]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[65-of-36-is-23]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[65-of-36-and-one]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[65-of-36-is-23]"
       ],
       "remediation": "Recheck 65% of the months of the training."
     },
@@ -1987,8 +1987,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[first-level-half-of-24-and-11]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[first-level-half-of-24-and-12]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[first-level-half-of-24-and-11]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_apprenticeship_in_the_scatti[first-level-half-of-24-and-12]"
       ],
       "remediation": "Recheck the half of the months, which the caller puts in SeniorityFact.months, with apprenticeship_months at zero."
     },
@@ -2002,18 +2002,18 @@
       },
       "discriminant": "five_steps_levels",
       "rule": "parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck five increments of two years, from 18.49 to 45.96."
     },
@@ -2030,8 +2030,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_earlier_fixed_terms_in_the_scatti[14-months-before]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_earlier_fixed_terms_in_the_scatti[16-months-before]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_earlier_fixed_terms_in_the_scatti[14-months-before]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_earlier_fixed_terms_in_the_scatti[16-months-before]"
       ],
       "remediation": "Recheck the periods at most twelve months apart: the caller adds them in SeniorityFact.months."
     },
@@ -2063,7 +2063,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_increments_of_the_staff_of_1979"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_increments_of_the_staff_of_1979"
       ],
       "remediation": "Who was in service on 17 July 1979 has amounts and a number of increments that are on the payslip: SeniorityFact.earned states them; without it the run asks for them."
     },
@@ -2080,8 +2080,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_month_added_for_a_disability[disability]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_month_added_for_a_disability[past-the-comporto]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_month_added_for_a_disability[disability]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_month_added_for_a_disability[past-the-comporto]"
       ],
       "remediation": "Recheck 30, 45 or 60 days more at half pay for a certified disability."
     },
@@ -2094,19 +2094,19 @@
         "section": "Art. 25, p. 96"
       },
       "discriminant": "during_cig",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sickness_rules.owed",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sickness_rules.owed",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[no-cig]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-waiting-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[inps-gives-more]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-ordinary-pay-at-most]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio-at-half-pay]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato-at-half-pay]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_each_month_has_its_own_net_pay_of_the_reduced_hours"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[no-cig]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-waiting-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[inps-gives-more]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-ordinary-pay-at-most]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio-at-half-pay]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato-at-half-pay]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_each_month_has_its_own_net_pay_of_the_reduced_hours"
       ],
       "remediation": "Recheck art. 25 (p. 96) at the next renewal. The caller states the net pay of the days with the hours worked and the CIG (SicknessEpisode.wage_guarantee_net), which the engine does not compute."
     },
@@ -2120,11 +2120,11 @@
       },
       "discriminant": "frequent_short_events",
       "rule": "work_rules.sickness_rules.cumulation.pay_count",
-      "calculation": "src/ccnl_engine: sickness",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_eighth_short_absence_counts_double[eighth]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_eighth_short_absence_counts_double[seventh]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_eighth_short_absence_counts_double[eighth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_eighth_short_absence_counts_double[seventh]"
       ],
       "remediation": "Recheck the eighth and later absences up to five days, counted twice in three years."
     },
@@ -2141,9 +2141,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[checked-to-the-10th]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[checked-to-the-10th]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[operaio]"
       ],
       "remediation": "Recheck nothing for ten days and half after, out of the hospital and of the days a check confirmed."
     },
@@ -2160,10 +2160,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_raise_of_the_line_workers_in_an_injury",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[eleven-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[ten-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[the-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_raise_of_the_line_workers_in_an_injury",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[eleven-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[ten-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[the-month]"
       ],
       "remediation": "Recheck the 30% of the line workers in an illness or an injury, for the ten days of point V alone."
     },
@@ -2180,10 +2180,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[home]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[hospital]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[july]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[august]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[home]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[july]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[august]"
       ],
       "remediation": "Recheck the stays of more than ten days and the illnesses of more than 21 (p. 139, letters a and b), paid whole and out of the count: 60, 75 or 90 days each, 120 together."
     },
@@ -2200,8 +2200,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_a_sickness_in_the_probation[after-it]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_a_sickness_in_the_probation[in-the-probation]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_a_sickness_in_the_probation[after-it]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_a_sickness_in_the_probation[in-the-probation]"
       ],
       "remediation": "Recheck the reading of the sickness in the probation."
     },
@@ -2215,17 +2215,17 @@
       },
       "discriminant": "short_service",
       "rule": "work_rules.sickness_rules.cumulation",
-      "calculation": "src/ccnl_engine: sickness",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[past-6-years-100-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[past-6-years-120-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-3-years-40-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-3-years-60-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-6-years-100-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-6-years-80-days]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_integration_reaches_the_net_pay[impiegato]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_integration_reaches_the_net_pay[operaio]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[past-6-years-100-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[past-6-years-120-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-3-years-40-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-3-years-60-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-6-years-100-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_days_at_full_pay[to-6-years-80-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_integration_reaches_the_net_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_sick_pay_text.py::test_the_integration_reaches_the_net_pay[operaio]"
       ],
       "remediation": "Recheck 60, 90 and 120 days at full pay by service, then the half, up to the net pay."
     },
@@ -2239,23 +2239,23 @@
       },
       "discriminant": "festive_55",
       "rule": "work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_a_public_holiday_worked_is_paid_with_its_hours",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[c]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[d]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[h-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[h]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[i-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[i]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[e-55]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[f-35]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[l-75]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[l-shifts-65]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[m-55]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[m-shifts-50]",
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[rest-day-55]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_a_public_holiday_worked_is_paid_with_its_hours",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[c]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[d]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[h-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[h]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[i-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_ordinary_night_and_festive_hours[i]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[e-55]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[f-35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[l-75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[l-shifts-65]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[m-55]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[m-shifts-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[rest-day-55]"
       ],
       "remediation": "Recheck rows c) to m) of the table, with and without a rest."
     },
@@ -2269,11 +2269,11 @@
       },
       "discriminant": "illness_top_up",
       "rule": "work_rules.sickness_rules.holiday",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_holiday_text.py::test_the_holiday_reaches_the_gross_pay[easter-monday]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_holiday_text.py::test_the_holiday_reaches_the_gross_pay[in-the-carenza]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_holiday_text.py::test_the_holiday_reaches_the_gross_pay[easter-monday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confapi_holiday_text.py::test_the_holiday_reaches_the_gross_pay[in-the-carenza]"
       ],
       "remediation": "Recheck the holiday in an illness up to the gross pay of the day; maternity and injury have rows of their own."
     },
@@ -2287,12 +2287,12 @@
       },
       "discriminant": "operai_legacy",
       "rule": "work_rules.legacy_holiday_payment.holiday_hours",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[none-in-september]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[one-in-april]",
-        "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[two-in-january]"
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[none-in-september]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[one-in-april]",
+        "tests/knowledge/italian_payroll_engine/leave/test_confapi_leave_and_permits_text.py::test_the_hour_and_twenty_of_the_operai_of_2008[two-in-january]"
       ],
       "remediation": "Recheck 1 hour and 20 minutes for each weekday holiday, with the role former_legal_operaio."
     },
@@ -2305,11 +2305,11 @@
         "section": "Art. 32"
       },
       "discriminant": "san_francesco",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
@@ -2322,12 +2322,12 @@
         "section": "Art. 32"
       },
       "discriminant": "sunday_falling_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_a_patron_saint_day_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
@@ -2344,7 +2344,7 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[metalmeccanico-confapi]"
       ],
       "remediation": "Recheck the 10%, the premium alone."
     },
@@ -2376,8 +2376,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked]",
-        "tests/knowledge/ccnl_engine/termination/test_confapi_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term]"
       ],
       "remediation": "Recheck 15 days from the end of the training."
     },
@@ -2390,13 +2390,13 @@
         "section": "Art. 75"
       },
       "discriminant": "category_service",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-9-60-2-0-2]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-6-121-2-15-2.5]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-1-60-0-7-0.24]"
+        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-9-60-2-0-2]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-6-121-2-15-2.5]",
+        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-1-60-0-7-0.24]"
       ],
       "remediation": "Recheck the complete notice matrix and effective period on any subsequent edition."
     },
@@ -2413,7 +2413,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[death]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[death]"
       ],
       "remediation": "Recheck the indemnity of art. 2122 of the Civil Code at a death."
     },
@@ -2430,8 +2430,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_a_dismissal_without_notice_owes_nothing",
-        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[dismissal]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_end_without_notice_text.py::test_a_dismissal_without_notice_owes_nothing",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[dismissal]"
       ],
       "remediation": "Recheck that no indemnity is due, but in the case of point 8 of letter E), whose indemnity the caller asks with the event."
     },
@@ -2463,7 +2463,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[suspended-or-unpaid]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[suspended-or-unpaid]"
       ],
       "remediation": "Recheck the indemnity of who resigns for a pay more than fifteen days late, as a dismissal."
     },
@@ -2495,9 +2495,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_notice_text.py::test_a_resignation_keeps_its_notice_and_names_the_other_reading",
-        "tests/knowledge/ccnl_engine/termination/test_confapi_notice_text.py::test_the_days_not_worked_suspend_a_dismissal[injury]",
-        "tests/knowledge/ccnl_engine/termination/test_confapi_notice_text.py::test_the_days_not_worked_suspend_a_dismissal[sickness]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_a_resignation_keeps_its_notice_and_names_the_other_reading",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_days_not_worked_suspend_a_dismissal[injury]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_days_not_worked_suspend_a_dismissal[sickness]"
       ],
       "remediation": "Recheck that an illness stops the notice of a dismissal."
     },
@@ -2529,7 +2529,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[suspended-or-unpaid]"
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[suspended-or-unpaid]"
       ],
       "remediation": "Recheck the indemnity of who resigns after more than 15 days of suspension without pay, or of a pay more than 15 days late (EmploymentPeriod.just_cause)."
     },
@@ -2576,7 +2576,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_fondapi"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_fondapi"
       ],
       "remediation": "Recheck the whole TFR of the year to the fund; the 40% of who was insured before 29 April 1993 is the share the enrolment states."
     },
@@ -2608,7 +2608,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_what_enters_the_tfr"
+        "tests/knowledge/italian_payroll_engine/working_time/test_confapi_part_time_and_tfr_text.py::test_what_enters_the_tfr"
       ],
       "remediation": "Recheck the overtime and its premiums out of the base."
     },
@@ -2640,8 +2640,8 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_thirteenth_of_an_apprentice[first-period]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_thirteenth_of_an_apprentice[second-period]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_thirteenth_of_an_apprentice[first-period]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_thirteenth_of_an_apprentice[second-period]"
       ],
       "remediation": "Recheck 173 hours at the pay in force of the period."
     },
@@ -2658,10 +2658,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[15-days-do-not]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[16-days-count]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[whole-year]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_in_the_hours_not_worked[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[15-days-do-not]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[16-days-count]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_thirteenth[whole-year]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_piecework_text.py::test_the_average_of_the_quarter_in_the_hours_not_worked[thirteenth]"
       ],
       "remediation": "Recheck a month of pay by twelfths of the months of more than 15 days, and the average profit of the quarter."
     },
@@ -2675,11 +2675,11 @@
       },
       "discriminant": "ipca",
       "rule": "work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
       ],
       "remediation": "Recheck the tables the verbali of June 2025 and 2026 print."
     },
@@ -2696,8 +2696,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
       ],
       "remediation": "Recheck the quotas for a meal and for the night: the caller states which are due by distance and return."
     },
@@ -2714,7 +2714,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[mountain]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[mountain]"
       ],
       "remediation": "Recheck 10% more in high mountain and underground."
     },
@@ -2728,10 +2728,10 @@
       },
       "discriminant": "rates_2024",
       "rule": "work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table_of_2024"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table_of_2024"
       ],
       "remediation": "Recheck 49.68, 12.90 and 24.83; no payroll run has a 2024 tax table."
     },
@@ -2745,10 +2745,10 @@
       },
       "discriminant": "rates_2025",
       "rule": "work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2025]"
       ],
       "remediation": "Recheck the table paid to May 2026."
     },
@@ -2762,10 +2762,10 @@
       },
       "discriminant": "rates_2026",
       "rule": "work_rules.travel_allowance.quotas",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_travel_table[2026]"
       ],
       "remediation": "Recheck the table paid from June 2026."
     },
@@ -2782,8 +2782,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[five-nights-in-hospital]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[fourteen-days-ill]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[five-nights-in-hospital]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[fourteen-days-ill]"
       ],
       "remediation": "Recheck ten days at most and the night share in hospital."
     },
@@ -2800,8 +2800,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[three-hours]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_day_away[three-hours]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_confapi_travel_text.py::test_the_personale_direttivo_has_no_pay_for_the_travel"
       ],
       "remediation": "Recheck 85% of the hour out of the working hours."
     },
@@ -2833,9 +2833,9 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[july]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[june]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[thirteenth]"
       ],
       "remediation": "The withholding starts from the delegation the caller states (Employment.union_dues_from)."
     },
@@ -2882,10 +2882,10 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-26]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-28]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-29]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_union_quota_waits_for_the_statement"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-26]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[q-29]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_union_quota_waits_for_the_statement"
       ],
       "remediation": "Recheck 30 in December 2026, 2027 and 2028."
     },
@@ -2902,9 +2902,9 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[july]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[june]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[thirteenth]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_union_dues[thirteenth]"
       ],
       "remediation": "Recheck 1% of the minimo of June, from July and thirteen times."
     },
@@ -2921,7 +2921,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_union_quota_waits_for_the_statement"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_union_quota_waits_for_the_statement"
       ],
       "remediation": "Who does not refuse owes the quota: the employer names the fund for them, and an unnamed one is asked in December."
     },
@@ -2968,8 +2968,8 @@
       "calculation": "wage_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_the_damages_withheld_by_instalments[end]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_hours_not_worked_text.py::test_the_damages_withheld_by_instalments[month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_the_damages_withheld_by_instalments[end]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_hours_not_worked_text.py::test_the_damages_withheld_by_instalments[month]"
       ],
       "remediation": "Recheck the instalment stated and the rest taken at the end. The caller keeps it within 10% of the pay: the run does not check it."
     },
@@ -2986,29 +2986,29 @@
       "calculation": "welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_no_welfare_in_the_probation",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[w-27]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[w-28]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february-2027]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[february]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[gone-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[hired-and-gone-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[after-prova-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[april-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[february-metalmeccanico-confapi]",
-        "tests/knowledge/ccnl_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[january-metalmeccanico-confapi]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_no_welfare_in_the_probation",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[w-27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_month_of_the_yearly_sums[w-28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_welfare[february-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_welfare[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_a_month_of_unpaid_leave_is_charged_with_a_notice[metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_the_welfare_named_as_paid_is_left_out[metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-april-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[hired-in-february-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-past-the-year-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[probation-to-march-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-from-january-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-six-months-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[term-of-two-months-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_is_given_the_welfare_and_when[two-months-of-an-older-term-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[gone-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[hired-and-gone-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_in_january[after-prova-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[april-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[february-metalmeccanico-confapi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanici_welfare_text.py::test_who_leaves_during_the_probation_has_none[january-metalmeccanico-confapi]"
       ],
       "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less. The three months of a fixed term are read on the contract; other reading, once worked. Who leaves past the probation before the month charged has it in the month of the end; other reading, none. Two terms that reach three months together, or a term extended to them later, need a WelfareEvent. In an unpaid leave of a whole month it is charged with a notice: 0 if the leave lasts the year."
     },
@@ -3022,18 +3022,18 @@
       },
       "discriminant": "apprentice_duration",
       "rule": "apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-third]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-third]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[30-third]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-third]"
       ],
       "remediation": "Recheck 36 months, 30 with the diploma and 24 on the assembly lines: the caller names the track."
     },
@@ -3062,12 +3062,12 @@
       },
       "discriminant": "apprentice_initial",
       "rule": "apprenticeship",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-first]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-second]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[24-third]"
       ],
       "remediation": "Recheck the first category at the start and the third at the end of the shortest track."
     },
@@ -3129,9 +3129,9 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[apprentice]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[first-category]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[second-category]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[apprentice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[first-category]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_level_and_cash_text.py::test_the_first_category_is_closed[second-category]"
       ],
       "remediation": "Recheck the first category closed but to the apprentices and to who does the cleaning."
     },
@@ -3208,8 +3208,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[impiegato-2]",
-        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confapi[operaio-2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confapi[impiegato-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metal_level_passages_text.py::test_confapi[operaio-2]"
       ],
       "remediation": "Recheck the notice of the passage to the third category."
     },
@@ -3253,18 +3253,18 @@
       },
       "discriminant": "nine_levels",
       "rule": "levels",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_minimo_and_the_five_scatti[9]"
       ],
       "remediation": "Recheck the nine levels."
     },
@@ -3293,13 +3293,13 @@
       },
       "discriminant": "quadri_a_b",
       "rule": "levels[*].allowances",
-      "calculation": "src/ccnl_engine: worker_category",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[no-role]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-a]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b-goldsmith]",
-        "tests/knowledge/ccnl_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[no-role]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-a]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b-goldsmith]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_confapi_tables_text.py::test_the_quadri_allowance[quadro-b]"
       ],
       "remediation": "Recheck the level A at the ninth category and the level B at the eighth."
     },
@@ -3313,14 +3313,14 @@
       },
       "discriminant": "first_day_and_top_up",
       "rule": "work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_an_apprentice_injured_in_the_probation",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_injury_is_topped_up",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[from-three-to-six]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[over-six]",
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[up-to-three-years]"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_an_apprentice_injured_in_the_probation",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_injury_is_topped_up",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[from-three-to-six]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[over-six]",
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_length_of_the_top_up[up-to-three-years]"
       ],
       "remediation": "Recheck the first day whole and the top-up to the net pay, for the months of the sickness."
     },
@@ -3337,7 +3337,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_injury_is_topped_up"
+        "tests/knowledge/italian_payroll_engine/absence/test_confapi_injury_text.py::test_the_injury_is_topped_up"
       ],
       "remediation": "The firm advances the INAIL indemnity and the insurer pays it back: the run posts both."
     }

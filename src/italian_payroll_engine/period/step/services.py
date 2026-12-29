@@ -9,89 +9,102 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.holiday_bonus.services import holiday_bonus
-from ccnl_engine.compensation.hourly.services import (
+from italian_payroll_engine.compensation.holiday_bonus.services import holiday_bonus
+from italian_payroll_engine.compensation.hourly.services import (
     percentage_decisions,
     percentage_settlement,
 )
-from ccnl_engine.compensation.individual.rules import individual_element_decisions
-from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_payment
-from ccnl_engine.compensation.loyalty.notice import loyalty_award
-from ccnl_engine.compensation.meal.services import meal_benefit_decisions
-from ccnl_engine.compensation.overrun.services import overrun_surcharge
-from ccnl_engine.compensation.raccordo.services import erc_settlement
-from ccnl_engine.compensation.season_end.services import season_end_bonus
-from ccnl_engine.compensation.second_level.rules import second_level_decisions
-from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
-from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
-from ccnl_engine.contribution.building.services import (
+from italian_payroll_engine.compensation.individual.rules import (
+    individual_element_decisions,
+)
+from italian_payroll_engine.compensation.legacy_holiday.services import (
+    legacy_holiday_payment,
+)
+from italian_payroll_engine.compensation.loyalty.notice import loyalty_award
+from italian_payroll_engine.compensation.meal.services import meal_benefit_decisions
+from italian_payroll_engine.compensation.overrun.services import overrun_surcharge
+from italian_payroll_engine.compensation.raccordo.services import erc_settlement
+from italian_payroll_engine.compensation.season_end.services import season_end_bonus
+from italian_payroll_engine.compensation.second_level.rules import (
+    second_level_decisions,
+)
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.compensation.una_tantum.decisions import (
+    una_tantum_decisions,
+)
+from italian_payroll_engine.contribution.building.services import (
     building_decisions,
     building_reduced,
 )
-from ccnl_engine.contribution.ceiling.services import (
+from italian_payroll_engine.contribution.ceiling.services import (
     IvsCeiling,
     ivs_ceiling_decision,
     run_ivs_ceiling,
 )
-from ccnl_engine.contribution.exemption.mothers import mother_cap
-from ccnl_engine.contribution.exemption.services import exempted, exemption_decisions
-from ccnl_engine.contribution.exemption.social import social_relief
-from ccnl_engine.contribution.minimum_base.end.rules import with_end_pay
-from ccnl_engine.contribution.minimum_base.services import run_minimum_base
-from ccnl_engine.decision.rules import contract_decisions_for_run
-from ccnl_engine.extra_month.decision.services import accrual_decisions
-from ccnl_engine.extra_month.insurer.services import withheld_ratei
-from ccnl_engine.extra_month.settlement.run import run_settlement
-from ccnl_engine.fund.assistance.policies import assistance_decision
-from ccnl_engine.fund.contractual.end_sum.services import end_sum
-from ccnl_engine.fund.health.run import run_funds
-from ccnl_engine.leave.insurer.services import withheld_ferie
-from ccnl_engine.leave.permit.monetised import monetised_permit_payment
-from ccnl_engine.leave.services import run_leave
-from ccnl_engine.pay_item.rounding.policies import contribution_base
-from ccnl_engine.pension_fund.decision.services import (
+from italian_payroll_engine.contribution.exemption.mothers import mother_cap
+from italian_payroll_engine.contribution.exemption.services import (
+    exempted,
+    exemption_decisions,
+)
+from italian_payroll_engine.contribution.exemption.social import social_relief
+from italian_payroll_engine.contribution.minimum_base.end.rules import with_end_pay
+from italian_payroll_engine.contribution.minimum_base.services import run_minimum_base
+from italian_payroll_engine.decision.rules import contract_decisions_for_run
+from italian_payroll_engine.extra_month.decision.services import accrual_decisions
+from italian_payroll_engine.extra_month.insurer.services import withheld_ratei
+from italian_payroll_engine.extra_month.settlement.run import run_settlement
+from italian_payroll_engine.fund.assistance.policies import assistance_decision
+from italian_payroll_engine.fund.contractual.end_sum.services import end_sum
+from italian_payroll_engine.fund.health.run import run_funds
+from italian_payroll_engine.leave.insurer.services import withheld_ferie
+from italian_payroll_engine.leave.permit.monetised import monetised_permit_payment
+from italian_payroll_engine.leave.services import run_leave
+from italian_payroll_engine.pay_item.rounding.policies import contribution_base
+from italian_payroll_engine.pension_fund.decision.services import (
     pension_decision,
     pension_unresolved,
 )
-from ccnl_engine.period.amount.services import _compute_amounts
-from ccnl_engine.period.context.request.window_terms import window_chains
-from ccnl_engine.period.context.year_end.services import (
+from italian_payroll_engine.period.amount.services import _compute_amounts
+from italian_payroll_engine.period.context.request.window_terms import window_chains
+from italian_payroll_engine.period.context.year_end.services import (
     bank_pay_change,
     year_end_pay_change,
 )
-from ccnl_engine.period.decision.override.services import caller_supplied_decisions
-from ccnl_engine.period.decision.services import base_stage_decisions
-from ccnl_engine.period.payslip.services import check_absences_within_pay
-from ccnl_engine.period.step.input.services import (
+from italian_payroll_engine.period.decision.override.services import (
+    caller_supplied_decisions,
+)
+from italian_payroll_engine.period.decision.services import base_stage_decisions
+from italian_payroll_engine.period.payslip.services import check_absences_within_pay
+from italian_payroll_engine.period.step.input.services import (
     amounts_input,
     variable_events,
 )
-from ccnl_engine.seniority.services import (
+from italian_payroll_engine.seniority.services import (
     run_seniority,
     seniority_decision,
 )
-from ccnl_engine.severance.public.services import public_tfr_reduction
-from ccnl_engine.severance.revaluation.services import (
+from italian_payroll_engine.severance.public.services import public_tfr_reduction
+from italian_payroll_engine.severance.revaluation.services import (
     tfr_revaluation_decisions,
 )
-from ccnl_engine.sickness.month.validators import (
+from italian_payroll_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
-from ccnl_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.contribution.minimum_base.results import MinimumBase
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.irpef.results import TaxComputation
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+    from italian_payroll_engine.amount.types import _PeriodAmounts
+    from italian_payroll_engine.contribution.minimum_base.results import MinimumBase
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.irpef.results import TaxComputation
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.pay_item.facade import PayItem
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 
 
 @dataclass(frozen=True)

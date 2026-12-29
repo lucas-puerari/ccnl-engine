@@ -1,4 +1,4 @@
-"""ccnl_engine: Italian CCNL payroll computation library.
+"""italian_payroll_engine: Italian CCNL payroll computation library.
 
 Public API
 ----------
@@ -16,26 +16,26 @@ what they need, the results the facade returns, every public error and
 knowledge.  Every other public name lives in exactly one of four
 namespaces:
 
-- :mod:`ccnl_engine.inputs`: facts beyond the common path (contract types,
+- :mod:`italian_payroll_engine.inputs`: facts beyond the common path (contract types,
   hours, seniority, family, tax facts, calendar, opening state and balances);
-- :mod:`ccnl_engine.events`: work events of a period;
-- :mod:`ccnl_engine.results`: assurance, blockers, decisions, limitations,
+- :mod:`italian_payroll_engine.events`: work events of a period;
+- :mod:`italian_payroll_engine.results`: assurance, blockers, decisions, limitations,
   capability gaps and remittance lines;
-- :mod:`ccnl_engine.catalog`: bundled contracts, ruleset readiness and the
+- :mod:`italian_payroll_engine.catalog`: bundled contracts, ruleset readiness and the
   capability catalog.
 
-:mod:`ccnl_engine.repository` is the knowledge port, public to extend the
+:mod:`italian_payroll_engine.repository` is the knowledge port, public to extend the
 bundle with a repository of one's own; computing on the bundled data does
 not need it.
 
 Usage::
 
     from datetime import date
-    from ccnl_engine import (
+    from italian_payroll_engine import (
         Employment, EmployerProfile, Headcount, PayrollEngine, PayrollRun,
         PeriodInput,
     )
-    from ccnl_engine.inputs import Permanent
+    from italian_payroll_engine.inputs import Permanent
 
     engine = PayrollEngine.bundled()
     result = engine.calculate_period(PeriodInput(
@@ -59,34 +59,33 @@ Usage::
 
 from __future__ import annotations
 
-from ccnl_engine.api import PayrollEngine
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment
-from ccnl_engine.errors import (
-    CcnlEngineError,
+from italian_payroll_engine.api import PayrollEngine
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment
+from italian_payroll_engine.errors import (
     DataIntegrityError,
     InvalidInputError,
     MissingRequiredFactError,
     MissingRuleError,
     OutOfScopeError,
+    PayrollEngineError,
     UnknownCcnlError,
     UnknownLevelError,
     UnsupportedTaxYearError,
 )
-from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.version import __bundle_version__ as bundle_version
-from ccnl_engine.version import __version__ as engine_version
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.results import (
+from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.version import __bundle_version__ as bundle_version
+from italian_payroll_engine.version import __version__ as engine_version
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.results import (
     CompetenceYearResult,
     TaxYearResult,
 )
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 __all__ = [
-    "CcnlEngineError",
     "CompetenceYearPlan",
     "CompetenceYearResult",
     "DataIntegrityError",
@@ -98,6 +97,7 @@ __all__ = [
     "MissingRuleError",
     "OutOfScopeError",
     "PayrollEngine",
+    "PayrollEngineError",
     "PayrollRun",
     "PeriodFacts",
     "PeriodInput",

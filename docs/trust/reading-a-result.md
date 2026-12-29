@@ -66,7 +66,7 @@ Senza blocchi il risultato è pagabile. Il motore segnala ogni causa una volta: 
 | `calculation_issue` | Capacità (o `None`), codice del problema | `IssueCause.CONDITION`: ipotesi, cifra del chiamante diversa dalla regola, trattenuta non recuperata |
 | `missing_rule` | Capacità (o `None`), codice del problema | `IssueCause.RULE`: mancano dati o regole nel bundle o motore; dichiarare fatti non basta |
 | `calculation_issue` | Capacità, motivo della decisione | Decisione non `final`; se manca un fatto la decisione resta `provisional` con il suo motivo, ma blocca solo `missing_fact` |
-| `missing_fact` | Capacità (o `None`, per esempio `opening_state`), chiave di `ccnl_engine.results.PUBLIC_FACTS` | Il problema richiede un fatto non dichiarato; `remediation` indica il campo pubblico, per esempio `Employment.seniority` |
+| `missing_fact` | Capacità (o `None`, per esempio `opening_state`), chiave di `italian_payroll_engine.results.PUBLIC_FACTS` | Il problema richiede un fatto non dichiarato; `remediation` indica il campo pubblico, per esempio `Employment.seniority` |
 | `requirement_unresolved` | Capacità, percorso del fatto | Nessuna decisione esclude la capacità e il fatto, per esempio `facts.regione`, è al default |
 | `capability_not_computed` | Capacità, tipo di lacuna | Capacità applicabile non supportata, irrisolta o parziale |
 | `rule_source_weak` | Capacità, `assumed` o `missing` | Fonte sotto la soglia del registro (oggi `derived` per tutte), oppure nessuna regola dell'esecuzione ha una registrazione |
@@ -92,7 +92,7 @@ Senza residenza o famiglia c'è un `requirement_unresolved` per ogni fatto ignot
 
 ## Default degli input pubblici { #defaults-of-the-public-inputs }
 
-I default di richieste e piani `ccnl_engine`, fatti `ccnl_engine.inputs` ed eventi `ccnl_engine.events` sono classificati in `ccnl_engine.default.policies`. `tests/integration/ccnl_engine/default/test_policies.py` segnala campi senza classe o classi senza campo.
+I default di richieste e piani `italian_payroll_engine`, fatti `italian_payroll_engine.inputs` ed eventi `italian_payroll_engine.events` sono classificati in `italian_payroll_engine.default.policies`. `tests/integration/italian_payroll_engine/default/test_policies.py` segnala campi senza classe o classi senza campo.
 
 - `absence_is_fact`: il default è un fatto. Nessun evento o cessazione, nessuna rinuncia a un regime, disabilità certificata o condizione di genitore unico dichiarata, nessuna opzione contributiva esercitata.
 - `requires_fact`: il default rappresenta un fatto non dichiarato. Ogni voce indica capacità e trattamento.
@@ -105,7 +105,7 @@ I default di richieste e piani `ccnl_engine`, fatti `ccnl_engine.inputs` ed even
 | `Employment.employment_period` | Mese intero e ratei pieni anche con assunzione o cessazione inframensile; dopo la prima esecuzione serve lo stato iniziale |
 | `Employment.weekly_hours` | Tempo pieno; il CCNL domestico genera errore senza questo valore |
 
-Un `pending` diventa `requirement` o `reported` se il default si distingue dal valore dichiarato (non con `True` o `0`) e l'esecuzione blocca; esce dal registro se si elimina il default. Dichiarare un fatto `requires_fact` non può aumentare i blocchi rispetto al default: lo verificano `tests/integration/ccnl_engine/api/test_default_facts.py` e le coppie di richieste in `tests/integration/ccnl_engine/default/builders.py`. `Dependent.dependent_from` e `dependent_until` non hanno default: `None` indica un estremo aperto. `OpeningBalances.inps_bases`, `surtax_obligations` e `recoveries` non hanno default: l'importazione dichiara quanto stabilito dal precedente fornitore, `()` se nulla; senza imponibile INPS di un'esecuzione chiusa nell'anno di competenza c'è errore di input. Conta il contenuto dello stato iniziale: `PeriodState.zero()` dichiarato dopo l'avvio blocca come il default, e così tutte le esecuzioni che ne derivano (`PeriodState.history_known` è `False` alla chiusura). Un'esecuzione omessa in un anno per mancanza di regole retributive blocca le successive e il conguaglio dell'anno (`PeriodState.uncomputed_runs`). Vedi [stato iniziale e saldi importati](../engine/opening-state.md).
+Un `pending` diventa `requirement` o `reported` se il default si distingue dal valore dichiarato (non con `True` o `0`) e l'esecuzione blocca; esce dal registro se si elimina il default. Dichiarare un fatto `requires_fact` non può aumentare i blocchi rispetto al default: lo verificano `tests/integration/italian_payroll_engine/api/test_default_facts.py` e le coppie di richieste in `tests/integration/italian_payroll_engine/default/builders.py`. `Dependent.dependent_from` e `dependent_until` non hanno default: `None` indica un estremo aperto. `OpeningBalances.inps_bases`, `surtax_obligations` e `recoveries` non hanno default: l'importazione dichiara quanto stabilito dal precedente fornitore, `()` se nulla; senza imponibile INPS di un'esecuzione chiusa nell'anno di competenza c'è errore di input. Conta il contenuto dello stato iniziale: `PeriodState.zero()` dichiarato dopo l'avvio blocca come il default, e così tutte le esecuzioni che ne derivano (`PeriodState.history_known` è `False` alla chiusura). Un'esecuzione omessa in un anno per mancanza di regole retributive blocca le successive e il conguaglio dell'anno (`PeriodState.uncomputed_runs`). Vedi [stato iniziale e saldi importati](../engine/opening-state.md).
 
 ## Limiti del modello { #model-limitations }
 
@@ -167,7 +167,7 @@ Il registro dell'anno fiscale guida sia `result.capability_report` sia l'indice 
 ```python
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -176,7 +176,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
 result = engine.calculate_period(

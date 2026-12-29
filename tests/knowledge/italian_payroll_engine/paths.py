@@ -13,9 +13,9 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine import PayrollEngine, PeriodInput, TaxYearPlan
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine, PeriodInput, TaxYearPlan
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.inputs import (
     stored_closing_state,
     stored_imported_state,
     stored_state_from_json,
@@ -25,7 +25,7 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine import CompetenceYearPlan, PeriodResult
+    from italian_payroll_engine import CompetenceYearPlan, PeriodResult
 
 ENGINE = PayrollEngine.bundled()
 

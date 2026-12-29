@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.inputs import CurrentYearTaxFacts
 
 __all__ = ["employment_only"]
 

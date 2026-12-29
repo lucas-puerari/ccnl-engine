@@ -6,12 +6,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.declaration.inputs import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.declaration.inputs import (
     ForeignTaxPaid,
     PriorYearTaxFacts,
 )
-from ccnl_engine.tax_credit.foreign.inputs import EarlierYearTax
+from italian_payroll_engine.tax_credit.foreign.inputs import EarlierYearTax
 
 
 def _paid(

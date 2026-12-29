@@ -6,12 +6,12 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.period.context.last_run.rules import (
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.context.last_run.rules import (
     installment_run,
     settles_tax_year,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 _ENDS = EmploymentPeriod(date(2025, 1, 1), date(2026, 9, 30))
 _REGULAR = RunKind.REGULAR

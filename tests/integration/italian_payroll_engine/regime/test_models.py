@@ -9,17 +9,17 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.regime.models import (
+from italian_payroll_engine.regime.models import (
     EmployerActivity,
     EmploymentSector,
     PreferentialTaxRegime,
 )
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _SOURCE = SourceLocation(
     source_document=SourceDocument(

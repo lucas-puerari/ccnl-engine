@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.presence.inputs import PresenceWorkEvent
 
 _VALID: dict[str, Any] = {
     "event_date": date(2026, 3, 10),

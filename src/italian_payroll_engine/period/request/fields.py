@@ -6,38 +6,38 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption as Exemption,
 )
-from ccnl_engine.contribution.exemption.inputs import (
+from italian_payroll_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from ccnl_engine.employment.lodging.inputs import ServiceLodging
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.employment.rest_day.inputs import Weekday
-from ccnl_engine.employment.rota.inputs import Rota
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.pension_fund.inputs import PENSION_FUND_TYPES
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.period.request.field_specs import contract_field_specs
-from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
-from ccnl_engine.regime.models import EmploymentSector
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.seniority.inputs import SeniorityFact
-from ccnl_engine.severance.provision.models import TfrFundBalance
-from ccnl_engine.validators import FieldSpec
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.pension_fund.inputs import PENSION_FUND_TYPES
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.request.field_specs import contract_field_specs
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.validators import FieldSpec
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ...]:

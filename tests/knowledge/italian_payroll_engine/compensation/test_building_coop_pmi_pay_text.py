@@ -26,18 +26,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     IndividualElement,
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _COOP, _PMI = "edilizia-cooperative-ancpl", "edilizia-pmi-confapi-aniem"
 pytestmark = pytest.mark.census(

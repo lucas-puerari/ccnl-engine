@@ -6,13 +6,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.calendar.tax_year.rules import (
+from italian_payroll_engine.calendar.tax_year.rules import (
     DEFAULT_PAYMENT_DAY,
     TaxYearBasis,
     TaxYearPolicy,
     monthly_payment_date,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _DECEMBER_2026 = date(2026, 12, 1)
 _POLICY = TaxYearPolicy()

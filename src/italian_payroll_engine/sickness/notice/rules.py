@@ -12,18 +12,18 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.sickness.cure.rules import cure_terms
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.sickness.cure.rules import cure_terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["NOTICE_UNSTATED", "episode_terms", "notice_due", "notice_issues"]
 

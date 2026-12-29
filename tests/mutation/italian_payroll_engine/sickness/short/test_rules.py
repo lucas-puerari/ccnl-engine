@@ -17,10 +17,10 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine import EmployerProfile, Employment, Headcount
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import (
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -28,23 +28,23 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.pay.handlers import EpisodePay
-from ccnl_engine.sickness.short.models import ShortSicknessDeductions
-from ccnl_engine.sickness.short.rules import (
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
+from italian_payroll_engine.sickness.short.rules import (
     applied_rules,
     doubled_days,
     short_notice,
     short_rank,
     with_short_deduction,
 )
-from ccnl_engine.sickness.term.rules import SicknessTerms
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.day.models import SickPayRules
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 
 def _load() -> tuple[SicknessRules, ShortSicknessDeductions]:

@@ -20,10 +20,10 @@ from unittest.mock import patch
 
 import pytest
 
-import ccnl_engine.catalog.loaders as contract_loaders
-from ccnl_engine.bundle.loaders import read_bundled
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import UnknownCcnlError
+import italian_payroll_engine.catalog.loaders as contract_loaders
+from italian_payroll_engine.bundle.loaders import read_bundled
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import UnknownCcnlError
 
 if TYPE_CHECKING:
     from pathlib import Path

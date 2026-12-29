@@ -6,13 +6,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine import EmployerProfile, PayrollRun, PeriodFacts
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine import EmployerProfile, PayrollRun, PeriodFacts
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["CCNL", "HIRED", "PART_TIME", "anaste_run"]
 

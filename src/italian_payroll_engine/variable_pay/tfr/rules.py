@@ -1,7 +1,7 @@
 """Put a bonus or the piecework profit in or out of the TFR base.
 
 What the caller states of the agreement comes first
-(:attr:`~ccnl_engine.variable_pay.inputs.BonusEvent.tfr_relevant`), then the
+(:attr:`~italian_payroll_engine.variable_pay.inputs.BonusEvent.tfr_relevant`), then the
 CCNL, for the productivity bonus of a second-level agreement, then the policy
 of the pay item.  The piecework profit is in unless the CCNL leaves it out.
 """
@@ -11,12 +11,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.variable_pay.inputs import BonusEvent
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.variable_pay.inputs import BonusEvent
 
 __all__ = ["BONUS_TFR_UNSTATED", "bonus_tfr", "piecework_in_tfr"]
 

@@ -13,12 +13,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.contribution.cigo.activity import with_activity_cigo
-from ccnl_engine.inputs import Apprentice, WorkerCategory
-from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.employment.builders import march_run
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.contribution.cigo.activity import with_activity_cigo
+from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.regime.models import EmployerActivity
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.employment.builders import march_run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 

@@ -8,7 +8,8 @@ are on shifts unless ``PeriodFacts.thirteenth_shift_months`` says fewer.  A shif
 indemnity paid each month is an allowance: only its part of the extra months is
 counted here (``fourteenth_shift_months`` for the quattordicesima).  The notice
 indemnity, the ferie left at the end and the maternity hold the average too
-(:mod:`~ccnl_engine.variable_pay.reflection.services`); the permits and the other
+(:mod:`~italian_payroll_engine.variable_pay.reflection.services`); the permits and the
+other
 leaves an insurer pays do not.
 """
 
@@ -19,7 +20,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
@@ -31,19 +32,19 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.commission.rules import with_commission
-from ccnl_engine.variable_pay.day_off.rules import day_off_pay
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.variable_pay.shift_average.models import ShiftAverage
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.variable_pay.shift_average.models import ShiftAverage
 
 __all__ = [
     "SHIFT_AVERAGE",

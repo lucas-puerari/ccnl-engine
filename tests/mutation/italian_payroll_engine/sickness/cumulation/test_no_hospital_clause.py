@@ -9,21 +9,29 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sickness.cumulation.handlers import HOSPITAL_STAY, cumulation_issues
-from ccnl_engine.sickness.cumulation.results import CumulationReport
-from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.cumulation.handlers import (
+    HOSPITAL_STAY,
+    cumulation_issues,
+)
+from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.models import SickPayRules
+    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _BAND = SicknessSeniorityBand(
     seniority_months_from=0, full_pay_days=180, comporto_days=365

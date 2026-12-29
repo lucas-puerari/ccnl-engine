@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
-from ccnl_engine.working_time.overtime.role.rules import with_role_overtime
-from ccnl_engine.working_time.overtime.supplementary import with_daily_share
-from ccnl_engine.working_time.rota.rules import with_rota
-from ccnl_engine.working_time.week.role.rules import with_role_week
-from ccnl_engine.working_time.week.rules import (
+from italian_payroll_engine.working_time.flat_pay.rules import flat_pay_divisor
+from italian_payroll_engine.working_time.overtime.role.rules import with_role_overtime
+from italian_payroll_engine.working_time.overtime.supplementary import with_daily_share
+from italian_payroll_engine.working_time.rota.rules import with_rota
+from italian_payroll_engine.working_time.week.role.rules import with_role_week
+from italian_payroll_engine.working_time.week.rules import (
     with_level_divisor,
     with_week_days,
     with_week_divisor,
@@ -18,9 +18,9 @@ from ccnl_engine.working_time.week.rules import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 #: Days of the full-time week when the request does not state them.
 _WEEK_DAYS = 5

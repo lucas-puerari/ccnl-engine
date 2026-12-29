@@ -11,7 +11,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
+    from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 
 __all__ = ["liquidated_weight", "net_scale"]
 

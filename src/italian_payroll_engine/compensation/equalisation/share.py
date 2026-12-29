@@ -14,14 +14,18 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.equalisation.reference.rules import reference_window
-from ccnl_engine.compensation.una_tantum.rules import _months
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.compensation.equalisation.reference.rules import (
+    reference_window,
+)
+from italian_payroll_engine.compensation.una_tantum.rules import _months
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.compensation.equalisation.models import (
+        EqualisationElement,
+    )
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["served"]
 

@@ -10,26 +10,30 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.option_element.issues import option_element_issues
-from ccnl_engine.compensation.option_element.rules import with_option_elements
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.option.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.indemnity import indemnity_allowances
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.compensation.option_element.issues import (
+    option_element_issues,
+)
+from italian_payroll_engine.compensation.option_element.rules import (
+    with_option_elements,
+)
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.option.models import (
     INTEGRATIVE,
     INTEGRATIVE_AGREEMENT,
     INTEGRATIVE_LEAVE,
     INTEGRATIVE_NO_AGREEMENT,
     KNOWN_OPTIONS,
 )
-from tests.unit.ccnl_engine.builders import _series
+from tests.unit.italian_payroll_engine.builders import _series
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.context.services import RunContext
 
 _SLUG = "autoferrotranvieri-internavigatori"
 _DAY = date(2026, 3, 1)

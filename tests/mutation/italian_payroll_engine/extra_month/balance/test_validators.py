@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.balance.validators import imported_window_errors
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.balance.validators import imported_window_errors
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 
 def _window(

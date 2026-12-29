@@ -5,23 +5,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.day.episode_extension import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
 )
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.pay.handlers import episode_pay
-from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.handlers import episode_pay
+from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 
 @pytest.mark.parametrize(

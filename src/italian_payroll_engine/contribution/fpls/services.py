@@ -16,13 +16,13 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.contribution.results import ContributionBreakdown
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.results import ContributionBreakdown
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["fpls_days", "with_minor_ceiling"]
 

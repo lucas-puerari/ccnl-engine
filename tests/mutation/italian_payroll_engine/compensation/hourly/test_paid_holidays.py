@@ -7,24 +7,26 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     Employment,
     InvalidInputError,
     PayrollRun,
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employment.fact.hours.inputs import ContributableHours
-from ccnl_engine.employment.fact.inputs import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
-from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
-from ccnl_engine.period.facts.holiday import PaidHolidayDays
-from ccnl_engine.period.facts.inputs import PeriodFacts
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 pytestmark = pytest.mark.legal_scenario
 

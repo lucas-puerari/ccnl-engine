@@ -10,15 +10,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
-from ccnl_engine.pension_fund.compulsory.rules import beside_compulsory
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.pension_fund.compulsory.rules import beside_compulsory
 
 if TYPE_CHECKING:
-    from ccnl_engine.pension_fund.rules import PensionFundTerms
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 @dataclass(frozen=True)

@@ -6,13 +6,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
-from ccnl_engine.leave.qualification.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
+from italian_payroll_engine.leave.models import LeaveEntitlementTier, LeaveRules
+from italian_payroll_engine.leave.qualification.rules import (
     OPERAIO_SERVICE,
     ferie_months,
     operaio_service_notice,

@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.input.services import (
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.input.services import (
     closing_state,
     competence_plan,
     opening_balances,

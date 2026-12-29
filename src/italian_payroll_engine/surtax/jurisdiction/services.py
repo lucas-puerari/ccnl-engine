@@ -12,11 +12,11 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
+from italian_payroll_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["with_domicile_region"]
 

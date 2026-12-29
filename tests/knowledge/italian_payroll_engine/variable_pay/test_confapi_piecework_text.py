@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import OvertimeEvent, PieceworkEvent
-from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.confapi_cases import run
-from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import OvertimeEvent, PieceworkEvent
+from italian_payroll_engine.inputs import Apprentice
+from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 

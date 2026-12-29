@@ -6,26 +6,29 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.irpef.computation.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.irpef.computation.services import (
     compute_tax,
 )
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.tax_credit.models import (
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.tax_credit.models import (
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
 )
-from ccnl_engine.tax_credit.recovery.models import (
+from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )
-from ccnl_engine.tax_credit.rules import (
+from italian_payroll_engine.tax_credit.rules import (
     CreditOutcome,
     trattamento_integrativo_outcome,
     ulteriore_detrazione_outcome,
 )
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026, make_year_rules
+from tests.unit.italian_payroll_engine.builders import (
+    WORK_DEDUCTION_2026,
+    make_year_rules,
+)
 
 _D = Decimal
 _TI = TrattamentoIntegrativoRules(

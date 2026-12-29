@@ -1,11 +1,13 @@
 """Pay the elements of the provincial table of the work province.
 
-The table of the province (:class:`~ccnl_engine.territorial.models.TerritorialTable`)
+The table of the province
+(:class:`~italian_payroll_engine.territorial.models.TerritorialTable`)
 is rewritten into the models the pay paths already read: an hourly or
-monthly allowance becomes an :class:`~ccnl_engine.compensation.models.Allowance`
+monthly allowance becomes an
+:class:`~italian_payroll_engine.compensation.models.Allowance`
 of the level, a daily allowance a
-:class:`~ccnl_engine.compensation.presence.models.DailyPresenceAllowance`,
-a fund rate a :class:`~ccnl_engine.fund.health.models.ContractualFund` the
+:class:`~italian_payroll_engine.compensation.presence.models.DailyPresenceAllowance`,
+a fund rate a :class:`~italian_payroll_engine.fund.health.models.ContractualFund` the
 CCNL owes.  A CCNL with a family and no province, or a province no table
 covers, is priced without them and names the gap; never a guessed province.
 A family of ``listed_provinces`` (``CCNLMeta.territorial_coverage``) owes
@@ -18,9 +20,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.fund.health.models import cassa_edile_share
-from ccnl_engine.territorial.element.rules import (
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.fund.health.models import cassa_edile_share
+from italian_payroll_engine.territorial.element.rules import (
     allowance_of,
     daily_of,
     element_series,
@@ -28,19 +30,24 @@ from ccnl_engine.territorial.element.rules import (
     in_force,
     shared,
 )
-from ccnl_engine.territorial.percentage.rules import with_counted_allowances
+from italian_payroll_engine.territorial.percentage.rules import with_counted_allowances
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.models import Allowance
-    from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.territorial.models import TerritorialElement, TerritorialTable
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.models import Allowance
+    from italian_payroll_engine.compensation.presence.models import (
+        DailyPresenceAllowance,
+    )
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.territorial.models import (
+        TerritorialElement,
+        TerritorialTable,
+    )
 
 __all__ = [
     "TerritorialGap",
@@ -107,7 +114,7 @@ def with_territorial_elements(
     """Return ``ccnl`` with the elements of the table of ``province``.
 
     ``absent_days`` are the days of absence of the month not counted as
-    worked (:func:`~ccnl_engine.territorial.absence.deducted_days`): an
+    worked (:func:`~italian_payroll_engine.territorial.absence.deducted_days`): an
     element with an ``absence_day_divisor`` loses them.  ``shares`` are the
     shares of its allowances the employer states owed, by code
     (``EmployerProfile.territorial_shares``): an allowance at a share of
@@ -128,7 +135,7 @@ def with_territorial_elements(
         the fund rates and the unpriced elements are those of the level
         of the worker ``level_code``.  An element that repeats the code of
         an allowance of a level, a fund or a daily allowance of the CCNL
-        raises :class:`~ccnl_engine.errors.DataIntegrityError`.
+        raises :class:`~italian_payroll_engine.errors.DataIntegrityError`.
     """
     if ccnl.meta.territorial_family is None:
         return TerritorialOutcome(ccnl)

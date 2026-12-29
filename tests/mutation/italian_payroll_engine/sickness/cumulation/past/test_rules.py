@@ -10,15 +10,15 @@ from datetime import date, timedelta
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.past.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.past.rules import (
     DaysPastComporto,
     days_past_comporto,
     still_accrued,
 )
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.types import present
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.types import present
 
 _RULES = present(
     present(load_ccnl("informatica-pmi-unimatica").work_rules).sickness_rules

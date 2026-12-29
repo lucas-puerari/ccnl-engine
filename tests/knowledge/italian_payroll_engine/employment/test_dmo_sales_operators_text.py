@@ -37,30 +37,33 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
     DisciplinaryFineEvent,
     NoticeIndemnityEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     CommissionFacts,
     EmploymentPeriod,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
 )
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.year.competence.services import calculate_competence_year
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
-from tests.unit.ccnl_engine.builders import year_plan
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
 

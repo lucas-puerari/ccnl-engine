@@ -5,14 +5,14 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.sickness.base.normal.rules import counted_share
-from ccnl_engine.sickness.base.rules import daily_base, share_divisor
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.base.normal.rules import counted_share
+from italian_payroll_engine.sickness.base.rules import daily_base, share_divisor
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.models import MaternityRules
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.models import MaternityRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 _ONE = Decimal(1)
 _MONTHS = 12
@@ -33,7 +33,7 @@ def maternity_daily_base(
     par. 2.4).  An impiegata's pay over 30 (or over the days worked or paid
     of a month not worked in full), an operaia's over the days worked or
     paid, the monthly share of the extra months over 30 or 25
-    (:func:`~ccnl_engine.sickness.base.rules.daily_base`).
+    (:func:`~italian_payroll_engine.sickness.base.rules.daily_base`).
 
     Returns:
         ``(rmgg, computable)``: the base, ``None`` when the stated pay does

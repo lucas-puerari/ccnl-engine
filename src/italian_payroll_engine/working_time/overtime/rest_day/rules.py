@@ -11,21 +11,21 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.errors import MissingRequiredFactError, MissingRuleError
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from italian_payroll_engine.errors import MissingRequiredFactError, MissingRuleError
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-    from ccnl_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+    from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
 
     type Pay = tuple[Decimal, Decimal | None, tuple[Decimal, ...]]
 

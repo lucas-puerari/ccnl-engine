@@ -1,8 +1,8 @@
 """A year and a termination of each contribution sector against hand oracles.
 
-The oracles are in :mod:`tests.knowledge.ccnl_engine.period.sector.oracles`,
+The oracles are in :mod:`tests.knowledge.italian_payroll_engine.period.sector.oracles`,
 computed by hand from the cited sources.  The engine runs each scenario
-through :meth:`~ccnl_engine.PayrollEngine.calculate_competence_year`; every
+through :meth:`~italian_payroll_engine.PayrollEngine.calculate_competence_year`; every
 payment (gross, INPS of the worker, TFR accrued, employer cost) and the
 year (taxable, IRPEF, credits, surtax withheld, net cash, TFR, employer
 cost) are compared, and so is what the assurance says about each total:
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     CompetenceYearPlan,
     CompetenceYearResult,
     EmployerProfile,
@@ -31,9 +31,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     Apprentice,
     ContributableHours,
     CurrentYearTaxFacts,
@@ -50,9 +50,9 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.results import BlockerCode
-from ccnl_engine.run.types import PeriodId, RunKind
-from tests.knowledge.ccnl_engine.period.sector.oracles import (
+from italian_payroll_engine.results import BlockerCode
+from italian_payroll_engine.run.types import PeriodId, RunKind
+from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     ALIMENTARI_JUNE,
     ALIMENTARI_YEAR,
     APPRENTICE_JUNE,
@@ -100,7 +100,7 @@ from tests.knowledge.ccnl_engine.period.sector.oracles import (
     TURISMO_YEAR,
     SectorYear,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
 

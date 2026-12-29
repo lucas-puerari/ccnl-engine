@@ -2,7 +2,7 @@
 
 INPS counts and pays the leave by the hour by the day (circ. 152/2015 par.
 2.2): the hours that make a day of leave take one day of the counters and
-its rate (:class:`~ccnl_engine.absence.insured.parental.rules._Counters`).
+its rate (:class:`~italian_payroll_engine.absence.insured.parental.rules._Counters`).
 Under the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 a day of
 leave is two days of half the average daily hours; a CCNL that sets its own
 hours to a day of leave (art. 32 c. 1-bis: ARAN 6 hours) makes each day the
@@ -19,21 +19,21 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.parental.rules import (
+from italian_payroll_engine.absence.insured.parental.rules import (
     _Counters,
     cohort_unknown,
     leave_limit,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+    from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.models import ParentalRates
-    from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
-    from ccnl_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.parental.models import ParentalRates
+    from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+    from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["HourlyDays", "allocate_hours", "hourly_top_up", "hours_indemnity"]
 

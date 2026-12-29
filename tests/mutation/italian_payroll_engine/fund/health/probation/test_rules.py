@@ -9,18 +9,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.fund.health.probation.rules import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.fund.health.probation.rules import (
     arrears_months,
     arrears_notice,
     months_owed,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _period(start: date, until: date | None) -> EmploymentPeriod:

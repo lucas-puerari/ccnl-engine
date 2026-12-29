@@ -24,10 +24,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import InpsBaseYtd, OpeningBalances, WorkerCategory
-from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.anaste_cases import anaste_run
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import InpsBaseYtd, OpeningBalances, WorkerCategory
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.anaste_cases import anaste_run
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 

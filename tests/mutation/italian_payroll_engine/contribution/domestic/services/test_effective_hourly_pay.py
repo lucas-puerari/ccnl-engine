@@ -27,7 +27,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -37,15 +37,15 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.contribution.domestic.services import (
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.contribution.domestic.services import (
     _domestic_hourly_rate,
     _pick_domestic_per_hour,
 )
-from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
-from ccnl_engine.sector.loaders import load_year_rules
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from italian_payroll_engine.inputs import ContributableHours, Permanent, WeeklyHours
+from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
 

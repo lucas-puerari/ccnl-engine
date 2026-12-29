@@ -3,11 +3,13 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.individual.rules import with_individual_elements
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.inputs import IndividualElement
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.rules import (
+    with_individual_elements,
+)
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.inputs import IndividualElement
 
 
 def test_twelve_month_allowance_has_no_extra_month_replacement() -> None:

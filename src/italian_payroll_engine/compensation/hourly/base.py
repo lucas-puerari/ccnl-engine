@@ -5,19 +5,19 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import FixedTerm
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.employment.inputs import FixedTerm
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
     from datetime import date
 
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
-    from ccnl_engine.compensation.models import Allowance
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+    from italian_payroll_engine.compensation.models import Allowance
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:

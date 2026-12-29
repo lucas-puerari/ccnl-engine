@@ -28,9 +28,9 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeError
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("acconciatura-estetica-confartigianato")
 

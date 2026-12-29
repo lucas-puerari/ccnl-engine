@@ -101,11 +101,11 @@
         "section": "Art. 32"
       },
       "discriminant": "suppressed_holidays_four_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
       ],
       "remediation": "Bundle 34 equals 30+4; test asserts 34."
     },
@@ -118,11 +118,11 @@
         "section": "Art. 32"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
       ],
       "remediation": "Bundle 34 includes 30+4; test checks combined days, not stand-alone 30-day breakdown."
     },
@@ -135,13 +135,13 @@
         "section": "Art. 23(14)"
       },
       "discriminant": "first_stage_85_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
       ],
       "remediation": "85% for initial 9, 12, 18 months respectively."
     },
@@ -169,13 +169,13 @@
         "section": "Art. 23(14)"
       },
       "discriminant": "second_stage_90_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
       ],
       "remediation": "90% after initial period, matches text."
     },
@@ -203,12 +203,12 @@
         "section": "Art. 58"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.week_divisors",
-      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/italian_payroll_engine: workplace_injury, overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -221,7 +221,7 @@
         "section": "Art. 55"
       },
       "discriminant": "eadr_conglobated",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -236,11 +236,11 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
+        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
       ],
       "remediation": "Text 104 column D EUR 1467.45 matches bundle; test exercises both 2020 and 2026."
     },
@@ -253,7 +253,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_a1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -268,7 +268,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_a2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A2].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A2].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -283,7 +283,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_a3",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A3].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A3].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -298,7 +298,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_a4",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A4].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A4].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -313,7 +313,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -328,7 +328,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_b1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -343,7 +343,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_b2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B2].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B2].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -358,7 +358,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_b3",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B3].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B3].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -373,7 +373,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_b4",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B4].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B4].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -388,11 +388,11 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_c",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
+        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
       ],
       "remediation": "Text EUR 1803.61 matches bundle and test."
     },
@@ -405,7 +405,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_c1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -420,7 +420,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_c2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C2].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C2].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -435,7 +435,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_c3",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C3].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C3].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -450,7 +450,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_c4",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C4].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C4].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -465,11 +465,11 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_d",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
+        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
       ],
       "remediation": "Text EUR 1953.87 matches bundle and test."
     },
@@ -482,7 +482,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_d1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -497,7 +497,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_d2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D2].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D2].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -512,7 +512,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_d3",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D3].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D3].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -527,7 +527,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_d4",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D4].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D4].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -542,11 +542,11 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_ds",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
+        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
       ],
       "remediation": "Text EUR 2101.08 matches bundle and test."
     },
@@ -559,7 +559,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_ds1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -574,7 +574,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_ds2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS2].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS2].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -589,7 +589,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_ds3",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS3].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS3].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -604,7 +604,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_ds4",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS4].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS4].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -619,7 +619,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -634,7 +634,7 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_e1",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E1].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E1].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -649,11 +649,11 @@
         "section": "Tabella 1"
       },
       "discriminant": "level_e2",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E2].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E2].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
+        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
       ],
       "remediation": "Text EUR 3554.39 matches bundle and test."
     },
@@ -711,7 +711,7 @@
         "section": "Art. 51"
       },
       "discriminant": "table_one_all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -925,7 +925,7 @@
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[sanita-privata-aiop-aris]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[sanita-privata-aiop-aris]"
       ],
       "remediation": "Recheck art. 15 (the pay of the higher position for the whole assignment); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -1013,11 +1013,11 @@
         "section": "Art. 61"
       },
       "discriminant": "ordinary_2_74_hour",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[NIGHT_FIXED]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[NIGHT_FIXED]",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
       ],
       "remediation": "2.74 EUR/hour 22:00-06:00 matches article 61 and test."
     },
@@ -1030,11 +1030,11 @@
         "section": "Art. 60"
       },
       "discriminant": "short_shift_10_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.short_turn_premium",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.short_turn_premium",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
       ],
       "remediation": "6 hours = 21.69/12*6*1.10 = 11.93."
     },
@@ -1047,11 +1047,11 @@
         "section": "Art. 60"
       },
       "discriminant": "twelve_hours_21_69",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.turn_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.turn_rate",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
       ],
       "remediation": "21.69 per 12-hour standby matches test."
     },
@@ -1064,11 +1064,11 @@
         "section": "Art. 59"
       },
       "discriminant": "holiday_night_50_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
+        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
       ],
       "remediation": "50% equals text."
     },
@@ -1081,12 +1081,12 @@
         "section": "Art. 59"
       },
       "discriminant": "night_or_holiday_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
-        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
+        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
+        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
       ],
       "remediation": "30% both variants equal text."
     },
@@ -1099,11 +1099,11 @@
         "section": "Art. 59"
       },
       "discriminant": "ordinary_20_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
+        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
       ],
       "remediation": "20% equals art. 59."
     },
@@ -1701,11 +1701,11 @@
         "section": "Art. 61"
       },
       "discriminant": "radiation_1239_50_year",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances[IND_RISCHIO_RADIAZIONI]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances[IND_RISCHIO_RADIAZIONI]",
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
       ],
       "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
     },
@@ -1943,12 +1943,12 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "three_shift_4_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_THREE_AUX_DAILY,ROTATION_THREE_HEALTH_TECH_DAILY]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_THREE_AUX_DAILY,ROTATION_THREE_HEALTH_TECH_DAILY]",
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
-        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
       ],
       "remediation": "4.50 x 20 days=90 for both eligible role groups."
     },
@@ -1961,11 +1961,11 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "two_shift_2_06",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_TWO_DAILY]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_TWO_DAILY]",
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
       ],
       "remediation": "2.06 x 20 days=41.20."
     },
@@ -1978,7 +1978,7 @@
         "section": "Art. 43"
       },
       "discriminant": "comporto_540_600",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1993,11 +1993,11 @@
         "section": "Art. 43"
       },
       "discriminant": "first_365_days_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_sickness_is_paid_in_full_for_a_year_in_four"
+        "tests/knowledge/italian_payroll_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_sickness_is_paid_in_full_for_a_year_in_four"
       ],
       "remediation": "100% net for 365 days in four years matches article 43 and test."
     },
@@ -2100,11 +2100,11 @@
         "section": "Art. 61(b)"
       },
       "discriminant": "holiday_half_shift_8_91",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_HALF_SHIFT_OR_LESS]",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
       ],
       "remediation": "8.91 EUR for half shift or less and at least 2 hours."
     },
@@ -2117,11 +2117,11 @@
         "section": "Art. 61(b)"
       },
       "discriminant": "holiday_over_half_shift_17_82",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT]",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
       ],
       "remediation": "17.82 EUR for >half shift as in art. 61(b); test for holiday with compensatory rest."
     },
@@ -2134,7 +2134,7 @@
         "section": "Art. 31"
       },
       "discriminant": "holiday_rest_or_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT,HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT,HOLIDAY_HALF_SHIFT_OR_LESS]",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -2149,12 +2149,12 @@
         "section": "Art. 30"
       },
       "discriminant": "sunday_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[SUNDAY_OVER_HALF_SHIFT,SUNDAY_HALF_SHIFT_OR_LESS]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[SUNDAY_OVER_HALF_SHIFT,SUNDAY_HALF_SHIFT_OR_LESS]",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
-        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
+        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
       ],
       "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
     },
@@ -2257,13 +2257,13 @@
         "section": "Art. 72"
       },
       "discriminant": "permanent_thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-A-60-dismissal-None-expected3]",
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-DS4-61-resignation-None-expected4]",
-        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-E2-121-dismissal-None-expected5]"
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-A-60-dismissal-None-expected3]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-DS4-61-resignation-None-expected4]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-E2-121-dismissal-None-expected5]"
       ],
       "remediation": "30 calendar days match article 72, tested at three levels."
     },
@@ -2291,7 +2291,7 @@
         "section": "Art. 73"
       },
       "discriminant": "included_pay_components",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.in_tfr_base;levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.in_tfr_base;levels[*].fixed_allowances",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -2351,7 +2351,7 @@
         "section": "Art. 66"
       },
       "discriminant": "accrual_twelfths",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2366,7 +2366,7 @@
         "section": "Art. 66"
       },
       "discriminant": "annual_components",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2426,7 +2426,7 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_meals_lodging",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas",
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -2445,7 +2445,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 80 (p. 102: 1% of paga base and contingenza, 12 payments; the delegation takes effect the month after it is signed, which the caller states as union_dues_from)"
     },
@@ -2803,7 +2803,7 @@
         "section": "Art. 18"
       },
       "discriminant": "level_groups",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods",
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
@@ -2818,11 +2818,11 @@
         "section": "Art. 43"
       },
       "discriminant": "first_365_days_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_aiop_aris"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris"
       ],
       "remediation": "Recheck art. 43 at the next renewal"
     },
@@ -2835,11 +2835,11 @@
         "section": "Art. 43"
       },
       "discriminant": "inail_advance_60_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_aiop_aris_past_90_days"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris_past_90_days"
       ],
       "remediation": "Recheck art. 43 at the next renewal"
     }

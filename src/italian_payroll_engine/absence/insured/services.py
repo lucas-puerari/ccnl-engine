@@ -6,57 +6,68 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.clause.rules import (
+from italian_payroll_engine.absence.insured.clause.rules import (
     injury_by_category,
     injury_sundays,
     of_section,
 )
-from ccnl_engine.absence.insured.insurer.services import injury_rates
-from ccnl_engine.absence.insured.models import InjuryRates
-from ccnl_engine.absence.insured.public.rules import public_payer
-from ccnl_engine.absence.insured.qualified.services import qualified_pay
-from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
-from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.absence.insured.term.rules import hourly_percentages
-from ccnl_engine.absence.insured.weather.services import weather_terms
-from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
-from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
-from ccnl_engine.employment.inputs import Apprentice, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
-from ccnl_engine.sickness.services import sickness_terms
-from ccnl_engine.variable_pay.reflection.services import (
+from italian_payroll_engine.absence.insured.insurer.services import injury_rates
+from italian_payroll_engine.absence.insured.models import InjuryRates
+from italian_payroll_engine.absence.insured.public.rules import public_payer
+from italian_payroll_engine.absence.insured.qualified.services import qualified_pay
+from italian_payroll_engine.absence.insured.reference.services import (
+    february_pay,
+    minimum_moved,
+)
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.insured.term.rules import hourly_percentages
+from italian_payroll_engine.absence.insured.weather.services import weather_terms
+from italian_payroll_engine.compensation.hourly.absence.rules import (
+    absence_terms,
+    contract_week,
+)
+from italian_payroll_engine.employment.full_time.rules import (
+    is_vertical,
+    part_time_ratio,
+)
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
+from italian_payroll_engine.sickness.services import sickness_terms
+from italian_payroll_engine.variable_pay.reflection.services import (
     run_pay_share,
     run_shift_average,
     suspension_share,
 )
-from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
+from italian_payroll_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import date
 
-    from ccnl_engine.absence.insured.models import (
+    from italian_payroll_engine.absence.insured.models import (
         InsuredAbsenceRates,
         InsuredAbsenceRules,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
-    from ccnl_engine.absence.insured.public.rules import PublicPayer
-    from ccnl_engine.absence.insured.weather.services import WeatherTerms
-    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.agreement.types import TaxSector
-    from ccnl_engine.agreement.validity.rules import TimeSeries
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.employer.inputs import EmployerProfile
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.seniority.inputs import SeniorityFact
-    from ccnl_engine.sickness.term.rules import SicknessTerms
+    from italian_payroll_engine.absence.insured.parental.hourly.models import (
+        ParentalHourlyClause,
+    )
+    from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+    from italian_payroll_engine.absence.insured.weather.services import WeatherTerms
+    from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.types import TaxSector
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hourly.absence.rules import AbsenceTerms
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.employer.inputs import EmployerProfile
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["InsuredTerms", "insured_terms"]
 

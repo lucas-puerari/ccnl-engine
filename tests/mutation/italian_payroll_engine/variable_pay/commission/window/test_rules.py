@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
-from ccnl_engine.variable_pay.commission.window.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     check_commission,
     commission_worker,
@@ -22,14 +22,14 @@ from ccnl_engine.variable_pay.commission.window.rules import (
     suspension_average,
     window_amount,
 )
-from ccnl_engine.variable_pay.inputs import BonusEvent
-from tests.knowledge.ccnl_engine.variable_pay import (
+from italian_payroll_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_commission_averages_text as text,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _COOPERATIVE = load_ccnl("alimentaristi-cooperative-e016")

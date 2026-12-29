@@ -11,8 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ccnl_engine.employment.spell.models import EmploymentSpell
-from ccnl_engine.validators import require_decimal, require_instance
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
+from italian_payroll_engine.validators import require_decimal, require_instance
 
 __all__ = ["PriorEmployerIncome"]
 

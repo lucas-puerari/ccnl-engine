@@ -5,13 +5,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine import PayrollEngine, TaxYearPlan
-from ccnl_engine.agreement.facade import CCNL
-from ccnl_engine.compensation.models import Level
-from ccnl_engine.employment.change.inputs import EmploymentChange
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.seniority.inputs import SeniorityPromotion
-from tests.knowledge.ccnl_engine.period.builders import competence_year
+from italian_payroll_engine import PayrollEngine, TaxYearPlan
+from italian_payroll_engine.agreement.facade import CCNL
+from italian_payroll_engine.compensation.models import Level
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.seniority.inputs import SeniorityPromotion
+from tests.knowledge.italian_payroll_engine.period.builders import competence_year
 
 
 class _LevelGap(BundledKnowledgeRepository):

@@ -23,9 +23,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.events import (
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.events import (
     BonusEvent,
     LeaveBucket,
     LeaveTakenEvent,
@@ -33,19 +33,23 @@ from ccnl_engine.events import (
     OvertimeKind,
     TerminationTFREvent,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     HomeWorkFacts,
     TerminationCause,
     TfrFundBalance,
 )
-from ccnl_engine.run.models import PayrollRun
-from tests.knowledge.ccnl_engine.comunicazione_cases import NO_FUND, artisan, issues
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from italian_payroll_engine.run.models import PayrollRun
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import (
+    NO_FUND,
+    artisan,
+    issues,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("comunicazione-artigianato-confartigianato")
 

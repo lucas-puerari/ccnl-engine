@@ -8,18 +8,18 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.seniority.models import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.seniority.models import (
     SeniorityIncrements,
 )
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
     _seniority_amount,
     seniority_first_cadence,
     seniority_maximum,
 )
-from tests.unit.ccnl_engine.builders import TEST_PROV, _series
+from tests.unit.italian_payroll_engine.builders import TEST_PROV, _series
 
 _AS_OF = date(2026, 6, 1)
 

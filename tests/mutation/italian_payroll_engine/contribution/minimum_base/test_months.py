@@ -15,26 +15,26 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
     PayrollEngine,
     PeriodInput,
 )
-from ccnl_engine.contribution.minimum_base.notice.services import (
+from italian_payroll_engine.contribution.minimum_base.notice.services import (
     DAYS_CODE,
     EXTRA_MONTH_CODE,
     ISSUE_CODE,
 )
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.events import (
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.events import (
     AbsenceEvent,
     NoticeIndemnityEvent,
     SickLeaveEvent,
     SicknessEpisode,
 )
-from ccnl_engine.inputs import (
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -44,19 +44,19 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
-from ccnl_engine.run.models import PayrollRun, RunKind
-from tests.integration.ccnl_engine.period.degraded import (
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from tests.integration.italian_payroll_engine.period.degraded import (
     DEGRADED,
     DegradedRepository,
     without_daily_quota,
 )
-from tests.integration.ccnl_engine.sickness.builders import sickness_episode
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.event.types import WorkEvent
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D = Decimal
 _HIRED_16 = EmploymentPeriod(date(2026, 3, 16), None)

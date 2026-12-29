@@ -11,7 +11,7 @@
         "section": "Art. 185 (rinnovo 2019)"
       },
       "discriminant": "year_2019_table",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Art. 185 (protocollo 2022)"
       },
       "discriminant": "april_2023_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Art. 43(2)"
       },
       "discriminant": "classification_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 185"
       },
       "discriminant": "levels_2024_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Art. 16"
       },
       "discriminant": "apprentices",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].apprentices_permanent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].apprentices_permanent",
       "calculation": "health_fund",
       "state": "unverified",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Art. 16(2)"
       },
       "discriminant": "eligible",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Art. 16(2)"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
       "state": "unverified",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Art. 16(2)"
       },
       "discriminant": "mandatory_enrollment",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
       "state": "unverified",
       "scenarios": [],
@@ -176,11 +176,11 @@
         "section": "Art. 16(2)"
       },
       "discriminant": "mandatory_non_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_ancc.py::test_the_quadro_takes_the_quadri_cover_not_coopersalute"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_ancc.py::test_the_quadro_takes_the_quadri_cover_not_coopersalute"
       ],
       "remediation": "Collected ANCC test confirms quadro excluded from Coopersalute; add further tests for all eligible worker categories."
     },
@@ -193,11 +193,11 @@
         "section": "Art. 16(4)"
       },
       "discriminant": "monthly_14",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].employer.monthly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].employer.monthly",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
       ],
       "remediation": "2026 level IV employer €14 and €1.40 solidarity asserted by collected ANCC test; add separate part-time/apprentice coverage tests."
     },
@@ -390,7 +390,7 @@
         "section": "Art. 147"
       },
       "discriminant": "small_coops_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "unverified",
       "scenarios": [],
@@ -420,11 +420,11 @@
         "section": "Art. 115"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_leave_inside_the_year_keeps_the_permits_of_the_cooperatives"
+        "tests/knowledge/italian_payroll_engine/leave/test_twelfths_unpaid_permits_text.py::test_a_leave_inside_the_year_keeps_the_permits_of_the_cooperatives"
       ],
       "remediation": "The clause is for a year with a start or an end: a leave inside it keeps the hours, our reading. Recheck the linked tests against the clause (PDF p. 153) when the text changes."
     },
@@ -617,7 +617,7 @@
         "section": "Art. 106(3)"
       },
       "discriminant": "prorated_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],
@@ -692,7 +692,7 @@
         "section": "Art. 78"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds[PREVICOOPER].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds[PREVICOOPER].rate",
       "calculation": "supplementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -722,11 +722,11 @@
         "section": "Art. 190"
       },
       "discriminant": "unpaid_periods",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[distribuzione-cooperativa-ancc]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_twelfths_unpaid_periods_text.py::test_a_month_without_pay_is_a_twelfth_less[distribuzione-cooperativa-ancc]"
       ],
       "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 202) when the text changes."
     },
@@ -859,7 +859,7 @@
         "section": "Art. 76"
       },
       "discriminant": "apprentice_level_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -874,7 +874,7 @@
         "section": "Art. 76"
       },
       "discriminant": "apprentice_levels_1_to_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -964,7 +964,7 @@
         "section": "Art. 44, IV parametro 155"
       },
       "discriminant": "fourth_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[4S].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[4S].base_salary",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
@@ -1069,7 +1069,7 @@
         "section": "Art. 44, III parametro 180"
       },
       "discriminant": "third_super",
-      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[3S].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[3S].base_salary",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],

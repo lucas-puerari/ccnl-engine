@@ -20,7 +20,7 @@ Two gates judge the payable rules of the bundled knowledge data (see
   rules.
 
 Reference cases: every case in
-``tests/knowledge/ccnl_engine/period/reference_case/`` declares a
+``tests/knowledge/italian_payroll_engine/period/reference_case/`` declares a
 top-level ``verification`` field, ``verified`` or ``source_linked``, a
 non-empty ``source`` object and the ``axes`` it validates; a ``verified``
 case also names the independent output it was checked against (see

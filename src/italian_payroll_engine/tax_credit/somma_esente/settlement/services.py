@@ -6,7 +6,8 @@ recovers.  At the conguaglio the balance
 between the annual due and the net paid is settled: an amount not due is
 recovered in full up to 60 EUR and otherwise in ten equal installments
 (L. 207/2024 art. 1 c. 7), both measured after the ulteriore detrazione the run
-gives (:mod:`~ccnl_engine.tax_credit.recovery.rules`), in full on the last run of
+gives (:mod:`~italian_payroll_engine.tax_credit.recovery.rules`), in full on the last
+run of
 the employment (AdE circ. 4/E/2025 par. 1.2).
 """
 
@@ -16,17 +17,20 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import SOMMA_ESENTE_RECOVERY
-from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.recovery.rules import SINGLE_RECOVERY_LIMIT, open_plan
+from italian_payroll_engine.balance.obligation.models import SOMMA_ESENTE_RECOVERY
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.tax_credit.recovery.rules import (
+    SINGLE_RECOVERY_LIMIT,
+    open_plan,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.tax_credit.account.models import SommaEsenteAccount
-    from ccnl_engine.tax_credit.recovery.models import (
+    from italian_payroll_engine.tax_credit.account.models import SommaEsenteAccount
+    from italian_payroll_engine.tax_credit.recovery.models import (
         InstallmentRun,
         RecoveryPlan,
     )
-    from ccnl_engine.withholding.schedule.models import WithholdingPosition
+    from italian_payroll_engine.withholding.schedule.models import WithholdingPosition
 
 __all__ = ["Settlement", "settle"]
 
@@ -66,7 +70,8 @@ def _recover(excess: Decimal, run: InstallmentRun, deduction: Decimal) -> Settle
 
     Returns:
         The full excess when the rule of
-        :func:`~ccnl_engine.tax_credit.recovery.rules.open_plan` opens no plan or on
+        :func:`~italian_payroll_engine.tax_credit.recovery.rules.open_plan` opens no
+        plan or on
         the final run of the employment; otherwise what the ``deduction`` of the
         run compensates and the first of ten equal installments of the rest,
         with the plan of the others.

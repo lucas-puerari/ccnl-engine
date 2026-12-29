@@ -29,14 +29,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.fund.health.default import ON_STATEMENT
-from ccnl_engine.inputs import (
+from italian_payroll_engine.fund.health.default import ON_STATEMENT
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     PensionFundEnrolment,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.federturismo_cases import items, run
+from tests.knowledge.italian_payroll_engine.federturismo_cases import items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

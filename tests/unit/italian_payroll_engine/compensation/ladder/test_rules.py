@@ -7,9 +7,13 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.compensation.ladder.rules import level_below, levels_for, pay_ladders
-from ccnl_engine.compensation.models import Level
-from tests.unit.ccnl_engine.builders import _level, _series_with_prov
+from italian_payroll_engine.compensation.ladder.rules import (
+    level_below,
+    levels_for,
+    pay_ladders,
+)
+from italian_payroll_engine.compensation.models import Level
+from tests.unit.italian_payroll_engine.builders import _level, _series_with_prov
 
 
 def _make(code: str, order: int, salary: str, **extra: Any) -> Level:  # noqa: ANN401

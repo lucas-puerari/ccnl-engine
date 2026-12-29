@@ -13,33 +13,49 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
-from ccnl_engine.compensation.elastic_allowance.rules import with_elastic_allowance
-from ccnl_engine.compensation.individual.rules import with_individual_elements
-from ccnl_engine.compensation.option_element.rules import with_option_elements
-from ccnl_engine.compensation.part_time.rules import with_part_time_pay
-from ccnl_engine.compensation.provincial_element.services import (
+from italian_payroll_engine.compensation.accrual_rule.rules import (
+    with_fixed_term_accrual,
+)
+from italian_payroll_engine.compensation.elastic_allowance.rules import (
+    with_elastic_allowance,
+)
+from italian_payroll_engine.compensation.individual.rules import (
+    with_individual_elements,
+)
+from italian_payroll_engine.compensation.option_element.rules import (
+    with_option_elements,
+)
+from italian_payroll_engine.compensation.part_time.rules import with_part_time_pay
+from italian_payroll_engine.compensation.provincial_element.services import (
     without_replaced_elements,
 )
-from ccnl_engine.compensation.rest_extension.rules import with_rest_extension
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
-from ccnl_engine.compensation.task.rules import with_assigned_tasks
-from ccnl_engine.fund.health.alternative.pay.rules import with_fund_elements
-from ccnl_engine.period.context.agreement.commission import with_commission_pay
-from ccnl_engine.territorial.absence import daily_hours, deducted_days
-from ccnl_engine.territorial.rules import with_territorial_elements
-from ccnl_engine.variable_pay.piecework.average.rules import check_piecework_average
-from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
+from italian_payroll_engine.compensation.rest_extension.rules import with_rest_extension
+from italian_payroll_engine.compensation.second_level.rules import (
+    with_second_level_elements,
+)
+from italian_payroll_engine.compensation.task.rules import with_assigned_tasks
+from italian_payroll_engine.fund.health.alternative.pay.rules import with_fund_elements
+from italian_payroll_engine.period.context.agreement.commission import (
+    with_commission_pay,
+)
+from italian_payroll_engine.territorial.absence import daily_hours, deducted_days
+from italian_payroll_engine.territorial.rules import with_territorial_elements
+from italian_payroll_engine.variable_pay.piecework.average.rules import (
+    check_piecework_average,
+)
+from italian_payroll_engine.working_time.supplement.employer.rules import (
+    with_second_level_rates,
+)
 
 if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.territorial.models import TerritorialTable
-    from ccnl_engine.territorial.rules import TerritorialGap
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.territorial.models import TerritorialTable
+    from italian_payroll_engine.territorial.rules import TerritorialGap
 
 __all__ = ["PayElements", "with_pay_elements"]
 

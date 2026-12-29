@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -24,9 +24,9 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
@@ -35,15 +35,22 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from ccnl_engine.sickness.fund.rules import MEMBER_FACT, fund_issues, fund_rules
-from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.sickness.pay.handlers import EpisodePay
-from tests.knowledge.ccnl_engine.employment.agri_builders import agri_run, posted
+from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.fund.rules import (
+    MEMBER_FACT,
+    fund_issues,
+    fund_rules,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
+    agri_run,
+    posted,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _CCNL = "cooperative-consorzi-agricoli"
 _AGRI = "operai-agricoli-florovivaisti"

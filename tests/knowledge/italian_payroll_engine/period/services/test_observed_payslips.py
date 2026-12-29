@@ -1,6 +1,6 @@
 """Observed payslips: well formed and internally consistent.
 
-``tests/knowledge/ccnl_engine/period/observed_payslip/`` holds transcriptions
+``tests/knowledge/italian_payroll_engine/period/observed_payslip/`` holds transcriptions
 of payslips that workers published online, two worked examples the Cassa
 Edile di Vicenza published (p65, p66) and two example payslips of a payroll
 package (p67, p68), each with its ``source``; p69 to p74 are payslip images

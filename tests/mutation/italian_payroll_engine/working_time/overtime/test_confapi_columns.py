@@ -21,8 +21,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from tests.mutation.ccnl_engine.working_time.overtime.test_policies import (
+from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from tests.mutation.italian_payroll_engine.working_time.overtime.test_policies import (
     _overtime_paid,
     _run,
 )

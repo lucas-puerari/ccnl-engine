@@ -7,40 +7,40 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.family.inputs import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.family.inputs import (
     Dependent,
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.provenance.source.models import (
+from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
     SourceKind,
     SourceLocation,
 )
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from ccnl_engine.surtax.models import SurtaxRules
-from ccnl_engine.surtax.stage.rules import (
+from italian_payroll_engine.surtax.models import SurtaxRules
+from italian_payroll_engine.surtax.stage.rules import (
     SurtaxOutcome,
     compute_surtax,
 )
-from ccnl_engine.surtax.table.models import (
+from italian_payroll_engine.surtax.table.models import (
     ComunaleEntry,
     RegionalDeduction,
     RegionaleEntry,
     WholeIncomeRate,
 )
-from ccnl_engine.surtax.table.rules import (
+from italian_payroll_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
     PRIOR_YEAR_RATES_ISSUE,
     SPECIFIC_EXEMPTIONS_ISSUE,
     regional_surtax_amount,
 )
-from ccnl_engine.types import Bracket
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.types import Bracket
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
 

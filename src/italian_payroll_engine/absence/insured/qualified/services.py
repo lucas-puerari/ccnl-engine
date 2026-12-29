@@ -6,14 +6,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.fund.solidarity.coverage import covered_fund
-from ccnl_engine.fund.solidarity.services import owed_rates
+from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.fund.solidarity.coverage import covered_fund
+from italian_payroll_engine.fund.solidarity.services import owed_rates
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.rules import MonthPay
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["qualified_pay"]
 

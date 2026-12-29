@@ -6,10 +6,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.second_level.inputs import SecondLevelAgreement
+from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["february_pay", "minimum_moved"]
 

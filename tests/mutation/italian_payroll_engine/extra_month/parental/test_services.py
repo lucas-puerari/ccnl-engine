@@ -15,18 +15,24 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-from ccnl_engine.extra_month.parental.services import kind_non_accruing, with_recorded
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
+from italian_payroll_engine.extra_month.parental.services import (
+    kind_non_accruing,
+    with_recorded,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED, note="test clause")
 _CLAUSE = ParentalLeaveAccrual(

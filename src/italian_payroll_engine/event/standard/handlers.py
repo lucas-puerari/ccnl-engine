@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     BonusEvent,
     HolidayWorkEvent,
@@ -14,8 +14,8 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
     SickLeaveEvent,
 )
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import (
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     BonusEarning,
     CompetencePeriod,
@@ -24,12 +24,12 @@ from ccnl_engine.pay_item.facade import (
     PayItem,
     SicknessItem,
 )
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.pay_item.policies import PolicyResolution
+    from italian_payroll_engine.pay_item.policies import PolicyResolution
 
 _WorkTimeEvent = (
     OvertimeEvent | NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent | AbsenceEvent
@@ -49,7 +49,7 @@ def _standard_event_gross(event: _CashEvent) -> Decimal:
 
     A work-time event must carry the values it is paid with, resolved
     against the CCNL by
-    :func:`~ccnl_engine.working_time.services.resolve_work_event`.
+    :func:`~italian_payroll_engine.working_time.services.resolve_work_event`.
 
     Returns:
         Rounded gross amount in EUR (negative for absence deductions).
@@ -170,7 +170,7 @@ def _make_standard_event_intent(
     """Build the posting intent for a standard cash or absence event.
 
     Returns:
-        A :class:`~ccnl_engine.ledger.models.PostingIntent` targeting
+        A :class:`~italian_payroll_engine.ledger.models.PostingIntent` targeting
         ``EMPLOYEE_DEDUCTIONS`` for absences and ``CASH_EARNINGS`` otherwise.
     """
     if isinstance(event, AbsenceEvent):

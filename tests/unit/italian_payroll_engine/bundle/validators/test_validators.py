@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.bundle.validators import (
+from italian_payroll_engine.bundle.validators import (
     as_ruleset,
     try_ruleset,
     verify_ruleset_hash,
 )
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.provenance.ruleset.models import source_hash
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
 
 class TestVerifyRulesetHash:

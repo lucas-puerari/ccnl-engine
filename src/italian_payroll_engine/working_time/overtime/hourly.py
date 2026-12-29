@@ -5,11 +5,17 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.event.standard.handlers import _standard_event_gross
-from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
-from ccnl_engine.working_time.hourly.components import holds_hour_only, on_shift
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from italian_payroll_engine.event.standard.handlers import _standard_event_gross
+from italian_payroll_engine.variable_pay.piecework.rules import piecework_in_premiums
+from italian_payroll_engine.working_time.hourly.components import (
+    holds_hour_only,
+    on_shift,
+)
+from italian_payroll_engine.working_time.hourly.policies import BASE_PATH
 
 #: Reason of the decision of an overtime hourly rate derived from the CCNL.
 HOURLY_RATE_DERIVED = "ccnl_hourly_rate_derived"
@@ -18,11 +24,11 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from ccnl_engine.event.facade import OvertimeEvent
-    from ccnl_engine.working_time.hourly.base import HourlyBase
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.hourly.base import HourlyBase
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
 
 
 def _restated(

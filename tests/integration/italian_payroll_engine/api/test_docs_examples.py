@@ -20,18 +20,18 @@ from pathlib import Path
 
 import pytest
 
-from ccnl_engine.results import BlockerCode, compare_totals
+from italian_payroll_engine.results import BlockerCode, compare_totals
 from scripts.quality.smoke.readme import ReadmeExampleError, check, examples, run
 
 _ROOT = Path(__file__).parents[4]
 _EXAMPLES_DIR = _ROOT / "docs" / "examples"
 _README = _ROOT / "README.md"
-_SOURCE_DIR = _ROOT / "src" / "ccnl_engine"
+_SOURCE_DIR = _ROOT / "src" / "italian_payroll_engine"
 #: A literal block a docstring opens with ``Example::`` or ``Usage::``.
 _DOCSTRING_BLOCK = re.compile(
     r"^[ \t]*(?:Example|Usage)::\n\n((?:[ \t]+.*\n|\n)+)", re.MULTILINE
 )
-_CCNL_DATA_DIR = _ROOT / "src" / "ccnl_engine" / "knowledge" / "agreement"
+_CCNL_DATA_DIR = _ROOT / "src" / "italian_payroll_engine" / "knowledge" / "agreement"
 _GUIDE_EXAMPLES = sorted(_EXAMPLES_DIR.glob("*/example.py"))
 _CONTRACT_EXAMPLES = sorted((_EXAMPLES_DIR / "agreement").glob("*/example.py"))
 _AMOUNT = r"-?\d+(\.\d+)? EUR"

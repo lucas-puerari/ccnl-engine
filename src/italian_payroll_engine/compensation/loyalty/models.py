@@ -6,8 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class LoyaltyPremium(BaseModel):
@@ -29,7 +29,7 @@ class LoyaltyPremium(BaseModel):
     a ``career`` milestone reads its career months when stated (BCC art. 102,
     service in the movement). ``base_allowances`` lists the only allowance
     codes an award on enumerated items takes besides the minimo and the
-    seniority (:mod:`~ccnl_engine.compensation.loyalty.base`).
+    seniority (:mod:`~italian_payroll_engine.compensation.loyalty.base`).
     A clause may value the hours by its own divisor (``hourly_divisor``) and
     settle, when the employment ends before the threshold by death or
     permanent incapacity, ``early_hours`` of normal pay of the category for

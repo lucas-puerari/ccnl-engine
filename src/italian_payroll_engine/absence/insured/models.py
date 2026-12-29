@@ -15,42 +15,42 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.absence.insured.extraordinary.models import (
+from italian_payroll_engine.absence.insured.extraordinary.models import (
     ExtraordinaryLeaveRates,
     YearCeiling,
 )
-from ccnl_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
     InjuryRules,
 )
-from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
-from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-from ccnl_engine.absence.insured.parental.models import ParentalRates
-from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
-from ccnl_engine.absence.insured.paternity.models import PaternityRules
-from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
-from ccnl_engine.absence.insured.permit.models import (
+from italian_payroll_engine.absence.insured.maternity_holiday import MaternityHoliday
+from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.absence.insured.parental.models import ParentalRates
+from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.paternity.models import PaternityRules
+from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
+from italian_payroll_engine.absence.insured.permit.models import (
     MarriageLeaveRates,
     MarriageLeaveRules,
     MedicalPermitRates,
     MedicalPermitRules,
 )
-from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
-from ccnl_engine.absence.insured.recall.models import (
+from italian_payroll_engine.absence.insured.public.models import EmployerPaidLeave
+from italian_payroll_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
 )
-from ccnl_engine.absence.insured.violence.models import (
+from italian_payroll_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
 )
-from ccnl_engine.absence.insured.weather.farm.models import FarmStopRules
-from ccnl_engine.absence.insured.weather.models import (
+from italian_payroll_engine.absence.insured.weather.farm.models import FarmStopRules
+from italian_payroll_engine.absence.insured.weather.models import (
     WageGuaranteeRates,
     WeatherStopRules,
 )
-from ccnl_engine.provenance.ruleset.models import RulesetIdentity
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "ExtraordinaryLeaveRates",
@@ -238,7 +238,7 @@ class InsuredAbsenceRules(BaseModel):
     (D.L. 663/1979 art. 1 c. 6 for domestic work): the payslip carries the
     deduction of the days alone.  ``None`` when the employer advances them.
     ``seasonal_advanced`` whether the employer advances them to a seasonal
-    worker too (:mod:`ccnl_engine.sickness.seasonal.rules`); ``None``: the
+    worker too (:mod:`italian_payroll_engine.sickness.seasonal.rules`); ``None``: the
     clause has not been read.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall

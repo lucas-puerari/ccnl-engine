@@ -31,10 +31,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.types import NoticeStart
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.termination.notice.types import NoticeStart
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     terminate,

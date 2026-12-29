@@ -7,33 +7,33 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.assurance.rules import NO_TRACKED_READINESS
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.catalog.services import inspect_ruleset, list_contracts
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.period.repositories import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.assurance.rules import NO_TRACKED_READINESS
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.services import inspect_ruleset, list_contracts
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.provenance.ruleset.assurance.models import RulesetKind
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.catalog.builders import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import RulesetKind
+from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.catalog.builders import (
     AnonymousCcnlRepository,
     PromotedRepository,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL, TaxSector
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.sector.models import YearRules
+    from italian_payroll_engine.agreement.facade import CCNL, TaxSector
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
 
 _METALMECCANICO = "metalmeccanico-federmeccanica"
 

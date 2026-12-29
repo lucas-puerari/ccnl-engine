@@ -14,8 +14,8 @@ from typing import TYPE_CHECKING, Protocol
 if TYPE_CHECKING:
     from collections.abc import Callable, Hashable, Sequence
 
-    from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.supplement.models import SupplementBand
+    from italian_payroll_engine.working_time.models import OvertimeBand
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = [
     "Scoped",

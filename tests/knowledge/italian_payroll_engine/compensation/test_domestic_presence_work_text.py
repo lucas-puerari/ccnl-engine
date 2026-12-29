@@ -16,15 +16,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import OvertimeEvent, PresenceWorkEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import OvertimeEvent, PresenceWorkEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.event.types import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.event.types import WorkEvent
 
 _LIVE_IN = "lavoro-domestico-convivente"
 _HOURLY = "lavoro-domestico-non-convivente"

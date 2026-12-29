@@ -3,7 +3,7 @@
 Esercizi cinematografici art. 64: from day 181 the employer pays "il 50%
 della integrazione datoriale": half of what tops the insurer up to the
 full pay, not half of the pay
-(:attr:`~ccnl_engine.sickness.integration.models.SicknessRules.rate_of_integration`).
+(:attr:`~italian_payroll_engine.sickness.integration.models.SicknessRules.rate_of_integration`).
 The share is read back from the day's rates, ``worker = inps + share x
 (full - inps)``, and applied to the money: the full pay less the insurer's
 share, grossed up on a net basis.
@@ -14,11 +14,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.day.rules import SickDaySegment
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["reduced_integration"]
 

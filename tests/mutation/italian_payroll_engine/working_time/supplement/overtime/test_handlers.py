@@ -15,14 +15,14 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import OvertimeEvent, OvertimeKind
-from ccnl_engine.working_time.supplement.models import SupplementBand
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 _O = OvertimeKind
 _CODE = "CHIM_TURNO_NOTTURNO_CIFRA"

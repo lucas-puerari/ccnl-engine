@@ -26,11 +26,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.inputs import CommissionFacts, EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.inputs import CommissionFacts, EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 
 @pytest.mark.census("commercio-confcommercio")

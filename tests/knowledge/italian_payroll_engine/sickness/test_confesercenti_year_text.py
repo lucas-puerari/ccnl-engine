@@ -35,23 +35,23 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.events import AbsenceEvent, SicknessEpisode
-from ccnl_engine.inputs import (
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PeriodState,
     WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.support import EMPLOYER
+from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("terziario-confesercenti")
 

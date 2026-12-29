@@ -13,10 +13,10 @@ D.L. 384/1992 art. 3-ter, as INPS applies it:
   corso del quale è cessato il rapporto di lavoro", credit or debit.
 
 Metalmeccanico C3 at an industrial employer of 50, every other fact explicit
-(:mod:`tests.knowledge.ccnl_engine.period.builders`).  The C3
+(:mod:`tests.knowledge.italian_payroll_engine.period.builders`).  The C3
 minimum from June 2026 is
 2,211.43
-(``tests.knowledge.ccnl_engine.period.oracles``).
+(``tests.knowledge.italian_payroll_engine.period.oracles``).
 """
 
 from __future__ import annotations
@@ -29,24 +29,24 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.contribution.additional_ivs.services import (
+from italian_payroll_engine.contribution.additional_ivs.services import (
     UNKNOWN_CODE,
     additional_ivs_rules,
 )
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.period.builders import (
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
     regular_run,
 )
-from tests.knowledge.ccnl_engine.support import ENGINE
+from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, PeriodFacts, PeriodResult
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine import CompetenceYearResult, PeriodFacts, PeriodResult
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 pytestmark = pytest.mark.legal_scenario
 

@@ -11,11 +11,11 @@
         "section": "Art. 24"
       },
       "discriminant": "five_day_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
@@ -28,11 +28,11 @@
         "section": "Art. 24 norma transitoria"
       },
       "discriminant": "legacy_warehouse",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.hire_cohorts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.hire_cohorts",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_impiegati_of_the_warehouses_in_service_in_1975"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_impiegati_of_the_warehouses_in_service_in_1975"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -45,11 +45,11 @@
         "section": "Art. 24"
       },
       "discriminant": "six_day_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
@@ -62,11 +62,11 @@
         "section": "Art. 57 tabella B"
       },
       "discriminant": "apprentice_artisan_profiles",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[profili_artigiani]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[profili_artigiani]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_logistica_tabella_b"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_logistica_tabella_b"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -79,12 +79,12 @@
         "section": "Art. 57 tabella A"
       },
       "discriminant": "apprentice_general",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[standard]",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[standard]",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_apprentice_epa_text.py::test_the_staff_apprentice_is_paid_the_epa_whole[first-year]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_logistica_tabella_a_text.py::test_the_general_table"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_logistica_apprentice_epa_text.py::test_the_staff_apprentice_is_paid_the_epa_whole[first-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_logistica_tabella_a_text.py::test_the_general_table"
       ],
       "remediation": "Recheck tabelle A and B of art. 57 (p. 75) and the EPA paid whole (art. 57 c. 8) when the text changes."
     },
@@ -101,8 +101,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_reinsertion_text.py::test_a_craft_hire_over_29_is_paid_a_share_of_the_minimo",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_reinsertion_text.py::test_the_suspended_months_take_no_reduced_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_craft_reinsertion_text.py::test_a_craft_hire_over_29_is_paid_a_share_of_the_minimo",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_craft_reinsertion_text.py::test_the_suspended_months_take_no_reduced_pay"
       ],
       "remediation": "Recheck the percentages and the elements they are applied to when the text changes."
     },
@@ -115,11 +115,11 @@
         "section": "Art. 61"
       },
       "discriminant": "daily_divisor_five_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
@@ -132,11 +132,11 @@
         "section": "Art. 61"
       },
       "discriminant": "daily_divisor_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
@@ -149,13 +149,13 @@
         "section": "Minimi/EPA"
       },
       "discriminant": "general_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-Q]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-3]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-6]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-6]"
       ],
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
@@ -172,7 +172,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck art. 7 c. 2 (at least the difference between the minimi conglobati; level change after three months) at the next renewal; the promotion is a new level the caller states"
     },
@@ -185,11 +185,11 @@
         "section": "Art. 61"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_hourly_divisor_is_168[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_divisors_text.py::test_the_hourly_divisor_is_168[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
@@ -202,13 +202,13 @@
         "section": "Art. 23"
       },
       "discriminant": "interruption (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine/absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine/absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_staff_is_warned_of",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_staff",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_four_hours_the_staff_is_warned_of"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_staff_is_warned_of",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_staff",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_interruption_text.py::test_four_hours_the_staff_is_warned_of"
       ],
       "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
@@ -221,11 +221,11 @@
         "section": "Art. 6"
       },
       "discriminant": "junior_cutoff",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[6J].transition_to",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[6J].transition_to",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/element/test_level_transition.py::test_junior_pay_and_cutoff"
+        "tests/mutation/italian_payroll_engine/compensation/element/test_level_transition.py::test_junior_pay_and_cutoff"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -253,15 +253,15 @@
         "section": "Art. 5 c. 5-6"
       },
       "discriminant": "probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.probation_exit",
-      "calculation": "src/ccnl_engine/compensation/probation_exit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.probation_exit",
+      "calculation": "src/italian_payroll_engine/compensation/probation_exit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-half]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[second-half]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-month]"
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[second-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-month]"
       ],
       "remediation": "Recheck art. 5 at the next renewal"
     },
@@ -274,11 +274,11 @@
         "section": "Art. 61 nota"
       },
       "discriminant": "third_element_pre_1981",
-      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[terzo-elemento]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[terzo-elemento]"
       ],
       "remediation": "Recheck art. 61 c. 1 point 6 and its note at the next renewal"
     },
@@ -291,12 +291,12 @@
         "section": "Sezione artigiana art. 1"
       },
       "discriminant": "artisan_ebna_fsba",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.solidarity_funds",
-      "calculation": "src/ccnl_engine/fund/solidarity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.solidarity_funds",
+      "calculation": "src/italian_payroll_engine/fund/solidarity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fsba_text.py::test_the_staff_of_an_artisan_firm",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_ebna_is_whole_for_a_part_timer"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fsba_text.py::test_the_staff_of_an_artisan_firm",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_ebna_is_whole_for_a_part_timer"
       ],
       "remediation": "Recheck the Regolamento FSBA art. 3 and art. 1 of the artisan section at the next renewal"
     },
@@ -309,11 +309,11 @@
         "section": "Art. 52"
       },
       "discriminant": "ebilog",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
-      "calculation": "src/ccnl_engine: bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
+      "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
@@ -371,13 +371,13 @@
         "section": "Art. 15"
       },
       "discriminant": "cassiere_and_others",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[MANEGGIO_DENARO]",
-      "calculation": "src/ccnl_engine/compensation/element/supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[MANEGGIO_DENARO]",
+      "calculation": "src/italian_payroll_engine/compensation/element/supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_others_take_four_per_cent[section-one-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_only_section_two_pays_it_in_the_extra_months[13th-logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_the_others_take_four_per_cent[section-one-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_only_section_two_pays_it_in_the_extra_months[13th-logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 15, 61 and 74 at the next renewal; the earlier conditions of the ex magazzini generali workers in service on 29 January 2005 are not in the text"
     },
@@ -390,12 +390,12 @@
         "section": "Art. 15 dichiarazione a verbale"
       },
       "discriminant": "five_per_cent_kept (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[INDENNITA_CASSA]",
-      "calculation": "src/ccnl_engine: compensation.element.supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[INDENNITA_CASSA]",
+      "calculation": "src/italian_payroll_engine: compensation.element.supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-two]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-two]"
       ],
       "remediation": "The impiegato who is no cashier and was granted the 5% keeps it while the duties last: the caller states the role cassiere. Recheck art. 15 at the next renewal"
     },
@@ -408,11 +408,11 @@
         "section": "Art. 32 B c. 2"
       },
       "discriminant": "damage_caps_and_fifths",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.damage_charge",
-      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.damage_charge",
+      "calculation": "src/italian_payroll_engine: personal_withholding.damage",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_staff_pays_a_fifth_of_the_minimo"
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_damages_text.py::test_the_staff_pays_a_fifth_of_the_minimo"
       ],
       "remediation": "Recheck art. 32 B at the next renewal"
     },
@@ -425,11 +425,11 @@
         "section": "Art. 38"
       },
       "discriminant": "without_territorial_agreement",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
-      "calculation": "src/ccnl_engine: equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+      "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_no_territorial_agreement_owes_the_equalisation_element[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_elements_text.py::test_no_territorial_agreement_owes_the_equalisation_element[logistica-trasporto-confetra]"
       ],
       "remediation": "Open in the text: 'Trascorso tale termine l'importo diventerà definitivo e non riassorbibile' names no day the engine can compute; the caller keeps the option equalisation_element no_agreement while the element is owed"
     },
@@ -442,19 +442,19 @@
         "section": "Sezione artigiana art. 1"
       },
       "discriminant": "artisan_non_bilateral",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_firm_outside_the_bilateral_system_owes_thirteen_payments",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_stay_out_of_the_tfr",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-ebna-158.60]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-ebna-30.00-15.00]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-ebna-30.00-0]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-ebna-7.50-0]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-False-41.30-0.21]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-True-90.05-0.45]"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_a_firm_outside_the_bilateral_system_owes_thirteen_payments",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_stay_out_of_the_tfr",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-ebna-158.60]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-ebna-30.00-15.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-ebna-30.00-0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-ebna-7.50-0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-False-41.30-0.21]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[logistica-trasporto-confetra-ebna-True-90.05-0.45]"
       ],
       "remediation": "Recheck art. 1 point 4 of the artisan section at the next renewal: 30.00 a month, pay of the month, and in the 13th."
     },
@@ -467,16 +467,16 @@
         "section": "Sezione artigiana art. 2"
       },
       "discriminant": "artisan_sanarti_failure",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-sanarti-158.22]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-sanarti-25.00-12.50]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-sanarti-25.00-25.00]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-sanarti-6.25-18.75]"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[logistica-trasporto-confetra-sanarti-158.22]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[logistica-trasporto-confetra-sanarti-25.00-12.50]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[logistica-trasporto-confetra-sanarti-25.00-25.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[logistica-trasporto-confetra-sanarti-6.25-18.75]"
       ],
       "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section. DECLARED READING: pay of the month as the E.A.R. of art. 1 point 4, 'così come previsto dal presente CCNL'."
     },
@@ -489,12 +489,12 @@
         "section": "Art. 9"
       },
       "discriminant": "changed_schedule_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DISAGIO_SETTIMANA]",
-      "calculation": "src/ccnl_engine/working_time/supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DISAGIO_SETTIMANA]",
+      "calculation": "src/italian_payroll_engine/working_time/supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_weeks_of_a_changed_schedule",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_allowances_take_the_ordinary_tax"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_weeks_of_a_changed_schedule",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_allowances_take_the_ordinary_tax"
       ],
       "remediation": "Recheck the 50 euro of art. 9 c. 15 at the next renewal. The caller states the weeks (ShiftWorkEvent.shifts), at most four a year"
     },
@@ -507,11 +507,11 @@
         "section": "Art. 52"
       },
       "discriminant": "ear_non_bilateral",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 51 and 52 at the next renewal. OPEN: art. 52 calls the 8.00 'elemento aggiuntivo della retribuzione' and does not say on which institutes it weighs: it is a sum apart, for twelve months."
     },
@@ -524,12 +524,12 @@
         "section": "Art. 60"
       },
       "discriminant": "edr_2011_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2011]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2011]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_edr_2011_follows_the_section[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_elements_text.py::test_the_edr_2011_follows_the_section[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
@@ -542,11 +542,11 @@
         "section": "AUMENTI, punto 3"
       },
       "discriminant": "non-travelling level and monthly payment; 13 months, excludes other contractual institutes",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2021]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2021]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2021[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2021[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
@@ -559,11 +559,11 @@
         "section": "Art. 9 c. 8"
       },
       "discriminant": "extended_break",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[PAUSA_ESTESA]",
-      "calculation": "src/ccnl_engine/working_time/supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[PAUSA_ESTESA]",
+      "calculation": "src/italian_payroll_engine/working_time/supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_stretched_lunch_break"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_stretched_lunch_break"
       ],
       "remediation": "Recheck the 10% of art. 9 c. 8 at the next renewal. The caller states the hours the break is stretched by, where the company agreement pays them"
     },
@@ -576,13 +576,13 @@
         "section": "Art. 55 c. 11"
       },
       "discriminant": "fixed_term_overrun",
-      "rule": "src/ccnl_engine/compensation/overrun/rules.py",
-      "calculation": "src/ccnl_engine: compensation.overrun",
+      "rule": "src/italian_payroll_engine/compensation/overrun/rules.py",
+      "calculation": "src/italian_payroll_engine: compensation.overrun",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_days_of_the_staff",
-        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_contract_becomes_permanent",
-        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_surcharge_is_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_fixed_term_overrun_text.py::test_the_days_of_the_staff",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fixed_term_overrun_text.py::test_the_contract_becomes_permanent",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fixed_term_overrun_text.py::test_the_surcharge_is_pay"
       ],
       "remediation": "The law stands over the stop at the twentieth day of the clause. Recheck D.Lgs. 81/2015 art. 22 at the next amendment"
     },
@@ -595,11 +595,11 @@
         "section": "Art. 9"
       },
       "discriminant": "flexibility_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[FLESSIBILITA_GIORNATA]",
-      "calculation": "src/ccnl_engine/working_time/supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[FLESSIBILITA_GIORNATA]",
+      "calculation": "src/italian_payroll_engine/working_time/supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_days_of_a_flexible_calendar"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_days_of_a_flexible_calendar"
       ],
       "remediation": "Recheck the 8 euro of art. 9 c. 16 at the next renewal. The caller states the days (ShiftWorkEvent.shifts), those shorter than the normal day left out"
     },
@@ -612,11 +612,11 @@
         "section": "Allegato ex fondo"
       },
       "discriminant": "legacy_warehouse_ad_personam",
-      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[assegno-ex-fondo]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[assegno-ex-fondo]"
       ],
       "remediation": "Recheck the annex on the former fund of the magazzini generali (p. 123) at the next renewal"
     },
@@ -644,11 +644,11 @@
         "section": "Art. 6"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[Q].fixed_allowances[IND_FUN]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[Q].fixed_allowances[IND_FUN]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_logistica_hourly_base.py::test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr"
+        "tests/mutation/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -661,11 +661,11 @@
         "section": "Art. 45"
       },
       "discriminant": "special_transport",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
-      "calculation": "src/ccnl_engine: fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+      "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra]"
       ],
       "remediation": "Look for art. 45 of the CCNL of 1 March 1991, cited by arts. 37 and 61: it could settle the TFR base. Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and in the TFR; the other readings and their amounts are in the provenance of the allowance"
     },
@@ -678,11 +678,11 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
-      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/italian_payroll_engine: extra_month.monthly",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
       ],
       "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
@@ -695,13 +695,13 @@
         "section": "Art. 19"
       },
       "discriminant": "june_and_prorated",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
       ],
       "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
@@ -714,11 +714,11 @@
         "section": "Sezione artigiana art. 2"
       },
       "discriminant": "artisan_sanarti",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
-      "calculation": "src/ccnl_engine: healthcare_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
+      "calculation": "src/italian_payroll_engine: healthcare_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti"
       ],
       "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
     },
@@ -731,12 +731,12 @@
         "section": "Art. 51"
       },
       "discriminant": "sanilog",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: healthcare_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: healthcare_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_is_150_a_year_from_the_employer[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-permanent]"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_funds_text.py::test_sanilog_is_150_a_year_from_the_employer[logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-permanent]"
       ],
       "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
@@ -749,11 +749,11 @@
         "section": "Art. 64"
       },
       "discriminant": "section_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity",
-      "calculation": "src/ccnl_engine: maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity",
+      "calculation": "src/italian_payroll_engine: maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_the_staff_top_up_counts_the_indemnity_of_the_normal_pay"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_maternity_text.py::test_the_staff_top_up_counts_the_indemnity_of_the_normal_pay"
       ],
       "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
     },
@@ -766,12 +766,12 @@
         "section": "Art. 75"
       },
       "discriminant": "warehouse_six_cents",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
-      "calculation": "src/ccnl_engine/compensation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+      "calculation": "src/italian_payroll_engine/compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_staff_without_a_canteen",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_extra_months_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_canteen_text.py::test_the_staff_without_a_canteen",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_canteen_text.py::test_the_extra_months_of_the_staff"
       ],
       "remediation": "Recheck the 0.06 of art. 75 and the 1/26 of art. 73 c. 5 at the next renewal. The caller states the role senza_mensa"
     },
@@ -784,13 +784,13 @@
         "section": "Art. 12"
       },
       "discriminant": "guard_shift_and_other",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_GUARDIANO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_TURNO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_GUARDIANO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_TURNO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
@@ -803,13 +803,13 @@
         "section": "Art. 12"
       },
       "discriminant": "port_warehouse_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[outside-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[in-shifts]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[guardiano]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[outside-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[in-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_night_of_a_port_warehouse_takes_the_night_rates[guardiano]"
       ],
       "remediation": "Recheck art. 12 cc. 2 and 4 at the next renewal"
     },
@@ -837,13 +837,13 @@
         "section": "Art. 76"
       },
       "discriminant": "warehouse_monthly_and_callout",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_monthly_allowance_of_the_staff_on_call",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_minimum_of_a_call_of_an_impiegato",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_an_operaio_called_for_no_work"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_monthly_allowance_of_the_staff_on_call",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_minimum_of_a_call_of_an_impiegato",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_an_operaio_called_for_no_work"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -856,11 +856,11 @@
         "section": "Art. 13 c. 8"
       },
       "discriminant": "commission_worker_base (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.hourly_base_method",
-      "calculation": "src/ccnl_engine: working_time.overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/italian_payroll_engine: working_time.overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_staff_paid_by_commission"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_staff_paid_by_commission"
       ],
       "remediation": "The hour is of the monthly pay of the CCNL and of the fixed part agreed over it (an individual element); the commissions of the month stay out. Recheck art. 13 c. 8 at the next renewal"
     },
@@ -888,11 +888,11 @@
         "section": "Cooperazione art. 9"
       },
       "discriminant": "cooperative_quarter",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_hours_over_504_a_quarter_pay_one_hundred_and_thirty_percent"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_hours_over_504_a_quarter_pay_one_hundred_and_thirty_percent"
       ],
       "remediation": "Recheck art. 9 c. 4 of the cooperative section at the next renewal"
     },
@@ -905,12 +905,12 @@
         "section": "Art. 9"
       },
       "discriminant": "flexible_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_four_month_calendars_pay_twenty_percent",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_flexible_hours_ask_for_the_roles"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_four_month_calendars_pay_twenty_percent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_flexible_hours_ask_for_the_roles"
       ],
       "remediation": "Recheck art. 9 c. 16 at the next renewal"
     },
@@ -923,11 +923,11 @@
         "section": "Art. 69"
       },
       "discriminant": "legacy_warehouse_flex",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_flexibility_of_section_two_pays_twenty_five_percent"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_flexibility_of_section_two_pays_twenty_five_percent"
       ],
       "remediation": "Recheck art. 69 c. 4 at the next renewal"
     },
@@ -940,11 +940,11 @@
         "section": "Art. 70"
       },
       "discriminant": "legacy_warehouse_shifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_monthly_shifts_of_section_two_pay_seventeen_percent"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_monthly_shifts_of_section_two_pay_seventeen_percent"
       ],
       "remediation": "Recheck art. 70 cc. 3 and 4 at the next renewal"
     },
@@ -957,14 +957,14 @@
         "section": "Art. 13"
       },
       "discriminant": "normal_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_DIURNO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_FESTIVO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO_FESTIVO]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_DIURNO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_FESTIVO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO_FESTIVO]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
@@ -977,11 +977,11 @@
         "section": "Art. 59"
       },
       "discriminant": "section_one_flex",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_flexible_hours_not_recovered"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_calls_and_flexibility_text.py::test_the_flexible_hours_not_recovered"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -994,11 +994,11 @@
         "section": "Art. 13"
       },
       "discriminant": "sixth_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_SESTO_GIORNO]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_SESTO_GIORNO]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
@@ -1011,11 +1011,11 @@
         "section": "Art. 9"
       },
       "discriminant": "tenth_hour",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DECIMA_ORA]",
-      "calculation": "src/ccnl_engine/working_time/supplement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DECIMA_ORA]",
+      "calculation": "src/italian_payroll_engine/working_time/supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_tenth_hours"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_tenth_hours"
       ],
       "remediation": "Recheck the 35% of art. 9 c. 6 at the next renewal. The caller states the tenth hours of the month"
     },
@@ -1028,11 +1028,11 @@
         "section": "Art. 13 c. 13"
       },
       "discriminant": "training_outside_hours (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
-      "calculation": "src/ccnl_engine: working_time.overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
+      "calculation": "src/italian_payroll_engine: working_time.overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_staff"
       ],
       "remediation": "Recheck art. 13 c. 13 at the next renewal"
     },
@@ -1045,13 +1045,13 @@
         "section": "Art. 14"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[ex-festivita]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[ex-festivita]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[ex-festivita]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[ex-festivita]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
       ],
       "remediation": "Recheck art. 14 at the next renewal"
     },
@@ -1068,9 +1068,9 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_of_an_operaio",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_the_employer_bears",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_leave_the_month_whole"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_of_an_operaio",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_marriage_leave_text.py::test_the_marriage_leave_the_employer_bears",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_marriage_leave_text.py::test_the_days_of_a_birth_leave_the_month_whole"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1083,11 +1083,11 @@
         "section": "Sezione III Art. 61"
       },
       "discriminant": "cooperative_hourly_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
-      "calculation": "src/ccnl_engine: working_time.subsector.accrual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+      "calculation": "src/italian_payroll_engine: working_time.subsector.accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_cooperative_accrual_text.py::test_the_month_of_the_staff"
       ],
       "remediation": "Recheck art. 61 of the cooperative section at the next renewal"
     },
@@ -1100,13 +1100,13 @@
         "section": "Art. 48"
       },
       "discriminant": "gender_violence",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.gender_violence",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_fourth_and_fifth_month_are_paid_as_worked",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_first_three_months_are_of_inps",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_gender_violence_text.py::test_the_leave_ends_with_the_fifth_month"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_gender_violence_text.py::test_the_fourth_and_fifth_month_are_paid_as_worked",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_gender_violence_text.py::test_the_first_three_months_are_of_inps",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_gender_violence_text.py::test_the_leave_ends_with_the_fifth_month"
       ],
       "remediation": "Recheck art. 48 cc. 5-9 at the next renewal"
     },
@@ -1119,12 +1119,12 @@
         "section": "Art. 20"
       },
       "discriminant": "medical_bereavement_care",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
       ],
       "remediation": "Recheck art. 20 cc. 3-6 and art. 61 c. 3 at the next renewal. The paid hours and days leave the pay of the month whole; the unpaid hours are deducted at 1/168"
     },
@@ -1137,12 +1137,12 @@
         "section": "Art. 4 bis"
       },
       "discriminant": "new_hire_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_permits_of_a_plan_hire",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_increments_of_a_plan_hire"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_permits_of_a_plan_hire",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_increments_of_a_plan_hire"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1155,12 +1155,12 @@
         "section": "Art. 36 c. 6"
       },
       "discriminant": "notice_job_search",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
       ],
       "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
     },
@@ -1177,13 +1177,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[one-day-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-10th-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-19th-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_forty_hours_of_the_staff",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[10-hours0-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[15-hours1-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[16-hours2-logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[one-day-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-10th-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-19th-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_the_forty_hours_of_the_staff",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[10-hours0-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[15-hours1-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[16-hours2-logistica-trasporto-confetra]"
       ],
       "remediation": "Our reading: the clause has no rule for a month in part, the 13th, the 14th and the ferie have the more than 15 days. Recheck at the next renewal"
     },
@@ -1196,13 +1196,13 @@
         "section": "Art. 9"
       },
       "discriminant": "rol_annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[rol]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[rol]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_a_year_matures_the_hours_of_the_clause[rol]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_a_group_of_eight_hours_leaves_the_pay_whole[rol]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_april_pays_the_hours_left_of_the_year_before"
       ],
       "remediation": "Recheck art. 9 c. 14 at the next renewal"
     },
@@ -1215,12 +1215,12 @@
         "section": "Art. 22"
       },
       "discriminant": "study_and_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.study_permits",
-      "calculation": "src/ccnl_engine: paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.study_permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[thirty-a-year]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[two-hundred-in-three-years]"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[thirty-a-year]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_permits_text.py::test_the_study_permits_leave_the_pay_whole[two-hundred-in-three-years]"
       ],
       "remediation": "Recheck art. 22 cc. 2-3 and 6 at the next renewal"
     },
@@ -1233,11 +1233,11 @@
         "section": "Art. 13 Banca ore"
       },
       "discriminant": "time_bank (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.banked_overtime",
-      "calculation": "src/ccnl_engine: leave.bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/italian_payroll_engine: leave.bank",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_bank_text.py::test_the_bank_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_bank_text.py::test_the_bank_of_the_staff"
       ],
       "remediation": "Recheck art. 13 at the next renewal"
     },
@@ -1250,11 +1250,11 @@
         "section": "Art. 41"
       },
       "discriminant": "union_meeting_small_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine/working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine/working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_meetings_text.py::test_a_meeting_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_meetings_text.py::test_a_meeting_of_the_staff"
       ],
       "remediation": "Recheck art. 41 part II (p. 58): the caller states the hours as an OvertimeEvent of kind assemblea; the run counts neither the eight hours nor the employees."
     },
@@ -1286,13 +1286,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[half]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[hour]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[month]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[parental]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[strike]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[week]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_hours_left_are_paid_without_the_strike"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[half]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[hour]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[parental]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[strike]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[week]",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_unpaid_permits_text.py::test_the_hours_left_are_paid_without_the_strike"
       ],
       "remediation": "The parental leave is one of the absences the clause names. The hours of a parental leave taken by the hour are not taken off. Recheck art. 9 c. 14 (p. 28) at the next renewal"
     },
@@ -1305,12 +1305,12 @@
         "section": "Art. 56"
       },
       "discriminant": "elastic",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_collocazione]",
-        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_aumento]"
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_collocazione]",
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_aumento]"
       ],
       "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
@@ -1324,11 +1324,11 @@
       },
       "discriminant": "prorated_months",
       "rule": "ccnl/logistica-trasporto-confetra:work_rules.leave_rules.period_hours",
-      "calculation": "src/ccnl_engine: leave.hours",
+      "calculation": "src/italian_payroll_engine: leave.hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_paid_at_the_end",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_taken"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_paid_at_the_end",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_ferie_taken"
       ],
       "remediation": "Recheck art. 56 c. 22 at the next renewal"
     },
@@ -1341,12 +1341,12 @@
         "section": "Art. 56"
       },
       "discriminant": "supplementary",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-within-30]",
-        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-past-30]"
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-within-30]",
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-past-30]"
       ],
       "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
@@ -1359,13 +1359,13 @@
         "section": "Dichiarazione congiunta associazioni cooperative/organizzazioni sindacali; articolo 50"
       },
       "discriminant": "employer cooperative status and worker enrollment",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_the_monthly_pay_pays_one_percent_a_side",
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_a_higher_rate_of_the_worker_leaves_the_firm_at_one_percent",
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_text.py::test_the_tredicesima_pays_nothing"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_logistica_cooperative_text.py::test_the_monthly_pay_pays_one_percent_a_side",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_logistica_cooperative_text.py::test_a_higher_rate_of_the_worker_leaves_the_firm_at_one_percent",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_logistica_cooperative_text.py::test_the_tredicesima_pays_nothing"
       ],
       "remediation": "Recheck art. 50 c. 2 at the next renewal"
     },
@@ -1378,16 +1378,16 @@
         "section": "Art. 66"
       },
       "discriminant": "fasc_tertiary_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
-      "calculation": "src/ccnl_engine: fund.health",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/italian_payroll_engine: fund.health",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_staff_of_a_terziario_firm",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_extra_month",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_who_is_out",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_months_of_the_probation",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_worker_share_is_deducted_from_the_income_alone",
-        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_priamo_beside_the_fasc_has_no_share_of_the_firm"
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_the_staff_of_a_terziario_firm",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_the_extra_month",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_who_is_out",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_the_months_of_the_probation",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_the_worker_share_is_deducted_from_the_income_alone",
+        "tests/knowledge/italian_payroll_engine/fund/test_logistica_fasc_text.py::test_priamo_beside_the_fasc_has_no_share_of_the_firm"
       ],
       "remediation": "Recheck art. 66 at the next renewal, and the solidarity contribution when INPS writes on it"
     },
@@ -1400,14 +1400,14 @@
         "section": "Art. 50"
       },
       "discriminant": "priamo_non_fasc",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
-      "calculation": "src/ccnl_engine: pension_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
+      "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_the_monthly_pay_pays_one_percent_a_side",
-        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_logistics",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_logistica_priamo_text.py::test_the_monthly_pay_pays_one_percent_a_side",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_logistics",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_staff"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
     },
@@ -1421,10 +1421,10 @@
       },
       "discriminant": "garment_half_price (contract worker facts)",
       "rule": "",
-      "calculation": "src/ccnl_engine: personal_withholding",
+      "calculation": "src/italian_payroll_engine: personal_withholding",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_staff"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_staff"
       ],
       "remediation": "Art. 35 c. 2: a relationship that ends within three months from the assignment leaves the garment to the worker for half its price, which the employer alone knows and states as a PersonalWithholding. Recheck at the next renewal"
     },
@@ -1482,13 +1482,13 @@
         "section": "Art. 33"
       },
       "discriminant": "worker_family_rent",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.relocation_share",
-      "calculation": "src/ccnl_engine: travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.relocation_share",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-one]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-three]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-two-one]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-one]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-three]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-two-one]"
       ],
       "remediation": "The refund of the journey (c. 3) and of up to four months of rent (c. 5) is a cost the worker bore, not pay: no run posts it. Recheck art. 33 at the next renewal"
     },
@@ -1501,12 +1501,12 @@
         "section": "Art. 17"
       },
       "discriminant": "five_biennia",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-Q]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-Q]"
       ],
       "remediation": "Recheck the art. 17 table at the next renewal"
     },
@@ -1519,12 +1519,12 @@
         "section": "Art. 17 norma transitoria"
       },
       "discriminant": "legacy_warehouse_pre_1980",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments.frozen_cohort",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments.frozen_cohort",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_frozen_increments_of_the_warehouses",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_frozen_increments_are_asked"
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_frozen_increments_of_the_warehouses",
+        "tests/knowledge/italian_payroll_engine/leave/test_logistica_plan_and_cohorts_text.py::test_the_frozen_increments_are_asked"
       ],
       "remediation": "The clause gives no amount: the increments matured by 30 December 1983 are frozen, and the 15, 11 and 7 biennia (12, 10 and 5 in the cold stores) of who was hired before 1 June 1980 ended by May 2010, before the amounts of c. 2 (1 January 2013). The whole sum is on the payslip: SeniorityFact.earned states it, and a run without it is blocked with frozen_increments_unknown"
     },
@@ -1537,11 +1537,11 @@
         "section": "Art. 17 norma transitoria"
       },
       "discriminant": "pre_2000_eight_biennia",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments.in_service_cohort",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments.in_service_cohort",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_staff_hired_before_june_2000_has_eight_increments[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_elements_text.py::test_the_staff_hired_before_june_2000_has_eight_increments[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the norme transitorie of art. 17 (p. 41) at the next renewal"
     },
@@ -1558,10 +1558,10 @@
       "calculation": "severance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[logistica]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-nights]",
-        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-overtime]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[logistica]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-overtime]"
       ],
       "remediation": "Recheck that the closed list ('tassativamente') names neither overtime nor premiums."
     },
@@ -1574,12 +1574,12 @@
         "section": "Cooperazione art. 63"
       },
       "discriminant": "cooperative_events",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_the_events_of_the_year_of_an_operaio",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_cooperative_sickness_text.py::test_a_hospital_stay_of_an_operaio"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_cooperative_sickness_text.py::test_the_events_of_the_year_of_an_operaio",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_cooperative_sickness_text.py::test_a_hospital_stay_of_an_operaio"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1592,11 +1592,11 @@
         "section": "Art. 55"
       },
       "discriminant": "fixed_term_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.cumulation.fixed_term_whole",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.cumulation.fixed_term_whole",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/employment/test_logistica_driver_terms_text.py::test_the_sickness_of_a_fixed_term_operaio"
+        "tests/knowledge/italian_payroll_engine/employment/test_logistica_driver_terms_text.py::test_the_sickness_of_a_fixed_term_operaio"
       ],
       "remediation": "Art. 55 c. 15 (p. 69): 'rapportato in funzione della durata del rapporto di lavoro', with no scale. The engine pays the treatment of a permanent worker for as long as the contract lasts, the reading better for the worker. The other reading, the periods in proportion to 24 months as in other CCNLs that print the scale, ends the full pay of a contract of six months after 23 of the 90 days: level 3 ill for the whole of June 2026, a top-up of 519.39 instead of 636.06."
     },
@@ -1609,13 +1609,13 @@
         "section": "Art. 77"
       },
       "discriminant": "legacy_warehouse_six_plus_six",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.legacy_section_sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.legacy_section_sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[after-twelve-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[first-six-months]",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[next-six-months-half]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[after-twelve-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[first-six-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[next-six-months-half]"
       ],
       "remediation": "Recheck art. 77 cc. 7-8 at the next renewal."
     },
@@ -1628,12 +1628,12 @@
         "section": "Art. 54 bis"
       },
       "discriminant": "repeated_adjacent_events",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_of_the_staff",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_in_section_two"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_of_the_staff",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_repeated_sickness_text.py::test_the_fourth_sickness_in_section_two"
       ],
       "remediation": "Recheck art. 54 bis (p. 66) at the next renewal. The caller states the events left out."
     },
@@ -1646,11 +1646,11 @@
         "section": "Art. 63"
       },
       "discriminant": "section_one_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_sickness_by_seniority"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_sickness_by_seniority"
       ],
       "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
     },
@@ -1663,11 +1663,11 @@
         "section": "Art. 63"
       },
       "discriminant": "thermal_cures",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.thermal_cure",
-      "calculation": "src/ccnl_engine: sickness.cure",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.thermal_cure",
+      "calculation": "src/italian_payroll_engine: sickness.cure",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_thermal_cures_text.py::test_the_cure_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_thermal_cures_text.py::test_the_cure_of_the_staff"
       ],
       "remediation": "Recheck art. 63 E at the next renewal"
     },
@@ -1684,11 +1684,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-monday-wednesday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-thursday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-thursday-sunday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-wednesday-friday]",
-        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-whole-week]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-monday-wednesday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-thursday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-thursday-sunday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-wednesday-friday]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[logistica-trasporto-confetra-whole-week]"
       ],
       "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
@@ -1701,11 +1701,11 @@
         "section": "Art. 10"
       },
       "discriminant": "changed_rest_no_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_a_rest_moved_without_notice_pays_forty_percent"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_a_rest_moved_without_notice_pays_forty_percent"
       ],
       "remediation": "Recheck art. 10 c. 3 at the next renewal"
     },
@@ -1718,13 +1718,13 @@
         "section": "Art. 60"
       },
       "discriminant": "coincident_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-6-monthly0-sunday-2027-12-25,2027-12-26-quota0]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_owes_nothing_for_a_saturday[april-logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_pays_a_sunday_at_a_26th[logistica-trasporto-confetra]"
+        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-6-monthly0-sunday-2027-12-25,2027-12-26-quota0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_owes_nothing_for_a_saturday[april-logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_pays_a_sunday_at_a_26th[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -1737,11 +1737,11 @@
         "section": "Art. 12"
       },
       "discriminant": "compensatory_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]"
+        "tests/mutation/italian_payroll_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -1754,13 +1754,13 @@
         "section": "Art. 12"
       },
       "discriminant": "holiday_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE_NOTTURNO]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-FESTIVO]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE_NOTTURNO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-FESTIVO]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
@@ -1773,13 +1773,13 @@
         "section": "Art. 9"
       },
       "discriminant": "six_day_saturday_and_sunday",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_saturday_of_a_six_day_week_pays_twenty_percent",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[six-days]",
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[five-days]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_saturday_of_a_six_day_week_pays_twenty_percent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[six-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_of_a_six_day_week_pays_thirty_five_percent[five-days]"
       ],
       "remediation": "Recheck art. 9 c. 2 at the next renewal"
     },
@@ -1792,12 +1792,12 @@
         "section": "Art. 71"
       },
       "discriminant": "warehouse_sickness_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition",
-        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-one0-two0]"
+        "tests/mutation/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition",
+        "tests/mutation/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-one0-two0]"
       ],
       "remediation": "Recheck art. 71 c. 5 (p. 93) and the eligibility of section two (p. 92) at the next renewal."
     },
@@ -1814,9 +1814,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_operaio_owes_six_days",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_impiegato_owes_twenty_days",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_the_notice_ends_with_the_term"
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_operaio_owes_six_days",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_an_impiegato_owes_twenty_days",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_craft_fixed_term_notice_text.py::test_the_notice_ends_with_the_term"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1829,13 +1829,13 @@
         "section": "Art. 36"
       },
       "discriminant": "impiegati_tenure",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[Q-quadro-60-dismissal0-resignation0]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[2-impiegato-120-dismissal7-resignation7]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[3-impiegato-121-dismissal18-resignation18]"
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[Q-quadro-60-dismissal0-resignation0]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[2-impiegato-120-dismissal7-resignation7]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[3-impiegato-121-dismissal18-resignation18]"
       ],
       "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
@@ -1848,12 +1848,12 @@
         "section": "Art. 36"
       },
       "discriminant": "operai_six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[dismissal-6J]",
-        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[resignation-1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[dismissal-6J]",
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[resignation-1]"
       ],
       "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
@@ -1866,11 +1866,11 @@
         "section": "Art. 37"
       },
       "discriminant": "included_elements",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.supplement_tfr",
-      "calculation": "src/ccnl_engine: variable_pay.tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.supplement_tfr",
+      "calculation": "src/italian_payroll_engine: variable_pay.tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_staff"
       ],
       "remediation": "Recheck art. 37 at the next renewal"
     },
@@ -1928,11 +1928,11 @@
         "section": "Artigiana Art. 8"
       },
       "discriminant": "artisan_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
-      "calculation": "src/ccnl_engine: extra_month.monthly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.artigianato.monthly_extra_months",
+      "calculation": "src/italian_payroll_engine: extra_month.monthly",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_monthly_ratei_text.py::test_the_months_of_the_staff"
       ],
       "remediation": "Recheck art. 8 of the craft section at the next renewal"
     },
@@ -1945,13 +1945,13 @@
         "section": "Art. 18"
       },
       "discriminant": "november_and_prorated",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
-        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
       ],
       "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
@@ -1979,11 +1979,11 @@
         "section": "Art. 79"
       },
       "discriminant": "warehouse_mission_per_diem",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section",
-      "calculation": "src/ccnl_engine: travel_expenses",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section",
+      "calculation": "src/italian_payroll_engine: travel_expenses",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_mission_of_section_two"
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_travel_text.py::test_the_mission_of_section_two"
       ],
       "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
@@ -2000,7 +2000,7 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[logistica-trasporto-confetra]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 41 parte III (pp. 58-59: at least 1% of the minimo tabellare conglobato on every payment, 13th and 14th included) at the next renewal; a higher share the delegation states is not modelled"
     },
@@ -2028,11 +2028,11 @@
         "section": "Art. 9 c. 1"
       },
       "discriminant": "weekly_39",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_logistica"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_logistica"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -2045,11 +2045,11 @@
         "section": "Cooperazione art. 63"
       },
       "discriminant": "cooperative",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.injury_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.subsector_rules.cooperazione_soci.injury_rules",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_cooperative_injury_text.py::test_the_injury_of_an_operaio"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_cooperative_injury_text.py::test_the_injury_of_an_operaio"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -2062,11 +2062,11 @@
         "section": "Art. 63 B c. 9"
       },
       "discriminant": "inail_above_treatment",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_logistica_inail_whole_text.py::test_staff_keep_the_whole_indemnity"
+        "tests/knowledge/italian_payroll_engine/absence/test_logistica_inail_whole_text.py::test_staff_keep_the_whole_indemnity"
       ],
       "remediation": "Recheck art. 63 B cc. 8-9 (p. 89) at the next renewal."
     },
@@ -2079,12 +2079,12 @@
         "section": "Art. 77"
       },
       "discriminant": "legacy_warehouse",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.legacy_section_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.legacy_section_injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_to_the_net_pay",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_until_recovery"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_to_the_net_pay",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_injury_text.py::test_section_two_tops_up_until_recovery"
       ],
       "remediation": "Recheck art. 77 c. 8 at the next renewal."
     },
@@ -2097,12 +2097,12 @@
         "section": "Art. 63"
       },
       "discriminant": "section_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_over_five_years_is_in_full_for_five_months",
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_takes_the_treatment_of_the_sickness"
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_over_five_years_is_in_full_for_five_months",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_takes_the_treatment_of_the_sickness"
       ],
       "remediation": "Recheck art. 63 B cc. 5 bis, 8 and 9 at the next renewal."
     }

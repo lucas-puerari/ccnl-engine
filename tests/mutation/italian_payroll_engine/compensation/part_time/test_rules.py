@@ -9,17 +9,17 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.part_time.rules import with_part_time_pay
-from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.types import present
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.part_time.rules import with_part_time_pay
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.compensation.allowance.models import Allowance
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 

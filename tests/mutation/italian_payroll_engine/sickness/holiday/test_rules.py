@@ -6,11 +6,11 @@ from datetime import date
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.sickness.holiday.rules import covered_holidays
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.sickness.holiday.rules import covered_holidays
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import SicknessRules
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 
 def _rules(excluded: tuple[str, ...] | None) -> SicknessRules:

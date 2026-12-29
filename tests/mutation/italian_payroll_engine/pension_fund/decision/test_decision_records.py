@@ -8,24 +8,27 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.fund.models import ContractualFundContribution
-from ccnl_engine.pension_fund.decision.services import (
+from italian_payroll_engine.fund.models import ContractualFundContribution
+from italian_payroll_engine.pension_fund.decision.services import (
     pension_decision,
     pension_fund_issue,
 )
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import PensionContribution, PensionFundTerms
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import (
+    PensionContribution,
+    PensionFundTerms,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.ruleset.models import RulesetIdentity
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
 
 
 _CCNl = load_ccnl("logistica-trasporto-confetra")

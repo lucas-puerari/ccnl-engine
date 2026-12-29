@@ -15,23 +15,23 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
-from ccnl_engine.pension_fund.models import ComplementaryPensionRules
-from ccnl_engine.pension_fund.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
+from italian_payroll_engine.pension_fund.rules import (
     PensionContribution,
     _contribution,
     contribute,
     resolve_terms,
 )
-from ccnl_engine.pension_fund.services import (
+from italian_payroll_engine.pension_fund.services import (
     EXTRA_DEDUCTION_UNKNOWN,
     extra_deduction_issue,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.pension_fund.rules import PensionFundTerms
+    from italian_payroll_engine.pension_fund.rules import PensionFundTerms
 
 _RULES = cast(
     "ComplementaryPensionRules",

@@ -7,15 +7,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
-from ccnl_engine.compensation.entry.models import EntryPay
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
-from ccnl_engine.inputs import FixedTerm, Permanent
+from italian_payroll_engine.apprenticeship.models import UnderClassificationPeriod
+from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.entry_clause.rules import entry_clause_issue
+from italian_payroll_engine.inputs import FixedTerm, Permanent
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.contract.types import Contract
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.employment.contract.types import Contract
+    from italian_payroll_engine.period.context.services import RunContext
 
 _PERIODS = (UnderClassificationPeriod(months_from=0, months_until=12, levels_below=1),)
 _ONE = EntryPay(periods=_PERIODS, clause="general")

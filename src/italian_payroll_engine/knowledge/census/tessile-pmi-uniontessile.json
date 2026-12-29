@@ -131,11 +131,11 @@
         "section": "Art. 46"
       },
       "discriminant": "calzature",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.calzature",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.calzature",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_tessile_pmi_calzature.py::test_the_calzature_table_of_level_8[calzature-2507.94]"
+        "tests/mutation/italian_payroll_engine/compensation/test_tessile_pmi_calzature.py::test_the_calzature_table_of_level_8[calzature-2507.94]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -238,7 +238,7 @@
         "section": "Art. 46"
       },
       "discriminant": "giocattoli",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.giocattoli",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.giocattoli",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -448,7 +448,7 @@
         "section": "Verbale 21 febbraio 2025"
       },
       "discriminant": "occhiali_corrected",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.occhiali",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.occhiali",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -478,7 +478,7 @@
         "section": "Art. 1 operai"
       },
       "discriminant": "operai_absence_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -493,7 +493,7 @@
         "section": "Verbale 21 febbraio 2025"
       },
       "discriminant": "pelli_cuoio_corrected",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.pelli_cuoio",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.pelli_cuoio",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -523,7 +523,7 @@
         "section": "Verbale 21 febbraio 2025"
       },
       "discriminant": "penne_corrected",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.penne",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.penne",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -568,7 +568,7 @@
         "section": "Art. 46"
       },
       "discriminant": "tessile",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -733,11 +733,11 @@
         "section": "Art. 12 bis"
       },
       "discriminant": "egr_240",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
+        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -750,11 +750,11 @@
         "section": "Art. 12 ter"
       },
       "discriminant": "june_110",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_elements[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_elements[0]",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
+        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -827,7 +827,7 @@
         "section": "Art. 48"
       },
       "discriminant": "calzature_36_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
       "calculation": "hourly_divisor",
       "state": "absent",
       "scenarios": [],
@@ -842,7 +842,7 @@
         "section": "Art. 48"
       },
       "discriminant": "calzature_39_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
       "calculation": "hourly_divisor",
       "state": "absent",
       "scenarios": [],
@@ -857,7 +857,7 @@
         "section": "Art. 48"
       },
       "discriminant": "giocattoli_173_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
       "calculation": "hourly_divisor",
       "state": "absent",
       "scenarios": [],
@@ -872,7 +872,7 @@
         "section": "Art. 48"
       },
       "discriminant": "penne_173_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
       "calculation": "hourly_divisor",
       "state": "absent",
       "scenarios": [],
@@ -992,7 +992,7 @@
         "section": "Art. 43"
       },
       "discriminant": "contract_night_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_NIGHT,TEX_NIGHT_6X6]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_NIGHT,TEX_NIGHT_6X6]",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -1037,7 +1037,7 @@
         "section": "Allegato 5 note tabella 2.2"
       },
       "discriminant": "historic_inclusive_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1127,7 +1127,7 @@
         "section": "Art. 40"
       },
       "discriminant": "sector_rate_matrix",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1142,7 +1142,7 @@
         "section": "Art. 40"
       },
       "discriminant": "weekly_contract_threshold",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands[OT_TEX_DAY_AFTER_FIVE].hour_threshold_per_week",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands[OT_TEX_DAY_AFTER_FIVE].hour_threshold_per_week",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
@@ -1622,11 +1622,11 @@
         "section": "Art. 58"
       },
       "discriminant": "paternity_extra_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_uniontessile_paternity.py::test_the_day_after_the_statutory_ones_is_the_employer_s[eleventh_day]"
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_paternity.py::test_the_day_after_the_statutory_ones_is_the_employer_s[eleventh_day]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1684,7 +1684,7 @@
         "section": "Art. 33bis/Protocollo 5; rinnovo 2025 Art. 33"
       },
       "discriminant": "fondapi_employee_2018_1_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].employee_min_rate.periods[0].value",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].employee_min_rate.periods[0].value",
       "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [],
@@ -1699,11 +1699,11 @@
         "section": "Art. 33"
       },
       "discriminant": "fondapi_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].rate",
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[tessile]"
+        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[tessile]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1836,11 +1836,11 @@
         "section": "Art. 50"
       },
       "discriminant": "calzature",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.calzature",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.calzature",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1853,11 +1853,11 @@
         "section": "Art. 50 giocattoli"
       },
       "discriminant": "giocattoli",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.giocattoli",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.giocattoli",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
       ],
       "remediation": "Five biennial increments; tested at level 7."
     },
@@ -1885,11 +1885,11 @@
         "section": "Art. 50 occhiali"
       },
       "discriminant": "occhiali",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.occhiali",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.occhiali",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
       ],
       "remediation": "Five biennial increments; tested at level 4S."
     },
@@ -1902,11 +1902,11 @@
         "section": "Art. 50 pelli e cuoio"
       },
       "discriminant": "pelli_cuoio",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.pelli_cuoio",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.pelli_cuoio",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
       ],
       "remediation": "Four biennial increments; tested at level 4S."
     },
@@ -1934,11 +1934,11 @@
         "section": "Art. 50"
       },
       "discriminant": "penne",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.penne",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.penne",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1981,11 +1981,11 @@
         "section": "Art. 50 tessile-abbigliamento-moda"
       },
       "discriminant": "tessile",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
+        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
       ],
       "remediation": "Four biennial increments; tested at level 8."
     },
@@ -2028,7 +2028,7 @@
         "section": "Art. 42"
       },
       "discriminant": "squadre",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_DAY_SHIFT]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_DAY_SHIFT]",
       "calculation": "shift_work",
       "state": "unverified",
       "scenarios": [],
@@ -2118,7 +2118,7 @@
         "section": "Art. 64"
       },
       "discriminant": "giocattoli_thirteen_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.giocattoli.sickness_rules.comporto_windows[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.giocattoli.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2193,7 +2193,7 @@
         "section": "Art. 64"
       },
       "discriminant": "occhiali_thirteen_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.occhiali.sickness_rules.comporto_windows[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.occhiali.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2208,11 +2208,11 @@
         "section": "Art. 14 operai"
       },
       "discriminant": "operai_first_three_half_then_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_an_ordinary_episode_of_ten_days"
+        "tests/knowledge/italian_payroll_engine/sickness/test_uniontessile_sickness.py::test_an_ordinary_episode_of_ten_days"
       ],
       "remediation": "The tested 50% first three days / full net days 4–10 match; add a test through day 180 and later half-pay bands."
     },
@@ -2225,7 +2225,7 @@
         "section": "Art. 64"
       },
       "discriminant": "pelli_cuoio_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2240,7 +2240,7 @@
         "section": "Art. 64"
       },
       "discriminant": "penne_thirteen_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.penne.sickness_rules.comporto_windows[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.penne.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -2255,11 +2255,11 @@
         "section": "Art. 63"
       },
       "discriminant": "serious_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_a_serious_illness_reaches_fifteen_months"
+        "tests/knowledge/italian_payroll_engine/sickness/test_uniontessile_sickness.py::test_a_serious_illness_reaches_fifteen_months"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -2272,11 +2272,11 @@
         "section": "Art. 64"
       },
       "discriminant": "tessile_thirteen_month_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_past_the_window_the_comporto_ends"
+        "tests/knowledge/italian_payroll_engine/sickness/test_uniontessile_sickness.py::test_past_the_window_the_comporto_ends"
       ],
       "remediation": "394 days / rolling 909 days are tested in the textile default; collect a full 13-month window and sector-specific tests."
     },
@@ -2499,7 +2499,7 @@
         "section": "Art. 11 impiegati"
       },
       "discriminant": "quadro_51_6456",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[8].fixed_allowances[IND_FUN].monthly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[8].fixed_allowances[IND_FUN].monthly",
       "calculation": "task_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -2514,17 +2514,17 @@
         "section": "Art. 30"
       },
       "discriminant": "fixed_term_early",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_half_table_of_the_fixed_terms",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato-near-the-term]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-near-the-term]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-first-level]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[intermedio]"
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_half_table_of_the_fixed_terms",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[impiegato-near-the-term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-near-the-term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[operaio-first-level]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_an_early_resignation_of_a_fixed_term[intermedio]"
       ],
       "remediation": "Art. 30; recheck at the next renewal."
     },
@@ -2537,19 +2537,19 @@
         "section": "Art. 12 impiegati"
       },
       "discriminant": "impiegati_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato-untrained]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[seventh]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[sixth]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fifth]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fourth]"
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_impiegati[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato-untrained]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[seventh]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[sixth]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fifth]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[fourth]"
       ],
       "remediation": "Art. 12 impiegati; recheck at the next renewal."
     },
@@ -2562,15 +2562,15 @@
         "section": "Art. 8 intermedi"
       },
       "discriminant": "intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[intermedio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[intermedio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[intermedio]"
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_months_of_the_intermedi[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[intermedio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[intermedio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_day_of_the_fifth_year[intermedio]"
       ],
       "remediation": "Art. 8 intermedi; recheck at the next renewal."
     },
@@ -2583,17 +2583,17 @@
         "section": "Art. 16 operai"
       },
       "discriminant": "operai_training",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[resignation]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio-first-level]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-untrained]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-first-level]"
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_weeks_of_the_operai[resignation]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_the_indemnity[operaio-first-level]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-untrained]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tessile_pmi_notice_text.py::test_a_certified_training_adds_a_month_to_a_resignation[operaio-first-level]"
       ],
       "remediation": "Art. 16 operai; recheck at the next renewal."
     },
@@ -2681,7 +2681,7 @@
         "section": "Art. 5 impiegati"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2696,7 +2696,7 @@
         "section": "Art. 4 intermedi"
       },
       "discriminant": "intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2726,7 +2726,7 @@
         "section": "Art. 13 operai"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],

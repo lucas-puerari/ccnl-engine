@@ -6,9 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.working_time.flat_pay.rules import flat_pay_divisor
 
 _CCNL = load_ccnl("lavoro-domestico-non-convivente")
 

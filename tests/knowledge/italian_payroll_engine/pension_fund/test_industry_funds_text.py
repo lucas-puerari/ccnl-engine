@@ -38,8 +38,8 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.pension_fund.builders import (
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.pension_fund.builders import (
     member_run,
     posted,
     shares,

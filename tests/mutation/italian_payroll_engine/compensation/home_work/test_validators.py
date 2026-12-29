@@ -6,23 +6,23 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.home_work.policies import HomeWorkBasis
-from ccnl_engine.compensation.home_work.validators import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.compensation.home_work.policies import HomeWorkBasis
+from italian_payroll_engine.compensation.home_work.validators import (
     EXPENSES_TAXED,
     FUND_ELEMENTS,
     home_work_issues,
 )
-from ccnl_engine.compensation.proration.hourly import HourlyBasis
-from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.types import present
-from ccnl_engine.variable_pay.commission.rules import with_commission
+from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.commission.rules import with_commission
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationIssue
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("comunicazione-artigianato-confartigianato")
 _TABLE = MonthlyPayChain(base=Decimal(1730), seniority=Decimal(0), allowances=())

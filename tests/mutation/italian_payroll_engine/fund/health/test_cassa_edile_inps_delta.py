@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.fund.health.rules import cassa_edile_inps_delta
+from italian_payroll_engine.fund.health.rules import cassa_edile_inps_delta
 
 _D = Decimal
 

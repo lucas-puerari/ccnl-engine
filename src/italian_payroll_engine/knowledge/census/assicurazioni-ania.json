@@ -26,7 +26,7 @@
         "section": "art. 33"
       },
       "discriminant": "accrual_and_cash_out",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "art. 33"
       },
       "discriminant": "admin_5_or_6_days_and_production_contact",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Art. 33"
       },
       "discriminant": "admin_and_production",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Allegato 2/B"
       },
       "discriminant": "admin_post_1999",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Allegato 2/A"
       },
       "discriminant": "admin_pre_1999",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -521,7 +521,7 @@
         "section": "Allegato 2/D"
       },
       "discriminant": "functionary_post_1999",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -536,7 +536,7 @@
         "section": "Allegato 2/C"
       },
       "discriminant": "functionary_pre_1999",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -656,7 +656,7 @@
         "section": "Allegato 2/E"
       },
       "discriminant": "profile_j",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[3].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[3].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
@@ -671,11 +671,11 @@
         "section": "Allegato 2/F"
       },
       "discriminant": "quadro",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[1].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#levels[1].fixed_allowances",
       "calculation": "fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_quadri_of_a_shared_level_text.py::test_the_ania_quadro_of_the_sixth_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_quadri_of_a_shared_level_text.py::test_the_ania_quadro_of_the_sixth_level"
       ],
       "remediation": "Recheck the amount against Allegato 2/F at the next table."
     },
@@ -688,7 +688,7 @@
         "section": "Art. 118"
       },
       "discriminant": "june_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -703,7 +703,7 @@
         "section": "Art. 156"
       },
       "discriminant": "producer_fixed_component",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
       "calculation": "fourteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -763,7 +763,7 @@
         "section": "art. 100-101"
       },
       "discriminant": "profile_weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
       "calculation": "hourly_base",
       "state": "unverified",
       "scenarios": [],
@@ -778,7 +778,7 @@
         "section": "Art. 110"
       },
       "discriminant": "schedule_divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
       "calculation": "hourly_base",
       "state": "unverified",
       "scenarios": [],
@@ -793,7 +793,7 @@
         "section": "art. 98"
       },
       "discriminant": "working_hours_by_profile",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
       "calculation": "hourly_base",
       "state": "unverified",
       "scenarios": [],
@@ -1018,11 +1018,11 @@
         "section": "Art. 110"
       },
       "discriminant": "emergency_overtime_45_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1125,12 +1125,12 @@
         "section": "Art. 110"
       },
       "discriminant": "ordinary_25_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[level-L7]",
-        "tests/knowledge/ccnl_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[level-L7]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ania_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1683,7 +1683,7 @@
         "section": "art. 44"
       },
       "discriminant": "commission_and_rolling_window",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1713,7 +1713,7 @@
         "section": "art. 44"
       },
       "discriminant": "inail_offset_and_40_month_reset",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1743,7 +1743,7 @@
         "section": "Art. 44"
       },
       "discriminant": "ordinary_and_serious_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1758,7 +1758,7 @@
         "section": "art. 15"
       },
       "discriminant": "ordinary_comporto_2022",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1773,7 +1773,7 @@
         "section": "art. 44"
       },
       "discriminant": "paid_comporto_and_commissions",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1803,7 +1803,7 @@
         "section": "Art. 46"
       },
       "discriminant": "rolling_window",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1878,11 +1878,11 @@
         "section": "Annex 10 art. 7"
       },
       "discriminant": "ordinary_two_thirds_one_third",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.solidarity_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.solidarity_fund",
       "calculation": "solidarity_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/test_ania_solidarity.py::test_permanent_worker_pays_the_fund"
+        "tests/mutation/italian_payroll_engine/fund/test_ania_solidarity.py::test_permanent_worker_pays_the_fund"
       ],
       "remediation": "Exact CCNL-specific pytest nodes collected; values match the cited provision."
     },
@@ -1910,11 +1910,11 @@
         "section": "Art. 111"
       },
       "discriminant": "holiday_not_rest_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[holiday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1942,11 +1942,11 @@
         "section": "Art. 112"
       },
       "discriminant": "weekly_rest_30_percent_and_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[rest-day]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_ania_is_a_twelfth_of_the_year[rest-day]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -2139,12 +2139,12 @@
         "section": "Art. 140"
       },
       "discriminant": "functionary_seven_ten_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-299-dismissal-7]",
-        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-300-dismissal-10]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-299-dismissal-7]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-300-dismissal-10]"
       ],
       "remediation": "Exact CCNL-specific pytest nodes collected; values match the cited provision."
     },
@@ -2172,11 +2172,11 @@
         "section": "Art. 71"
       },
       "discriminant": "ordinary_25_plus",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-dismissal-9]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-dismissal-9]"
       ],
       "remediation": "Recheck 9 months non-functionary, 10 months functionary. against the renewal and functionary clause."
     },
@@ -2189,11 +2189,11 @@
         "section": "Art. 71"
       },
       "discriminant": "ordinary_under_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-299-dismissal-6]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-299-dismissal-6]"
       ],
       "remediation": "Recheck 6 months non-functionary, 7 months functionary. against the renewal and functionary clause."
     },
@@ -2221,11 +2221,11 @@
         "section": "Art. 71"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-resignation-1]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-resignation-1]"
       ],
       "remediation": "Recheck One month on resignation. against the renewal and functionary clause."
     },
@@ -2373,7 +2373,7 @@
         "section": "Art. 118"
       },
       "discriminant": "december_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
@@ -2883,7 +2883,7 @@
         "section": "art. 44"
       },
       "discriminant": "ordinary_serious_and_hospital",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],
@@ -2898,7 +2898,7 @@
         "section": "art. 44"
       },
       "discriminant": "paid_comporto_and_commissions",
-      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],

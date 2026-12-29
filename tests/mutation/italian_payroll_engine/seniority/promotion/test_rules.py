@@ -6,15 +6,15 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import SeniorityPromotion
-from ccnl_engine.seniority.promotion.rules import (
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import SeniorityPromotion
+from italian_payroll_engine.seniority.promotion.rules import (
     before_promotion,
     moved,
     trail_of,
     with_promotion,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _MARCH, _MAY, _JULY = date(2026, 3, 10), date(2026, 5, 1), date(2026, 7, 1)
 _FROM_4 = SeniorityPromotion(_MARCH, "4")

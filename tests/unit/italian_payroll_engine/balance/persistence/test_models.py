@@ -6,14 +6,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.persistence.models import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.models import (
     SchemaMigration,
     StateOrigin,
     StateProducer,
     StoredState,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _CURRENT = PeriodState.SCHEMA_VERSION
 _ENGINE = StateProducer(StateOrigin.ENGINE, "1.0.0", "2026.1")

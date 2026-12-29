@@ -5,16 +5,19 @@ Answers what the engine covers before any run.
 
 from __future__ import annotations
 
-from ccnl_engine.agreement.family.models import ContractFamily, FamilyAssignment
-from ccnl_engine.agreement.validity.models import ValidityWindow
-from ccnl_engine.capability.registry.models import (
+from italian_payroll_engine.agreement.family.models import (
+    ContractFamily,
+    FamilyAssignment,
+)
+from italian_payroll_engine.agreement.validity.models import ValidityWindow
+from italian_payroll_engine.capability.registry.models import (
     CapabilityCatalog,
     CapabilityEntry,
     CapabilityImplementation,
 )
-from ccnl_engine.catalog.family.services import list_families
-from ccnl_engine.catalog.level.models import LevelSummary
-from ccnl_engine.catalog.loaders import (
+from italian_payroll_engine.catalog.family.services import list_families
+from italian_payroll_engine.catalog.level.models import LevelSummary
+from italian_payroll_engine.catalog.loaders import (
     CcnlId,
     ContractSummary,
     Jurisdiction,
@@ -23,17 +26,17 @@ from ccnl_engine.catalog.loaders import (
     regions,
     search_ccnls,
 )
-from ccnl_engine.provenance.ruleset.assurance.models import (
+from italian_payroll_engine.provenance.ruleset.assurance.models import (
     AssuranceAxes,
     RulesetAssurance,
     RulesetKind,
 )
-from ccnl_engine.provenance.ruleset.models import (
+from italian_payroll_engine.provenance.ruleset.models import (
     RulesetIdentity,
     RulesetReadiness,
 )
-from ccnl_engine.provenance.source.models import SourceDocument
-from ccnl_engine.sector.raw.loaders import supported_tax_years
+from italian_payroll_engine.provenance.source.models import SourceDocument
+from italian_payroll_engine.sector.raw.loaders import supported_tax_years
 
 __all__ = [
     "AssuranceAxes",

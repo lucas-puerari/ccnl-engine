@@ -13,24 +13,24 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.models import SickPayRules
-from ccnl_engine.sickness.day.rules import (
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
     classify_days,
 )
-from ccnl_engine.sickness.day.unit.rules import segment_units
-from ccnl_engine.sickness.indemnity.models import (
+from italian_payroll_engine.sickness.day.unit.rules import segment_units
+from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.models import SicknessRules
-from ccnl_engine.sickness.integration.tier import SicknessTier
-from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _HALF = Decimal("0.50")
 _TWO_THIRDS = Decimal("0.6666")

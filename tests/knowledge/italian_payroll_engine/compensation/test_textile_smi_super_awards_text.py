@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import IndividualElement
-from tests.knowledge.ccnl_engine.compensation.test_textile_smi_finishing_text import (
+from italian_payroll_engine.inputs import IndividualElement
+from tests.knowledge.italian_payroll_engine.compensation.test_textile_smi_finishing_text import (  # noqa: E501
     _amount,
     _pay,
 )

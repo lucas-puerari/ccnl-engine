@@ -14,11 +14,14 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.family.inputs import DependentRelationship, FamilyComposition
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.surtax.stage.rules import compute_surtax
-from tests.integration.ccnl_engine.family.builders import declared_dependent
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.family.inputs import (
+    DependentRelationship,
+    FamilyComposition,
+)
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.stage.rules import compute_surtax
+from tests.integration.italian_payroll_engine.family.builders import declared_dependent
 
 _DISABLED = FamilyComposition(taxpayer_disabled=True)
 

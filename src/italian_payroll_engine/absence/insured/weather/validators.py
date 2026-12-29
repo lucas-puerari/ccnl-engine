@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
+from italian_payroll_engine.absence.insured.weather.inputs import WeatherStopEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

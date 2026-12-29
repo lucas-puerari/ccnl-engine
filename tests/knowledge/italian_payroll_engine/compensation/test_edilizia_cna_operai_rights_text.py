@@ -27,16 +27,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollRun
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import HardshipWorkEvent, OvertimeEvent, SicknessEpisode
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
-from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
+    HardshipWorkEvent,
+    OvertimeEvent,
+    SicknessEpisode,
+)
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
+    building_payslip,
+)
+from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 

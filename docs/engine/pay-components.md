@@ -12,7 +12,7 @@ Per gran parte dei contratti mensilizzati servono entrambi i valori. Nel lavoro 
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -20,7 +20,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent, WeeklyHours
+from italian_payroll_engine.inputs import Permanent, WeeklyHours
 
 engine = PayrollEngine.bundled()
 
@@ -85,7 +85,7 @@ Per un elemento assorbibile (`absorbable=True`) passa `as_of`, la data dell'impo
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.inputs import IndividualElement
+from italian_payroll_engine.inputs import IndividualElement
 
 superminimo = IndividualElement(
     "superminimo", Decimal(200), absorbable=True, as_of=date(2026, 1, 1)
@@ -212,7 +212,7 @@ Non calcola qui la rivalutazione infrannuale alla cessazione (la liquidazione la
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -220,7 +220,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, TfrFundBalance
+from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, TfrFundBalance
 
 engine = PayrollEngine.bundled()
 result = engine.calculate_period(

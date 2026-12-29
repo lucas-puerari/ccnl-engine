@@ -5,11 +5,11 @@ from __future__ import annotations
 import pickle
 from datetime import date
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.run.models import PayrollRunId, RunKind
-from ccnl_engine.year.coverage.models import UncoveredRun
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
+from italian_payroll_engine.year.coverage.models import UncoveredRun
 
 _PAYMENT = PaymentId(
     PayrollRunId(year=2026, month=1, kind=RunKind.REGULAR), date(2026, 1, 27)

@@ -1,13 +1,13 @@
 """Public inputs of one payroll run.
 
 :class:`PeriodInput` describes one payroll run; the year plans
-(:class:`~ccnl_engine.year.competence.inputs.CompetenceYearPlan`,
-:class:`~ccnl_engine.year.tax_year.inputs.TaxYearPlan`) every run of
+(:class:`~italian_payroll_engine.year.competence.inputs.CompetenceYearPlan`,
+:class:`~italian_payroll_engine.year.tax_year.inputs.TaxYearPlan`) every run of
 a tax year.  Both group
-the facts by owner: :class:`~ccnl_engine.employment.inputs.Employment`
+the facts by owner: :class:`~italian_payroll_engine.employment.inputs.Employment`
 for the contract and the worker,
-:class:`~ccnl_engine.employer.inputs.EmployerProfile` for the
-employer, :class:`~ccnl_engine.irpef.declaration.inputs.PriorYearTaxFacts`
+:class:`~italian_payroll_engine.employer.inputs.EmployerProfile` for the
+employer, :class:`~italian_payroll_engine.irpef.declaration.inputs.PriorYearTaxFacts`
 for what the tax regimes read once a year, and :class:`PeriodFacts` for what
 holds in one run.  Every input is validated on construction.
 """
@@ -18,29 +18,29 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.payment.models import PaymentId
-from ccnl_engine.collection.validators import items_of_type, tuple_of
-from ccnl_engine.employer.inputs import EmployerProfile
-from ccnl_engine.employment.apprentice.inputs import Apprentice
-from ccnl_engine.employment.apprentice.rules import on_month
-from ccnl_engine.employment.inputs import Employment
-from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.period.facts.inputs import PeriodFacts as PeriodFacts  # noqa: PLC0414
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.validators import reject, require_date, require_instances
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.employer.inputs import EmployerProfile
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.apprentice.rules import on_month
+from italian_payroll_engine.employment.inputs import Employment
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.period.facts.inputs import PeriodFacts as PeriodFacts  # noqa: PLC0414
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.validators import reject, require_date, require_instances
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.change.rules import MonthSegment
-    from ccnl_engine.employment.contract.types import Permanent
-    from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-    from ccnl_engine.extra_month.days import PlanAccrualDays
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.withholding.schedule.models import WithholdingSchedule
+    from italian_payroll_engine.compensation.change.rules import MonthSegment
+    from italian_payroll_engine.employment.contract.types import Permanent
+    from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+    from italian_payroll_engine.extra_month.days import PlanAccrualDays
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 
 __all__ = ["PeriodFacts", "PeriodInput"]
 
@@ -52,7 +52,7 @@ class PeriodInput:
     Attributes:
         run: The run: its month, year and kind.
         payment_date: Date the run is paid.  Selects the tax year
-            (:class:`~ccnl_engine.calendar.tax_year.rules.TaxYearPolicy`).
+            (:class:`~italian_payroll_engine.calendar.tax_year.rules.TaxYearPolicy`).
         employment: Contract, level and worker facts.
         employer: The employer.  Required: its headcount selects the INPS
             rate tier.
@@ -69,7 +69,7 @@ class PeriodInput:
             ``opening_state``, the result is not payable.
         opening_state: State entering the run, with the history of the
             employment.  The default
-            :meth:`~ccnl_engine.balance.models.PeriodState.zero`
+            :meth:`~italian_payroll_engine.balance.models.PeriodState.zero`
             is the fact only for the first run of an employment whose
             ``employment_period`` starts in the run month; pass the
             ``closing_state`` of the previous run within a tax year,

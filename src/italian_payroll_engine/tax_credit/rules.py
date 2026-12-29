@@ -14,15 +14,15 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.irpef.deduction.rules import (
+from italian_payroll_engine.irpef.deduction.rules import (
     for_days,
 )
-from ccnl_engine.irpef.rules import DAYS_IN_YEAR
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.irpef.rules import DAYS_IN_YEAR
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.models import WorkDeductionRules
-    from ccnl_engine.tax_credit.models import (
+    from italian_payroll_engine.irpef.models import WorkDeductionRules
+    from italian_payroll_engine.tax_credit.models import (
         SommaEsenteRules,
         TrattamentoIntegrativoRules,
         UlterioreDetrazioneRules,
@@ -171,7 +171,8 @@ def ulteriore_detrazione_lavoro(
     - ``rc > threshold_high``: zero.
 
     The full-year amount, rounded to cents, is proportioned to
-    ``eligible_work_days / 365`` by :func:`~ccnl_engine.irpef.deduction.rules.for_days`.
+    ``eligible_work_days / 365`` by
+    :func:`~italian_payroll_engine.irpef.deduction.rules.for_days`.
     Pass ``eligible_work_days=365`` (the default) for a full year.
 
     Args:

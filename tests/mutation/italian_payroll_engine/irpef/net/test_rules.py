@@ -21,9 +21,12 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.irpef.models import WorkDeductionMinimum
-from ccnl_engine.irpef.net.rules import CapacityTest, NetIrpef, net_irpef
-from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026, make_year_rules
+from italian_payroll_engine.irpef.models import WorkDeductionMinimum
+from italian_payroll_engine.irpef.net.rules import CapacityTest, NetIrpef, net_irpef
+from tests.unit.italian_payroll_engine.builders import (
+    WORK_DEDUCTION_2026,
+    make_year_rules,
+)
 
 #: The rules carry the 16-ter block, so the test fails if the engine uses it.
 _RULES = make_year_rules(

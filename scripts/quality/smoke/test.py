@@ -15,7 +15,7 @@ from decimal import Decimal
 from importlib.resources import files
 from pathlib import Path
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,8 +23,8 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.catalog import get_ccnl
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.catalog import get_ccnl
+from italian_payroll_engine.inputs import Permanent
 
 
 def main() -> int:
@@ -88,7 +88,9 @@ def _installed(path: str) -> object:
     Returns:
         The decoded ``<path>.gz`` of the installed package.
     """
-    packed = files("ccnl_engine.knowledge").joinpath(*f"{path}.gz".split("/"))
+    packed = files("italian_payroll_engine.knowledge").joinpath(
+        *f"{path}.gz".split("/")
+    )
     return json.loads(gzip.decompress(packed.read_bytes()).decode("utf-8"))
 
 
@@ -101,7 +103,7 @@ def _knowledge_parity() -> int:
     Returns:
         0 when the list and the content match; 1 otherwise.
     """
-    source = Path("src/ccnl_engine/knowledge")
+    source = Path("src/italian_payroll_engine/knowledge")
     expected = json.loads((source / _MANIFEST).read_text(encoding="utf-8"))
     if _installed(_MANIFEST) != expected:
         print("FAIL: the installed knowledge manifest differs from the source one")

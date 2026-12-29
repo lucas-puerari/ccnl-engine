@@ -13,11 +13,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
-from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
+from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.compensation.builders import domestic_month
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 _DAY = date(2026, 3, 8)
 _OVERTIME = OvertimeEvent(_DAY, Decimal(10), kind=OvertimeKind.HOLIDAY)

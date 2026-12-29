@@ -7,9 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.inputs import ImportedRatei
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 _FIELDS: dict[str, object] = {
     "kind": "fourteenth",

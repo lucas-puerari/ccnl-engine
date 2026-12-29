@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import NightShiftEvent
-from ccnl_engine.working_time.supplement.models import SupplementBand
-from tests.knowledge.ccnl_engine.chimica_cases import month
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import NightShiftEvent
+from italian_payroll_engine.working_time.supplement.models import SupplementBand
+from tests.knowledge.italian_payroll_engine.chimica_cases import month
 
 
 def _band() -> SupplementBand:

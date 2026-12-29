@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employer.option.models import PATRON_PERMITS, EmployerOption
-from ccnl_engine.employer.option.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employer.option.models import PATRON_PERMITS, EmployerOption
+from italian_payroll_engine.employer.option.rules import (
     OPTIONS_FACT,
     check_options,
     option_choice,
     option_issue,
     option_unknown,
 )
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 _DEFAULTED = load_ccnl(
     "logistica-trasporto-confetra-viaggiante"

@@ -17,38 +17,38 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.context.models import EffectiveDateContext
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.event.allocation.services import _process_events
-from ccnl_engine.event.facade import BonusEvent, TravelAllowanceEvent
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.context.models import EffectiveDateContext
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.allocation.services import _process_events
+from italian_payroll_engine.event.facade import BonusEvent, TravelAllowanceEvent
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.reconciliation.validators import reconcile
-from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
-from ccnl_engine.variable_pay.travel.handlers import (
+from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.travel.handlers import (
     TravelAllowanceAssessment,
 )
-from ccnl_engine.variable_pay.travel.rules import discounted_daily
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+from italian_payroll_engine.variable_pay.travel.rules import discounted_daily
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 from scripts.provenance.rules import KNOWLEDGE_DIR
 
 if TYPE_CHECKING:
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
 
 _DAY = date(2026, 3, 10)
 _RULES = load_variable_pay_rules(2026).travel_allowance

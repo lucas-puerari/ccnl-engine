@@ -39,16 +39,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PayrollRun
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode, WorkInjuryEvent
-from ccnl_engine.extra_month.insurer.services import RATEI_UNKNOWN
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from tests.knowledge.ccnl_engine.builders_autoscuole import autoscuole_run
+from italian_payroll_engine import PayrollEngine, PayrollRun
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.events import (
+    LeaveTakenEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.extra_month.insurer.services import RATEI_UNKNOWN
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from tests.knowledge.italian_payroll_engine.builders_autoscuole import autoscuole_run
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _BASE = InpsSicknessBase(Decimal("1509.81"), Decimal(0))
 _JUNE = SicknessEpisode("S1", date(2026, 6, 1), date(2026, 6, 30), inps_base=_BASE)

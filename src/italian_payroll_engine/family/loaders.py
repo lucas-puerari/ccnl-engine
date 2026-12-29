@@ -6,9 +6,9 @@ from functools import cache
 
 from pydantic import ValidationError
 
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.family.models import FamilyDeductionRules
-from ccnl_engine.sector.raw.loaders import _try_ruleset, read_year_json
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.family.models import FamilyDeductionRules
+from italian_payroll_engine.sector.raw.loaders import _try_ruleset, read_year_json
 
 
 @cache
@@ -23,7 +23,7 @@ def load_family_deduction_rules(year: int) -> FamilyDeductionRules:
         year: Fiscal year (e.g. ``2026``).
 
     Returns:
-        A :class:`~ccnl_engine.family.models.FamilyDeductionRules`
+        A :class:`~italian_payroll_engine.family.models.FamilyDeductionRules`
         with all deduction parameters validated.
 
     Raises:

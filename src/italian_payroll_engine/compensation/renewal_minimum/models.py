@@ -8,7 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from ccnl_engine.provenance.source.models import SourceLocation
+from italian_payroll_engine.provenance.source.models import SourceLocation
 
 __all__ = ["RenewalAgreement", "RenewalAllowance"]
 

@@ -75,8 +75,8 @@ Per le mensilità aggiuntive, metti in `extra_month_windows` un `ImportedRatei` 
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import (
     ExtraMonthKind,
     ImportedRatei,
     InpsBaseYtd,
@@ -113,8 +113,8 @@ L'esempio completo è in `docs/examples/takeover/example.py`: salva lo stato imp
 ```python
 from decimal import Decimal
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.inputs import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
     RecoveryObligation,

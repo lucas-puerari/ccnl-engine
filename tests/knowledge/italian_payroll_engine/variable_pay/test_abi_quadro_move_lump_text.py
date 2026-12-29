@@ -7,8 +7,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from ccnl_engine.events import BonusEvent
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.events import BonusEvent
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 

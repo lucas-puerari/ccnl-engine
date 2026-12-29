@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.voce import rules as voce
+from italian_payroll_engine.pay_item.voce import rules as voce
 
 if TYPE_CHECKING:
     from decimal import Decimal

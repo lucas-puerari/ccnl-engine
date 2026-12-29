@@ -13,12 +13,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.compensation.individual.inputs import IndividualElement
-from ccnl_engine.events import BonusEvent, NursingRestEvent
-from ccnl_engine.inputs import WeeklyHours, WorkerCategory
-from ccnl_engine.period.results import PeriodResult
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.events import BonusEvent, NursingRestEvent
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 

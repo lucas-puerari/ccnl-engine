@@ -23,9 +23,9 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.training.models import TrainingExtension
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.training.models import TrainingExtension
 
 __all__ = ["FixedTermEnd", "FixedTermResignation"]
 

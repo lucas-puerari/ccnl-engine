@@ -16,8 +16,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 _CCNL = load_ccnl("commercio-confcommercio")
 _RULES = None if _CCNL.work_rules is None else _CCNL.work_rules.notice

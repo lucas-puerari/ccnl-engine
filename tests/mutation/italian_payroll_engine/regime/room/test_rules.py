@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.regime.room.rules import SubstituteRoom, shared_room
+from italian_payroll_engine.regime.room.rules import SubstituteRoom, shared_room
 
 _WANTED = SubstituteRoom(
     renewal=Decimal(100), minimum=Decimal(30), work_time=Decimal(200)

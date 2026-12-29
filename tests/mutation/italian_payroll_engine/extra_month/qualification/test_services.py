@@ -6,24 +6,34 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.event.facade import AbsenceEvent, OvertimeEvent
-from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken, SicknessEpisode
-from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-from ccnl_engine.extra_month.qualification.services import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.event.facade import AbsenceEvent, OvertimeEvent
+from italian_payroll_engine.events import (
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    SicknessEpisode,
+)
+from italian_payroll_engine.extra_month.models import (
+    ExtraMonthAccrual,
+    MonthAccrualRule,
+)
+from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     run_non_accruing_days,
     termination_settlements,
 )
-from ccnl_engine.extra_month.schedule.models import AccrualWindow, ExtraMonthKind
-from ccnl_engine.inputs import SeniorityFact, SenioritySource
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 _YEAR = 2026
 

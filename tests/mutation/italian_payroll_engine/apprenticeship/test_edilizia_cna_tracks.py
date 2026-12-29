@@ -12,11 +12,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.apprenticeship.selection import select_track
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import MissingRequiredFactError
-from ccnl_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.inputs import Apprentice, WorkerCategory
 
 _CCNL = load_ccnl("edilizia-artigianato-cna")
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO

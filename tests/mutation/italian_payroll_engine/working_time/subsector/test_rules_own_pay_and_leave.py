@@ -8,18 +8,24 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.sickness.variant.rules import with_sickness_variant
-from ccnl_engine.working_time.subsector.models import SubsectorRules
-from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
+from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.models import LeaveRules, WeekDaysLeave
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.tfr.models import (
+    SupplementTfr,
+    SupplementTfrRule,
+)
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 _CCNL = load_ccnl("ceramica-industria-confindustria")

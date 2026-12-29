@@ -3,11 +3,11 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.seniority.earned import EarnedIncrements
-from ccnl_engine.seniority.repricing.rules import earned_seniority
-from ccnl_engine.seniority.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.repricing.rules import earned_seniority
+from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
     _seniority_amount,
     increments_apply,

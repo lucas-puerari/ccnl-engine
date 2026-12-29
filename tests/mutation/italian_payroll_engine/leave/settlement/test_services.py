@@ -8,31 +8,34 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.event.total.handlers import _EventTotals
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.handlers import LeaveTerms
-from ccnl_engine.leave.models import (
+from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.models import (
     LeaveRules,
 )
-from ccnl_engine.leave.permit.models import PermitHours, PermitRules
-from ccnl_engine.leave.services import RunLeave
-from ccnl_engine.leave.settlement.basis.models import LeaveTermination
-from ccnl_engine.leave.settlement.models import SettlementTerms
-from ccnl_engine.leave.settlement.services import settle_leave
-from ccnl_engine.leave.types import LeaveBucket
-from ccnl_engine.pay_item.facade import CompetencePeriod
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.pay_item.policies import PolicyContext
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.services import RunLeave
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from italian_payroll_engine.leave.settlement.services import settle_leave
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _PERMIT = PermitRules(
     bucket=LeaveBucket.EX_FESTIVITA, annual_hours=(PermitHours(hours=Decimal(32)),)

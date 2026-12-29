@@ -5,69 +5,81 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.limitation.services import run_limitations
-from ccnl_engine.assurance.rule_source.services import (
+from italian_payroll_engine.assurance.limitation.services import run_limitations
+from italian_payroll_engine.assurance.rule_source.services import (
     missing_source_issues,
     run_rule_sources,
     weakest_by_capability,
 )
-from ccnl_engine.assurance.ruleset.services import run_rulesets
-from ccnl_engine.balance.closing.services import RunOutcome, closing_state
-from ccnl_engine.capability.registry.services import capability_report, case_facts
-from ccnl_engine.compensation.entry.absences import entry_absences
-from ccnl_engine.compensation.home_work.validators import home_work_issues
-from ccnl_engine.compensation.meal.services import meal_benefit_issue
-from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
-from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
-from ccnl_engine.compensation.service_percentage.validators import (
+from italian_payroll_engine.assurance.ruleset.services import run_rulesets
+from italian_payroll_engine.balance.closing.services import RunOutcome, closing_state
+from italian_payroll_engine.capability.registry.services import (
+    capability_report,
+    case_facts,
+)
+from italian_payroll_engine.compensation.entry.absences import entry_absences
+from italian_payroll_engine.compensation.home_work.validators import home_work_issues
+from italian_payroll_engine.compensation.meal.services import meal_benefit_issue
+from italian_payroll_engine.compensation.proration.holiday import paid_holiday_issue
+from italian_payroll_engine.compensation.renewal_minimum.services import renewal_minimum
+from italian_payroll_engine.compensation.service_percentage.validators import (
     service_percentage_issues,
 )
-from ccnl_engine.contribution.additional_ivs.rules import (
+from italian_payroll_engine.contribution.additional_ivs.rules import (
     MONTHLY_COMPONENT,
     SETTLEMENT_COMPONENT,
 )
-from ccnl_engine.contribution.additional_ivs.services import additional_ivs_issue
-from ccnl_engine.contribution.base.other_employment.services import (
+from italian_payroll_engine.contribution.additional_ivs.services import (
+    additional_ivs_issue,
+)
+from italian_payroll_engine.contribution.base.other_employment.services import (
     other_employers_issue,
 )
-from ccnl_engine.contribution.minimum_base.notice.services import minimum_base_issues
-from ccnl_engine.contribution.naspi.services import naspi_issue
-from ccnl_engine.contribution.rate.rules import category_rate_issue
-from ccnl_engine.decision.models import CalculationIssue
-from ccnl_engine.decision.rules import with_open_facts
-from ccnl_engine.employment.fact.category.rules import (
+from italian_payroll_engine.contribution.minimum_base.notice.services import (
+    minimum_base_issues,
+)
+from italian_payroll_engine.contribution.naspi.services import naspi_issue
+from italian_payroll_engine.contribution.rate.rules import category_rate_issue
+from italian_payroll_engine.decision.models import CalculationIssue
+from italian_payroll_engine.decision.rules import with_open_facts
+from italian_payroll_engine.employment.fact.category.rules import (
     once_per_category,
     pay_category_issue,
 )
-from ccnl_engine.employment.fact.services import fact_issues
-from ccnl_engine.extra_month.balance.services import run_windows
-from ccnl_engine.extra_month.decision.services import accrual_issue, run_accruals
-from ccnl_engine.extra_month.insurer.services import recorded_ratei
-from ccnl_engine.extra_month.liquidation.services import settlement_issues
-from ccnl_engine.extra_month.progress.services import run_extra_month_progress
-from ccnl_engine.fund.contractual.deferral.rules import deferral_issue
-from ccnl_engine.fund.health.run import run_funds
-from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.services import _sum_ledger
-from ccnl_engine.pension_fund.decision.services import pension_fund_issue
-from ccnl_engine.period.payslip.services import check_net_covered, run_facts
-from ccnl_engine.period.result.rules import employer_cost
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.reconciliation.validators import check_period
-from ccnl_engine.seniority.promotion.services import seniority_issues
-from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
-from ccnl_engine.termination.notice.deferral.rules import notice_spans
-from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
-from ccnl_engine.withholding.cap.services import run_net
+from italian_payroll_engine.employment.fact.services import fact_issues
+from italian_payroll_engine.extra_month.balance.services import run_windows
+from italian_payroll_engine.extra_month.decision.services import (
+    accrual_issue,
+    run_accruals,
+)
+from italian_payroll_engine.extra_month.insurer.services import recorded_ratei
+from italian_payroll_engine.extra_month.liquidation.services import settlement_issues
+from italian_payroll_engine.extra_month.progress.services import (
+    run_extra_month_progress,
+)
+from italian_payroll_engine.fund.contractual.deferral.rules import deferral_issue
+from italian_payroll_engine.fund.health.run import run_funds
+from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_issue
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.services import _sum_ledger
+from italian_payroll_engine.pension_fund.decision.services import pension_fund_issue
+from italian_payroll_engine.period.payslip.services import check_net_covered, run_facts
+from italian_payroll_engine.period.result.rules import employer_cost
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.reconciliation.validators import check_period
+from italian_payroll_engine.seniority.promotion.services import seniority_issues
+from italian_payroll_engine.severance.revaluation.services import tfr_revaluation_issues
+from italian_payroll_engine.termination.notice.deferral.rules import notice_spans
+from italian_payroll_engine.variable_pay.benefit.results import BenefitBreakdown
+from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.decision.models import CalculationDecision
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.posting.services import RunCredits, RunPostings
-    from ccnl_engine.period.step.services import (
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.posting.services import RunCredits, RunPostings
+    from italian_payroll_engine.period.step.services import (
         RunAmounts,
         RunEvents,
     )

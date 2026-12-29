@@ -15,7 +15,7 @@ def test_shift_leave_divisor_is_declared_not_signed() -> None:
     """Keep the contractual inclusion distinct from the chosen divisors."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/agreement"
+        / "src/italian_payroll_engine/knowledge/agreement"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     agreement = json.loads(path.read_text())

@@ -18,10 +18,10 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import Apprentice, TerminationCause, WorkerCategory
-from ccnl_engine.pay_item.rounding.policies import money
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
-from tests.knowledge.ccnl_engine.termination.builders import (
+from italian_payroll_engine.inputs import Apprentice, TerminationCause, WorkerCategory
+from italian_payroll_engine.pay_item.rounding.policies import money
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
     length,

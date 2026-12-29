@@ -15,17 +15,17 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.selection import _band
-from ccnl_engine.termination.notice.week.rules import week_issues
-from tests.knowledge.ccnl_engine.fism_cases import school
-from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.selection import _band
+from italian_payroll_engine.termination.notice.week.rules import week_issues
+from tests.knowledge.italian_payroll_engine.fism_cases import school
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _ACT = date(2026, 3, 31)

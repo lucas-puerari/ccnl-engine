@@ -2,11 +2,11 @@
 
 import pytest
 
-from ccnl_engine.agreement.types import TaxSector
-from ccnl_engine.contribution.headcount.models import InpsRawRates
-from ccnl_engine.contribution.headcount.rules import _resolve_inps
-from ccnl_engine.contribution.rate.models import InpsRates
-from ccnl_engine.sector.loaders import _raw_rules
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.contribution.headcount.models import InpsRawRates
+from italian_payroll_engine.contribution.headcount.rules import _resolve_inps
+from italian_payroll_engine.contribution.rate.models import InpsRates
+from italian_payroll_engine.sector.loaders import _raw_rules
 
 #: Fields copied unchanged from the raw block: same name on both models.
 _PASSTHROUGH = sorted(set(InpsRawRates.model_fields) & set(InpsRates.model_fields))

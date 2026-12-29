@@ -17,22 +17,26 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.base.rules import withheld_share
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.maternity_base import ratei_share
-from ccnl_engine.absence.insured.maternity_rules import MaternityRules
-from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay, maternity_pay
-from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.absence.insured.base.rules import withheld_share
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.maternity_base import ratei_share
+from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.absence.insured.rules import (
+    InsuredPay,
+    MonthPay,
+    maternity_pay,
+)
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.inputs import MaternityLeaveEvent
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _ONE = Decimal(1)
 _BASE = InpsSicknessBase(Decimal(3000), Decimal(0), paid_days=26)

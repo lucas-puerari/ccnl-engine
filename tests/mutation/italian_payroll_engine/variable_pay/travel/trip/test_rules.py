@@ -8,11 +8,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.variable_pay.travel.trip.rules import trip_overtime
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
 
 _FLAT = Decimal("350.20")
 _DAYS = TravelAllowanceEvent(

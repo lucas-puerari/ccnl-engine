@@ -5,7 +5,7 @@ transferable to the other paid at 30% (a sole parent nine), the couple
 three further months at 30%; of the months not transferable, those of the
 couple the leave's cohort gives are paid at 80% while the child is under
 six.  The months after are paid only under the income condition of c. 3,
-(:meth:`~ccnl_engine.absence.insured.parental.models.ParentalRates.beyond_rate`).
+(:meth:`~italian_payroll_engine.absence.insured.parental.models.ParentalRates.beyond_rate`).
 The prolongation for a child with a serious disability (art. 33) is paid 30%
 "per tutto il periodo" (c. 2): it consumes no counter.
 
@@ -26,17 +26,17 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+    from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
-    from ccnl_engine.absence.insured.parental.models import ParentalRates
+    from italian_payroll_engine.absence.insured.parental.models import ParentalRates
 
 __all__ = ["ParentalDays", "allocate", "cohort_unknown", "indemnity"]
 

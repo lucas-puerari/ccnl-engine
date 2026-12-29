@@ -15,7 +15,7 @@ def test_shift_average_in_extra_holiday_quota() -> None:
     """The signed festivities wording adds EUR 4 per EUR 100 monthly average."""
     path = (
         Path(__file__).resolve().parents[4]
-        / "src/ccnl_engine/knowledge/census"
+        / "src/italian_payroll_engine/knowledge/census"
         / "gomma-plastica-federazione-gomma-plastica.json"
     )
     rows = json.loads(path.read_text())["requirements"]

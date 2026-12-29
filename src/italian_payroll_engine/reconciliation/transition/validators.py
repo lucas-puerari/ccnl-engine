@@ -18,24 +18,24 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.obligation.models import carried_item_id
-from ccnl_engine.irpef.prior.rules import taken_in
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.ledger.remittance.models import FORM730_SURTAX_CODES
-from ccnl_engine.reconciliation.types import (
+from italian_payroll_engine.balance.obligation.models import carried_item_id
+from italian_payroll_engine.irpef.prior.rules import taken_in
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import FORM730_SURTAX_CODES
+from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
     ReconciliationViolation,
     _sum_account,
 )
-from ccnl_engine.run.models import run_identifier
-from ccnl_engine.tax_credit.recovery.models import InstallmentRun
+from italian_payroll_engine.run.models import run_identifier
+from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.balance.obligation.models import RecoveryObligation
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.run.models import PayrollRunId
-    from ccnl_engine.tax_credit.account.models import CreditAccount
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.balance.obligation.models import RecoveryObligation
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.run.models import PayrollRunId
+    from italian_payroll_engine.tax_credit.account.models import CreditAccount
 
 _ZERO = Decimal(0)
 

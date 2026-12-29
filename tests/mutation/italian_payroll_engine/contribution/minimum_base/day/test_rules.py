@@ -16,10 +16,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.contribution.minimum_base.day.models import WHOLE_MONTH, AbsentTime
-from ccnl_engine.contribution.minimum_base.day.rules import WorkedWeek, absent_time
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.contribution.minimum_base.day.models import (
+    WHOLE_MONTH,
+    AbsentTime,
+)
+from italian_payroll_engine.contribution.minimum_base.day.rules import (
+    WorkedWeek,
+    absent_time,
+)
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
 
 _D = Decimal
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))

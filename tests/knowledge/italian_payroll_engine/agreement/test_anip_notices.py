@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from ccnl_engine import (
+from italian_payroll_engine import (
     EmployerProfile,
     Employment,
     Headcount,
@@ -19,7 +19,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent, WorkerCategory
+from italian_payroll_engine.inputs import Permanent, WorkerCategory
 
 
 def test_may_2026_asks_once_for_the_accession_and_once_for_the_ipca() -> None:

@@ -13,9 +13,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
-from tests.mutation.ccnl_engine.termination.notice.test_handlers import _march
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import TerminationCause
+from tests.mutation.italian_payroll_engine.termination.notice.test_handlers import (
+    _march,
+)
 
 _TABACCO = "tabacco-apti"
 

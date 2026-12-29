@@ -11,28 +11,32 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING, Any
 
-from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.agreement.census.loaders import load_census
-from ccnl_engine.agreement.facade import TaxSector
-from ccnl_engine.agreement.family.loaders import load_family_catalog
-from ccnl_engine.calendar.holiday.loaders import load_national_holidays
-from ccnl_engine.capability.loaders import load_capability_catalog
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from ccnl_engine.irpef.work_deduction.loaders import load_work_deduction_rules
-from ccnl_engine.limitation.loaders import load_engine_limitations
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.sector.loaders import load_year_rules
-from ccnl_engine.severance.loaders import (
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.agreement.census.loaders import load_census
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.agreement.family.loaders import load_family_catalog
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
+from italian_payroll_engine.capability.loaders import load_capability_catalog
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from italian_payroll_engine.irpef.work_deduction.loaders import (
+    load_work_deduction_rules,
+)
+from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.severance.loaders import (
     load_tfr_revaluation_rules,
     load_tfr_settlement_rules,
 )
-from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from ccnl_engine.surtax.loaders import load_surtax_rules
-from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
-from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.territorial.loaders import load_territorial_tables
-from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.tax_credit.somma_esente.loaders import (
+    load_somma_esente_rules,
+)
+from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from italian_payroll_engine.territorial.loaders import load_territorial_tables
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from scripts.provenance.rules import KNOWLEDGE_DIR
 
 if TYPE_CHECKING:

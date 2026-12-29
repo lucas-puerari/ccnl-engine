@@ -6,9 +6,9 @@ sets no convalescence: a stated convalescence after the stay still counts.
 
 from datetime import date
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.limits import counted_out
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.limits import counted_out
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
 def test_only_the_stay_is_left_out_without_a_cap() -> None:

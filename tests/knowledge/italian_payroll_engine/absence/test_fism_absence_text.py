@@ -42,7 +42,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import (
+from italian_payroll_engine.events import (
     AbsenceEvent,
     InpsSicknessBase,
     LeaveHours,
@@ -55,8 +55,8 @@ from ccnl_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from ccnl_engine.inputs import Apprentice, FixedTerm
-from tests.knowledge.ccnl_engine.fism_cases import (
+from italian_payroll_engine.inputs import Apprentice, FixedTerm
+from tests.knowledge.italian_payroll_engine.fism_cases import (
     balance,
     item,
     items,

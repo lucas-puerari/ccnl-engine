@@ -11,11 +11,11 @@
         "section": "Art. 94"
       },
       "discriminant": "impiegati_over_eight_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/leave/handlers.py."
     },
     {
       "id": "annual_leave_impiegati_over_eight_years",
@@ -26,11 +26,11 @@
         "section": "Art. 94"
       },
       "discriminant": "impiegati_over_eight_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/leave/handlers.py."
     },
     {
       "id": "annual_leave_impiegati_proration_2023",
@@ -86,11 +86,11 @@
         "section": "Art. 78"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/leave/handlers.py."
     },
     {
       "id": "annual_leave_operai_four_weeks_2023",
@@ -101,11 +101,11 @@
         "section": "Art. 78"
       },
       "discriminant": "operai_four_weeks_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/leave/handlers.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/leave/handlers.py."
     },
     {
       "id": "apprenticeship_level_progression",
@@ -116,11 +116,11 @@
         "section": "Art. 72 E"
       },
       "discriminant": "level_progression",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
       "calculation": "apprenticeship",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/employment/."
     },
     {
       "id": "base_salary_actual_pay_components",
@@ -191,11 +191,11 @@
         "section": "Art. 46"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/proration/hourly_rules.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly_rules.py."
     },
     {
       "id": "base_salary_lower_duties_protection",
@@ -251,11 +251,11 @@
         "section": "Art. 101"
       },
       "discriminant": "pelletteria_2025_level_rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Only pelletteria levels are stored; compare every 2025 quoted level (including sector identity) and add a 2026 payroll test. Engine consumer: src/ccnl_engine/compensation/."
+      "remediation": "Only pelletteria levels are stored; compare every 2025 quoted level (including sector identity) and add a 2026 payroll test. Engine consumer: src/italian_payroll_engine/compensation/."
     },
     {
       "id": "base_salary_quadri_higher_duties_six_months",
@@ -416,15 +416,15 @@
         "section": "Art. 10, Elemento di Garanzia Retributiva"
       },
       "discriminant": "No company/territorial agreement or supplementary remuneration, employment months, part-time fraction, February payroll",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_a_superminimo_closes_the_egr",
-        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_no_egr_outside_february",
-        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[six-months]",
-        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[whole-year]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_pelli_egr_text.py::test_a_superminimo_closes_the_egr",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pelli_egr_text.py::test_no_egr_outside_february",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[six-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[whole-year]"
       ],
       "remediation": "Recheck art. 10 at the next renewal; the 230 euro paid before 2024 are not modelled."
     },
@@ -482,11 +482,11 @@
         "section": "Art. 106"
       },
       "discriminant": "employer_15_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -499,11 +499,11 @@
         "section": "Art. 106"
       },
       "discriminant": "employer_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -516,11 +516,11 @@
         "section": "Art. 106"
       },
       "discriminant": "ltc_2_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.health_funds",
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_sanimoda_and_ltc_seventeen_euro"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -533,11 +533,11 @@
         "section": "Art. 46"
       },
       "discriminant": "coefficient_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.hourly_divisor.periods",
       "calculation": "hourly_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/proration/hourly_rules.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly_rules.py."
     },
     {
       "id": "hourly_divisor_mobile_deductions",
@@ -548,11 +548,11 @@
         "section": "Art. 46"
       },
       "discriminant": "mobile_deductions",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "hourly_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "by_month_hours is stored, but verify the exact mobile-deduction formula and test an absence calculation. Engine consumer: src/ccnl_engine/compensation/proration/services.py."
+      "remediation": "by_month_hours is stored, but verify the exact mobile-deduction formula and test an absence calculation. Engine consumer: src/italian_payroll_engine/compensation/proration/services.py."
     },
     {
       "id": "hourly_divisor_operai_mobile_absence",
@@ -563,11 +563,11 @@
         "section": "Art. 74"
       },
       "discriminant": "operai_mobile_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "hourly_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "by_month_hours is stored; verify the operai mobile-hour absence treatment with a payroll test. Engine consumer: src/ccnl_engine/compensation/proration/services.py."
+      "remediation": "by_month_hours is stored; verify the operai mobile-hour absence treatment with a payroll test. Engine consumer: src/italian_payroll_engine/compensation/proration/services.py."
     },
     {
       "id": "interrupted_work_impiegati_full_pay",
@@ -743,11 +743,11 @@
         "section": "Art. 38"
       },
       "discriminant": "night_30",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "night_work_normal",
@@ -758,11 +758,11 @@
         "section": "Art. 38"
       },
       "discriminant": "normal",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT].rate",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "overtime_banked_hours",
@@ -803,11 +803,11 @@
         "section": "Art. 38"
       },
       "discriminant": "daytime_27",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "overtime_discontinuous_48h_72h",
@@ -833,12 +833,12 @@
         "section": "Art. 76"
       },
       "discriminant": "discontinuous_shift_1_05",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_DISCONTINUI_DAY]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_DISCONTINUI_DAY]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[discontinuous-night]"
       ],
       "remediation": "Recheck art. 76 at the next renewal: Employment.roles discontinuo with the shift hours on rotating shifts over the 24 hours."
     },
@@ -851,11 +851,11 @@
         "section": "Art. 38"
       },
       "discriminant": "festive_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO].rate",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "overtime_festive_night_70",
@@ -866,11 +866,11 @@
         "section": "Art. 38"
       },
       "discriminant": "festive_night_70",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "overtime_flexible_saturday",
@@ -926,11 +926,11 @@
         "section": "Art. 38"
       },
       "discriminant": "night_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate",
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "overtime_sellerie_shift_extra",
@@ -960,7 +960,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
       ],
       "remediation": "Recheck 50% and 70%, the rates of the festive overtime. The 38% of the workers of discontinuous work (art. 76) is not modelled."
     },
@@ -1618,11 +1618,11 @@
         "section": "Art. 48"
       },
       "discriminant": "four_biennial_steps_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/seniority/services.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/seniority/services.py."
     },
     {
       "id": "seniority_in_force_1979_preserved_steps",
@@ -1648,12 +1648,12 @@
         "section": "Art. 104"
       },
       "discriminant": "sellerie_1_05",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
       "calculation": "shift_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
       ],
       "remediation": "Recheck art. 104 at the next renewal. Not modelled: no premium on a schedule reduced to 11 hours a day for two squads or 13.5 for three (the caller does not declare those as squad hours)."
     },
@@ -1666,12 +1666,12 @@
         "section": "Art. 104"
       },
       "discriminant": "sellerie",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SQUADRE_SELLERIE_DAY]",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_sellerie_squad_work_text.py::test_squad_hours_take_1_05_percent_of_the_retribuzione_di_fatto[sellerie-night]"
       ],
       "remediation": "Recheck art. 104 at the next renewal. Not modelled: no premium on a schedule reduced to 11 hours a day for two squads or 13.5 for three (the caller does not declare those as squad hours)."
     },
@@ -1819,11 +1819,11 @@
         "section": "Art. 97"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile category output and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile category output and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
     },
     {
       "id": "sickness_impiegati_2023",
@@ -1834,11 +1834,11 @@
         "section": "Art. 97"
       },
       "discriminant": "impiegati_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile signed 2023 and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile signed 2023 and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
     },
     {
       "id": "sickness_intermedi",
@@ -1849,11 +1849,11 @@
         "section": "Art. 88"
       },
       "discriminant": "intermedi",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile category output and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile category output and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
     },
     {
       "id": "sickness_intermedi_2023",
@@ -1864,11 +1864,11 @@
         "section": "Art. 88"
       },
       "discriminant": "intermedi_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile signed 2023 and test. Engine consumer: src/ccnl_engine/sickness/services.py."
+      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile signed 2023 and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
     },
     {
       "id": "sickness_operai_2023",
@@ -1954,11 +1954,11 @@
         "section": "Art. 44 B"
       },
       "discriminant": "coincident_weekend",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/sunday_holiday/services.py."
     },
     {
       "id": "sunday_holiday_discontinuous_sunday_38",
@@ -1984,11 +1984,11 @@
         "section": "Art. 38"
       },
       "discriminant": "festive_night_55",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "sunday_holiday_holiday_45",
@@ -1999,11 +1999,11 @@
         "section": "Art. 38"
       },
       "discriminant": "holiday_45",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "sunday_holiday_holiday_coincidence_26th",
@@ -2014,11 +2014,11 @@
         "section": "Art. 44"
       },
       "discriminant": "holiday_coincidence_26th",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/sunday_holiday/services.py."
     },
     {
       "id": "sunday_holiday_sunday_and_holiday_definition",
@@ -2029,11 +2029,11 @@
         "section": "Art. 38"
       },
       "discriminant": "sunday_and_holiday_definition",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sunday_holidays.holidays",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/compensation/sunday_holiday/services.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/sunday_holiday/services.py."
     },
     {
       "id": "sunday_holiday_sunday_rest",
@@ -2044,11 +2044,11 @@
         "section": "Art. 43"
       },
       "discriminant": "sunday_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
       ],
       "remediation": "Recheck the 45% of the ordinary hours, the premium alone on the monthly pay."
     },
@@ -2061,11 +2061,11 @@
         "section": "Art. 38"
       },
       "discriminant": "work",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "sunday_holiday_worked_holiday",
@@ -2076,11 +2076,11 @@
         "section": "Art. 44"
       },
       "discriminant": "worked_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/working_time/."
     },
     {
       "id": "supplementary_pension_employee_1_50",
@@ -2091,12 +2091,12 @@
         "section": "Art. 105"
       },
       "discriminant": "employee_1_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -2109,12 +2109,12 @@
         "section": "Art. 105"
       },
       "discriminant": "employer_2_30_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -2127,13 +2127,13 @@
         "section": "Art. 105"
       },
       "discriminant": "employer_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_enrolment_fees_text.py::test_previmoda_in_the_month_of_joining"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_enrolment_fees_text.py::test_previmoda_in_the_month_of_joining"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal."
     },
@@ -2176,12 +2176,12 @@
         "section": "Art. 105"
       },
       "discriminant": "insurance_1_20",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
-        "tests/knowledge/ccnl_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[no-increments]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pelli_previmoda_sanimoda_text.py::test_previmoda_on_the_ern[with-increments]"
       ],
       "remediation": "Recheck arts. 105 and 106 at the next renewal. The page image reads 0,20%, not the 1,20% of the OCR."
     },
@@ -2209,11 +2209,11 @@
         "section": "Art. 72"
       },
       "discriminant": "apprentice_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_an_apprentice_who_resigns_owes_the_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_an_apprentice_who_resigns_owes_the_notice"
       ],
       "remediation": "Art. 72: the apprentice who resigns owes the notice of arts. 81, 89 and 98 by category, level and service; recheck at the next renewal."
     },
@@ -2226,12 +2226,12 @@
         "section": "Art. 31, 6"
       },
       "discriminant": "fixed_term_early_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
       ],
       "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
@@ -2244,12 +2244,12 @@
         "section": "Art. 31"
       },
       "discriminant": "fixed_term_early_resignation_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.fixed_term_resignation",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_fixed_term_resigned_early_owes_the_notice[impiegato]"
       ],
       "remediation": "Art. 31: the operai one week, the others the resignation terms of arts. 89 and 98; recheck at the next renewal whether art. 31 still confirms the week."
     },
@@ -2262,12 +2262,12 @@
         "section": "Art. 98"
       },
       "discriminant": "impiegati_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[impiegati]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[impiegati]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
       ],
       "remediation": "Recheck art. 98 at the next renewal."
     },
@@ -2280,12 +2280,12 @@
         "section": "Art. 98"
       },
       "discriminant": "impiegati_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[impiegati]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[impiegati]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_a_quadro_takes_the_level_6_terms"
       ],
       "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
@@ -2298,11 +2298,11 @@
         "section": "Art. 89"
       },
       "discriminant": "intermedi_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[intermedi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_dismissal_months[intermedi]"
       ],
       "remediation": "Recheck art. 89 at the next renewal."
     },
@@ -2315,11 +2315,11 @@
         "section": "Art. 89"
       },
       "discriminant": "intermedi_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[intermedi]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_a_resignation_owes_half[intermedi]"
       ],
       "remediation": "Half of the dismissal terms from the 2021 ipotesi, kept by the worker-favourable reading of 2026-12-19 although the 2023 text omits the sentence; recheck at the next renewal."
     },
@@ -2332,12 +2332,12 @@
         "section": "Art. 81"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
       ],
       "remediation": "The one week of the 2021 ipotesi is for the early resignation of a fixed-term operaio (art. 31), a separate row; recheck art. 81 at the next renewal."
     },
@@ -2350,12 +2350,12 @@
         "section": "Art. 81"
       },
       "discriminant": "operai_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice.bands",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_text.py::test_the_operai_weeks[resignation]"
       ],
       "remediation": "Recheck art. 81 at the next renewal."
     },
@@ -2368,12 +2368,12 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_no_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[dismissal]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[resignation]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[resignation]"
       ],
       "remediation": "Art. 32: no notice in probation, the statutory rule of the engine (EmploymentPeriod.probation_until); recheck at the next renewal."
     },
@@ -2386,11 +2386,11 @@
         "section": "Annex VIII, Articolo 55"
       },
       "discriminant": "protected_maternity_resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_protected_mother_is_paid_the_dismissal_notice"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_protected_mother_is_paid_the_dismissal_notice"
       ],
       "remediation": "Allegato VIII with D.Lgs. 151/2001 art. 55: the employer pays the dismissal notice (EmploymentPeriod.naspi_case protected maternity); recheck at the next renewal."
     },
@@ -2403,12 +2403,12 @@
         "section": "Art. 51"
       },
       "discriminant": "refused_transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[refused-transfer]",
-        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[reserved-at-hiring]"
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[refused-transfer]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[reserved-at-hiring]"
       ],
       "remediation": "Art. 51: the caller states a refused transfer as a dismissal (EmploymentPeriod.ended_by), with just cause for an impiegato of level 6 or 5 whose hiring reserved the transfer and no force majeure; recheck at the next renewal."
     },
@@ -2526,11 +2526,11 @@
         "section": "Art. 79"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/extra_month/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/extra_month/."
     },
     {
       "id": "thirteenth_month_operai_2023",
@@ -2541,11 +2541,11 @@
         "section": "Art. 79"
       },
       "discriminant": "operai_2023",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.additional_months.periods",
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/extra_month/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/extra_month/."
     },
     {
       "id": "travel_excess_travel_hours",
@@ -2556,13 +2556,13 @@
         "section": "Art. 50"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
       ],
       "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
@@ -2590,13 +2590,13 @@
         "section": "Art. 50"
       },
       "discriminant": "travel_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
-        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
       ],
       "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
@@ -2744,11 +2744,11 @@
         "section": "Art. 72"
       },
       "discriminant": "apprentice_levels_2024",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/employment/."
     },
     {
       "id": "worker_category_apprentice_step_levels",
@@ -2759,11 +2759,11 @@
         "section": "Art. 72"
       },
       "discriminant": "apprentice_step_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#apprenticeship",
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/employment/."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/employment/."
     },
     {
       "id": "workplace_injury_inail_100_net",

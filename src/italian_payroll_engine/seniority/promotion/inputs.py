@@ -5,9 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from ccnl_engine.employment.fact.inputs import FEATURE
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_instance, require_str
+from italian_payroll_engine.employment.fact.inputs import FEATURE
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
+    require_date,
+    require_instance,
+    require_str,
+)
 
 __all__ = ["SeniorityPromotion"]
 
@@ -21,8 +25,8 @@ class SeniorityPromotion:
     (Turismo art. 158 c. 6: "gli importi relativi agli scatti precedenti
     saranno ricalcolati in base al nuovo valore al momento di maturazione
     del nuovo scatto"); until then they keep the amount of the level they
-    were matured at.  A :class:`~ccnl_engine.CompetenceYearPlan` derives it
-    from an :class:`~ccnl_engine.inputs.EmploymentChange` of level; state it
+    were matured at.  A :class:`~italian_payroll_engine.CompetenceYearPlan` derives it
+    from an :class:`~italian_payroll_engine.inputs.EmploymentChange` of level; state it
     for a promotion before the plan or for a single run.
 
     Attributes:

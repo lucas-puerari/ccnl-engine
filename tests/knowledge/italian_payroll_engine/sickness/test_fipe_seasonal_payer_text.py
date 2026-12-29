@@ -19,13 +19,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent, SicknessEpisode
-from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Permanent, WorkerCategory
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, run
+from italian_payroll_engine.events import (
+    InpsSicknessBase,
+    MaternityLeaveEvent,
+    SicknessEpisode,
+)
+from italian_payroll_engine.inputs import (
+    FixedTerm,
+    NaspiExclusion,
+    Permanent,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, MAIN, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 _SEASONAL = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL)
 _CASES = pytest.mark.parametrize(

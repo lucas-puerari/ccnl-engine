@@ -13,10 +13,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.event.facade import OvertimeEvent
-from ccnl_engine.working_time.event_kinds import OvertimeKind
-from tests.mutation.ccnl_engine.working_time.overtime.test_policies import _run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.event.facade import OvertimeEvent
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from tests.mutation.italian_payroll_engine.working_time.overtime.test_policies import (
+    _run,
+)
 
 
 @pytest.mark.parametrize(

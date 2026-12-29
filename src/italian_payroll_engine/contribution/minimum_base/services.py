@@ -1,11 +1,11 @@
 """Minimum INPS base of the run of a context.
 
 The rule and its reading are in
-:mod:`~ccnl_engine.contribution.minimum_base.rules`; this module reads from
+:mod:`~italian_payroll_engine.contribution.minimum_base.rules`; this module reads from
 the run what it pays of its month.  A run whose base is below a minimum the
 bundle cannot fix computes its contributions on the actual base, and its
 INPS decisions and an incomplete issue
-(:mod:`~ccnl_engine.contribution.minimum_base.notice.services`) say that they
+(:mod:`~italian_payroll_engine.contribution.minimum_base.notice.services`) say that they
 are undetermined.
 """
 
@@ -16,13 +16,15 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.payer.models import DayCover
-from ccnl_engine.contribution.minimum_base.day.services import run_absent_time
-from ccnl_engine.contribution.minimum_base.models import MonthPosition
-from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
-from ccnl_engine.contribution.minimum_base.rules import resolve_minimum_base
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.event.facade import (
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.contribution.minimum_base.day.services import (
+    run_absent_time,
+)
+from italian_payroll_engine.contribution.minimum_base.models import MonthPosition
+from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
+from italian_payroll_engine.contribution.minimum_base.rules import resolve_minimum_base
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.event.facade import (
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
@@ -37,13 +39,13 @@ from ccnl_engine.event.facade import (
     WeatherStopEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.minimum_base.results import MinimumBase
-    from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.minimum_base.results import MinimumBase
+    from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["run_minimum_base"]
 

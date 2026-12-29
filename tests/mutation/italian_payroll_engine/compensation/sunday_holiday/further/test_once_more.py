@@ -11,14 +11,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.compensation.sunday_holiday import services
-from ccnl_engine.pay_item.models import FixedAllowanceEarning
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.services import bundled_policies, calculate_period
-from tests.mutation.ccnl_engine.sickness.test_handlers import _req
+from italian_payroll_engine.compensation.sunday_holiday import services
+from italian_payroll_engine.pay_item.models import FixedAllowanceEarning
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies, calculate_period
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _PORTIERI = "portieri-fabbricati-confedilizia"
 _FURTHER = "further_holiday_2026-06-regular"

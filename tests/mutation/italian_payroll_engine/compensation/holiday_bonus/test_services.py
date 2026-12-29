@@ -8,12 +8,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.allowance.models import Allowance
-from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
-from ccnl_engine.compensation.holiday_bonus.rules import bonus_base, schedule
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
+from italian_payroll_engine.compensation.holiday_bonus.rules import bonus_base, schedule
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.MISSING, note="test")
 

@@ -13,13 +13,15 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.events import NightShiftEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, PublicEndOfService
-from ccnl_engine.working_time.tfr.rules import SUPPLEMENT_TFR_NOT_READ
-from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, PublicEndOfService
+from italian_payroll_engine.working_time.tfr.rules import SUPPLEMENT_TFR_NOT_READ
+from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _NIGHT = NightShiftEvent(date(2026, 1, 12), Decimal("100.00"), regular=True)
 

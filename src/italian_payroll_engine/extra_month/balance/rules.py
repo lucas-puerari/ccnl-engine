@@ -16,13 +16,13 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.balance.models import prior_weight
-from ccnl_engine.extra_month.balance.weight.rules import net_scale
+from italian_payroll_engine.extra_month.balance.models import prior_weight
+from italian_payroll_engine.extra_month.balance.weight.rules import net_scale
 
 if TYPE_CHECKING:
-    from ccnl_engine.balance.models import PeriodState
-    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 
 __all__ = [
     "reconciled_scale",

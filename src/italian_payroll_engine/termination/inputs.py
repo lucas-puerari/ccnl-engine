@@ -6,8 +6,12 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_bool, require_date, require_decimal
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -24,7 +28,7 @@ class TerminationTFREvent:
     """TFR settlement at cessazione (art. 19 TUIR, tassazione separata).
 
     Without ``amount`` the engine computes the TFR due and its separate
-    tax (:mod:`~ccnl_engine.severance.settlement.services`): the fund at 31
+    tax (:mod:`~italian_payroll_engine.severance.settlement.services`): the fund at 31
     December of the year before (``Employment.tfr_fund``), the TFR accrued
     in the year by the runs of the employment and the revaluation of the
     year, taxed at the average IRPEF rate of the reference income of art.

@@ -56,8 +56,8 @@
         "section": "Art. 31"
       },
       "discriminant": "seniority_five_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.leave_rules.entitlement_tiers",
-      "calculation": "src/ccnl_engine: annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -251,8 +251,8 @@
         "section": "Art. 38"
       },
       "discriminant": "divisors",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.hourly_divisor.periods[0].value",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.hourly_divisor.periods[0].value",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -266,8 +266,8 @@
         "section": "Art. 38"
       },
       "discriminant": "four_tranches_14_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#levels[*].base_salary.periods",
-      "calculation": "src/ccnl_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#levels[*].base_salary.periods",
+      "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -371,11 +371,11 @@
         "section": "Art. 27"
       },
       "discriminant": "shift_weekly_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_elettrico_shift_week"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_elettrico_shift_week"
       ],
       "remediation": "The caller states the 40 hours of a turnista; the divisor stays 168.60."
     },
@@ -388,11 +388,11 @@
         "section": "Art. 27"
       },
       "discriminant": "weekly_hours_nonshift",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
-      "calculation": "src/ccnl_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_elettrico"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_elettrico"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -780,8 +780,8 @@
         "section": "Art. 38"
       },
       "discriminant": "edr_10_33",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters",
-      "calculation": "src/ccnl_engine: fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -855,8 +855,8 @@
         "section": "Art. 40"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -979,7 +979,7 @@
       "calculation": "not yet verified",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[elettrico-elettricita-futura]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[elettrico-elettricita-futura]"
       ],
       "remediation": "Recheck art. 8 c. 3 (from the first day the difference between the minimi contrattuali integrati of the two categories) at the next renewal"
     },
@@ -1157,11 +1157,11 @@
         "section": "Art. 20"
       },
       "discriminant": "mandatory_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[elettrico-elettricita-futura]"
+        "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[elettrico-elettricita-futura]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
@@ -1204,8 +1204,8 @@
         "section": "Art. 28"
       },
       "discriminant": "festive_overtime_75",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -1219,8 +1219,8 @@
         "section": "Art. 28"
       },
       "discriminant": "nonshift_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -1234,8 +1234,8 @@
         "section": "Art. 28"
       },
       "discriminant": "overtime_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: night_work",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -1624,8 +1624,8 @@
         "section": "Art. 28"
       },
       "discriminant": "weekday_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -1969,8 +1969,8 @@
         "section": "Art. 20"
       },
       "discriminant": "hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.parental_hourly",
-      "calculation": "src/ccnl_engine: parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.parental_hourly",
+      "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2194,8 +2194,8 @@
         "section": "Art. 39"
       },
       "discriminant": "five_biennial",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2209,8 +2209,8 @@
         "section": "Art. 39"
       },
       "discriminant": "level_amounts",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments.amount_by_level",
-      "calculation": "src/ccnl_engine: seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2464,8 +2464,8 @@
         "section": "Art. 21"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2479,8 +2479,8 @@
         "section": "Art. 21"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules.comporto_windows",
-      "calculation": "src/ccnl_engine: sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2719,8 +2719,8 @@
         "section": "Art. 28"
       },
       "discriminant": "festivo_60",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -2779,8 +2779,8 @@
         "section": "Art. 27"
       },
       "discriminant": "patron_saint",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sunday_holidays",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -3094,8 +3094,8 @@
         "section": "Art. 26"
       },
       "discriminant": "resignation",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -3109,11 +3109,11 @@
         "section": "Art. 26"
       },
       "discriminant": "retirement",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[elettrico-elettricita-futura-B1-roles3-notice_indemnity_due-2026-07-15]"
+        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[elettrico-elettricita-futura-B1-roles3-notice_indemnity_due-2026-07-15]"
       ],
       "remediation": "Recheck eight-day pension notice against Art. 26 on renewal."
     },
@@ -3126,8 +3126,8 @@
         "section": "Art. 26"
       },
       "discriminant": "seniority_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -3231,8 +3231,8 @@
         "section": "Art. 40"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -3501,8 +3501,8 @@
         "section": "Art. 15"
       },
       "discriminant": "apprentice_a_bss",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[2].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[2].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
@@ -3516,8 +3516,8 @@
         "section": "Art. 15"
       },
       "discriminant": "apprentice_c_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[0:2].periods",
-      "calculation": "src/ccnl_engine: worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[0:2].periods",
+      "calculation": "src/italian_payroll_engine: worker_category",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."

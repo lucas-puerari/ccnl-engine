@@ -26,16 +26,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.ladder.rules import level_below
-from ccnl_engine.employment.apprentice.inputs import (
+from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.ladder.rules import level_below
+from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
     DualHours,
 )
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 _JUNE = date(2026, 6, 1)
 _WORK = DualHours(Decimal(0), Decimal(0), Decimal(100))

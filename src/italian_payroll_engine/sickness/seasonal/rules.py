@@ -14,15 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.inputs import Apprentice, Permanent
+    from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 
 __all__ = ["SEASONAL_PAYER_UNKNOWN", "paid_by_inps", "payer_notice"]
 

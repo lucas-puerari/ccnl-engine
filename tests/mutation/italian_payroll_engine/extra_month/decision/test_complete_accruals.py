@@ -8,28 +8,34 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.decision.services import (
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.decision.services import (
     accrual_decisions,
     accrual_issue,
     accrual_rules,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from italian_payroll_engine.extra_month.models import (
+    ExtraMonthAccrual,
+    MonthAccrualRule,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 PROVENANCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 START = date(2026, 6, 16)

@@ -11,7 +11,7 @@
         "section": "Page 12"
       },
       "discriminant": "fixed_term_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -26,7 +26,7 @@
         "section": "Page 4"
       },
       "discriminant": "impiegati_quadri_over_ten_184_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -41,7 +41,7 @@
         "section": "Page 5"
       },
       "discriminant": "legacy_200_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -56,7 +56,7 @@
         "section": "Page 80"
       },
       "discriminant": "month_fraction_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -71,7 +71,7 @@
         "section": "Page 63"
       },
       "discriminant": "part_time_and_absence_proration",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -86,7 +86,7 @@
         "section": "Page 10"
       },
       "discriminant": "probation_over_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -101,7 +101,7 @@
         "section": "Page 61"
       },
       "discriminant": "sickness_suspends_long_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -116,7 +116,7 @@
         "section": "Page 72"
       },
       "discriminant": "solidarity_donation",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -131,7 +131,7 @@
         "section": "Page 4"
       },
       "discriminant": "standard_176_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -146,7 +146,7 @@
         "section": "Page 135"
       },
       "discriminant": "termination_unused_or_excess_balance",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
@@ -161,7 +161,7 @@
         "section": "Page 16"
       },
       "discriminant": "apprentice_over_fifty",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -176,7 +176,7 @@
         "section": "Page 16"
       },
       "discriminant": "apprentice_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -191,7 +191,7 @@
         "section": "Page 15"
       },
       "discriminant": "apprentice_type_one",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -206,7 +206,7 @@
         "section": "Page 32"
       },
       "discriminant": "cartotecnico_continuous_table_c_until_march_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -221,7 +221,7 @@
         "section": "Page 40"
       },
       "discriminant": "changed_duties_protection",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -236,7 +236,7 @@
         "section": "Page 30"
       },
       "discriminant": "continuous_37h20_paid_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -251,7 +251,7 @@
         "section": "Page 93"
       },
       "discriminant": "continuous_cycle_table_a_b",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -266,7 +266,7 @@
         "section": "Page 30"
       },
       "discriminant": "continuous_one_two_shift_37h20_paid_40",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -281,7 +281,7 @@
         "section": "Page 8"
       },
       "discriminant": "continuous_tab_c_abolition",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -296,7 +296,7 @@
         "section": "Page 49"
       },
       "discriminant": "emc",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -311,11 +311,11 @@
         "section": "Page 40"
       },
       "discriminant": "higher_duties_temporary_and_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[carta-cartone-assocarta]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[carta-cartone-assocarta]"
       ],
       "remediation": "Recheck the clause (p. 40: the pay of the duties done, definitive after 30 continuous or 60 discontinuous days); the promotion after the months the clause sets is a new level the caller states"
     },
@@ -328,7 +328,7 @@
         "section": "Page 92"
       },
       "discriminant": "hourly_divisor_173",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.hourly_divisor",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -343,7 +343,7 @@
         "section": "Page 86"
       },
       "discriminant": "impiegati_transfer_pay_protection",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -358,7 +358,7 @@
         "section": "Page 93"
       },
       "discriminant": "parameter_scale_thirteen_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -373,7 +373,7 @@
         "section": "Page 91"
       },
       "discriminant": "quadri_annual_guarantee_seven_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
@@ -388,7 +388,7 @@
         "section": "Page 8"
       },
       "discriminant": "renewal_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
@@ -403,7 +403,7 @@
         "section": "Page 30"
       },
       "discriminant": "cartotecnico_enipg",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "bilateral_funds",
       "state": "absent",
       "scenarios": [],
@@ -418,7 +418,7 @@
         "section": "Page 13"
       },
       "discriminant": "agency",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -433,7 +433,7 @@
         "section": "Page 37"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -448,7 +448,7 @@
         "section": "Page 38"
       },
       "discriminant": "small_company_level_ratio",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
@@ -463,7 +463,7 @@
         "section": "Page 84"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "cash_allowance",
       "state": "absent",
       "scenarios": [],
@@ -478,7 +478,7 @@
         "section": "Page 8"
       },
       "discriminant": "byblos_2027_increment",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
       "calculation": "complementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -493,7 +493,7 @@
         "section": "Page 116"
       },
       "discriminant": "byblos_contribution_election",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "complementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -508,7 +508,7 @@
         "section": "Page 115"
       },
       "discriminant": "byblos_eligible_contracts",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "complementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -523,7 +523,7 @@
         "section": "Page 39"
       },
       "discriminant": "byblos_employer_one_point_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.employer_funds[0].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.employer_funds[0].rate",
       "calculation": "complementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -538,7 +538,7 @@
         "section": "Page 25"
       },
       "discriminant": "byblos_tfr_post_1993",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
       "calculation": "complementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -553,7 +553,7 @@
         "section": "Page 25"
       },
       "discriminant": "byblos_tfr_prior_1993",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
       "calculation": "complementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -568,7 +568,7 @@
         "section": "Page 25"
       },
       "discriminant": "byblos_worker_one_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
       "calculation": "complementary_pension",
       "state": "unverified",
       "scenarios": [],
@@ -583,7 +583,7 @@
         "section": "Page 112"
       },
       "discriminant": "sickness_maternity_contributions",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "complementary_pension",
       "state": "absent",
       "scenarios": [],
@@ -598,7 +598,7 @@
         "section": "Art. 61"
       },
       "discriminant": "force_majeure_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.absence_rules",
       "calculation": "downtime",
       "state": "absent",
       "scenarios": [],
@@ -613,7 +613,7 @@
         "section": "Page 38"
       },
       "discriminant": "annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
@@ -628,7 +628,7 @@
         "section": "Page 131"
       },
       "discriminant": "dependants_optional",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "healthcare_contribution",
       "state": "absent",
       "scenarios": [],
@@ -643,7 +643,7 @@
         "section": "Page 39"
       },
       "discriminant": "noncompliant",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "healthcare_contribution",
       "state": "absent",
       "scenarios": [],
@@ -658,7 +658,7 @@
         "section": "Page 8"
       },
       "discriminant": "salute_sempre_2027_increment",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "healthcare_contribution",
       "state": "absent",
       "scenarios": [],
@@ -673,7 +673,7 @@
         "section": "Art. 72"
       },
       "discriminant": "interest_discount_rate_plus_two",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "late_payment",
       "state": "absent",
       "scenarios": [],
@@ -688,7 +688,7 @@
         "section": "Congedo matrimoniale"
       },
       "discriminant": "civil_union",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -703,7 +703,7 @@
         "section": "Congedo matrimoniale"
       },
       "discriminant": "marriage_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
@@ -718,7 +718,7 @@
         "section": "Page 46"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
@@ -733,7 +733,7 @@
         "section": "Art. 59"
       },
       "discriminant": "night_guard_fifteen_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -748,7 +748,7 @@
         "section": "Page 36"
       },
       "discriminant": "non_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [],
@@ -763,7 +763,7 @@
         "section": "Page 36"
       },
       "discriminant": "third_turn",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
@@ -778,7 +778,7 @@
         "section": "Page 42"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "on_call",
       "state": "absent",
       "scenarios": [],
@@ -793,7 +793,7 @@
         "section": "Page 36"
       },
       "discriminant": "compensatory_rest_thirty_percent_cap",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -808,7 +808,7 @@
         "section": "Page 56"
       },
       "discriminant": "discontinuous",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -823,7 +823,7 @@
         "section": "Page 31"
       },
       "discriminant": "flexible_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -838,7 +838,7 @@
         "section": "Page 31"
       },
       "discriminant": "flexible_night",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -853,7 +853,7 @@
         "section": "Page 36"
       },
       "discriminant": "impiegati_variable_pay_fixed_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -868,7 +868,7 @@
         "section": "Page 3"
       },
       "discriminant": "indifferible_annual_72_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -883,11 +883,11 @@
         "section": "Page 35"
       },
       "discriminant": "ordinary_day_thirty_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -900,11 +900,11 @@
         "section": "Page 36"
       },
       "discriminant": "ordinary_night_fifty_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -917,14 +917,14 @@
         "section": "Page 36"
       },
       "discriminant": "premiums_non_cumulative",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
-        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -937,7 +937,7 @@
         "section": "Cambio delle squadre"
       },
       "discriminant": "shift_extension_first_third",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -952,7 +952,7 @@
         "section": "Page 36"
       },
       "discriminant": "unconnected_day_three_hour_minimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -967,7 +967,7 @@
         "section": "Page 36"
       },
       "discriminant": "unconnected_night_four_hour_minimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
@@ -982,7 +982,7 @@
         "section": "Giorni Festivi"
       },
       "discriminant": "abolished_holidays_four_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -997,7 +997,7 @@
         "section": "Page 8"
       },
       "discriminant": "continuous_three_shift_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1012,7 +1012,7 @@
         "section": "Page 30"
       },
       "discriminant": "continuous_three_shift_32_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1027,7 +1027,7 @@
         "section": "Page 29"
       },
       "discriminant": "dayworker_rol",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1042,7 +1042,7 @@
         "section": "Page 5"
       },
       "discriminant": "three_shift_128_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
@@ -1057,7 +1057,7 @@
         "section": "Page 46"
       },
       "discriminant": "inps_30_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
@@ -1072,7 +1072,7 @@
         "section": "Page 10"
       },
       "discriminant": "elastic",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -1087,7 +1087,7 @@
         "section": "Page 10"
       },
       "discriminant": "supplemental",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
@@ -1102,7 +1102,7 @@
         "section": "Page 47"
       },
       "discriminant": "sixteen_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "paternity_leave",
       "state": "absent",
       "scenarios": [],
@@ -1117,7 +1117,7 @@
         "section": "Page 87"
       },
       "discriminant": "impiegati_early_rent_termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
@@ -1132,7 +1132,7 @@
         "section": "Page 86"
       },
       "discriminant": "impiegati_family_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
@@ -1147,7 +1147,7 @@
         "section": "Page 68"
       },
       "discriminant": "operai_married_family",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
@@ -1162,7 +1162,7 @@
         "section": "Page 68"
       },
       "discriminant": "operai_single_ten_day_meals",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
@@ -1177,7 +1177,7 @@
         "section": "Page 27"
       },
       "discriminant": "polyfunctional",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1192,7 +1192,7 @@
         "section": "Art. 58"
       },
       "discriminant": "rls_hundred_to_149_sixty_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "safety_leave",
       "state": "absent",
       "scenarios": [],
@@ -1207,7 +1207,7 @@
         "section": "Art. 58"
       },
       "discriminant": "rls_over_fifteen_forty_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "safety_leave",
       "state": "absent",
       "scenarios": [],
@@ -1222,7 +1222,7 @@
         "section": "Page 13"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1237,7 +1237,7 @@
         "section": "Page 48"
       },
       "discriminant": "category_change_leave_notice_sickness",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1252,7 +1252,7 @@
         "section": "Page 38"
       },
       "discriminant": "general_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
@@ -1267,7 +1267,7 @@
         "section": "Page 85"
       },
       "discriminant": "grandfathered_1979_cartario_fourteen_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1282,7 +1282,7 @@
         "section": "Page 85"
       },
       "discriminant": "grandfathered_1979_cartotecnico_twelve_steps",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1297,7 +1297,7 @@
         "section": "Aumenti periodici di anzianità"
       },
       "discriminant": "promotion_revalue_scatti",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.seniority_increments",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
@@ -1312,7 +1312,7 @@
         "section": "Page 32"
       },
       "discriminant": "cartotecnico_three_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1327,7 +1327,7 @@
         "section": "Page 40"
       },
       "discriminant": "changed_shift_higher_preserved",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1342,7 +1342,7 @@
         "section": "Page 36"
       },
       "discriminant": "day_turn",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1357,7 +1357,7 @@
         "section": "Page 49"
       },
       "discriminant": "nonoccasional_average_indirect_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1372,7 +1372,7 @@
         "section": "Page 32"
       },
       "discriminant": "paper_three_shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1387,7 +1387,7 @@
         "section": "Page 32"
       },
       "discriminant": "paper_three_shift_fixed_monthly",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1402,7 +1402,7 @@
         "section": "Page 20"
       },
       "discriminant": "six_by_six_preserved",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1417,7 +1417,7 @@
         "section": "Art. 50"
       },
       "discriminant": "turnist_over_sixty_daily_transfer",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "shift_allowance",
       "state": "absent",
       "scenarios": [],
@@ -1432,7 +1432,7 @@
         "section": "Page 14"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1447,7 +1447,7 @@
         "section": "Page 70"
       },
       "discriminant": "cig_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1462,7 +1462,7 @@
         "section": "Art. 70"
       },
       "discriminant": "first_180_days_full_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
@@ -1477,7 +1477,7 @@
         "section": "Page 12"
       },
       "discriminant": "fixed_term",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1496,8 +1496,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
-        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[operaio-with-inps]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[operaio-with-inps]"
       ],
       "remediation": "Recheck half of the pay past day 180, on the days INPS does not pay."
     },
@@ -1514,8 +1514,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
-        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
       ],
       "remediation": "Recheck the hospital stays, the stated therapy days and the first 90 days of the absences over 30 days out of both counts (READING: whatever the illness)."
     },
@@ -1528,7 +1528,7 @@
         "section": "Page 88"
       },
       "discriminant": "impiegati_during_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1543,7 +1543,7 @@
         "section": "Page 88"
       },
       "discriminant": "impiegati_six_months_full_six_half",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1558,7 +1558,7 @@
         "section": "Page 70"
       },
       "discriminant": "operai_during_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
@@ -1577,7 +1577,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[short-absences]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[short-absences]"
       ],
       "remediation": "Recheck the absences of up to 3 days twice from the fifth (READING: the four events are the first four short ones)."
     },
@@ -1590,7 +1590,7 @@
         "section": "Page 44"
       },
       "discriminant": "student_forty_hours_annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
@@ -1605,7 +1605,7 @@
         "section": "Page 44"
       },
       "discriminant": "three_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
@@ -1620,7 +1620,7 @@
         "section": "Page 59"
       },
       "discriminant": "continuous_turnist_holiday_on_rest_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1635,7 +1635,7 @@
         "section": "Page 60"
       },
       "discriminant": "holiday_during_suspension_over_two_weeks",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1650,7 +1650,7 @@
         "section": "Page 76"
       },
       "discriminant": "impiegati_changed_rest_short_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1665,7 +1665,7 @@
         "section": "Page 78"
       },
       "discriminant": "impiegati_holiday_on_compensatory_rest",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1680,7 +1680,7 @@
         "section": "Page 4"
       },
       "discriminant": "october_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1695,7 +1695,7 @@
         "section": "Page 59"
       },
       "discriminant": "operai_holiday_six_point_six_six_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1710,7 +1710,7 @@
         "section": "Page 59"
       },
       "discriminant": "operai_six_day_holiday_one_sixth_week",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1725,7 +1725,7 @@
         "section": "Page 60"
       },
       "discriminant": "paid_during_qualified_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1740,7 +1740,7 @@
         "section": "Page 36"
       },
       "discriminant": "sunday_compensatory",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1755,7 +1755,7 @@
         "section": "Giorni Festivi"
       },
       "discriminant": "sunday_festival_one_twenty_sixth",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
@@ -1770,7 +1770,7 @@
         "section": "Page 35"
       },
       "discriminant": "turnist_holiday_recovery_premium",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1785,7 +1785,7 @@
         "section": "Page 36"
       },
       "discriminant": "worked_holiday_fifty_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
@@ -1800,7 +1800,7 @@
         "section": "Page 18"
       },
       "discriminant": "company",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "telework_cost",
       "state": "absent",
       "scenarios": [],
@@ -1815,7 +1815,7 @@
         "section": "Page 13"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1830,7 +1830,7 @@
         "section": "Page 86"
       },
       "discriminant": "impiegati_transfer_refusal",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1845,7 +1845,7 @@
         "section": "Page 83"
       },
       "discriminant": "late_salary_over_one_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1860,7 +1860,7 @@
         "section": "Page 57"
       },
       "discriminant": "operai_suspension_over_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
@@ -1875,15 +1875,15 @@
         "section": "Page 41"
       },
       "discriminant": "over_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[AS-resignation-61-expected1]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B1-resignation-120-expected3]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C1S-dismissal-72-expected5]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[E-resignation-200-expected6]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[AS-resignation-61-expected1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B1-resignation-120-expected3]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C1S-dismissal-72-expected5]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[E-resignation-200-expected6]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
       ],
       "remediation": "Recheck the bands and start date against the signed text if amended."
     },
@@ -1896,15 +1896,15 @@
         "section": "Page 41"
       },
       "discriminant": "up_to_five_years",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[Q-dismissal-60-expected0]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B2S-dismissal-12-expected2]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C3-dismissal-30-expected4]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[D1-dismissal-6-expected7]",
-        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[Q-dismissal-60-expected0]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B2S-dismissal-12-expected2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C3-dismissal-30-expected4]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[D1-dismissal-6-expected7]",
+        "tests/knowledge/italian_payroll_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
       ],
       "remediation": "Recheck the bands and start date against the signed text if amended."
     },
@@ -1917,7 +1917,7 @@
         "section": "Page 51"
       },
       "discriminant": "commissions_and_profit_share",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1932,7 +1932,7 @@
         "section": "Page 52"
       },
       "discriminant": "death_beneficiaries",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1947,7 +1947,7 @@
         "section": "Page 51"
       },
       "discriminant": "month_fraction_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1962,7 +1962,7 @@
         "section": "Page 51"
       },
       "discriminant": "payment_month_after_termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1977,7 +1977,7 @@
         "section": "Allegato 4, Art. 27"
       },
       "discriminant": "pre_1982_cartotecnico_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -1992,7 +1992,7 @@
         "section": "Allegato 4, Art. 24"
       },
       "discriminant": "pre_1982_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -2007,7 +2007,7 @@
         "section": "Page 10"
       },
       "discriminant": "probation_over_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -2022,7 +2022,7 @@
         "section": "Page 49"
       },
       "discriminant": "sunday_premium",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -2037,7 +2037,7 @@
         "section": "Page 41"
       },
       "discriminant": "worked_and_indemnified_notice_base",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
@@ -2052,7 +2052,7 @@
         "section": "Page 51"
       },
       "discriminant": "yearly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
@@ -2067,7 +2067,7 @@
         "section": "Page 12"
       },
       "discriminant": "fixed_term_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2082,7 +2082,7 @@
         "section": "Page 86"
       },
       "discriminant": "impiegati_30_26",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2097,7 +2097,7 @@
         "section": "Page 65"
       },
       "discriminant": "operai_200_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.additional_months",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2112,7 +2112,7 @@
         "section": "Page 65"
       },
       "discriminant": "operai_payment_timing",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2127,7 +2127,7 @@
         "section": "Page 65"
       },
       "discriminant": "operai_qualifying_absences",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2142,7 +2142,7 @@
         "section": "Page 86"
       },
       "discriminant": "service_fraction_fifteen_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2157,7 +2157,7 @@
         "section": "Page 49"
       },
       "discriminant": "shift_average",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
@@ -2172,7 +2172,7 @@
         "section": "Page 32"
       },
       "discriminant": "continuous_quarterly_combined_56_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
@@ -2187,7 +2187,7 @@
         "section": "Page 23"
       },
       "discriminant": "employer_advance_over_64_forfeiture",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
@@ -2202,7 +2202,7 @@
         "section": "Page 33"
       },
       "discriminant": "individual_time_account_company",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
@@ -2217,7 +2217,7 @@
         "section": "Page 34"
       },
       "discriminant": "mandatory_64_hours_annual",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
@@ -2232,7 +2232,7 @@
         "section": "Page 24"
       },
       "discriminant": "unrecovered_plus_five",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
@@ -2247,7 +2247,7 @@
         "section": "Page 42"
       },
       "discriminant": "mission",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "travel_expenses",
       "state": "absent",
       "scenarios": [],
@@ -2262,7 +2262,7 @@
         "section": "Art. 9"
       },
       "discriminant": "small_company_five_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "union_assembly",
       "state": "absent",
       "scenarios": [],
@@ -2277,11 +2277,11 @@
         "section": "Art. 11"
       },
       "discriminant": "delegated_one_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.union_dues",
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_carta_union_dues_text.py::test_one_percent_of_the_contractual_salary_each_month[operaio-173-hours]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_carta_union_dues_text.py::test_one_percent_of_the_contractual_salary_each_month[operaio-173-hours]"
       ],
       "remediation": "Recheck the rate and the twelve monthly payments against the signed 2021 text when it is read (the rule is derived from the IPSOA reproduction)."
     },
@@ -2294,7 +2294,7 @@
         "section": "Art. 12"
       },
       "discriminant": "national_representative_ten_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
@@ -2309,7 +2309,7 @@
         "section": "Page 47"
       },
       "discriminant": "three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "violence_leave",
       "state": "absent",
       "scenarios": [],
@@ -2324,7 +2324,7 @@
         "section": "Page 29"
       },
       "discriminant": "cutter_extruder_c1_c2",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2339,7 +2339,7 @@
         "section": "Page 76"
       },
       "discriminant": "graphic_career",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2354,7 +2354,7 @@
         "section": "Page 75"
       },
       "discriminant": "graphic_profiles",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2369,7 +2369,7 @@
         "section": "Page 20"
       },
       "discriminant": "impiegati_profile_mapping",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2384,7 +2384,7 @@
         "section": "Page 22"
       },
       "discriminant": "levels_b1_b2s_b2",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2399,7 +2399,7 @@
         "section": "Page 23"
       },
       "discriminant": "levels_c1s_c1",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2414,7 +2414,7 @@
         "section": "Page 24"
       },
       "discriminant": "levels_c2_c3",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2429,7 +2429,7 @@
         "section": "Page 26"
       },
       "discriminant": "levels_d1_d2_e",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2444,7 +2444,7 @@
         "section": "Page 21"
       },
       "discriminant": "quadri_and_groups_a",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
@@ -2459,7 +2459,7 @@
         "section": "Page 14"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2474,7 +2474,7 @@
         "section": "Page 90"
       },
       "discriminant": "impiegati_net_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2489,7 +2489,7 @@
         "section": "Page 69"
       },
       "discriminant": "operai_net_topup",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2504,7 +2504,7 @@
         "section": "Page 92"
       },
       "discriminant": "quadri_insurance",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
@@ -2519,7 +2519,7 @@
         "section": "Page 91"
       },
       "discriminant": "quadri_nonoccupational_death_disability",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],

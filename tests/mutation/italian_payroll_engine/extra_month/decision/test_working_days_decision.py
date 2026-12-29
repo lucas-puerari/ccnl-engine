@@ -3,22 +3,27 @@
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.calendar.models import WorkCalendar
-from ccnl_engine.compensation.models import AccrualComparison
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.extra_month.services import run_schedule
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.compensation.models import AccrualComparison
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.models import (
+    ExtraMonthAccrual,
+    MonthAccrualRule,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.services import run_schedule
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.models import PayrollRun
-from ccnl_engine.run.types import PeriodId
-from tests.integration.ccnl_engine.withholding.builders import calendar_schedule
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
+from tests.integration.italian_payroll_engine.withholding.builders import (
+    calendar_schedule,
+)
 
 
 def test_june_working_days_are_explained_on_the_thirteenth_decision() -> None:

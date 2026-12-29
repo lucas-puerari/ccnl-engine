@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 
 __all__ = ["OvertimeHours"]
 

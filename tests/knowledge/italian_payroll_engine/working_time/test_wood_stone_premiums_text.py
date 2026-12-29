@@ -13,9 +13,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.events import (
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -25,8 +25,8 @@ from ccnl_engine.events import (
     ShiftWorkEvent,
     WorkEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _DAY = date(2026, 1, 15)

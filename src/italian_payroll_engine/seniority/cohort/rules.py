@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.cohort.rules import in_service_on
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.compensation.cohort.rules import in_service_on
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["FROZEN_INCREMENTS_UNKNOWN", "frozen_increments_issue", "frozen_unstated"]
 

@@ -1,7 +1,7 @@
 """Bind a state to its producer before it is persisted.
 
 The two ways a state comes to exist each have their constructor of
-:class:`~ccnl_engine.balance.persistence.models.StoredState`: the closing
+:class:`~italian_payroll_engine.balance.persistence.models.StoredState`: the closing
 state of a result carries the repository that result read, and a state
 imported from another provider's totals carries no repository.  Neither
 asks the caller for a version, so a state is never stored under the
@@ -10,17 +10,17 @@ running engine's or the installed bundle's versions by mistake.
 
 from __future__ import annotations
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.persistence.models import (
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.models import (
     StateOrigin,
     StateProducer,
     StoredState,
 )
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.validators import require_instance
-from ccnl_engine.version import __version__ as engine_version
-from ccnl_engine.year.results import PaymentsResult
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.validators import require_instance
+from italian_payroll_engine.version import __version__ as engine_version
+from italian_payroll_engine.year.results import PaymentsResult
 
 __all__ = ["stored_closing_state", "stored_imported_state"]
 
@@ -39,16 +39,16 @@ def stored_closing_state(result: PeriodResult | PaymentsResult) -> StoredState:
     its producer.
 
     Args:
-        result: A result of :class:`~ccnl_engine.PayrollEngine`.
+        result: A result of :class:`~italian_payroll_engine.PayrollEngine`.
 
     Returns:
         The state to persist with
-        :func:`~ccnl_engine.balance.persistence.serializers.stored_state_to_json`.
+        :func:`~italian_payroll_engine.balance.persistence.serializers.stored_state_to_json`.
 
     Raises:
         InvalidInputError: When ``result`` is not a result, names no
             knowledge repository (it was not computed by
-            :class:`~ccnl_engine.PayrollEngine`), or is a year result that
+            :class:`~italian_payroll_engine.PayrollEngine`), or is a year result that
             ran no payment.
     """
     require_instance(result, (PeriodResult, PaymentsResult), "result", feature=_FEATURE)
@@ -72,19 +72,20 @@ def stored_imported_state(state: PeriodState) -> StoredState:
     """Return ``state``, imported from another provider, ready to persist.
 
     ``state`` is the one
-    :meth:`~ccnl_engine.PayrollEngine.import_opening_balances` returned:
+    :meth:`~italian_payroll_engine.PayrollEngine.import_opening_balances` returned:
     its producer is this engine, which built it from the other provider's
     totals, with no knowledge repository.
 
     Args:
         state: The state built from the imported totals.
 
-    A ``state`` that is not a :class:`~ccnl_engine.balance.models.PeriodState`
-    raises :class:`~ccnl_engine.errors.InvalidInputError`.
+    A ``state`` that is not a
+    :class:`~italian_payroll_engine.balance.models.PeriodState`
+    raises :class:`~italian_payroll_engine.errors.InvalidInputError`.
 
     Returns:
         The state to persist with
-        :func:`~ccnl_engine.balance.persistence.serializers.stored_state_to_json`.
+        :func:`~italian_payroll_engine.balance.persistence.serializers.stored_state_to_json`.
     """
     require_instance(state, PeriodState, "state", feature=_FEATURE)
     producer = StateProducer(StateOrigin.OPENING_BALANCES, engine_version, None)

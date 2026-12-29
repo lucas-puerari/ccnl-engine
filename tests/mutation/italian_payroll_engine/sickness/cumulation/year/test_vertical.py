@@ -18,16 +18,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import WorkPattern
-from ccnl_engine.period.services import bundled_repository
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-from ccnl_engine.sickness.cumulation.year.vertical.rules import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
+from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
     agreed_days,
     vertical_beyond,
 )
-from ccnl_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _EIGHT, _OFF = Decimal(8), Decimal(0)
 _FIRST, _LAST = date(2026, 1, 1), date(2026, 12, 31)

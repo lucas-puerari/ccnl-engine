@@ -8,11 +8,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.ledger.models import (
+from italian_payroll_engine.ledger.models import (
     AccountKind,
     LedgerEntry,
 )
-from ccnl_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
 
 _PERIOD = CompetencePeriod(year=2026, month=6)
 _PAYMENT = date(2026, 6, 30)

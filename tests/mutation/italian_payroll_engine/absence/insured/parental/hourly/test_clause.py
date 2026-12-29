@@ -17,33 +17,37 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.parental.hourly import handlers
-from ccnl_engine.absence.insured.parental.hourly.handlers import (
+from italian_payroll_engine.absence.insured.parental.hourly import handlers
+from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     HOURLY_CCNL_LIMITATION,
     _day_hours,
     _limitations,
 )
-from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.absence.insured.parental.hourly.models import (
+    ParentalHourlyClause,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
     NursingRestEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.provenance.source.rule.models import (
+from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from tests.mutation.ccnl_engine.absence.insured.parental.hourly.test_handlers import (
+from tests.mutation.italian_payroll_engine.absence.insured.parental.hourly.test_handlers import (  # noqa: E501
     _BORN,
     _leave,
 )
-from tests.mutation.ccnl_engine.absence.insured.parental.test_handlers import _run
+from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
+    _run,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _COMMERCIO = ("commercio-confcommercio", "4")

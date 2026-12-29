@@ -4,26 +4,28 @@ The 1% follows competence, like the INPS base it is charged on: the runs of
 one competence month share the monthly threshold, and the year is settled
 by the runs of competence December and of the month the employment ends
 (INPS msg. 5327/2015 par. 2.3; circ. 156/2025 par. 5); see
-:mod:`~ccnl_engine.contribution.additional_ivs.rules`.
+:mod:`~italian_payroll_engine.contribution.additional_ivs.rules`.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.contribution.additional_ivs.rules import (
+    AdditionalIvsPosition,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
-    from ccnl_engine.run.models import PayrollRunId
+    from italian_payroll_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = [
     "FACT",

@@ -11,24 +11,24 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.assurance.models import BlockerCode
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import (
+from italian_payroll_engine.assurance.models import BlockerCode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import (
     AgriculturalZone,
     EmployerProfile,
     Headcount,
 )
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.period.requests import PeriodCalculationRequest
-from ccnl_engine.period.services import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from ccnl_engine.run.types import PeriodId
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.period.results import PeriodResult
 
 _AGRICOLTURA = ("operai-agricoli-florovivaisti", "Area1")
 _INDUSTRIA = ("metalmeccanico-federmeccanica", "C3")

@@ -13,33 +13,35 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.compensation.fixed_term.rules import covers
-from ccnl_engine.compensation.home_work.rules import home_work_clause
-from ccnl_engine.compensation.hourly.inclusive import all_inclusive
-from ccnl_engine.compensation.intermittent.rules import intermittent_clause
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.extra_month.balance.models import (
+from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.compensation.fixed_term.rules import covers
+from italian_payroll_engine.compensation.home_work.rules import home_work_clause
+from italian_payroll_engine.compensation.hourly.inclusive import all_inclusive
+from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.extra_month.balance.models import (
     window_days,
     window_scale,
 )
-from ccnl_engine.extra_month.balance.rules import (
+from italian_payroll_engine.extra_month.balance.rules import (
     window_matured,
     with_window_balance,
 )
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
-from ccnl_engine.extra_month.schedule.models import (
+from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.qualification.services import (
+    worker_accrual_rule,
+)
+from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
-from ccnl_engine.extra_month.schedule.rules import check_accrual_month
+from italian_payroll_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["run_accrual", "run_fraction", "run_schedule"]
 

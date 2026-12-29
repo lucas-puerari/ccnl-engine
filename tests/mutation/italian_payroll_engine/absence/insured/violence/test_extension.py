@@ -15,12 +15,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PayrollEngine
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import LeaveHours
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from tests.mutation.ccnl_engine.absence.insured.violence.test_leave import (
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import LeaveHours
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from tests.mutation.italian_payroll_engine.absence.insured.violence.test_leave import (
     _WEEK,
     _flat,
     _items,
@@ -29,7 +29,7 @@ from tests.mutation.ccnl_engine.absence.insured.violence.test_leave import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
+    from italian_payroll_engine.agreement.facade import CCNL
 
 pytestmark = pytest.mark.legal_scenario
 

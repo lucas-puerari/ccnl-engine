@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.element.rules import _level_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.rules import _level_chain
 
 _CCNL = load_ccnl("multiservizi-anip")
 _MONTH = date(2025, 7, 1)

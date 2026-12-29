@@ -2,7 +2,7 @@
 
 Implemented invariant:
     non_agent_untaxed: when the employer is not a withholding agent (see
-        :mod:`~ccnl_engine.withholding.agent.rules`), the run posts
+        :mod:`~italian_payroll_engine.withholding.agent.rules`), the run posts
         nothing to the tax and credit accounts, so by ``net_identity`` its
         net is the gross less the employee contributions and the other
         non-tax deductions; and the net never exceeds the gross plus the
@@ -14,16 +14,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.reconciliation.types import (
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
     ReconciliationViolation,
     _sum_account,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.reconciliation.types import RunFacts
+    from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.reconciliation.types import RunFacts
 
 __all__: list[str] = []
 

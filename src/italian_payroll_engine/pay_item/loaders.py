@@ -7,10 +7,10 @@ from collections import defaultdict
 from itertools import pairwise, starmap
 from typing import get_args
 
-from ccnl_engine.bundle.loaders import read_resource
-from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.pay_item.models import PayItem
-from ccnl_engine.pay_item.policies import (
+from italian_payroll_engine.bundle.loaders import read_resource
+from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.pay_item.models import PayItem
+from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     CostAxis,
     PolicyResolver,
@@ -128,7 +128,7 @@ def load_policy_resolver() -> PolicyResolver:
     """Load the bundled Italian ruleset from ``knowledge/pay_item/italy.json``.
 
     Returns:
-        A :class:`~ccnl_engine.pay_item.policies.PolicyResolver` backed by
+        A :class:`~italian_payroll_engine.pay_item.policies.PolicyResolver` backed by
         the built-in ``pay_item/italy.json`` file.
 
     Raises:

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.run.models import PayrollRun
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+    from italian_payroll_engine.run.models import PayrollRun
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 
 __all__ = ["reject_facts_of_unpaid_runs", "reject_unknown_runs"]
 

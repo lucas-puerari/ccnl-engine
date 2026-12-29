@@ -6,13 +6,13 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.inputs import Employment, Permanent
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from ccnl_engine.year.competence.inputs import CompetenceYearPlan
-from ccnl_engine.year.tax_year.inputs import TaxYearPlan
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 
 _EMPLOYMENT = Employment(
     ccnl_id="commercio-confcommercio", level_code="4", contract_type=Permanent()

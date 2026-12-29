@@ -4,15 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.home_work.policies import EXPENSES, HomeWorkBasis
-from ccnl_engine.decision.models import (
+from italian_payroll_engine.compensation.home_work.policies import (
+    EXPENSES,
+    HomeWorkBasis,
+)
+from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["EXPENSES_TAXED", "FUND_ELEMENTS", "home_work_issues"]
 

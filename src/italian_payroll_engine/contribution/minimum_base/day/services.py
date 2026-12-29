@@ -4,16 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.compensation.entry.absences import daily_hours
-from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE
-from ccnl_engine.contribution.minimum_base.day.rules import WorkedWeek, absent_time
+from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.entry.absences import daily_hours
+from italian_payroll_engine.contribution.minimum_base.day.models import NO_ABSENCE
+from italian_payroll_engine.contribution.minimum_base.day.rules import (
+    WorkedWeek,
+    absent_time,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.contribution.minimum_base.day.models import AbsentTime
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.contribution.minimum_base.day.models import AbsentTime
+    from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["run_absent_time"]
 

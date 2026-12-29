@@ -6,11 +6,19 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
-from ccnl_engine.leave.types import MonthCredit
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
-from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
+from italian_payroll_engine.leave.types import MonthCredit
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.working_time.subsector.accrual.rules import (
+    hourly_leave,
+    ratei_update,
+)
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 _DRIVERS = load_ccnl("logistica-trasporto-confetra-viaggiante")

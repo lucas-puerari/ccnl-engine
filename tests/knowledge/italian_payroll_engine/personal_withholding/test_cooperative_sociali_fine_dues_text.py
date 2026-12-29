@@ -18,10 +18,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodResult
-from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.inputs import EmploymentPeriod
-from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.events import DisciplinaryFineEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("cooperative-sociali")
 

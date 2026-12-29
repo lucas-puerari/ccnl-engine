@@ -7,8 +7,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.flexibility.models import FlexibilityBand, FlexibilityPermits
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.leave.flexibility.models import (
+    FlexibilityBand,
+    FlexibilityPermits,
+)
 
 
 def _studi() -> FlexibilityPermits:

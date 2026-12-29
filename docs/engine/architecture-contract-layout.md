@@ -1,13 +1,13 @@
 # Struttura del repository { #repository-layout }
 
-Usa questi alberi per trovare dati, demo, script e test fuori dal pacchetto di produzione. I dati contrattuali, per esempio, stanno in `src/ccnl_engine/knowledge/`. Le regole sono nel [contratto di architettura](architecture-contract.md).
+Usa questi alberi per trovare dati, demo, script e test fuori dal pacchetto di produzione. I dati contrattuali, per esempio, stanno in `src/italian_payroll_engine/knowledge/`. Le regole sono nel [contratto di architettura](architecture-contract.md).
 
 ## Albero dei dati { #data-tree }
 
 Il bundle dei dati resta in un solo albero. Dai a ogni dataset il nome del concetto che lo legge; usa `dataset/year/scope.json` e ometti le directory delle dimensioni assenti. Il nome JSON identifica la risorsa, senza ripetere il percorso. Spostare un file non ne modifica il contenuto.
 
 ```text
-src/ccnl_engine/knowledge/
+src/italian_payroll_engine/knowledge/
 ├── manifest.json
 ├── agreement/<slug>.json                      from contract/agreement/
 ├── contribution/<year>/<sector>.json          from social_security/contribution/
@@ -69,19 +69,19 @@ Dai agli script il nome dell'azione (`check`, `build`, `generate`, `update`, `di
 tests/
 ├── conftest.py  README.md
 ├── knowledge/
-│   └── ccnl_engine/   normative oracles, legal scenarios, reference and observed payslips
+│   └── italian_payroll_engine/   normative oracles, legal scenarios, reference and observed payslips
 ├── unit/
-│   └── ccnl_engine/   one unit, no I/O, no real bundle
+│   └── italian_payroll_engine/   one unit, no I/O, no real bundle
 ├── integration/
-│   ├── ccnl_engine/   public API, loaders, repositories, wiring, persistence
+│   ├── italian_payroll_engine/   public API, loaders, repositories, wiring, persistence
 │   ├── demo/
 │   └── scripts/
 └── mutation/
-    └── ccnl_engine/   the tests mutmut runs: those of the [tool.mutmut] source_paths
+    └── italian_payroll_engine/   the tests mutmut runs: those of the [tool.mutmut] source_paths
 ```
 
-- Ogni categoria contiene al massimo le radici specchio `ccnl_engine`, `demo` e `scripts`. Non creare quelle assenti.
+- Ogni categoria contiene al massimo le radici specchio `italian_payroll_engine`, `demo` e `scripts`. Non creare quelle assenti.
 - Sotto una radice specchio, una directory rispecchia una directory o un modulo del codice. Fanno eccezione le directory dei test `knowledge` raggruppati per tema elencate in `scripts/quality/test_tree/check.py`.
-- Il test di un modulo si chiama `test_<role>.py`: per `contribution/naspi/services.py` usa `tests/<category>/ccnl_engine/contribution/naspi/test_services.py`. I test alla radice specchio verificano moduli di radice (`test_api.py`). Riunisci più test dello stesso modulo; se il file supera il limite, scendi di un sottodominio senza aggiungere suffissi.
+- Il test di un modulo si chiama `test_<role>.py`: per `contribution/naspi/services.py` usa `tests/<category>/italian_payroll_engine/contribution/naspi/test_services.py`. I test alla radice specchio verificano moduli di radice (`test_api.py`). Riunisci più test dello stesso modulo; se il file supera il limite, scendi di un sottodominio senza aggiungere suffissi.
 - Oltre ai test, una directory di test contiene `conftest.py`, `builders.py`, `oracles.py` e `support.py`.
 - Le risorse non Python (`synthetic_contract`, `observed_payslip`, `reference_case`) possono stare sotto la directory specchio del modulo verificato. Contengono solo dati.

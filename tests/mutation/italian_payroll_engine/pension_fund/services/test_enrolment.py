@@ -58,9 +58,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment, InvalidInputError, PayrollEngine
-from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    Employment,
+    InvalidInputError,
+    PayrollEngine,
+)
+from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import (
     Apprentice,
     InpsBaseYtd,
     NoPensionFund,
@@ -69,13 +74,17 @@ from ccnl_engine.inputs import (
     PensionFundEnrolment,
     Permanent,
 )
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import (
+    EMPLOYER,
+    ENGINE,
+    regular_period,
+)
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult, PeriodResult
-    from ccnl_engine.results import CalculationDecision
+    from italian_payroll_engine import CompetenceYearResult, PeriodResult
+    from italian_payroll_engine.results import CalculationDecision
 
 pytestmark = pytest.mark.legal_scenario
 

@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import (
+from tests.knowledge.italian_payroll_engine.leave.unpaid_absence_cases import (
     HALF,
     HOUR,
     MONTH,
@@ -37,7 +37,7 @@ from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.events import WorkEvent
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

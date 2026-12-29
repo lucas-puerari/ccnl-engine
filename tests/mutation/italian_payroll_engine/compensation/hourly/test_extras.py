@@ -12,16 +12,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.hourly.models import HourlyPay
-from ccnl_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
     selected_hourly_rate,
 )
-from ccnl_engine.inputs import ContributableHours, FixedTerm, NoPensionFund, WeeklyHours
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    FixedTerm,
+    NoPensionFund,
+    WeeklyHours,
+)
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.legal_scenario
 

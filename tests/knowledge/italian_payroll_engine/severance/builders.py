@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.inputs import TfrFundBalance
+from italian_payroll_engine.inputs import TfrFundBalance
 
 __all__ = ["no_tfr_fund"]
 

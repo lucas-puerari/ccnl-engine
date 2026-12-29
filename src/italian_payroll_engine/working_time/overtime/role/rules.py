@@ -16,13 +16,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.week.long.rules import long_week_bands
+from italian_payroll_engine.working_time.week.long.rules import long_week_bands
 
 if TYPE_CHECKING:
     from collections.abc import Collection
 
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
 
 __all__ = ["with_role_overtime"]
 

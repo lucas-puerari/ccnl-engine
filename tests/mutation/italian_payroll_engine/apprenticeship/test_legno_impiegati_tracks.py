@@ -5,11 +5,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.apprenticeship.rules import _apprentice_chain
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 _SLUG = "legno-lapidei-artigianato-confartigianato"
 _AS_OF = date(2026, 11, 1)

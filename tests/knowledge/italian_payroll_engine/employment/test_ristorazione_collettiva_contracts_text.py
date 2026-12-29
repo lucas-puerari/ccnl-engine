@@ -33,15 +33,22 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.elastic_allowance.rules import ALLOWANCE_CODE
-from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
-from ccnl_engine.events import OvertimeEvent, OvertimeKind, TrainingHoursEvent
-from ccnl_engine.inputs import Apprentice, WeeklyHours
-from tests.knowledge.ccnl_engine.fipe_cases import CATERING, amount, run
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.elastic_allowance.rules import ALLOWANCE_CODE
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    TrainingHoursEvent,
+)
+from italian_payroll_engine.inputs import Apprentice, WeeklyHours
+from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING, amount, run
 
 if TYPE_CHECKING:
-    from ccnl_engine import PeriodResult
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 

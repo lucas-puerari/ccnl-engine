@@ -5,16 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import contribution_base, money
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.pension_fund.services import projected_adjustment
-from ccnl_engine.regime.impatriati.rules import impatriati_reduction
+from italian_payroll_engine.pay_item.rounding.policies import contribution_base, money
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.pension_fund.services import projected_adjustment
+from italian_payroll_engine.regime.impatriati.rules import impatriati_reduction
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.amount.types import _AmountsInput
-    from ccnl_engine.pension_fund.rules import PensionContribution
+    from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.pension_fund.rules import PensionContribution
 
 
 @dataclass(frozen=True)
@@ -150,7 +150,7 @@ def taxable_income(
     come are projected at the current rate, so the last slot settles on
     the final taxable income.
     Pension fund contributions change the taxable of the run by their
-    :attr:`~ccnl_engine.pension_fund.rules.PensionContribution\
+    :attr:`~italian_payroll_engine.pension_fund.rules.PensionContribution\
 .taxable_adjustment`, and the projection by the same change on the slots
     still to come, within the deduction cap left.
 

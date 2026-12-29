@@ -6,43 +6,45 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem
-from ccnl_engine.pay_item.services import _ZERO
-from ccnl_engine.regime.eligibility.rules import RegimeFacts
-from ccnl_engine.sickness.term.rules import SicknessTerms
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.tfr.rules import TfrShare
+from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
+from italian_payroll_engine.pay_item.services import _ZERO
+from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
+from italian_payroll_engine.working_time.tfr.rules import TfrShare
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.services import InsuredTerms
-    from ccnl_engine.absence.payer.models import DayCover
-    from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
-    from ccnl_engine.decision.models import (
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.absence.payer.models import DayCover
+    from italian_payroll_engine.compensation.polling_duty.rules import PollingDutyTerms
+    from italian_payroll_engine.decision.models import (
         CalculationDecision,
         CalculationIssue,
     )
-    from ccnl_engine.event.allocation.stretch.services import StretchTerms
-    from ccnl_engine.leave.handlers import LeaveTerms
-    from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.pay_item.treatment.models import EventTreatment
-    from ccnl_engine.provenance.source.models import SourceLocation
-    from ccnl_engine.regime.models import (
+    from italian_payroll_engine.event.allocation.stretch.services import StretchTerms
+    from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.pay_item.treatment.models import EventTreatment
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.regime.models import (
         PreferentialTaxRegime,
     )
-    from ccnl_engine.regime.room.rules import SubstituteRoom
-    from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.termination.notice.services import NoticeTerms
-    from ccnl_engine.variable_pay.arrears.models import ApartArrears
-    from ccnl_engine.variable_pay.models import TravelAllowanceRules
-    from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-    from ccnl_engine.working_time.presence.handlers import PresenceTerms
-    from ccnl_engine.working_time.standby.handlers import StandbyTerms
+    from italian_payroll_engine.regime.room.rules import SubstituteRoom
+    from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.termination.notice.services import NoticeTerms
+    from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
+    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.working_time.availability.handlers import (
+        AvailabilityTerms,
+    )
+    from italian_payroll_engine.working_time.presence.handlers import PresenceTerms
+    from italian_payroll_engine.working_time.standby.handlers import StandbyTerms
 
 
 @dataclass(frozen=True)
@@ -146,7 +148,7 @@ class EventEffect:
     Attributes:
         items: Pay items created by the handler.
         intents: Posting intents for ledger projection (converted to entries by
-            :func:`~ccnl_engine.ledger.posting.services.post`).
+            :func:`~italian_payroll_engine.ledger.posting.services.post`).
         inps_delta: Increase in the INPS contribution base.
         tfr_delta: Increase in the TFR accrual base.
         irpef_delta: Increase in the IRPEF taxable base.

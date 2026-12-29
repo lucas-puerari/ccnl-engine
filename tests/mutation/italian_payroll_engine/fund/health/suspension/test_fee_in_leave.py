@@ -8,16 +8,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
-from ccnl_engine.fund.health.models import FundAmount
-from ccnl_engine.fund.health.suspension.rules import suspend
-from ccnl_engine.run.models import RunKind
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.fund.health.enrolment.models import EnrolmentFee
+from italian_payroll_engine.fund.health.models import FundAmount
+from italian_payroll_engine.fund.health.suspension.rules import suspend
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.fund.health.models import ContractualFund
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.fund.health.models import ContractualFund
+    from italian_payroll_engine.period.context.services import RunContext
 
 _HIRED = date(2026, 3, 2)
 _CODES = frozenset({"fontur_terme"})

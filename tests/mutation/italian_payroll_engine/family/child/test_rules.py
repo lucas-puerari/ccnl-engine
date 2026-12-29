@@ -1,7 +1,7 @@
 """Children deduction of art. 12 c. 1 lett. c TUIR on the 2026 bundle.
 
 Expected values computed by hand from the text quoted in
-:mod:`tests.knowledge.ccnl_engine.family.oracles`.  At a reddito
+:mod:`tests.knowledge.italian_payroll_engine.family.oracles`.  At a reddito
 complessivo
 of 50,000 one child gives (95,000 - 50,000) / 95,000 = 0.473684... -> 0.4736
 (c. 4), 950 x 0.4736 = 449.92 a year.
@@ -14,16 +14,16 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.family.child.rules import (
+from italian_payroll_engine.family.child.rules import (
     child_due_months,
     children_deductions,
 )
-from ccnl_engine.family.inputs import Dependent, DependentRelationship
-from ccnl_engine.family.loaders import load_family_deduction_rules
-from tests.integration.ccnl_engine.family.builders import (
+from italian_payroll_engine.family.inputs import Dependent, DependentRelationship
+from italian_payroll_engine.family.loaders import load_family_deduction_rules
+from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
-from tests.knowledge.ccnl_engine.family import oracles as family_2026
+from tests.knowledge.italian_payroll_engine.family import oracles as family_2026
 
 _D = Decimal
 _RULES = load_family_deduction_rules(2026)

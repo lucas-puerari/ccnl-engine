@@ -15,24 +15,34 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.termination.notice.band.models import NoticeBand
-from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
-from ccnl_engine.termination.notice.fixed_term.models import (
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.band.rules import (
+    applies,
+    covers,
+    fits,
+    in_force,
+)
+from italian_payroll_engine.termination.notice.fixed_term.models import (
     FixedTermEnd,
     FixedTermResignation,
 )
-from ccnl_engine.termination.notice.intermittent.models import IntermittentNotice
-from ccnl_engine.termination.notice.ownership.models import (
+from italian_payroll_engine.termination.notice.intermittent.models import (
+    IntermittentNotice,
+)
+from italian_payroll_engine.termination.notice.ownership.models import (
     OwnershipChange,
     OwnershipDoubling,
 )
-from ccnl_engine.termination.notice.protection.models import ProbationNotice
-from ccnl_engine.termination.notice.training.models import TrainingExtension
-from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
-from ccnl_engine.termination.notice.validators import grows, ladders
+from italian_payroll_engine.termination.notice.protection.models import ProbationNotice
+from italian_payroll_engine.termination.notice.training.models import TrainingExtension
+from italian_payroll_engine.termination.notice.types import NoticeAbsence, NoticeStart
+from italian_payroll_engine.termination.notice.validators import grows, ladders
 
 __all__ = ["NoticeRules"]
 

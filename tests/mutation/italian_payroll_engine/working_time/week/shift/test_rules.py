@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import (
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
@@ -20,17 +20,17 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.working_time.hourly.policies import HourlyTerms
-from ccnl_engine.working_time.week.shift.rules import (
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.week.shift.rules import (
     SHIFT_WEEK_UNKNOWN,
     shift_week_notices,
     shift_week_terms,
 )
-from tests.knowledge.ccnl_engine.comunicazione_cases import artisan
-from tests.knowledge.ccnl_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.comunicazione_cases import artisan
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 if TYPE_CHECKING:
-    from ccnl_engine.working_time.results import TimeWorkEvent
+    from italian_payroll_engine.working_time.results import TimeWorkEvent
 
 _DAY = date(2026, 3, 10)
 _TEN = Decimal(10)

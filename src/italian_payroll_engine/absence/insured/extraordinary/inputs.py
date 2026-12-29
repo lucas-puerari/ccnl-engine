@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_decimal, require_int
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_date, require_decimal, require_int
 
 __all__ = ["ExtraordinaryLeaveEvent"]
 

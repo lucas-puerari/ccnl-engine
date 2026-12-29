@@ -6,11 +6,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
-from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.models import LeaveRules
-from ccnl_engine.leave.settlement.rounding import rounded_ferie
-from ccnl_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.settlement.rounding import rounded_ferie
+from italian_payroll_engine.leave.types import LeaveBucket
 
 
 def _rules(step: str | None) -> LeaveRules:

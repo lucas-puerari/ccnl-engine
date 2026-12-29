@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.entry.step.rules import category_undecided
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.compensation.entry.step.rules import category_undecided
+from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.period.context.services import RunContext
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.period.context.services import RunContext
 
 CATEGORY_FACT = "category"
 PAY_CATEGORY_UNKNOWN = "pay_category_unknown"

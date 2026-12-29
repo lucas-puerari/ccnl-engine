@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from ccnl_engine.employment.inputs import Employment
-from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Permanent
+from italian_payroll_engine.employment.inputs import Employment
+from italian_payroll_engine.employment.week_days.inputs import check_week_days
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import Permanent
 
 
 @pytest.mark.parametrize("value", [None, 5, 6])

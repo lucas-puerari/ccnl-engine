@@ -7,7 +7,7 @@ those who have not applied for the assegno di integrazione salariale for at
 least twenty-four months.  Art. 33 c. 1 splits the rate two thirds to the
 employer and one third to the worker, so the cut lowers both shares.
 Whether the employer has applied is known to it only:
-:attr:`~ccnl_engine.employer.inputs.EmployerProfile.fis_reduction`
+:attr:`~italian_payroll_engine.employer.inputs.EmployerProfile.fis_reduction`
 states it.
 """
 
@@ -17,11 +17,11 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.types import NonNegativeRate
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import NonNegativeRate
 
 if TYPE_CHECKING:
-    from ccnl_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.contribution.rate.models import InpsRates
 
 __all__ = ["FisReduction", "with_fis_reduction"]
 

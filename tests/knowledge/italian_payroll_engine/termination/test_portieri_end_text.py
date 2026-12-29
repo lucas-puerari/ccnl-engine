@@ -20,16 +20,21 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import (
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
+from italian_payroll_engine.inputs import (
     DismissalGround,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
     TfrFundBalance,
 )
-from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.portieri_cases import HIRED, ended, item, month
+from italian_payroll_engine.ledger.models import AccountKind
+from tests.knowledge.italian_payroll_engine.portieri_cases import (
+    HIRED,
+    ended,
+    item,
+    month,
+)
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 

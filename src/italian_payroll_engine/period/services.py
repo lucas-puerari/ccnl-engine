@@ -1,8 +1,8 @@
 """Period-first payroll calculation of one competence month, and its bundled sources.
 
 The run is computed in four stages: the request is normalised into a
-:class:`~ccnl_engine.period.context.services.RunContext`; the
-pipeline of :mod:`~ccnl_engine.period.step.services` posts
+:class:`~italian_payroll_engine.period.context.services.RunContext`; the
+pipeline of :mod:`~italian_payroll_engine.period.step.services` posts
 (1) variable events, extra-month settlements and the renewal increment, (2)
 INPS contributions, TFR accrual, IRPEF via conguaglio YTD and surtax, (3) the
 Cassa Edile accruals of a run without hours worked net of their real
@@ -21,34 +21,36 @@ from dataclasses import replace
 from functools import cache
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.commission.services import days_without_commissions
-from ccnl_engine.assurance.policies import EngineMode
-from ccnl_engine.compensation.board.price.services import board_due
-from ccnl_engine.pay_item.loaders import load_policy_resolver
-from ccnl_engine.period.context.request.services import build_context
-from ccnl_engine.period.payslip.services import check_excess_leave_within_pay
-from ccnl_engine.period.posting.services import post_run, run_credits
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.period.result.services import assemble_result
-from ccnl_engine.period.step.accrual import run_accruals
-from ccnl_engine.period.step.arrears.services import run_arrears
-from ccnl_engine.period.step.employer import run_employer_charges
-from ccnl_engine.period.step.renewal.services import run_renewal
-from ccnl_engine.period.step.services import (
+from italian_payroll_engine.absence.insured.commission.services import (
+    days_without_commissions,
+)
+from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.compensation.board.price.services import board_due
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.payslip.services import check_excess_leave_within_pay
+from italian_payroll_engine.period.posting.services import post_run, run_credits
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.result.services import assemble_result
+from italian_payroll_engine.period.step.accrual import run_accruals
+from italian_payroll_engine.period.step.arrears.services import run_arrears
+from italian_payroll_engine.period.step.employer import run_employer_charges
+from italian_payroll_engine.period.step.renewal.services import run_renewal
+from italian_payroll_engine.period.step.services import (
     run_amounts,
     run_decisions,
     run_events,
 )
-from ccnl_engine.period.step.severance.services import run_tfr_settlement
-from ccnl_engine.personal_withholding.fine.services import fine_due
-from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
-from ccnl_engine.termination.notice.debt.services import owed_by_worker
+from italian_payroll_engine.period.step.severance.services import run_tfr_settlement
+from italian_payroll_engine.personal_withholding.fine.services import fine_due
+from italian_payroll_engine.surtax.jurisdiction.services import with_domicile_region
+from italian_payroll_engine.termination.notice.debt.services import owed_by_worker
 
 if TYPE_CHECKING:
-    from ccnl_engine.pay_item.policies import PolicyResolver
-    from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.period.requests import PeriodCalculationRequest
-    from ccnl_engine.period.results import PeriodResult
+    from italian_payroll_engine.pay_item.policies import PolicyResolver
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 __all__ = [
@@ -78,13 +80,14 @@ def calculate_period(
             blocks every ``draft`` ruleset.
 
     Returns:
-        A :class:`~ccnl_engine.period.results.PeriodResult`
+        A :class:`~italian_payroll_engine.period.results.PeriodResult`
         with gross, net, employer cost, closing YTD state, pay items and ledger.
 
     A run that cannot close next in the tax year, or whose unpaid absences
     deduct more than its pay, raises ``InvalidInputError``.  IRPEF and surtax
     are withheld up to the pay left and the rest is carried to the next runs
-    of the tax year (:func:`~ccnl_engine.withholding.cap.services.cap_withholding`);
+    of the tax year
+    (:func:`~italian_payroll_engine.withholding.cap.services.cap_withholding`);
     unpaid absences that leave less pay than the other
     deductions raise ``OutOfScopeError``, as does ferie taken in excess
     withheld for more than the pay.
@@ -129,7 +132,8 @@ def bundled_repository() -> KnowledgeRepository:
     """Return the repository backed by the package-bundled JSON files.
 
     Returns:
-        A new :class:`~ccnl_engine.period.repositories.BundledKnowledgeRepository`.
+        A new
+        :class:`~italian_payroll_engine.period.repositories.BundledKnowledgeRepository`.
     """
     return BundledKnowledgeRepository()
 
@@ -139,6 +143,7 @@ def bundled_policies() -> PolicyResolver:
     """Return the pay-item policy resolver of the bundled Italian ruleset.
 
     Returns:
-        A freshly loaded :class:`~ccnl_engine.pay_item.policies.PolicyResolver`.
+        A freshly loaded
+        :class:`~italian_payroll_engine.pay_item.policies.PolicyResolver`.
     """
     return load_policy_resolver()
