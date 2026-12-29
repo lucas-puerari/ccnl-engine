@@ -1783,9 +1783,11 @@
       "discriminant": "probation_termination",
       "rule": "compresi i ratei della tredicesima mensilità;",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 20 c. 9, PDF p. 17, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_probation_exit_keeps_accrued_thirteenth"
+      ],
+      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters."
     },
     {
       "id": "thirteenth_month_tabellare",
@@ -1798,9 +1800,11 @@
       "discriminant": "tabellare",
       "rule": "Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Tabella A, PDF p. 9, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_thirteenth_is_the_technologist_tabular_month"
+      ],
+      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters."
     },
     {
       "id": "union_dues_delegated",

@@ -80,32 +80,24 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2022-01-01",
+          "valid_from": "2026-02-25",
           "valid_until": null,
           "value": "13",
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuola-2006-2009",
-                "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-                "kind": "associazione",
-                "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
-                "published_on": "2007-11-29",
-                "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+                "document_id": "sequenza-tecnologi-2026-02-24",
+                "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+                "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
               },
-              "section": "Art. 80 c. 1 (tredicesima mensilità)",
-              "quote": "spetta una tredicesima mensilità corrisposta nel mese di dicembre di ogni anno.",
-              "page": "52"
+              "page": "9",
+              "section": "Tabella A - Stipendio tabellare annuo, posizioni stipendiali da 0 a 5; art. 1 c. 3",
+              "quote": "Tabella A Stipendio tabellare annuo Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità [...] da 0 a 5 33.000,00"
             },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T07:59:31Z",
-              "verification_status": "unverified",
-              "effective_from": "2007-11-29"
-            },
-            "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
+            "transformation": "Sequence table A states twelve ordinary months plus a thirteenth; the 2026 B1 and B2 update that same tabular amount for thirteen monthly payments from 1 March 2026."
           }
         }
       ]
@@ -861,7 +853,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "96ceec639c5a5e298873c02f7b67c8c7cdad6b498f3ee3f63afdfc968fea1183",
+    "source_hash": "7e7781907eda4a0d6317690433104060def31583646bf34c279cc0c8d3ee0357",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

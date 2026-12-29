@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 39 su 128 |
+| **Clausole con risposta** | 41 su 128 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -52,14 +52,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 6 c. 5 b | non ancora calcolata |
     | Scatti di anzianità | Art. 6 cc. 1-2 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 4 b, Art. 5 | calcolata |
     | Premio di risultato | Art. 5 a | calcolata |
     | Premio di risultato | Art. 5 b | calcolata |
-    | Tredicesima | Art. 20 c. 9 | non ancora calcolata |
-    | Tredicesima | Tabella A | non ancora calcolata |
+    | Tredicesima | Art. 20 c. 9 | calcolata |
+    | Tredicesima | Tabella A | calcolata |
 
 ??? note "Orario, straordinari e turni: 10 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
