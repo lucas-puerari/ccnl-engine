@@ -32,6 +32,8 @@ Passa l'intervallo e la data di nascita del figlio. Il motore trattiene l'assenz
 * Un contatore che finisce in un mese di calendario diverso da trenta giorni rientra nel limite `parental_month_split`. La base dell'operaio o di un mese incompleto genera `parental_daily_base`. Se `protection_ended_on` non è indicato e potrebbe dare altri mesi all'80%, compare `missing_fact`.
 * Restano i ratei di tredicesima e ferie, art. 34 c. 5. Il datore sostiene tutta la tredicesima con il limite `parental_extra_month_share`, benché la base INPS contenga già il rateo giornaliero. Nel mese interamente in congedo non si applica il minimale INPS; i contributi sono figurativi, art. 35 cc. 1-2. Il bundle non descrive il trattamento CCNL: esito `provisional`, `insured_absence_ccnl_not_modelled`. L'adozione non è modellata.
 
+Per la sola multa disciplinare, `derived_weekly_hours` o `derived_annual_hours` nella regola del massimale permette di derivare quattro ore dalla paga mensile; un avviso segnala che questa base non vale per straordinari o maggiorazioni.
+
 #### Congedo parentale a ore { #hourly-parental-leave }
 
 Passa `HourlyParentalLeaveEvent` con `hours`, `child_born_on`, `taken` e `average_daily_hours`. Il motore trattiene le ore alla base oraria CCNL e indennizza la loro quota.
@@ -89,6 +91,7 @@ Altre condizioni della fascia:
 | `tfr_base` | Determina se l'indennità entra nel TFR, prevalendo sul valore CCNL (Metalmeccanico artigianato art. 67: solo impiegati). |
 | `apprentice_end_days`, `apprentice_end_by_level` | Alla fine dell'apprendistato il preavviso inizia il giorno dopo la formazione: durata espressa dal CCNL oppure fascia ordinaria del livello (allegato ANCE). |
 | `fixed_term_resignation`, `within_term` | Per dimissioni anticipate da un tempo determinato, limita il debito alla scadenza (Alimentari PMI art. 58); senza `FixedTerm.term_ends_on` compare `notice_term_unknown`. |
+| `fixed_term_contract_notice` | Il preavviso del contratto a termine usa `EmploymentPeriod.started_on` e `FixedTerm.term_ends_on` per contare i giorni pattuiti; se manca una delle due date compare `notice_contract_start_unknown` o `notice_contract_end_unknown`. |
 
 Sono esempi: 125 CCNL hanno regole nelle rispettive pagine. Senza regola, `NoticeIndemnityEvent` genera `incomplete` con `notice_rule_missing`.
 

@@ -98,6 +98,10 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "read by a CCNL whose diaria depends on the overnight stay: unstated, "
         "the event of such a CCNL without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.mileage_reimbursement": absence_is_fact(
+        "no mileage refund without an employer-confirmed total expense on the "
+        "event; no rate is inferred from distance alone"
+    ),
     "TravelAllowanceEvent.documented_expenses": absence_is_fact(
         "read only by a CCNL that pays a share of the documented board and "
         "lodging (Tabacco art. 36): there, unstated on a day with an "

@@ -52,6 +52,9 @@ from italian_payroll_engine.ledger.posting.services import post as _post
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.sickness.medical.validators import (
+    check_medical_visit_overlap,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.month.validators import (
     check_absences_off_sick_days,
@@ -74,6 +77,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.regime.room.rules import SubstituteRoom
     from italian_payroll_engine.termination.notice.services import NoticeTerms
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+        ReinstatementTerms,
+    )
     from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
     from italian_payroll_engine.working_time.availability.handlers import (
         AvailabilityTerms,
@@ -167,6 +173,7 @@ def _run_handlers(
     for i, event in order:
         _check_event_date(event, date_ctx, i)
     check_absences_off_sick_days(events)
+    check_medical_visit_overlap(events)
     check_days_held_once(events, terms.employed)
     hourly = base_ctx.hourly
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
@@ -240,6 +247,7 @@ def _process_events(
     cassa_edile_share: Decimal = _ZERO,
     substitute_room: SubstituteRoom | None = None,
     stretched: StretchTerms | None = None,
+    backpay: ReinstatementTerms | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
@@ -294,6 +302,7 @@ def _process_events(
         cassa_edile_share=cassa_edile_share,
         substitute_room=substitute_room,
         stretched=stretched,
+        backpay=backpay,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (

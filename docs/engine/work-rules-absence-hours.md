@@ -2,6 +2,10 @@
 
 Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze nello stesso giorno possono condividere il limite della quota giornaliera. Torna a [assenze non retribuite e paga del mese](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
+Per la sospensione cautelare penale usa `AbsenceEvent` con `reason="criminal_case_suspension"`, `event_date`, `end_date` e le ore del periodo: il CCNL paga metà tabellare e l'anzianità individuale intera.
+Indica l'importo mensile di RIA eventualmente dovuta in `ria_monthly`; se manca, il motore segnala la quota non conosciuta.
+L'assegno familiare spettante si paga con `BonusEvent(kind="family_allowance", amount=...)`, mentre il conguaglio dopo la sentenza si dichiara come `ArrearsEvent` dell'importo accertato.
+
 ## Un'ora, senza superare il giorno { #one-hour-and-no-more-than-the-day }
 
 Se passi ore in `AbsenceEvent` ma non `working_days`, il motore usa la quota oraria. Se vale il limite giornaliero, somma le assenze della stessa data e non trattiene più della paga di un giorno. Turismo, 4° livello, aprile 2026: 1.726,79 € al mese, divisore 1/172. Un'ora costa 10,04 €, tre 30,12 €. Otto ore costerebbero 80,32 €, ma la trattenuta si ferma a 1/26, cioè 66,42 €, anche con più eventi. Per il part time il limite è 1/26 della sua paga.

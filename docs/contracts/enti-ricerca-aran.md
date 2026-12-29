@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 123 su 139 |
+| **Clausole con risposta** | 140 su 140 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -34,14 +34,14 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 21 clausole, 11 calcolate"
+??? note "Paga base: 22 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati dopo la reintegrazione | Art. 27, comma 8 | calcolata |
     | Arretrati dopo la reintegrazione | Art. 28, comma 4 | calcolata |
     | Assegno ad personam | Art. 40, comma 4 | calcolata |
     | Assegno ad personam | Art. 57 bis, comma 1 | calcolata |
-    | Assegno durante la sospensione cautelare | Art. 27, comma 7 | non ancora calcolata |
+    | Assegno durante la sospensione cautelare | Art. 27, comma 7 | calcolata |
     | Compenso per formazione | Art. 51, comma 13 | calcolata |
     | Compenso per formazione | Art. 61, comma 8 | calcolata |
     | Indennità di vacanza contrattuale | Art. 2, comma 6 | non cambia la busta paga |
@@ -54,15 +54,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 25 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 69-71 | non cambia la busta paga |
     | Minimo tabellare | Art. 71-73 | non cambia la busta paga |
+    | Minimo tabellare | Notes to arts. 11 e 17, CCNL 7 aprile 2006 | calcolata |
     | Minimo tabellare | Tabelle A-B | non cambia la busta paga |
     | Minimo tabellare | Tabelle D-E | non cambia la busta paga |
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 3 calcolate"
+??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | non ancora calcolata |
+    | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |
@@ -78,7 +79,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 129, comma 1 | calcolata |
     | Tredicesima | Art. 17, comma 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Maggiorazione per lavoro notturno | Art. 25 | non cambia la busta paga |
@@ -87,16 +88,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 136 | calcolata |
     | Orario di lavoro | Art. 48, comma 1 | calcolata |
     | Orario di lavoro | Art. 48, comma 5 | calcolata |
-    | Orario di lavoro | Art. 58, comma 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 58, comma 1 | non cambia la busta paga |
     | Orario di lavoro (2 clausole) | Art. 58, comma 5 | non cambia la busta paga |
     | Riposo settimanale | Art. 7, comma 3 | non cambia la busta paga |
     | Straordinario | Art. 14 | non cambia la busta paga |
     | Straordinario | Art. 19, comma 14 | calcolata |
     | Straordinario | Art. 19, comma 15 | calcolata |
     | Straordinario | Art. 34, comma 3(o) | calcolata |
-    | Straordinario | Art. 49, commi 1-3 | non ancora calcolata |
+    | Straordinario | Art. 49, commi 1-3 | calcolata |
 
-??? note "Ferie, permessi e congedi: 32 clausole, 19 calcolate"
+??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 12, comma 1 | calcolata |
@@ -108,8 +109,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Aspettativa non retribuita | Art. 18 bis, comma 2 | calcolata |
     | Congedo per disintossicazione | Art. 18 bis, comma 1 | non cambia la busta paga |
     | Congedo per ricerca all’estero | Art. 139, comma 1 | calcolata |
-    | Ferie | Art. 124, comma 9 (replaces Art. 4, comma 9) | non ancora calcolata |
-    | Ferie | Art. 125, comma 1 | non ancora calcolata |
+    | Ferie | Art. 124, comma 9 (replaces Art. 4, comma 9) | calcolata |
+    | Ferie | Art. 125, comma 1 | calcolata |
     | Ferie | Art. 126, comma 1 | non cambia la busta paga |
     | Ferie (2 clausole) | Art. 142, comma 1(a) | calcolata |
     | Ferie | Art. 19, comma 10 | calcolata |
@@ -123,20 +124,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 127, comma 2 | calcolata |
     | Permessi retribuiti | Art. 128, commi 1-4 | non cambia la busta paga |
     | Permessi retribuiti | Art. 129, comma 1 | calcolata |
-    | Permessi retribuiti | Art. 130, commi 1-7 | non ancora calcolata |
+    | Permessi retribuiti | Art. 130, commi 1-7 | calcolata |
     | Permessi retribuiti | Art. 142, comma 1(e-f) | non cambia la busta paga |
     | Permessi retribuiti | Art. 16, comma 1 | non cambia la busta paga |
     | Permessi retribuiti (2 clausole) | Art. 8, comma 1 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 47 bis, comma 1 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 18, comma 1 | calcolata |
     | Malattia | Art. 124 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Malattia | Art. 130, comma 3(b) | non ancora calcolata |
-    | Malattia | Art. 131 | non ancora calcolata |
-    | Malattia | Art. 142, comma 1(b) | non ancora calcolata |
+    | Malattia | Art. 130, comma 3(b) | calcolata |
+    | Malattia | Art. 131 | calcolata |
+    | Malattia | Art. 142, comma 1(b) | calcolata |
     | Malattia | Art. 17, comma 1 | calcolata |
     | Malattia | Art. 17, comma 3 | calcolata |
     | Malattia | Art. 17, comma 9 | calcolata |
@@ -150,13 +151,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 20 clausole, 10 calcolate"
+??? note "Indennità, trasferte e rimborsi: 20 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di posizione | Art. 46 | calcolata |
     | Indennità di responsabilità | Art. 10 | calcolata |
     | Indennità di responsabilità ricercatori | Art. 9 | calcolata |
-    | Indennità di rischio radiologico | Art. 47 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 47 | calcolata |
     | Indennità fissa contrattuale | Art. 147 | non cambia la busta paga |
     | Indennità fissa contrattuale | Art. 14; Tabella C5 | calcolata |
     | Indennità fissa contrattuale | Art. 14; Tabella C6 | calcolata |
@@ -166,8 +167,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Art. 6; Tabella C | non cambia la busta paga |
     | Indennità fissa contrattuale | Tabella C5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Indennità fissa contrattuale | art. 2122 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
-    | Rimborso spese di viaggio | Art. 47, comma 4 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 47, comma 5 | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 4 | calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 5 | calcolata |
     | Rimborso spese di viaggio | Art. 51, comma 9 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 6, comma 11 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 61, comma 5 | non cambia la busta paga |
@@ -187,24 +188,24 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Servizio mensa | Art. 5, comma 3 | non cambia la busta paga |
     | Welfare aziendale | Art. 144 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 3 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Retribuzione in distacco sindacale | Art. 40 | non cambia la busta paga |
     | Sospensione cautelare | Art. 26, comma 1 | non cambia la busta paga |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) | calcolata |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) (supersedes Art. 27) | calcolata |
-    | Trattenuta disciplinare | Art. 24, comma 1(c) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 27, comma 1(c) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 24, comma 1(c) | calcolata |
+    | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 13 clausole, 8 calcolate"
+??? note "Fine del rapporto e TFR: 13 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 124, comma 6 | calcolata |
     | Preavviso | Art. 13, comma 2 | calcolata |
     | Preavviso | Art. 141, comma 11 | non cambia la busta paga |
-    | Preavviso | Art. 142, comma 4 | non ancora calcolata |
+    | Preavviso | Art. 142, comma 4 | calcolata |
     | Preavviso | Art. 15, comma 3 | calcolata |
     | Preavviso | Art. 17, comma 5 | calcolata |
     | Preavviso | Art. 24, comma 3 | calcolata |

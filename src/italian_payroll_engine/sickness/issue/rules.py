@@ -55,12 +55,21 @@ def fixed_term_fact(
         )
     if episode.prior_worked_days is not None:
         return None
+    paid = (
+        rules.ccnl.cumulation is not None
+        and rules.ccnl.cumulation.fixed_term_paid_period is not None
+    )
+    uncertain = (
+        "only the minimum paid days are counted meanwhile"
+        if paid
+        else "the days are paid without that limit"
+    )
     return (
         PRIOR_WORK_UNKNOWN,
         (
             f"{name}: a fixed-term contract pays sickness for no more days than "
             "those of work in the 12 months before (D.L. 463/1983 art. 5); state "
-            "prior_worked_days, the days are paid without that limit"
+            f"prior_worked_days, {uncertain}"
         ),
         "prior_worked_days",
     )

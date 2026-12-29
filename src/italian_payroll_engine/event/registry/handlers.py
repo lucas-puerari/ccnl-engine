@@ -84,6 +84,7 @@ from italian_payroll_engine.event.facade import (
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MealIndennityEvent,
+    MedicalVisitEvent,
     MilitaryRecallEvent,
     MonthlyRateiEvent,
     NightShiftEvent,
@@ -123,6 +124,7 @@ from italian_payroll_engine.personal_withholding.fine.handlers import (
 from italian_payroll_engine.sickness.handlers import (
     _handle_sickness_episode,
 )
+from italian_payroll_engine.sickness.medical.handlers import handle_medical_visit
 from italian_payroll_engine.termination.handlers import (
     _handle_bilateral_fund,
     _handle_termination_tfr,
@@ -136,6 +138,12 @@ from italian_payroll_engine.variable_pay.benefit.handlers import (
 )
 from italian_payroll_engine.variable_pay.crew.handlers import _handle_absent_teammate
 from italian_payroll_engine.variable_pay.piecework.handlers import _handle_piecework
+from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+    _handle_reinstatement,
+)
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from italian_payroll_engine.working_time.availability.handlers import (
     _handle_availability,
@@ -172,10 +180,12 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     FringeEvent: _handle_fringe,
     TravelAllowanceEvent: _handle_travel_allowance,
     ArrearsEvent: _handle_arrears,
+    ReinstatementBackpayEvent: _handle_reinstatement,
     BilateralFundEvent: _handle_bilateral_fund,
     TerminationTFREvent: _handle_termination_tfr,
     TfrAdvanceEvent: _handle_tfr_advance,
     SicknessEpisode: _handle_sickness_episode,
+    MedicalVisitEvent: handle_medical_visit,
     LeaveTakenEvent: _handle_leave_taken,
     FlexibilityWeekEvent: _handle_flexibility_week,
     MaternityLeaveEvent: by_payer(_handle_maternity_leave, handle_public_span),

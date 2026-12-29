@@ -82,11 +82,13 @@
         "section": "Art. 125, comma 1"
       },
       "discriminant": "payout_at_termination",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 125 c. 1 p. 149: up to EUR 2,170.13/month of leave at stake; no service-prevented eligibility or research termination payout basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_probation_exit",
@@ -97,11 +99,13 @@
         "section": "Art. 124, comma 9 (replaces Art. 4, comma 9)"
       },
       "discriminant": "probation_exit",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 124 c. 9 p. 149 omits the former automatic probation leave payout; art. 125 c. 1 still allows service-prevented payouts, but no eligibility or pay basis is implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_radiation_recovery",
@@ -227,6 +231,24 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "2008–2009 ENEA grid; not a current 2026–2027 pay table. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "base_salary_foreign_iis_withholding",
+      "institute": "base_salary",
+      "variant": "foreign_iis_withholding",
+      "source": {
+        "document_id": "aran-ricerca-raccolta-2017",
+        "section": "Notes to arts. 11 and 17, CCNL 7 April 2006"
+      },
+      "discriminant": "foreign_iis_withholding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.foreign_iis_deduction",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[VIII]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[III]"
+      ],
+      "remediation": "2017 collection p. 140, notes to arts. 11 and 17: EUR 120 of caller-stated historic IIS reduces cash salary and IRPEF taxable pay by EUR 120, but remains in the pension and TFR bases; both worker groups are tested."
     },
     {
       "id": "base_salary_historical_1999",
@@ -446,9 +468,11 @@
       "discriminant": "fine_four_hours",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; no verified research-body hourly base, so the four-hour cap is not checked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_deduction_four_hour_ceiling",
@@ -461,9 +485,11 @@
       "discriminant": "four_hour_ceiling",
       "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 55.64 per fine/month for VI in 2026; the later art. 24(1)(c) p. 32 retains four hours but lacks a verified hourly base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_public_derived_fine_text.py::test_derived_hour_caps_a_fine[enti-ricerca-aran-VI-55.64]"
+      ],
+      "remediation": "2024 art. 24(1)(c) p. 32: fine-only cap uses monthly remuneration / (36 weekly hours x 52 / 12). Test verifies the four-hour ceiling and notice; no contractual overtime divisor is inferred."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -731,11 +757,15 @@
         "section": "Art. 49, commi 1-3"
       },
       "discriminant": "compensatory_bank",
-      "rule": "ccnl/enti-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 49(1)-(3) p. 47: EUR 60/month for three hours at EUR 20; missing requested bank and conditional payout when rest is prevented by next quarter."
+      "rule": "ccnl/enti-ricerca-aran:work_rules.leave_rules.banked_overtime",
+      "calculation": "banked overtime hours, ordinary paid rest and conditional service-prevented payout",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_two_hours_banked_then_rested_stay_in_ordinary_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_service_prevented_hour_paid_only_after_next_quarter",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_missing_employer_facts_withhold_only_uncertain_amount"
+      ],
+      "remediation": "Signed 2002 art. 49(1-3) p. 47, 2017 collection p. 34: bank authorized overtime on request; rest remains ordinary paid time. The hours the employer says service prevented from being rested after the following quarter are paid at the caller-stated full overtime hourly amount (no rate or divisor in supplied research texts). EUR 20 for one hour at EUR 20; unknown hours or rate leave cash unpaid with a notice."
     },
     {
       "id": "overtime_individual_200_hour_ceiling",
@@ -910,9 +940,11 @@
       "discriminant": "medical_visits_18_hours",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; employer accessory pay varies. No 18-hour art. 130 visit event differentiates daily accessory deduction from protected hourly leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -1178,9 +1210,11 @@
       "discriminant": "criminal_half_salary",
       "rule": "ccnl/enti-ricerca-aran:precautionary_allowance",
       "calculation": "precautionary_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 1,297.87/month for IV tabellare at 50%, plus RIA and family pay: criminal-suspension event and automatic half-tabellare pricing are missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[enti-ricerca-aran-VIII-impiegato-36-1880.26]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "precautionary_suspension_paid",
@@ -1243,9 +1277,11 @@
       "discriminant": "eligible",
       "rule": "ccnl/enti-ricerca-aran:radiation_allowance",
       "calculation": "radiation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2002 art. 47, collection p. 88: DPR 171/1991 art. 26 rates not in supplied texts; EUR/month unreadable; statutory rate and eligibility missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_radiation_risk_text.py::test_occupational_exposure[radiation_continuous-expected0-enti-ricerca-aran-VIII]"
+      ],
+      "remediation": "Art. 47 collection p. 88 retains D.P.R. 171/1991 art. 26: EUR 103.29 continuous or 25.82 partial monthly, subject to employer-confirmed exposure role; unspecified roles receive a notice. No later supplied text changes these rates."
     },
     {
       "id": "rehabilitation_leave_recovery",
@@ -1324,9 +1360,11 @@
       "discriminant": "accelerated",
       "rule": "ccnl/enti-ricerca-aran:researcher_progression",
       "calculation": "researcher_progression",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2006 art. 8, collection p. 111: EUR 229.04/month at III 2026 first band transition; employer-approved accelerated band selection missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_researcher_approved_early_band"
+      ],
+      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
     },
     {
       "id": "responsibility_allowance_local",
@@ -1458,9 +1496,11 @@
       "discriminant": "day_hospital_equivalent",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 131 p. 156: up to EUR 2,170.13/month plus productivity; hospital-equivalent dates lack an accessory-pay exception for the first 10 days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it"
+      ],
+      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates."
     },
     {
       "id": "sickness_eighteen_month_comporto",
@@ -1490,9 +1530,11 @@
       "discriminant": "fixed_term_proportional",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 142 c. 1(b), pp. 167-168: up to EUR 2,170.13/month; missing proportional paid-duration cap from prior work and full pay under two months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[enti-ricerca-aran-VI-1555.26]"
+      ],
+      "remediation": "2024 art. 142(1)(b), pp. 167-168: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
     },
     {
       "id": "sickness_medical_visits_hourly_exception",
@@ -1505,9 +1547,11 @@
       "discriminant": "medical_visits_hourly_exception",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 130 cc. 3(b), 6, p. 154: up to EUR 120/month accessory pay; missing hourly versus daily visit events and first-ten-day accessory deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "sickness_research_probation",
@@ -1606,9 +1650,11 @@
       "discriminant": "fixed_term",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 142 c. 4 p. 169: up to EUR 2,350.97/month at stake; fixed-term notice needs dynamic one day per 15 contract days, capped at 30."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_public_fixed_term_notice_text.py::test_contract_notice[enti-ricerca-aran-VI-dismissal-3-235.10]"
+      ],
+      "remediation": "2024 art. 105(4) pp. 125-126 or art. 142(4) p. 169: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
     },
     {
       "id": "termination_notice_fixed_term_expiry",
@@ -1909,9 +1955,11 @@
       "discriminant": "inspection_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 5 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for inspections."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[inspection-False]"
+      ],
+      "remediation": "1996 art. 47 c. 5 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. The documented cost is exempt within the municipality too from 2025 (art. 51 c. 5 TUIR, D.Lgs. 192/2024)."
     },
     {
       "id": "travel_reimbursement_interrupted_leave",
@@ -1939,9 +1987,11 @@
       "discriminant": "remote_shift_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 4 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for remote shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[remote_shift-True]"
+      ],
+      "remediation": "1996 art. 47 c. 4 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. Documented outside-municipality vehicle costs are exempt under art. 51 c. 5 TUIR."
     },
     {
       "id": "travel_reimbursement_researcher_training",
@@ -2263,9 +2313,9 @@
       "discriminant": "researcher_quarter_average",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; 36-hour researcher presence average over four months (2024 art. 139 c. 3 p. 163 replaces the quarter of 2002 art. 58 c. 1, 2017 collection p. 35) needs cross-month worked-hours tracking."
+      "remediation": "2024 art. 139(3) p. 163 replaces \"nel trimestre\" with \"nel quadrimestre\" in 2002 art. 58(1): four-month averaging of 36 weekly presence hours is an attendance scheduling constraint, not a payroll entitlement or deduction; EUR 0 in a monthly payslip. Attendance compliance remains the employer responsibility."
     },
     {
       "id": "working_time_shift_35_hours",

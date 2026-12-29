@@ -139,7 +139,10 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             the runs of the CCNL standard calendar that follow this run.
         extra_month_accrual: Rateo of an extra-month run, from ``calculate_year``;
             ``None`` counts it from ``employment_period`` over the 12 months ending
-            in the run month, without absences.  Ignored on a regular run.
+            in the run month, with the absences this run states. Ignored on a
+            regular run.
+        thirteenth_reduced_ratei: Lost ratei from earlier months whose reduced
+            pay this standalone run cannot observe; ``None`` asks for the fact.
         plan_accrual_days: Accrual days of the whole year plan; ``None`` alone.
         month_segments: Terms from each day of the month, in order, when they
             change inside it (year plan); ``()`` for one set of terms.
@@ -199,6 +202,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     home_work: HomeWorkFacts | None = None
     solidarity_lost_tfr_pay: Decimal | None = None
     thirteenth_shift_months: int | None = None
+    thirteenth_reduced_ratei: Decimal | None = None
     fourteenth_shift_months: int | None = None
     piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
@@ -223,6 +227,12 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
     meal_benefit_days: int | None = None
+    meal_voucher_count: int | None = None
+    meal_voucher_cost: Decimal | None = None
+    standard_meal_cost: Decimal | None = None
+    project_paid_ytd: Decimal | None = None
+    foreign_service: bool = False
+    foreign_iis_monthly: Decimal | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     category: WorkerCategory | None = None
     extra_month_accrual: ExtraMonthAccrual | None = None
@@ -271,6 +281,10 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "una_tantum_advance",
             "elastic_clause_allowance",
             "union_dues_amount",
+            "foreign_iis_monthly",
+            "meal_voucher_cost",
+            "standard_meal_cost",
+            "project_paid_ytd",
         ):
             require_decimal(
                 getattr(self, name),

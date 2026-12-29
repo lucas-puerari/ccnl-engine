@@ -2,6 +2,10 @@
 
 Qui trovi i dati che modificano la retribuzione lorda oltre il minimo del CCNL: orario, anzianità, categoria, elementi individuali e TFR. Per fondi bilaterali e opzioni contributive leggi [Fondi del datore di lavoro](pay-components-funds.md); per il quadro giuridico, [Dominio: componenti](../domain/components.md).
 
+Per il compenso accessorio dei supplenti tecnici, indica in `Employment.roles` l'incarico su posto vacante annuale oppure fino al termine didattico: solo il secondo ha il limite di dieci mesi per anno accademico.
+
+Indica in `EmploymentPeriod.started_on` la data di assunzione affinché l'ultimo mese utile del compenso accessorio sia liquidato per i giorni spettanti, ciascuno pari a un trentesimo.
+
 ## Part time { #part-time }
 
 Passa `weekly_hours` e `full_time_weekly_hours` in `Employment`. Sono `WeeklyHours`: un `Decimal` maggiore di zero, non oltre 168, con al massimo due decimali (`Decimal("37.5")` significa 37 ore e 30 minuti; un `int` viene rifiutato). `weekly_hours` non può superare `full_time_weekly_hours`. Il motore ricava il rapporto tra i due e riduce la retribuzione contrattuale: 20 ore su 40 dimezzano il minimo mensile.
@@ -116,6 +120,8 @@ assigned_tasks = {
 * Dichiara le caldaie a ogni cedolino, solo nella stagione. 2 unità indicano due caldaie nello stesso locale (+50%); il testo non disciplina due locali diversi.
 
 ## Scatti di anzianità { #seniority-increments-scatti-di-anzianità }
+
+`SeniorityFact.step_months_adjustment` sposta la data degli scatti di un numero intero di mesi, negativo per un rinvio e positivo per un anticipo documentato.
 
 Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti alla data `as_of` e origine `SenioritySource`. In alternativa, `SeniorityFact.since(date, source)` indica l'inizio dell'anzianità riconosciuta. Al primo giorno del mese di competenza il motore aggiorna i mesi: uno scatto maturato nel mese si paga dal successivo. Se il servizio comincia nel mese, per esempio il 15, conta zero mesi. Un cedolino anteriore all'inizio dichiarato genera `InvalidInputError`. Cadenza e importo dipendono dal CCNL e dal livello.
 

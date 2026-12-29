@@ -28,6 +28,7 @@ from italian_payroll_engine.absence.insured.parental.hourly.agreement import (
 from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     HOURS_UNDERIVED,
     _day_hours,
+    _deduction,
     _limitations,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.rules import allocate_hours
@@ -236,9 +237,12 @@ def handle_public_parental_hours(
     limit = Decimal(clause.max_days or 0)
     shares = part_shares(days.pieces, clause, limit if before is None else before)
     in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
-    deduction = hours_pay(
-        event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
-    )
+    if rule is not None and rule.daily_quota_hours:
+        deduction = _deduction(event, span, terms, ctx)
+    else:
+        deduction = hours_pay(
+            event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
+        )
     hours = event.hours_within(*span)
     no_price, least = _ZERO, min(in_span.values(), default=_ZERO)
     if isinstance(deduction, CalculationIssue):

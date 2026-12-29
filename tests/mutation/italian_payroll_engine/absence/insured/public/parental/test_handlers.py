@@ -12,11 +12,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.absence.insured.parental.hourly.models import (
+    ParentalHourlyClause,
+)
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.parental.handlers import (
     handle_public_parental,
     handle_public_parental_hours,
 )
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
@@ -31,6 +35,7 @@ from tests.mutation.italian_payroll_engine.absence.insured.public.builders impor
     PAID_BY_CLAUSE,
     WEEK,
     clause,
+    context,
     no_hourly_base,
     posted,
     run_handler,
@@ -309,6 +314,36 @@ def test_hours_whose_pay_is_not_known(
         "last_day": event.hours[-1].day.isoformat(),
         "hours_not_priced": "7.2",
     }
+
+
+def test_daily_quota_prices_hours_without_an_overtime_base() -> None:
+    """Six hours at a 30-day quota cannot be priced at the overtime rate."""
+    work = load_ccnl("universita-aran").work_rules
+    assert work is not None
+    assert work.parental_hourly is not None
+    clause = ParentalHourlyClause.model_validate(work.parental_hourly.model_dump())
+    event = replace(
+        _hours("30"),
+        hours=(LeaveHours(WEEK[0], Decimal(6)),),
+        average_daily_hours=Decimal(6),
+    )
+    terms = context().insured
+    assert terms is not None
+    pay = terms.pay
+    assert pay is not None
+    effect = run_handler(
+        handle_public_parental_hours,
+        event,
+        _RULE,
+        ctx=no_hourly_base(),
+        hourly_clause=clause,
+    )
+    daily = pay.monthly * (pay.quota.daily_hours or 1) / pay.quota.divisor
+    expected = daily.quantize(Decimal("0.01"))
+    assert [i.amount for i in effect.items if i.kind == "absence_deduction"] == [
+        expected
+    ]
+    assert not any(i.code == "parental_hours_underived" for i in effect.issues)
 
 
 def test_the_facts_of_the_hours() -> None:

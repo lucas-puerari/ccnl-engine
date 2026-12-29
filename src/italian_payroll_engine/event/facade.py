@@ -58,6 +58,7 @@ from italian_payroll_engine.personal_withholding.fine.inputs import (
     DisciplinaryFineEvent,
 )
 from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
+from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -70,6 +71,9 @@ from italian_payroll_engine.variable_pay.inputs import (
     WelfareEvent,
 )
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -121,6 +125,7 @@ __all__ = [
     "MaternityLeaveEvent",
     "MaternityVariablePay",
     "MealIndennityEvent",
+    "MedicalVisitEvent",
     "MilitaryRecallEvent",
     "MonthlyRateiEvent",
     "NightShiftEvent",
@@ -134,6 +139,7 @@ __all__ = [
     "PieceworkEvent",
     "PollingDutyEvent",
     "PresenceWorkEvent",
+    "ReinstatementBackpayEvent",
     "SeparateWorkEvent",
     "SeparateWorkKind",
     "SeparateWorkTime",
