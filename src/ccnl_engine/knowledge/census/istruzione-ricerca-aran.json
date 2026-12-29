@@ -133,7 +133,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 35 p. 56: up to EUR 1514.59/month of accrued leave at exit; school leave accrual and settlement are missing."
+      "remediation": "Art. 35 c. 2 pp. 54-55: up to EUR 1514.59/month at stake; leave accrues proportionally, but fixed-term year-end cashout is absent."
     },
     {
       "id": "annual_leave_overseas_48_days",
@@ -146,9 +146,11 @@
       "discriminant": "overseas_48_days",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 105 p. 95: 16 extra days, about EUR 93.58/month at EUR 2105.59/30; overseas leave accrual and settlement are missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_overseas_leave_text.py::test_overseas_school_earns_four_days_in_march"
+      ],
+      "remediation": "Art. 105 c. 1 pp. 94-95: \"48 giorni lavorativi\"; the overseas_school role accrues 48/12 = four leave days in a full month."
     },
     {
       "id": "annual_leave_school_32_days",
@@ -180,7 +182,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 45 c. 7 p. 50: \"ferie maturate e non godute\"; EUR 1,514.59/month salary basis; termination leave cashout rule and daily basis not configured."
+      "remediation": "Art. 45 c. 7 p. 49: up to EUR 1514.59/month at stake; leave accrues, but probationary exit cashout and signed daily basis are absent."
     },
     {
       "id": "annual_leave_school_prorated",
@@ -244,7 +246,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 38 p. 59: up to EUR 1514.59/month of unused leave; school leave accrual and a service-needs eligibility gate are missing."
+      "remediation": "Art. 38 p. 59: up to EUR 1514.59/month at stake; leave accrues, but settlement lacks a service-needs eligibility gate and a signed daily basis."
     },
     {
       "id": "ata_allowance_functionaries_98",
@@ -803,9 +805,11 @@
       "discriminant": "teacher_higher_post_temp",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 10 c. 10 p. 19: EUR 160.33/month (2026 0-8 secondary versus primary); school assignment differential and partial-hours rule are missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_higher_post_text.py::test_higher_post_pays_its_own_tabellare"
+      ],
+      "remediation": "Art. 10 c. 10 p. 19: \"trattamento economico superiore\"; the assigned post level selects its table, and a partial assignment pays its stated hours share as an individual element."
     },
     {
       "id": "bereavement_leave_fixed_term",
@@ -880,7 +884,7 @@
       "calculation": "bonus_lump_sum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 16 p. 24 (2022-24): EUR 111.70/270.70 at stake; no payment month or historical 2023-24 school-year service and fixed-term completion facts."
+      "remediation": "Art. 16 p. 24: EUR 111.70/270.70 once; no payment month is stated and no historical 2023-24 service/completion eligibility is modeled."
     },
     {
       "id": "bonus_lump_sum_school_ata_2027",
@@ -895,7 +899,7 @@
       "calculation": "bonus_lump_sum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 7 p. 5 (2025-27): EUR 110 at stake in January 2027; missing historical 2025-26 school-year service and fixed-term completion facts."
+      "remediation": "Art. 7 p. 5: EUR 110 in January 2027; no historical 2025-26 service or fixed-term completion eligibility is modeled."
     },
     {
       "id": "bonus_school_functional_roles",
@@ -2514,7 +2518,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 20 c. 2 p. 31: full salary can lose EUR 757.30/month after 12 months; no cause-of-service illness flag distinct from ordinary sickness."
+      "remediation": "Art. 20 c. 2 p. 31: EUR 757.30/month at stake after ordinary 12-month pay; no service-caused sickness flag or full-pay band."
     },
     {
       "id": "sunday_holiday_educational_shift",

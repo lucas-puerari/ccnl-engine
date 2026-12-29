@@ -13293,7 +13293,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "cf8393bb1d845832ced3904f5ba429c3bfa424b96c49d27e41f10e6d9b348322",
+    "source_hash": "15165f46908d9071a8df94f2e5c8a35bccbf5692a4acf42a22ca11419bc1398c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14231,6 +14231,12 @@
         {
           "service_months_min": 36,
           "annual_days": "32"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "48",
+          "role": "overseas_school",
+          "priority": 1
         }
       ],
       "provenance": {
