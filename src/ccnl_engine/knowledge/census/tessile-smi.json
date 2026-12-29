@@ -951,9 +951,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-22-to-6]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-22-to-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-holiday]"
       ],
-      "remediation": "Allegato A p. 201: indispensable hours between 22 and 6 receive the corresponding inside-worker 44% night premium, Art. 39 p. 59."
+      "remediation": "Allegato A point 7 p. 201, Art. 39: indispensable night hours earn 44%, and hours both at night and on a holiday earn 54%, as a separate home_work_night_holiday item. The 22% indirect, 7.4% TFR, 0.5% incapacity and 2% expenses apply to tariff plus premium."
     },
     {
       "id": "night_work_ordinary_44",
@@ -2220,7 +2221,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[holiday]"
       ],
-      "remediation": "Allegato A p. 201: indispensable holiday hours receive the corresponding inside-worker 38% holiday premium, Art. 39 p. 59."
+      "remediation": "Allegato A point 7 p. 201, Art. 39: indispensable holiday hours earn the inside-worker 38% premium as a separate home_work_night_holiday item; indirect, TFR, incapacity and expenses apply to tariff plus premium."
     },
     {
       "id": "sunday_holiday_impiegati_overlap_1_26",

@@ -20,6 +20,7 @@ from ccnl_engine.errors import InvalidInputError
         "daily_ancillary",
         "night_hours",
         "holiday_hours",
+        "night_holiday_hours",
     ],
 )
 @pytest.mark.parametrize(
@@ -51,4 +52,5 @@ def test_optional_home_work_amounts_are_absent_by_default() -> None:
         facts.daily_ancillary,
         facts.night_hours,
         facts.holiday_hours,
-    ) == (None, None, None, None, None)
+        facts.night_holiday_hours,
+    ) == (None, None, None, Decimal(0), Decimal(0), Decimal(0))

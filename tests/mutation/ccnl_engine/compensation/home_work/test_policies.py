@@ -243,13 +243,12 @@ def test_the_basis_of_a_home_worker() -> None:
         home_work_basis(_request(), _CCNL, day, WorkerCategory.IMPIEGATO)
 
 
-@pytest.mark.parametrize("name", ["night_hours", "holiday_hours"])
-@pytest.mark.parametrize("hours", [Decimal(0), Decimal(2)])
-def test_a_home_work_hour_without_a_supplement_code_is_rejected(
-    name: str, hours: Decimal
-) -> None:
-    """No code means the stated hours cannot silently earn zero."""
-    facts = HomeWorkFacts(Decimal(1000), **{name: hours})
+@pytest.mark.parametrize(
+    "name", ["night_hours", "holiday_hours", "night_holiday_hours"]
+)
+def test_a_home_work_hour_without_a_share_is_rejected(name: str) -> None:
+    """A positive hour without a contractual share cannot silently earn zero."""
+    facts = HomeWorkFacts(Decimal(1000), **{name: Decimal(2)})
     with pytest.raises(InvalidInputError) as raised:
         home_work_basis(
             _request(home_work=facts),
@@ -260,11 +259,11 @@ def test_a_home_work_hour_without_a_supplement_code_is_rejected(
     assert raised.value.field == f"HomeWorkFacts.{name}"
 
 
-def test_home_work_codes_must_name_a_band_in_the_agreement() -> None:
-    """An invalid supplement code fails during agreement validation."""
+def test_home_work_shares_must_be_less_than_one() -> None:
+    """A premium share of 100% is outside the contractual share domain."""
     bad = _CCNL.model_dump(mode="json")
-    bad["parameters"]["home_work"]["night_code"] = "NOT_A_BAND"
-    with pytest.raises(ValidationError, match="home_work supplement code"):
+    bad["parameters"]["home_work"]["night_holiday_share"] = "1"
+    with pytest.raises(ValidationError, match="night_holiday_share"):
         CCNL.model_validate(bad)
 
 
