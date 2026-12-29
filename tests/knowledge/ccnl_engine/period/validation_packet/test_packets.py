@@ -100,7 +100,7 @@ _NO_PENSION_FUND = frozenset({
 })
 _CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
-#: A second run of a scenario: PagheOpen on its own pay table and INPS row.
+#: A second run of a scenario: the provider on its own pay table and INPS row.
 _EXTRA = {
     "portieri-fabbricati-confedilizia_ordinary_month_assistant",
     "portieri-fabbricati-confedilizia_ordinary_month_office",
@@ -146,7 +146,7 @@ def test_every_verified_ccnl_has_a_packet_for_every_scenario() -> None:
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
-#: PagheOpen computes every total of domestic work; the cost is its sum.
+#: A provider computes every total of domestic work; the cost is its sum.
 _DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
     **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},

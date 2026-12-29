@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
@@ -19,6 +20,7 @@ from scripts.documentation.validation_matrix.generate import (
 )
 from scripts.provenance.reference_case.check import AXES, AXIS_OF, CaseEvidence
 from scripts.provenance.replay.check import credited_records
+from scripts.provenance.validation_packet.check import PACKETS_DIR
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -204,13 +206,15 @@ def test_a_stale_page_fails_the_check(
 
 
 def test_the_summary_lists_each_provider_comparison() -> None:
-    """Federmeccanica C3: six totals matched by PagheOpen, two not compared."""
+    """Federmeccanica C3: six totals matched by the provider, two not compared."""
+    packet = PACKETS_DIR / "metalmeccanico-federmeccanica_ordinary_month.json"
+    provider = json.loads(packet.read_text(encoding="utf-8"))["versions"]["provider"]
     block = summary(matrix())
 
     start = "| `metalmeccanico-federmeccanica` | C3 | ordinary month"
     row = next(line for line in block.splitlines() if line.startswith(start))
     assert "ordinary month, 2026-03, dati fittizi" in row
-    assert "PagheOpen" in row
+    assert provider in row
     assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
     assert row.endswith("| nessuno | employer_contributions, employer_cost |")
 
@@ -286,7 +290,7 @@ def test_the_limits_of_a_provider_output_stand_beside_their_text(
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:
-    """Turismo: the TFR matches PagheOpen, a payslip the base; the rest is explained."""
+    """Turismo: the TFR matches the provider, a payslip the base; the rest is explained."""
     row = matrix()["turismo-federalberghi"]
 
     assert row.explained == {
