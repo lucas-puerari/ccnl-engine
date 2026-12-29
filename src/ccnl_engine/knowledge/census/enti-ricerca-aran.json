@@ -273,6 +273,36 @@
       "remediation": "Compare every level and date against C3; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
     },
     {
+      "id": "base_salary_research",
+      "institute": "base_salary",
+      "variant": "research",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
+        "section": "Art. 12"
+      },
+      "discriminant": "research",
+      "rule": "ccnl/enti-ricerca-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 12."
+    },
+    {
+      "id": "base_salary_research_2024",
+      "institute": "base_salary",
+      "variant": "research_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "research_2024",
+      "rule": "ccnl/enti-ricerca-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 25."
+    },
+    {
       "id": "base_salary_researcher_historical_1999",
       "institute": "base_salary",
       "variant": "researcher_historical_1999",
@@ -316,6 +346,21 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Check every service band and date against C4; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+    },
+    {
+      "id": "bonus_research_agency_workers",
+      "institute": "bonus",
+      "variant": "research_agency_workers",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 143"
+      },
+      "discriminant": "research_agency_workers",
+      "rule": "ccnl/enti-ricerca-aran:bonus",
+      "calculation": "bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 143."
     },
     {
       "id": "contractual_gap_statutory_advance",
@@ -481,6 +526,36 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Carry 2022 entity and valorization allowances into 2026 calculations; test."
+    },
+    {
+      "id": "fixed_allowance_research_2024",
+      "institute": "fixed_allowance",
+      "variant": "research_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "art. 2122"
+      },
+      "discriminant": "research_2024",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: art. 2122."
+    },
+    {
+      "id": "fixed_allowance_research_ente_valorizzazione_2024",
+      "institute": "fixed_allowance",
+      "variant": "research_ente_valorizzazione_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Tabella C5"
+      },
+      "discriminant": "research_ente_valorizzazione_2024",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C5."
     },
     {
       "id": "fixed_allowance_valorizzazione",
@@ -1313,6 +1388,21 @@
       "remediation": "Hourly medical visits exempt from initial 10-day sickness accessory pay deduction; daily visits are not; test."
     },
     {
+      "id": "sickness_research_probation",
+      "institute": "sickness",
+      "variant": "research_probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 124"
+      },
+      "discriminant": "research_probation",
+      "rule": "ccnl/enti-ricerca-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 124."
+    },
+    {
       "id": "sickness_severe_pathology_full",
       "institute": "sickness",
       "variant": "severe_pathology_full",
@@ -1506,6 +1596,36 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Calculate TFR using only salary increases accrued by termination date; test boundaries."
+    },
+    {
+      "id": "termination_tfr_research",
+      "institute": "termination_tfr",
+      "variant": "research",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
+        "section": "Art. 12"
+      },
+      "discriminant": "research",
+      "rule": "ccnl/enti-ricerca-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 12."
+    },
+    {
+      "id": "termination_tfr_research_2024",
+      "institute": "termination_tfr",
+      "variant": "research_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "research_2024",
+      "rule": "ccnl/enti-ricerca-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 25."
     },
     {
       "id": "thirteenth_month_disability_leave",
@@ -1866,6 +1986,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Verify signed clause and implement weekly rest/scheduling effect on payroll; add exact CCNL tests."
+    },
+    {
+      "id": "welfare_research",
+      "institute": "welfare",
+      "variant": "research",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 144"
+      },
+      "discriminant": "research",
+      "rule": "ccnl/enti-ricerca-aran:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 144."
     },
     {
       "id": "working_time_authorized_travel_iv_viii",

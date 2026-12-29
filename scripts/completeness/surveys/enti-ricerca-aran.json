@@ -1270,6 +1270,105 @@
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_research"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_2024",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_2024"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "research_agency_workers",
+      "clause": "Art. 143",
+      "text": 2,
+      "page": 172,
+      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "requirement_ids": [
+        "bonus_research_agency_workers"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_2024",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 39,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_research_2024"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_ente_valorizzazione_2024",
+      "clause": "Tabella C5",
+      "text": 1,
+      "page": 60,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_research_ente_valorizzazione_2024"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "research_probation",
+      "clause": "Art. 124",
+      "text": 2,
+      "page": 150,
+      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
+      "requirement_ids": [
+        "sickness_research_probation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "research",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_research"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "research_2024",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_research_2024"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "research",
+      "clause": "Art. 144",
+      "text": 2,
+      "page": 174,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_research"
+      ]
     }
   ],
   "exclusions": [

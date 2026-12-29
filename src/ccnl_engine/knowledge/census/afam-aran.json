@@ -3,6 +3,51 @@
   "ccnl_id": "afam-aran",
   "requirements": [
     {
+      "id": "annual_leave_afam_accompanists",
+      "institute": "annual_leave",
+      "variant": "afam_accompanists",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 164"
+      },
+      "discriminant": "afam_accompanists",
+      "rule": "ccnl/afam-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+    },
+    {
+      "id": "annual_leave_afam_lab_technicians",
+      "institute": "annual_leave",
+      "variant": "afam_lab_technicians",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 163"
+      },
+      "discriminant": "afam_lab_technicians",
+      "rule": "ccnl/afam-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+    },
+    {
+      "id": "annual_leave_afam_life_models",
+      "institute": "annual_leave",
+      "variant": "afam_life_models",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 162"
+      },
+      "discriminant": "afam_life_models",
+      "rule": "ccnl/afam-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+    },
+    {
       "id": "annual_leave_five_day_teaching_26_28",
       "institute": "annual_leave",
       "variant": "five_day_teaching_26_28",
@@ -63,6 +108,21 @@
       "remediation": "Leave accrual uses these tiers and salary from levels, but the normal-pay/pro-rata rule needs a collected AFAM partial-year paid-leave test."
     },
     {
+      "id": "ata_allowance_afam",
+      "institute": "ata_allowance",
+      "variant": "afam",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 173"
+      },
+      "discriminant": "afam",
+      "rule": "ccnl/afam-aran:ata_allowance",
+      "calculation": "ata_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+    },
+    {
       "id": "base_salary_administrative_2024",
       "institute": "base_salary",
       "variant": "administrative_2024",
@@ -93,6 +153,21 @@
       "remediation": "2024/2025 baseline is encoded as monthly first-band salary and step differences; reconcile every AFAM D2 band and add collected AFAM baseline/date tests."
     },
     {
+      "id": "base_salary_afam_accompanists",
+      "institute": "base_salary",
+      "variant": "afam_accompanists",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 164"
+      },
+      "discriminant": "afam_accompanists",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+    },
+    {
       "id": "base_salary_afam_all_levels_2025_2027",
       "institute": "base_salary",
       "variant": "afam_all_levels_2025_2027",
@@ -108,6 +183,126 @@
       "remediation": "2025-2027 D2 values are encoded monthly plus seniority differences; reconcile each annual amount (including rounding) and add collected AFAM 2026/2027 level/band tests."
     },
     {
+      "id": "base_salary_afam_lab_technicians",
+      "institute": "base_salary",
+      "variant": "afam_lab_technicians",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 163"
+      },
+      "discriminant": "afam_lab_technicians",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+    },
+    {
+      "id": "base_salary_afam_life_models",
+      "institute": "base_salary",
+      "variant": "afam_life_models",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 162"
+      },
+      "discriminant": "afam_life_models",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+    },
+    {
+      "id": "base_salary_afam_staff_2021",
+      "institute": "base_salary",
+      "variant": "afam_staff_2021",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella B4"
+      },
+      "discriminant": "afam_staff_2021",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+    },
+    {
+      "id": "base_salary_afam_staff_equalisation_embedded",
+      "institute": "base_salary",
+      "variant": "afam_staff_equalisation_embedded",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella C4"
+      },
+      "discriminant": "afam_staff_equalisation_embedded",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+    },
+    {
+      "id": "base_salary_afam_staff_historical",
+      "institute": "base_salary",
+      "variant": "afam_staff_historical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella A4"
+      },
+      "discriminant": "afam_staff_historical",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+    },
+    {
+      "id": "base_salary_afam_teachers_2021",
+      "institute": "base_salary",
+      "variant": "afam_teachers_2021",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella B4"
+      },
+      "discriminant": "afam_teachers_2021",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+    },
+    {
+      "id": "base_salary_afam_teachers_equalisation_embedded",
+      "institute": "base_salary",
+      "variant": "afam_teachers_equalisation_embedded",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella C4"
+      },
+      "discriminant": "afam_teachers_equalisation_embedded",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+    },
+    {
+      "id": "base_salary_afam_teachers_historical",
+      "institute": "base_salary",
+      "variant": "afam_teachers_historical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Tabella A4"
+      },
+      "discriminant": "afam_teachers_historical",
+      "rule": "ccnl/afam-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+    },
+    {
       "id": "base_salary_researcher_2024",
       "institute": "base_salary",
       "variant": "researcher_2024",
@@ -121,6 +316,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The quoted 2024 researcher amount was superseded by later AFAM tables and is not the 2026-2027 rate."
+    },
+    {
+      "id": "bonus_afam_local",
+      "institute": "bonus",
+      "variant": "afam_local",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 149"
+      },
+      "discriminant": "afam_local",
+      "rule": "ccnl/afam-aran:bonus",
+      "calculation": "bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
     },
     {
       "id": "child_sickness_leave_thirty_days_each_age_year",
@@ -172,6 +382,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Add a teacher-specific fine capped at four hourly wages, distinct from suspension, and a collected AFAM test."
+    },
+    {
+      "id": "fixed_allowance_afam_rpr_position_2025",
+      "institute": "fixed_allowance",
+      "variant": "afam_rpr_position_2025",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Tabella D4"
+      },
+      "discriminant": "afam_rpr_position_2025",
+      "rule": "ccnl/afam-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Tabella D4."
     },
     {
       "id": "individual_allowance_admin_2022",
@@ -252,6 +477,21 @@
         "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[afam-aran-paternity]"
       ],
       "remediation": "Recheck Art. 150 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 181)."
+    },
+    {
+      "id": "medical_leave_afam_staff_treatment",
+      "institute": "medical_leave",
+      "variant": "afam_staff_treatment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 170"
+      },
+      "discriminant": "afam_staff_treatment",
+      "rule": "ccnl/afam-aran:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 170."
     },
     {
       "id": "medical_visit_leave_admin_2018_hourly_daily",
@@ -544,6 +784,21 @@
       "remediation": "Recheck the collected scenario against the signed text after renewal."
     },
     {
+      "id": "responsibility_allowance_afam",
+      "institute": "responsibility_allowance",
+      "variant": "afam",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 149"
+      },
+      "discriminant": "afam",
+      "rule": "ccnl/afam-aran:responsibility_allowance",
+      "calculation": "responsibility_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
+    },
+    {
       "id": "responsibility_allowance_local_technical_staff",
       "institute": "responsibility_allowance",
       "variant": "local_technical_staff",
@@ -557,6 +812,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement local technical-staff responsibility allowance with locally supplied amount and eligibility; collect AFAM test."
+    },
+    {
+      "id": "role_allowance_afam_admin",
+      "institute": "role_allowance",
+      "variant": "afam_admin",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 173"
+      },
+      "discriminant": "afam_admin",
+      "rule": "ccnl/afam-aran:role_allowance",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -587,6 +857,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "General steps do not encode two-year delay after 11-day–six-month teacher suspension; implement delayed eligibility and excluded seniority days, collect AFAM test."
+    },
+    {
+      "id": "sickness_afam_probation",
+      "institute": "sickness",
+      "variant": "afam_probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 167"
+      },
+      "discriminant": "afam_probation",
+      "rule": "ccnl/afam-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
     },
     {
       "id": "sickness_fixed_term_first_month_full_next_two_half",
@@ -649,6 +934,51 @@
       "remediation": "Add 50% tabellare plus eligible family/seniority allowances during criminal suspension and post-acquittal reconciliation; collect AFAM test."
     },
     {
+      "id": "teacher_allowance_afam",
+      "institute": "teacher_allowance",
+      "variant": "afam",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 173"
+      },
+      "discriminant": "afam",
+      "rule": "ccnl/afam-aran:teacher_allowance",
+      "calculation": "teacher_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+    },
+    {
+      "id": "termination_tfr_afam",
+      "institute": "termination_tfr",
+      "variant": "afam",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "afam",
+      "rule": "ccnl/afam-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 16."
+    },
+    {
+      "id": "termination_tfr_afam_2024",
+      "institute": "termination_tfr",
+      "variant": "afam_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "afam_2024",
+      "rule": "ccnl/afam-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 31."
+    },
+    {
       "id": "termination_tfr_salary_increase_at_cessation",
       "institute": "termination_tfr",
       "variant": "salary_increase_at_cessation",
@@ -662,6 +992,21 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Termination-date tabellare periods exist and severance engine calculates end-of-service pay, but Art. 17(2) selection needs a collected AFAM cessation-before/after-increase test."
+    },
+    {
+      "id": "thirteenth_month_afam_probation_exit",
+      "institute": "thirteenth_month",
+      "variant": "afam_probation_exit",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 167"
+      },
+      "discriminant": "afam_probation_exit",
+      "rule": "ccnl/afam-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
     },
     {
       "id": "thirteenth_month_monthly_proration",

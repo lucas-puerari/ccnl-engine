@@ -1280,6 +1280,281 @@
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_prorated",
+      "clause": "Art. 95",
+      "text": 0,
+      "page": 113,
+      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
+      "requirement_ids": [
+        "annual_leave_university_prorated"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2021",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 240,
+      "quote": "37.908,32",
+      "requirement_ids": [
+        "base_salary_university_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024_increment",
+      "clause": "Tabella B1",
+      "text": 1,
+      "page": 53,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024_levels",
+      "clause": "Tabella B2",
+      "text": 1,
+      "page": 54,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_equalisation_embedded",
+      "clause": "Tabella C2",
+      "text": 0,
+      "page": 247,
+      "quote": "20.566,60",
+      "requirement_ids": [
+        "base_salary_university_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_historical",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 233,
+      "quote": "EP8                            23,10",
+      "requirement_ids": [
+        "base_salary_university_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_levels",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 137,
+      "quote": "Gli importi annui lordi degli stipendi tabellari",
+      "requirement_ids": [
+        "base_salary_university_levels"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_performance",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 98,
+      "quote": "i criteri per l'attribuzione dei trattamenti economici correlati alla valutazione",
+      "requirement_ids": [
+        "bonus_university_performance"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_project_cap",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 99,
+      "quote": "nel limite\n        massimo pro capite del 15% del trattamento tabellare annuo lordo.",
+      "requirement_ids": [
+        "bonus_university_project_cap"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "university",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 116,
+      "quote": "giorni otto all'anno",
+      "requirement_ids": [
+        "exam_leave_university"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "university",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 98,
+      "quote": "indennità correlate all'effettivo svolgimento di\n        attività disagiate",
+      "requirement_ids": [
+        "hardship_allowance_university"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university_2024",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 33,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "overtime_university_2024"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_differentials_table",
+      "clause": "Allegato G",
+      "text": 0,
+      "page": 223,
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
+      "requirement_ids": [
+        "seniority_university_differentials_table"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_fixed_term_service",
+      "clause": "Art. 105",
+      "text": 0,
+      "page": 128,
+      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
+      "requirement_ids": [
+        "seniority_university_fixed_term_service"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_hospital_transfer",
+      "clause": "Art. 120",
+      "text": 0,
+      "page": 142,
+      "quote": "conserva i differenziali",
+      "requirement_ids": [
+        "seniority_university_hospital_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_ria_transfer",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 108,
+      "quote": "Conserva, inoltre, la retribuzione\n   individuale di anzianità",
+      "requirement_ids": [
+        "seniority_university_ria_transfer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "university",
+      "clause": "Art. 8",
+      "text": 2,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_notice_university"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "university",
+      "clause": "Art. 8",
+      "text": 2,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_university"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "university_2024",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_university_2024"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "annual_by_area",
+      "clause": "Tabella E2.3",
+      "text": 0,
+      "page": 260,
+      "quote": "3.359,40",
+      "requirement_ids": [
+        "university_ateneo_allowance_annual_by_area"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "ep_personal",
+      "clause": "Art. 118",
+      "text": 0,
+      "page": 139,
+      "quote": "Sono inoltre conservati ad personam gli eventuali\n   maggiori valori",
+      "requirement_ids": [
+        "university_ateneo_allowance_ep_personal"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "general",
+      "clause": "Art. 110",
+      "text": 0,
+      "page": 135,
+      "quote": "È confermata la disciplina dell’indennità di ateneo",
+      "requirement_ids": [
+        "university_ateneo_allowance_general"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "increments",
+      "clause": "Art. 116",
+      "text": 0,
+      "page": 138,
+      "quote": "ulteriormente incrementa con la\n   decorrenza",
+      "requirement_ids": [
+        "university_ateneo_allowance_increments"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "university",
+      "clause": "Art. 110",
+      "text": 0,
+      "page": 135,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_university"
+      ]
     }
   ],
   "exclusions": [

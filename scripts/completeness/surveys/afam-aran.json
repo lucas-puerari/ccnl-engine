@@ -549,6 +549,259 @@
       "requirement_ids": [
         "work_injury_full_salary_until_recovery"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_accompanists",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 196,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_accompanists"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_lab_technicians",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_lab_technicians"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_life_models",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "I giorni di ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_life_models"
+      ]
+    },
+    {
+      "id": "ata_allowance",
+      "variant": "afam",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "il compenso individuale accessorio per il personale amministrativo",
+      "requirement_ids": [
+        "ata_allowance_afam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_accompanists",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "requirement_ids": [
+        "base_salary_afam_accompanists"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_lab_technicians",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "requirement_ids": [
+        "base_salary_afam_lab_technicians"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_life_models",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "lo stesso trattamento giuridico ed economico del",
+      "requirement_ids": [
+        "base_salary_afam_life_models"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_2021",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 243,
+      "quote": "16.209,75",
+      "requirement_ids": [
+        "base_salary_afam_staff_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_equalisation_embedded",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 249,
+      "quote": "16.507,23",
+      "requirement_ids": [
+        "base_salary_afam_staff_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_historical",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 236,
+      "quote": "15.609,75                  17,10",
+      "requirement_ids": [
+        "base_salary_afam_staff_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_2021",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 244,
+      "quote": "27.335,40",
+      "requirement_ids": [
+        "base_salary_afam_teachers_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_equalisation_embedded",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 250,
+      "quote": "24.062,32",
+      "requirement_ids": [
+        "base_salary_afam_teachers_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_historical",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 237,
+      "quote": "26.327,40           28,80",
+      "requirement_ids": [
+        "base_salary_afam_teachers_historical"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "afam_local",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 178,
+      "quote": "compensi accessori finanziati",
+      "requirement_ids": [
+        "bonus_afam_local"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpr_position_2025",
+      "clause": "Tabella D4",
+      "text": 1,
+      "page": 65,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpr_position_2025"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "afam_staff_treatment",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 202,
+      "quote": "la\n   relativa assenza è imputata alla malattia",
+      "requirement_ids": [
+        "medical_leave_afam_staff_treatment"
+      ]
+    },
+    {
+      "id": "responsibility_allowance",
+      "variant": "afam",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 179,
+      "quote": "gli importi dell’indennità di specifiche responsabilità",
+      "requirement_ids": [
+        "responsibility_allowance_afam"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "afam_admin",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "l’indennità di amministrazione dei direttori amministrativi",
+      "requirement_ids": [
+        "role_allowance_afam_admin"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "afam_probation",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "stesso trattamento economico previsto per i dipendenti non in prova.",
+      "requirement_ids": [
+        "sickness_afam_probation"
+      ]
+    },
+    {
+      "id": "teacher_allowance",
+      "variant": "afam",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "la retribuzione professionale docenti",
+      "requirement_ids": [
+        "teacher_allowance_afam"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "afam",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 14,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_afam"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "afam_2024",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 45,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_afam_2024"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "afam_probation_exit",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "compresi i ratei della tredicesima mensilità ove maturati.",
+      "requirement_ids": [
+        "thirteenth_month_afam_probation_exit"
+      ]
     }
   ],
   "exclusions": [

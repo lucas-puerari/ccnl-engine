@@ -108,81 +108,6 @@
       "remediation": "No clause-specific value and executable path for allowance_overseas_fixed_term_nonresident_site established in the school-only bundle/engine. Implement Art. 106 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "annual_leave_afam_accompanists",
-      "institute": "annual_leave",
-      "variant": "afam_accompanists",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 164"
-      },
-      "discriminant": "afam_accompanists",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_afam_accompanists established in the school-only bundle/engine. Implement Art. 164 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_afam_lab_technicians",
-      "institute": "annual_leave",
-      "variant": "afam_lab_technicians",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 163"
-      },
-      "discriminant": "afam_lab_technicians",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_afam_lab_technicians established in the school-only bundle/engine. Implement Art. 163 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_afam_life_models",
-      "institute": "annual_leave",
-      "variant": "afam_life_models",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 162"
-      },
-      "discriminant": "afam_life_models",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_afam_life_models established in the school-only bundle/engine. Implement Art. 162 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_donated_research",
-      "institute": "annual_leave",
-      "variant": "donated_research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 126"
-      },
-      "discriminant": "donated_research",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_donated_research established in the school-only bundle/engine. Implement Art. 126 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_donated_university",
-      "institute": "annual_leave",
-      "variant": "donated_university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 96"
-      },
-      "discriminant": "donated_university",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_donated_university established in the school-only bundle/engine. Implement Art. 96 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "annual_leave_fixed_term",
       "institute": "annual_leave",
       "variant": "fixed_term",
@@ -211,36 +136,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for annual_leave_overseas_48_days established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_research_fixed_term",
-      "institute": "annual_leave",
-      "variant": "research_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_research_fixed_term established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_research_termination_cashout",
-      "institute": "annual_leave",
-      "variant": "research_termination_cashout",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 125"
-      },
-      "discriminant": "research_termination_cashout",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_research_termination_cashout established in the school-only bundle/engine. Implement Art. 125 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "annual_leave_school_32_days",
@@ -333,111 +228,6 @@
       "remediation": "No clause-specific value and executable path for annual_leave_termination_payout established in the school-only bundle/engine. Implement Art. 38 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "annual_leave_university_five_day",
-      "institute": "annual_leave",
-      "variant": "university_five_day",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 95"
-      },
-      "discriminant": "university_five_day",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_five_day established in the school-only bundle/engine. Implement Art. 95 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_university_fixed_term",
-      "institute": "annual_leave",
-      "variant": "university_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 105"
-      },
-      "discriminant": "university_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_fixed_term established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_university_part_time",
-      "institute": "annual_leave",
-      "variant": "university_part_time",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 109"
-      },
-      "discriminant": "university_part_time",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_part_time established in the school-only bundle/engine. Implement Art. 109 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_university_prorated",
-      "institute": "annual_leave",
-      "variant": "university_prorated",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 95"
-      },
-      "discriminant": "university_prorated",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_prorated established in the school-only bundle/engine. Implement Art. 95 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_university_six_day",
-      "institute": "annual_leave",
-      "variant": "university_six_day",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 95"
-      },
-      "discriminant": "university_six_day",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_six_day established in the school-only bundle/engine. Implement Art. 95 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "annual_leave_university_termination_cashout",
-      "institute": "annual_leave",
-      "variant": "university_termination_cashout",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 95"
-      },
-      "discriminant": "university_termination_cashout",
-      "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_university_termination_cashout established in the school-only bundle/engine. Implement Art. 95 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "ata_allowance_afam",
-      "institute": "ata_allowance",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
-      "calculation": "ata_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for ata_allowance_afam established in the school-only bundle/engine. Implement Art. 173 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "ata_allowance_functionaries_98",
       "institute": "ata_allowance",
       "variant": "functionaries_98",
@@ -496,336 +286,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for back_pay_reinstated_acquittal established in the school-only bundle/engine. Implement Art. 28 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam",
-      "institute": "base_salary",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 16"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/afam. Encode Art. 16 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_afam_2024",
-      "institute": "base_salary",
-      "variant": "afam_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 31"
-      },
-      "discriminant": "afam_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 31) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_afam_accompanists",
-      "institute": "base_salary",
-      "variant": "afam_accompanists",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 164"
-      },
-      "discriminant": "afam_accompanists",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_accompanists established in the school-only bundle/engine. Implement Art. 164 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_lab_technicians",
-      "institute": "base_salary",
-      "variant": "afam_lab_technicians",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 163"
-      },
-      "discriminant": "afam_lab_technicians",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_lab_technicians established in the school-only bundle/engine. Implement Art. 163 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_life_models",
-      "institute": "base_salary",
-      "variant": "afam_life_models",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 162"
-      },
-      "discriminant": "afam_life_models",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_life_models established in the school-only bundle/engine. Implement Art. 162 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_researchers",
-      "institute": "base_salary",
-      "variant": "afam_researchers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 175"
-      },
-      "discriminant": "afam_researchers",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_researchers established in the school-only bundle/engine. Implement Art. 175 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff",
-      "institute": "base_salary",
-      "variant": "afam_staff",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_staff",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_staff established in the school-only bundle/engine. Implement Tabella D2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff_2021",
-      "institute": "base_salary",
-      "variant": "afam_staff_2021",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella B4"
-      },
-      "discriminant": "afam_staff_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_staff_2021 established in the school-only bundle/engine. Implement Tabella B4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff_2024",
-      "institute": "base_salary",
-      "variant": "afam_staff_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_staff_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella D2) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff_2024_increment",
-      "institute": "base_salary",
-      "variant": "afam_staff_2024_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D1"
-      },
-      "discriminant": "afam_staff_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/afam_staff_2024_increment. Encode Tabella D1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_afam_staff_equalisation_embedded",
-      "institute": "base_salary",
-      "variant": "afam_staff_equalisation_embedded",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella C4"
-      },
-      "discriminant": "afam_staff_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_staff_equalisation_embedded established in the school-only bundle/engine. Implement Tabella C4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff_historical",
-      "institute": "base_salary",
-      "variant": "afam_staff_historical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella A4"
-      },
-      "discriminant": "afam_staff_historical",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_staff_historical established in the school-only bundle/engine. Implement Tabella A4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_staff_increment",
-      "institute": "base_salary",
-      "variant": "afam_staff_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D1"
-      },
-      "discriminant": "afam_staff_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/afam_staff_increment. Encode Tabella D1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_afam_staff_new_areas",
-      "institute": "base_salary",
-      "variant": "afam_staff_new_areas",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella E3.1"
-      },
-      "discriminant": "afam_staff_new_areas",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_staff_new_areas established in the school-only bundle/engine. Implement Tabella E3.1 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_teacher_2024",
-      "institute": "base_salary",
-      "variant": "afam_teacher_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_teacher_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella D2) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_afam_teachers",
-      "institute": "base_salary",
-      "variant": "afam_teachers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_teachers",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_teachers established in the school-only bundle/engine. Implement Tabella D2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_teachers_2021",
-      "institute": "base_salary",
-      "variant": "afam_teachers_2021",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella B4"
-      },
-      "discriminant": "afam_teachers_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_teachers_2021 established in the school-only bundle/engine. Implement Tabella B4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_teachers_2024_increment",
-      "institute": "base_salary",
-      "variant": "afam_teachers_2024_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D1"
-      },
-      "discriminant": "afam_teachers_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/afam_teachers_2024_increment. Encode Tabella D1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_afam_teachers_equalisation_embedded",
-      "institute": "base_salary",
-      "variant": "afam_teachers_equalisation_embedded",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella C4"
-      },
-      "discriminant": "afam_teachers_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_teachers_equalisation_embedded established in the school-only bundle/engine. Implement Tabella C4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_teachers_historical",
-      "institute": "base_salary",
-      "variant": "afam_teachers_historical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella A4"
-      },
-      "discriminant": "afam_teachers_historical",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_afam_teachers_historical established in the school-only bundle/engine. Implement Tabella A4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_afam_teachers_researchers",
-      "institute": "base_salary",
-      "variant": "afam_teachers_researchers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_teachers_researchers",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined base_salary/afam_teachers_researchers obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Tabella D2, then add exact CCNL payroll tests."
-    },
-    {
-      "id": "base_salary_afam_teachers_researchers_increment",
-      "institute": "base_salary",
-      "variant": "afam_teachers_researchers_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D1"
-      },
-      "discriminant": "afam_teachers_researchers_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/afam_teachers_researchers_increment. Encode Tabella D1 with effective dates and eligibility; add an exact CCNL-specific value test."
     },
     {
       "id": "base_salary_ata_part_time",
@@ -901,246 +361,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for base_salary_remote_equal_pay established in the school-only bundle/engine. Implement Art. 11 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research",
-      "institute": "base_salary",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 12"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/research. Encode Art. 12 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_research_2024",
-      "institute": "base_salary",
-      "variant": "research_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 25"
-      },
-      "discriminant": "research_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 25) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_research_equalisation_embedded",
-      "institute": "base_salary",
-      "variant": "research_equalisation_embedded",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella C3"
-      },
-      "discriminant": "research_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_equalisation_embedded established in the school-only bundle/engine. Implement Tabella C3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_history",
-      "institute": "base_salary",
-      "variant": "research_history",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 145"
-      },
-      "discriminant": "research_history",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined base_salary/research_history obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Art. 145, then add exact CCNL payroll tests."
-    },
-    {
-      "id": "base_salary_research_i_iii",
-      "institute": "base_salary",
-      "variant": "research_i_iii",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C4"
-      },
-      "discriminant": "research_i_iii",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_i_iii established in the school-only bundle/engine. Implement Tabella C4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_i_iii_2021",
-      "institute": "base_salary",
-      "variant": "research_i_iii_2021",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella B3.2"
-      },
-      "discriminant": "research_i_iii_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_i_iii_2021 established in the school-only bundle/engine. Implement Tabella B3.2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_i_iii_2024",
-      "institute": "base_salary",
-      "variant": "research_i_iii_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella C4"
-      },
-      "discriminant": "research_i_iii_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella C4) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_research_i_iii_2024_increment",
-      "institute": "base_salary",
-      "variant": "research_i_iii_2024_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella C2"
-      },
-      "discriminant": "research_i_iii_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/research_i_iii_2024_increment. Encode Tabella C2 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_research_i_iii_historical",
-      "institute": "base_salary",
-      "variant": "research_i_iii_historical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella A3.2"
-      },
-      "discriminant": "research_i_iii_historical",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_i_iii_historical established in the school-only bundle/engine. Implement Tabella A3.2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_iv_viii",
-      "institute": "base_salary",
-      "variant": "research_iv_viii",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C3"
-      },
-      "discriminant": "research_iv_viii",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_iv_viii established in the school-only bundle/engine. Implement Tabella C3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_iv_viii_2021",
-      "institute": "base_salary",
-      "variant": "research_iv_viii_2021",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella B3.1"
-      },
-      "discriminant": "research_iv_viii_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_iv_viii_2021 established in the school-only bundle/engine. Implement Tabella B3.1 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_iv_viii_2024",
-      "institute": "base_salary",
-      "variant": "research_iv_viii_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella C3"
-      },
-      "discriminant": "research_iv_viii_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella C3) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_research_iv_viii_2024_increment",
-      "institute": "base_salary",
-      "variant": "research_iv_viii_2024_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella C1"
-      },
-      "discriminant": "research_iv_viii_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/research_iv_viii_2024_increment. Encode Tabella C1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_research_iv_viii_historical",
-      "institute": "base_salary",
-      "variant": "research_iv_viii_historical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella A3.1"
-      },
-      "discriminant": "research_iv_viii_historical",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_research_iv_viii_historical established in the school-only bundle/engine. Implement Tabella A3.1 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_research_levels_i_iii_increment",
-      "institute": "base_salary",
-      "variant": "research_levels_i_iii_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C2"
-      },
-      "discriminant": "research_levels_i_iii_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/research_levels_i_iii_increment. Encode Tabella C2 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_research_levels_iv_viii_increment",
-      "institute": "base_salary",
-      "variant": "research_levels_iv_viii_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C1"
-      },
-      "discriminant": "research_levels_iv_viii_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/research_levels_iv_viii_increment. Encode Tabella C1 with effective dates and eligibility; add an exact CCNL-specific value test."
     },
     {
       "id": "base_salary_school",
@@ -1533,216 +753,6 @@
       "remediation": "No clause-specific value and executable path for base_salary_teacher_higher_post_temp established in the school-only bundle/engine. Implement Art. 10 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "base_salary_university",
-      "institute": "base_salary",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 8"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/university. Encode Art. 8 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_university_2021",
-      "institute": "base_salary",
-      "variant": "university_2021",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella B2"
-      },
-      "discriminant": "university_2021",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_2021 established in the school-only bundle/engine. Implement Tabella B2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_2024",
-      "institute": "base_salary",
-      "variant": "university_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 18"
-      },
-      "discriminant": "university_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 18) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_university_2024_increment",
-      "institute": "base_salary",
-      "variant": "university_2024_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella B1"
-      },
-      "discriminant": "university_2024_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/university_2024_increment. Encode Tabella B1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_university_2024_levels",
-      "institute": "base_salary",
-      "variant": "university_2024_levels",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella B2"
-      },
-      "discriminant": "university_2024_levels",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella B2) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "base_salary_university_areas",
-      "institute": "base_salary",
-      "variant": "university_areas",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B2"
-      },
-      "discriminant": "university_areas",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_areas established in the school-only bundle/engine. Implement Tabella B2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_areas_cel_technologists",
-      "institute": "base_salary",
-      "variant": "university_areas_cel_technologists",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B2"
-      },
-      "discriminant": "university_areas_cel_technologists",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined base_salary/university_areas_cel_technologists obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Tabella B2, then add exact CCNL payroll tests."
-    },
-    {
-      "id": "base_salary_university_cel",
-      "institute": "base_salary",
-      "variant": "university_cel",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B2"
-      },
-      "discriminant": "university_cel",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_cel established in the school-only bundle/engine. Implement Tabella B2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_equalisation_embedded",
-      "institute": "base_salary",
-      "variant": "university_equalisation_embedded",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella C2"
-      },
-      "discriminant": "university_equalisation_embedded",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_equalisation_embedded established in the school-only bundle/engine. Implement Tabella C2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_historical",
-      "institute": "base_salary",
-      "variant": "university_historical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella A2"
-      },
-      "discriminant": "university_historical",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_historical established in the school-only bundle/engine. Implement Tabella A2 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_increment",
-      "institute": "base_salary",
-      "variant": "university_increment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B1"
-      },
-      "discriminant": "university_increment",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for base_salary/university_increment. Encode Tabella B1 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "base_salary_university_levels",
-      "institute": "base_salary",
-      "variant": "university_levels",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 113"
-      },
-      "discriminant": "university_levels",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_levels established in the school-only bundle/engine. Implement Art. 113 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_new_areas",
-      "institute": "base_salary",
-      "variant": "university_new_areas",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 118"
-      },
-      "discriminant": "university_new_areas",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_new_areas established in the school-only bundle/engine. Implement Art. 118 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "base_salary_university_part_time",
-      "institute": "base_salary",
-      "variant": "university_part_time",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 109"
-      },
-      "discriminant": "university_part_time",
-      "rule": "ccnl/istruzione-ricerca-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_university_part_time established in the school-only bundle/engine. Implement Art. 109 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "bereavement_leave_fixed_term",
       "institute": "bereavement_leave",
       "variant": "fixed_term",
@@ -1758,21 +768,6 @@
       "remediation": "No clause-specific value and executable path for bereavement_leave_fixed_term established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "bereavement_leave_research",
-      "institute": "bereavement_leave",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 127"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:bereavement_leave",
-      "calculation": "bereavement_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bereavement_leave_research established in the school-only bundle/engine. Implement Art. 127 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "bereavement_leave_school",
       "institute": "bereavement_leave",
       "variant": "school",
@@ -1786,21 +781,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for bereavement_leave_school established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bereavement_leave_university",
-      "institute": "bereavement_leave",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 97"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:bereavement_leave",
-      "calculation": "bereavement_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bereavement_leave_university established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "board_lodging_school_ata_meals",
@@ -1833,36 +813,6 @@
       "remediation": "No clause-specific value and executable path for board_lodging_school_teacher_meals established in the school-only bundle/engine. Implement Art. 21 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "board_lodging_university_remote_meal",
-      "institute": "board_lodging",
-      "variant": "university_remote_meal",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 3"
-      },
-      "discriminant": "university_remote_meal",
-      "rule": "ccnl/istruzione-ricerca-aran:board_lodging",
-      "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for board_lodging_university_remote_meal established in the school-only bundle/engine. Implement Art. 3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_afam_local",
-      "institute": "bonus",
-      "variant": "afam_local",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 149"
-      },
-      "discriminant": "afam_local",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_afam_local established in the school-only bundle/engine. Implement Art. 149 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "bonus_lump_sum_school_2024_cohort",
       "institute": "bonus_lump_sum",
       "variant": "school_2024_cohort",
@@ -1891,21 +841,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for bonus_lump_sum_school_ata_2027 established in the school-only bundle/engine. Implement Art. 7 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_research_agency_workers",
-      "institute": "bonus",
-      "variant": "research_agency_workers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 143"
-      },
-      "discriminant": "research_agency_workers",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_research_agency_workers established in the school-only bundle/engine. Implement Art. 143 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "bonus_school_functional_roles",
@@ -1968,126 +903,6 @@
       "remediation": "No clause-specific value and executable path for bonus_tutor_research established in the school-only bundle/engine. Implement Art. 46 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "bonus_university_agency_workers",
-      "institute": "bonus",
-      "variant": "university_agency_workers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 106"
-      },
-      "discriminant": "university_agency_workers",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_agency_workers established in the school-only bundle/engine. Implement Art. 106 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_university_areas",
-      "institute": "bonus",
-      "variant": "university_areas",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 120"
-      },
-      "discriminant": "university_areas",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_areas established in the school-only bundle/engine. Implement Art. 120 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_university_ep_interim",
-      "institute": "bonus",
-      "variant": "university_ep_interim",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 88"
-      },
-      "discriminant": "university_ep_interim",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_ep_interim established in the school-only bundle/engine. Implement Art. 88 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_university_ep_results",
-      "institute": "bonus",
-      "variant": "university_ep_results",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 88"
-      },
-      "discriminant": "university_ep_results",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_ep_results established in the school-only bundle/engine. Implement Art. 88 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_university_performance",
-      "institute": "bonus",
-      "variant": "university_performance",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 81"
-      },
-      "discriminant": "university_performance",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_performance established in the school-only bundle/engine. Implement Art. 81 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "bonus_university_project_cap",
-      "institute": "bonus",
-      "variant": "university_project_cap",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 81"
-      },
-      "discriminant": "university_project_cap",
-      "rule": "ccnl/istruzione-ricerca-aran:bonus",
-      "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for bonus_university_project_cap established in the school-only bundle/engine. Implement Art. 81 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "child_sickness_afam_under_three",
-      "institute": "child_sickness",
-      "variant": "afam_under_three",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 150"
-      },
-      "discriminant": "afam_under_three",
-      "rule": "ccnl/istruzione-ricerca-aran:child_sickness",
-      "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
-      "id": "child_sickness_research_under_three",
-      "institute": "child_sickness",
-      "variant": "research_under_three",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 132"
-      },
-      "discriminant": "research_under_three",
-      "rule": "ccnl/istruzione-ricerca-aran:child_sickness",
-      "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
       "id": "child_sickness_under_three",
       "institute": "child_sickness",
       "variant": "under_three",
@@ -2121,21 +936,6 @@
       "remediation": "No clause-specific value and executable path for direction_allowance_dsga_school established in the school-only bundle/engine. Implement Table 9 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "disability_leave_afam_staff",
-      "institute": "disability_leave",
-      "variant": "afam_staff",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 169"
-      },
-      "discriminant": "afam_staff",
-      "rule": "ccnl/istruzione-ricerca-aran:disability_leave",
-      "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
       "id": "disability_leave_ata",
       "institute": "disability_leave",
       "variant": "ata",
@@ -2152,21 +952,6 @@
         "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 68 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 86)."
-    },
-    {
-      "id": "disability_leave_research",
-      "institute": "disability_leave",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 129"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:disability_leave",
-      "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "disability_leave_school",
@@ -2186,21 +971,6 @@
       "remediation": "Recheck CCNL Scuola 29 November 2007 art. 15 c. 6 (PDF p. 26): the three days \"sono retribuiti\"."
     },
     {
-      "id": "disability_leave_university",
-      "institute": "disability_leave",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 99"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:disability_leave",
-      "calculation": "disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
       "id": "disciplinary_deduction_ata_four_hour_fine",
       "institute": "disciplinary_deduction",
       "variant": "ata_four_hour_fine",
@@ -2216,21 +986,6 @@
       "remediation": "No clause-specific value and executable path for disciplinary_deduction_ata_four_hour_fine established in the school-only bundle/engine. Implement Art. 93 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "exam_leave_research",
-      "institute": "exam_leave",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 127"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:exam_leave",
-      "calculation": "exam_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for exam_leave_research established in the school-only bundle/engine. Implement Art. 127 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "exam_leave_school",
       "institute": "exam_leave",
       "variant": "school",
@@ -2244,21 +999,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for exam_leave_school established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "exam_leave_university",
-      "institute": "exam_leave",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 97"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:exam_leave",
-      "calculation": "exam_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for exam_leave_university established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "expense_reimbursement_offsite_training",
@@ -2349,216 +1089,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for expense_reimbursement_school_training established in the school-only bundle/engine. Implement Art. 64 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_2025",
-      "institute": "fixed_allowance",
-      "variant": "afam_2025",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "art. 2122"
-      },
-      "discriminant": "afam_2025",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (art. 2122) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_cia",
-      "institute": "fixed_allowance",
-      "variant": "afam_cia",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D6"
-      },
-      "discriminant": "afam_cia",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_afam_cia established in the school-only bundle/engine. Implement Tabella D6 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_cia_2025",
-      "institute": "fixed_allowance",
-      "variant": "afam_cia_2025",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D6"
-      },
-      "discriminant": "afam_cia_2025",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella D6) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_eq_position",
-      "institute": "fixed_allowance",
-      "variant": "afam_eq_position",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D5"
-      },
-      "discriminant": "afam_eq_position",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_afam_eq_position established in the school-only bundle/engine. Implement Tabella D5 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_rpd",
-      "institute": "fixed_allowance",
-      "variant": "afam_rpd",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D3"
-      },
-      "discriminant": "afam_rpd",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_afam_rpd established in the school-only bundle/engine. Implement Tabella D3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_rpd_2025",
-      "institute": "fixed_allowance",
-      "variant": "afam_rpd_2025",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D2"
-      },
-      "discriminant": "afam_rpd_2025",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella D2) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_rpr",
-      "institute": "fixed_allowance",
-      "variant": "afam_rpr",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D4"
-      },
-      "discriminant": "afam_rpr",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_afam_rpr established in the school-only bundle/engine. Implement Tabella D4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_rpr_position_2025",
-      "institute": "fixed_allowance",
-      "variant": "afam_rpr_position_2025",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella D4"
-      },
-      "discriminant": "afam_rpr_position_2025",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella D4) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_afam_rpr_position_cia",
-      "institute": "fixed_allowance",
-      "variant": "afam_rpr_position_cia",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella D4"
-      },
-      "discriminant": "afam_rpr_position_cia",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined fixed_allowance/afam_rpr_position_cia obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Tabella D4, then add exact CCNL payroll tests."
-    },
-    {
-      "id": "fixed_allowance_research_2024",
-      "institute": "fixed_allowance",
-      "variant": "research_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "art. 2122"
-      },
-      "discriminant": "research_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (art. 2122) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_research_ente",
-      "institute": "fixed_allowance",
-      "variant": "research_ente",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C5"
-      },
-      "discriminant": "research_ente",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_research_ente established in the school-only bundle/engine. Implement Tabella C5 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_research_ente_valorizzazione",
-      "institute": "fixed_allowance",
-      "variant": "research_ente_valorizzazione",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C5"
-      },
-      "discriminant": "research_ente_valorizzazione",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined fixed_allowance/research_ente_valorizzazione obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Tabella C5, then add exact CCNL payroll tests."
-    },
-    {
-      "id": "fixed_allowance_research_ente_valorizzazione_2024",
-      "institute": "fixed_allowance",
-      "variant": "research_ente_valorizzazione_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Tabella C5"
-      },
-      "discriminant": "research_ente_valorizzazione_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella C5) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "fixed_allowance_research_valorizzazione",
-      "institute": "fixed_allowance",
-      "variant": "research_valorizzazione",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella C6"
-      },
-      "discriminant": "research_valorizzazione",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_research_valorizzazione established in the school-only bundle/engine. Implement Tabella C6 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "fixed_allowance_school",
@@ -2666,36 +1196,6 @@
       "remediation": "The 1 (Tabella A3) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
     },
     {
-      "id": "fixed_allowance_university_ateneo",
-      "institute": "fixed_allowance",
-      "variant": "university_ateneo",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B3"
-      },
-      "discriminant": "university_ateneo",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_university_ateneo established in the school-only bundle/engine. Implement Tabella B3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "fixed_allowance_university_ateneo_2024",
-      "institute": "fixed_allowance",
-      "variant": "university_ateneo_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "art. 2122"
-      },
-      "discriminant": "university_ateneo_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (art. 2122) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
       "id": "hardship_allowance_technical_assistants",
       "institute": "hardship_allowance",
       "variant": "technical_assistants",
@@ -2709,36 +1209,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for hardship_allowance_technical_assistants established in the school-only bundle/engine. Implement Art. 30 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "hardship_allowance_university",
-      "institute": "hardship_allowance",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 81"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:hardship_allowance",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for hardship_allowance_university established in the school-only bundle/engine. Implement Art. 81 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "hardship_allowance_university_shift",
-      "institute": "hardship_allowance",
-      "variant": "university_shift",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 120"
-      },
-      "discriminant": "university_shift",
-      "rule": "ccnl/istruzione-ricerca-aran:hardship_allowance",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for hardship_allowance_university_shift established in the school-only bundle/engine. Implement Art. 120 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "language_allowance_bilingual_school",
@@ -2804,21 +1274,6 @@
       "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
     {
-      "id": "marriage_leave_research",
-      "institute": "marriage_leave",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 127"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:marriage_leave",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
       "id": "marriage_leave_school",
       "institute": "marriage_leave",
       "variant": "school",
@@ -2837,51 +1292,6 @@
       "remediation": "Recheck Art. 15 cc. 3 and 5 (permessi retribuiti), CCNL Comparto Scuola 2006-2009, 29 novembre 2007 (PDF p. 26)."
     },
     {
-      "id": "marriage_leave_university",
-      "institute": "marriage_leave",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 97"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:marriage_leave",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
-      "id": "maternity_leave_afam",
-      "institute": "maternity_leave",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 150"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:maternity_leave",
-      "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
-      "id": "maternity_leave_research",
-      "institute": "maternity_leave",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 132"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:maternity_leave",
-      "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
       "id": "maternity_leave_school",
       "institute": "maternity_leave",
       "variant": "school",
@@ -2898,66 +1308,6 @@
         "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-paternity]"
       ],
       "remediation": "Recheck Art. 34 c. 2 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 54)."
-    },
-    {
-      "id": "maternity_leave_university_vertical",
-      "institute": "maternity_leave",
-      "variant": "university_vertical",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 109"
-      },
-      "discriminant": "university_vertical",
-      "rule": "ccnl/istruzione-ricerca-aran:maternity_leave",
-      "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for maternity_leave_university_vertical established in the school-only bundle/engine. Implement Art. 109 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_afam_staff_daily",
-      "institute": "medical_leave",
-      "variant": "afam_staff_daily",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 170"
-      },
-      "discriminant": "afam_staff_daily",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_afam_staff_daily established in the school-only bundle/engine. Implement Art. 170 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_afam_staff_hourly",
-      "institute": "medical_leave",
-      "variant": "afam_staff_hourly",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 170"
-      },
-      "discriminant": "afam_staff_hourly",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_afam_staff_hourly established in the school-only bundle/engine. Implement Art. 170 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_afam_staff_treatment",
-      "institute": "medical_leave",
-      "variant": "afam_staff_treatment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 170"
-      },
-      "discriminant": "afam_staff_treatment",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_afam_staff_treatment established in the school-only bundle/engine. Implement Art. 170 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "medical_leave_ata_daily",
@@ -3003,81 +1353,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for medical_leave_illness_treatment established in the school-only bundle/engine. Implement Art. 69 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_research_daily",
-      "institute": "medical_leave",
-      "variant": "research_daily",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 130"
-      },
-      "discriminant": "research_daily",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_research_daily established in the school-only bundle/engine. Implement Art. 130 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_research_hourly",
-      "institute": "medical_leave",
-      "variant": "research_hourly",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 130"
-      },
-      "discriminant": "research_hourly",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_research_hourly established in the school-only bundle/engine. Implement Art. 130 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_research_treatment",
-      "institute": "medical_leave",
-      "variant": "research_treatment",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 130"
-      },
-      "discriminant": "research_treatment",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_research_treatment established in the school-only bundle/engine. Implement Art. 130 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_university_daily",
-      "institute": "medical_leave",
-      "variant": "university_daily",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 101"
-      },
-      "discriminant": "university_daily",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_university_daily established in the school-only bundle/engine. Implement Art. 101 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "medical_leave_university_hourly",
-      "institute": "medical_leave",
-      "variant": "university_hourly",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 101"
-      },
-      "discriminant": "university_hourly",
-      "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_university_hourly established in the school-only bundle/engine. Implement Art. 101 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "night_work_educational_shift",
@@ -3183,21 +1458,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for overtime_remote_excluded established in the school-only bundle/engine. Implement Art. 14 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "overtime_research_offsite_travel_time",
-      "institute": "overtime",
-      "variant": "research_offsite_travel_time",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 136"
-      },
-      "discriminant": "research_offsite_travel_time",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_research_offsite_travel_time established in the school-only bundle/engine. Implement Art. 136 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "overtime_school_ata_approved",
@@ -3367,81 +1627,6 @@
       "remediation": "No clause-specific value and executable path for overtime_teacher_tutor_training established in the school-only bundle/engine. Implement Art. 43 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "overtime_university",
-      "institute": "overtime",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 10"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for overtime/university. Encode Art. 10 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "overtime_university_2024",
-      "institute": "overtime",
-      "variant": "university_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 22"
-      },
-      "discriminant": "university_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 22) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "overtime_university_2026_2027",
-      "institute": "overtime",
-      "variant": "university_2026_2027",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Tabella B4"
-      },
-      "discriminant": "university_2026_2027",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_university_2026_2027 established in the school-only bundle/engine. Implement Tabella B4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "overtime_university_supplemental_15",
-      "institute": "overtime",
-      "variant": "university_supplemental_15",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 109"
-      },
-      "discriminant": "university_supplemental_15",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_university_supplemental_15 established in the school-only bundle/engine. Implement Art. 109 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "overtime_university_supplemental_25",
-      "institute": "overtime",
-      "variant": "university_supplemental_25",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 109"
-      },
-      "discriminant": "university_supplemental_25",
-      "rule": "ccnl/istruzione-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_university_supplemental_25 established in the school-only bundle/engine. Implement Art. 109 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "paid_leave_overseas_bereavement_site_full",
       "institute": "paid_leave",
       "variant": "overseas_bereavement_site_full",
@@ -3532,21 +1717,6 @@
       "remediation": "No clause-specific value and executable path for paid_public_holidays_school_fixed_term_weekends established in the school-only bundle/engine. Implement Art. 40 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "paid_public_holidays_university",
-      "institute": "paid_public_holidays",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 95"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:paid_public_holidays",
-      "calculation": "paid_public_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_public_holidays_university established in the school-only bundle/engine. Implement Art. 95 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "paid_study_leave_school_150_hours",
       "institute": "paid_study_leave",
       "variant": "school_150_hours",
@@ -3592,21 +1762,6 @@
       "remediation": "No clause-specific value and executable path for paid_union_assembly_school established in the school-only bundle/engine. Implement Art. 31 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "paid_union_assembly_university_12_hours",
-      "institute": "paid_union_assembly",
-      "variant": "university_12_hours",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 82"
-      },
-      "discriminant": "university_12_hours",
-      "rule": "ccnl/istruzione-ricerca-aran:paid_union_assembly",
-      "calculation": "paid_union_assembly",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_union_assembly_university_12_hours established in the school-only bundle/engine. Implement Art. 82 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "paid_union_leave_safety_representative_40_hours",
       "institute": "paid_union_leave",
       "variant": "safety_representative_40_hours",
@@ -3620,21 +1775,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for paid_union_leave_safety_representative_40_hours established in the school-only bundle/engine. Implement Art. 73 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "parental_leave_afam_first_thirty",
-      "institute": "parental_leave",
-      "variant": "afam_first_thirty",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 150"
-      },
-      "discriminant": "afam_first_thirty",
-      "rule": "ccnl/istruzione-ricerca-aran:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, afam-aran, where the clause is paid; this file holds the school levels alone."
     },
     {
       "id": "parental_leave_first_thirty",
@@ -3655,66 +1795,6 @@
       "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
     },
     {
-      "id": "parental_leave_research_first_thirty",
-      "institute": "parental_leave",
-      "variant": "research_first_thirty",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 132"
-      },
-      "discriminant": "research_first_thirty",
-      "rule": "ccnl/istruzione-ricerca-aran:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, enti-ricerca-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
-      "id": "parental_leave_research_hourly",
-      "institute": "parental_leave",
-      "variant": "research_hourly",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 132"
-      },
-      "discriminant": "research_hourly",
-      "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.parental_hourly",
-      "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.parental_hourly encodes 6-hour day; part-time scaled; engine reads this field. Verify every applicable cell against Art. 132, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for parental_leave_research_hourly; none established."
-    },
-    {
-      "id": "parental_leave_university_first_thirty",
-      "institute": "parental_leave",
-      "variant": "university_first_thirty",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 102"
-      },
-      "discriminant": "university_first_thirty",
-      "rule": "ccnl/istruzione-ricerca-aran:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The staff of this section has its own file, universita-aran, where the clause is paid; this file holds the school levels alone."
-    },
-    {
-      "id": "parental_leave_university_hourly",
-      "institute": "parental_leave",
-      "variant": "university_hourly",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 102"
-      },
-      "discriminant": "university_hourly",
-      "rule": "ccnl/istruzione-ricerca-aran:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for parental_leave_university_hourly established in the school-only bundle/engine. Implement Art. 102 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "performance_bonus_top_rated",
       "institute": "performance_bonus",
       "variant": "top_rated",
@@ -3728,21 +1808,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for performance_bonus_top_rated established in the school-only bundle/engine. Implement Art. 19 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "personal_leave_afam_staff_18_hours",
-      "institute": "personal_leave",
-      "variant": "afam_staff_18_hours",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 168"
-      },
-      "discriminant": "afam_staff_18_hours",
-      "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
-      "calculation": "personal_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_afam_staff_18_hours established in the school-only bundle/engine. Implement Art. 168 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "personal_leave_ata_18_hours",
@@ -3790,36 +1855,6 @@
       "remediation": "No clause-specific value and executable path for personal_leave_fixed_term_long established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "personal_leave_research_18_hours",
-      "institute": "personal_leave",
-      "variant": "research_18_hours",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 128"
-      },
-      "discriminant": "research_18_hours",
-      "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
-      "calculation": "personal_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_research_18_hours established in the school-only bundle/engine. Implement Art. 128 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "personal_leave_research_fixed_term_long",
-      "institute": "personal_leave",
-      "variant": "research_fixed_term_long",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term_long",
-      "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
-      "calculation": "personal_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_research_fixed_term_long established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "personal_leave_school_three_days",
       "institute": "personal_leave",
       "variant": "school_three_days",
@@ -3833,51 +1868,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for personal_leave_school_three_days established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "personal_leave_university_18_hours",
-      "institute": "personal_leave",
-      "variant": "university_18_hours",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 98"
-      },
-      "discriminant": "university_18_hours",
-      "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
-      "calculation": "personal_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_university_18_hours established in the school-only bundle/engine. Implement Art. 98 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "personal_leave_university_fixed_term_long",
-      "institute": "personal_leave",
-      "variant": "university_fixed_term_long",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 105"
-      },
-      "discriminant": "university_fixed_term_long",
-      "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
-      "calculation": "personal_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_university_fixed_term_long established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "position_allowance_afam_eq",
-      "institute": "position_allowance",
-      "variant": "afam_eq",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 159"
-      },
-      "discriminant": "afam_eq",
-      "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
-      "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_afam_eq established in the school-only bundle/engine. Implement Art. 159 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "position_allowance_ata",
@@ -3955,66 +1945,6 @@
       "remediation": "No clause-specific value and executable path for position_allowance_legacy_incarichi established in the school-only bundle/engine. Implement Art. 92 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "position_allowance_university_ep",
-      "institute": "position_allowance",
-      "variant": "university_ep",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 88"
-      },
-      "discriminant": "university_ep",
-      "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
-      "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_university_ep established in the school-only bundle/engine. Implement Art. 88 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "position_allowance_university_ep_hospital_transfer",
-      "institute": "position_allowance",
-      "variant": "university_ep_hospital_transfer",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 122"
-      },
-      "discriminant": "university_ep_hospital_transfer",
-      "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
-      "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_university_ep_hospital_transfer established in the school-only bundle/engine. Implement Art. 122 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "position_allowance_university_functionaries",
-      "institute": "position_allowance",
-      "variant": "university_functionaries",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 87"
-      },
-      "discriminant": "university_functionaries",
-      "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
-      "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_university_functionaries established in the school-only bundle/engine. Implement Art. 87 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "professional_allowance_afam_technicians_accompanists",
-      "institute": "professional_allowance",
-      "variant": "afam_technicians_accompanists",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 177"
-      },
-      "discriminant": "afam_technicians_accompanists",
-      "rule": "ccnl/istruzione-ricerca-aran:professional_allowance",
-      "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for professional_allowance_afam_technicians_accompanists established in the school-only bundle/engine. Implement Art. 177 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "relocation_allowance_mobility",
       "institute": "relocation_allowance",
       "variant": "mobility",
@@ -4028,111 +1958,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for relocation_allowance_mobility established in the school-only bundle/engine. Implement Art. 10 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "research_allowance_afam",
-      "institute": "research_allowance",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 175"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:research_allowance",
-      "calculation": "research_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for research_allowance_afam established in the school-only bundle/engine. Implement Art. 175 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "research_entity_allowance_general",
-      "institute": "research_entity_allowance",
-      "variant": "general",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 147"
-      },
-      "discriminant": "general",
-      "rule": "ccnl/istruzione-ricerca-aran:research_entity_allowance",
-      "calculation": "research_entity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for research_entity_allowance_general established in the school-only bundle/engine. Implement Art. 147 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "research_leave_abroad_paid",
-      "institute": "research_leave",
-      "variant": "abroad_paid",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 139"
-      },
-      "discriminant": "abroad_paid",
-      "rule": "ccnl/istruzione-ricerca-aran:research_leave",
-      "calculation": "research_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for research_leave_abroad_paid established in the school-only bundle/engine. Implement Art. 139 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "research_professional_allowance_general",
-      "institute": "research_professional_allowance",
-      "variant": "general",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 147"
-      },
-      "discriminant": "general",
-      "rule": "ccnl/istruzione-ricerca-aran:research_professional_allowance",
-      "calculation": "research_professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for research_professional_allowance_general established in the school-only bundle/engine. Implement Art. 147 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "responsibility_allowance_afam",
-      "institute": "responsibility_allowance",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 149"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:responsibility_allowance",
-      "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for responsibility_allowance_afam established in the school-only bundle/engine. Implement Art. 149 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "responsibility_allowance_university_workers",
-      "institute": "responsibility_allowance",
-      "variant": "university_workers",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 117"
-      },
-      "discriminant": "university_workers",
-      "rule": "ccnl/istruzione-ricerca-aran:responsibility_allowance",
-      "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for responsibility_allowance_university_workers established in the school-only bundle/engine. Implement Art. 117 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "role_allowance_afam_admin",
-      "institute": "role_allowance",
-      "variant": "afam_admin",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
-      },
-      "discriminant": "afam_admin",
-      "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
-      "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_afam_admin established in the school-only bundle/engine. Implement Art. 173 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "role_allowance_ata_specific",
@@ -4300,36 +2125,6 @@
       "remediation": "No clause-specific value and executable path for salary_reinstatement_school_precautionary_adjustment established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "seniority_afam_ep2_protection",
-      "institute": "seniority",
-      "variant": "afam_ep2_protection",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 176"
-      },
-      "discriminant": "afam_ep2_protection",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_afam_ep2_protection established in the school-only bundle/engine. Implement Art. 176 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_afam_staff_steps",
-      "institute": "seniority",
-      "variant": "afam_staff_steps",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 157"
-      },
-      "discriminant": "afam_staff_steps",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_afam_staff_steps established in the school-only bundle/engine. Implement Art. 157 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "seniority_ata_steps",
       "institute": "seniority",
       "variant": "ata_steps",
@@ -4373,141 +2168,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for seniority_progression_school_union_secondment established in the school-only bundle/engine. Implement Art. 145 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_research_fixed_term_service",
-      "institute": "seniority",
-      "variant": "research_fixed_term_service",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term_service",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_research_fixed_term_service established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_differentials",
-      "institute": "seniority",
-      "variant": "university_differentials",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 86"
-      },
-      "discriminant": "university_differentials",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_differentials established in the school-only bundle/engine. Implement Art. 86 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_differentials_table",
-      "institute": "seniority",
-      "variant": "university_differentials_table",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Allegato G"
-      },
-      "discriminant": "university_differentials_table",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_differentials_table established in the school-only bundle/engine. Implement Allegato G for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_fixed_term_service",
-      "institute": "seniority",
-      "variant": "university_fixed_term_service",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 105"
-      },
-      "discriminant": "university_fixed_term_service",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_fixed_term_service established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_hospital_transfer",
-      "institute": "seniority",
-      "variant": "university_hospital_transfer",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 120"
-      },
-      "discriminant": "university_hospital_transfer",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_hospital_transfer established in the school-only bundle/engine. Implement Art. 120 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_preserved_differential",
-      "institute": "seniority",
-      "variant": "university_preserved_differential",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 118"
-      },
-      "discriminant": "university_preserved_differential",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_preserved_differential established in the school-only bundle/engine. Implement Art. 118 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "seniority_university_ria",
-      "institute": "seniority",
-      "variant": "university_ria",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 111"
-      },
-      "discriminant": "university_ria",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for seniority/university_ria. Encode Art. 111 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "seniority_university_ria_transfer",
-      "institute": "seniority",
-      "variant": "university_ria_transfer",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 89"
-      },
-      "discriminant": "university_ria_transfer",
-      "rule": "ccnl/istruzione-ricerca-aran:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for seniority_university_ria_transfer established in the school-only bundle/engine. Implement Art. 89 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "sickness_afam_probation",
-      "institute": "sickness",
-      "variant": "afam_probation",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 167"
-      },
-      "discriminant": "afam_probation",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_afam_probation established in the school-only bundle/engine. Implement Art. 167 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "sickness_fixed_term_long",
@@ -4570,51 +2230,6 @@
       "remediation": "No clause-specific value and executable path for sickness_probation established in the school-only bundle/engine. Implement Art. 62 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "sickness_research_day_hospital",
-      "institute": "sickness",
-      "variant": "research_day_hospital",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 131"
-      },
-      "discriminant": "research_day_hospital",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_research_day_hospital established in the school-only bundle/engine. Implement Art. 131 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "sickness_research_fixed_term",
-      "institute": "sickness",
-      "variant": "research_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_research_fixed_term established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "sickness_research_probation",
-      "institute": "sickness",
-      "variant": "research_probation",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 124"
-      },
-      "discriminant": "research_probation",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_research_probation established in the school-only bundle/engine. Implement Art. 124 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "sickness_school_ata_probation",
       "institute": "sickness",
       "variant": "school_ata_probation",
@@ -4673,36 +2288,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for sickness_service_cause established in the school-only bundle/engine. Implement Art. 20 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "sickness_university_fixed_term",
-      "institute": "sickness",
-      "variant": "university_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 105"
-      },
-      "discriminant": "university_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_university_fixed_term established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "sickness_university_probation",
-      "institute": "sickness",
-      "variant": "university_probation",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 94"
-      },
-      "discriminant": "university_probation",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for sickness_university_probation established in the school-only bundle/engine. Implement Art. 94 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "sunday_holiday_educational_shift",
@@ -4765,21 +2350,6 @@
       "remediation": "No clause-specific value and executable path for suspension_allowance_school_precautionary_50_percent established in the school-only bundle/engine. Implement Art. 97 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "teacher_allowance_afam",
-      "institute": "teacher_allowance",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:teacher_allowance",
-      "calculation": "teacher_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for teacher_allowance_afam established in the school-only bundle/engine. Implement Art. 173 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "teacher_allowance_school",
       "institute": "teacher_allowance",
       "variant": "school",
@@ -4793,21 +2363,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly encodes 194.80–328.60 EUR/month, 2022–2027 RPD tiers; engine reads this field. Verify every applicable cell against Art. 73, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for teacher_allowance_school; none established."
-    },
-    {
-      "id": "termination_notice_research_fixed_term",
-      "institute": "termination_notice",
-      "variant": "research_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_notice_research_fixed_term established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "termination_notice_school",
@@ -4840,66 +2395,6 @@
       "remediation": "No clause-specific value and executable path for termination_notice_school_indefinite established in the school-only bundle/engine. Implement Art. 23 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "termination_notice_university",
-      "institute": "termination_notice",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 8"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_notice/university. Encode Art. 8 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "termination_notice_university_fixed_term",
-      "institute": "termination_notice",
-      "variant": "university_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 105"
-      },
-      "discriminant": "university_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_notice_university_fixed_term established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "termination_tfr_afam",
-      "institute": "termination_tfr",
-      "variant": "afam",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 16"
-      },
-      "discriminant": "afam",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_tfr/afam. Encode Art. 16 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "termination_tfr_afam_2024",
-      "institute": "termination_tfr",
-      "variant": "afam_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 31"
-      },
-      "discriminant": "afam_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_tfr/afam_2024. Encode Art. 31 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
       "id": "termination_tfr_ata_cia",
       "institute": "termination_tfr",
       "variant": "ata_cia",
@@ -4928,51 +2423,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for termination_tfr_dsga_fixed established in the school-only bundle/engine. Implement Art. 56 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "termination_tfr_research",
-      "institute": "termination_tfr",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 12"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_tfr/research. Encode Art. 12 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "termination_tfr_research_2024",
-      "institute": "termination_tfr",
-      "variant": "research_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 25"
-      },
-      "discriminant": "research_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 25) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "termination_tfr_research_exit_salary",
-      "institute": "termination_tfr",
-      "variant": "research_exit_salary",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 146"
-      },
-      "discriminant": "research_exit_salary",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_research_exit_salary established in the school-only bundle/engine. Implement Art. 146 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "termination_tfr_school_2024",
@@ -5020,66 +2470,6 @@
       "remediation": "No clause-specific value and executable path for termination_tfr_teacher_rpd established in the school-only bundle/engine. Implement Art. 83 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
-      "id": "termination_tfr_university",
-      "institute": "termination_tfr",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-07-2026_07_01_ccnl_c_ir_2025-2027-pdf",
-        "section": "Art. 8"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for termination_tfr/university. Encode Art. 8 with effective dates and eligibility; add an exact CCNL-specific value test."
-    },
-    {
-      "id": "termination_tfr_university_2024",
-      "institute": "termination_tfr",
-      "variant": "university_2024",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 18"
-      },
-      "discriminant": "university_2024",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Art. 18) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
-    },
-    {
-      "id": "termination_tfr_university_exit_salary",
-      "institute": "termination_tfr",
-      "variant": "university_exit_salary",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 114"
-      },
-      "discriminant": "university_exit_salary",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for termination_tfr_university_exit_salary established in the school-only bundle/engine. Implement Art. 114 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "thirteenth_month_afam_probation_exit",
-      "institute": "thirteenth_month",
-      "variant": "afam_probation_exit",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 167"
-      },
-      "discriminant": "afam_probation_exit",
-      "rule": "ccnl/istruzione-ricerca-aran:thirteenth_month",
-      "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for thirteenth_month_afam_probation_exit established in the school-only bundle/engine. Implement Art. 167 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "thirteenth_month_probation_exit",
       "institute": "thirteenth_month",
       "variant": "probation_exit",
@@ -5108,21 +2498,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for thirteenth_month_reduced_pay established in the school-only bundle/engine. Implement Art. 80 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "thirteenth_month_research_probation_exit",
-      "institute": "thirteenth_month",
-      "variant": "research_probation_exit",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 124"
-      },
-      "discriminant": "research_probation_exit",
-      "rule": "ccnl/istruzione-ricerca-aran:thirteenth_month",
-      "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for thirteenth_month_research_probation_exit established in the school-only bundle/engine. Implement Art. 124 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "thirteenth_month_school_accrual",
@@ -5155,21 +2530,6 @@
       "remediation": "The bundle provides repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.additional_months; parameters.accrual_rule and the engine reads salary/accrual fields. Collect an exact CCNL-specific payroll test for thirteenth_month_school_ata_probation_exit asserting the proportional salary or accrued termination payment; check scope and monetary equality against Art. 45."
     },
     {
-      "id": "thirteenth_month_university_probation_exit",
-      "institute": "thirteenth_month",
-      "variant": "university_probation_exit",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 94"
-      },
-      "discriminant": "university_probation_exit",
-      "rule": "ccnl/istruzione-ricerca-aran:thirteenth_month",
-      "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for thirteenth_month_university_probation_exit established in the school-only bundle/engine. Implement Art. 94 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "training_pay_extra_teacher",
       "institute": "training_pay",
       "variant": "extra_teacher",
@@ -5183,66 +2543,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for training_pay_extra_teacher established in the school-only bundle/engine. Implement Art. 36 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "university_ateneo_allowance_annual_by_area",
-      "institute": "university_ateneo_allowance",
-      "variant": "annual_by_area",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Tabella E2.3"
-      },
-      "discriminant": "annual_by_area",
-      "rule": "ccnl/istruzione-ricerca-aran:university_ateneo_allowance",
-      "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for university_ateneo_allowance_annual_by_area established in the school-only bundle/engine. Implement Tabella E2.3 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "university_ateneo_allowance_ep_personal",
-      "institute": "university_ateneo_allowance",
-      "variant": "ep_personal",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 118"
-      },
-      "discriminant": "ep_personal",
-      "rule": "ccnl/istruzione-ricerca-aran:university_ateneo_allowance",
-      "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for university_ateneo_allowance_ep_personal established in the school-only bundle/engine. Implement Art. 118 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "university_ateneo_allowance_general",
-      "institute": "university_ateneo_allowance",
-      "variant": "general",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 110"
-      },
-      "discriminant": "general",
-      "rule": "ccnl/istruzione-ricerca-aran:university_ateneo_allowance",
-      "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for university_ateneo_allowance_general established in the school-only bundle/engine. Implement Art. 110 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "university_ateneo_allowance_increments",
-      "institute": "university_ateneo_allowance",
-      "variant": "increments",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 116"
-      },
-      "discriminant": "increments",
-      "rule": "ccnl/istruzione-ricerca-aran:university_ateneo_allowance",
-      "calculation": "university_ateneo_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for university_ateneo_allowance_increments established in the school-only bundle/engine. Implement Art. 116 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "violence_leave_paid_maternity",
@@ -5263,36 +2563,6 @@
       "remediation": "Recheck Art. 17 c. 3 (congedi per le donne vittime di violenza), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 28)."
     },
     {
-      "id": "welfare_research",
-      "institute": "welfare",
-      "variant": "research",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 144"
-      },
-      "discriminant": "research",
-      "rule": "ccnl/istruzione-ricerca-aran:welfare",
-      "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for welfare_research established in the school-only bundle/engine. Implement Art. 144 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "welfare_university",
-      "institute": "welfare",
-      "variant": "university",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 110"
-      },
-      "discriminant": "university",
-      "rule": "ccnl/istruzione-ricerca-aran:welfare",
-      "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for welfare_university established in the school-only bundle/engine. Implement Art. 110 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
       "id": "working_time_school_ata_35_hours",
       "institute": "working_time",
       "variant": "school_ata_35_hours",
@@ -5306,21 +2576,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "No clause-specific value and executable path for working_time_school_ata_35_hours established in the school-only bundle/engine. Implement Art. 55 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
-    },
-    {
-      "id": "workplace_injury_research_fixed_term",
-      "institute": "workplace_injury",
-      "variant": "research_fixed_term",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 142"
-      },
-      "discriminant": "research_fixed_term",
-      "rule": "ccnl/istruzione-ricerca-aran:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for workplace_injury_research_fixed_term established in the school-only bundle/engine. Implement Art. 142 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
     },
     {
       "id": "workplace_injury_school",

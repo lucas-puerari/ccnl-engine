@@ -106,61 +106,6 @@
     },
     {
       "id": "annual_leave",
-      "variant": "afam_accompanists",
-      "clause": "Art. 164",
-      "text": 2,
-      "page": 196,
-      "quote": "Le ferie, proporzionali all’orario di lavoro",
-      "requirement_ids": [
-        "annual_leave_afam_accompanists"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "afam_lab_technicians",
-      "clause": "Art. 163",
-      "text": 2,
-      "page": 195,
-      "quote": "Le ferie, proporzionali all’orario di lavoro",
-      "requirement_ids": [
-        "annual_leave_afam_lab_technicians"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "afam_life_models",
-      "clause": "Art. 162",
-      "text": 2,
-      "page": 194,
-      "quote": "I giorni di ferie, proporzionali all’orario di lavoro",
-      "requirement_ids": [
-        "annual_leave_afam_life_models"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "donated_research",
-      "clause": "Art. 126",
-      "text": 2,
-      "page": 152,
-      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
-      "requirement_ids": [
-        "annual_leave_donated_research"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "donated_university",
-      "clause": "Art. 96",
-      "text": 2,
-      "page": 115,
-      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
-      "requirement_ids": [
-        "annual_leave_donated_university"
-      ]
-    },
-    {
-      "id": "annual_leave",
       "variant": "fixed_term",
       "clause": "Art. 35",
       "text": 2,
@@ -179,28 +124,6 @@
       "quote": "la durata delle ferie è determinata in 48 giorni",
       "requirement_ids": [
         "annual_leave_overseas_48_days"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "research_fixed_term",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 169,
-      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
-      "requirement_ids": [
-        "annual_leave_research_fixed_term"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "research_termination_cashout",
-      "clause": "Art. 125",
-      "text": 2,
-      "page": 151,
-      "quote": "monetizzabili\n      solo all’atto della cessazione del rapporto di lavoro",
-      "requirement_ids": [
-        "annual_leave_research_termination_cashout"
       ]
     },
     {
@@ -270,83 +193,6 @@
       ]
     },
     {
-      "id": "annual_leave",
-      "variant": "university_five_day",
-      "clause": "Art. 95",
-      "text": 2,
-      "page": 113,
-      "quote": "ridotti, rispettivamente, a 28 e 26",
-      "requirement_ids": [
-        "annual_leave_university_five_day"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "university_fixed_term",
-      "clause": "Art. 105",
-      "text": 2,
-      "page": 126,
-      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
-      "requirement_ids": [
-        "annual_leave_university_fixed_term"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "university_part_time",
-      "clause": "Art. 109",
-      "text": 2,
-      "page": 133,
-      "quote": "un numero di giorni di ferie proporzionato alle giornate di\n   lavoro",
-      "requirement_ids": [
-        "annual_leave_university_part_time"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "university_prorated",
-      "clause": "Art. 95",
-      "text": 2,
-      "page": 113,
-      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
-      "requirement_ids": [
-        "annual_leave_university_prorated"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "university_six_day",
-      "clause": "Art. 95",
-      "text": 2,
-      "page": 113,
-      "quote": "La durata delle ferie è di 32 giorni lavorativi",
-      "requirement_ids": [
-        "annual_leave_university_six_day"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "university_termination_cashout",
-      "clause": "Art. 95",
-      "text": 2,
-      "page": 114,
-      "quote": "monetizzabili solo\n   all’atto della cessazione del rapporto di lavoro",
-      "requirement_ids": [
-        "annual_leave_university_termination_cashout"
-      ]
-    },
-    {
-      "id": "ata_allowance",
-      "variant": "afam",
-      "clause": "Art. 173",
-      "text": 2,
-      "page": 204,
-      "quote": "il compenso individuale accessorio per il personale amministrativo",
-      "requirement_ids": [
-        "ata_allowance_afam"
-      ]
-    },
-    {
       "id": "ata_allowance",
       "variant": "functionaries_98",
       "clause": "Art. 74",
@@ -388,248 +234,6 @@
       "quote": "dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti",
       "requirement_ids": [
         "back_pay_reinstated_acquittal"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam",
-      "clause": "Art. 16",
-      "text": 0,
-      "page": 14,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_afam"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_2024",
-      "clause": "Art. 31",
-      "text": 1,
-      "page": 45,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_afam_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_accompanists",
-      "clause": "Art. 164",
-      "text": 2,
-      "page": 195,
-      "quote": "lo stesso trattamento giuridico ed\n   economico del",
-      "requirement_ids": [
-        "base_salary_afam_accompanists"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_lab_technicians",
-      "clause": "Art. 163",
-      "text": 2,
-      "page": 195,
-      "quote": "lo stesso trattamento giuridico ed\n   economico del",
-      "requirement_ids": [
-        "base_salary_afam_lab_technicians"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_life_models",
-      "clause": "Art. 162",
-      "text": 2,
-      "page": 194,
-      "quote": "lo stesso trattamento giuridico ed economico del",
-      "requirement_ids": [
-        "base_salary_afam_life_models"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_researchers",
-      "clause": "Art. 175",
-      "text": 2,
-      "page": 205,
-      "quote": "stipendi tabellari dei ricercatori",
-      "requirement_ids": [
-        "base_salary_afam_researchers"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff",
-      "clause": "Tabella D2",
-      "text": 0,
-      "page": 32,
-      "quote": "                            0-2                                    17.908,35      18.285,99      18.620,19",
-      "requirement_ids": [
-        "base_salary_afam_staff"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_2021",
-      "clause": "Tabella B4",
-      "text": 2,
-      "page": 243,
-      "quote": "16.209,75",
-      "requirement_ids": [
-        "base_salary_afam_staff_2021"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_2024",
-      "clause": "Tabella D2",
-      "text": 1,
-      "page": 63,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_afam_staff_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_2024_increment",
-      "clause": "Tabella D1",
-      "text": 1,
-      "page": 61,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_afam_staff_2024_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_equalisation_embedded",
-      "clause": "Tabella C4",
-      "text": 2,
-      "page": 249,
-      "quote": "16.507,23",
-      "requirement_ids": [
-        "base_salary_afam_staff_equalisation_embedded"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_historical",
-      "clause": "Tabella A4",
-      "text": 2,
-      "page": 236,
-      "quote": "15.609,75                  17,10",
-      "requirement_ids": [
-        "base_salary_afam_staff_historical"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_increment",
-      "clause": "Tabella D1",
-      "text": 0,
-      "page": 30,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_afam_staff_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_staff_new_areas",
-      "clause": "Tabella E3.1",
-      "text": 2,
-      "page": 261,
-      "quote": "16.507,23",
-      "requirement_ids": [
-        "base_salary_afam_staff_new_areas"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teacher_2024",
-      "clause": "Tabella D2",
-      "text": 1,
-      "page": 64,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_afam_teacher_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers",
-      "clause": "Tabella D2",
-      "text": 0,
-      "page": 33,
-      "quote": "                  0-2                                                    29.655,48       30.280,92      30.834,36",
-      "requirement_ids": [
-        "base_salary_afam_teachers"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_2021",
-      "clause": "Tabella B4",
-      "text": 2,
-      "page": 244,
-      "quote": "27.335,40",
-      "requirement_ids": [
-        "base_salary_afam_teachers_2021"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_2024_increment",
-      "clause": "Tabella D1",
-      "text": 1,
-      "page": 62,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_afam_teachers_2024_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_equalisation_embedded",
-      "clause": "Tabella C4",
-      "text": 2,
-      "page": 250,
-      "quote": "24.062,32",
-      "requirement_ids": [
-        "base_salary_afam_teachers_equalisation_embedded"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_historical",
-      "clause": "Tabella A4",
-      "text": 2,
-      "page": 237,
-      "quote": "26.327,40           28,80",
-      "requirement_ids": [
-        "base_salary_afam_teachers_historical"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_researchers",
-      "clause": "Tabella D2",
-      "text": 0,
-      "page": 33,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_afam_teachers_researchers"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "afam_teachers_researchers_increment",
-      "clause": "Tabella D1",
-      "text": 0,
-      "page": 31,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_afam_teachers_researchers_increment"
       ]
     },
     {
@@ -685,182 +289,6 @@
       "quote": "il dipendente conserva i medesimi diritti e gli obblighi\n   nascenti dal rapporto di lavoro in presenza, ivi incluso il diritto ad un trattamento\n   economico non inferiore a quello complessivamente applicato nei confronti dei\n   lavoratori che svolgono le medesime mansioni esclusivamente",
       "requirement_ids": [
         "base_salary_remote_equal_pay"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research",
-      "clause": "Art. 12",
-      "text": 0,
-      "page": 12,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_research"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_2024",
-      "clause": "Art. 25",
-      "text": 1,
-      "page": 38,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_research_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_equalisation_embedded",
-      "clause": "Tabella C3",
-      "text": 2,
-      "page": 248,
-      "quote": "21.322,74",
-      "requirement_ids": [
-        "base_salary_research_equalisation_embedded"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_history",
-      "clause": "Art. 145",
-      "text": 2,
-      "page": 175,
-      "quote": "Titolo V",
-      "requirement_ids": [
-        "base_salary_research_history"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_i_iii",
-      "clause": "Tabella C4",
-      "text": 0,
-      "page": 28,
-      "quote": "                        da 0 a 2                                   55.651,85      56.695,61      57.647,93",
-      "requirement_ids": [
-        "base_salary_research_i_iii"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_i_iii_2021",
-      "clause": "Tabella B3.2",
-      "text": 2,
-      "page": 242,
-      "quote": "51.523,85",
-      "requirement_ids": [
-        "base_salary_research_i_iii_2021"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_i_iii_2024",
-      "clause": "Tabella C4",
-      "text": 1,
-      "page": 59,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_research_i_iii_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_i_iii_2024_increment",
-      "clause": "Tabella C2",
-      "text": 1,
-      "page": 57,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_research_i_iii_2024_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_i_iii_historical",
-      "clause": "Tabella A3.2",
-      "text": 2,
-      "page": 235,
-      "quote": "49.639,85                  58,20",
-      "requirement_ids": [
-        "base_salary_research_i_iii_historical"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_iv_viii",
-      "clause": "Tabella C3",
-      "text": 0,
-      "page": 27,
-      "quote": "               IV                            30.370,65             31.148,85      31.646,97",
-      "requirement_ids": [
-        "base_salary_research_iv_viii"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_iv_viii_2021",
-      "clause": "Tabella B3.1",
-      "text": 2,
-      "page": 241,
-      "quote": "27.844,05",
-      "requirement_ids": [
-        "base_salary_research_iv_viii_2021"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_iv_viii_2024",
-      "clause": "Tabella C3",
-      "text": 1,
-      "page": 58,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_research_iv_viii_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_iv_viii_2024_increment",
-      "clause": "Tabella C1",
-      "text": 1,
-      "page": 56,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_research_iv_viii_2024_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_iv_viii_historical",
-      "clause": "Tabella A3.1",
-      "text": 2,
-      "page": 234,
-      "quote": "IV                           37,60",
-      "requirement_ids": [
-        "base_salary_research_iv_viii_historical"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_levels_i_iii_increment",
-      "clause": "Tabella C2",
-      "text": 0,
-      "page": 26,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_research_levels_i_iii_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "research_levels_iv_viii_increment",
-      "clause": "Tabella C1",
-      "text": 0,
-      "page": 25,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_research_levels_iv_viii_increment"
       ]
     },
     {
@@ -1150,160 +578,6 @@
       ]
     },
     {
-      "id": "base_salary",
-      "variant": "university",
-      "clause": "Art. 8",
-      "text": 0,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_university"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_2021",
-      "clause": "Tabella B2",
-      "text": 2,
-      "page": 240,
-      "quote": "37.908,32",
-      "requirement_ids": [
-        "base_salary_university_2021"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_2024",
-      "clause": "Art. 18",
-      "text": 1,
-      "page": 31,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_university_2024"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_2024_increment",
-      "clause": "Tabella B1",
-      "text": 1,
-      "page": 53,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_university_2024_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_2024_levels",
-      "clause": "Tabella B2",
-      "text": 1,
-      "page": 54,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "base_salary_university_2024_levels"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_areas",
-      "clause": "Tabella B2",
-      "text": 0,
-      "page": 22,
-      "quote": "ELEVATE PROFESSIONALITA'                                           29.362,17       30.030,69      30.589,89",
-      "requirement_ids": [
-        "base_salary_university_areas"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_areas_cel_technologists",
-      "clause": "Tabella B2",
-      "text": 0,
-      "page": 22,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_university_areas_cel_technologists"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_cel",
-      "clause": "Tabella B2",
-      "text": 0,
-      "page": 22,
-      "quote": "Collaboratori ed esperti linguistici                               18.562,88       18.985,52      19.423,04",
-      "requirement_ids": [
-        "base_salary_university_cel"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_equalisation_embedded",
-      "clause": "Tabella C2",
-      "text": 2,
-      "page": 247,
-      "quote": "20.566,60",
-      "requirement_ids": [
-        "base_salary_university_equalisation_embedded"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_historical",
-      "clause": "Tabella A2",
-      "text": 2,
-      "page": 233,
-      "quote": "EP8                            23,10",
-      "requirement_ids": [
-        "base_salary_university_historical"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_increment",
-      "clause": "Tabella B1",
-      "text": 0,
-      "page": 21,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "base_salary_university_increment"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_levels",
-      "clause": "Art. 113",
-      "text": 2,
-      "page": 137,
-      "quote": "Gli importi annui lordi degli stipendi tabellari",
-      "requirement_ids": [
-        "base_salary_university_levels"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_new_areas",
-      "clause": "Art. 118",
-      "text": 2,
-      "page": 139,
-      "quote": "lo stipendio\n   tabellare e l’indennità di Ateneo delle nuove Aree",
-      "requirement_ids": [
-        "base_salary_university_new_areas"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "university_part_time",
-      "clause": "Art. 109",
-      "text": 2,
-      "page": 134,
-      "quote": "proporzionale alla prestazione lavorativa, con riferimento a tutte le competenze",
-      "requirement_ids": [
-        "base_salary_university_part_time"
-      ]
-    },
-    {
       "id": "bereavement_leave",
       "variant": "fixed_term",
       "clause": "Art. 35",
@@ -1316,17 +590,6 @@
     },
     {
       "id": "bereavement_leave",
-      "variant": "research",
-      "clause": "Art. 127",
-      "text": 2,
-      "page": 153,
-      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
-      "requirement_ids": [
-        "bereavement_leave_research"
-      ]
-    },
-    {
-      "id": "bereavement_leave",
       "variant": "school",
       "clause": "Art. 15",
       "text": 3,
@@ -1334,17 +597,6 @@
       "quote": "gg.\n3 per evento",
       "requirement_ids": [
         "bereavement_leave_school"
-      ]
-    },
-    {
-      "id": "bereavement_leave",
-      "variant": "university",
-      "clause": "Art. 97",
-      "text": 2,
-      "page": 116,
-      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
-      "requirement_ids": [
-        "bereavement_leave_university"
       ]
     },
     {
@@ -1367,39 +619,6 @@
       "quote": "Il diritto alla fruizione del servizio di mensa gratuita",
       "requirement_ids": [
         "board_lodging_school_teacher_meals"
-      ]
-    },
-    {
-      "id": "board_lodging",
-      "variant": "university_remote_meal",
-      "clause": "Art. 3",
-      "text": 0,
-      "page": 6,
-      "quote": "le ore di lavoro convenzionali della giornata di lavoro\n  resa in modalità agile sono pari alle ore di lavoro ordinarie che il dipendente avrebbe\n  svolto per la medesima giornata se avesse reso la prestazione in presenza.",
-      "requirement_ids": [
-        "board_lodging_university_remote_meal"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "afam_local",
-      "clause": "Art. 149",
-      "text": 2,
-      "page": 178,
-      "quote": "compensi accessori finanziati",
-      "requirement_ids": [
-        "bonus_afam_local"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "research_agency_workers",
-      "clause": "Art. 143",
-      "text": 2,
-      "page": 172,
-      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
-      "requirement_ids": [
-        "bonus_research_agency_workers"
       ]
     },
     {
@@ -1447,72 +666,6 @@
       ]
     },
     {
-      "id": "bonus",
-      "variant": "university_agency_workers",
-      "clause": "Art. 106",
-      "text": 2,
-      "page": 129,
-      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
-      "requirement_ids": [
-        "bonus_university_agency_workers"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "university_areas",
-      "clause": "Art. 120",
-      "text": 2,
-      "page": 142,
-      "quote": "trattamenti economici correlati alla performance organizzativa",
-      "requirement_ids": [
-        "bonus_university_areas"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "university_ep_interim",
-      "clause": "Art. 88",
-      "text": 2,
-      "page": 107,
-      "quote": "non superiore al 20% del\n   valore economico di posizione",
-      "requirement_ids": [
-        "bonus_university_ep_interim"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "university_ep_results",
-      "clause": "Art. 88",
-      "text": 2,
-      "page": 107,
-      "quote": "è inoltre attribuita la retribuzione di risultato",
-      "requirement_ids": [
-        "bonus_university_ep_results"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "university_performance",
-      "clause": "Art. 81",
-      "text": 2,
-      "page": 98,
-      "quote": "i criteri per l'attribuzione dei trattamenti economici correlati alla valutazione",
-      "requirement_ids": [
-        "bonus_university_performance"
-      ]
-    },
-    {
-      "id": "bonus",
-      "variant": "university_project_cap",
-      "clause": "Art. 81",
-      "text": 2,
-      "page": 99,
-      "quote": "nel limite\n        massimo pro capite del 15% del trattamento tabellare annuo lordo.",
-      "requirement_ids": [
-        "bonus_university_project_cap"
-      ]
-    },
-    {
       "id": "bonus_lump_sum",
       "variant": "school_2024_cohort",
       "clause": "art.14",
@@ -1532,28 +685,6 @@
       "quote": "mese di gennaio del 2027, un emolumento una tantum – non computato agli effetti di\ncui all’art. 5 (Effetti dei nuovi stipendi) - di Euro 110,00.",
       "requirement_ids": [
         "bonus_lump_sum_school_ata_2027"
-      ]
-    },
-    {
-      "id": "child_sickness",
-      "variant": "afam_under_three",
-      "clause": "Art. 150",
-      "text": 2,
-      "page": 181,
-      "quote": "trenta giorni per ciascun anno di età del bambino",
-      "requirement_ids": [
-        "child_sickness_afam_under_three"
-      ]
-    },
-    {
-      "id": "child_sickness",
-      "variant": "research_under_three",
-      "clause": "Art. 132",
-      "text": 2,
-      "page": 158,
-      "quote": "trenta\n   giorni per ciascun anno computati complessivamente",
-      "requirement_ids": [
-        "child_sickness_research_under_three"
       ]
     },
     {
@@ -1580,17 +711,6 @@
     },
     {
       "id": "disability_leave",
-      "variant": "afam_staff",
-      "clause": "Art. 169",
-      "text": 2,
-      "page": 200,
-      "quote": "Tali permessi sono utili ai fini delle ferie e della tredicesima",
-      "requirement_ids": [
-        "disability_leave_afam_staff"
-      ]
-    },
-    {
-      "id": "disability_leave",
       "variant": "ata",
       "clause": "Art. 68",
       "text": 2,
@@ -1602,17 +722,6 @@
     },
     {
       "id": "disability_leave",
-      "variant": "research",
-      "clause": "Art. 129",
-      "text": 2,
-      "page": 155,
-      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
-      "requirement_ids": [
-        "disability_leave_research"
-      ]
-    },
-    {
-      "id": "disability_leave",
       "variant": "school",
       "clause": "Art. 15",
       "text": 3,
@@ -1620,17 +729,6 @@
       "quote": "I permessi di cui all'art. 33",
       "requirement_ids": [
         "disability_leave_school"
-      ]
-    },
-    {
-      "id": "disability_leave",
-      "variant": "university",
-      "clause": "Art. 99",
-      "text": 2,
-      "page": 118,
-      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
-      "requirement_ids": [
-        "disability_leave_university"
       ]
     },
     {
@@ -1646,17 +744,6 @@
     },
     {
       "id": "exam_leave",
-      "variant": "research",
-      "clause": "Art. 127",
-      "text": 2,
-      "page": 153,
-      "quote": "giorni otto all'anno",
-      "requirement_ids": [
-        "exam_leave_research"
-      ]
-    },
-    {
-      "id": "exam_leave",
       "variant": "school",
       "clause": "Art. 15",
       "text": 3,
@@ -1664,17 +751,6 @@
       "quote": "gg. 8 complessivi per anno scolastico",
       "requirement_ids": [
         "exam_leave_school"
-      ]
-    },
-    {
-      "id": "exam_leave",
-      "variant": "university",
-      "clause": "Art. 97",
-      "text": 2,
-      "page": 116,
-      "quote": "giorni otto all'anno",
-      "requirement_ids": [
-        "exam_leave_university"
       ]
     },
     {
@@ -1741,160 +817,6 @@
       "quote": "rimborso delle spese di viaggio.",
       "requirement_ids": [
         "expense_reimbursement_school_training"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_2025",
-      "clause": "art. 2122",
-      "text": 1,
-      "page": 46,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_afam_2025"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_cia",
-      "clause": "Tabella D6",
-      "text": 0,
-      "page": 34,
-      "quote": "     Assistenti / Funzionari                                 8,30            135,28",
-      "requirement_ids": [
-        "fixed_allowance_afam_cia"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_cia_2025",
-      "clause": "Tabella D6",
-      "text": 1,
-      "page": 66,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_afam_cia_2025"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_eq_position",
-      "clause": "Tabella D5",
-      "text": 0,
-      "page": 34,
-      "quote": "      Elevate Qualificazioni                                 206,50          5.368,53",
-      "requirement_ids": [
-        "fixed_allowance_afam_eq_position"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_rpd",
-      "clause": "Tabella D3",
-      "text": 0,
-      "page": 33,
-      "quote": "           Da 0 a 14 anni                                        8,60                  239,88",
-      "requirement_ids": [
-        "fixed_allowance_afam_rpd"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_rpd_2025",
-      "clause": "Tabella D2",
-      "text": 1,
-      "page": 64,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_afam_rpd_2025"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_rpr",
-      "clause": "Tabella D4",
-      "text": 0,
-      "page": 34,
-      "quote": "            Da 0 a 14 anni                                     8,60            156,32",
-      "requirement_ids": [
-        "fixed_allowance_afam_rpr"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_rpr_position_2025",
-      "clause": "Tabella D4",
-      "text": 1,
-      "page": 65,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_afam_rpr_position_2025"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "afam_rpr_position_cia",
-      "clause": "Tabella D4",
-      "text": 0,
-      "page": 34,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "fixed_allowance_afam_rpr_position_cia"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "research_2024",
-      "clause": "art. 2122",
-      "text": 1,
-      "page": 39,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_research_2024"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "research_ente",
-      "clause": "Tabella C5",
-      "text": 0,
-      "page": 29,
-      "quote": "                                      IV                                 313,80",
-      "requirement_ids": [
-        "fixed_allowance_research_ente"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "research_ente_valorizzazione",
-      "clause": "Tabella C5",
-      "text": 0,
-      "page": 29,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "fixed_allowance_research_ente_valorizzazione"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "research_ente_valorizzazione_2024",
-      "clause": "Tabella C5",
-      "text": 1,
-      "page": 60,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_research_ente_valorizzazione_2024"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "research_valorizzazione",
-      "clause": "Tabella C6",
-      "text": 0,
-      "page": 29,
-      "quote": "                                      I                                       8,20",
-      "requirement_ids": [
-        "fixed_allowance_research_valorizzazione"
       ]
     },
     {
@@ -1975,28 +897,6 @@
       ]
     },
     {
-      "id": "fixed_allowance",
-      "variant": "university_ateneo",
-      "clause": "Tabella B3",
-      "text": 0,
-      "page": 23,
-      "quote": "ELEVATE PROFESSIONALITA'                                   129,00               3.706,20",
-      "requirement_ids": [
-        "fixed_allowance_university_ateneo"
-      ]
-    },
-    {
-      "id": "fixed_allowance",
-      "variant": "university_ateneo_2024",
-      "clause": "art. 2122",
-      "text": 1,
-      "page": 32,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "fixed_allowance_university_ateneo_2024"
-      ]
-    },
-    {
       "id": "hardship_allowance",
       "variant": "technical_assistants",
       "clause": "Art. 30",
@@ -2005,28 +905,6 @@
       "quote": "l’importo dell’indennità di disagio di cui all’art. 77",
       "requirement_ids": [
         "hardship_allowance_technical_assistants"
-      ]
-    },
-    {
-      "id": "hardship_allowance",
-      "variant": "university",
-      "clause": "Art. 81",
-      "text": 2,
-      "page": 98,
-      "quote": "indennità correlate all'effettivo svolgimento di\n        attività disagiate",
-      "requirement_ids": [
-        "hardship_allowance_university"
-      ]
-    },
-    {
-      "id": "hardship_allowance",
-      "variant": "university_shift",
-      "clause": "Art. 120",
-      "text": 2,
-      "page": 142,
-      "quote": "al lavoro in turno, a particolari o gravose articolazioni",
-      "requirement_ids": [
-        "hardship_allowance_university_shift"
       ]
     },
     {
@@ -2075,17 +953,6 @@
     },
     {
       "id": "marriage_leave",
-      "variant": "research",
-      "clause": "Art. 127",
-      "text": 2,
-      "page": 153,
-      "quote": "un permesso di 15 giorni consecutivi in occasione",
-      "requirement_ids": [
-        "marriage_leave_research"
-      ]
-    },
-    {
-      "id": "marriage_leave",
       "variant": "school",
       "clause": "Art. 15",
       "text": 3,
@@ -2093,39 +960,6 @@
       "quote": "permesso retribuito di quindici giorni",
       "requirement_ids": [
         "marriage_leave_school"
-      ]
-    },
-    {
-      "id": "marriage_leave",
-      "variant": "university",
-      "clause": "Art. 97",
-      "text": 2,
-      "page": 116,
-      "quote": "un permesso di 15 giorni consecutivi in occasione",
-      "requirement_ids": [
-        "marriage_leave_university"
-      ]
-    },
-    {
-      "id": "maternity_leave",
-      "variant": "afam",
-      "clause": "Art. 150",
-      "text": 2,
-      "page": 181,
-      "quote": "spetta l'intera retribuzione",
-      "requirement_ids": [
-        "maternity_leave_afam"
-      ]
-    },
-    {
-      "id": "maternity_leave",
-      "variant": "research",
-      "clause": "Art. 132",
-      "text": 2,
-      "page": 158,
-      "quote": "spettano l’intera\n   retribuzione fissa mensile",
-      "requirement_ids": [
-        "maternity_leave_research"
       ]
     },
     {
@@ -2137,50 +971,6 @@
       "quote": "alla lavoratrice o al lavoratore spetta l'intera\n   retribuzione fissa mensile",
       "requirement_ids": [
         "maternity_leave_school"
-      ]
-    },
-    {
-      "id": "maternity_leave",
-      "variant": "university_vertical",
-      "clause": "Art. 109",
-      "text": 2,
-      "page": 134,
-      "quote": "è comunque riconosciuto per intero il periodo di congedo di maternità",
-      "requirement_ids": [
-        "maternity_leave_university_vertical"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "afam_staff_daily",
-      "clause": "Art. 170",
-      "text": 2,
-      "page": 201,
-      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
-      "requirement_ids": [
-        "medical_leave_afam_staff_daily"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "afam_staff_hourly",
-      "clause": "Art. 170",
-      "text": 2,
-      "page": 201,
-      "quote": "ore nell’anno accademico, comprensive anche dei tempi di percorrenza",
-      "requirement_ids": [
-        "medical_leave_afam_staff_hourly"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "afam_staff_treatment",
-      "clause": "Art. 170",
-      "text": 2,
-      "page": 202,
-      "quote": "la\n   relativa assenza è imputata alla malattia",
-      "requirement_ids": [
-        "medical_leave_afam_staff_treatment"
       ]
     },
     {
@@ -2214,61 +1004,6 @@
       "quote": "la relativa assenza è imputata\n   alla malattia",
       "requirement_ids": [
         "medical_leave_illness_treatment"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "research_daily",
-      "clause": "Art. 130",
-      "text": 2,
-      "page": 156,
-      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
-      "requirement_ids": [
-        "medical_leave_research_daily"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "research_hourly",
-      "clause": "Art. 130",
-      "text": 2,
-      "page": 156,
-      "quote": "nella misura massima di 18 ore annuali",
-      "requirement_ids": [
-        "medical_leave_research_hourly"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "research_treatment",
-      "clause": "Art. 130",
-      "text": 2,
-      "page": 157,
-      "quote": "la relativa assenza è imputata\n   alla malattia",
-      "requirement_ids": [
-        "medical_leave_research_treatment"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "university_daily",
-      "clause": "Art. 101",
-      "text": 2,
-      "page": 120,
-      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
-      "requirement_ids": [
-        "medical_leave_university_daily"
-      ]
-    },
-    {
-      "id": "medical_leave",
-      "variant": "university_hourly",
-      "clause": "Art. 101",
-      "text": 2,
-      "page": 119,
-      "quote": "nella misura massima di 18 ore annuali",
-      "requirement_ids": [
-        "medical_leave_university_hourly"
       ]
     },
     {
@@ -2346,17 +1081,6 @@
       "quote": "Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è\n   possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in\n   condizioni di rischio.",
       "requirement_ids": [
         "overtime_remote_excluded"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "research_offsite_travel_time",
-      "clause": "Art. 136",
-      "text": 2,
-      "page": 162,
-      "quote": "il tempo di andata e ritorno per recarsi dalla sede al",
-      "requirement_ids": [
-        "overtime_research_offsite_travel_time"
       ]
     },
     {
@@ -2470,61 +1194,6 @@
       ]
     },
     {
-      "id": "overtime",
-      "variant": "university",
-      "clause": "Art. 10",
-      "text": 0,
-      "page": 11,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "overtime_university"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "university_2024",
-      "clause": "Art. 22",
-      "text": 1,
-      "page": 33,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "overtime_university_2024"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "university_2026_2027",
-      "clause": "Tabella B4",
-      "text": 0,
-      "page": 24,
-      "quote": "FUNZIONARI                                        19,04            21,52          24,83",
-      "requirement_ids": [
-        "overtime_university_2026_2027"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "university_supplemental_15",
-      "clause": "Art. 109",
-      "text": 2,
-      "page": 133,
-      "quote": "maggiorata di una\n   percentuale pari al 15%.",
-      "requirement_ids": [
-        "overtime_university_supplemental_15"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "university_supplemental_25",
-      "clause": "Art. 109",
-      "text": 2,
-      "page": 133,
-      "quote": "è elevata al\n   25%.",
-      "requirement_ids": [
-        "overtime_university_supplemental_25"
-      ]
-    },
-    {
       "id": "paid_leave",
       "variant": "overseas_bereavement_site_full",
       "clause": "Art. 124",
@@ -2591,17 +1260,6 @@
       ]
     },
     {
-      "id": "paid_public_holidays",
-      "variant": "university",
-      "clause": "Art. 95",
-      "text": 2,
-      "page": 113,
-      "quote": "4 giornate di riposo da fruire nell’anno\n   solare",
-      "requirement_ids": [
-        "paid_public_holidays_university"
-      ]
-    },
-    {
       "id": "paid_study_leave",
       "variant": "school_150_hours",
       "clause": "Art. 37",
@@ -2635,17 +1293,6 @@
       ]
     },
     {
-      "id": "paid_union_assembly",
-      "variant": "university_12_hours",
-      "clause": "Art. 82",
-      "text": 2,
-      "page": 100,
-      "quote": "numero 12 ore annue retribuite",
-      "requirement_ids": [
-        "paid_union_assembly_university_12_hours"
-      ]
-    },
-    {
       "id": "paid_union_leave",
       "variant": "safety_representative_40_hours",
       "clause": "Art. 73",
@@ -2654,17 +1301,6 @@
       "quote": "permessi retribuiti orari pari a 40\nore annue",
       "requirement_ids": [
         "paid_union_leave_safety_representative_40_hours"
-      ]
-    },
-    {
-      "id": "parental_leave",
-      "variant": "afam_first_thirty",
-      "clause": "Art. 150",
-      "text": 2,
-      "page": 181,
-      "quote": "i primi trenta giorni, computati complessivamente",
-      "requirement_ids": [
-        "parental_leave_afam_first_thirty"
       ]
     },
     {
@@ -2679,50 +1315,6 @@
       ]
     },
     {
-      "id": "parental_leave",
-      "variant": "research_first_thirty",
-      "clause": "Art. 132",
-      "text": 2,
-      "page": 158,
-      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
-      "requirement_ids": [
-        "parental_leave_research_first_thirty"
-      ]
-    },
-    {
-      "id": "parental_leave",
-      "variant": "research_hourly",
-      "clause": "Art. 132",
-      "text": 2,
-      "page": 159,
-      "quote": "6 ore di congedo parentale sono",
-      "requirement_ids": [
-        "parental_leave_research_hourly"
-      ]
-    },
-    {
-      "id": "parental_leave",
-      "variant": "university_first_thirty",
-      "clause": "Art. 102",
-      "text": 2,
-      "page": 121,
-      "quote": "i primi trenta giorni,",
-      "requirement_ids": [
-        "parental_leave_university_first_thirty"
-      ]
-    },
-    {
-      "id": "parental_leave",
-      "variant": "university_hourly",
-      "clause": "Art. 102",
-      "text": 2,
-      "page": 122,
-      "quote": "6 ore di congedo\n   parentale sono convenzionalmente equiparate ad un giorno.",
-      "requirement_ids": [
-        "parental_leave_university_hourly"
-      ]
-    },
-    {
       "id": "performance_bonus",
       "variant": "top_rated",
       "clause": "Art. 19",
@@ -2731,17 +1323,6 @@
       "quote": "La misura di detta maggiorazione, definita in sede di contrattazione collettiva\n   integrativa, non potrà comunque essere inferiore al 30% del valore medio pro-capite\n   dei premi attribuiti al personale valutato positivamente ai sensi del comma 1.",
       "requirement_ids": [
         "performance_bonus_top_rated"
-      ]
-    },
-    {
-      "id": "personal_leave",
-      "variant": "afam_staff_18_hours",
-      "clause": "Art. 168",
-      "text": 2,
-      "page": 199,
-      "quote": "18 ore di permesso retribuito nell'anno\n   accademico",
-      "requirement_ids": [
-        "personal_leave_afam_staff_18_hours"
       ]
     },
     {
@@ -2779,28 +1360,6 @@
     },
     {
       "id": "personal_leave",
-      "variant": "research_18_hours",
-      "clause": "Art. 128",
-      "text": 2,
-      "page": 154,
-      "quote": "18 ore di permesso retribuito nell'anno",
-      "requirement_ids": [
-        "personal_leave_research_18_hours"
-      ]
-    },
-    {
-      "id": "personal_leave",
-      "variant": "research_fixed_term_long",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 170,
-      "quote": "permessi retribuiti per motivi personali o familiari",
-      "requirement_ids": [
-        "personal_leave_research_fixed_term_long"
-      ]
-    },
-    {
-      "id": "personal_leave",
       "variant": "school_three_days",
       "clause": "Art. 15",
       "text": 3,
@@ -2808,39 +1367,6 @@
       "quote": "tre giorni di\npermesso retribuito",
       "requirement_ids": [
         "personal_leave_school_three_days"
-      ]
-    },
-    {
-      "id": "personal_leave",
-      "variant": "university_18_hours",
-      "clause": "Art. 98",
-      "text": 2,
-      "page": 117,
-      "quote": "18 ore di permesso retribuito nell'anno",
-      "requirement_ids": [
-        "personal_leave_university_18_hours"
-      ]
-    },
-    {
-      "id": "personal_leave",
-      "variant": "university_fixed_term_long",
-      "clause": "Art. 105",
-      "text": 2,
-      "page": 127,
-      "quote": "permessi retribuiti per motivi personali o familiari",
-      "requirement_ids": [
-        "personal_leave_university_fixed_term_long"
-      ]
-    },
-    {
-      "id": "position_allowance",
-      "variant": "afam_eq",
-      "clause": "Art. 159",
-      "text": 2,
-      "page": 192,
-      "quote": "minimo di 5.000 Euro",
-      "requirement_ids": [
-        "position_allowance_afam_eq"
       ]
     },
     {
@@ -2899,50 +1425,6 @@
       ]
     },
     {
-      "id": "position_allowance",
-      "variant": "university_ep",
-      "clause": "Art. 88",
-      "text": 2,
-      "page": 107,
-      "quote": "minimo di 3.099 Euro ed un massimo di 18.000 Euro.",
-      "requirement_ids": [
-        "position_allowance_university_ep"
-      ]
-    },
-    {
-      "id": "position_allowance",
-      "variant": "university_ep_hospital_transfer",
-      "clause": "Art. 122",
-      "text": 2,
-      "page": 145,
-      "quote": "conserva le posizioni economiche\n   acquisite",
-      "requirement_ids": [
-        "position_allowance_university_ep_hospital_transfer"
-      ]
-    },
-    {
-      "id": "position_allowance",
-      "variant": "university_functionaries",
-      "clause": "Art. 87",
-      "text": 2,
-      "page": 105,
-      "quote": "minimo di Euro 1.033 ed un massimo di Euro 7.000 annui lordi",
-      "requirement_ids": [
-        "position_allowance_university_functionaries"
-      ]
-    },
-    {
-      "id": "professional_allowance",
-      "variant": "afam_technicians_accompanists",
-      "clause": "Art. 177",
-      "text": 2,
-      "page": 206,
-      "quote": "indennità\n   professionale avente natura accessoria",
-      "requirement_ids": [
-        "professional_allowance_afam_technicians_accompanists"
-      ]
-    },
-    {
       "id": "relocation_allowance",
       "variant": "mobility",
       "clause": "Art. 10",
@@ -2951,83 +1433,6 @@
       "quote": "indennità forfetaria di prima sistemazione",
       "requirement_ids": [
         "relocation_allowance_mobility"
-      ]
-    },
-    {
-      "id": "research_allowance",
-      "variant": "afam",
-      "clause": "Art. 175",
-      "text": 2,
-      "page": 205,
-      "quote": "retribuzione professionale ricercatori",
-      "requirement_ids": [
-        "research_allowance_afam"
-      ]
-    },
-    {
-      "id": "research_entity_allowance",
-      "variant": "general",
-      "clause": "Art. 147",
-      "text": 2,
-      "page": 176,
-      "quote": "L’indennità di ente di cui all’art. 44",
-      "requirement_ids": [
-        "research_entity_allowance_general"
-      ]
-    },
-    {
-      "id": "research_leave",
-      "variant": "abroad_paid",
-      "clause": "Art. 139",
-      "text": 2,
-      "page": 165,
-      "quote": "mantiene la retribuzione fissa mensile qualora l’Istituzione\n   ricevente",
-      "requirement_ids": [
-        "research_leave_abroad_paid"
-      ]
-    },
-    {
-      "id": "research_professional_allowance",
-      "variant": "general",
-      "clause": "Art. 147",
-      "text": 2,
-      "page": 176,
-      "quote": "L’indennità di Valorizzazione professionale",
-      "requirement_ids": [
-        "research_professional_allowance_general"
-      ]
-    },
-    {
-      "id": "responsibility_allowance",
-      "variant": "afam",
-      "clause": "Art. 149",
-      "text": 2,
-      "page": 179,
-      "quote": "gli importi dell’indennità di specifiche responsabilità",
-      "requirement_ids": [
-        "responsibility_allowance_afam"
-      ]
-    },
-    {
-      "id": "responsibility_allowance",
-      "variant": "university_workers",
-      "clause": "Art. 117",
-      "text": 2,
-      "page": 139,
-      "quote": "non superiore a € 3.000 annui lordi",
-      "requirement_ids": [
-        "responsibility_allowance_university_workers"
-      ]
-    },
-    {
-      "id": "role_allowance",
-      "variant": "afam_admin",
-      "clause": "Art. 173",
-      "text": 2,
-      "page": 204,
-      "quote": "l’indennità di amministrazione dei direttori amministrativi",
-      "requirement_ids": [
-        "role_allowance_afam_admin"
       ]
     },
     {
@@ -3153,28 +1558,6 @@
     },
     {
       "id": "seniority",
-      "variant": "afam_ep2_protection",
-      "clause": "Art. 176",
-      "text": 2,
-      "page": 205,
-      "quote": "assegno personale\n   non riassorbibile",
-      "requirement_ids": [
-        "seniority_afam_ep2_protection"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "afam_staff_steps",
-      "clause": "Art. 157",
-      "text": 2,
-      "page": 191,
-      "quote": "incrementi stabili dello stipendio tabellare.",
-      "requirement_ids": [
-        "seniority_afam_staff_steps"
-      ]
-    },
-    {
-      "id": "seniority",
       "variant": "ata_steps",
       "clause": "Art. 51",
       "text": 2,
@@ -3182,94 +1565,6 @@
       "quote": "incrementi stabili dello stipendio tabellare.",
       "requirement_ids": [
         "seniority_ata_steps"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "research_fixed_term_service",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 171,
-      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
-      "requirement_ids": [
-        "seniority_research_fixed_term_service"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_differentials",
-      "clause": "Art. 86",
-      "text": 2,
-      "page": 103,
-      "quote": "La misura annua\n   lorda di ciascun “differenziale stipendiale”",
-      "requirement_ids": [
-        "seniority_university_differentials"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_differentials_table",
-      "clause": "Allegato G",
-      "text": 2,
-      "page": 223,
-      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
-      "requirement_ids": [
-        "seniority_university_differentials_table"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_fixed_term_service",
-      "clause": "Art. 105",
-      "text": 2,
-      "page": 128,
-      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
-      "requirement_ids": [
-        "seniority_university_fixed_term_service"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_hospital_transfer",
-      "clause": "Art. 120",
-      "text": 2,
-      "page": 142,
-      "quote": "conserva i differenziali",
-      "requirement_ids": [
-        "seniority_university_hospital_transfer"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_preserved_differential",
-      "clause": "Art. 118",
-      "text": 2,
-      "page": 139,
-      "quote": "sono mantenuti a titolo di differenziale stipendiale",
-      "requirement_ids": [
-        "seniority_university_preserved_differential"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_ria",
-      "clause": "Art. 111",
-      "text": 2,
-      "page": 136,
-      "quote": "Titolo VI",
-      "requirement_ids": [
-        "seniority_university_ria"
-      ]
-    },
-    {
-      "id": "seniority",
-      "variant": "university_ria_transfer",
-      "clause": "Art. 89",
-      "text": 2,
-      "page": 108,
-      "quote": "Conserva, inoltre, la retribuzione\n   individuale di anzianità",
-      "requirement_ids": [
-        "seniority_university_ria_transfer"
       ]
     },
     {
@@ -3292,17 +1587,6 @@
       "quote": "Il periodo di distacco o di aspettativa sindacale è considerato servizio effettivo",
       "requirement_ids": [
         "seniority_progression_school_union_secondment"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "afam_probation",
-      "clause": "Art. 167",
-      "text": 2,
-      "page": 198,
-      "quote": "stesso trattamento economico previsto per i dipendenti non in prova.",
-      "requirement_ids": [
-        "sickness_afam_probation"
       ]
     },
     {
@@ -3351,39 +1635,6 @@
     },
     {
       "id": "sickness",
-      "variant": "research_day_hospital",
-      "clause": "Art. 131",
-      "text": 2,
-      "page": 158,
-      "quote": "sono equiparate a quelle dovute al ricovero",
-      "requirement_ids": [
-        "sickness_research_day_hospital"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "research_fixed_term",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 170,
-      "quote": "il trattamento economico è\n     corrisposto comunque in misura intera",
-      "requirement_ids": [
-        "sickness_research_fixed_term"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "research_probation",
-      "clause": "Art. 124",
-      "text": 2,
-      "page": 150,
-      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
-      "requirement_ids": [
-        "sickness_research_probation"
-      ]
-    },
-    {
-      "id": "sickness",
       "variant": "school_ata_probation",
       "clause": "Art. 45",
       "text": 3,
@@ -3424,28 +1675,6 @@
       "quote": "al lavoratore spetta l'intera retribuzione per tutto il\nperiodo",
       "requirement_ids": [
         "sickness_service_cause"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "university_fixed_term",
-      "clause": "Art. 105",
-      "text": 2,
-      "page": 127,
-      "quote": "il\n       trattamento economico è corrisposto comunque in misura intera",
-      "requirement_ids": [
-        "sickness_university_fixed_term"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "university_probation",
-      "clause": "Art. 94",
-      "text": 2,
-      "page": 112,
-      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
-      "requirement_ids": [
-        "sickness_university_probation"
       ]
     },
     {
@@ -3494,17 +1723,6 @@
     },
     {
       "id": "teacher_allowance",
-      "variant": "afam",
-      "clause": "Art. 173",
-      "text": 2,
-      "page": 204,
-      "quote": "la retribuzione professionale docenti",
-      "requirement_ids": [
-        "teacher_allowance_afam"
-      ]
-    },
-    {
-      "id": "teacher_allowance",
       "variant": "school",
       "clause": "Art. 73",
       "text": 2,
@@ -3512,17 +1730,6 @@
       "quote": "la retribuzione professionale docenti",
       "requirement_ids": [
         "teacher_allowance_school"
-      ]
-    },
-    {
-      "id": "termination_notice",
-      "variant": "research_fixed_term",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 171,
-      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
-      "requirement_ids": [
-        "termination_notice_research_fixed_term"
       ]
     },
     {
@@ -3548,50 +1755,6 @@
       ]
     },
     {
-      "id": "termination_notice",
-      "variant": "university",
-      "clause": "Art. 8",
-      "text": 0,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "termination_notice_university"
-      ]
-    },
-    {
-      "id": "termination_notice",
-      "variant": "university_fixed_term",
-      "clause": "Art. 105",
-      "text": 2,
-      "page": 128,
-      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
-      "requirement_ids": [
-        "termination_notice_university_fixed_term"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "afam",
-      "clause": "Art. 16",
-      "text": 0,
-      "page": 14,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "termination_tfr_afam"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "afam_2024",
-      "clause": "Art. 31",
-      "text": 1,
-      "page": 45,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "termination_tfr_afam_2024"
-      ]
-    },
-    {
       "id": "termination_tfr",
       "variant": "ata_cia",
       "clause": "Art. 82",
@@ -3611,39 +1774,6 @@
       "quote": "continua ad essere inclusa nel calcolo della quota utile ai fini",
       "requirement_ids": [
         "termination_tfr_dsga_fixed"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "research",
-      "clause": "Art. 12",
-      "text": 0,
-      "page": 12,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "termination_tfr_research"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "research_2024",
-      "clause": "Art. 25",
-      "text": 1,
-      "page": 38,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "termination_tfr_research_2024"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "research_exit_salary",
-      "clause": "Art. 146",
-      "text": 2,
-      "page": 175,
-      "quote": "Agli effetti dell’indennità\n   di anzianità",
-      "requirement_ids": [
-        "termination_tfr_research_exit_salary"
       ]
     },
     {
@@ -3680,50 +1810,6 @@
       ]
     },
     {
-      "id": "termination_tfr",
-      "variant": "university",
-      "clause": "Art. 8",
-      "text": 0,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
-      "requirement_ids": [
-        "termination_tfr_university"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "university_2024",
-      "clause": "Art. 18",
-      "text": 1,
-      "page": 31,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
-      "requirement_ids": [
-        "termination_tfr_university_2024"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "university_exit_salary",
-      "clause": "Art. 114",
-      "text": 2,
-      "page": 138,
-      "quote": "si considerano solo gli aumenti maturati alla data di cessazione",
-      "requirement_ids": [
-        "termination_tfr_university_exit_salary"
-      ]
-    },
-    {
-      "id": "thirteenth_month",
-      "variant": "afam_probation_exit",
-      "clause": "Art. 167",
-      "text": 2,
-      "page": 198,
-      "quote": "compresi i ratei della tredicesima mensilità ove maturati.",
-      "requirement_ids": [
-        "thirteenth_month_afam_probation_exit"
-      ]
-    },
-    {
       "id": "thirteenth_month",
       "variant": "probation_exit",
       "clause": "Art. 62",
@@ -3743,17 +1829,6 @@
       "quote": "è ridotto nella\n   stessa proporzione della riduzione del trattamento economico.",
       "requirement_ids": [
         "thirteenth_month_reduced_pay"
-      ]
-    },
-    {
-      "id": "thirteenth_month",
-      "variant": "research_probation_exit",
-      "clause": "Art. 124",
-      "text": 2,
-      "page": 151,
-      "quote": "compresi i ratei della tredicesima mensilità.",
-      "requirement_ids": [
-        "thirteenth_month_research_probation_exit"
       ]
     },
     {
@@ -3779,17 +1854,6 @@
       ]
     },
     {
-      "id": "thirteenth_month",
-      "variant": "university_probation_exit",
-      "clause": "Art. 94",
-      "text": 2,
-      "page": 112,
-      "quote": "compresi i ratei della tredicesima mensilità.",
-      "requirement_ids": [
-        "thirteenth_month_university_probation_exit"
-      ]
-    },
-    {
       "id": "training_pay",
       "variant": "extra_teacher",
       "clause": "Art. 36",
@@ -3798,50 +1862,6 @@
       "quote": "Le ore\n   di formazione ulteriori rispetto a quelle di cui all’art. 44",
       "requirement_ids": [
         "training_pay_extra_teacher"
-      ]
-    },
-    {
-      "id": "university_ateneo_allowance",
-      "variant": "annual_by_area",
-      "clause": "Tabella E2.3",
-      "text": 2,
-      "page": 260,
-      "quote": "3.359,40",
-      "requirement_ids": [
-        "university_ateneo_allowance_annual_by_area"
-      ]
-    },
-    {
-      "id": "university_ateneo_allowance",
-      "variant": "ep_personal",
-      "clause": "Art. 118",
-      "text": 2,
-      "page": 139,
-      "quote": "Sono inoltre conservati ad personam gli eventuali\n   maggiori valori",
-      "requirement_ids": [
-        "university_ateneo_allowance_ep_personal"
-      ]
-    },
-    {
-      "id": "university_ateneo_allowance",
-      "variant": "general",
-      "clause": "Art. 110",
-      "text": 2,
-      "page": 135,
-      "quote": "È confermata la disciplina dell’indennità di ateneo",
-      "requirement_ids": [
-        "university_ateneo_allowance_general"
-      ]
-    },
-    {
-      "id": "university_ateneo_allowance",
-      "variant": "increments",
-      "clause": "Art. 116",
-      "text": 2,
-      "page": 138,
-      "quote": "ulteriormente incrementa con la\n   decorrenza",
-      "requirement_ids": [
-        "university_ateneo_allowance_increments"
       ]
     },
     {
@@ -3856,28 +1876,6 @@
       ]
     },
     {
-      "id": "welfare",
-      "variant": "research",
-      "clause": "Art. 144",
-      "text": 2,
-      "page": 174,
-      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
-      "requirement_ids": [
-        "welfare_research"
-      ]
-    },
-    {
-      "id": "welfare",
-      "variant": "university",
-      "clause": "Art. 110",
-      "text": 2,
-      "page": 135,
-      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
-      "requirement_ids": [
-        "welfare_university"
-      ]
-    },
-    {
       "id": "working_time",
       "variant": "school_ata_35_hours",
       "clause": "Art. 55",
@@ -3886,17 +1884,6 @@
       "quote": "riduzione d’orario a 35 ore settimanali",
       "requirement_ids": [
         "working_time_school_ata_35_hours"
-      ]
-    },
-    {
-      "id": "workplace_injury",
-      "variant": "research_fixed_term",
-      "clause": "Art. 142",
-      "text": 2,
-      "page": 170,
-      "quote": "in caso di assenza per malattia o per infortunio sul lavoro",
-      "requirement_ids": [
-        "workplace_injury_research_fixed_term"
       ]
     },
     {
@@ -4231,6 +2218,1470 @@
       "page": 146,
       "quote": "Le Parti concordano che l’istituto arbitrale si inserisce",
       "reason": "Prospective arbitration reform and funding, not 2026-27 employee payroll."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 196,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "I giorni di ferie, proporzionali all’orario di lavoro",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 126",
+      "text": 2,
+      "page": 152,
+      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
+      "reason": "Not school staff: row annual_leave_donated_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 96",
+      "text": 2,
+      "page": 115,
+      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
+      "reason": "Not school staff: row solidarity_leave_donation of the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 169,
+      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "reason": "Not school staff: row annual_leave_fixed_term_prorated of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 125",
+      "text": 2,
+      "page": 151,
+      "quote": "monetizzabili\n      solo all’atto della cessazione del rapporto di lavoro",
+      "reason": "Not school staff: row annual_leave_payout_at_termination of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "ridotti, rispettivamente, a 28 e 26",
+      "reason": "Not school staff: row annual_leave_new_hire_five_days of the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 126,
+      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "reason": "Not school staff: row annual_leave_fixed_term of the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "un numero di giorni di ferie proporzionato alle giornate di\n   lavoro",
+      "reason": "Not school staff: row annual_leave_vertical_part_time of the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "La durata delle ferie è di 32 giorni lavorativi",
+      "reason": "Not school staff: row annual_leave_full_time of the universita-aran census."
+    },
+    {
+      "institute": "annual_leave",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 114,
+      "quote": "monetizzabili solo\n   all’atto della cessazione del rapporto di lavoro",
+      "reason": "Not school staff: row annual_leave_cashout_exception of the universita-aran census."
+    },
+    {
+      "institute": "ata_allowance",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "il compenso individuale accessorio per il personale amministrativo",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 14,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 45,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_afam_2024_2025_baseline of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "lo stesso trattamento giuridico ed economico del",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 175",
+      "text": 2,
+      "page": 205,
+      "quote": "stipendi tabellari dei ricercatori",
+      "reason": "Not school staff: row base_salary_researcher_2024 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 32,
+      "quote": "                            0-2                                    17.908,35      18.285,99      18.620,19",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 243,
+      "quote": "16.209,75",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 63,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_afam_2024_2025_baseline of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D1",
+      "text": 1,
+      "page": 61,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_afam_2024_2025_baseline of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 249,
+      "quote": "16.507,23",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 236,
+      "quote": "15.609,75                  17,10",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D1",
+      "text": 0,
+      "page": 30,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella E3.1",
+      "text": 2,
+      "page": 261,
+      "quote": "16.507,23",
+      "reason": "Not school staff: row base_salary_administrative_2024 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 64,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_afam_2024_2025_baseline of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 33,
+      "quote": "                  0-2                                                    29.655,48       30.280,92      30.834,36",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 244,
+      "quote": "27.335,40",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D1",
+      "text": 1,
+      "page": 62,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_afam_2024_2025_baseline of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 250,
+      "quote": "24.062,32",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 237,
+      "quote": "26.327,40           28,80",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 33,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella D1",
+      "text": 0,
+      "page": 31,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_afam_all_levels_2025_2027 of the afam-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C3",
+      "text": 2,
+      "page": 248,
+      "quote": "21.322,74",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 145",
+      "text": 2,
+      "page": 175,
+      "quote": "Titolo V",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C4",
+      "text": 0,
+      "page": 28,
+      "quote": "                        da 0 a 2                                   55.651,85      56.695,61      57.647,93",
+      "reason": "Not school staff: row base_salary_researchers_i_iii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B3.2",
+      "text": 2,
+      "page": 242,
+      "quote": "51.523,85",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C4",
+      "text": 1,
+      "page": 59,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_researchers_i_iii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C2",
+      "text": 1,
+      "page": 57,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_researchers_i_iii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella A3.2",
+      "text": 2,
+      "page": 235,
+      "quote": "49.639,85                  58,20",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C3",
+      "text": 0,
+      "page": 27,
+      "quote": "               IV                            30.370,65             31.148,85      31.646,97",
+      "reason": "Not school staff: row base_salary_levels_iv_viii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B3.1",
+      "text": 2,
+      "page": 241,
+      "quote": "27.844,05",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C3",
+      "text": 1,
+      "page": 58,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_levels_iv_viii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C1",
+      "text": 1,
+      "page": 56,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row base_salary_levels_iv_viii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella A3.1",
+      "text": 2,
+      "page": 234,
+      "quote": "IV                           37,60",
+      "reason": "Not school staff: row base_salary_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C2",
+      "text": 0,
+      "page": 26,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_researchers_i_iii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C1",
+      "text": 0,
+      "page": 25,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_levels_iv_viii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B2",
+      "text": 2,
+      "page": 240,
+      "quote": "37.908,32",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B1",
+      "text": 1,
+      "page": 53,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B2",
+      "text": 1,
+      "page": 54,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "ELEVATE PROFESSIONALITA'                                           29.362,17       30.030,69      30.589,89",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "Collaboratori ed esperti linguistici                               18.562,88       18.985,52      19.423,04",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella C2",
+      "text": 2,
+      "page": 247,
+      "quote": "20.566,60",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella A2",
+      "text": 2,
+      "page": 233,
+      "quote": "EP8                            23,10",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Tabella B1",
+      "text": 0,
+      "page": 21,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": 137,
+      "quote": "Gli importi annui lordi degli stipendi tabellari",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "lo stipendio\n   tabellare e l’indennità di Ateneo delle nuove Aree",
+      "reason": "Not school staff: row base_salary_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "base_salary",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 134,
+      "quote": "proporzionale alla prestazione lavorativa, con riferimento a tutte le competenze",
+      "reason": "Not school staff: row part_time_fixed_pay_proration of the universita-aran census."
+    },
+    {
+      "institute": "bereavement_leave",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
+      "reason": "Not school staff: row paid_leave_bereavement_three_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "bereavement_leave",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
+      "reason": "Not school staff: row paid_leave_family_events of the universita-aran census."
+    },
+    {
+      "institute": "board_lodging",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 6,
+      "quote": "le ore di lavoro convenzionali della giornata di lavoro\n  resa in modalità agile sono pari alle ore di lavoro ordinarie che il dipendente avrebbe\n  svolto per la medesima giornata se avesse reso la prestazione in presenza.",
+      "reason": "Not school staff: row meal_voucher_agile of the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 178,
+      "quote": "compensi accessori finanziati",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 143",
+      "text": 2,
+      "page": 172,
+      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 106",
+      "text": 2,
+      "page": 129,
+      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "reason": "Not school staff: row agency_work_allowance_performance of the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "trattamenti economici correlati alla performance organizzativa",
+      "reason": "Not school staff: row performance_bonus_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "non superiore al 20% del\n   valore economico di posizione",
+      "reason": "Not school staff: row position_pay_ep_interim of the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "è inoltre attribuita la retribuzione di risultato",
+      "reason": "Not school staff: row performance_bonus_ep_results of the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 98,
+      "quote": "i criteri per l'attribuzione dei trattamenti economici correlati alla valutazione",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "bonus",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 99,
+      "quote": "nel limite\n        massimo pro capite del 15% del trattamento tabellare annuo lordo.",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "child_sickness",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "trenta giorni per ciascun anno di età del bambino",
+      "reason": "Not school staff: row child_sickness_leave_thirty_days_each_age_year of the afam-aran census."
+    },
+    {
+      "institute": "child_sickness",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "trenta\n   giorni per ciascun anno computati complessivamente",
+      "reason": "Not school staff: row parental_leave_child_sickness_thirty_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "disability_leave",
+      "clause": "Art. 169",
+      "text": 2,
+      "page": 200,
+      "quote": "Tali permessi sono utili ai fini delle ferie e della tredicesima",
+      "reason": "Not school staff: row disability_leave_admin_3_days_or_18_hours of the afam-aran census."
+    },
+    {
+      "institute": "disability_leave",
+      "clause": "Art. 129",
+      "text": 2,
+      "page": 155,
+      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
+      "reason": "Not school staff: row paid_leave_disability_18_hours_month of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "disability_leave",
+      "clause": "Art. 99",
+      "text": 2,
+      "page": 118,
+      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
+      "reason": "Not school staff: row protected_leave_law_104 of the universita-aran census."
+    },
+    {
+      "institute": "exam_leave",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "giorni otto all'anno",
+      "reason": "Not school staff: row paid_leave_exams_eight_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "exam_leave",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "giorni otto all'anno",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 46,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row termination_tfr_salary_increase_at_cessation of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D6",
+      "text": 0,
+      "page": 34,
+      "quote": "     Assistenti / Funzionari                                 8,30            135,28",
+      "reason": "Not school staff: row individual_allowance_technical_administrative of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D6",
+      "text": 1,
+      "page": 66,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row individual_allowance_assistants_2026 of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D5",
+      "text": 0,
+      "page": 34,
+      "quote": "      Elevate Qualificazioni                                 206,50          5.368,53",
+      "reason": "Not school staff: row position_allowance_eq_fixed of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D3",
+      "text": 0,
+      "page": 33,
+      "quote": "           Da 0 a 14 anni                                        8,60                  239,88",
+      "reason": "Not school staff: row professional_allowance_teachers of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 64,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row professional_allowance_teachers_2026 of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D4",
+      "text": 0,
+      "page": 34,
+      "quote": "            Da 0 a 14 anni                                     8,60            156,32",
+      "reason": "Not school staff: row professional_allowance_researchers of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D4",
+      "text": 1,
+      "page": 65,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella D4",
+      "text": 0,
+      "page": 34,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row professional_allowance_researchers of the afam-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 39,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella C5",
+      "text": 0,
+      "page": 29,
+      "quote": "                                      IV                                 313,80",
+      "reason": "Not school staff: row fixed_allowance_ente of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella C5",
+      "text": 0,
+      "page": 29,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row fixed_allowance_ente of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella C5",
+      "text": 1,
+      "page": 60,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella C6",
+      "text": 0,
+      "page": 29,
+      "quote": "                                      I                                       8,20",
+      "reason": "Not school staff: row fixed_allowance_valorizzazione of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "Tabella B3",
+      "text": 0,
+      "page": 23,
+      "quote": "ELEVATE PROFESSIONALITA'                                   129,00               3.706,20",
+      "reason": "Not school staff: row university_allowance_all of the universita-aran census."
+    },
+    {
+      "institute": "fixed_allowance",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 32,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: row university_allowance_all of the universita-aran census."
+    },
+    {
+      "institute": "hardship_allowance",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 98,
+      "quote": "indennità correlate all'effettivo svolgimento di\n        attività disagiate",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "hardship_allowance",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "al lavoro in turno, a particolari o gravose articolazioni",
+      "reason": "Not school staff: row shift_allowance_university_areas of the universita-aran census."
+    },
+    {
+      "institute": "marriage_leave",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "un permesso di 15 giorni consecutivi in occasione",
+      "reason": "Not school staff: row paid_leave_marriage_fifteen_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "marriage_leave",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "un permesso di 15 giorni consecutivi in occasione",
+      "reason": "Not school staff: row paid_leave_family_events of the universita-aran census."
+    },
+    {
+      "institute": "maternity_leave",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "spetta l'intera retribuzione",
+      "reason": "Not school staff: row maternity_leave_full_fixed_pay of the afam-aran census."
+    },
+    {
+      "institute": "maternity_leave",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "spettano l’intera\n   retribuzione fissa mensile",
+      "reason": "Not school staff: row parental_leave_maternity_full_pay of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "maternity_leave",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 134,
+      "quote": "è comunque riconosciuto per intero il periodo di congedo di maternità",
+      "reason": "Not school staff: row maternity_leave_vertical_part_time of the universita-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 201,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "reason": "Not school staff: row medical_visit_leave_hourly_vs_daily_deduction of the afam-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 201,
+      "quote": "ore nell’anno accademico, comprensive anche dei tempi di percorrenza",
+      "reason": "Not school staff: row medical_visit_leave_hourly_vs_daily_deduction of the afam-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 202,
+      "quote": "la\n   relativa assenza è imputata alla malattia",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 156,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "reason": "Not school staff: row paid_leave_medical_visits_18_hours of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 156,
+      "quote": "nella misura massima di 18 ore annuali",
+      "reason": "Not school staff: row paid_leave_medical_visits_18_hours of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 157,
+      "quote": "la relativa assenza è imputata\n   alla malattia",
+      "reason": "Not school staff: row paid_leave_medical_visits_18_hours of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 101",
+      "text": 2,
+      "page": 120,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "reason": "Not school staff: row medical_visit_leave_daily_accessory_reduction of the universita-aran census."
+    },
+    {
+      "institute": "medical_leave",
+      "clause": "Art. 101",
+      "text": 2,
+      "page": 119,
+      "quote": "nella misura massima di 18 ore annuali",
+      "reason": "Not school staff: row medical_visit_leave_hourly of the universita-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Art. 136",
+      "text": 2,
+      "page": 162,
+      "quote": "il tempo di andata e ritorno per recarsi dalla sede al",
+      "reason": "Not school staff: row working_time_authorized_travel_iv_viii of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 11,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: row university_allowance_all of the universita-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 33,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Tabella B4",
+      "text": 0,
+      "page": 24,
+      "quote": "FUNZIONARI                                        19,04            21,52          24,83",
+      "reason": "Not school staff: row overtime_sunday_rest_on_another_day of the universita-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "maggiorata di una\n   percentuale pari al 15%.",
+      "reason": "Not school staff: row overtime_supplemental_part_time_15 of the universita-aran census."
+    },
+    {
+      "institute": "overtime",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "è elevata al\n   25%.",
+      "reason": "Not school staff: row overtime_supplemental_part_time_25 of the universita-aran census."
+    },
+    {
+      "institute": "paid_public_holidays",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "4 giornate di riposo da fruire nell’anno\n   solare",
+      "reason": "Not school staff: row holiday_leave_suppressed_days of the universita-aran census."
+    },
+    {
+      "institute": "paid_union_assembly",
+      "clause": "Art. 82",
+      "text": 2,
+      "page": 100,
+      "quote": "numero 12 ore annue retribuite",
+      "reason": "Not school staff: row paid_assembly_all of the universita-aran census."
+    },
+    {
+      "institute": "parental_leave",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "i primi trenta giorni, computati complessivamente",
+      "reason": "Not school staff: row parental_leave_first_thirty_days of the afam-aran census."
+    },
+    {
+      "institute": "parental_leave",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "reason": "Not school staff: row parental_leave_first_thirty_days of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "parental_leave",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 159,
+      "quote": "6 ore di congedo parentale sono",
+      "reason": "Not school staff: row parental_leave_hourly_six_hours of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "parental_leave",
+      "clause": "Art. 102",
+      "text": 2,
+      "page": 121,
+      "quote": "i primi trenta giorni,",
+      "reason": "Not school staff: row parental_leave_first_thirty_days of the universita-aran census."
+    },
+    {
+      "institute": "parental_leave",
+      "clause": "Art. 102",
+      "text": 2,
+      "page": 122,
+      "quote": "6 ore di congedo\n   parentale sono convenzionalmente equiparate ad un giorno.",
+      "reason": "Not school staff: row parental_leave_hourly of the universita-aran census."
+    },
+    {
+      "institute": "personal_leave",
+      "clause": "Art. 168",
+      "text": 2,
+      "page": 199,
+      "quote": "18 ore di permesso retribuito nell'anno\n   accademico",
+      "reason": "Not school staff: row paid_personal_family_leave_admin_18_hours of the afam-aran census."
+    },
+    {
+      "institute": "personal_leave",
+      "clause": "Art. 128",
+      "text": 2,
+      "page": 154,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "reason": "Not school staff: row paid_leave_personal_18_hours of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "personal_leave",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "permessi retribuiti per motivi personali o familiari",
+      "reason": "Not school staff: row paid_leave_fixed_term_six_months of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "personal_leave",
+      "clause": "Art. 98",
+      "text": 2,
+      "page": 117,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "reason": "Not school staff: row paid_leave_personal_hours of the universita-aran census."
+    },
+    {
+      "institute": "personal_leave",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 127,
+      "quote": "permessi retribuiti per motivi personali o familiari",
+      "reason": "Not school staff: row paid_leave_fixed_term of the universita-aran census."
+    },
+    {
+      "institute": "position_allowance",
+      "clause": "Art. 159",
+      "text": 2,
+      "page": 192,
+      "quote": "minimo di 5.000 Euro",
+      "reason": "Not school staff: row position_allowance_eq_variable_5000_15000 of the afam-aran census."
+    },
+    {
+      "institute": "position_allowance",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "minimo di 3.099 Euro ed un massimo di 18.000 Euro.",
+      "reason": "Not school staff: row position_pay_ep_minimum of the universita-aran census."
+    },
+    {
+      "institute": "position_allowance",
+      "clause": "Art. 122",
+      "text": 2,
+      "page": 145,
+      "quote": "conserva le posizioni economiche\n   acquisite",
+      "reason": "Not school staff: row position_allowance_ep_hospital_transfer of the universita-aran census."
+    },
+    {
+      "institute": "position_allowance",
+      "clause": "Art. 87",
+      "text": 2,
+      "page": 105,
+      "quote": "minimo di Euro 1.033 ed un massimo di Euro 7.000 annui lordi",
+      "reason": "Not school staff: row organizational_position_funzionari of the universita-aran census."
+    },
+    {
+      "institute": "professional_allowance",
+      "clause": "Art. 177",
+      "text": 2,
+      "page": 206,
+      "quote": "indennità\n   professionale avente natura accessoria",
+      "reason": "Not school staff: row professional_allowance_accompanist_lab_technician of the afam-aran census."
+    },
+    {
+      "institute": "research_allowance",
+      "clause": "Art. 175",
+      "text": 2,
+      "page": 205,
+      "quote": "retribuzione professionale ricercatori",
+      "reason": "Not school staff: row professional_allowance_researchers_2024 of the afam-aran census."
+    },
+    {
+      "institute": "research_entity_allowance",
+      "clause": "Art. 147",
+      "text": 2,
+      "page": 176,
+      "quote": "L’indennità di ente di cui all’art. 44",
+      "reason": "Not school staff: row fixed_allowance_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "research_leave",
+      "clause": "Art. 139",
+      "text": 2,
+      "page": 165,
+      "quote": "mantiene la retribuzione fissa mensile qualora l’Istituzione\n   ricevente",
+      "reason": "Not school staff: row research_leave_foreign_institution of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "research_professional_allowance",
+      "clause": "Art. 147",
+      "text": 2,
+      "page": 176,
+      "quote": "L’indennità di Valorizzazione professionale",
+      "reason": "Not school staff: row fixed_allowance_historical_2022 of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "responsibility_allowance",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 179,
+      "quote": "gli importi dell’indennità di specifiche responsabilità",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "responsibility_allowance",
+      "clause": "Art. 117",
+      "text": 2,
+      "page": 139,
+      "quote": "non superiore a € 3.000 annui lordi",
+      "reason": "Not school staff: row responsibility_allowance_operators_collaborators of the universita-aran census."
+    },
+    {
+      "institute": "role_allowance",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "l’indennità di amministrazione dei direttori amministrativi",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 176",
+      "text": 2,
+      "page": 205,
+      "quote": "assegno personale\n   non riassorbibile",
+      "reason": "Not school staff: row personal_allowance_former_ep2_13_months of the afam-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 157",
+      "text": 2,
+      "page": 191,
+      "quote": "incrementi stabili dello stipendio tabellare.",
+      "reason": "Not school staff: row salary_step_administrative_seniority_and_suspension of the afam-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 171,
+      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
+      "reason": "Not school staff: row seniority_fixed_term_prior_service of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 86",
+      "text": 2,
+      "page": 103,
+      "quote": "La misura annua\n   lorda di ciascun “differenziale stipendiale”",
+      "reason": "Not school staff: row salary_differential_selected of the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Allegato G",
+      "text": 2,
+      "page": 223,
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 128,
+      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "conserva i differenziali",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "sono mantenuti a titolo di differenziale stipendiale",
+      "reason": "Not school staff: row seniority_classification_transition of the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 111",
+      "text": 2,
+      "page": 136,
+      "quote": "Titolo VI",
+      "reason": "Not school staff: row seniority_ria_acquired of the universita-aran census."
+    },
+    {
+      "institute": "seniority",
+      "clause": "Art. 89",
+      "text": 2,
+      "page": 108,
+      "quote": "Conserva, inoltre, la retribuzione\n   individuale di anzianità",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "stesso trattamento economico previsto per i dipendenti non in prova.",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 131",
+      "text": 2,
+      "page": 158,
+      "quote": "sono equiparate a quelle dovute al ricovero",
+      "reason": "Not school staff: row sickness_day_hospital_equivalent of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "il trattamento economico è\n     corrisposto comunque in misura intera",
+      "reason": "Not school staff: row sickness_fixed_term_proportional of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 124",
+      "text": 2,
+      "page": 150,
+      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 127,
+      "quote": "il\n       trattamento economico è corrisposto comunque in misura intera",
+      "reason": "Not school staff: row sickness_fixed_term of the universita-aran census."
+    },
+    {
+      "institute": "sickness",
+      "clause": "Art. 94",
+      "text": 2,
+      "page": 112,
+      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
+      "reason": "Not school staff: row sickness_probation of the universita-aran census."
+    },
+    {
+      "institute": "teacher_allowance",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "la retribuzione professionale docenti",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "termination_notice",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 171,
+      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
+      "reason": "Not school staff: row termination_notice_fixed_term of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "termination_notice",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "termination_notice",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 128,
+      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
+      "reason": "Not school staff: row termination_notice_fixed_term of the universita-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 14,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 45,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 146",
+      "text": 2,
+      "page": 175,
+      "quote": "Agli effetti dell’indennità\n   di anzianità",
+      "reason": "Not school staff: row termination_tfr_accrued_increases of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "termination_tfr",
+      "clause": "Art. 114",
+      "text": 2,
+      "page": 138,
+      "quote": "si considerano solo gli aumenti maturati alla data di cessazione",
+      "reason": "Not school staff: row termination_tfr_salary_increases of the universita-aran census."
+    },
+    {
+      "institute": "thirteenth_month",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "compresi i ratei della tredicesima mensilità ove maturati.",
+      "reason": "Not school staff: moved to the afam-aran census."
+    },
+    {
+      "institute": "thirteenth_month",
+      "clause": "Art. 124",
+      "text": 2,
+      "page": 151,
+      "quote": "compresi i ratei della tredicesima mensilità.",
+      "reason": "Not school staff: row thirteenth_month_probation_exit of the enti-ricerca-aran census."
+    },
+    {
+      "institute": "thirteenth_month",
+      "clause": "Art. 94",
+      "text": 2,
+      "page": 112,
+      "quote": "compresi i ratei della tredicesima mensilità.",
+      "reason": "Not school staff: row thirteenth_month_probation_termination of the universita-aran census."
+    },
+    {
+      "institute": "university_ateneo_allowance",
+      "clause": "Tabella E2.3",
+      "text": 2,
+      "page": 260,
+      "quote": "3.359,40",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "university_ateneo_allowance",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "Sono inoltre conservati ad personam gli eventuali\n   maggiori valori",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "university_ateneo_allowance",
+      "clause": "Art. 110",
+      "text": 2,
+      "page": 135,
+      "quote": "È confermata la disciplina dell’indennità di ateneo",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "university_ateneo_allowance",
+      "clause": "Art. 116",
+      "text": 2,
+      "page": 138,
+      "quote": "ulteriormente incrementa con la\n   decorrenza",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "welfare",
+      "clause": "Art. 144",
+      "text": 2,
+      "page": 174,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "reason": "Not school staff: moved to the enti-ricerca-aran census."
+    },
+    {
+      "institute": "welfare",
+      "clause": "Art. 110",
+      "text": 2,
+      "page": 135,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "reason": "Not school staff: moved to the universita-aran census."
+    },
+    {
+      "institute": "workplace_injury",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "in caso di assenza per malattia o per infortunio sul lavoro",
+      "reason": "Not school staff: row sickness_fixed_term_proportional of the enti-ricerca-aran census."
     }
   ],
   "perimeter_verified": false,
