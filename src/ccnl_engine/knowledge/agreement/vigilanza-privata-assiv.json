@@ -206,7 +206,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "info",
@@ -5607,7 +5607,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "e286cd8790c6b8d385487439ddddd9f848b162c621f1813a10aa5e6d50d1ee56",
+    "source_hash": "86c95ca10af1066b59ae26835d672cbbebc0289948af8fbefa8e3de835b7400b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

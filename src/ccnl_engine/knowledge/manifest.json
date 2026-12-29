@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "11435464695f182cdb13669c5e9c89fe4f77ec3224c25dfdb69b41528468dba4",
+      "source_hash": "694eb3c35a7aab5d2c099312b34309a022b8a40d2a61606b5f83a30da8389bb1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "470dd0319005c812ba335eac62c44981d29b10a3b0bfbf9c6ba316c20b18b065",
+      "source_hash": "67718eb7f4bb05b7e8a87b5baba8b64ffa9d80d6f6f39557b2ae144ed7a9b38e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "219f19e3e6ffab0d54b4b90e289d1bb1f4b852bc738ccdc327a1e85566e645a3",
+      "source_hash": "ae2d6849f7f019d6d8536fc86bb740db70910baf02980db7167f8592c22f730c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "a90f9a060e06d3f03ae58ee53959e615b798a1665accdf54f07699df64a1cacc",
+      "source_hash": "0f437f007ee09d5619df6788f3afc9513661d34341fb4d28610833c57cb33f5d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"
@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "3531550f9694e567306903a779f13168b7b591577387f002aa8cd9bb4a53e821",
+      "source_hash": "509e55db9da1a24fc40a97ab5b7fbeaefbaab9c9bb57a67c2d038bdf3e129582",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"
@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-radiofonico",
       "ruleset_version": "2026.2",
-      "source_hash": "21bf1b7d08b6d6245467e6d6b3824b4306820d5f19f31558a1ff9d6a5ddc55e5",
+      "source_hash": "9ca5865afbf418807d520a511231e6b73a366595a0e80f003d34e9f370259198",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-radiofonico.json.gz"
@@ -1853,7 +1853,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "d951f0c6ac01cac05598831e5a83f68f33f81194a1e4c481e8ac9214d148ab7b",
+      "source_hash": "7795d0f086e8173eddd6b6a421b7ea50a0218b079489a16ab9e6ace9b2710684",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "c05fb01accbd96218aece7fe7f995126ccde2528487a0fca6c1aae4f4b6bc7c7",
+      "source_hash": "f25745f8ca0899277b3151027f2e2b16398e412e690b6205267d832f8b25adb0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"
@@ -2312,7 +2312,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv-sf",
       "ruleset_version": "2026.2",
-      "source_hash": "6f11ce0e91bb3af984cf6aec06a4400e0cc84697300449564ee0788ea2ca7062",
+      "source_hash": "d7c68528eea307ff0a89bb48186f1405b35805ac1216d3e1a93d2262f63200b1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv-sf.json.gz"
@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "e286cd8790c6b8d385487439ddddd9f848b162c621f1813a10aa5e6d50d1ee56",
+      "source_hash": "86c95ca10af1066b59ae26835d672cbbebc0289948af8fbefa8e3de835b7400b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"
