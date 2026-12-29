@@ -2156,9 +2156,14 @@
       "discriminant": "sales_reps_university",
       "rule": "ccnl/tessile-smi:study_leave",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Up to EUR 398.97/month for four VP1 exam days (EUR 2,156.91 x 32/173); no exam-specific paid leave or one/four-day entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_sales_exams_text.py::test_sales_exam_keeps_normal_pay[university_exam-8]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_sales_exams_text.py::test_sales_exam_keeps_normal_pay[graduation_exam-32]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_sales_exams_text.py::test_excess_and_wrong_exam_inputs_are_refused[graduation_exam-33-True-0]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_sales_exams_text.py::test_four_days_preserve_the_hand_calculated_hourly_wage"
+      ],
+      "remediation": "Annex B art. 7 p. 205: one paid day per university exam, four for a degree or university diploma. VP1 EUR 2,156.91 in March 2027 retains EUR 398.97 for 32 hours."
     },
     {
       "id": "sunday_holiday_day_38",

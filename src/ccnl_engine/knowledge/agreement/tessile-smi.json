@@ -10350,7 +10350,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "915f2a5037429e20e084869a1b733b4494dc8f5b418ec818245b92b1d916e441",
+    "source_hash": "ba8050882c43d9c472a97160d3c02cd5abf8e8c9a377ffbaadc4eb320c719382",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14360,6 +14360,70 @@
             "verified_at": "2026-12-28T16:00:00+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-28-ai-tessile-training"
+          }
+        }
+      },
+      "university_exam": {
+        "years": 1,
+        "part_time_proportional": false,
+        "per_event_hours": "8",
+        "required_role": "sales_rep",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "205",
+            "section": "Allegato B, art. 7",
+            "quote": "A tali lavoratori sarà concesso un giorno di permesso retribuito per ogni esame sostenuto."
+          },
+          "transformation": "For a sales representative, one exam grants one paid day (8 scheduled hours); a university diploma or graduation grants four (32 hours). State one event per exam, with sales_rep role and the certified scheduled hours. No annual limit is stated.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-29T04:42:00+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-29T04:42:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-29-ai-textile-sales-exams"
+          }
+        }
+      },
+      "graduation_exam": {
+        "years": 1,
+        "part_time_proportional": false,
+        "per_event_hours": "32",
+        "required_role": "sales_rep",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "205",
+            "section": "Allegato B, art. 7",
+            "quote": "Per gli esami di diploma universitario o di laurea i giorni di permesso retribuito saranno elevati a quattro."
+          },
+          "transformation": "For a sales representative, one exam grants one paid day (8 scheduled hours); a university diploma or graduation grants four (32 hours). State one event per exam, with sales_rep role and the certified scheduled hours. No annual limit is stated.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-29T04:42:00+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-29T04:42:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-29-ai-textile-sales-exams"
           }
         }
       }
@@ -19823,6 +19887,122 @@
           "The firm owes the difference between INPS and 100% of normal net holiday pay in the first two weeks of CIG suspension; for holidays numbered 4 and 5 (25 April and 1 May) it also owes that difference beyond two weeks. Existing Sunday holiday rules cannot represent a wage-guarantee suspension and the INPS holiday amount as an offset; no payable CIG holiday event is available. The row stays absent."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-maternity-cohort",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Arts. 102 and 112, notes 2, PDF pp. 103-104, 108-109; renewal PDF p. 34; checked 2026-12-29T04:44:19+01:00",
+        "checked": [
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.maternity_intermedi_cohort_1995_27"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "In the signed 2022 text each worker already in force on 1 July 1995 is owed 27% of monthly pay in month six, separate from the first five months of net top-up. At level 3 EUR 1,853.17 x 27% = EUR 500.36. The 2024 OCR rewrites the maternity article without repeating note 2; whether the cohort right survives the renewal needs resolution. No hire-date and category-gated sixth-month payment exists."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-excess-ferie",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Arts. 99 and 108, PDF pp. 102 and 107; checked 2026-12-29T04:44:19+01:00",
+        "checked": [
+          "census.annual_leave_impiegati_unused_extra",
+          "census.annual_leave_intermedi_unused_extra"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Both clauses allow technical/production-driven unused days above four weeks to be converted to paid permits or compensated at the pay in force when liquidated. EUR 1,853.17 x 8/173 = EUR 85.70 for one day in 2026. A termination settlement is not a mid-service choice and cannot settle these clauses."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-august-transfer",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 33 1.1, PDF p. 50; checked 2026-12-29T04:44:19+01:00",
+        "checked": [
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The 15 August coincidence and 4 November payments of 1/26 are shifted to the use of ROL; the listed apparel and other subsectors shift only 4 November, with special continuous-cycle and substituted holiday cases. EUR 1,853.17/26 = EUR 71.28. A fixed August/November holiday item would double pay or pay at the wrong time."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-planned-shift",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 44 B 2.2, PDF p. 66; checked 2026-12-29T04:44:19+01:00",
+        "checked": [
+          "census.shift_work_planned_absence_premium"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Scheduled team/night premiums remain due during the enumerated paid absences, including study leave and sickness. Eight scheduled night hours in the row represent EUR 38.89; an average of a cycle cannot substitute for the actual planned absent shift. There is no absence-linked schedule of shifts in the request."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-sales-exams",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Annex B art. 7, PDF p. 205; checked 2026-12-29T04:44:19+01:00",
+        "checked": [
+          "work_rules.study_permits",
+          "census.study_leave_sales_reps_university"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Each university exam grants one paid day; a university diploma or degree exam grants four. A VP1 March 2027 worker retains 2,156.91 x 32/173 = EUR 398.97 of the salary. One event per exam, maximum eight or 32 scheduled hours, sales_rep role required; no extra pay above monthly salary."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },

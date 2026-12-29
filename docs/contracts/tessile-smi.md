@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 211 of 228 |
+| **Clauses modelled** | 212 of 228 |
 
 [← Contracts index](index.md)
 
@@ -247,6 +247,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1225,6 +1230,31 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Art. 91 p. 95: operaio holiday during CIG suspension, including 25 April and 1 May; checked at 2026-12-29T04:34:20.082517+01:00
 
     - The firm owes the difference between INPS and 100% of normal net holiday pay in the first two weeks of CIG suspension; for holidays numbered 4 and 5 (25 April and 1 May) it also owes that difference beyond two weeks. Existing Sunday holiday rules cannot represent a wage-guarantee suspension and the INPS holiday amount as an offset; no payable CIG holiday event is available. The row stays absent.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Arts. 102 and 112, notes 2, PDF pp. 103-104, 108-109; renewal PDF p. 34; checked 2026-12-29T04:44:19+01:00
+
+    - In the signed 2022 text each worker already in force on 1 July 1995 is owed 27% of monthly pay in month six, separate from the first five months of net top-up. At level 3 EUR 1,853.17 x 27% = EUR 500.36. The 2024 OCR rewrites the maternity article without repeating note 2; whether the cohort right survives the renewal needs resolution. No hire-date and category-gated sixth-month payment exists.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Arts. 99 and 108, PDF pp. 102 and 107; checked 2026-12-29T04:44:19+01:00
+
+    - Both clauses allow technical/production-driven unused days above four weeks to be converted to paid permits or compensated at the pay in force when liquidated. EUR 1,853.17 x 8/173 = EUR 85.70 for one day in 2026. A termination settlement is not a mid-service choice and cannot settle these clauses.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 33 1.1, PDF p. 50; checked 2026-12-29T04:44:19+01:00
+
+    - The 15 August coincidence and 4 November payments of 1/26 are shifted to the use of ROL; the listed apparel and other subsectors shift only 4 November, with special continuous-cycle and substituted holiday cases. EUR 1,853.17/26 = EUR 71.28. A fixed August/November holiday item would double pay or pay at the wrong time.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 44 B 2.2, PDF p. 66; checked 2026-12-29T04:44:19+01:00
+
+    - Scheduled team/night premiums remain due during the enumerated paid absences, including study leave and sickness. Eight scheduled night hours in the row represent EUR 38.89; an average of a cycle cannot substitute for the actual planned absent shift. There is no absence-linked schedule of shifts in the request.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Annex B art. 7, PDF p. 205; checked 2026-12-29T04:44:19+01:00
+
+    - Each university exam grants one paid day; a university diploma or degree exam grants four. A VP1 March 2027 worker retains 2,156.91 x 32/173 = EUR 398.97 of the salary. One event per exam, maximum eight or 32 scheduled hours, sales_rep role required; no extra pay above monthly salary.
 
 ## Salary table
 

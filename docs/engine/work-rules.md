@@ -203,7 +203,7 @@ Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the 
 
 #### StudyPermitEvent
 
-`kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before`. Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused
+`kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`, `compulsory_schooling`, `university_exam`, `graduation_exam`), `hours`, `hours_taken_before`. Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused. For an exam-specific allowance, use one event per exam, state only that exam's scheduled paid hours and leave `hours_taken_before` at zero. A CCNL may require a role, such as `sales_rep`, to grant those hours.
 
 #### PieceworkEvent
 

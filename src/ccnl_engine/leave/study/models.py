@@ -12,7 +12,7 @@ from __future__ import annotations
 from decimal import Decimal  # noqa: TC003
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
@@ -34,6 +34,8 @@ class StudyPermitKind(StrEnum):
     EXAM_PREPARATION = "exam_preparation"
     RIGHT_TO_STUDY = "right_to_study"
     COMPULSORY_SCHOOLING = "compulsory_schooling"
+    UNIVERSITY_EXAM = "university_exam"
+    GRADUATION_EXAM = "graduation_exam"
 
 
 class StudyPermitAllowance(BaseModel):
@@ -49,10 +51,19 @@ class StudyPermitAllowance(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    hours: Decimal = Field(gt=0)
+    hours: Decimal | None = Field(default=None, gt=0)
     years: int = Field(ge=1)
     part_time_proportional: bool
+    per_event_hours: Decimal | None = Field(default=None, gt=0)
+    required_role: str | None = None
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _limit(self) -> StudyPermitAllowance:
+        if (self.hours is None) == (self.per_event_hours is None):
+            msg = "a study allowance needs exactly one hours limit"
+            raise ValueError(msg)
+        return self
 
     def hours_for(self, part_time_ratio: Decimal | None) -> Decimal:
         """Return the hours of a worker of ``part_time_ratio``.
@@ -61,9 +72,11 @@ class StudyPermitAllowance(BaseModel):
             The hours, in proportion for a part-time worker when the CCNL
             says so; ``None`` is a full-time worker.
         """
+        limit = self.hours if self.hours is not None else self.per_event_hours
+        assert limit is not None
         if part_time_ratio is None or not self.part_time_proportional:
-            return self.hours
-        return self.hours * part_time_ratio
+            return limit
+        return limit * part_time_ratio
 
 
 class StudyPermits(BaseModel):
@@ -74,6 +87,8 @@ class StudyPermits(BaseModel):
     exam_preparation: StudyPermitAllowance | None = None
     right_to_study: StudyPermitAllowance | None = None
     compulsory_schooling: StudyPermitAllowance | None = None
+    university_exam: StudyPermitAllowance | None = None
+    graduation_exam: StudyPermitAllowance | None = None
 
     def of(self, kind: StudyPermitKind) -> StudyPermitAllowance | None:
         """Return the allowance of ``kind``.
@@ -85,5 +100,7 @@ class StudyPermits(BaseModel):
             StudyPermitKind.EXAM_PREPARATION: self.exam_preparation,
             StudyPermitKind.RIGHT_TO_STUDY: self.right_to_study,
             StudyPermitKind.COMPULSORY_SCHOOLING: self.compulsory_schooling,
+            StudyPermitKind.UNIVERSITY_EXAM: self.university_exam,
+            StudyPermitKind.GRADUATION_EXAM: self.graduation_exam,
         }
         return allowances[kind]
