@@ -1131,9 +1131,11 @@
       "discriminant": "acquittal_settlement",
       "rule": "verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 27 c. 8, PDF p. 42, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_acquittal_settlement_is_not_a_second_full_salary"
+      ],
+      "remediation": "2024 art. 27(8), PDF p. 42: after acquittal, the authority settles the difference between sequence salary EUR 2,878.15 and the already-paid EUR 1,439.08 indemnity: EUR 1,439.07, excluding presence-linked pay. An ArrearsEvent carries the caller-stated net balance."
     },
     {
       "id": "suspension_pay_criminal_case",
@@ -1146,9 +1148,11 @@
       "discriminant": "criminal_case",
       "rule": "pari al 50% dello stipendio tabellare",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 50% of the sequence tabellare; do not add an obsolete university-area allowance or seniority item."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_half_of_sequence_table_during_criminal_case"
+      ],
+      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile."
     },
     {
       "id": "suspension_pay_custody",
