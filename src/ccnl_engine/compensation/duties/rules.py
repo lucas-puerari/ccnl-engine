@@ -1,8 +1,9 @@
 """The pay of a month with days on the duties of a higher level.
 
-The worker keeps the level of the contract and is owed what the minimum of
-the higher level has over the pay he has (:class:`HigherDutiesPay`): one
-line beside his own, nil when that pay reaches the minimum.  A period that
+The worker keeps the level of the contract and receives either the gap
+between the higher minimum and his own pay, or, where the clause says so,
+the gap between the two minimums on top of his whole pay
+(:class:`HigherDutiesPay`).  A period that
 starts or ends inside the month splits it as a change of level does, by the
 payable days of the CCNL daily quota
 (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).
@@ -139,7 +140,18 @@ def duties_rules(request: PeriodCalculationRequest, ccnl: CCNL) -> tuple[Rule, .
     if clause is not None and _touched(request):
         rules.append((f"{name}:work_rules.higher_duties", clause.provenance))
     if retention is not None:
-        rules.append((f"{name}:work_rules.replacement_retention", retention.provenance))
+        previous = _retention_candidate(request, ccnl, _span(request)[1])
+        levels = {level.code: level for level in ccnl.levels}
+        if (
+            previous is not None
+            and previous.level_code in levels
+            and levels[previous.level_code].base_salary.value_at(_span(request)[1])
+            > levels[request.level_code].base_salary.value_at(_span(request)[1])
+        ):
+            rules.append((
+                f"{name}:work_rules.replacement_retention",
+                retention.provenance,
+            ))
     return tuple(rules)
 
 
@@ -252,10 +264,7 @@ def with_duties(
         minimum = money(
             minimum * hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
         )
-    retention = (
-        None if ccnl.work_rules is None else ccnl.work_rules.replacement_retention
-    )
-    if retention is not None and duties.replaces_absent is True:
+    if clause.difference_between_minimums:
         own = next(level for level in ccnl.levels if level.code == request.level_code)
         paid = own.base_salary.value_at(day)
         if part_time:
@@ -278,6 +287,33 @@ def with_duties(
     return replace(chain, allowances=(*chain.allowances, (line, minimum - paid)))
 
 
+def _retention_candidate(
+    request: PeriodCalculationRequest, ccnl: CCNL, day: date
+) -> HigherDuties | None:
+    """Find the last qualifying completed replacement.
+
+    Returns:
+        The last qualifying duty or ``None``.
+    """
+    rule = None if ccnl.work_rules is None else ccnl.work_rules.replacement_retention
+    if rule is None:
+        return None
+    return next(
+        (
+            duty
+            for duty in reversed(request.higher_duties)
+            if duty.replaces_absent is True
+            and duty.ended_on is not None
+            and duty.ended_on < day
+            and SeniorityFact.since(
+                duty.started_on, SenioritySource.EMPLOYER_RECORDS
+            ).months_at(duty.ended_on + timedelta(days=1))
+            >= rule.after_months
+        ),
+        None,
+    )
+
+
 def _retained_difference(
     chain: MonthlyPayChain,
     request: PeriodCalculationRequest,
@@ -294,27 +330,18 @@ def _retained_difference(
     rule = None if ccnl.work_rules is None else ccnl.work_rules.replacement_retention
     if rule is None:
         return chain
-    previous = next(
-        (
-            duty
-            for duty in reversed(request.higher_duties)
-            if duty.replaces_absent is True
-            and duty.ended_on is not None
-            and duty.ended_on < day
-            and SeniorityFact.since(
-                duty.started_on, SenioritySource.EMPLOYER_RECORDS
-            ).months_at(duty.ended_on + timedelta(days=1))
-            >= rule.after_months
-        ),
-        None,
-    )
+    previous = _retention_candidate(request, ccnl, day)
     if previous is None:
         return chain
     if previous.level_code not in {level.code for level in ccnl.levels}:
         _reject(f"unknown replacement level {previous.level_code}")
-    minimum = _higher_minimum(previous, request, ccnl)
+    minimum = next(
+        level for level in ccnl.levels if level.code == previous.level_code
+    ).base_salary.value_at(day)
     own = next(level for level in ccnl.levels if level.code == request.level_code)
     difference = money((minimum - own.base_salary.value_at(day)) * rule.fraction)
+    if difference <= 0:
+        return chain
     if part_time:
         difference = money(
             difference

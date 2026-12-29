@@ -3183,16 +3183,18 @@
       "variant": "higher_duties",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 51"
+        "section": "Art. 51, pp. 69-70"
       },
       "discriminant": "higher_duties",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels.base_salary",
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_higher_duties_text.py::test_higher_duties_pay_the_difference_for_nine_workdays"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_higher_duties_text.py::test_higher_duties_pay_the_difference_for_nine_workdays",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[None-85.78]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[hours1-42.89]"
       ],
-      "remediation": "Art. 51 pays level 4 for nine higher-duty weekdays in March 2026; the test does not cover permanent promotion after five months."
+      "remediation": "T pp. 69-70: temporary duties add the minimum gap, EUR 85.78 monthly at level 3 doing level 4, over the whole own pay. Declared reading: the permanent passage is after three months; the five-month experiment ended on 31 March 2024. The employer must state the promotion."
     },
     {
       "id": "worker_category_hunting_12_month",
@@ -3541,7 +3543,7 @@
       "variant": "replacement_half_difference",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 51"
+        "section": "Art. 51, p. 70"
       },
       "discriminant": "replacement_half_difference",
       "rule": "ccnl/tessile-smi:worker_category",
@@ -3554,9 +3556,12 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_refuses_invalid_higher_level",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_uses_level_difference_not_seniority",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_refuses_lower_level",
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_no_retention_when_replacement_ends_this_month"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_no_retention_when_replacement_ends_this_month",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_promoted_worker_has_no_retained_line_or_rule",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_rule_only_when_a_positive_line_is_due",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_replacement_retention_text.py::test_second_completed_replacement_takes_the_latest_difference"
       ],
-      "remediation": "Collective company element differences must be stated by the employer separately; base-level ERN retention is computed from the level table."
+      "remediation": "T p. 70: after six months replacing an absent worker the run keeps half the positive ERN gap, EUR 42.89 monthly for level 3 returning from level 4, but zero after promotion. The employer must state any collective company elements separately."
     },
     {
       "id": "worker_category_retail_store_roles",
