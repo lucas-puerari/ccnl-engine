@@ -265,6 +265,8 @@
   "payslip.scan": "This PDF has no text layer (a scan or a photo): it cannot be read. Nothing was kept.",
   "payslip.sub": "Compare the totals of a payslip with those the engine calculates for the same month, agreement and level.",
   "payslip.title": "Check a payslip",
+  "report.link": "An amount looks wrong? Report it",
+  "report.note": "Opens a public form on GitHub, in Italian, where an account is needed, with the agreement, level and period filled in. Do not attach the payslip.",
   "results.custom": "Your scenario",
   "results.engine": "Calculated with engine {engine}, data {bundle}.",
   "results.error": "The calculation failed: {msg}",
