@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 30 su 128 |
+| **Clausole con risposta** | 33 su 128 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -128,12 +128,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 31 c. 4 | non ancora calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 5 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 109 c. 10 | non ancora calcolata |
-    | Part-time | Art. 109 c. 11 | non ancora calcolata |
-    | Part-time (3 clausole) | Art. 109 c. 9 | non ancora calcolata |
+    | Part-time | Art. 109 c. 10 | calcolata |
+    | Part-time | Art. 109 c. 11 | calcolata |
+    | Part-time | Art. 109 c. 9 | calcolata |
+    | Part-time (2 clausole) | Art. 109 c. 9 | non ancora calcolata |
 
 ??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

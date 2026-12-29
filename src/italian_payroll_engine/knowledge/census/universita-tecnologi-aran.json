@@ -1030,9 +1030,11 @@
       "discriminant": "bonus_local_nonproration",
       "rule": "frazionata o non direttamente proporzionale al regime orario adottato",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The local performance/project amount is employer-set; pass it as a caller bonus event, not an automatic proration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_part_time_text.py::test_local_award_is_not_automatically_halved"
+      ],
+      "remediation": "2024 art. 109(9-11), PDF pp. 133-134: technologist base follows sequence table A as updated by 2026 B2, PDF p. 22. Fixed monthly pay follows actual working fraction; local performance is caller-set; vertical maternity covers nonworking days without reducing monthly pay."
     },
     {
       "id": "part_time_fixed_pay_proration",
@@ -1045,9 +1047,11 @@
       "discriminant": "fixed_pay_proration",
       "rule": "Il trattamento economico del personale con rapporto di lavoro a tempo parziale è",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 109 c. 10, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_part_time_text.py::test_half_time_fixed_salary_uses_technologist_table"
+      ],
+      "remediation": "2024 art. 109(9-11), PDF pp. 133-134: technologist base follows sequence table A as updated by 2026 B2, PDF p. 22. Fixed monthly pay follows actual working fraction; local performance is caller-set; vertical maternity covers nonworking days without reducing monthly pay."
     },
     {
       "id": "part_time_leave_maternity_full_period",
@@ -1060,9 +1064,11 @@
       "discriminant": "leave_maternity_full_period",
       "rule": "è comunque riconosciuto per intero il periodo di congedo di maternità e paternità",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 109 c. 9, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_part_time_text.py::test_vertical_maternity_keeps_monthly_part_time_base"
+      ],
+      "remediation": "2024 art. 109(9-11), PDF pp. 133-134: technologist base follows sequence table A as updated by 2026 B2, PDF p. 22. Fixed monthly pay follows actual working fraction; local performance is caller-set; vertical maternity covers nonworking days without reducing monthly pay."
     },
     {
       "id": "part_time_leave_vertical_proportion",
