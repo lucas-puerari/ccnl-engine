@@ -12,7 +12,7 @@ Per chi sviluppa o controlla i dati. Se cerchi il tuo contratto, parti da [Elenc
 Nessuna percentuale li mescola: un contratto può essere coperto del tutto e restare una bozza che nessuno ha ricontrollato.
 
 - **Copertura:** cosa calcola il motore, dal registro delle funzioni del 2027. **Base** vuol dire valutato o escluso a ogni calcolo; può anche decidere che non c'è niente da pagare. **Limiti** nomina le funzioni che i dati di questo contratto lasciano a metà (una nota `missing`, o un limite del modello con effetto sugli importi).
-- **Fonti:** regole che muovono importi, per tipo di prova: verificate / derivate / presunte / mancanti.
+- **Fonti:** regole che muovono importi, per tipo di prova: la legenda è sopra la tabella.
 - **Clausole:** clausole del testo firmato con una risposta, su quelle lette.
 - **Verifica:** chi ha controllato gli importi: ancora nessuno (bozza), un modello di AI, o una persona (vedi [i livelli](../../trust/what-is-verified.md#the-three-levels)).
 
@@ -21,20 +21,30 @@ Nessuna percentuale li mescola: un contratto può essere coperto del tutto e res
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
+
+| | Fonti: quante regole che muovono importi hanno questa prova |
+|---|---|
+| **v** | Verificate: valore ricontrollato sul documento citato |
+| **d** | Derivate: valore letto o calcolato dal documento citato, senza un secondo controllo registrato |
+| **p** | Presunte: stima o ricostruzione, la fonte non basta |
+| **m** | Mancanti: nessuna fonte |
+
+Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o mancante.
 
 | # | CNEL | CCNL | Settore | Lavoratori[^1] | Rinnovo | Base | Limiti | Fonti (v / d / p / m) | Clausole | Verifica |
 |---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|
-| 1 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | 2.353.179 | 2024 | ⚠️ | base_salary | 105 / 13 / 0 / 0 | 130 su 130 | 🤖 |
+| 1 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | 2.353.179 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 105 / 13 / 0 / 0 | 130 su 130 | 🤖 |
 | 2 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | 1.584.560 | 2025 | ✅ | — | 106 / 18 / 0 / 0 | 104 su 104 | 🤖 |
 | 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 26 / 15 / 0 / 0 | 13 su 47 | 📝 |
 | 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 34 / 8 / 0 / 0 | 15 su 130 | 📝 |
 | 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | termination_notice | 60 / 45 / 0 / 0 | 9 su 354 | 📝 |
 | 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 22 / 9 / 0 / 0 | 9 su 115 | 📝 |
 | 7 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 4 / 6 / 0 / 0 | da leggere | 📝 |
-| 8 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | lavoro domestico | 804.464 | - | ⚠️ | base_salary | 47 / 16 / 0 / 0 | 69 su 69 | 🤖 |
-| 9 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | lavoro domestico | 804.464 | - | ⚠️ | base_salary | 24 / 5 / 0 / 0 | 68 su 68 | 🤖 |
-| 10 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | lavoro domestico | 804.464 | 2025 | ⚠️ | base_salary | 48 / 2 / 0 / 0 | 69 su 69 | 🤖 |
+| 8 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 47 / 16 / 0 / 0 | 69 su 69 | 🤖 |
+| 9 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 24 / 5 / 0 / 0 | 68 su 68 | 🤖 |
+| 10 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | lavoro domestico | 804.464 | 2025 | ⏳ | base_salary (dal 01/01/2027) | 48 / 2 / 0 / 0 | 69 su 69 | 🤖 |
 | 11 | A011 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | agricoltura | circa 600.000 | 2026 | ✅ | — | 33 / 8 / 0 / 0 | 148 su 148 | 🤖 |
 | 12 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | 592.364 | - | ✅ | — | 80 / 0 / 0 / 0 | 153 su 153 | 🤖 |
 | 13 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | 592.364 | - | ✅ | — | 72 / 5 / 0 / 0 | 122 su 122 | 🤖 |
@@ -45,18 +55,18 @@ Nessuna percentuale li mescola: un contratto può essere coperto del tutto e res
 | 18 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | 531.762 | 2024 | ✅ | — | 201 / 3 / 0 / 0 | 119 su 119 | 🤖 |
 | 19 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | 531.762 | 2024 | ✅ | — | 183 / 29 / 0 / 0 | 151 su 151 | 🤖 |
 | 20 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | 513.858 | 2024 | ✅ | — | 177 / 41 / 0 / 0 | 203 su 203 | 🤖 |
-| 21 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | 383.068 | - | ⚠️ | base_salary | 106 / 15 / 0 / 0 | 185 su 185 | 🤖 |
+| 21 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | 383.068 | - | ⏳ | base_salary (dal 01/06/2027) | 106 / 15 / 0 / 0 | 185 su 185 | 🤖 |
 | 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382.820 | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 12 su 169 | 📝 |
 | 23 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | 370.134 | - | ✅ | — | 80 / 59 / 0 / 0 | 117 su 117 | 🤖 |
 | 24 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | 368.373 | - | ⚠️ | base_salary | 143 / 16 / 0 / 0 | 78 su 81 | 📝 |
-| 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368.373 | - | ⚠️ | base_salary | 173 / 24 / 0 / 0 | 78 su 78 | 🤖 |
+| 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368.373 | - | ⏳ | base_salary (dal 01/03/2029) | 173 / 24 / 0 / 0 | 78 su 78 | 🤖 |
 | 26 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | 366.342 | 2025 | ⚠️ | inps_employer | 60 / 10 / 0 / 0 | 302 su 302 | 🤖 |
 | 27 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | 366.342 | - | ✅ | — | 103 / 22 / 0 / 0 | 89 su 89 | 🤖 |
 | 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317.554 | - | ✅ | — | 60 / 35 / 0 / 0 | 151 su 151 | 🤖 |
 | 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291.295 | 2023 | ⚠️ | base_salary, sunday_holiday | 414 / 2 / 0 / 0 | 233 su 233 | 📝 |
-| 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | - | ⚠️ | base_salary | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
+| 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | - | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | - | ✅ | — | 290 / 10 / 0 / 0 | 40 su 331 | 📝 |
-| 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | - | ⚠️ | base_salary | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
+| 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | - | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 14 su 166 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | - | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
 | 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | - | ✅ | — | 134 / 0 / 0 / 0 | 155 su 155 | 📝 |
@@ -71,7 +81,7 @@ Nessuna percentuale li mescola: un contratto può essere coperto del tutto e res
 | 44 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | 129.883 | - | ✅ | — | 50 / 2 / 0 / 0 | 88 su 88 | 🤖 |
 | 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123.298 | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 11 su 524 | 📝 |
 | 46 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | 116.360 | - | ✅ | — | 11 / 51 / 0 / 0 | da leggere | 📝 |
-| 47 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | 112.376 | - | ⚠️ | base_salary | 36 / 98 / 0 / 0 | 33 su 267 | 📝 |
+| 47 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | 112.376 | - | ⏳ | base_salary (dal 01/01/2027) | 36 / 98 / 0 / 0 | 33 su 267 | 📝 |
 | 48 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | 111.699 | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 19 su 167 | 📝 |
 | 49 | K700 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | Servizi postali | 109.180 | 2024 | ✅ | — | 21 / 50 / 0 / 0 | 7 su 156 | 📝 |
 | 50 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | 94.732 | 2025 | ✅ | — | 141 / 0 / 0 / 0 | 127 su 127 | 🤖 |
@@ -84,7 +94,7 @@ Nessuna percentuale li mescola: un contratto può essere coperto del tutto e res
 | 57 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | 71.518 | 2025 | ✅ | — | 59 / 28 / 0 / 0 | 12 su 150 | 📝 |
 | 58 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | 69.707 | 2025 | ✅ | — | 95 / 17 / 0 / 0 | 126 su 126 | 🤖 |
 | 59 | G011 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | grafica-editoria | 65.528 | - | ✅ | termination_notice | 11 / 113 / 0 / 0 | 18 su 164 | 📝 |
-| 60 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | 65.227 | 2024 | ⚠️ | base_salary | 129 / 7 / 0 / 0 | 256 su 256 | 🤖 |
+| 60 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | 65.227 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 129 / 7 / 0 / 0 | 256 su 256 | 🤖 |
 | 61 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | 63.999 | - | ✅ | — | 45 / 67 / 0 / 0 | 24 su 128 | 📝 |
 | 62 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | 60.735 | - | ✅ | — | 85 / 1 / 0 / 0 | 5 su 246 | 📝 |
 | 63 | A016 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | cooperative e consorzi agricoli — impiegati e operai agricoli | circa 60.000 | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 17 su 141 | 📝 |

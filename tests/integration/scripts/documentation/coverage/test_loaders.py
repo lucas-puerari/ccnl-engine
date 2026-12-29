@@ -12,6 +12,7 @@ from ccnl_engine.capability.loaders import (
 from scripts.documentation.coverage.listing import render_contracts_index
 from scripts.documentation.coverage.loaders import (
     SCOPES,
+    CoverageCells,
     build_coverage_report,
     bundled_ccnls,
     capability_scope,
@@ -54,7 +55,18 @@ def test_core_is_partial_only_when_the_contract_limits_a_core_capability() -> No
 
     assert rows["energia-petrolio-confindustria"].cells.core == "✅"
     assert rows["sanita-aran"].cells.core == "⚠️"
-    assert len({row.cells.core for row in rows.values()}) == 2
+    assert {row.cells.core for row in rows.values()} == {"✅", "⏳", "⚠️"}
+
+
+def test_a_contract_that_only_waits_for_a_publication_names_the_day() -> None:
+    """Complete until then: a gap of today keeps the warning."""
+    year = latest_catalog_year()
+    rows = {row.ccnl_id: row for row in build_coverage_report(year).ccnl_rows}
+
+    commercio = rows["commercio-confcommercio"].cells
+    assert commercio == CoverageCells("⏳", "base_salary (dal 01/10/2027)")
+    assert rows["pelli-cuoio-industria-assopellettieri"].cells.core == "⚠️"
+    assert rows["multiservizi-anip"].cells == CoverageCells("⚠️", "base_salary")
 
 
 def test_every_capability_has_one_scope_listed_once() -> None:

@@ -20,6 +20,7 @@
       "UILTUCS-UIL",
       "FEDERCOLF"
     ],
+    "agreement_date": "2025-10-28",
     "sources": [
       {
         "document_id": "associazionedomina-it-wp-content-uploads-2026-02-tabella-minimi-retributivi-2026",
@@ -3340,7 +3341,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "742a5379cf48df476a692bf98271e681320358205108519dfba0b071fb658d72",
+    "source_hash": "967ba369b759596650fd21bea5edf5e2edf24610726e46f9a93acb17f1a7b8b0",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
