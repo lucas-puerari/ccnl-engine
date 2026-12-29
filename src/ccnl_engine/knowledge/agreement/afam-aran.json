@@ -6149,7 +6149,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "7667864ecf80b63aa232a4bda98a70ac1571290b3e2a098b35ec2ab3746e8075",
+    "source_hash": "8f9e86b26c933e4a11a0884f9f463d604b2b94fa5640c4ee2d37307a2b64a7e5",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6378,7 +6378,7 @@
           "section": "Art. 11(1), (8)-(9)",
           "quote": "intera retribuzione fissa mensile, con esclusione di ogni altro compenso accessorio, comunque denominato, per i primi nove mesi di assenza."
         },
-        "transformation": "Over the preceding three years the 18-month comporto has 270 days at 100%, 90 at 90% and 180 at 50%; qualified certified therapies are left out and paid in full. Fixed accessory allowances are excluded from sick pay, including the first ten days under art. 71 D.L. 112/2008."
+        "transformation": "Art. 11 c. 8(a), PDF p. 11: fixed continuous accessory pay of technical and administrative staff is due for illnesses shorter than 15 working days; for the first ten sick days art. 71 D.L. 112/2008 cuts accessory pay. CIA is restored on paid days after day ten of a qualifying short illness. Without a stated working pattern the calendar illness is counted on five weekdays; six-day schedules require caller verification. Other accessory pay stays excluded."
       },
       "owed": {
         "excluded": [
@@ -6390,6 +6390,10 @@
           "RPD_0",
           "RPD_15",
           "RPD_28"
+        ],
+        "short_illness_accessory_workdays": 15,
+        "short_illness_accessory_codes": [
+          "CIA"
         ]
       },
       "first_days_without_accessory_pay": 10,

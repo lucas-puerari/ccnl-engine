@@ -211,6 +211,97 @@ def _segment_pay(
     return advanced, integration, _ZERO
 
 
+def _short_accessory(
+    segment: SickDaySegment,
+    episode: SicknessEpisode,
+    rules: SickPayRules,
+    quota: DailyQuota,
+    chain: MonthlyPayChain,
+    unit: Decimal,
+) -> Decimal:
+    """Restore the fixed accessory of a short illness after the statutory cut.
+
+    Returns:
+        The accessory pay owed after the first ten days, or zero.
+    """
+    short = rules.ccnl.owed
+    if (
+        short is None
+        or short.short_illness_accessory_workdays is None
+        or segment.first_index <= (rules.ccnl.first_days_without_accessory_pay or 0)
+        or segment.kind not in _PAID_KINDS
+    ):
+        return _ZERO
+    # Without a stated schedule, use the five-day working week, favouring the
+    # worker where the text counts working rather than calendar days.
+    workdays = sum(
+        (episode.started_on.toordinal() - 1 + offset) % 7 < 5
+        for offset in range((episode.ended_on - episode.started_on).days + 1)
+    )
+    if workdays >= short.short_illness_accessory_workdays:
+        return _ZERO
+    monthly = sum(
+        (
+            value
+            for allowance, value in chain.allowances
+            if allowance.code in short.short_illness_accessory_codes
+        ),
+        _ZERO,
+    )
+    rate = segment.ccnl_rate
+    share = segment.worker_rate if rate is None else rate
+    if rules.pay_share:
+        share /= rules.pay_share
+    return money(monthly * unit * share / quota.divisor)
+
+
+def _restored_accessory(
+    paid: tuple[Decimal, Decimal, Decimal],
+    segment: SickDaySegment,
+    episode: SicknessEpisode,
+    rules: SickPayRules,
+    quota: DailyQuota,
+    chain: MonthlyPayChain,
+    unit: Decimal,
+) -> tuple[Decimal, Decimal, Decimal] | None:
+    """Restore accessory pay for protected days or eligible short illnesses.
+
+    Returns:
+        Restored payment, or ``None`` if no accessory is due.
+    """
+    protected = _accessory_exempt(episode, segment.first)
+    if episode.service_cause is True and not rules.ccnl.service_cause_full_pay:
+        protected = (
+            episode.serious_illness is True
+            or segment.first in (episode.excluded_comporto_days or ())
+            or any(
+                first <= segment.first <= last
+                for first, last in episode.hospital_stays or ()
+            )
+        )
+    if protected and segment.kind in _PAID_KINDS:
+        excluded = rules.ccnl.owed.excluded if rules.ccnl.owed else ()
+        restored = money(
+            sum(
+                (
+                    value
+                    for allowance, value in chain.allowances
+                    if allowance.accessory_pay and allowance.code in excluded
+                ),
+                _ZERO,
+            )
+            * unit
+            / quota.divisor
+        )
+    else:
+        restored = _short_accessory(segment, episode, rules, quota, chain, unit)
+        if not restored:
+            return None
+    if segment.kind is SickDayKind.CARENZA:
+        return paid[0], paid[1], paid[2] + restored
+    return paid[0], paid[1] + restored, paid[2]
+
+
 def _without_accessory(
     paid: tuple[Decimal, Decimal, Decimal],
     segment: SickDaySegment,
@@ -227,34 +318,9 @@ def _without_accessory(
     """
     limit = rules.ccnl.first_days_without_accessory_pay
     excluded_codes = rules.ccnl.owed.excluded if rules.ccnl.owed else ()
-    protected = _accessory_exempt(episode, segment.first)
-    if episode.service_cause is True and not rules.ccnl.service_cause_full_pay:
-        protected = (
-            episode.serious_illness is True
-            or segment.first in (episode.excluded_comporto_days or ())
-            or any(
-                first <= segment.first <= last
-                for first, last in episode.hospital_stays or ()
-            )
-        )
-    if protected and segment.kind in _PAID_KINDS:
-        # An allowance omitted from ordinary sick pay is still owed in full
-        # on a certified protected day (therapy, hospital or service cause).
-        restored = money(
-            sum(
-                (
-                    value
-                    for allowance, value in chain.allowances
-                    if allowance.accessory_pay and allowance.code in excluded_codes
-                ),
-                _ZERO,
-            )
-            * unit
-            / quota.divisor
-        )
-        if segment.kind is SickDayKind.CARENZA:
-            return paid[0], paid[1], paid[2] + restored
-        return paid[0], paid[1] + restored, paid[2]
+    restored = _restored_accessory(paid, segment, episode, rules, quota, chain, unit)
+    if restored is not None:
+        return restored
     if limit is None or segment.first_index > limit or segment.kind not in _PAID_KINDS:
         return paid
     monthly = sum(

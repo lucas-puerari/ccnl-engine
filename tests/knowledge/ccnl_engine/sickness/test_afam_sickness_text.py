@@ -80,6 +80,31 @@ def test_certified_therapy_keeps_full_pay() -> None:
     assert _pay(361, therapy=True) == 100
 
 
+def test_short_technical_illness_retains_cia_after_day_ten() -> None:
+    """2005 art. 11 c. 8(a), PDF p. 11: 10 weekdays in 14 calendar days.
+
+    For a 14-day illness from March 2, the first ten lose CIA
+    (EUR 126.98 x 10/30 = EUR 42.33); days 11-14 retain EUR 16.93
+    (EUR 126.98 x 4/30), unlike a cut of EUR 59.26 over all 14 days.
+    """
+    result = commercio_run(
+        SicknessEpisode("march", date(2026, 3, 2), date(2026, 3, 15)),
+        ccnl_id="afam-aran",
+        level_code="ASSISTENTE",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    sick = sum(
+        (item.amount for item in result.pay_items if item.kind == "sickness_item"),
+        Decimal(0),
+    )
+    withheld = sum(
+        (item.amount for item in result.pay_items if item.kind == "absence_deduction"),
+        Decimal(0),
+    )
+    assert withheld - sick == Decimal("42.33")
+
+
 def test_first_ten_days_leave_out_accessory_pay() -> None:
     """Art. 71 of D.L. 112/2008 excludes CIA from the first ten sick days."""
     result = commercio_run(

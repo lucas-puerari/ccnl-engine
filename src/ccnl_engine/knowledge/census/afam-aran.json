@@ -521,7 +521,7 @@
         "section": "Art. 170"
       },
       "discriminant": "afam_staff_treatment",
-      "rule": "ccnl/afam-aran:medical_leave",
+      "rule": "CCNL AFAM 2005 art. 11 c. 8(a) PDF p. 11: technical/admin accessory fixed continuous pay for illnesses shorter than 15 working days; art. 71 D.L. 112/2008 removes the first ten sick days only.",
       "calculation": "medical_leave",
       "state": "implemented",
       "scenarios": [
