@@ -59,6 +59,10 @@ print(comparison.matches)  # False: the net of the payslip is lower
 A difference is not yet an error of the payslip: `result.blockers` lists the
 facts the engine does not know, such as the municipality and the months before.
 
+If the amount of a contract looks wrong,
+[report it](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml):
+a few short fields, no payslip and no personal data.
+
 ## Simulate a year of pay
 
 State the CCNL, the level and the type of contract.
