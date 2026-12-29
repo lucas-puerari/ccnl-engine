@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "161c334bb8f702bdc8039260bdda5572b9960dafae0b0eb043f5d7150fc42314",
+    "source_hash": "e52fcf6ec516e324a901f215d71822c2b5b2bc7f3232e1f341c2213c14cd7067",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4640,7 +4640,33 @@
           "transformation": "The sanctioned amount is withheld up to four hours of remuneration, calculated with the contractual hourly divisor."
         }
       }
-    ]
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+          },
+          "page": "25",
+          "section": "Art. 44 cc. 1-4 (contributi sindacali)",
+          "quote": "I dipendenti hanno la facoltà di rilasciare delega, a favore dell’organizzazione sindacale da loro prescelta, per la riscossione di quota mensile dello stipendio per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari."
+        },
+        "transformation": "The written delegation states the monthly amount, supplied by the caller; the withholding starts in the month following the delegation and stops in the month following revocation. The monthly quota applies to twelve monthly payslips, not the extra month.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-29T14:19:44.608699+00:00",
+          "verification_status": "verified",
+          "verified_by": "manual review",
+          "verified_at": "2026-12-29T14:19:44.608699+00:00"
+        }
+      }
+    }
   },
   "verification": {
     "readiness": "draft",

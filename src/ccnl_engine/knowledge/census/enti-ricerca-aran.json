@@ -1862,7 +1862,7 @@
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply DPR 171/1991 per-km allowance to qualifying inspection locations within 30km; test."
+      "remediation": "1996 art. 47 c. 5 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for inspections."
     },
     {
       "id": "travel_reimbursement_interrupted_leave",
@@ -1875,9 +1875,9 @@
       "discriminant": "interrupted_leave",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse documented travel and prepaid vacation after service recall; test."
+      "remediation": "2002 art. 6 c. 11 p. 11: \"rimborso delle spese documentate\" and \"spese anticipate\"; no payroll wage is owed for documented expenses; mission allowance suppressed from 2006."
     },
     {
       "id": "travel_reimbursement_remote_shift_km",
@@ -1892,7 +1892,7 @@
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply referenced DPR 171/1991 per-km allowance for non-public-transport remote shift locations; test."
+      "remediation": "1996 art. 47 c. 4 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for remote shifts."
     },
     {
       "id": "travel_reimbursement_researcher_training",
@@ -1905,9 +1905,9 @@
       "discriminant": "researcher_training",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Apply mission compensation and approved stay contribution during research training away from headquarters; test."
+      "remediation": "2002 art. 61 c. 5, 2017 collection p. 117: \"contributo alle spese di soggiorno\" is body-funded expenses, not payroll wages; mission allowance suppressed from 2006."
     },
     {
       "id": "travel_reimbursement_training_trip",
@@ -1920,9 +1920,9 @@
       "discriminant": "training_trip",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay authorized training travel and mission entitlements on applicable conditions; test."
+      "remediation": "2002 art. 51 c. 9, 2017 collection p. 115: \"rimborso delle spese di viaggio\" is not payroll wages; mission allowance suppressed from 2006."
     },
     {
       "id": "union_detachment_pay_continued",
@@ -1935,9 +1935,9 @@
       "discriminant": "continued",
       "rule": "no computing bundle path; unsigned ARAN compilation reference only",
       "calculation": "union_detachment_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm signed source; implement continued fixed pay during union detachment and test."
+      "remediation": "2006 art. 40 c. 1, 2017 collection p. 26: \"compete la retribuzione individuale mensile\"; no union leave event exists, so fixed monthly pay stays unchanged."
     },
     {
       "id": "union_dues_voluntary_payroll_deduction",
@@ -1948,11 +1948,13 @@
         "section": "Art. 44, commi 1-4"
       },
       "discriminant": "voluntary_payroll_deduction",
-      "rule": "ccnl/enti-ricerca-aran:union_dues",
+      "rule": "ccnl/enti-ricerca-aran:work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct consented union contributions at the individually delegated rate; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_written_union_delegation_withholds_the_individually_set_share"
+      ],
+      "remediation": "2002 art. 44 cc. 1-4 p. 25: \"quota mensile dello stipendio\"; the written delegation supplies EUR 17, withheld monthly from net."
     },
     {
       "id": "union_leave_fixed_pay",
@@ -1980,9 +1982,11 @@
       "discriminant": "family_recovery",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay during family-member recovery leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[family_recovery]"
+      ],
+      "remediation": "2002 art. 18 bis c. 2, 2017 collection p. 76: \"aspettativa per motivi di famiglia\"; the approved month takes off EUR 2,170.13."
     },
     {
       "id": "unpaid_leave_fixed_term_ten_days",
@@ -1993,11 +1997,13 @@
         "section": "Art. 142, comma 1(d)"
       },
       "discriminant": "fixed_term_ten_days",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave (AbsenceEvent; 15 signed days)",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify the signed fixed-term leave provision; implement 10-day unpaid entitlement and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_fixed_term_unpaid_permission_uses_signed_fifteen_day_limit"
+      ],
+      "remediation": "2024 art. 142 c. 1(d) p. 168: \"massimo di 15 giorni complessivi\" (not ten); the approved 80 hours take off EUR 1,085.07."
     },
     {
       "id": "unpaid_leave_personal_twelve_months",
@@ -2010,9 +2016,11 @@
       "discriminant": "personal_twelve_months",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay and seniority for approved personal leave max 12 months in three years; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_unpaid_dues_text.py::test_approved_unpaid_leave_suspends_monthly_pay[personal_family]"
+      ],
+      "remediation": "2002 art. 12 c. 1, 2017 collection p. 70: \"senza retribuzione e senza decorrenza dell’anzianità\"; approved March takes off EUR 2,170.13."
     },
     {
       "id": "unpaid_leave_phd_scholarship",
