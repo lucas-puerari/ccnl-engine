@@ -4,7 +4,7 @@ Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze
 
 Per la sospensione cautelare penale usa `AbsenceEvent` con `reason="criminal_case_suspension"`, `event_date`, `end_date` e le ore del periodo: il CCNL paga metà tabellare e l'anzianità individuale intera.
 Indica l'importo mensile di RIA eventualmente dovuta in `ria_monthly`; se manca, il motore segnala la quota non conosciuta.
-L'assegno familiare resta dovuto quando spettante e il conguaglio dopo la sentenza si dichiara come `ArrearsEvent` dell'importo accertato.
+L'assegno familiare spettante si paga con `BonusEvent(kind="family_allowance", amount=...)`, mentre il conguaglio dopo la sentenza si dichiara come `ArrearsEvent` dell'importo accertato.
 
 ## Un'ora, senza superare il giorno { #one-hour-and-no-more-than-the-day }
 

@@ -5650,7 +5650,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cf55cc65aa67f0a4104b7c59687a48eefaa9c4d9692b6c345785b7680fdda71c",
+      "source_hash": "38c402bd55ed4eec941f2573262b8745825cf2ce42f2761a70da625017449b94",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "pay_item/italy.json.gz",

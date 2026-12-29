@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent, BonusEvent
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
@@ -91,6 +91,36 @@ def test_partial_month_and_stated_individual_seniority() -> None:
     assert result.unpaid_absence_deduction == Decimal("262.03")
     assert result.paid_gross == Decimal("1341.36")
     assert not any(i.code == "criminal_suspension_ria_unstated" for i in result.issues)
+
+
+def test_family_allowance_remains_payable_when_caller_states_it() -> None:
+    """2024 art. 27 c. 7 p. 40: EUR 40 family allowance on EUR 757.30.
+
+    Family allowance is neither salary nor an IRPEF, INPS or TFR base.
+    Its entitlement and amount are declared by the employer.
+    """
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(160),
+            end_date=date(2026, 3, 31),
+            reason="criminal_case_suspension",
+        ),
+        BonusEvent(date(2026, 3, 10), Decimal(40), kind="family_allowance"),
+        ccnl_id="istruzione-ricerca-aran",
+        level_code="COLLABORATORE_SCOLASTICO",
+        category=WorkerCategory.OPERAIO,
+        weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+    assert result.paid_gross == Decimal("797.30")
+    assert result.progressives.inps_base == Decimal("757.30")
+    assert result.progressives.taxable == Decimal("688.01")
+    assert result.progressives.tfr_accrued == Decimal("56.10")
+    assert any(
+        item.kind == "family_allowance_earning" and item.amount == Decimal(40)
+        for item in result.pay_items
+    )
 
 
 def test_february_whole_month_has_a_whole_indemnity() -> None:

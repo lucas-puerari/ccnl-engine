@@ -41,6 +41,7 @@ _BONUS_KINDS: dict[str, str] = {
     "productivity_bonus": "productivity_bonus_earning",
     "contract_renewal": "contract_renewal_earning",
     "commission": "commission_earning",
+    "family_allowance": "family_allowance_earning",
 }
 
 
@@ -154,6 +155,8 @@ def _standard_event_item(
             amount=gross,
             kind="commission_earning"
             if event.kind == "commission"
+            else "family_allowance_earning"
+            if event.kind == "family_allowance"
             else "bonus_earning",
         )
         return bonus, _BONUS_KINDS.get(event.kind, "bonus_earning")

@@ -96,7 +96,9 @@ class NightHolidayShiftEarning(PayItemBase):
 class BonusEarning(PayItemBase):
     """One-time bonus payment (una tantum, gratifica), or a sales commission."""
 
-    kind: Literal["bonus_earning", "commission_earning"] = "bonus_earning"
+    kind: Literal["bonus_earning", "commission_earning", "family_allowance_earning"] = (
+        "bonus_earning"
+    )
 
 
 class ProductivityBonusEarning(PayItemBase):

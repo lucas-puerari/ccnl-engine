@@ -155,8 +155,9 @@ def price(
     issues.append(
         _notice(
             "criminal_suspension_family",
-            "Family allowance remains due if eligible; state family entitlement "
-            "separately. A later judicial settlement is an ArrearsEvent of "
+            "Family allowance remains due if eligible; state its awarded "
+            "amount as BonusEvent(kind='family_allowance') separately. "
+            "A later judicial settlement is an ArrearsEvent of "
             "the amount determined by the employer.",
             work,
         )

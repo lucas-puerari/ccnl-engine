@@ -19,6 +19,20 @@
     "legal_basis": "Art. 51 TUIR"
   },
   {
+    "policy_id": "it/earning/family_allowance",
+    "policy_version": "2026.1",
+    "kinds": [
+      "family_allowance_earning"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "exempt",
+    "contribution": "excluded",
+    "tfr": "excluded",
+    "cost": "employee_cash",
+    "legal_basis": "Assegno per il nucleo familiare, D.L. 69/1988 art. 2; not salary or consideration for work; caller states the benefit awarded."
+  },
+  {
     "policy_id": "it/earning/loyalty_premium",
     "policy_version": "2026.1",
     "kinds": [
