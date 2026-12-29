@@ -58,6 +58,7 @@ def _rules(
                 entitlement=None,
                 owed=SimpleNamespace(
                     missed_check_days=lost_days,
+                    missed_check_until_end=False,
                     missed_check_share=Decimal("0.4"),
                     excluded_after_days=0,
                 ),

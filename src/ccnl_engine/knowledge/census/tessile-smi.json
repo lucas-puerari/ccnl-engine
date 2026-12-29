@@ -3050,7 +3050,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cotton_weaving_text.py::test_cotton_weaving_after_eighteen_months",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cotton_weaving_text.py::test_cotton_weaving_before_eighteen_months"
       ],
-      "remediation": ""
+      "remediation": "Capitolo VII Cotone L3: level 2 for the first 18 complete months at level 2, then level 3; verify the passage against the worker's recorded service."
     },
     {
       "id": "worker_category_cutter_18_month",

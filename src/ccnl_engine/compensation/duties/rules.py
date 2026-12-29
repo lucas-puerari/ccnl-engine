@@ -127,6 +127,8 @@ def duties_rules(request: PeriodCalculationRequest, ccnl: CCNL) -> tuple[Rule, .
     retention = (
         None if ccnl.work_rules is None else ccnl.work_rules.replacement_retention
     )
+    if clause is None and retention is None:
+        return ()
     if not _touched(request) and not any(
         d.replaces_absent is True and d.ended_on is not None
         for d in request.higher_duties

@@ -202,6 +202,37 @@ def test_an_allowance_not_in_proportion_stays_whole() -> None:
     assert flat.hours_for(Decimal("0.5")) == 40
 
 
+def test_an_allowance_requires_exactly_one_limit() -> None:
+    """Neither limit and two limits both make an ambiguous entitlement."""
+    rules = load_ccnl("tessile-smi").work_rules
+    assert rules is not None
+    assert rules.study_permits is not None
+    allowance = rules.study_permits.university_exam
+    assert allowance is not None
+    for hours in (None, Decimal(150)):
+        with pytest.raises(ValueError, match="exactly one hours limit"):
+            type(allowance).model_validate({
+                **allowance.model_dump(),
+                "hours": hours,
+                "per_event_hours": None if hours is None else Decimal(8),
+            })
+
+
+def test_per_exam_hours_are_prorated_without_an_annual_limit() -> None:
+    """Eight hours per exam remain eight without a proportionality clause."""
+    rules = load_ccnl("tessile-smi").work_rules
+    assert rules is not None
+    assert rules.study_permits is not None
+    allowance = rules.study_permits.university_exam
+    assert allowance is not None
+    assert allowance.hours is None
+    assert allowance.per_event_hours == Decimal(8)
+    assert allowance.hours_for(None) == Decimal(8)
+    assert allowance.hours_for(Decimal("0.5")) == Decimal(8)
+    proportional = allowance.model_copy(update={"part_time_proportional": True})
+    assert proportional.hours_for(Decimal("0.5")) == Decimal(4)
+
+
 @pytest.mark.parametrize("ccnl", [None, "no-rules", "none", "one"])
 def test_a_ccnl_without_the_allowance_refuses_the_event(ccnl: str | None) -> None:
     """No CCNL, no work rules, no study permits, or not of that kind."""

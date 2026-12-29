@@ -128,7 +128,7 @@ def _ctx(
     return SimpleNamespace(
         contract=contract,
         worker_category=category,
-        request=SimpleNamespace(roles=None),
+        request=SimpleNamespace(roles=None, employer=SimpleNamespace(subsector=None)),
     )
 
 

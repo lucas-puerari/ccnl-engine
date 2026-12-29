@@ -4918,7 +4918,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ee5a6eaad39847d00cec6ad25ab10a8ee7c6c84420090b3355be33ca4271ca8c",
+      "source_hash": "676c13b02a6fb390949fb70f939cc1c176f71fda1e7913608a67cd80af0078d7",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/tessile-smi.json.gz",

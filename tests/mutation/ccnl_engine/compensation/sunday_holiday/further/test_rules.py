@@ -69,6 +69,7 @@ def _ctx(
         "events": events,
         "employer": SimpleNamespace(
             patron_saint_day=patron,
+            subsector=None,
             legacy_section_applicable=None,
             options={},
         ),
