@@ -968,7 +968,7 @@
       "variant": "accrued_increases",
       "clause": "Art. 13, comma 2",
       "text": 0,
-      "page": 12,
+      "page": 9,
       "quote": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro.",
       "requirement_ids": [
         "termination_tfr_accrued_increases"
@@ -1342,8 +1342,8 @@
       "variant": "research",
       "clause": "Art. 12",
       "text": 0,
-      "page": 12,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 9,
+      "quote": "Gli stipendi tabellari, come rideterminati dalle tabelle C3 e C4 del CCNL 23/12/2025, sono incrementati",
       "requirement_ids": [
         "termination_tfr_research"
       ]
@@ -1353,8 +1353,8 @@
       "variant": "research_2024",
       "clause": "Art. 25",
       "text": 1,
-      "page": 38,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "page": 36,
+      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
       "requirement_ids": [
         "termination_tfr_research_2024"
       ]
