@@ -161,9 +161,11 @@
       "discriminant": "school_32_days",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers encodes 30/32 days (36 service months); engine reads this field. Verify every applicable cell against Art. 13, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for annual_leave_school_32_days; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
+      ],
+      "remediation": "Art. 13 cc. 2-4 pp. 23-24: \"32 giorni lavorativi\" after three years, 30 before; March credits the corresponding twelfth."
     },
     {
       "id": "annual_leave_school_ata_probation_exit",
@@ -178,7 +180,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_school_ata_probation_exit established in the school-only bundle/engine. Implement Art. 45 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 45 c. 7 p. 50: \"ferie maturate e non godute\"; EUR 1,514.59/month salary basis; termination leave cashout rule and daily basis not configured."
     },
     {
       "id": "annual_leave_school_prorated",
@@ -191,9 +193,11 @@
       "discriminant": "school_prorated",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.leave_rules encodes dated school profile/fascia values; engine reads this field. Verify every applicable cell against Art. 13, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for annual_leave_school_prorated; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_annual_leave_tiers_and_service_month"
+      ],
+      "remediation": "Art. 13 c. 6 p. 24: \"in proporzione dei dodicesimi\"; over 15 days accrues one twelfth, 15 days accrues zero."
     },
     {
       "id": "annual_leave_school_termination_cashout",
@@ -221,9 +225,11 @@
       "discriminant": "school_vertical_part_time",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_school_vertical_part_time established in the school-only bundle/engine. Implement Art. 39 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_leave_pay_text.py::test_vertical_teacher_week_prorates_leave_not_just_wages"
+      ],
+      "remediation": "Art. 39 c. 11 p. 44: \"numero di giorni proporzionato\"; three of six weekdays accrue half the full-time leave."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -251,9 +257,9 @@
       "discriminant": "functionaries_98",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for ata_allowance_functionaries_98 established in the school-only bundle/engine. Implement Art. 74 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 74 c. 3 p. 92: \"98 Euro/mese\" replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50 (109.50); no computed month uses 98."
     },
     {
       "id": "ata_allowance_school",
@@ -266,9 +272,13 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for ata_allowance_school established in the school-only bundle/engine. Implement Art. 73 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[ASSISTENTE-104.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]"
+      ],
+      "remediation": "Art. 73 c. 1 lett. c p. 91: \"compenso individuale accessorio\"; current 2027 Tabella A5 p. 17 pays 94.60/104.20/116.60 monthly."
     },
     {
       "id": "ata_allowance_school_2024_area",
@@ -281,9 +291,9 @@
       "discriminant": "school_2024_area",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for ata_allowance_school_2024_area established in the school-only bundle/engine. Implement Tabella E1.4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Tabella E1.4 p. 255: \"Compenso Individuale Accessorio (CIA)\" at 98,00 for Funzionari; replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50."
     },
     {
       "id": "back_pay_reinstated_acquittal",
@@ -296,9 +306,11 @@
       "discriminant": "reinstated_acquittal",
       "rule": "ccnl/istruzione-ricerca-aran:back_pay",
       "calculation": "back_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for back_pay_reinstated_acquittal established in the school-only bundle/engine. Implement Art. 28 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_reinstatement_salary_arrears_from_court_and_past_period"
+      ],
+      "remediation": "Art. 28 c. 4 p. 43: \"tutti gli assegni\" less presence items; unpaid month supplied by employer pays tabellare as arrears event."
     },
     {
       "id": "base_salary_ata_part_time",
@@ -311,9 +323,11 @@
       "discriminant": "ata_part_time",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle provides repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods and the engine reads salary/accrual fields. Collect an exact CCNL-specific payroll test for base_salary_ata_part_time asserting the proportional salary or accrued termination payment; check scope and monetary equality against Art. 58."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_ata_half_time_tabellare"
+      ],
+      "remediation": "Art. 58 c. 10 p. 59: \"proporzionale alla prestazione lavorativa\"; A2 p. 15 salary scales by 18/36 hours."
     },
     {
       "id": "base_salary_ata_reverted",
@@ -326,9 +340,11 @@
       "discriminant": "ata_reverted",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_ata_reverted established in the school-only bundle/engine. Implement Art. 61 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_return_to_original_ata_qualification"
+      ],
+      "remediation": "Art. 61 c. 2 p. 61: \"trattamento ... che gli sarebbe spettato\"; original ATA level supplied by caller pays its 2026 A2 p. 15 salary."
     },
     {
       "id": "base_salary_overseas_fixed_term_resident",

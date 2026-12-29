@@ -88,10 +88,14 @@ def test_nonresident_site_allowance_is_an_individual_monthly_fact() -> None:
 
 @pytest.mark.parametrize(
     ("level", "expected"),
-    [("COLLABORATORE_SCOLASTICO", "94.60"), ("ASSISTENTE", "104.20")],
+    [
+        ("COLLABORATORE_SCOLASTICO", "94.60"),
+        ("ASSISTENTE", "104.20"),
+        ("FUNZIONARIO_ED_ESPERTO", "116.60"),
+    ],
 )
 def test_2027_ata_cia_from_replacement_table(level: str, expected: str) -> None:
-    """2027 table A5 p. 17: collaborator 94.60, assistant 104.20 on 12 months."""
+    """2027 A5 p. 17: collaborator 94.60, assistant 104.20, functionary 116.60."""
     hired = date(2026, 1, 1)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -101,7 +105,9 @@ def test_2027_ata_cia_from_replacement_table(level: str, expected: str) -> None:
                 ccnl_id=_ID,
                 level_code=level,
                 category=(
-                    WorkerCategory.IMPIEGATO
+                    WorkerCategory.QUADRO
+                    if level == "FUNZIONARIO_ED_ESPERTO"
+                    else WorkerCategory.IMPIEGATO
                     if level == "ASSISTENTE"
                     else WorkerCategory.OPERAIO
                 ),
