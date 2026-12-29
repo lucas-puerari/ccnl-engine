@@ -46,15 +46,44 @@ def test_the_sector_of_the_ccnl_keeps_the_ccnl() -> None:
 
 
 @pytest.mark.parametrize(
-    ("ccnl", "sector"),
+    ("ccnl_id", "sector"),
     [
-        (_LOGISTICA, TaxSector.PUBBLICA_AMMINISTRAZIONE),
-        (_METAL, TaxSector.TERZIARIO),
+        ("commercio-confcommercio", TaxSector.INDUSTRIA),
+        ("metalmeccanico-federmeccanica", TaxSector.TERZIARIO),
+        ("acconciatura-estetica-confartigianato", TaxSector.TERZIARIO),
+        ("pulizia-artigianato-confartigianato", TaxSector.INDUSTRIA),
     ],
 )
-def test_a_sector_the_ccnl_does_not_list_is_rejected(
-    ccnl: object, sector: TaxSector
+def test_a_firm_states_the_sector_of_its_activity(
+    ccnl_id: str, sector: TaxSector
+) -> None:
+    """Art. 49 L. 88/1989: the activity decides; outside the crafts no FSBA."""
+    own = load_ccnl(ccnl_id)
+    ccnl, open_sectors = with_employer_sector(own, sector)
+
+    assert ccnl.meta.tax_sector is sector
+    assert ccnl.parameters.solidarity_fund is None
+    assert ccnl.levels == own.levels
+    assert open_sectors == ()
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "sector"),
+    [
+        ("logistica-trasporto-confetra", TaxSector.PUBBLICA_AMMINISTRAZIONE),
+        # The CCNL holds no FSBA, which an artisan firm owes.
+        ("metalmeccanico-federmeccanica", TaxSector.ARTIGIANATO),
+        ("commercio-confcommercio", TaxSector.EDILIZIA),
+        # A wage-integration fund of the activity itself.
+        ("studi-professionali-confprofessioni", TaxSector.INDUSTRIA),
+        # The building crafts are under the CIGO.
+        ("edilizia-artigianato-cna", TaxSector.TERZIARIO),
+        ("operai-agricoli-florovivaisti", TaxSector.INDUSTRIA),
+    ],
+)
+def test_a_sector_the_employers_cannot_be_in_is_rejected(
+    ccnl_id: str, sector: TaxSector
 ) -> None:
     """No caller can move a run to a sector the employers are not in."""
     with pytest.raises(InvalidInputError, match="inps_sector"):
-        with_employer_sector(ccnl, sector)  # type: ignore[arg-type]
+        with_employer_sector(load_ccnl(ccnl_id), sector)
