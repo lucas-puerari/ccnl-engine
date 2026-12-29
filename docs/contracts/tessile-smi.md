@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 203 of 228 |
+| **Clauses modelled** | 206 of 228 |
 
 [← Contracts index](index.md)
 
@@ -234,6 +234,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1147,6 +1150,21 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Signed 2022 PDF p. 88, 2026-12-29T03:55:42+01:00: death_five_year_min
 
     - Art. 79 p. 88 grants deemed five-year TFR and notice exclusively to spouse or dependent cohabiting minor children of a permanent worker past probation dying before five years. Four missing years at illustrative monthly EUR 1,853.17 with 13 payments imply EUR 1,853.17 x 13 / 13.5 x 4 = EUR 7,138.14 gross before the statutory deduction, EUR 594.84 per month of twelve; this and five-year notice are not computed without survivor eligibility and deemed service.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** RSU paid hours, PDF pp. 208-212, 16-120 and 121-200 headcount pools. Checked at 04:04:17+01:00.
+
+    - The 55/45 split allocates contractual hours among representatives and organisations; it is not an hourly pay percentage. Monthly-paid authorised hours leave the level 3 gross EUR 1,853.17 whole, eight hours preserve EUR 85.70.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Home-worker designated representative, PDF p. 201. Checked at 04:04:17+01:00.
+
+    - Sixteen hours per year are paid conventionally on the national pay element and the qualified-worker piece-rate minimum; national ERN portion for level 3 is EUR 171.39 but the local minimum is not stated, so this row stays absent.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Elected assembly delegate, PDF p. 219. Checked at 04:04:17+01:00. Renewal PDF p. 26 restates this day.
+
+    - One paid day for an ordinary or extraordinary meeting during the elected mandate; level 3 keeps EUR 71.28 (1,853.17 / 26) of ordinary pay for the day.
 
 ## Salary table
 

@@ -1803,7 +1803,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 219,
-      "quote": "una giornata di permesso retribuito",
+      "quote": "una giornata di permesso retribuito per la partecipazione alle riunioni",
       "requirement_ids": [
         "union_leave_previmoda_assembly_day"
       ]
@@ -1814,7 +1814,7 @@
       "clause": "Allegato C",
       "text": 0,
       "page": 209,
-      "quote": "moltiplicando le 8 ore mensili di permesso per 12 mesi",
+      "quote": "moltiplicando le 8 ore mensili di permesso per 12 mesi e per i 6 componenti della R.S.U.",
       "requirement_ids": [
         "union_leave_rsu_121_to_200"
       ]
@@ -1825,7 +1825,7 @@
       "clause": "Allegato C",
       "text": 0,
       "page": 209,
-      "quote": "un’ora l’anno per dipendente",
+      "quote": "un’ora l’anno per dipendente moltiplicata per il numero dei dipendenti",
       "requirement_ids": [
         "union_leave_rsu_16_to_120"
       ]

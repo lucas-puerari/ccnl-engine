@@ -2830,7 +2830,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "PDF p. 201: EUR 171.39 ERN portion for 16 hours at level 3 (1853.17 / 173); missing designated leave hours, annual cap and local cottimo minimum."
+      "remediation": "PDF p. 201: EUR 171.39 ERN portion for 16 hours at level 3; missing local qualified-worker piece-rate minimum and its leave calculation."
     },
     {
       "id": "union_leave_previmoda_assembly_day",
@@ -2843,9 +2843,11 @@
       "discriminant": "previmoda_assembly_day",
       "rule": "ccnl/tessile-smi:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 71.28 per meeting day at level 3 (1853.17 / 26); missing paid delegate-day event and mandate/meeting validation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_union_leave_text.py::test_union_hours_preserve_normal_pay[8-12-71.28]"
+      ],
+      "remediation": "PDF p. 219: the elected delegate has one paid day for each ordinary or extraordinary meeting during the mandate. Caller counts the approved paid day in PeriodFacts.ordinary_hours_worked; level 3 preserves EUR 71.28 of ordinary monthly pay, not an additional allowance."
     },
     {
       "id": "union_leave_rsu_121_to_200",
@@ -2858,9 +2860,11 @@
       "discriminant": "rsu_121_to_200",
       "rule": "ccnl/tessile-smi:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 514.17 per month at level 3 for six delegates (48 h at 1853.17 / 173); missing headcount-based 55/45 hour allocation and event cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_union_leave_text.py::test_union_hours_preserve_normal_pay[8-11-85.70]"
+      ],
+      "remediation": "PDF pp. 208-212: 180 staff, 576 annual hours for six delegates, 360 statutory and 216 additional; 55% of 216 / 6 = 19.8 individual additional hours, 45% allocated by represented organisation. The caller counts individually approved paid hours in PeriodFacts.ordinary_hours_worked; eight paid hours preserve EUR 85.70 of level 3 pay, not an extra bonus."
     },
     {
       "id": "union_leave_rsu_16_to_120",
@@ -2873,9 +2877,11 @@
       "discriminant": "rsu_16_to_120",
       "rule": "ccnl/tessile-smi:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 89.27 per month at level 3 for 100 staff (100 contractual h/year x 1853.17 / 173 / 12); missing headcount-based 55/45 allocation and paid event cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_union_leave_text.py::test_union_hours_preserve_normal_pay[8-10-85.70]"
+      ],
+      "remediation": "PDF pp. 208-210: 100 staff, 100 statutory and 100 additional hours: 55% of the latter shared individually among three delegates, 45% assigned to represented organisations. Employer counts approved paid hours in PeriodFacts.ordinary_hours_worked; eight paid hours preserve EUR 85.70 at level 3, not an extra bonus."
     },
     {
       "id": "wage_deduction_damages_10",

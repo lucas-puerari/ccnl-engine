@@ -10319,7 +10319,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "76d395292ee8f079e37379d5b71e8d4b8d562cca3cc5411749d0f372045996cb",
+    "source_hash": "ed21c46d30650d163b32fcd3ae98cf17fd874a6865cf96eaf44c1c4d25ae506d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19426,6 +19426,74 @@
           "Art. 79 p. 88 grants deemed five-year TFR and notice exclusively to spouse or dependent cohabiting minor children of a permanent worker past probation dying before five years. Four missing years at illustrative monthly EUR 1,853.17 with 13 payments imply EUR 1,853.17 x 13 / 13.5 x 4 = EUR 7,138.14 gross before the statutory deduction, EUR 594.84 per month of twelve; this and five-year notice are not computed without survivor eligibility and deemed service."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-union-rsu",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "RSU paid hours, PDF pp. 208-212, 16-120 and 121-200 headcount pools. Checked at 04:04:17+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The 55/45 split allocates contractual hours among representatives and organisations; it is not an hourly pay percentage. Monthly-paid authorised hours leave the level 3 gross EUR 1,853.17 whole, eight hours preserve EUR 85.70."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.union_leave_rsu_121_to_200",
+          "census.union_leave_rsu_16_to_120"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-union-home",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Home-worker designated representative, PDF p. 201. Checked at 04:04:17+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Sixteen hours per year are paid conventionally on the national pay element and the qualified-worker piece-rate minimum; national ERN portion for level 3 is EUR 171.39 but the local minimum is not stated, so this row stays absent."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.union_leave_home_worker_16_hours"
+        ]
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-union-previmoda",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Elected assembly delegate, PDF p. 219. Checked at 04:04:17+01:00. Renewal PDF p. 26 restates this day.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "One paid day for an ordinary or extraordinary meeting during the elected mandate; level 3 keeps EUR 71.28 (1,853.17 / 26) of ordinary pay for the day."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "census.union_leave_previmoda_assembly_day"
+        ]
       }
     ]
   },
