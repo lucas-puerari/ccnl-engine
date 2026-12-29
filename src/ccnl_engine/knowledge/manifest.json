@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "2103ecd9f46b1bb5da48615d8bd4aca66e6111f9bb5240a37e643c5482c18a2d",
+      "source_hash": "6087624e07e1d3014aa9143b91253411da9e6ca75cc3995c50a44d04112fc2e8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "1f4b9dd4734e6f9360ac75c0259a645a1d716903ddd6b2c8e4d399894ea089de",
+      "source_hash": "115f46628722d44b0a74900f03611fc50255767df261b07116ed09be88ad4f40",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
