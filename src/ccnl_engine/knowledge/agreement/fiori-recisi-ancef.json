@@ -2062,7 +2062,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "509e55db9da1a24fc40a97ab5b7fbeaefbaab9c9bb57a67c2d038bdf3e129582",
+    "source_hash": "075c6d97fb631e7d0b04d3d73bf1ff4056334df2930a54077d230541c4a202e9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2702,7 +2702,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf, sha256 371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd)."

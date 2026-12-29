@@ -1688,7 +1688,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "52e7e9a966c08d67d8824b94b949302f6d8a293a6b8f80b11cfecae4d8f03198",
+    "source_hash": "882082be3d948394cbccbff5045fdff99cc89279681ff02eabb5666a95a07c82",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2326,7 +2326,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "Art. 34 bis (p. 36) leaves the leave by the hour to second-level bargaining: 'Si demanda alla contrattazione di secondo livello l’attuazione delle possibilità di usufruire ad ore del congedo parentale'. It sets no rule of its own: without a company agreement the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fitcisl.org/wp-content/uploads/2023/07/2021_2023_CCNL-Agenzie-marittime.pdf, sha256 19003c8b34277a77700ae77879ef4a3a4540021d78fec6aba568243d722ac32d; https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf, sha256 6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91; https://www.fitcisl.org/wp-content/uploads/2023/07/2021_2023_CCNL-Agenzie-marittime_accordo-di-rinnovo.pdf, sha256 a12435142586780e48cb55396bfc7a5f8884b41ff0c3c60bea913cd9e5574ed9)."
