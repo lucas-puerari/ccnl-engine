@@ -2027,15 +2027,17 @@
       "institute": "unpaid_leave",
       "variant": "phd_scholarship",
       "source": {
-        "document_id": "ccnl-ricerca-1998-2001",
-        "section": "Art. 13"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 133, comma 1"
       },
       "discriminant": "phd_scholarship",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay on PhD/scholarship leave, subject to statutory changes; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[phd_scholarship]"
+      ],
+      "remediation": "2024 art. 133 c. 1 p. 157: \"aspettativa per motivi di studio senza assegni\"; approved March deducts EUR 2,170.13."
     },
     {
       "id": "unpaid_leave_spouse_abroad",
@@ -2048,9 +2050,11 @@
       "discriminant": "spouse_abroad",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay for spouse-abroad leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[spouse_abroad]"
+      ],
+      "remediation": "2002 art. 14 c. 2, 2017 collection p. 72: \"in aspettativa senza assegni\"; approved March deducts EUR 2,170.13."
     },
     {
       "id": "unpaid_leave_study_or_other_work",
@@ -2063,24 +2067,28 @@
       "discriminant": "study_or_other_work",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold salary during approved doctoral study or alternative work unpaid leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_approved_unpaid_research_leave[other_work]"
+      ],
+      "remediation": "2024 art. 133 cc. 1-2 pp. 157-158: \"aspettativa senza assegni\"; approved other-work March deducts EUR 2,170.13."
     },
     {
       "id": "unpaid_leave_unrecouped_short_permits",
       "institute": "unpaid_leave",
       "variant": "unrecouped_short_permits",
       "source": {
-        "document_id": "ccnl-ricerca-1998-2001",
-        "section": "Art. 50, comma 3"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 135, comma 3"
       },
       "discriminant": "unrecouped_short_permits",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct unrecouped short leaves, subject to later Art. 135; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
+      ],
+      "remediation": "2024 art. 135 c. 3 p. 159 supersedes 2002 art. 50: \"proporzionale decurtazione della retribuzione\"; six hours deduct EUR 83.47."
     },
     {
       "id": "unpaid_leave_unrecovered_hours_iv_viii",
@@ -2093,24 +2101,26 @@
       "discriminant": "unrecovered_hours_iv_viii",
       "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold proportionate pay for unrecouped hourly leave up to 36h/year for levels IV–VIII; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_unrecovered_short_leave_is_deducted"
+      ],
+      "remediation": "2024 art. 135 c. 3 p. 159: \"in caso di mancato recupero\" proportionate deduction; six hours deduct EUR 83.47."
     },
     {
       "id": "weekly_rest_ordinary",
       "institute": "weekly_rest",
       "variant": "ordinary",
       "source": {
-        "document_id": "aran-ricerca-2017-unsigned",
-        "section": "Art. 48"
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 7, comma 3"
       },
       "discriminant": "ordinary",
       "rule": "no computing bundle path; unsigned ARAN compilation reference only",
       "calculation": "weekly_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify signed clause and implement weekly rest/scheduling effect on payroll; add exact CCNL tests."
+      "remediation": "2002 art. 7 c. 3, 2017 collection p. 30: \"Il riposo settimanale non è rinunciabile e non può essere monetizzato.\" No payroll amount."
     },
     {
       "id": "welfare_research",
@@ -2123,9 +2133,11 @@
       "discriminant": "research",
       "rule": "ccnl/enti-ricerca-aran:welfare",
       "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 144."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_body_agreed_welfare_is_supplied_as_an_event"
+      ],
+      "remediation": "2024 art. 144 cc. 1-2 p. 172: \"in sede di contrattazione integrativa\"; the locally agreed EUR 40 benefit posts as a welfare event."
     },
     {
       "id": "working_time_authorized_travel_iv_viii",
@@ -2138,9 +2150,11 @@
       "discriminant": "authorized_travel_iv_viii",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count authorized travel from workplace to external work location as worked time, affecting overtime; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
+      ],
+      "remediation": "2024 art. 136 c. 1 p. 160: \"è da considerarsi a tutti gli effetti orario di lavoro\"; authorized two-hour travel adds EUR 30 as worked overtime."
     },
     {
       "id": "working_time_hours_36_iv_ix",
@@ -2153,9 +2167,11 @@
       "discriminant": "hours_36_iv_ix",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set ordinary IV–VIII weekly hours to 36; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ricerca_leave_time_welfare_text.py::test_authorized_travel_counted_as_worked_hours"
+      ],
+      "remediation": "2002 art. 48 c. 1, 2017 collection p. 33: \"36 ore settimanali\"; 36 ordinary hours precede the EUR 30 worked-time event."
     },
     {
       "id": "working_time_researcher_compensatory_22days",
@@ -2168,9 +2184,9 @@
       "discriminant": "researcher_compensatory_22days",
       "rule": "ccnl/enti-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allow up to 22 compensatory days from researchers excess hours, with 20-hour negative balance ceiling; test."
+      "remediation": "2002 art. 58 cc. 5-6, 2017 collection p. 35: \"un massimo di 22 giorni di assenza compensativa all’anno\"; \"senza che ciò comporti alcun diritto a recuperi o compensi salvo quanto previsto al comma 5\". No additional payroll amount."
     },
     {
       "id": "working_time_researcher_negative_20_hours",
