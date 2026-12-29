@@ -17,6 +17,7 @@
       "FIT-CISL",
       "UILTRASPORTI"
     ],
+    "agreement_date": "2024-07-11",
     "sources": [
       {
         "document_id": "filtcgil-it-images-contratti-mare-15_-_sezione_personale_di_terra-pdf",
@@ -2987,7 +2988,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
-    "source_hash": "0e01d217c673572b75a5ab2e030b3d383760550edb2cacd455488cd85d003fd0",
+    "source_hash": "769099c8dc2bd64b0bc1b46b0460ce12d82155f18242c0ec843c229bffc68099",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -6,7 +6,7 @@
 | Lavoratori | 60.735 |
 |---|---|
 | **Codice CNEL** | K051 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 11 febbraio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 5 su 246 |
 | **Ultimo controllo** | 24 dicembre 2026 |

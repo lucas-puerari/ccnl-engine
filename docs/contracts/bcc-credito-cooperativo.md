@@ -6,7 +6,7 @@
 | Lavoratori | 36.344 |
 |---|---|
 | **Codice CNEL** | J271 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 9 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 20 su 127 |
 | **Ultimo controllo** | 23 dicembre 2026 |

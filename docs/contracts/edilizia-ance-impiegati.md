@@ -3,7 +3,7 @@
 | Lavoratori | 366.342 |
 |---|---|
 | **Codice CNEL** | F012 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 21 febbraio 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 89 su 89 |
 | **Ultimo controllo** | 26 dicembre 2026 |

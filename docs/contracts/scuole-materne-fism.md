@@ -3,7 +3,7 @@
 | Lavoratori | 39.233 |
 |---|---|
 | **Codice CNEL** | T271 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 7 luglio 2026 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 112 su 112 |
 | **Ultimo controllo** | 26 dicembre 2026 |

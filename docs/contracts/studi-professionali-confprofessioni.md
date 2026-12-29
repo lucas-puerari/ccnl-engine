@@ -3,7 +3,7 @@
 | Lavoratori | 317.554 |
 |---|---|
 | **Codice CNEL** | H442 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 4 dicembre 2026 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 151 su 151 |
 | **Ultimo controllo** | 28 dicembre 2026 |

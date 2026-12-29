@@ -6,7 +6,7 @@
 | **Settore** | informatica-servizi-innovativi |
 | **Famiglia** | `ict-telecomunicazioni` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2025-04-14 |
+| **Ultimo rinnovo** | 2025-04-08 |
 | **Lavoratori** | 21.147 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-04-14 |
+| **Ultimo rinnovo** | 2025-04-08 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-01-01 |
 

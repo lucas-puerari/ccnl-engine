@@ -17,6 +17,7 @@
       "FIOM-CGIL",
       "UILM-UIL"
     ],
+    "agreement_date": "2026-06-04",
     "sources": [
       {
         "document_id": "fim-cisl-it-wp-content-uploads-2021-03-ccnl-unionmeccanica-pdf",
@@ -4861,7 +4862,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "ce9f6cad60fffc1bf4d7f682ea915eea8e3ec0d43ee83b7b164a3cebdfa377c5",
+    "source_hash": "2542afcdb5e35d4ab5ab3dbd6b7c6e2af3373df08e2159f251c3682190eede10",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

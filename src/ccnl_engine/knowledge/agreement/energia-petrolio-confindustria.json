@@ -17,6 +17,7 @@
       "Femca-CISL",
       "Uiltec-UIL"
     ],
+    "agreement_date": "2025-04-16",
     "sources": [
       {
         "document_id": "redigo-info-2025-08-06-tabelle-retributive-ccnl-energia-e-petrolio",
@@ -6415,7 +6416,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "source_hash": "25cc606eed9e860a3fa7114f93597ba5b53fe95b4d9ef0b65f62de12f0c49518",
+    "source_hash": "315947aab46863674fd7f9cbe86220af0b81a95c127b28c989941fefc601cb7c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

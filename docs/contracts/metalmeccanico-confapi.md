@@ -3,7 +3,7 @@
 | Lavoratori | 383.068 |
 |---|---|
 | **Codice CNEL** | C018 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 4 giugno 2026 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 185 su 185 |
 | **Ultimo controllo** | 26 dicembre 2026 |
