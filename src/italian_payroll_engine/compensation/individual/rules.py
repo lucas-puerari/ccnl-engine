@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
-from italian_payroll_engine.compensation.individual.steps import step_increase
+from italian_payroll_engine.compensation.individual.step.rules import step_increase
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
     CalculationDecision,

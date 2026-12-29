@@ -102,6 +102,7 @@ def _category_chain(
         The chain before any extra-month adjustment, and the apprenticeship
         scaling applied to it.
     """
+    hired_on = getattr(request.employment_period, "started_on", None)
     months = seniority_months_at(
         request.seniority,
         contract.tctx.pay,
@@ -110,21 +111,20 @@ def _category_chain(
     if months is not None and seniority_conversion(contract.ccnl, request):
         months = kept_seniority_months(request)
     elif months is not None and request.seniority is not None:
-        period = request.employment_period
         increments = contract.ccnl.parameters.seniority_increments
         months = months_without_freeze(
             months_from_age(
                 months,
                 age_rule(increments.counted_from_age, worker_category),
                 request.seniority.birth_date,
-                None if period is None else period.started_on,
+                hired_on,
                 contract.tctx.pay,
             ),
             freezes_of_hire(
                 freezes_at(increments, request.level_code),
                 months,
                 contract.tctx.pay,
-                None if period is None else period.started_on,
+                hired_on,
             ),
             request.seniority.as_of,
             contract.tctx.pay,
@@ -133,7 +133,7 @@ def _category_chain(
             months,
             increments.hired_until,
             contract.tctx.pay,
-            None if period is None else period.started_on,
+            hired_on,
         )
     # An unknown apprenticeship duration counts the service alone (a lower
     # bound); other service-gated elements use the ordinary service months.
@@ -144,15 +144,13 @@ def _category_chain(
         increment_months = max(
             0, increment_months + request.seniority.step_months_adjustment
         )
-    if (
-        increment_months is not None
-        and request.seniority is not None
-        and contract.ccnl.parameters.seniority_increments.effective_from
-        == "next_january"
-    ):
-        increment_months = next_january_months(
-            request.seniority, contract.tctx.pay, increment_months
-        )
+        if (
+            contract.ccnl.parameters.seniority_increments.effective_from
+            == "next_january"
+        ):
+            increment_months = next_january_months(
+                request.seniority, contract.tctx.pay, increment_months
+            )
     chain, scaling = _resolve_chain(
         contract.ccnl,
         contract.level,
@@ -164,11 +162,7 @@ def _category_chain(
         worker_category=worker_category,
         weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
         full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),
-        hired_on=(
-            None
-            if request.employment_period is None
-            else request.employment_period.started_on
-        ),
+        hired_on=hired_on,
         seniority=request.seniority,
         level_started_on=step_started_on(
             contract.ccnl,

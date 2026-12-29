@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 58 su 132 |
+| **Clausole con risposta** | 62 su 132 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -129,22 +129,21 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 31 c. 4 | non ancora calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 5 clausole, 4 calcolate"
+??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Part-time | Art. 109 c. 10 | calcolata |
     | Part-time | Art. 109 c. 11 | calcolata |
-    | Part-time (2 clausole) | Art. 109 c. 9 | calcolata |
-    | Part-time | Art. 109 c. 9 | non ancora calcolata |
+    | Part-time (3 clausole) | Art. 109 c. 9 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Buoni pasto | Art. 3 | calcolata |
     | Buoni pasto | Art. 60 c. 1 | calcolata |
     | Buoni pasto | Art. 60 c. 2 | calcolata |
     | Buoni pasto | Art. 60 cc. 2, 7 | calcolata |
-    | Fondo pensione | Art. 94 c. 3 | non ancora calcolata |
+    | Fondo pensione | Art. 94 c. 3 | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -154,20 +153,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | non ancora calcolata |
     | Trattenute sindacali | Art. 13 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
     | Indennità di fine rapporto | Art. 1 c. 3 | calcolata |
     | Indennità di fine rapporto | Art. 9 c. 2 | calcolata |
-    | Indennità di fine rapporto | Art. 9 c. 2 | non ancora calcolata |
+    | Indennità di fine rapporto | Art. 9 c. 2 | non cambia la busta paga |
     | Preavviso | Art. 35 c. 4 | non ancora calcolata |
     | Preavviso (2 clausole) | Art. 42 c. 3 | non ancora calcolata |
     | Preavviso | Art. 43 c. 2 | non ancora calcolata |
     | Preavviso | Art. 43 c. 3 | non ancora calcolata |
     | Preavviso (2 clausole) | Art. 43 c. 4 | non ancora calcolata |
     | Preavviso | Art. 43 cc. 1, 3-4 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 84 c. 4 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 84 c. 4 | calcolata |
     | Trattamento di fine rapporto | Art. 9 c. 2 | calcolata |
 
 ## Per saperne di più

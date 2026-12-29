@@ -4,7 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.individual.steps import step_increase
+from italian_payroll_engine.compensation.individual.step.rules import step_increase
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 
@@ -29,3 +29,11 @@ def test_step_increase_optional_and_boundaries() -> None:
         months=0, as_of=fact.as_of, source=fact.source, step_months_adjustment=-12
     )
     assert step_increase(ccnl, "TECNOLOGO", delayed, grant, january) == 0
+    increments = ccnl.parameters.seniority_increments.model_copy(
+        update={"effective_from": None}
+    )
+    parameters = ccnl.parameters.model_copy(update={"seniority_increments": increments})
+    ordinary = ccnl.model_copy(update={"parameters": parameters})
+    assert step_increase(ordinary, "TECNOLOGO", fact, grant, january) == Decimal(
+        "367.35"
+    )

@@ -1127,9 +1127,11 @@
       "discriminant": "notice_actual_periods",
       "rule": "previsti per il periodo di prova e per il preavviso che vanno calcolati",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 109 c. 9, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_part_time_notice_text.py::test_unserved_notice_uses_stated_part_time_pay"
+      ],
+      "remediation": "2024 university art. 109(9), PDF p. 134: vertical and mixed part-time notice calendar terms are not shortened, but measured against actual worked periods; dates of a served notice are a university fact. For unserved notice the indemnity uses part-time monthly pay: 2026 B1 EUR 2,878.15 x 24/36 = EUR 1,918.77; two months give EUR 3,837.54 plus EUR 319.80 for thirteenth, EUR 4,157.34."
     },
     {
       "id": "pay_components_base_and_performance_only",
@@ -1159,9 +1161,11 @@
       "discriminant": "perseo_sirio",
       "rule": "Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Enrollment and applicable rates are employee facts; no rate is specified here."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_tecnologi_perseo_text.py::test_employee_and_employer_one_percent"
+      ],
+      "remediation": "University 2008 art. 94(3), PDF p. 65: financing through the public-sector fund. The existing fund rates in this agreement are 1% employer and 1% employee on the TFR-relevant pay of an enrolled worker; enrolment and employee share are caller facts. INPS holds public TFR notionally."
     },
     {
       "id": "performance_bonus_organization_and_individual",
@@ -1813,9 +1817,9 @@
       "discriminant": "technologists_b1_leaver_pension",
       "rule": "alle scadenze e negli importi previsti dalla Tabella B1",
       "calculation": "termination_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2025-2027 Art. 9 c. 2, PDF p. 10: The leaver pension computation needs the applicable public pension rate and individual pension history, not stated by the supplied texts. Applies to permanent technologists under table B1, PDF p. 21."
+      "remediation": "2026 art. 9(2), PDF p. 10, protects pension entitlement for leavers with the accrued B1 increases. Retirement pension is calculated and paid by INPS, not a payslip item or additional termination payment by the university; the individual pension history and benefit are outside the payroll run."
     },
     {
       "id": "termination_technologists_b1_notice_accrued",
@@ -1862,9 +1866,11 @@
       "discriminant": "tfs_salary_base",
       "rule": "Agli effetti del trattamento di fine servizio e di fine rapporto,",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Choose TFR or TFS for the employee. Accrue the actual sequence salary at exit, without duplicating severance already computed by the engine."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_tfr_base_text.py::test_only_one_end_of_service_accrual[tfr_employer-230.96]"
+      ],
+      "remediation": "University 2008 art. 84(4), PDF p. 60, and 2026 art. 9(2), PDF p. 10: only increases earned by the exit date count. Caller chooses TFR held by employer, TFR held notionally at INPS or TFS. March 2026 employer TFR on EUR 2,878.15 plus EUR 239.85 thirteenth accrual is EUR 230.96; TFR at INPS and TFS do not add another employer accrual. No university-area allowance."
     },
     {
       "id": "thirteenth_month_probation_termination",
