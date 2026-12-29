@@ -21,6 +21,10 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "read only by an apprenticeship track the hiring contract states "
         "(Gomma Plastica art. 2 c. 8): there, unstated, the run is rejected"
     ),
+    "Apprentice.initial_level": absence_is_fact(
+        "the apprentice is still at the level of the hire; read only by the "
+        "notice of a resignation (Gomma Plastica art. 2 A c. 15)"
+    ),
     "Apprentice.prior_rate": absence_is_fact(
         "no professionalising apprenticeship preceded the dual one"
     ),

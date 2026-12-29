@@ -55,6 +55,22 @@ def test_first_group_probation_dismissal_pays_until_half_month() -> None:
     ) == Decimal("18.50")
 
 
+@pytest.mark.parametrize(
+    ("hired", "paid"),
+    [
+        pytest.param(date(2025, 11, 14), "748.32", id="second-month"),
+        pytest.param(date(2025, 11, 1), "1175.93", id="third-month"),
+    ],
+)
+def test_level_a_probation_dismissal_around_the_second_month(
+    hired: date, paid: str
+) -> None:
+    """Art. 3 c. 3: two months of service pay for levels A and Q, then the half."""
+    worker = Leaver(_CCNL, "A", hired, category=WorkerCategory.IMPIEGATO)
+    result = terminate(worker, date(2026, 1, 10), probation_until=date(2026, 4, 30))
+    assert _base(result) == Decimal(paid)
+
+
 def test_just_cause_dismissal_owes_no_notice() -> None:
     """Art. 54, PDF pp. 84-85: immediate end loses notice, not TFR."""
     worker = Leaver(_CCNL, "I", date(2025, 12, 1), category=WorkerCategory.OPERAIO)

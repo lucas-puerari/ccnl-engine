@@ -1,8 +1,8 @@
 """Signed base Arts. 12 and 52, PDF pp. 37 and 83.
 
 At level I in January 2026 three normal hours at EUR 1,614.73 / 173
-cap a fine at EUR 28.0011 before cent rounding. Four hours of
-non-shift night 02:00-06:00 add EUR 11.20 at the 30% group 3 rate.
+cap a fine at EUR 28.0011 before cent rounding. Eight hours of
+non-shift night 22:00-06:00 add EUR 22.40 at the 30% group 3 rate.
 """
 
 from datetime import date
@@ -91,4 +91,5 @@ def test_non_shift_night_categories() -> None:
     assert bands["GP_NOTTURNO_IMPIEGATI"].rate.value_at(date(2026, 1, 1)) == Decimal(
         "0.50"
     )
-    assert Decimal("1614.73") / 173 * 4 * Decimal("0.30") > Decimal("11.19")
+    assert "22-06" in bands["GP_NOTTURNO_OPERAI"].description
+    assert Decimal("1614.73") / 173 * 8 * Decimal("0.30") > Decimal("22.39")

@@ -17,7 +17,7 @@ def test_two_absence_measures_are_rejected() -> None:
     data.update(absences_by_day=True, unpaid_days_unserved=True)
     with pytest.raises(
         ValidationError,
-        match="absences_by_day and unpaid_days_unserved are two measures: state one",
+        match="worked_days_only are different measures: state one",
     ):
         PermitRules.model_validate(data)
 

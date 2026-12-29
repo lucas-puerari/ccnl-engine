@@ -165,7 +165,7 @@ draft whose values nobody checked again.
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195,873 | — | ⚠️ | base_salary | 110 / 11 / 0 / 0 | 153 of 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192,966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 14 of 166 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178,173 | — | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 of 208 | 🤖 |
-| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161,320 | — | ✅ | — | 133 / 0 / 0 / 0 | 106 of 106 | 📝 |
+| 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161,320 | — | ✅ | — | 134 / 0 / 0 / 0 | 155 of 155 | 📝 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157,917 | — | ✅ | — | 59 / 3 / 0 / 0 | 22 of 218 | 📝 |
 | 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146,397 | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 28 of 185 | 📝 |
 | 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143,396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | not surveyed | 📝 |

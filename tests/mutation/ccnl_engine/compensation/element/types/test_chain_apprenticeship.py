@@ -112,3 +112,18 @@ class TestApprenticeshipScalingOf:
             ("base_salary", "CONTINGENZA"),
             ("EDR",),
         )
+
+
+def test_an_allowance_apprentices_have_no_right_to() -> None:
+    """The chain of an apprentice drops it whole, that of the others keeps it."""
+    reserved = _CONTINGENZA.model_copy(
+        update={"code": "RESERVED", "apprentices": False}
+    )
+    chain = MonthlyPayChain(
+        base=_D("1000.00"),
+        seniority=_D("0.00"),
+        allowances=((reserved, _D("33.00")), (_EDR, _D("41.85"))),
+    )
+    assert [a.code for a, _ in chain.for_apprentice(True).allowances] == ["EDR"]
+    kept = [a.code for a, _ in chain.for_apprentice(False).allowances]
+    assert kept == ["RESERVED", "EDR"]

@@ -128,7 +128,7 @@ def test_permit_validators_directly() -> None:
     )
     with pytest.raises(
         ValueError,
-        match="absences_by_day and unpaid_days_unserved are two measures: state one",
+        match="worked_days_only are different measures: state one",
     ):
         invalid._check_absence_measure()
 

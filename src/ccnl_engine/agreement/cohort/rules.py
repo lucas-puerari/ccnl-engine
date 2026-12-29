@@ -124,12 +124,16 @@ def _annual_leave_days(
     """Return the days of ferie the worker keeps from the cohort.
 
     Returns:
-        The days of the cohort; ``None`` when it has none or its role
-        (``annual_leave_role``) is not among those stated.
+        The days of the cohort for the stated working week, else its general
+        days; ``None`` when it has none or its role (``annual_leave_role``)
+        is not among those stated.
     """
     role = cohort.annual_leave_role
     if role is not None and role not in (request.roles or frozenset()):
         return None
+    week_days = request.full_time_week_days
+    if week_days is not None and week_days in cohort.annual_leave_days_by_week:
+        return cohort.annual_leave_days_by_week[week_days]
     return cohort.annual_leave_days
 
 

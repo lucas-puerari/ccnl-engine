@@ -23,7 +23,7 @@ def test_part_time_bands_include_result_substitute_not_cash_allowance() -> None:
     Art. 19 c. 2: «indennità sostitutiva del premio di risultato di cui al
     comma 5 e al comma 6 dello stesso articolo 24». Ordinary Art. 12 c. 8
     instead calls for Art. 19 c. 1. I earns EUR 30 substitute per month.
-    Four extra hours at the 16% rate: 1644.73/173*4*.16 = EUR 6.08,
+    Four supplementary hours at 16%: 1644.73/173*4*.16 = EUR 6.08,
     rather than 1614.73/173*4*.16 = EUR 5.97.
     """
     data = json.loads(DATA.read_text())
@@ -32,7 +32,7 @@ def test_part_time_bands_include_result_substitute_not_cash_allowance() -> None:
     for code in (
         "GP_ELASTIC_RELOC",
         "GP_ELASTIC_RELOC_SHORT",
-        "GP_ELASTIC_INCREASE",
+        "OT_GP_ELASTIC_INCREASE",
         "GP_ELASTIC_INCREASE_SHORT",
         "OT_SUPPLEMENTARE",
     ):

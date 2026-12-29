@@ -143,6 +143,11 @@ class PermitRules(BaseModel):
             retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
             art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
             diversamente previsto dalla contrattazione collettiva").
+        worked_days_only: Whether only the days of work mature the hours, with
+            those the text counts as such: the days without pay, of a parental
+            leave and of an ordinary sickness are not served (Gomma Plastica
+            art. 9 c. 4: "in proporzione diretta con l'effettiva attività
+            lavorativa prestata").
         minimum_taken_hours: Smallest permitted request from this hourly bucket.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
@@ -175,6 +180,7 @@ class PermitRules(BaseModel):
     absences_by_day: bool = False
     unpaid_days_unserved: bool = False
     parental_leave_unserved: bool = False
+    worked_days_only: bool = False
     excluded_roles: tuple[str, ...] = ()
     worked_week_hours: WorkedWeekHours | None = None
     provenance: RuleProvenance | None = None
@@ -230,8 +236,11 @@ class PermitRules(BaseModel):
         Raises:
             ValueError: For conflicting or missing absence measures.
         """
-        if self.absences_by_day and self.unpaid_days_unserved:
-            msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
+        if self.absences_by_day + self.unpaid_days_unserved + self.worked_days_only > 1:
+            msg = (
+                "absences_by_day, unpaid_days_unserved and worked_days_only are "
+                "different measures: state one"
+            )
             raise ValueError(msg)
         measured = self.absences_by_day or self.unpaid_days_unserved
         if self.parental_leave_unserved and not measured:

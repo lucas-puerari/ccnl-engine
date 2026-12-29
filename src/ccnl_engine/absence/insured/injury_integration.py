@@ -49,7 +49,9 @@ def worker_rules(
     """
     seniority = terms.seniority
     months = None if seniority is None else seniority.months_at(injury_on)
-    rules = clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
+    rules = clause.for_worker(
+        apprentice=terms.apprentice, seniority_months=months, category=terms.category
+    )
     if fixed_term_left_out(rules, terms) or paid_by_fund(rules, terms):
         return law_alone(rules)
     rules = fixed_term_rules(rules, terms, injury_on, used)
