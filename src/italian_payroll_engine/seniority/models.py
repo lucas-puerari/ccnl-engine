@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -112,6 +112,8 @@ class SeniorityIncrements(BaseModel):
     ``mid_month_days`` pays an increment from the first day of the month its
     period completes in when more than these days of the month remain
     (Noleggio autobus art. 47 c. 3: "superiori a 15").
+    ``effective_from='next_january'`` pays steps earned through 31 December
+    only from the following January, after any caller-stated step adjustment.
     ``priced_at_maturation`` prices each increment at the amount in force in
     the month it started to be paid, kept at later renewals (Multiservizi
     art. 22: "calcolata sulla retribuzione tabellare del livello di
@@ -162,6 +164,7 @@ class SeniorityIncrements(BaseModel):
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
+    effective_from: Literal["next_january"] | None = None
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
     maxed_bonus: MaxedBonus | None = None

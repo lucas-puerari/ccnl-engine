@@ -1,0 +1,1492 @@
+{
+  "ccnl_id": "universita-tecnologi-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+      "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c",
+      "version": "Sequenza tecnologi 24 febbraio 2026",
+      "signed_on": "2026-02-24"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+      "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d",
+      "version": "CCNL 18 gennaio 2024, 2019-2021",
+      "signed_on": "2024-01-18"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+      "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a",
+      "version": "CCNL 23 dicembre 2025, 2022-2024",
+      "signed_on": "2025-12-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
+      "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904",
+      "version": "CCNL 1 luglio 2026, 2025-2027",
+      "signed_on": "2026-07-01"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+      "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+      "version": "CCNL Università 16 ottobre 2008, 2006-2009",
+      "signed_on": "2008-10-16"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "absence_rules",
+      "variant": "full_day_five_or_six_days",
+      "clause": "Art. 3 c. 5",
+      "text": 0,
+      "page": 6,
+      "quote": "giornata lavorativa si considera corrispondente all’orario convenzionale di cui al",
+      "requirement_ids": [
+        "absence_hour_credit_full_day_five_or_six_days"
+      ]
+    },
+    {
+      "id": "ad_personam",
+      "variant": "offset_by_future_increases",
+      "clause": "Art. 7 c. 2",
+      "text": 0,
+      "page": 7,
+      "quote": "è riassorbito con i successivi incrementi\nstipendiali, inclusi quelli conseguenti al passaggio alle posizioni stipendiali",
+      "requirement_ids": [
+        "salary_protection_offset_by_future_increases"
+      ]
+    },
+    {
+      "id": "ad_personam",
+      "variant": "reserved_competition_personal_allowance",
+      "clause": "Art. 7 c. 1",
+      "text": 0,
+      "page": 7,
+      "quote": "mantiene, a titolo di assegno ad personam riassorbibile, la differenza tra lo",
+      "requirement_ids": [
+        "salary_protection_reserved_competition_personal_allowance"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "cashout_exception",
+      "clause": "Art. 95 c. 15 e dichiarazione n. 7",
+      "text": 1,
+      "page": 114,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
+      "requirement_ids": [
+        "annual_leave_cashout_exception"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "full_time",
+      "clause": "Art. 95 cc. 1-2",
+      "text": 1,
+      "page": 113,
+      "quote": "La durata delle ferie è di 32 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_full_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "new_hire_five_days",
+      "clause": "Art. 95 cc. 3-5",
+      "text": 1,
+      "page": 113,
+      "quote": "a 28 e 26, comprensivi delle due giornate",
+      "requirement_ids": [
+        "annual_leave_new_hire_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "no_cashout",
+      "clause": "Art. 95 c. 9",
+      "text": 1,
+      "page": 114,
+      "quote": "la mancata fruizione non dà luogo alla",
+      "requirement_ids": [
+        "annual_leave_no_cashout"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "normal_pay",
+      "clause": "Art. 95 c. 1",
+      "text": 1,
+      "page": 113,
+      "quote": "Durante tale periodo al dipendente spetta la normale retribuzione",
+      "requirement_ids": [
+        "annual_leave_normal_pay"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "probation_termination",
+      "clause": "Art. 94 c. 9",
+      "text": 1,
+      "page": 112,
+      "quote": "compresi i ratei della tredicesima mensilità.",
+      "requirement_ids": [
+        "annual_leave_probation_termination"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sickness_accrual",
+      "clause": "Art. 95 c. 14",
+      "text": 1,
+      "page": 114,
+      "quote": "Le assenze per malattia non riducono il periodo di ferie spettanti",
+      "requirement_ids": [
+        "annual_leave_sickness_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_prorated",
+      "clause": "Art. 95 c. 7",
+      "text": 1,
+      "page": 113,
+      "quote": "superiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
+      "requirement_ids": [
+        "annual_leave_university_prorated"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "vertical_part_time",
+      "clause": "Art. 109 c. 9",
+      "text": 1,
+      "page": 133,
+      "quote": "I lavoratori a tempo parziale\n   verticale hanno diritto ad un numero di giorni di ferie proporzionato",
+      "requirement_ids": [
+        "annual_leave_vertical_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_0_a_5_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "33.000,00",
+      "requirement_ids": [
+        "base_salary_0_a_5_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_12_a_17_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "40.880,00",
+      "requirement_ids": [
+        "base_salary_12_a_17_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_18_a_23_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "44.820,00",
+      "requirement_ids": [
+        "base_salary_18_a_23_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_24_a_30_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "48.760,00",
+      "requirement_ids": [
+        "base_salary_24_a_30_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_31_in_poi_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "52.700,00",
+      "requirement_ids": [
+        "base_salary_31_in_poi_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "band_6_a_11_2026_02_25",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "36.940,00",
+      "requirement_ids": [
+        "base_salary_6_a_11_2026_02_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_0_a_5_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 0 a 5 128,15 326,87",
+      "requirement_ids": [
+        "base_salary_technologists_b1_0_a_5_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_0_a_5_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 0 a 5 128,15 326,87",
+      "requirement_ids": [
+        "base_salary_technologists_b1_0_a_5_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_12_a_17_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 12 a 17 158,75 404,92",
+      "requirement_ids": [
+        "base_salary_technologists_b1_12_a_17_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_12_a_17_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 12 a 17 158,75 404,92",
+      "requirement_ids": [
+        "base_salary_technologists_b1_12_a_17_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_18_a_23_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 18 a 23 174,05 443,94",
+      "requirement_ids": [
+        "base_salary_technologists_b1_18_a_23_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_18_a_23_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 18 a 23 174,05 443,94",
+      "requirement_ids": [
+        "base_salary_technologists_b1_18_a_23_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_24_a_30_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 24 a 30 189,35 482,97",
+      "requirement_ids": [
+        "base_salary_technologists_b1_24_a_30_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_24_a_30_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 24 a 30 189,35 482,97",
+      "requirement_ids": [
+        "base_salary_technologists_b1_24_a_30_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "31 in poi 204,65 522,00",
+      "requirement_ids": [
+        "base_salary_technologists_b1_31_in_poi_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_31_in_poi_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "31 in poi 204,65 522,00",
+      "requirement_ids": [
+        "base_salary_technologists_b1_31_in_poi_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_6_a_11_2026_03_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 6 a 11 143,45 365,89",
+      "requirement_ids": [
+        "base_salary_technologists_b1_6_a_11_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_6_a_11_2027_01_01",
+      "clause": "Tabella B1 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 21,
+      "quote": "da 6 a 11 143,45 365,89",
+      "requirement_ids": [
+        "base_salary_technologists_b1_6_a_11_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b1_advance_included",
+      "clause": "Art. 8 c. 3",
+      "text": 3,
+      "page": 9,
+      "quote": "Gli incrementi di cui al presente articolo devono intendersi comprensivi",
+      "requirement_ids": [
+        "base_salary_technologists_b1_advance_included"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_0_a_5_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 0 a 5 34.537,80 36.922,44",
+      "requirement_ids": [
+        "base_salary_technologists_b2_0_a_5_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_0_a_5_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 0 a 5 34.537,80 36.922,44",
+      "requirement_ids": [
+        "base_salary_technologists_b2_0_a_5_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_12_a_17_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 12 a 17 42.785,00 45.739,04",
+      "requirement_ids": [
+        "base_salary_technologists_b2_12_a_17_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_12_a_17_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 12 a 17 42.785,00 45.739,04",
+      "requirement_ids": [
+        "base_salary_technologists_b2_12_a_17_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_18_a_23_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 18 a 23 46.908,60 50.147,28",
+      "requirement_ids": [
+        "base_salary_technologists_b2_18_a_23_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_18_a_23_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 18 a 23 46.908,60 50.147,28",
+      "requirement_ids": [
+        "base_salary_technologists_b2_18_a_23_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_24_a_30_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 24 a 30 51.032,20 54.555,64",
+      "requirement_ids": [
+        "base_salary_technologists_b2_24_a_30_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_24_a_30_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 24 a 30 51.032,20 54.555,64",
+      "requirement_ids": [
+        "base_salary_technologists_b2_24_a_30_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "31 in poi 55.155,80 58.964,00",
+      "requirement_ids": [
+        "base_salary_technologists_b2_31_in_poi_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_31_in_poi_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "31 in poi 55.155,80 58.964,00",
+      "requirement_ids": [
+        "base_salary_technologists_b2_31_in_poi_2027_01_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_6_a_11_2026_03_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 6 a 11 38.661,40 41.330,68",
+      "requirement_ids": [
+        "base_salary_technologists_b2_6_a_11_2026_03_01"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "technologists_b2_6_a_11_2027_01_01",
+      "clause": "Tabella B2 - Tecnologi a tempo indeterminato",
+      "text": 3,
+      "page": 22,
+      "quote": "da 6 a 11 38.661,40 41.330,68",
+      "requirement_ids": [
+        "base_salary_technologists_b2_6_a_11_2027_01_01"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "under_three",
+      "clause": "Art. 31 c. 5",
+      "text": 4,
+      "page": 25,
+      "quote": "sono riconosciuti trenta giorni per ciascun anno",
+      "requirement_ids": [
+        "child_sickness_under_three"
+      ]
+    },
+    {
+      "id": "compensatory_rest",
+      "variant": "annual_cap_and_deadline",
+      "clause": "Art. 3 c. 2 b",
+      "text": 0,
+      "page": 5,
+      "quote": "entro un limite annuale di 158 ore entro il termine",
+      "requirement_ids": [
+        "compensatory_rest_annual_cap_and_deadline"
+      ]
+    },
+    {
+      "id": "compensatory_rest",
+      "variant": "full_day",
+      "clause": "Art. 3 c. 2 b",
+      "text": 0,
+      "page": 5,
+      "quote": "riposi possono essere fruiti anche nella forma di assenze compensative giornaliere;",
+      "requirement_ids": [
+        "compensatory_rest_full_day"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fines_and_suspension",
+      "clause": "Art. 24 c. 1 c, Art. 25 cc. 3-5",
+      "text": 1,
+      "page": 34,
+      "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
+      "requirement_ids": [
+        "disciplinary_deduction_fines_and_suspension"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "university",
+      "clause": "Art. 97",
+      "text": 1,
+      "page": 116,
+      "quote": "giorni otto all'anno",
+      "requirement_ids": [
+        "exam_leave_university"
+      ]
+    },
+    {
+      "id": "holiday_leave",
+      "variant": "suppressed_days",
+      "clause": "Art. 28 c. 6",
+      "text": 4,
+      "page": 23,
+      "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare",
+      "requirement_ids": [
+        "holiday_leave_suppressed_days"
+      ]
+    },
+    {
+      "id": "leave_recovery",
+      "variant": "unrecovered_hours",
+      "clause": "Art. 100 c. 3",
+      "text": 1,
+      "page": 119,
+      "quote": "mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
+      "requirement_ids": [
+        "leave_recovery_unrecovered_hours"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full",
+      "clause": "Art. 31 c. 2",
+      "text": 4,
+      "page": 25,
+      "quote": "spetta l’intera\nretribuzione fissa mensile",
+      "requirement_ids": [
+        "maternity_leave_full"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "agile",
+      "clause": "Art. 3",
+      "text": 3,
+      "page": 6,
+      "quote": "le ore di lavoro convenzionali della giornata di lavoro",
+      "requirement_ids": [
+        "meal_voucher_agile"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "eligibility",
+      "clause": "Art. 60 c. 2",
+      "text": 4,
+      "page": 46,
+      "quote": "nel caso di orario di lavoro settimanale articolato su cinque giorni",
+      "requirement_ids": [
+        "meal_voucher_eligibility"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "employee_contribution",
+      "clause": "Art. 60 c. 1",
+      "text": 4,
+      "page": 46,
+      "quote": "E’ dovuto il contributo di 1/3 da parte del personale",
+      "requirement_ids": [
+        "meal_voucher_employee_contribution"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "employer_adopted",
+      "clause": "Art. 60 cc. 2, 7",
+      "text": 4,
+      "page": 46,
+      "quote": "in misura pari ad almeno sette euro",
+      "requirement_ids": [
+        "meal_voucher_employer_adopted"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "daily_accessory_reduction",
+      "clause": "Art. 101 c. 6",
+      "text": 1,
+      "page": 120,
+      "quote": "il trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_visit_leave_daily_accessory_reduction"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "hourly",
+      "clause": "Art. 101 cc. 1-2",
+      "text": 1,
+      "page": 119,
+      "quote": "nella misura massima di 18 ore annuali, comprensive anche",
+      "requirement_ids": [
+        "medical_visit_leave_hourly"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "hourly_day_conversion",
+      "clause": "Art. 101 c. 4",
+      "text": 1,
+      "page": 120,
+      "quote": "sei ore di permesso fruite su base",
+      "requirement_ids": [
+        "medical_visit_leave_hourly_day_conversion"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "hourly_no_accessory_cut",
+      "clause": "Art. 101 c. 3 b",
+      "text": 1,
+      "page": 120,
+      "quote": "non sono assoggettati alla decurtazione del trattamento economico",
+      "requirement_ids": [
+        "medical_visit_leave_hourly_no_accessory_cut"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "no_extra_pay_except_rest",
+      "clause": "Art. 3 c. 2 d",
+      "text": 0,
+      "page": 5,
+      "quote": "senza\nche ciò comporti alcun diritto a recuperi o compensi, salvo quanto previsto alla",
+      "requirement_ids": [
+        "overtime_no_extra_pay_except_rest"
+      ]
+    },
+    {
+      "id": "paid_assembly",
+      "variant": "all",
+      "clause": "Art. 16",
+      "text": 4,
+      "page": 14,
+      "quote": "per n. 12 ore annue pro capite senza decurtazione della\nretribuzione.",
+      "requirement_ids": [
+        "paid_assembly_all"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_events",
+      "clause": "Art. 97 c. 1",
+      "text": 1,
+      "page": 116,
+      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi dal decesso.",
+      "requirement_ids": [
+        "paid_leave_family_events"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 97 c. 2",
+      "text": 1,
+      "page": 116,
+      "quote": "permesso di 15 giorni consecutivi in occasione",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_full_day",
+      "clause": "Art. 98 c. 2 e",
+      "text": 1,
+      "page": 117,
+      "quote": "disposizione del dipendente è convenzionalmente pari a sei ore",
+      "requirement_ids": [
+        "paid_leave_personal_full_day"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_hours",
+      "clause": "Art. 98 cc. 1-4",
+      "text": 1,
+      "page": 117,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "requirement_ids": [
+        "paid_leave_personal_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty_days",
+      "clause": "Art. 31 c. 4",
+      "text": 4,
+      "page": 25,
+      "quote": "i primi\ntrenta giorni, computati complessivamente per entrambi i genitori",
+      "requirement_ids": [
+        "parental_leave_first_thirty_days"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Art. 102 c. 2 (Art. 31 c. 13)",
+      "text": 1,
+      "page": 122,
+      "quote": "6 ore di congedo",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "bonus_local_nonproration",
+      "clause": "Art. 109 c. 11",
+      "text": 1,
+      "page": 134,
+      "quote": "frazionata o non direttamente proporzionale al regime orario adottato",
+      "requirement_ids": [
+        "part_time_bonus_local_nonproration"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "fixed_pay_proration",
+      "clause": "Art. 109 c. 10",
+      "text": 1,
+      "page": 134,
+      "quote": "Il trattamento economico del personale con rapporto di lavoro a tempo parziale è",
+      "requirement_ids": [
+        "part_time_fixed_pay_proration"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "leave_maternity_full_period",
+      "clause": "Art. 109 c. 9",
+      "text": 1,
+      "page": 134,
+      "quote": "è comunque riconosciuto per intero il periodo di congedo di maternità e paternità",
+      "requirement_ids": [
+        "part_time_leave_maternity_full_period"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "leave_vertical_proportion",
+      "clause": "Art. 109 c. 9",
+      "text": 1,
+      "page": 133,
+      "quote": "verticale hanno diritto ad un numero di giorni di ferie proporzionato",
+      "requirement_ids": [
+        "part_time_leave_vertical_proportion"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "notice_actual_periods",
+      "clause": "Art. 109 c. 9",
+      "text": 1,
+      "page": 134,
+      "quote": "previsti per il periodo di prova e per il preavviso che vanno calcolati",
+      "requirement_ids": [
+        "part_time_notice_actual_periods"
+      ]
+    },
+    {
+      "id": "pay_components",
+      "variant": "base_and_performance_only",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 6,
+      "quote": "a) stipendio tabellare di cui all’allegata Tabella A;",
+      "requirement_ids": [
+        "pay_components_base_and_performance_only"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "perseo_sirio",
+      "clause": "Art. 94 c. 3",
+      "text": 4,
+      "page": 65,
+      "quote": "Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
+      "requirement_ids": [
+        "pension_fund_perseo_sirio"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "organization_and_individual",
+      "clause": "Art. 4 b, Art. 5",
+      "text": 0,
+      "page": 6,
+      "quote": "b) premi correlati alla performance organizzativa ed individuale.",
+      "requirement_ids": [
+        "performance_bonus_organization_and_individual"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "other_statutory_resources",
+      "clause": "Art. 5 b",
+      "text": 0,
+      "page": 6,
+      "quote": "eventuali ulteriori risorse derivanti da specifiche disposizioni di legge.",
+      "requirement_ids": [
+        "performance_bonus_other_statutory_resources"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "third_party_receipts",
+      "clause": "Art. 5 a",
+      "text": 0,
+      "page": 6,
+      "quote": "derivanti dall’applicazione dell’art. 43 della legge n. 449/1997",
+      "requirement_ids": [
+        "performance_bonus_third_party_receipts"
+      ]
+    },
+    {
+      "id": "protected_leave",
+      "variant": "law_104",
+      "clause": "Art. 99 c. 1",
+      "text": 1,
+      "page": 118,
+      "quote": "nel limite massimo di 18 ore mensili.",
+      "requirement_ids": [
+        "protected_leave_law_104"
+      ]
+    },
+    {
+      "id": "protected_leave",
+      "variant": "violence_120_days",
+      "clause": "Art. 17 cc. 1-5",
+      "text": 1,
+      "page": 28,
+      "quote": "per un periodo massimo di\n   congedo di 120 giorni lavorativi",
+      "requirement_ids": [
+        "protected_leave_violence_120_days"
+      ]
+    },
+    {
+      "id": "rehabilitation_leave",
+      "variant": "paid",
+      "clause": "Art. 40 c. 1 b",
+      "text": 4,
+      "page": 30,
+      "quote": "concessione dei permessi giornalieri orari retribuiti, nel limite massimo di due ore",
+      "requirement_ids": [
+        "rehabilitation_leave_paid"
+      ]
+    },
+    {
+      "id": "reinstatement_backpay",
+      "variant": "acquittal",
+      "clause": "Art. 28 c. 4",
+      "text": 1,
+      "page": 43,
+      "quote": "Il\n   dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel\n   periodo di licenziamento",
+      "requirement_ids": [
+        "reinstatement_backpay_acquittal"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "conditional_positive_evaluation",
+      "clause": "Art. 6 cc. 1-2",
+      "text": 0,
+      "page": 6,
+      "quote": "sulla base dell’accertata valutazione\npositiva dell’attività effettivamente svolta.",
+      "requirement_ids": [
+        "salary_step_conditional_positive_evaluation"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "january_after_december_evaluation",
+      "clause": "Art. 6 c. 3",
+      "text": 0,
+      "page": 6,
+      "quote": "posizione stipendiale superiore decorre dal 1° gennaio dell’anno",
+      "requirement_ids": [
+        "salary_step_january_after_december_evaluation"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "negative_review_one_year",
+      "clause": "Art. 6 c. 4",
+      "text": 0,
+      "page": 7,
+      "quote": "alla maturazione di un ulteriore anno di attività.",
+      "requirement_ids": [
+        "salary_step_negative_review_one_year"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "six_bands_five_steps",
+      "clause": "Art. 6 c. 2 / Tabella A",
+      "text": 0,
+      "page": 6,
+      "quote": "Il passaggio tra una posizione stipendiale e l’altra potrà essere acquisito",
+      "requirement_ids": [
+        "salary_step_six_bands_five_steps"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "suspension_over_five_days",
+      "clause": "Art. 6 c. 5 a",
+      "text": 0,
+      "page": 7,
+      "quote": "di due anni di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
+      "requirement_ids": [
+        "salary_step_suspension_over_five_days"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "suspension_up_to_five_days",
+      "clause": "Art. 6 c. 5 b",
+      "text": 0,
+      "page": 7,
+      "quote": "un anno di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
+      "requirement_ids": [
+        "salary_step_suspension_up_to_five_days"
+      ]
+    },
+    {
+      "id": "short_leave",
+      "variant": "unrecovered",
+      "clause": "Art. 34 c. 3",
+      "text": 4,
+      "page": 27,
+      "quote": "la retribuzione viene proporzionalmente decurtata.",
+      "requirement_ids": [
+        "short_leave_unrecovered"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "extended_unpaid",
+      "clause": "Art. 35 c. 2",
+      "text": 4,
+      "page": 28,
+      "quote": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun\ntrattamento retributivo.",
+      "requirement_ids": [
+        "sickness_extended_unpaid"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "first_ten_days_accessory",
+      "clause": "Art. 101 c. 6",
+      "text": 1,
+      "page": 120,
+      "quote": "primi dieci giorni di ogni periodo di assenza per malattia.",
+      "requirement_ids": [
+        "sickness_first_ten_days_accessory"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "full_reduced_bands",
+      "clause": "Art. 35 cc. 1, 8",
+      "text": 4,
+      "page": 28,
+      "quote": "a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
+      "requirement_ids": [
+        "sickness_full_reduced_bands"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "incapacity_lower_duties_protection",
+      "clause": "Art. 35 c. 5",
+      "text": 4,
+      "page": 28,
+      "quote": "integrata da un assegno ad personam pari alla differenza di retribuzione",
+      "requirement_ids": [
+        "sickness_incapacity_lower_duties_protection"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation",
+      "clause": "Art. 94 cc. 3, 5",
+      "text": 1,
+      "page": 112,
+      "quote": "Il periodo di prova è sospeso in caso di assenza per malattia.",
+      "requirement_ids": [
+        "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_therapy",
+      "clause": "Art. 35 c. 14",
+      "text": 4,
+      "page": 29,
+      "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "requirement_ids": [
+        "sickness_serious_therapy"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "service_accrual",
+      "clause": "Art. 35 c. 6",
+      "text": 4,
+      "page": 28,
+      "quote": "interrompono la maturazione dell'anzianità di servizio",
+      "requirement_ids": [
+        "sickness_service_accrual"
+      ]
+    },
+    {
+      "id": "solidarity_leave",
+      "variant": "donation",
+      "clause": "Art. 96 cc. 1-9",
+      "text": 1,
+      "page": 115,
+      "quote": "Su base volontaria ed a titolo gratuito",
+      "requirement_ids": [
+        "solidarity_leave_donation"
+      ]
+    },
+    {
+      "id": "strike_deduction",
+      "variant": "short",
+      "clause": "Art. 17",
+      "text": 4,
+      "page": 14,
+      "quote": "le relative trattenute sulle retribuzioni sono\nlimitate alla effettiva durata della astensione dal lavoro.",
+      "requirement_ids": [
+        "strike_deduction_short"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "paid_hours",
+      "clause": "Art. 32 c. 8",
+      "text": 4,
+      "page": 26,
+      "quote": "permessi straordinari retribuiti, nella misura massima di 150 ore",
+      "requirement_ids": [
+        "study_leave_paid_hours"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "acquittal_settlement",
+      "clause": "Art. 27 c. 8",
+      "text": 1,
+      "page": 42,
+      "quote": "verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
+      "requirement_ids": [
+        "suspension_pay_acquittal_settlement"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "criminal_case",
+      "clause": "Art. 27 cc. 7-9",
+      "text": 1,
+      "page": 42,
+      "quote": "pari al 50% dello stipendio tabellare",
+      "requirement_ids": [
+        "suspension_pay_criminal_case"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "custody",
+      "clause": "Art. 27 c. 1",
+      "text": 1,
+      "page": 41,
+      "quote": "con privazione della retribuzione per la durata dello stato di",
+      "requirement_ids": [
+        "suspension_pay_custody"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "disciplinary_pending",
+      "clause": "Art. 26 c. 1",
+      "text": 1,
+      "page": 40,
+      "quote": "con conservazione della retribuzione.",
+      "requirement_ids": [
+        "suspension_pay_disciplinary_pending"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "pretrial_converted_to_discipline",
+      "clause": "Art. 26 c. 2",
+      "text": 1,
+      "page": 40,
+      "quote": "restando la privazione della retribuzione relativa ai giorni complessivi di",
+      "requirement_ids": [
+        "suspension_pay_pretrial_converted_to_discipline"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 42 c. 3",
+      "text": 4,
+      "page": 32,
+      "quote": "l'Amministrazione corrisponde agli aventi diritto l'indennità\nsostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "dismissal",
+      "clause": "Art. 43 cc. 1, 3-4",
+      "text": 4,
+      "page": 32,
+      "quote": "anni di servizio                         mesi di preavviso",
+      "requirement_ids": [
+        "termination_notice_dismissal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "missing_period_indemnity",
+      "clause": "Art. 43 c. 4",
+      "text": 4,
+      "page": 32,
+      "quote": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
+      "requirement_ids": [
+        "termination_notice_missing_period_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 43 c. 2",
+      "text": 4,
+      "page": 32,
+      "quote": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "retirement_age",
+      "clause": "Art. 42 c. 3",
+      "text": 4,
+      "page": 32,
+      "quote": "preavviso o di erogare la corrispondente indennità sostitutiva",
+      "requirement_ids": [
+        "termination_notice_retirement_age"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sequence_salary",
+      "clause": "Art. 43 c. 4",
+      "text": 4,
+      "page": 32,
+      "quote": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
+      "requirement_ids": [
+        "termination_notice_sequence_salary"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sickness_incapacity",
+      "clause": "Art. 35 c. 4",
+      "text": 4,
+      "page": 28,
+      "quote": "corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
+      "requirement_ids": [
+        "termination_notice_sickness_incapacity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "start_dates",
+      "clause": "Art. 43 c. 3",
+      "text": 4,
+      "page": 32,
+      "quote": "I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_start_dates"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "accrued_salary",
+      "clause": "Art. 1 c. 3",
+      "text": 0,
+      "page": 4,
+      "quote": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
+      "requirement_ids": [
+        "termination_leaver_accrued_salary"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "technologists_b1_leaver_pension",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "alle scadenze e negli importi previsti dalla Tabella B1",
+      "requirement_ids": [
+        "termination_technologists_b1_leaver_pension"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "technologists_b1_notice_accrued",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_technologists_b1_notice_accrued"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "technologists_b1_tfr_accrued",
+      "clause": "Art. 9 c. 2",
+      "text": 3,
+      "page": 10,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_technologists_b1_tfr_accrued"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "tfs_salary_base",
+      "clause": "Art. 84 c. 4",
+      "text": 4,
+      "page": 60,
+      "quote": "Agli effetti del trattamento di fine servizio e di fine rapporto,",
+      "requirement_ids": [
+        "termination_tfr_tfs_salary_base"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation_termination",
+      "clause": "Art. 20 c. 9",
+      "text": 4,
+      "page": 17,
+      "quote": "compresi i\nratei della tredicesima mensilità;",
+      "requirement_ids": [
+        "thirteenth_month_probation_termination"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "tabellare",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 9,
+      "quote": "Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità",
+      "requirement_ids": [
+        "thirteenth_month_tabellare"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 13,
+      "quote": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "pay_retention",
+      "clause": "Art. 15",
+      "text": 4,
+      "page": 13,
+      "quote": "compete il\ntrattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
+      "requirement_ids": [
+        "union_leave_pay_retention"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "other_employment",
+      "clause": "Art. 103 c. 2",
+      "text": 1,
+      "page": 122,
+      "quote": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di\n   una diversa attività lavorativa.",
+      "requirement_ids": [
+        "unpaid_leave_other_employment"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "clause": "Art. 33",
+      "text": 4,
+      "page": 27,
+      "quote": "può chiedere un’aspettativa senza assegni",
+      "requirement_ids": [
+        "unpaid_leave_spouse_abroad"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "unreturned_from_leave",
+      "clause": "Art. 38 c. 3",
+      "text": 4,
+      "page": 29,
+      "quote": "senza diritto ad alcuna indennità sostitutiva di preavviso",
+      "requirement_ids": [
+        "unpaid_leave_unreturned_from_leave"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "five_or_six_days",
+      "clause": "Art. 3 c. 1",
+      "text": 0,
+      "page": 5,
+      "quote": "sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore.",
+      "requirement_ids": [
+        "work_hours_five_or_six_days"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "flexible_self_scheduling",
+      "clause": "Art. 3 c. 2 a",
+      "text": 0,
+      "page": 5,
+      "quote": "autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di",
+      "requirement_ids": [
+        "work_hours_flexible_self_scheduling"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "forty_eight_hour_six_month_average",
+      "clause": "Art. 3 c. 3",
+      "text": 0,
+      "page": 5,
+      "quote": "per il calcolo della durata media di quarantotto ore settimanali, è elevato a 6 mesi.",
+      "requirement_ids": [
+        "work_hours_forty_eight_hour_six_month_average"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "four_month_average",
+      "clause": "Art. 3 c. 2 b",
+      "text": 0,
+      "page": 5,
+      "quote": "l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre",
+      "requirement_ids": [
+        "work_hours_four_month_average"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "outside_hours_cap",
+      "clause": "Art. 3 c. 2 c",
+      "text": 0,
+      "page": 5,
+      "quote": "il personale può impiegare fino a 160 ore annue al di fuori dell’orario di lavoro",
+      "requirement_ids": [
+        "professional_enrichment_outside_hours_cap"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "twenty_hour_deficit",
+      "clause": "Art. 3 c. 2 b",
+      "text": 0,
+      "page": 5,
+      "quote": "il numero di ore in difetto non può essere superiore a 20 e tali ore sono",
+      "requirement_ids": [
+        "work_hours_twenty_hour_deficit"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "weekly",
+      "clause": "Art. 3 c. 1",
+      "text": 0,
+      "page": 5,
+      "quote": "L’orario di lavoro dei tecnologi è di 36 ore settimanali",
+      "requirement_ids": [
+        "work_hours_weekly"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay",
+      "clause": "Art. 39 c. 1",
+      "text": 4,
+      "page": 30,
+      "quote": "In tali periodi al dipendente spetta l'intera retribuzione",
+      "requirement_ids": [
+        "workplace_injury_full_pay"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "service_cause",
+      "clause": "Art. 39 c. 2",
+      "text": 4,
+      "page": 30,
+      "quote": "l'intera retribuzione di cui all'art. 35",
+      "requirement_ids": [
+        "workplace_injury_service_cause"
+      ]
+    }
+  ],
+  "exclusions": [],
+  "perimeter_verified": true,
+  "perimeter_reason": "Permanent university technologists only: sequence governs all pay; applicable latest university legal treatment governs leave, sickness, time and termination. University-area pay and fixed-term employment are excluded."
+}

@@ -129,6 +129,8 @@ class CCNLParameters(BaseModel):
     ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
     ``minimum_not_absorbed_from``: the increases of the minimo from this day on
     do not reduce an absorbable individual element (Studi art. 141 bis c. 1).
+    ``absorb_seniority_steps``: also offset new salary positions earned after
+    an individual element was granted (university technologists, art. 7).
     ``task_allowances``: tasks of a building; ``provincial_pay``: a provincial pay.
     """
 
@@ -183,6 +185,7 @@ class CCNLParameters(BaseModel):
     task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
     minimum_not_absorbed_from: date | None = None
+    absorb_seniority_steps: bool = False
     provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
