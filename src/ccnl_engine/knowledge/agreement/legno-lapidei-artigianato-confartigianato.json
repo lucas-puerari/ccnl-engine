@@ -2039,7 +2039,12 @@
           "For operai both sectors count the insurer's 13th quota against the 100% sickness top-up, but still pay the full 13th later. Existing counted_indemnity default WHOLE and no extra-month withholding already implement this. On a EUR 100 net target with EUR 60 INPS including EUR 5 rateo, employer pays EUR 40, not EUR 45, on the day, then pays the full separate 13th. Stone carenza >6 and 45% late rate, wood >7 and 34%, remain unchanged. The injury clause also nets the whole insurer indemnity and pays the full 13th. Art. 49 p. 48 and p. 49 separately calls non-work injury 'infortunio non sul lavoro' under illness, whereas 'malattia professionale o infortunio' at 100% until clinical recovery is occupational. Caller must identify occupational status and the certified period; never price a non-work injury with the injury event. At EUR 100 net/day and zero insurer on the first day of a four-day non-work illness, wood and stone carenza thresholds (>7 and >6 days) pay EUR 0 contractual top-up, not the occupational EUR 100; if INAIL pays EUR 60 including EUR 5 Christmas quota on an occupational day, employer pays EUR 40, not EUR 45, and 13th stays whole. INAIL direct payment/advance is not specified here; a 2025 renewal is not among the signed texts, so its continued terms are unverified."
         ],
         "outcome": "confirmed",
-        "sources": []
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ]
       },
       {
         "id": "2026-12-27-gpt-6-sol-fsba-eligibility",
@@ -2057,7 +2062,16 @@
           "FSBA art. 1 binds qualifying craft CSC 4/7B and listed exceptions, not PMI merely choosing this CCNL. EmployerProfile.solidarity_fund_covered must confirm eligibility (unstated produces a missing-fact blocker). The caller states the previous-semester headcount and actual CIGO activity; stone_working selects CIGO, excludes FSBA. EUR 1639.71 base at 15 staff: FSBA worker EUR 2.46 and employer EUR 7.38 when confirmed; zero otherwise. ACIGS extra 4% on lost pay is outside the ordinary run."
         ],
         "outcome": "corrected",
-        "sources": []
+        "sources": [
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf",
+            "sha256": "f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952"
+          }
+        ]
       },
       {
         "id": "2026-12-27-ai-wood-stone-bank-settlement",
@@ -2074,7 +2088,12 @@
         "findings": [
           "Wood night-holiday overtime credits 1.664 hours; weekly wood hours 41-44 credit 1.30, beyond 44 credit 1.3312. Stone first two sixth-day hours credit 1.3312, later hours 1.56. The bank now uses the same overtime tiers as pay, including mixed-tier events; eight wood D hours at 25% lose EUR 2.35 of previously excessive rest and one first-tier stone 5 Saturday hour loses EUR 2.14. Wood art. 34 pays premiums immediately instead; banked=True elects art. 33."
         ],
-        "sources": []
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ]
       },
       {
         "id": "2026-12-27-ai-wood-stone-ordinary-saturday-settlement",
@@ -2090,7 +2109,12 @@
         "findings": [
           "Only the wood article awards 8% on up to four ordinary Saturday hours. The stone article has no such line; remove EUR 3.95 per four stone 5 hours at January 2026 salary EUR 1,718.71 / 174. Stone sixth-day overtime at 28%/50% remains distinct."
         ],
-        "sources": []
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ]
       },
       {
         "id": "2026-12-27-ai-wood-stone-night-holiday-overtime",
@@ -2106,7 +2130,12 @@
         "findings": [
           "Wood says 'lavoro straordinario festivo notturno 60%'; previously night-holiday overtime without a caller multiplier was blocked, while a caller using the holiday overtime 50% would get EUR 14.14. One D hour in January 2026 now earns EUR 15.08 (EUR 1,639.71 / 174). Stone has no combined night-festivo band and still requires a caller multiplier; 1.50 gives EUR 14.82 at level 5."
         ],
-        "sources": []
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ]
       },
       {
         "id": "2026-12-27-ai-wood-stone-seniority-age-promotion-max",
@@ -2115,7 +2144,16 @@
         "reviewer_kind": "ai",
         "scope": "2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion is priced on the new level by the lapidei override.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
         "findings": [
           "Wood keeps the monetary amount of old steps, stone reprices old steps at the promoted level. A wood hire before age 18 must state eligible months separately. The already-maxed cohort receives EUR 5 on the last step only: old wood D EUR 46.48 to EUR 51.48, old stone 5 EUR 38.75 to EUR 43.75; +EUR 65 over thirteen pays. The lapidei override reprices ordinary matured stone steps at the new level; individually frozen 1995 amounts must still be stated by the caller."
         ],
@@ -2133,7 +2171,12 @@
         "reviewer_kind": "ai",
         "scope": "2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "The signed words 'non in prova' deny a strict entitlement on exit in probation; the other program agreements pay it anyway. Declared worker-favourable program reading retained: wood D EUR 136.64 and stone 5 EUR 143.23 for one full month, versus zero on the strict reading. Confirmed probation counts under both clauses."
         ],
@@ -2149,7 +2192,12 @@
         "reviewer_kind": "ai",
         "scope": "2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "Normal 50 hours, or 60 only for a qualifying resident guard; hours over that limit earn 28% on global hourly pay. The signed conversion 217.5/174 is for 50 hours only; a 60/40 scaling is declared, not quoted. EUR 12.06 for one excess D hour, EUR 409.93 difference between proportional 60 and 50 hour monthly minimum."
         ],
@@ -2187,7 +2235,20 @@
         "reviewer_kind": "ai",
         "scope": "Complete 2018 art. 44 p. 26, 2022 art. 44 pp. 7-8 and 2024 art. 44 p. 7: monthly fractions and exit payment.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
         "findings": [
           "Quote mensili, o frazioni does not prescribe rounding a fraction to a whole month; retain worker-favourable full-month credit, alternative zero when under 15 days. Corrected the claim that EUR 2.88 is half an installment: EUR 75 / 26 = EUR 2.88 per month of one installment; half the installment is EUR 37.50. Exit due is explicit, timing of advance is declared."
         ],
@@ -2217,7 +2278,12 @@
         "reviewer_kind": "ai",
         "scope": "2014 art. 48(B)(d) p. 46 and art. 48 bis pp. 46-47, entire travel clauses: daily allowance divisor choice.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "The clauses say 20% of daily pay, without a divisor. Retain the existing /26 decision; /174 x 8 is EUR 2.47 more on wood D and EUR 2.58 more on stone 5 for one 20% day. This is a declared choice, not words of the agreement."
         ],
@@ -2234,7 +2300,16 @@
         "reviewer_kind": "ai",
         "scope": "2014 art. 55 pp. 55-56 and complete 2018 art. 56 pp. 4-9; notes-and-rows 11-12 and values 1, checked 2026-12-27 17:41 CET. Reduced terms, prior service, extension and termination are distinct facts.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
         "findings": [
           "The 2018 three-year PMI maximum replaces the old four-month cut for longer terms and affects pay. The six-month relevant-qualification reduction changes the agreed end, not the elapsed-month band. A genuine suspension extension keeps the last printed percentage as a declared reading, versus immediate qualified pay: wood E EUR 1,475.18 versus EUR 1,552.82, difference EUR 77.64; the 2018 page does not itself assign 100% on expiry of a percentage table. Earlier same-duty apprenticeship is credited only when documented at hiring with a break of no more than twelve months. Stone pay tables are already modelled."
         ],
@@ -2252,7 +2327,16 @@
         "reviewer_kind": "ai",
         "scope": "Notes-and-rows 13: read complete 2018 art. 24 pp. 14–19 and 2014 stone art. 24 bis pp. 26–29; six single-category levels versus the nine mixed levels.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "AS/1 are quadri; A/2 impiegati; F/7 operai. Previously all fifteen were null, incorrectly treating omission on single-category levels as an assumed operaio. At wood A EUR 2,079.31, employer base rates 26.93% versus 24.71% differ by EUR 46.16 before other contributions; rates are program inputs, not printed in these classifications. Mixed levels still require the actual worker's category."
         ],
@@ -2267,7 +2351,12 @@
         "reviewer_kind": "ai",
         "scope": "Groups 4: read INPS circular 76/2022 full CIGO section 3 p. 7 and apprentice paragraph 11.2 p. 23; checked existing activity-dependent rates without changing the engine.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf",
+            "sha256": "f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952"
+          }
+        ],
         "findings": [
           "P. 23 refers apprentices of any type employed in stone to art. 13(1)(d) at 3.30%, not the office worker 1.70%/2.00% rates. For stone 5 first-semester EUR 1,203.10, extra CIGO EUR 39.70 versus EUR 20.45 at 1.70%, a EUR 19.25 difference. Selection of the stone salary table alone is not proof of CIGO coverage; the caller must attest actual eligible activity. Engine already applies the operaio CIGO tier to all apprentices."
         ],
@@ -2282,7 +2371,16 @@
         "reviewer_kind": "ai",
         "scope": "Groups 1: cross-checked signed 2014 arts. 26, 38, 48, 55, 65–66, 76 and the entire 2018 classification/apprenticeship clauses against the rewritten notes and prior knowledge tests; all other cited premiums were settled in earlier commits.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
         "findings": [
           "Wood art. 65 additionally grants three paid working days on documented family death or grave illness; the stone art. 66 annual limit and cohabitant registry condition are not interchangeable. On a stated /26 daily example three wood D days preserve EUR 189.20 rather than unpaid leave; /26 is illustrative, not specified by the clause. Corrected the stale statement calling stone level 1 an impiegato: its signed profile is Quadro. The other group contradictions already have individual corrected notes, rules or declared alternatives; apprenticeship net ceiling must be reconciled with actual net pay."
         ],
@@ -2299,7 +2397,16 @@
         "independence": "same_process",
         "scope": "At 19:24:14 +0100, compared the changed cash eligibility note, 2022 lump sum and sickness/injury transformations with the complete signed clauses in the 2014 and 2022 texts.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          }
+        ],
         "findings": [
           "Cash eligibility is employer-attested, not a blocking precondition; a short 2022 lump-sum fraction earns EUR 1.88 of one installment rather than half an installment; only operai have the four-day non-work illness carenza, while impiegati have full gross pay from day one."
         ],
@@ -2335,7 +2442,16 @@
         "independence": "same_process",
         "scope": "Compared the complete changed agreement overtime rule, census leave and rest notes, and premium test to the supplied 2014 and 2022 signed clauses.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          }
+        ],
         "findings": [
           "Stone holiday night overtime takes a single 50% premium; wood supplementary and overtime hours generate unpaid rest in the next semester; the 2022 renewal extends marriage leave to civil unions."
         ],
@@ -2355,7 +2471,16 @@
         "independence": "same_process",
         "scope": "At 2026-12-28 19:58:34 +01:00 compared the complete changed coverage notes on apprentices and first-hire stone classification with 2014 art. 24 bis and 2018 art. 56.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
         "findings": [
           "Stone level 7 is excluded from apprenticeship and first hires without trade practice pass to level 6 after twelve months of training; three-year office training is specific to administrative staff; PMI stone uses its own table."
         ],
@@ -2371,7 +2496,20 @@
         "independence": "same_process",
         "scope": "At 2026-12-28 20:11:24 CET compared all changed cash allowances, employer fund provenance and six census rows with 2014 arts. 45, 45 bis, 81, 83 and 101, 2018 art. 17 and 2024 arts. 45 and 45 bis.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
         "findings": [
           "Cash allowances require impiegato classification as well as employer-attested prevalent duties and liability; the older bilateral amounts precede the modeled tables; both death indemnities and first and second apprentice steps have separate run checks."
         ],
@@ -2394,7 +2532,16 @@
         "independence": "same_process",
         "scope": "At 2026-12-28 20:25:40 to 20:31:44 CET compared the complete changed census rows against signed 15 March 2024 tables pp. 4, 12 and 2014 arts. 48, 48 bis and 49 pp. 46-49.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf",
+            "sha256": "105debf56f97b3227e580a42254f6bd179ab19c155107a28e3050794453e53e5"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "October 2026 payroll pays the signed wood artisan and stone PMI minima; stone travel at exactly 24 hours pays no discomfort allowance, wood long assignments use 15%, and clerks' late sickness indemnity ends after day 270 in both sectors."
         ],
@@ -2415,7 +2562,20 @@
         "independence": "same_process",
         "scope": "At 20:37:46 +0100 compared the eleven complete amended census rows and the complete changed test files with the supplied 2014 arts. 18, 41, 59, 85, 97, 2018 reinsertion p. 20 and 2022 art. 61 p. 6.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          }
+        ],
         "findings": [
           "Leave holidays require caller-supplied chargeable days; suspension ceilings require caller-authorised days. Termination, fine and entry-pay boundaries are illustrated by signed text and March 2024 tables."
         ],
@@ -2445,7 +2605,12 @@
         "independence": "same_process",
         "scope": "At 20:57:37 +0100 compared the complete changed census and test files and this review entry with the supplied 2014 CCNL arts. 27, 29, 29 bis, 36, 41 and 74, pp. 31-32, 36-37 and 66.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "The overtime tier and permit fraction boundaries are paid as written; clock boundaries and scheduled rest are caller facts; the recall return deadline concerns job retention."
         ],
@@ -2464,7 +2629,16 @@
         "independence": "same_process",
         "scope": "At 21:05:47 +0100 compared the changed files in full with 2014 CCNL arts. 27 bis, 29, 29 bis, 37, 49, 55(13), 77, 86 and 2024 art. 99.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
         "findings": [
           "The ROL bank election cannot be represented, so both affected census rows disclose the January cash exposure. Job preservation windows are distinct from the sickness payment bands. Caller choices for notice, weekly rest and pension election are distinguished."
         ],
@@ -2485,7 +2659,20 @@
         "independence": "same_process",
         "scope": "2026-12-28 21:25:07 +0100: Compared the eleven census clauses to the supplied 2014, 2022 and 2024 texts and the changed cases.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
         "findings": [
           "Notice boundaries, hourly absences and indirect accrual are exercised. Historical TFR and union delegation had completed cases. Firm activities, certification and leave approval are caller facts; the engine does not authenticate evidence."
         ],
@@ -2507,7 +2694,12 @@
         "independence": "same_process",
         "scope": "2026-12-28 21:37:20 +0100: Compared arts. 27 and 27 bis on 2014 pp. 30-31 with changed bundle, census, engine and cases.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "Ordinary Saturday has an 8% wood premium for at most four hours; stone has no corresponding premium. An excess ordinary event is rejected for separate classification. Multiperiod scheduling needs a regional or territorial agreement but does not itself alter monthly pay."
         ],
@@ -10896,7 +11088,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "894c7a5ff0084edec421ab1ce7c58b6189c9378b62463c956fdd8a2a07ee0ba4",
+    "source_hash": "a7b1bbaf8934068e5bbffbe6235f18fbcaaaedb4d7487d9f7aa6d87fe88b3b30",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
