@@ -126,7 +126,7 @@
       },
       {
         "kind": "info",
-        "text": "Photogravure transitional ferie, signed 2022 PDF p. 177: employees and intermediates in force on 21 May 2010 count service for arts. 99 and 108 from that day. State Employment.roles photogravure_in_force_2010 only for that cohort; 20 days through 21 May 2020, 21 through 21 May 2028, 25 thereafter. Non-cohort service is unchanged."
+        "text": "Fishing nets transitional ferie, signed 2022 PDF p. 177: intermediates and employees in force on 21 May 2010 count service for arts. 99 and 108 from that day. State the fishing_net_in_force_2010 role for employees, or fishing_net_intermedio_in_force_2010 for intermediates; employees reach 21 days on 22 May 2020 and 25 on 22 May 2028, intermediates on 22 May 2022 and 22 May 2030. Operai have no seniority tiers."
       },
       {
         "kind": "info",
@@ -11740,7 +11740,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "83cc314d4ca8a0958ca7021d6173f38f40c81510c42f85e2587f1254734ba5e5",
+    "source_hash": "1480a7c1d3ffe7bbfa8c5aa0e2a12b835229fdaae25f1ff0cc1690dcc5940b80",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14125,27 +14125,6 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
-        },
-        {
-          "service_months_min": 0,
-          "annual_days": "20",
-          "role": "photogravure_in_force_2010",
-          "valid_from": "2010-05-21",
-          "valid_until": "2020-05-22"
-        },
-        {
-          "service_months_min": 0,
-          "annual_days": "21",
-          "role": "photogravure_in_force_2010",
-          "valid_from": "2020-05-22",
-          "valid_until": "2028-05-22"
-        },
-        {
-          "service_months_min": 0,
-          "annual_days": "25",
-          "role": "photogravure_in_force_2010",
-          "valid_from": "2028-05-22",
-          "valid_until": null
         }
       ],
       "termination": {
@@ -14336,6 +14315,36 @@
                   "verified_at": "2026-12-28T15:49:30+01:00",
                   "verification_status": "verified",
                   "review_id": "2026-12-28-ai-tessile-permits"
+                }
+              }
+            },
+            {
+              "role": "rolling_5x8_50_notti",
+              "hours": "72",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "51",
+                  "section": "Art. 33 2.1",
+                  "quote": "riduzione annua dell’orario di lavoro pari a 64 ore; riduzione annua di ulteriori 8 ore al raggiungimento di almeno 50 notti l’anno di prestazione effettiva"
+                },
+                "transformation": "A rotating-rest squad worker with at least 50 actual nights in the prior year earns 64 + 8 = 72 annual ROL hours; the caller states the qualifying role.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-29T12:00:00+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-29T12:00:00+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-29-gpt-6-sol-a8-b5"
                 }
               }
             },
@@ -16116,23 +16125,46 @@
           {
             "service_months_min": 0,
             "annual_days": "20",
-            "role": "photogravure_in_force_2010",
+            "role": "fishing_net_in_force_2010",
             "valid_from": "2010-05-21",
             "valid_until": "2020-05-22"
           },
           {
             "service_months_min": 0,
             "annual_days": "21",
-            "role": "photogravure_in_force_2010",
+            "role": "fishing_net_in_force_2010",
             "valid_from": "2020-05-22",
             "valid_until": "2028-05-22"
           },
           {
             "service_months_min": 0,
             "annual_days": "25",
-            "role": "photogravure_in_force_2010",
+            "role": "fishing_net_in_force_2010",
             "valid_from": "2028-05-22",
             "valid_until": null
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "20",
+            "role": "fishing_net_intermedio_in_force_2010",
+            "priority": 1,
+            "valid_from": "2010-05-21",
+            "valid_until": "2022-05-22"
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "21",
+            "role": "fishing_net_intermedio_in_force_2010",
+            "priority": 1,
+            "valid_from": "2022-05-22",
+            "valid_until": "2030-05-22"
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "25",
+            "role": "fishing_net_intermedio_in_force_2010",
+            "priority": 1,
+            "valid_from": "2030-05-22"
           },
           {
             "service_months_min": 0,
@@ -16338,6 +16370,36 @@
                     "verified_at": "2026-12-28T15:49:30+01:00",
                     "verification_status": "verified",
                     "review_id": "2026-12-28-ai-tessile-permits"
+                  }
+                }
+              },
+              {
+                "role": "rolling_5x8_50_notti",
+                "hours": "72",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "51",
+                    "section": "Art. 33 2.1",
+                    "quote": "riduzione annua dell’orario di lavoro pari a 64 ore; riduzione annua di ulteriori 8 ore al raggiungimento di almeno 50 notti l’anno di prestazione effettiva"
+                  },
+                  "transformation": "A rotating-rest squad worker with at least 50 actual nights in the prior year earns 64 + 8 = 72 annual ROL hours; the caller states the qualifying role.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-29T12:00:00+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-29T12:00:00+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-29-gpt-6-sol-a8-b5"
                   }
                 }
               },
@@ -22190,6 +22252,37 @@
         "findings": [
           "Renewal p. 32 extends post-fortnight CIG holiday top-up to 2 June as well as 25 April and 1 May; the net insurer amount remains caller-declared.",
           "Renewal p. 33 adds 1/26 for a holiday during ferie without prolonging it; 2022 p. 50 transfers 15 August into reduction hours where applicable."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-a8-b5",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "a8 fishing-net incumbent ferie and b5 50-night rotating-rest ROL; 2022 pp. 163-177 chapter boundaries and p. 51, renewal pp. 32-33.",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_category.impiegato.permits",
+          "census.annual_leave_fishing_net_2010_seniority",
+          "census.annual_leave_rol_5x8_50_nights"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 p. 177 is under fishing nets, not photogravure; only intermediates and employees count service from 21 May 2010. The preceding photogravure ELBA and production-award provisions stay under photogravure.",
+          "2022 p. 51 gives 64 + 8 = 72 annual hours after at least 50 actual nights on rotating-rest squads."
         ],
         "outcome": "corrected"
       }

@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 228 of 228 |
+| **Clauses modelled** | 230 of 230 |
 
 [← Contracts index](index.md)
 
@@ -267,6 +267,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
@@ -1383,6 +1385,18 @@ Derived from the capability registry. The scenario features and the ones outside
     - The first 40 hours, not the struck 32, enter the bank, including supplementary hours of a part-time worker.
     - The 456-day comporto applies to the certified serious illness as well as disability under L. 68/1999.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** a6-a7: renewal pp. 32-33 and 2022 p. 50; maintainer-confirmed page-image reading.
+
+    - Renewal p. 32 extends post-fortnight CIG holiday top-up to 2 June as well as 25 April and 1 May; the net insurer amount remains caller-declared.
+    - Renewal p. 33 adds 1/26 for a holiday during ferie without prolonging it; 2022 p. 50 transfers 15 August into reduction hours where applicable.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** a8 fishing-net incumbent ferie and b5 50-night rotating-rest ROL; 2022 pp. 163-177 chapter boundaries and p. 51, renewal pp. 32-33.
+
+    - 2022 p. 177 is under fishing nets, not photogravure; only intermediates and employees count service from 21 May 2010. The preceding photogravure ELBA and production-award provisions stay under photogravure.
+    - 2022 p. 51 gives 64 + 8 = 72 annual hours after at least 50 actual nights on rotating-rest squads.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1555,7 +1569,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     Art. 12 (Viaggiatori e Piazzisti), signed 2022 PDF p. 206: "Le spese di riparazione automezzo per danni provocati - senza dolo - da Viaggiatori o Piazzisti durante lo svolgimento delle prestazioni lavorative, saranno sostenute dalle aziende nella misura dell’80% e comunque con un massimale di Euro 1.549,37 per sinistro anche con forme assicurative o altre equivalenti convenzionalmente pattuite fra le parti interessate, fermo il diritto di controllo sull’effettività del danno e della rispondenza della fattura." Transformation: 80% of an authorized repair invoice, at most EUR 1,549.37, is a third-party repair cost or insurance claim, not earnings or a regular payroll reimbursement. No worker wage is generated; payment belongs to the invoice settlement. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     
-    Photogravure transitional ferie, signed 2022 PDF p. 177: employees and intermediates in force on 21 May 2010 count service for arts. 99 and 108 from that day. State Employment.roles photogravure_in_force_2010 only for that cohort; 20 days through 21 May 2020, 21 through 21 May 2028, 25 thereafter. Non-cohort service is unchanged.
+    Fishing nets transitional ferie, signed 2022 PDF p. 177: intermediates and employees in force on 21 May 2010 count service for arts. 99 and 108 from that day. State the fishing_net_in_force_2010 role for employees, or fishing_net_intermedio_in_force_2010 for intermediates; employees reach 21 days on 22 May 2020 and 25 on 22 May 2028, intermediates on 22 May 2022 and 22 May 2030. Operai have no seniority tiers.
     
     Allegato G, pp. 217-218: reduced-hours CIG retains ordinary sick pay in planned working periods, capped at CIG coverage in CIG periods; SicknessEpisode.wage_guarantee_net is the caller-provided net ceiling. For a hospitalised worker without dependants, the employer pays the difference after INPS reduces its benefit to 2/5, up to that CIG ceiling. No employer top-up when INPS instead pays full-suspension CIG.
     

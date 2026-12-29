@@ -48,6 +48,7 @@ class LeaveEntitlementTier(BaseModel):
     on 31 December 2026); ``None`` leaves that side open.
     A ``role`` keeps a tier for its holders, before the others (Metalmeccanica,
     first-level annex art. 7: "30 giorni lavorativi fino a 16 anni compiuti").
+    ``priority`` lets a more specific held role override a general held role.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -57,6 +58,7 @@ class LeaveEntitlementTier(BaseModel):
     valid_from: date | None = None
     valid_until: date | None = None
     role: str | None = None
+    priority: int = Field(default=0, ge=0)
 
     def in_force(self, day: date) -> bool:
         """Return whether the tier applies on ``day``.
@@ -230,7 +232,8 @@ class LeaveRules(BaseModel):
             latest = {
                 t.role: t for t in sorted(held, key=lambda t: t.service_months_min)
             }
-            return max(t.annual_days for t in latest.values())
+            top = max(t.priority for t in latest.values())
+            return max(t.annual_days for t in latest.values() if t.priority == top)
         if service_months is None:
             return self.default_annual_days
         general = [t for t in current if t.role is None]

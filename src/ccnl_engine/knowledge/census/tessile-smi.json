@@ -72,6 +72,23 @@
       "remediation": "2022 PDF p. 187: \"di monetizzare in tutto o in parte tali permessi\" is an optional company solution; no national amount/date."
     },
     {
+      "id": "annual_leave_fishing_net_2010_seniority",
+      "institute": "annual_leave",
+      "variant": "fishing_net_2010_seniority",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "p. 177, Industria dei retifici da pesca; renewal pp. 32-33"
+      },
+      "discriminant": "fishing_net_2010_seniority",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_fishing_nets_paid_ferie_in_2026"
+      ],
+      "remediation": "2022 p. 177 gives fishing-net intermediates and employees in force in 2010 a service clock from 21 May 2010; renewal pp. 32-33 set their distinct thresholds. At level 3 one day is EUR 85.70; 21 days are EUR 1,799.70; operai retain 20 days and photogravure has no transitional role (declared reading)."
+    },
+    {
       "id": "annual_leave_impiegati_seniority",
       "institute": "annual_leave",
       "variant": "impiegati_seniority",
@@ -197,23 +214,6 @@
       "remediation": "Renewal p. 33 replaces 2022 art. 92 from 2025; Art. 92: test covers 20 days on a five-day week; the 14-day partial-month threshold is still open under operai_accrual."
     },
     {
-      "id": "annual_leave_photogravure_2010_seniority",
-      "institute": "annual_leave",
-      "variant": "photogravure_2010_seniority",
-      "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
-      },
-      "discriminant": "photogravure_2010_seniority",
-      "rule": "ccnl/tessile-smi:annual_leave",
-      "calculation": "annual_leave",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_photogravure_2010_leave_clock"
-      ],
-      "remediation": "PDF p. 177: \"decorre dal 21 maggio 2010\"; incumbent role accrues 20/21/25 ferie days from that date."
-    },
-    {
       "id": "annual_leave_photogravure_elba_10_hours",
       "institute": "annual_leave",
       "variant": "photogravure_elba_10_hours",
@@ -245,7 +245,24 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_rolling_five_day_week_has_eight_extra_rol_hours"
       ],
-      "remediation": "The 64-hour rolling-rest entitlement is tested; employer schedule verification remains caller-stated."
+      "remediation": "2022 p. 51 grants 64 rotating-rest hours, or EUR 685.57 at level 3 (64 x 1853.17 / 173); the separate 50-night role grants eight more hours. The caller declares the schedule."
+    },
+    {
+      "id": "annual_leave_rol_5x8_50_nights",
+      "institute": "annual_leave",
+      "variant": "rol_5x8_50_nights",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "p. 51, Art. 33 2.1"
+      },
+      "discriminant": "rol_5x8_50_nights",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_rolling_five_day_week_has_eight_extra_rol_hours"
+      ],
+      "remediation": "2022 p. 51 grants a rotating-rest squad with at least 50 actual nights in the prior year 64 + 8 = 72 annual ROL hours, rather than 64. At level 3 the eight-hour difference is EUR 85.70; the caller declares the qualifying prior-year night-work role (declared reading)."
     },
     {
       "id": "annual_leave_rol_6x6",
