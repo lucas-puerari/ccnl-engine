@@ -91,3 +91,6 @@ demo:
 	uv run python -m scripts.distribution.site.build --wheels $(PACKAGES) \
 		--modules demo/release/node_modules --build local --out $(SITE)
 	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1
+
+# Targets of this machine alone, when there are any: not in the repository.
+-include .claude/local.mk
