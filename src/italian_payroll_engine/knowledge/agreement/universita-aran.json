@@ -355,7 +355,79 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "RADIATION_CONTINUOUS",
+          "description": "Radiation risk continuous exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_continuous",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 200,000 lire / 1,936.27, rounded to EUR 103.29; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          }
+        },
+        {
+          "code": "RADIATION_PARTIAL",
+          "description": "Radiation risk partial exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "radiation_partial",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 50,000 lire / 1,936.27, rounded to EUR 25.82; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          },
+          "excluded_roles": [
+            "radiation_continuous"
+          ]
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -555,6 +627,77 @@
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 1.646,36, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "RADIATION_CONTINUOUS",
+          "description": "Radiation risk continuous exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_continuous",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 200,000 lire / 1,936.27, rounded to EUR 103.29; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          }
+        },
+        {
+          "code": "RADIATION_PARTIAL",
+          "description": "Radiation risk partial exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "radiation_partial",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 50,000 lire / 1,936.27, rounded to EUR 25.82; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          },
+          "excluded_roles": [
+            "radiation_continuous"
+          ]
         }
       ],
       "provenance": {
@@ -756,6 +899,77 @@
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 2.187,17, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "RADIATION_CONTINUOUS",
+          "description": "Radiation risk continuous exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_continuous",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 200,000 lire / 1,936.27, rounded to EUR 103.29; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          }
+        },
+        {
+          "code": "RADIATION_PARTIAL",
+          "description": "Radiation risk partial exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "radiation_partial",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 50,000 lire / 1,936.27, rounded to EUR 25.82; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          },
+          "excluded_roles": [
+            "radiation_continuous"
+          ]
         }
       ],
       "provenance": {
@@ -957,6 +1171,77 @@
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.026,46, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "RADIATION_CONTINUOUS",
+          "description": "Radiation risk continuous exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_continuous",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 200,000 lire / 1,936.27, rounded to EUR 103.29; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          }
+        },
+        {
+          "code": "RADIATION_PARTIAL",
+          "description": "Radiation risk partial exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "radiation_partial",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 50,000 lire / 1,936.27, rounded to EUR 25.82; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          },
+          "excluded_roles": [
+            "radiation_continuous"
+          ]
         }
       ],
       "provenance": {
@@ -1190,6 +1475,77 @@
           },
           "accessory_pay": true,
           "role": "ep_assignment"
+        },
+        {
+          "code": "RADIATION_CONTINUOUS",
+          "description": "Radiation risk continuous exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_continuous",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 200,000 lire / 1,936.27, rounded to EUR 103.29; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          }
+        },
+        {
+          "code": "RADIATION_PARTIAL",
+          "description": "Radiation risk partial exposure",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "radiation_partial",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "64",
+              "section": "Art. 92; D.P.R. 319/1990 art. 20",
+              "quote": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90."
+            },
+            "transformation": "D.P.R. 319/1990 art. 20: 50,000 lire / 1,936.27, rounded to EUR 25.82; continuous professional exposure or commission-designated partial exposure. The employer states the exposure role; the two rates are alternatives."
+          },
+          "excluded_roles": [
+            "radiation_continuous"
+          ]
         }
       ],
       "provenance": {
@@ -1266,7 +1622,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b52e03b55485dc4ca620e5cdd134d123fb28de096a6853f34061eb2e6af53cad",
+    "source_hash": "c32be032c93b3f0ab3035c1914e0358d29e32f7b82790d89180b561cd3ab79c6",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

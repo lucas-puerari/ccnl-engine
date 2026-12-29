@@ -1309,9 +1309,11 @@
       "discriminant": "eligible",
       "rule": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90.",
       "calculation": "radiation_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 92, p. 64 refers to DPR 319/1990 art. 20: monthly EUR amount cannot be verified from supplied text; a verified national rate and eligibility rule are needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_radiation_risk_text.py::test_occupational_exposure[radiation_continuous-expected0-universita-aran-OPERATORE]"
+      ],
+      "remediation": "Art. 92 p. 64 retains D.P.R. 319/1990 art. 20: EUR 103.29 continuous or 25.82 partial monthly, subject to employer-confirmed exposure role; unspecified roles receive a notice. No later supplied text changes these rates."
     },
     {
       "id": "rehabilitation_leave_paid",

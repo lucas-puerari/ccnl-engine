@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 131 su 140 |
+| **Clausole con risposta** | 132 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -155,7 +155,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 23 clausole, 16 calcolate"
+??? note "Indennità, trasferte e rimborsi: 23 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
@@ -171,7 +171,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di posizione | Art. 122 c. 2 | calcolata |
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
-    | Indennità di rischio radiologico | Art. 92 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 92 | calcolata |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |
     | Retribuzione di posizione | Art. 76 cc. 1-2 | calcolata |

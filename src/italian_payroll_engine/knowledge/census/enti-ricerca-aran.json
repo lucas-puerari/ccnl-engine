@@ -1247,9 +1247,11 @@
       "discriminant": "eligible",
       "rule": "ccnl/enti-ricerca-aran:radiation_allowance",
       "calculation": "radiation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2002 art. 47, collection p. 88: DPR 171/1991 art. 26 rates not in supplied texts; EUR/month unreadable; statutory rate and eligibility missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_radiation_risk_text.py::test_occupational_exposure[radiation_continuous-expected0-enti-ricerca-aran-VIII]"
+      ],
+      "remediation": "Art. 47 collection p. 88 retains D.P.R. 171/1991 art. 26: EUR 103.29 continuous or 25.82 partial monthly, subject to employer-confirmed exposure role; unspecified roles receive a notice. No later supplied text changes these rates."
     },
     {
       "id": "rehabilitation_leave_recovery",
