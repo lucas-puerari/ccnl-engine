@@ -34,7 +34,7 @@ from ccnl_engine.absence.insured.parental.top_up import (
 )
 from ccnl_engine.absence.insured.parental.unpaid.handlers import post_unpaid_leave
 from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 
@@ -120,6 +120,20 @@ def _top_up_days(
     ]
 
 
+def _deducted(
+    pay: MonthPay, span: tuple[date, date], leave: list[date]
+) -> tuple[Decimal, Decimal]:
+    """Return the units and the pay the leave takes from the month.
+
+    The pay of a vertical part time covers the calendar: the days off are not
+    leave, yet the days worked alone would deduct less than the leave costs.
+
+    Returns:
+        The units and pay of the whole ``span``, nothing without a leave day.
+    """
+    return pay.taken(*span) if leave else (Decimal(0), Decimal(0))
+
+
 def _handle_parental_leave(
     event: ParentalLeaveEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -150,9 +164,7 @@ def _handle_parental_leave(
     if daily is None:
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
-    # The pay of a vertical part time covers the calendar: the days off are not
-    # leave, yet the days worked alone would deduct less than the leave costs.
-    units, deduction = terms.pay.taken(*span) if in_span else (Decimal(0),) * 2
+    units, deduction = _deducted(terms.pay, span, in_span)
     rules = None if terms.rules is None else terms.rules.parental
     maternity = None if terms.rules is None else terms.rules.maternity
     sixth = (
