@@ -82,6 +82,7 @@ _PILOTS = (
     "edilizia-cooperative-ancpl",
     "edilizia-pmi-confapi-aniem",
     "istituzioni-servizi-socio-assistenziali-anaste",
+    "tessile-smi",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
@@ -206,6 +207,13 @@ _PROVIDED = {
         "employer_contributions",
         "employer_cost",
         "gross",
+        "tfr",
+    ),
+    "tessile-smi_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
         "tfr",
     ),
     f"{_CARE_HOMES}_ordinary_month": (
@@ -459,7 +467,8 @@ def test_the_employer_cost_packets_compare_the_employer_side() -> None:
             "employer_cost",
         ]
         without = packet["inputs"]["pension_fund"] == "none"
-        assert without == (ccnl in _NO_PENSION_FUND)
+        # The textile pension fund is elective; this case does not enrol.
+        assert without == (ccnl in _NO_PENSION_FUND or ccnl == "tessile-smi")
 
 
 @pytest.mark.parametrize("name", sorted(_PACKETS))

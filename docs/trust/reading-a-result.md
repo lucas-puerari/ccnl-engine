@@ -76,7 +76,7 @@ Senza blocchi il risultato è pagabile. Il motore segnala ogni causa una volta: 
 | `ruleset_conflict` | `None`, `id@version` | Anno di competenza o fiscale: due esecuzioni leggono la stessa versione con hash, tipo, stato di verifica o data di revisione diversi (repository personalizzato cambiato); entrambi restano in `rulesets` |
 | `ruleset_not_verified` | `None`, id ruleset | Solo `operational`: CCNL `draft`, `verification.review_due` prima del pagamento ([data di revisione](reading-a-result.md#review-date-at-run-time)) o CCNL senza identità (`no_ruleset_tracks_readiness`) |
 
-Una regola `derived` deriva da una posizione citata senza controllo umano registrato: abbassa l'asse delle prove, ma non blocca da sola. Solo <!-- trust:rules-verified -->11207<!-- /trust:rules-verified --> regole pagabili del bundle sono `verified`; richiederlo bloccherebbe quasi tutti i risultati. Leggi `remediation` come testo per persone; nel codice usa `code`, `feature` e `detail`.
+Una regola `derived` deriva da una posizione citata senza controllo umano registrato: abbassa l'asse delle prove, ma non blocca da sola. Solo <!-- trust:rules-verified -->11217<!-- /trust:rules-verified --> regole pagabili del bundle sono `verified`; richiederlo bloccherebbe quasi tutti i risultati. Leggi `remediation` come testo per persone; nel codice usa `code`, `feature` e `detail`.
 
 ### Cosa offre il bundle { #what-the-bundle-gives }
 
