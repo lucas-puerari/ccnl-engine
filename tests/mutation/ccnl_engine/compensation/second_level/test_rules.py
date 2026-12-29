@@ -22,6 +22,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -43,7 +44,7 @@ def _run(*elements: SecondLevelElement, run: PayrollRun | None = None) -> Period
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=run or PayrollRun.regular(2026, 3),
-            payment_date=date(2026, 3, 27),
+            payment_date=date(2026, 12, 27) if run is not None else date(2026, 3, 27),
             employment=Employment(
                 ccnl_id="commercio-confcommercio",
                 level_code="4",
@@ -117,6 +118,95 @@ def test_an_element_kept_off_the_tfr_base_does_not_accrue_tfr() -> None:
         tfr_relevant=False,
     )
     assert _tfr(_run()) - _tfr(_run(off)) == Decimal("0.25")
+
+
+def test_company_and_territorial_decisions_record_the_entire_agreement() -> None:
+    """The employer's 50 and 23 EUR monthly elements need separate provenance.
+
+    A second-level agreement is supplied by the employer, not by the CCNL
+    tables: its full-time monthly amount, start date and eligible levels
+    must remain visible on the decision even when the pay run is later dated.
+    """
+    territorial = SecondLevelElement(
+        "territoriale",
+        Decimal(23),
+        SecondLevelAgreement.TERRITORIAL,
+        date(2026, 2, 1),
+        levels=("4", "5"),
+    )
+    decisions = tuple(
+        d
+        for d in _run(_COMPANY, territorial).decisions
+        if d.capability in {"company_supplement", "territorial_supplement"}
+    )
+    assert decisions == (
+        CalculationDecision(
+            capability="company_supplement",
+            status=CalculationStatus.FINAL,
+            reason_code="caller_supplied_amount",
+            rule="request:employer.second_level_elements.premio_presenza",
+            rule_version="request",
+            inputs={
+                "fields": "monthly",
+                "monthly": "50",
+                "element": "premio_presenza",
+                "valid_from": "2026-01-01",
+                "levels": "all",
+            },
+            amount=Decimal(50),
+            origin=DecisionOrigin.CALLER_SUPPLIED,
+        ),
+        CalculationDecision(
+            capability="territorial_supplement",
+            status=CalculationStatus.FINAL,
+            reason_code="caller_supplied_amount",
+            rule="request:employer.second_level_elements.territoriale",
+            rule_version="request",
+            inputs={
+                "fields": "monthly",
+                "monthly": "23",
+                "element": "territoriale",
+                "valid_from": "2026-02-01",
+                "levels": "4,5",
+            },
+            amount=Decimal(23),
+            origin=DecisionOrigin.CALLER_SUPPLIED,
+        ),
+    )
+
+
+def test_twelve_month_agreement_does_not_pay_a_thirteenth_share() -> None:
+    """An agreement excluding extra months pays 50 EUR in March, zero in the 13th.
+
+    The employer's second-level element is a fixed allowance of the level;
+    its extra_months=False clause limits it to twelve ordinary payments.
+    A separate 23 EUR element including extra months still pays in December.
+    """
+    twelve = SecondLevelElement(
+        "dodici",
+        Decimal(50),
+        SecondLevelAgreement.COMPANY,
+        date(2026, 1, 1),
+        extra_months=False,
+    )
+    fourteen = SecondLevelElement(
+        "quattordici",
+        Decimal(23),
+        SecondLevelAgreement.TERRITORIAL,
+        date(2026, 1, 1),
+        extra_months=True,
+    )
+    regular = _run(twelve, fourteen)
+    thirteenth = _run(twelve, fourteen, run=PayrollRun.thirteenth(2026, 12))
+    assert regular.period_gross - _run().period_gross == Decimal(73)
+    paid = {
+        code: sum(
+            (item.amount for item in thirteenth.pay_items if code in item.item_id),
+            Decimal(0),
+        )
+        for code in ("dodici", "quattordici")
+    }
+    assert paid == {"dodici": Decimal(0), "quattordici": Decimal(23)}
 
 
 def test_two_elements_with_one_code_are_rejected() -> None:

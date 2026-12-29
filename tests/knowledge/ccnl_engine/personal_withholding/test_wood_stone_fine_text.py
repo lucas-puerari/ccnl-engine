@@ -38,6 +38,20 @@ def test_fine_stops_at_three_hours_of_base_salary(
     assert amounts(result, "disciplinary_fine") == [Decimal(cap)]
 
 
+def test_pmi_office_fine_uses_three_hours_of_full_pay() -> None:
+    """Art. 85(c) p. 68: (1650.71 + 46.48 + 5) / 174 x 3 = 29.35."""
+    result = commercio_run(
+        DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno_pmi"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2014, 1, 1)),
+    )
+    assert amounts(result, "disciplinary_fine") == [Decimal("29.35")]
+
+
 def test_stone_fine_below_three_hour_ceiling_takes_proposed_amount() -> None:
     """Art. 97 p. 73: EUR 20 below 3 x 1718.71 / 174 stays EUR 20."""
     result = commercio_run(

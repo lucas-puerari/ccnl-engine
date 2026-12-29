@@ -94,6 +94,17 @@ def test_paid_with_the_tredicesima_outside_the_tfr() -> None:
     assert _tfr_base(holder) == _tfr_base(without)
 
 
+def test_erc_decision_identifies_the_annual_amount_and_paid_months() -> None:
+    """2021 renewal: July to December is six twelfths of EUR 412.50 = 206.25."""
+    thirteenth = _run(_year(Decimal("412.50")), "thirteenth")
+    (decision,) = [d for d in thirteenth.decisions if d.reason_code == "erc_paid"]
+    assert decision.amount == Decimal("206.25")
+    assert decision.inputs["annual"] == Decimal("412.50")
+    assert decision.inputs["months"] == "6"
+    assert decision.rule.endswith(":raccordo_element")
+    assert decision.source is not None
+
+
 def test_liquidated_at_the_termination() -> None:
     """Ended on 30 September: 3 months of tredicesima, 103.13 of ERC."""
     september = _run(_year(Decimal("412.50"), date(2026, 9, 30)), "regular", 9)

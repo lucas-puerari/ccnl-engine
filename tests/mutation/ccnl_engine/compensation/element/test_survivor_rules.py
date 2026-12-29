@@ -1,0 +1,140 @@
+"""Pay-chain paths that require contextual rule selection."""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.seniority.definitions import PromotionRepricing
+from ccnl_engine.seniority.inputs import (
+    EarnedIncrements,
+    SeniorityFact,
+    SeniorityPromotion,
+    SenioritySource,
+)
+from ccnl_engine.working_time.subsector.rules import with_subsector
+
+
+def test_earned_increment_missing_price_has_seniority_context() -> None:
+    """One retained 33.05 plus a new 33.05 would pay 66.10; missing price fails."""
+    ccnl = load_ccnl("turismo-confesercenti")
+    rules = ccnl.parameters.seniority_increments
+    prices = dict(rules.amount_by_level)
+    prices["4"] = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2027, 1, 1), valid_until=None, value=Decimal("33.05")
+            ),
+        )
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={
+                    "seniority_increments": rules.model_copy(
+                        update={"amount_by_level": prices}
+                    )
+                }
+            )
+        }
+    )
+    fact = SeniorityFact(
+        36,
+        date(2025, 1, 1),
+        SenioritySource.PAYSLIP,
+        earned=EarnedIncrements(1, Decimal("33.05")),
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        _resolve_chain(
+            ccnl,
+            ccnl.level_by_code("4"),
+            Permanent(),
+            date(2026, 1, 1),
+            seniority_months=72,
+            increment_months=0,
+            seniority=fact,
+        )
+    assert caught.value.feature == "seniority"
+    assert caught.value.ruleset == ccnl.meta.ccnl_id
+    assert getattr(caught.value, "field", None) is None
+
+
+def test_promotion_missing_price_has_seniority_context() -> None:
+    """Three level-5 steps 97.62 reprice to four level-4 steps 132.20."""
+    ccnl, _ = with_subsector(
+        load_ccnl("turismo-confesercenti"), "pubblici_esercizi", None, level_code="4"
+    )
+    rules = ccnl.parameters.seniority_increments
+    assert rules.cadence_change is not None
+    prices = dict(rules.amount_by_level)
+    prices["4"] = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2027, 1, 1), valid_until=None, value=Decimal("33.05")
+            ),
+        )
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={
+                    "seniority_increments": rules.model_copy(
+                        update={
+                            "amount_by_level": prices,
+                            "on_promotion": PromotionRepricing(
+                                at_next_increment=True,
+                                provenance=rules.cadence_change.provenance,
+                            ),
+                        }
+                    )
+                }
+            )
+        }
+    )
+    fact = SeniorityFact(
+        0,
+        date(2012, 1, 1),
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2025, 1, 1), "5"),
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        _resolve_chain(
+            ccnl,
+            ccnl.level_by_code("4"),
+            Permanent(),
+            date(2026, 1, 1),
+            seniority_months=168,
+            increment_months=0,
+            seniority=fact,
+        )
+    assert caught.value.feature == "seniority"
+    assert caught.value.ruleset == ccnl.meta.ccnl_id
+    assert getattr(caught.value, "field", None) is None
+
+
+def test_level_chain_missing_base_has_agreement_context() -> None:
+    """Level 4's monthly minimum cannot be paid before its price starts in 2027."""
+    ccnl = load_ccnl("turismo-confesercenti")
+    level = ccnl.level_by_code("4").model_copy(
+        update={
+            "base_salary": TimeSeries(
+                periods=(
+                    ValidityPeriod(
+                        valid_from=date(2027, 1, 1),
+                        valid_until=None,
+                        value=Decimal(1000),
+                    ),
+                )
+            )
+        }
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        _resolve_chain(ccnl, level, Permanent(), date(2026, 1, 1))
+    assert caught.value.ruleset == ccnl.meta.ccnl_id
+    assert caught.value.feature == "base_salary"
+    assert getattr(caught.value, "field", None) is None

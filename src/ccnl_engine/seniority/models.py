@@ -32,6 +32,21 @@ from ccnl_engine.types import FrozenDict
 __all__ = ["PromotionRepricing", "SeniorityIncrements", "SeniorityTier"]
 
 
+class MaxedBonus(BaseModel):
+    """Raise of the last increment of staff at the maximum on a day.
+
+    Attributes:
+        cutoff: Last day of a month: the maximum counts when it was paid in
+            that month.  An increment first paid later already has the new
+            amount and takes no raise.
+        amount: Monthly raise in EUR, full time, once.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    cutoff: date
+    amount: Decimal = Field(ge=0)
+
+
 class SeniorityIncrements(BaseModel):
     """Seniority increment (*scatti di anzianità*) rules for a CCNL.
 
@@ -149,6 +164,7 @@ class SeniorityIncrements(BaseModel):
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
+    maxed_bonus: MaxedBonus | None = None
     provenance: RuleProvenance | None = None
 
     def requires_category(self, level_code: str) -> bool:

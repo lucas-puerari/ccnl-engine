@@ -58,6 +58,12 @@ def _rule(ctx: RunContext) -> tuple[DamageCharge | None, DamageInstalments | Dec
     rules = ctx.contract.ccnl.work_rules
     rule = None if rules is None else rules.damage_charge
     instalments = None if rules is None else rules.damage_instalments
+    if (
+        instalments is not None
+        and instalments.subsectors
+        and ctx.request.employer.subsector not in instalments.subsectors
+    ):
+        instalments = None
     if rule is None and instalments is None:
         msg = "the CCNL has no sourced measure of what a damage charges the worker"
         raise MissingRuleError(

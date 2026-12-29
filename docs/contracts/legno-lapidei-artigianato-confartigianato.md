@@ -182,6 +182,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
     **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -879,6 +883,37 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Who is hired on 1 January 2024 completes the two years on 31 December 2025: the month after is January 2026. The entry 2026-12-28-ai-wood-stone-seniority-christmas deferred the step to February, EUR 14.30 less at wood level D; its rule pay_after_completion_month is removed.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Signed 2014 CCNL, 2018 and 2022 renewals, 2024 renewal and tables: wood/stone payroll settlement points A–H.
+
+    - A: ordinary home-work nights 35%, holidays 40%, overlapping hours 40% for wood including PMI, not overtime rates.
+    - B: pay EUR 5 automatically from January 2025 on five biennia completed by 31 December 2024, unless employer-attested earned count is lower; wood D five old steps total EUR 51.48.
+    - C: art. 85(c) caps wood PMI office fines at three hours of normal pay (EUR 29.35 on D with five old steps).
+    - D: art. 79 caps wood and wood PMI damage instalments at 10%; stone has no sourced contractual cap.
+    - E: extra year requires prior qualification of full vocational duration; Apprentice.months_elapsed includes prior months, and 71 months yields EUR 1590.05, not a 70% restart.
+    - F: corrected citations, conditions and January 2026 examples in the coverage note; no computation changed.
+    - G: recorded open probation, serious-illness and continuing-employment notice readings and both monetary alternatives.
+    - H: reinsertion 70-day sickness limit is a documented coverage gap, not computed; employer states its end.
+
+??? note "Review 2026-12-29: claude-opus-5-6"
+    **Scope:** Raise of EUR 5 of the 2024 renewal pp. 4-5 against the date the fifth step is first paid
+
+    - Hired from 2 to 31 December 2014 the worker got the fifth step at the new amount and EUR 5 more: EUR 56.48 instead of 51.48 at wood D. The raise is now for a fifth step already paid in December 2024.
+
+??? note "Review 2026-12-29: claude-sonnet-5-6"
+    **Scope:** Statements on the rules and rows of the wood and stone file against the 2014 text and the renewals of 2018, 2022 and 2024, read on 27, 28 and 29 December 2026; the accord of 17 February 2025 was not among the texts. The list is of the names of the statements, fixed before each reading.
+
+    - Night and holiday hours of home workers were at the overtime rates 50% and 60%: 35% and 40% are due, EUR 1.41 and 0.94 an hour less at wood D.
+    - The EUR 5 of 2024 for staff long at five steps was left to the caller: now computed, EUR 65 a year.
+    - The 10% ceiling of damage instalments was applied to stone too: it is a rule of wood.
+    - An extra apprenticeship year started again at 70%: the months already served count.
+    - The statements were corrected after the reading; the corrections themselves are not read again.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Statements written by another model on tables, notes and the start of the increments, read on 27, 28 and 29 December 2026. The list is of the names of the statements, fixed before each reading.
+
+    - The start of the increments is confirmed for wood and stone; EUR 14.30 is the rounding of 14.296 and is due for service after the eighteenth birthday.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1106,7 +1141,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. DECLARED PROGRAM READING for an exit during probation: both arts. 47 and 47 bis say 'il lavoratore non in prova' for a pro-rata thirteenth; art. 47 bis also restricts its Christmas payment to non-probation workers. A strict reading pays zero on probation exit; the program follows its other agreements and keeps accruing and paying the pro-rata amount, favouring the worker. On one fully accrued month at January 2026 minimum: wood D EUR 1,639.71/12 = EUR 136.64 instead of EUR 0; stone 5 EUR 1,718.71/12 = EUR 143.23 instead of EUR 0. Probation followed by confirmation expressly counts towards the twelfths in both sectors.
     
-    SENIORITY: increments every two years, five at most. The 2024 renewal p. 4 prints wood amounts to THREE decimal places (e.g. D 14,296), not rounded steps of 14.30; only the total payment rounds to cents. The old steps are in the 2014 text, not a purported base 2022 CCNL. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: "in quanto la stessa è transitoria" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules reprices old steps at the current new-level amount ONLY on promotion; without promotion, pre-2025 steps keep their earlier amounts (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff.
+    SENIORITY: increments every two years, five at most. The 2024 renewal p. 4 prints wood amounts to THREE decimal places (e.g. D 14,296), not rounded steps of 14.30; only the total payment rounds to cents. The old steps are in the 2014 text, not a purported base 2022 CCNL. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: "in quanto la stessa è transitoria" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules reprices old steps at the current new-level amount ONLY on promotion; without promotion, pre-2025 steps keep their earlier amounts (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: the engine adds it from the length of service when the fifth step was already paid in December 2024. Whoever states the old steps in SeniorityFact.earned gives them without the EUR 5 (count=5, monthly=Decimal('46.48') for wood D, Decimal('38.75') for stone 5). This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. A fifth step first paid in January 2025 or later has the new amount and no further EUR 5.
     
     APPRENTICE SENIORITY: 8.00 euro an increment from 1 January 2025 (renewal of 5 March 2024).
     
@@ -1139,7 +1174,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     GROUP CROSS-CHECK (2014 arts. 26 p. 30, 38 p. 36, 48 pp. 46–47, 55(8) p. 56, 65–66 p. 64, 76 p. 66; 2018 art. 24 pp. 14–19 and art. 56 pp. 4–9): notes 6, 8, 12–16 and 19 now distinguish the wood and stone scales, 2014 versus 2018 rule dates, single versus mixed-category levels, FSBA versus CIGO, 3-decimal steps and the F six-month language-certificate route. Temporary higher duties (art. 26) pay the higher category for their actual duration, not a permanent promotion. Wood art. 65 gives THREE PAID WORKING DAYS for documented grave illness or death within the stated family circle; stone art. 66 p. 64 gives three paid working days PER YEAR and requires registry certification for a cohabitant. Do not copy stone's annual wording into wood or infer unlimited wood leave: caller supplies the qualifying documented dates; no separate statutory leave event is inferred from this note. At wood D January 2026 EUR 1,639.71 monthly, three days on a /26 illustrative daily share preserve EUR 189.20 of salary (not EUR 0 unpaid leave); the clause does not specify /26. Apprentice art. 55(8) caps net apprentice pay at net qualified pay when reduced contributions would make it higher; the engine caps the contribution-net pay against the qualified worker, including the former apprentice while reduced contributions last; IRPEF remains outside the comparison. Art. 48(B) grants 15% for eligible second-day worked hours only under its distance and two-day conditions (see travel rule). Art. 76 requires paying the former operaio's termination treatment on promotion to impiegato and using half of prior operaio service for the new notice band. Premiums of arts. 27–30, 46, 53 and 80 have separate work rules and signed-word tests; absence of a clause from the old notes is not evidence that the premium was absent from the agreement.
     
-    DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.75 more at stone level 5, EUR 1,628.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 3.89 more).
+    DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.85 more at stone level 5, EUR 1,718.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 4.11 more).
     
     INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately.
     

@@ -5,13 +5,16 @@ from __future__ import annotations
 from datetime import date
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.models import AccrualComparison
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.models import DEFAULT_MONTH_ACCRUAL_RULE, MonthAccrualRule
 from ccnl_engine.extra_month.qualification.services import (
     MISSING_ACCRUAL_PROVENANCE,
     accrual_rule_id,
     month_accrual_rule,
 )
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
 _RECAPITO = load_ccnl("recapito-corrispondenza-fise")
 _ID = "ccnl/recapito-corrispondenza-fise:parameters.accrual_rule"
@@ -72,9 +75,68 @@ def test_without_a_clause_the_default_applies_as_missing() -> None:
     params = _RECAPITO.parameters.model_copy(update={"accrual_rule": None})
     rule = month_accrual_rule(_RECAPITO.model_copy(update={"parameters": params}))
     assert rule == MonthAccrualRule(
-        min_days=DEFAULT_MONTH_ACCRUAL_RULE.min_days,
+        min_days=15,
         source=DEFAULT_MONTH_ACCRUAL_RULE.source,
-        comparison=DEFAULT_MONTH_ACCRUAL_RULE.comparison,
+        comparison=AccrualComparison.AT_LEAST,
         rule=_ID,
         provenance=MISSING_ACCRUAL_PROVENANCE,
     )
+
+
+def test_category_clause_keeps_earlier_and_fourteenth_rule_identity() -> None:
+    """Lavanderie arts. 111 and 120 separate the category and its past ratei.
+
+    A 14-day fraction counts for operai under art. 111, while a fraction
+    of 15 days does not count for impiegati under art. 120.
+    """
+    source = RuleProvenance(status=ProvenanceStatus.ASSUMED, note="clause")
+    past = ExtraMonthAccrualRule(
+        min_days=14, comparison=AccrualComparison.AT_LEAST, provenance=source
+    )
+    fourteenth = ExtraMonthAccrualRule(
+        min_days=15, comparison=AccrualComparison.MORE_THAN, provenance=source
+    )
+    current = past.model_copy(
+        update={
+            "valid_from": date(2026, 7, 1),
+            "previous": past,
+            "fourteenth": fourteenth,
+            "fourteenth_after_probation": True,
+        }
+    )
+    params = _RECAPITO.parameters.model_copy(
+        update={"accrual_rule_by_category": {WorkerCategory.OPERAIO: current}}
+    )
+    ccnl = _RECAPITO.model_copy(update={"parameters": params})
+    identity = f"{_ID}_by_category[operaio]"
+    earlier = MonthAccrualRule(
+        min_days=14,
+        source=f"{_NAME}: accrual clause",
+        rule=identity,
+        provenance=source,
+    )
+    separate = MonthAccrualRule(
+        min_days=15,
+        source=f"{_NAME}: accrual clause",
+        comparison=AccrualComparison.MORE_THAN,
+        rule=identity,
+        provenance=source,
+    )
+    assert month_accrual_rule(ccnl, WorkerCategory.OPERAIO) == MonthAccrualRule(
+        min_days=14,
+        source=f"{_NAME}: accrual clause",
+        rule=identity,
+        provenance=source,
+        valid_from=date(2026, 7, 1),
+        previous=earlier,
+        fourteenth=separate,
+        fourteenth_after_probation=True,
+    )
+
+
+def test_ruleset_identity_survives_the_clause() -> None:
+    """A 15-day default fraction uses the signed ruleset's identifier."""
+    assert _RECAPITO.ruleset is not None
+    ruleset = _RECAPITO.ruleset.model_copy(update={"id": "signed/ratei"})
+    ccnl = _RECAPITO.model_copy(update={"ruleset": ruleset})
+    assert accrual_rule_id(ccnl) == "signed/ratei:parameters.accrual_rule"
