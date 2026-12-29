@@ -224,7 +224,7 @@ def test_welfare_each_signed_year_and_probation(year: int) -> None:
     """
     notice = _welfare_notice(year)
     assert f"100.00 euro of welfare available for {year}" in (notice or "")
-    assert f"unpaid, unindemnified leave on {year}-12-31" in (notice or "")
+    assert f"unpaid leave on {year}-12-31" in (notice or "")
     assert _welfare_notice(year, date(year, 12, 31)) is None
     assert _welfare_notice(year, date(year, 12, 30)) is not None
     if year == 2026:
