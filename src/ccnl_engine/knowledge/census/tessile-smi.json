@@ -103,9 +103,11 @@
       "discriminant": "impiegati_unused_extra",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 107 Art. 108: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_impiegato_extra_ferie_paid_after_employer_approves_cash"
+      ],
+      "remediation": "2022 p. 107 art. 108: one eligible extra day EUR 85.70 at level 3 (1853.17 / 173 * 8); employer approves days beyond four weeks and states the gross cash amount, or grants paid permits."
     },
     {
       "id": "annual_leave_intermedi_seniority",
@@ -135,9 +137,11 @@
       "discriminant": "intermedi_unused_extra",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 102 Art. 99: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_intermedio_extra_ferie_paid_after_employer_approves_cash"
+      ],
+      "remediation": "2022 p. 102 art. 99: one eligible extra day EUR 85.70 at level 3 (1853.17 / 173 * 8); employer verifies production reasons and states the amount at current pay."
     },
     {
       "id": "annual_leave_operai_accrual",
@@ -902,9 +906,11 @@
       "discriminant": "impiegati_cohort_1995_27",
       "rule": "ccnl/tessile-smi:maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_impiegata_1995_cohort_sixth_month_payment"
+      ],
+      "remediation": "2022 p. 109 art. 112 note 2: 27% of sixth-month pay, EUR 500.36 on EUR 1853.17 minimum-only illustrative pay; employer verifies 1995 cohort and sickness comparison and states actual gross."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
@@ -917,9 +923,11 @@
       "discriminant": "intermedi_cohort_1995_27",
       "rule": "ccnl/tessile-smi:maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_intermedia_1995_cohort_sixth_month_payment"
+      ],
+      "remediation": "2022 pp. 103-104 art. 102 note 2: 27% of sixth-month pay, EUR 500.36 on EUR 1853.17 minimum-only illustrative pay; employer verifies cohort and sickness comparison and states actual gross."
     },
     {
       "id": "maternity_operai_100_net",
@@ -2300,9 +2308,11 @@
       "discriminant": "operai_cig",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 71.28 per L3 holiday: no CIG holiday suspension weeks or stated INPS holiday offset; 25 April and 1 May remain topped up after week two."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference"
+      ],
+      "remediation": "2022 p. 95 art. 91: employer states gross top-up to 100% net less INPS for first two suspension weeks, and for 25 April and 1 May beyond week two; illustrative EUR 51.28 stated gross."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",

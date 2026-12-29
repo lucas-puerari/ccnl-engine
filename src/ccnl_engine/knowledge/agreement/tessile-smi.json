@@ -11128,7 +11128,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "9f6e80782050707edfb8a273676e0fb5ab2bcb13632313e0c8c1eded4deb914f",
+    "source_hash": "2c59801f3ba59823067fd8f7ba23b7b36ff73abd0dd2b086797407f71866dbb2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21133,6 +21133,83 @@
         ],
         "findings": [
           "2022 p. 201 grants 16 hours per designated home worker, pooling allowed, at qualified-worker ERN and minimum piecework. Art. 88(b) p. 93 says 4.13%; level 3 is the assumed qualified-worker grade for the general scale (the photogravure-specific qualified CAD role appears at level 2 on p. 166). With level 3 2026 ERN EUR 1853.17, 16 * 1853.17 / 173 * 1.0413 = EUR 178.47. Supply 960 tariff_minutes and 0.0413 piecework_share; the existing 22% substitute then adds EUR 39.26. The level is a declared reading, not an explicit general-grade assignment in this clause."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-five-extra-leave",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Five-row settlement group extra-leave; signed clauses compared at 2026-12-29T05:31:37.824001+01:00",
+        "checked": [
+          "census.annual_leave_impiegati_unused_extra",
+          "census.annual_leave_intermedi_unused_extra"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Arts. 99 and 108, 2022 pp. 102 and 107: only leave beyond four weeks not taken for production reasons may be converted into paid permits or paid in cash at remuneration in force. EUR 85.70 for one eight-hour day at level 3, 1853.17/173*8. Art. 77 concerns documents, art. 78 has no closed TFR exclusions. Employer states cash settlement as ordinary gross one-off with TFR inclusion. Renewal p. 33 preserves minimum leave prohibition but does not expressly restate extra-days cash option; continued eligibility is a declared reading."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-five-cohort-maternity",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Five-row settlement group cohort-maternity; signed clauses compared at 2026-12-29T05:31:37.824001+01:00",
+        "checked": [
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.maternity_intermedi_cohort_1995_27"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Arts. 102 and 112 note 2, 2022 pp. 103-104 and 109: workers in force by 1 July 1995 receive 27% of the sixth-month remuneration unless intervening sickness treatment is more favourable. EUR 500.36 = 1853.17 * .27 on minimum-only illustrative monthly pay; actual cohort pay may include additional elements and must be stated by employer. Renewal p. 34 reproduces note 1 but not note 2; omission is not an express repeal, so continuation is declared. Ordinary one-off is contributable, ordinarily taxable, TFR-relevant."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-last-five-cig-holiday",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Five-row settlement group cig-holiday; signed clauses compared at 2026-12-29T05:31:37.824001+01:00",
+        "checked": [
+          "census.sunday_holiday_operai_cig"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Art. 91, 2022 p. 95: first two weeks of CIG suspension, employer covers difference between INPS payment and normal holiday treatment at 100% of net normal pay. Holidays 25 April and 1 May remain eligible beyond week two. Employer knows actual net INPS payment and states gross equivalent; sample EUR 71.28 net target less EUR 20 net INPS means EUR 51.28 net difference, with illustrative employer-stated gross EUR 51.28, not an automatic gross-up."
         ],
         "outcome": "confirmed"
       }

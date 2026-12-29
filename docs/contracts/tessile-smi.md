@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 218 of 228 |
+| **Clauses modelled** | 227 of 228 |
 
 [← Contracts index](index.md)
 
@@ -259,6 +259,13 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1297,6 +1304,41 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Correction to holiday-transfer review after November 2026 run, 2026-12-29T05:11:35+01:00
 
     - Correction: the earlier holiday-transfer review mistakenly called the November 2026 EUR 71.28 an error. It pays 1 November 2026 (All Saints on Sunday), not 4 November; art. 91 p. 95 owes that quota. November 4 adds EUR 0. August 15 adds EUR 0 for a stated non-exception subsector and EUR 71.28 for the exception or an unstated subsector.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Four-row final classification and home-worker leave: photo-cad, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 166 level 2 CAD qualification lasts two years; next photogravure grade is 3. Renewal p. 37 general 2026 ERN: 1760.02 to 1853.17, gain EUR 93.15.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Four-row final classification and home-worker leave: photo-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 166 level 1 first hires on simple duties limited to 12 months, next grade 2. Renewal p. 37 2026 ERN EUR 1469.68 to 1760.02, gain EUR 290.34.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Four-row final classification and home-worker leave: hunting-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 144 level 2 first hires reference an unprinted salary note; in the absence of that amount use full level 2 from day one, EUR 1760.02 rather than EUR 1469.68 in 2026. This is a declared worker-favourable reading, not a reconstruction of the missing note.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Four-row final classification and home-worker leave: home-union, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 201 grants 16 hours per designated home worker, pooling allowed, at qualified-worker ERN and minimum piecework. Art. 88(b) p. 93 says 4.13%; level 3 is the assumed qualified-worker grade for the general scale (the photogravure-specific qualified CAD role appears at level 2 on p. 166). With level 3 2026 ERN EUR 1853.17, 16 * 1853.17 / 173 * 1.0413 = EUR 178.47. Supply 960 tariff_minutes and 0.0413 piecework_share; the existing 22% substitute then adds EUR 39.26. The level is a declared reading, not an explicit general-grade assignment in this clause.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Five-row settlement group extra-leave; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Arts. 99 and 108, 2022 pp. 102 and 107: only leave beyond four weeks not taken for production reasons may be converted into paid permits or paid in cash at remuneration in force. EUR 85.70 for one eight-hour day at level 3, 1853.17/173*8. Art. 77 concerns documents, art. 78 has no closed TFR exclusions. Employer states cash settlement as ordinary gross one-off with TFR inclusion. Renewal p. 33 preserves minimum leave prohibition but does not expressly restate extra-days cash option; continued eligibility is a declared reading.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Five-row settlement group cohort-maternity; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Arts. 102 and 112 note 2, 2022 pp. 103-104 and 109: workers in force by 1 July 1995 receive 27% of the sixth-month remuneration unless intervening sickness treatment is more favourable. EUR 500.36 = 1853.17 * .27 on minimum-only illustrative monthly pay; actual cohort pay may include additional elements and must be stated by employer. Renewal p. 34 reproduces note 1 but not note 2; omission is not an express repeal, so continuation is declared. Ordinary one-off is contributable, ordinarily taxable, TFR-relevant.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Five-row settlement group cig-holiday; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Art. 91, 2022 p. 95: first two weeks of CIG suspension, employer covers difference between INPS payment and normal holiday treatment at 100% of net normal pay. Holidays 25 April and 1 May remain eligible beyond week two. Employer knows actual net INPS payment and states gross equivalent; sample EUR 71.28 net target less EUR 20 net INPS means EUR 51.28 net difference, with illustrative employer-stated gross EUR 51.28, not an automatic gross-up.
 
 ## Salary table
 
