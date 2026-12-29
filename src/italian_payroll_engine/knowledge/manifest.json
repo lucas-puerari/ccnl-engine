@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "86bfe01772467ef63fcd41ba66090699095861e6f4bfc4f0f32eea7183d98ec1",
+      "source_hash": "703c9a0f3c67946a84b28271e037f72a1729f70b3f24f847f891c040107a2346",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -3698,7 +3698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e05b4e3bb1aa44cac5ee6ae932a4b1c7bb9a03ab7767d3182ee81e568a2c3fa4",
+      "source_hash": "7abdda6fe9d002dc0d3333370de67001e503365284e6d5aa69628d2fe45522be",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/gomma-plastica-federazione-gomma-plastica.json.gz",

@@ -987,9 +987,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Every firm applying this contract owes EUR 3.62 once for each employee in force unless it has already paid, whether or not the employee joins the fund. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism.
     
-    DECLARED READING: Art. 22 Norme transitorie c. 1 says "sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente" at 1 January 2021 and 2022. Retain the printed c. 2 minimum of 8% of the current level minimum plus EUR 0.52 monthly, the worker-favourable reading; at I the other reading would remove 8% of the EUR 25.57 and EUR 24.77 increases, EUR 4.03 monthly (EUR 129.70 to EUR 125.67 in 2026). Later renewals do not repeat the transitory clause.
+    Signed base Art. 22 Norma transitoria 1, PDF p. 50 re-proportions the entire minimum piecework profit without cost or gain at the January 2021 and 2022 pay increases of Art. 17, PDF p. 44. The initial EUR 0.52 addition is included: at I, 0.08 x (1,394.23 + 6.50) / (1,444.57 + 6.50) = 0.077224668693 from 2022 onward, and the 2026 173-hour floor is EUR 125.20. Later renewals do not repeat the transitory clause.
     
     Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5.
+    
+    PIECEWORK: signed base Art. 17 PDF p. 44 prints 2021 and 2022 minima and 2021 increases. Art. 22 c. 2 PDF p. 47 starts from 8% of the level minimum plus EUR 0.52 monthly; Norma transitoria 1 PDF p. 50 re-proportions the minimum profit at both January 2021 and January 2022 increases without cost or gain. Each final share is 0.08 times (the pre-2021 minimum + EUR 6.50) divided by (the 2022 minimum + EUR 6.50), held constant thereafter; neither renewal repeats this instruction. The existing negative EUR 6.50 base deduction scales the EUR 0.52 along with the share: I in 2026 is 0.077224668693 x (1614.73 + 6.50) = EUR 125.20, not EUR 129.70.
     
     HOURLY DIVISOR: signed base Art. 18, PDF p. 45: 'Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.' The divisor is contractual, not a rounded weekly-hours estimate.
     

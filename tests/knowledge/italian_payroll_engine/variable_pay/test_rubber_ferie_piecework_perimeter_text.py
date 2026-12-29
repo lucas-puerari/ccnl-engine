@@ -104,15 +104,15 @@ def test_interruptions_and_unsettled_tariffs_do_not_offset_guarantees() -> None:
     """Art. 22 cc. 25-26: two interrupted hours excluded, tariffs separated.
 
     Art. 17 p. 44 and Art. 22 pp. 47, 50: I's final share is
-    0.08 x (1419.80 - 25.57) / 1444.57 = 0.077212180787.
-    One 40-hour floor is (1614.73 + 6.50) x that share x 40/173 = 28.94.
-    The EUR 50 on the first tariff cannot consume the second's 28.94.
+    0.08 x (1419.80 - 25.57 + 6.50) / (1444.57 + 6.50)
+    = 0.077224668693. One 40-hour floor is 1621.23 x that share
+    x 40/173 = 28.95. The EUR 50 cannot consume the second's 28.95.
     """
     events = (
         PieceworkEvent(DAY, Decimal(40), Decimal(50), "settling", Decimal("0.50")),
         PieceworkEvent(DAY, Decimal(40), Decimal(0), "settling", Decimal("0.50")),
     )
-    assert paid(run(*events), "_piecework_minimum") == Decimal("28.94")
+    assert paid(run(*events), "_piecework_minimum") == Decimal("28.95")
 
 
 def test_long_job_advance_and_exit_settlement_do_not_double_pay() -> None:

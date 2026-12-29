@@ -1516,7 +1516,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[1.00-36.00]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[0.50-28.94]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[0.50-28.95]"
       ],
       "remediation": "Signed base Art. 22 cc. 15, 17, PDF pp. 48-49: settlement up to 40 days; greater of the 90% quarterly average and the minimum."
     },
@@ -1568,9 +1568,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_the_monthly_minimum_with_the_fixed_addition",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_both_increases_preserve_the_whole_monthly_profit[I-minima0-112.06]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_both_increases_preserve_the_whole_monthly_profit[F-minima1-140.13]"
       ],
-      "remediation": "Signed base Art. 17 p. 44 and Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50: the original 8% plus EUR 0.52 is re-proportioned without cost or gain at both January 2021 and 2022 minimum increases. Each level share is 0.08 x its pre-2021 minimum / its 2022 minimum and remains fixed through later renewals. The existing -6.50 base deduction means the EUR 0.52 scales with the share: I in 2026 pays EUR 125.18 for 173 hours, EUR 28.94 for 40 hours, not EUR 129.70 and EUR 29.99."
+      "remediation": "Signed base Art. 17 p. 44 and Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50: the original 8% plus EUR 0.52 is re-proportioned without cost or gain at both January 2021 and 2022 minimum increases. Each level share is 0.08 x (its pre-2021 minimum + 6.50) / (its 2022 minimum + 6.50) and remains fixed through later renewals. The existing -6.50 base deduction means the EUR 0.52 scales with the share: I in 2026 pays EUR 125.20 for 173 hours, EUR 28.95 for 40 hours, not EUR 129.70 and EUR 29.99."
     },
     {
       "id": "piecework_paced_by_pieceworkers",
@@ -1587,7 +1589,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
       ],
-      "remediation": "Art. 22 cc. 30-31 p. 50 grant the minimum piecework percentage in addition to base pay to workers paced by pieceworkers and extend the same provisions to work at a predetermined rhythm. Caller records their paced hours as PieceworkEvent with no independent piece earnings; apprentices cannot be paid by piecework. DECLARED READING: c. 2 adds EUR 0.52 to this minimum, giving EUR 28.94 for 40 hours at I; the percentage-only alternative gives EUR 28.82, a EUR 0.12 difference. The transitory clause re-proportions the minimum at the 2021 and 2022 pay steps without cost or gain, using the level-specific final share and the existing EUR 6.50 negative deduction."
+      "remediation": "Art. 22 cc. 30-31 p. 50 grant the minimum piecework percentage in addition to base pay to workers paced by pieceworkers and extend the same provisions to work at a predetermined rhythm. Caller records their paced hours as PieceworkEvent with no independent piece earnings; apprentices cannot be paid by piecework. DECLARED READING: c. 2 adds EUR 0.52 to this minimum, giving EUR 28.95 for 40 hours at I; the percentage-only alternative gives EUR 28.83, a EUR 0.12 difference. The transitory clause re-proportions the minimum at the 2021 and 2022 pay steps without cost or gain, using the level-specific final share and the existing EUR 6.50 negative deduction."
     },
     {
       "id": "piecework_pre_2000_cohort",
@@ -1639,7 +1641,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_interruptions_and_unsettled_tariffs_do_not_offset_guarantees"
       ],
-      "remediation": "Signed base p. 49: \"escluse le ore di interruzione\" and \"Non è ammessa la compensazione\". Employer states actual 40 worked hours excluding interruptions for each settling tariff: EUR 50 on one and EUR 0 on another pay EUR 78.94 including EUR 28.94 minimum on the latter, not EUR 50 when the excess is wrongly offset."
+      "remediation": "Signed base p. 49: \"escluse le ore di interruzione\" and \"Non è ammessa la compensazione\". Employer states actual 40 worked hours excluding interruptions for each settling tariff: EUR 50 on one and EUR 0 on another pay EUR 78.95 including EUR 28.95 minimum on the latter, not EUR 50 when the excess is wrongly offset."
     },
     {
       "id": "piecework_transient_tariff_shortfall",
