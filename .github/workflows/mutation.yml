@@ -68,7 +68,7 @@ jobs:
           # Without CI set: there pytest prints the whole difference of a failed
           # comparison, up to 50 minutes for two contracts, of a mutant already
           # caught.
-          CI="" uv run mutmut run $GLOBS
+          CI="" uv run python scripts/quality/mutation/run.py run $GLOBS
 
       - name: Gather the results of its modules
         env:
@@ -203,7 +203,7 @@ jobs:
           # Without CI set: there pytest prints the whole difference of a failed
           # comparison, up to 50 minutes for two contracts, of a mutant already
           # caught.
-          CI="" uv run mutmut run $GLOBS
+          CI="" uv run python scripts/quality/mutation/run.py run $GLOBS
 
       - name: Gather the results of its modules
         env:
