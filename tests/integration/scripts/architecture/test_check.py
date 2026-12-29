@@ -31,13 +31,13 @@ if TYPE_CHECKING:
 
 _CONTRACT = """# Architecture contract
 
-## Dependency tiers
+## Livelli di dipendenza {{ #dependency-tiers }}
 
 | Tier | Concepts |
 |---|---|
-| orchestration | `api`, `period` |
-| computation | `sickness` |
-| norms | `run` |
+| `orchestration` | `api`, `period` |
+| `computation` | `sickness` |
+| `norms` | `run` |
 
 | Importer | Imported | Reason |
 |---|---|---|
@@ -45,7 +45,7 @@ _CONTRACT = """# Architecture contract
 
 ## Next section
 
-| orchestration | `sickness` |
+| `orchestration` | `sickness` |
 """
 
 _UPWARD = "sickness/rules.py: imports period/services.py of tier orchestration"
@@ -181,7 +181,7 @@ def test_a_concept_without_a_tier_or_the_package_root_fails(
 
 
 @pytest.mark.parametrize(
-    "text", ["# no section\n", "## Dependency tiers\n\nNo table.\n"]
+    "text", ["# no section\n", "## Livelli { #dependency-tiers }\n\nNo table.\n"]
 )
 def test_a_contract_without_a_tier_table_is_rejected(text: str) -> None:
     """A contract page without the tier table cannot be read."""

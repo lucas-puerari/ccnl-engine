@@ -100,9 +100,9 @@ Ogni concetto appartiene a un livello. A runtime importa solo concetti dello ste
 
 | Livello | Concetti |
 |---|---|
-| orchestrazione | `api`, `inputs`, `events`, `results`, `catalog`, `repository`, `assurance`, `capability`, `comparison`, `default`, `interchange`, `period`, `reconciliation`, `year` |
-| calcolo | `agreement`, `amount`, `bundle`, `calendar`, `decision`, `knowledge`, `sector`, `limitation`, `balance`, `absence`, `apprenticeship`, `compensation`, `contribution`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `irpef`, `ledger`, `pay_item`, `pension_fund`, `regime`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `personal_withholding`, `working_time`, `leave` |
-| norme | `types`, `validators`, `errors`, `version`, `codec`, `collection`, `provenance`, `run` |
+| `orchestration` | `api`, `inputs`, `events`, `results`, `catalog`, `repository`, `assurance`, `capability`, `comparison`, `default`, `interchange`, `period`, `reconciliation`, `year` |
+| `computation` | `agreement`, `amount`, `bundle`, `calendar`, `decision`, `knowledge`, `sector`, `limitation`, `balance`, `absence`, `apprenticeship`, `compensation`, `contribution`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `irpef`, `ledger`, `pay_item`, `pension_fund`, `regime`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `personal_withholding`, `working_time`, `leave` |
+| `norms` | `types`, `validators`, `errors`, `version`, `codec`, `collection`, `provenance`, `run` |
 
 Ogni modulo di radice (`api.py`, `inputs.py`) è un concetto a sé; `__init__.py` della radice espone il namespace pubblico e non ha livello. Gli import sotto `if TYPE_CHECKING:` non contano.
 
