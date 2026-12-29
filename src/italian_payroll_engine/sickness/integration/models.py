@@ -189,6 +189,9 @@ class SicknessRules(BaseModel):
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     service_cause_full_pay: bool = False
     first_days_without_accessory_pay: int | None = Field(default=None, ge=1)
+    medical_visit_hours_limit: Decimal | None = Field(default=None, gt=0)
+    medical_visit_level_codes: tuple[str, ...] = ()
+    medical_visit_provenance: RuleProvenance | None = None
     service_cause_provenance: RuleProvenance | None = None
     serious_therapy_only: bool = False
     other_serious_comporto_days: int | None = Field(default=None, ge=1)

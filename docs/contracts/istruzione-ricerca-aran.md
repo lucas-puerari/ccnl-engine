@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 165 su 171 |
+| **Clausole con risposta** | 166 su 171 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,7 +141,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per formazione | Art. 36 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi retribuiti per studio | Art. 37 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 20 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -151,9 +151,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia (2 clausole) | Art. 35 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Malattia | Art. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Malattia | Art. 62 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Permessi per visite mediche | Art. 69 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Permessi per visite mediche | Art. 69 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
-    | Permessi per visite mediche | Art. 69 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Permessi per visite mediche (3 clausole) | Art. 69 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |

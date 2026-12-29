@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 63 su 70 |
+| **Clausole con risposta** | 64 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -66,7 +66,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Ferie, permessi e congedi: 14 clausole, 7 calcolate"
+??? note "Ferie, permessi e congedi: 14 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anno sabbatico retribuito | Art. 29 | non cambia la busta paga |
@@ -80,7 +80,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 9(6) | calcolata |
     | Permessi per matrimonio e lutto | Art. 10 | non cambia la busta paga |
     | Permessi per visite mediche | Art. 104(1)-(7) | non cambia la busta paga |
-    | Permessi per visite mediche | Art. 170 | non ancora calcolata |
+    | Permessi per visite mediche | Art. 170 | calcolata |
     | Permessi personali e familiari | Art. 102(1),(3)-(4) | non cambia la busta paga |
     | Permessi personali e familiari | Art. 168 | non cambia la busta paga |
 

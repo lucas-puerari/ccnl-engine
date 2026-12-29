@@ -52,6 +52,9 @@ from italian_payroll_engine.ledger.posting.services import post as _post
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
+from italian_payroll_engine.sickness.medical.validators import (
+    check_medical_visit_overlap,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.month.validators import (
     check_absences_off_sick_days,
@@ -167,6 +170,7 @@ def _run_handlers(
     for i, event in order:
         _check_event_date(event, date_ctx, i)
     check_absences_off_sick_days(events)
+    check_medical_visit_overlap(events)
     check_days_held_once(events, terms.employed)
     hourly = base_ctx.hourly
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)

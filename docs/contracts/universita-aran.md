@@ -106,7 +106,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 26 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 26 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -129,7 +129,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
     | Permessi per studio | Art. 32 c. 8 | non cambia la busta paga |
     | Permessi per visite mediche | Art. 101 c. 6 | calcolata |
-    | Permessi per visite mediche | Art. 101 cc. 1-2 | non cambia la busta paga |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | calcolata |
     | Permessi retribuiti | Art. 105 c. 1 e | non cambia la busta paga |
     | Permessi retribuiti | Art. 30 | non cambia la busta paga |
     | Permessi retribuiti | Art. 98 cc. 1-4 | non cambia la busta paga |

@@ -9,6 +9,7 @@ from italian_payroll_engine.default.event.fine.policies import FINE_DEFAULTS
 from italian_payroll_engine.default.event.fund import FUND_DEFAULTS
 from italian_payroll_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from italian_payroll_engine.default.event.leave.policies import LEAVE_DEFAULTS
+from italian_payroll_engine.default.event.medical.policies import MEDICAL_DEFAULTS
 from italian_payroll_engine.default.event.overtime import (
     FROM_CCNL,
     OCCASIONAL,
@@ -43,6 +44,7 @@ _SUPPLEMENT_HOURS = (
 #: Classification of each defaulted field of the work events.
 EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
+    **MEDICAL_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
     "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "AbsenceEvent.working_days": absence_is_fact(

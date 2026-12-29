@@ -6149,7 +6149,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "8f9e86b26c933e4a11a0884f9f463d604b2b94fa5640c4ee2d37307a2b64a7e5",
+    "source_hash": "c6dd40a60772f425a655dd9dd551f92f04ba8435d413350617b8530c4c263186",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6413,7 +6413,31 @@
           "quote": "se l'assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l'intera retribuzione"
         },
         "transformation": "The caller identifies a recognized service cause on the sickness episode; full pay within the protected period."
-      }
+      },
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-152-2015",
+            "title": "INPS Circolare n. 152 del 18 agosto 2015",
+            "kind": "inps_circolare",
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "published_on": "2015-08-18",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          },
+          "page": "199-200",
+          "section": "Art. 170 cc. 1, 3(b), 6",
+          "quote": "Al personale tecnico e amministrativo dell’AFAM sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore nell’anno accademico"
+        },
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+      },
+      "medical_visit_level_codes": [
+        "OPERATORE",
+        "ASSISTENTE",
+        "FUNZIONARIO",
+        "ELEVATA_QUALIFICAZIONE"
+      ]
     },
     "notice": {
       "bands": [

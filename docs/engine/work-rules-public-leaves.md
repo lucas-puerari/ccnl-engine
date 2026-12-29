@@ -2,6 +2,12 @@
 
 Usa queste regole per i congedi pagati dalla pubblica amministrazione. Il motore sottrae i giorni di assenza e ripristina la quota di paga dovuta. Torna agli [eventi di assenza e cessazione](work-rules-events.md).
 
+`MedicalVisitEvent.event_date` indica il giorno della visita retribuita, distinta da una malattia causata dalla terapia.
+`MedicalVisitEvent.hours` indica le ore di permesso protetto: se assente, il permesso occupa l'intera giornata e perde la quota accessoria.
+`MedicalVisitEvent.used_hours` indica le ore di permesso già fruite nell'anno di riferimento, per controllare il tetto contrattuale.
+`MedicalVisitEvent.daily_hours` indica le ore programmate nel giorno intero da sottrarre al monte ore, senza presumere l'orario giornaliero.
+Il tetto opzionale `sickness_rules.medical_visit_hours_limit` e la sua fonte valgono solo per i contratti che lo dichiarano; il livello ammesso è indicato dai dati.
+
 L'amministrazione paga maternità, congedo parentale e permessi senza chiedere indennità INPS (D.Lgs. 151/2001 art. 2 c. 2). `work_rules.insured_absence.employer_paid` contiene una clausola per maternità, paternità, congedo parentale, malattia del figlio, violenza di genere, L. 104/1992, matrimonio (quindici giorni consecutivi) e dieci ore annue della L. 106/2025. Il motore paga interamente queste ultime: è una sua lettura; tu tieni il conteggio annuo. I riposi giornalieri del primo anno contano come ore lavorate per la paga (art. 39 c. 2).
 
 | Congedo | Paga | Pensione | TFS o TFR | Fondo credito e assicurazione vita |

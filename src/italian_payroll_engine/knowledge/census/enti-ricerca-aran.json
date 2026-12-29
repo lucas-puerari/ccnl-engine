@@ -914,9 +914,11 @@
       "discriminant": "medical_visits_18_hours",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; employer accessory pay varies. No 18-hour art. 130 visit event differentiates daily accessory deduction from protected hourly leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -1511,9 +1513,11 @@
       "discriminant": "medical_visits_hourly_exception",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 130 cc. 3(b), 6, p. 154: up to EUR 120/month accessory pay; missing hourly versus daily visit events and first-ten-day accessory deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "sickness_research_probation",

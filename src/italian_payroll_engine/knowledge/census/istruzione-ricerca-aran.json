@@ -1427,9 +1427,11 @@
       "discriminant": "ata_daily",
       "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 69 c. 6 p. 85: up to EUR 97.80/month CIA at stake; daily medical leave lacks first-ten-day accessory-pay deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
+      ],
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "medical_leave_ata_hourly",
@@ -1442,9 +1444,11 @@
       "discriminant": "ata_hourly",
       "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 69 c. 3(b) p. 85: 'non sono assoggettati alla decurtazione del trattamento economico accessorio'; no additional payroll pay is owed for hourly leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
+      ],
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "medical_leave_illness_treatment",
