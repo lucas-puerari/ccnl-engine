@@ -1230,7 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "2a55cbf2e8527d2812d1e65d8f5d49f44449d74f19bb1be8d28fb9cea75db0f0",
+    "source_hash": "41bfb1772af9938b5371f4a9cbd560967d1c6459b66f9c0419d2c5f762c714a9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1847,31 +1847,50 @@
               }
             ]
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-universita-2006-2009",
+                "title": "CCNL Università, 16 October 2008",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "29",
+              "section": "Art. 35 c. 14",
+              "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+            },
+            "note": "Art. 35 c. 14: caller marks certified therapy days excluded from the count and paid whole.",
+            "transformation": "Days of certified therapies stated in SicknessEpisode.excluded_comporto_days are excluded from the three-year count and paid at 100%."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-            "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "document_id": "ccnl-universita-2006-2009",
+            "title": "CCNL Università, 16 October 2008",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
           },
-          "page": "27-28",
-          "section": "Art. 17 cc. 1, 8 (assenze per malattia)",
-          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza;"
+          "page": "28, 60",
+          "section": "Art. 35 c. 8; Art. 83 c. 1",
+          "quote": "Il trattamento economico fondamentale spettante al dipendente assente per malattia è il seguente:"
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "unverified",
-          "effective_from": "2007-11-29"
-        },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+        "note": "Nine months full, three at 90%, six at 50% of fundamental pay; Ateneo is accessory under Art. 83. The first ten days lose accessory under D.L. 112/2008 art. 71. Certified therapy is excluded from counts, but the model still withholds its accessory part on that day.",
+        "transformation": "30-day months: 270 full, 90 at 90%, 180 at 50%; owed.excluded leaves IND_ATENEO outside sick pay. The separate therapy exclusion cannot override that exclusion."
+      },
+      "owed": {
+        "excluded": [
+          "IND_ATENEO"
+        ]
       }
     },
     "notice": {

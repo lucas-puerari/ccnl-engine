@@ -96,10 +96,10 @@
     {
       "id": "annual_leave",
       "variant": "probation_termination",
-      "clause": "Art. 20 c. 9",
-      "text": 3,
-      "page": 17,
-      "quote": "le\ngiornate di ferie maturate e non godute.",
+      "clause": "Art. 94 c. 9",
+      "text": 0,
+      "page": 110,
+      "quote": "compresi i ratei della tredicesima mensilità;",
       "requirement_ids": [
         "annual_leave_probation_termination"
       ]
@@ -261,10 +261,10 @@
     {
       "id": "disciplinary_deduction",
       "variant": "fines_and_suspension",
-      "clause": "Art. 45 c. 1, Art. 46 cc. 2-4",
-      "text": 3,
-      "page": 34,
-      "quote": "multa di importo variabile da una ad un massimo di quattro ore di retribuzione;",
+      "clause": "Art. 24 c. 1 c, Art. 25 cc. 3-5",
+      "text": 0,
+      "page": 32,
+      "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
       "requirement_ids": [
         "disciplinary_deduction_fines_and_suspension"
       ]
@@ -932,10 +932,10 @@
     {
       "id": "sickness",
       "variant": "fixed_term",
-      "clause": "Art. 22 c. 2 b",
-      "text": 3,
-      "page": 19,
-      "quote": "I\nperiodi di trattamento intero o ridotto sono stabiliti in misura proporzionale",
+      "clause": "Art. 105 c. 1 b",
+      "text": 0,
+      "page": 125,
+      "quote": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
       "requirement_ids": [
         "sickness_fixed_term"
       ]
@@ -954,9 +954,9 @@
     {
       "id": "sickness",
       "variant": "probation",
-      "clause": "Art. 20 c. 3",
-      "text": 3,
-      "page": 16,
+      "clause": "Art. 94 cc. 3, 5",
+      "text": 0,
+      "page": 110,
       "quote": "Il periodo di prova è sospeso in caso di assenza per malattia.",
       "requirement_ids": [
         "sickness_probation"
@@ -1009,10 +1009,10 @@
     {
       "id": "suspension_pay",
       "variant": "criminal_case",
-      "clause": "Art. 48 cc. 7-9",
-      "text": 3,
-      "page": 39,
-      "quote": "Al dipendente sospeso ai sensi dei commi da 1 a 5 sono corrisposti un'indennità pari al 50% della",
+      "clause": "Art. 27 cc. 7-9",
+      "text": 0,
+      "page": 40,
+      "quote": "un'indennità pari al 50% dello stipendio tabellare",
       "requirement_ids": [
         "suspension_pay_criminal_case"
       ]
@@ -1020,10 +1020,10 @@
     {
       "id": "suspension_pay",
       "variant": "disciplinary_pending",
-      "clause": "Art. 49",
-      "text": 3,
-      "page": 39,
-      "quote": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione.",
+      "clause": "Art. 26 c. 1",
+      "text": 0,
+      "page": 38,
+      "quote": "con conservazione della retribuzione.",
       "requirement_ids": [
         "suspension_pay_disciplinary_pending"
       ]

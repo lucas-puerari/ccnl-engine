@@ -97,15 +97,15 @@
       "institute": "annual_leave",
       "variant": "probation_termination",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 20 c. 9"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 94 c. 9"
       },
       "discriminant": "probation_termination",
-      "rule": "le giornate di ferie maturate e non godute.",
+      "rule": "compresi i ratei della tredicesima mensilità;",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model annual_leave_probation_termination in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 p. 110 Art. 94 c. 9 replaces 2008 Art. 20 c. 9: no automatic probation leave cashout is owed by payroll; Art. 95 c. 15 governs exceptions."
     },
     {
       "id": "annual_leave_termination",
@@ -475,15 +475,17 @@
       "institute": "disciplinary_deduction",
       "variant": "fines_and_suspension",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 45 c. 1, Art. 46 cc. 2-4"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 24 c. 1 c, Art. 25 cc. 3-5"
       },
       "discriminant": "fines_and_suspension",
-      "rule": "multa di importo variabile da una ad un massimo di quattro ore di retribuzione;",
+      "rule": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model disciplinary_deduction_fines_and_suspension in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed"
+      ],
+      "remediation": "2024 pp. 32-35: the caller-imposed four-hour fine is withheld; unpaid disciplinary days reduce wages."
     },
     {
       "id": "exam_leave_university",
@@ -1517,24 +1519,26 @@
       "discriminant": "extended_unpaid",
       "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness_extended_unpaid in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_grave_extended_absence_is_unpaid"
+      ],
+      "remediation": "2008 p. 28 Art. 35 c. 2: \"senza diritto ad alcun trattamento retributivo\"; caller-approved unpaid absence deducts pay."
     },
     {
       "id": "sickness_fixed_term",
       "institute": "sickness",
       "variant": "fixed_term",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 22 c. 2 b"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 105 c. 1 b"
       },
       "discriminant": "fixed_term",
-      "rule": "I periodi di trattamento intero o ridotto sono stabiliti in misura proporzionale",
+      "rule": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 pp. 124-125: up to EUR 2,132.25/month; missing proportional fixed-term sick-pay bands and the under-two-month full-pay exception."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1547,24 +1551,28 @@
       "discriminant": "full_reduced_bands",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare the school-derived sickness bands with university Art. 35 (including allowances) and correct discrepancies; collect a universita-aran band-boundary test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+      ],
+      "remediation": "2008 pp. 28, 60 Arts. 35 c. 8, 83: 270 days full, 90 at 90%, 180 at 50% of fundamental tabular; Ateneo excluded."
     },
     {
       "id": "sickness_probation",
       "institute": "sickness",
       "variant": "probation",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 20 c. 3"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 94 cc. 3, 5"
       },
       "discriminant": "probation",
       "rule": "Il periodo di prova è sospeso in caso di assenza per malattia.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness_probation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+      ],
+      "remediation": "2024 p. 110 Art. 94 cc. 3, 5: \"stesso trattamento economico\"; probation sickness keeps full fundamental pay, loses first-ten-day accessory."
     },
     {
       "id": "sickness_serious_therapy",
@@ -1579,7 +1587,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness_serious_therapy in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 p. 29 Art. 35 c. 14: about EUR 182.26/month of Ateneo allowance; therapy exclusion pays tabular but cannot restore accessory pay."
     },
     {
       "id": "solidarity_leave_donation",
@@ -1631,30 +1639,30 @@
       "institute": "suspension_pay",
       "variant": "criminal_case",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 48 cc. 7-9"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 27 cc. 7-9"
       },
       "discriminant": "criminal_case",
-      "rule": "Al dipendente sospeso ai sensi dei commi da 1 a 5 sono corrisposti un'indennità pari al 50% della",
+      "rule": "un'indennità pari al 50% dello stipendio tabellare",
       "calculation": "suspension_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model suspension_pay_criminal_case in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 p. 40: about EUR 974.99/month plus RIA and family allowance; no criminal-suspension event or 50% tabular indemnity/conguaglio."
     },
     {
       "id": "suspension_pay_disciplinary_pending",
       "institute": "suspension_pay",
       "variant": "disciplinary_pending",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 49"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 26 c. 1"
       },
       "discriminant": "disciplinary_pending",
-      "rule": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione.",
+      "rule": "con conservazione della retribuzione.",
       "calculation": "suspension_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model suspension_pay_disciplinary_pending in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 p. 38: \"con conservazione della retribuzione\"; nothing extra is owed by payroll during precautionary removal."
     },
     {
       "id": "termination_notice_death",
@@ -1733,9 +1741,11 @@
       "discriminant": "sickness_incapacity",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (termination_notice_sickness_incapacity); verify the bundle against the cited text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_universita_sickness_discipline_text.py::test_incapacity_termination_pays_notice"
+      ],
+      "remediation": "2008 pp. 28, 32 Arts. 35 c. 4, 43: \"indennità sostitutiva del preavviso\"; dismissal without worked notice pays three months."
     },
     {
       "id": "termination_notice_university",
