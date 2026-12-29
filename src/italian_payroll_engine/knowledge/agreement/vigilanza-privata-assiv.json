@@ -358,7 +358,7 @@
       },
       {
         "kind": "info",
-        "text": "ASSIV art. 61 PDF p. 50: the employer may choose deferred settlement of supplementary work instead of the immediate 38%. Caller supplies PeriodFacts.supplementary_average from payslips for each institute window; None adds nothing. Plain hours with multiplier 1.00 and the paid extra-month and ferie supplements enter TFR when paid. DECLARED READING: other contractual institutes, including sickness, injury, maternity, notice and Sunday holidays, are not included by this path; at level 4 with ten supplementary hours/month, a whole month of sickness or maternity could be EUR 84.91 more and a 15-day notice EUR 42.45 more if the broader reading is chosen."
+        "text": "ASSIV art. 61 PDF p. 50: the employer may choose deferred settlement of supplementary work instead of the immediate 38%. Caller supplies PeriodFacts.supplementary_average from payslips for each institute window; None adds nothing. Plain hours with multiplier 1.00 and the paid extra-month and ferie supplements enter TFR when paid. DECLARED READING: the article speaks of \"ratei\", what accrues month by month, so other contractual institutes, including sickness, injury, maternity, notice and Sunday holidays, are not included by this path; at level 4 with ten supplementary hours/month, a whole month of sickness or maternity could be EUR 84.91 more and a 15-day notice EUR 42.45 more if the broader reading is chosen."
       }
     ]
   },
@@ -5611,7 +5611,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "8a22cf38261987212a2281330be4baadb441baf15cdab94cfa254cb90e4c257e",
+    "source_hash": "10c39c2106f5a78dee19fadc5811485321a045711a7508367a1e1a3244160ca5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
