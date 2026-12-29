@@ -1,0 +1,68 @@
+name: Segnala un importo sbagliato
+description: Un importo del tuo contratto non torna? Bastano pochi campi, senza dati personali.
+title: "Importo da controllare"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Questa segnalazione è pubblica.** Non scrivere nomi, codice fiscale o il nome dell'azienda e non allegare la busta paga: bastano i campi qui sotto.
+  - type: input
+    id: ccnl
+    attributes:
+      label: Contratto
+      description: Il nome del contratto nazionale (CCNL).
+      placeholder: "Commercio Confcommercio"
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Livello
+      placeholder: "4"
+    validations:
+      required: true
+  - type: input
+    id: period
+    attributes:
+      label: Anno o mese
+      placeholder: "2026-11"
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: Che cosa non torna
+      options:
+        - Paga base (minimo)
+        - Scatti di anzianità
+        - Straordinari e maggiorazioni
+        - Malattia, maternità o infortunio
+        - Ferie e permessi
+        - Tredicesima o quattordicesima
+        - TFR
+        - Contributi o tasse
+        - Altro
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: Importo che vedi qui
+      placeholder: "1.292,46"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Importo che ti aspetti
+      placeholder: "1.300,00"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Da dove viene l'importo giusto
+      description: L'articolo o la tabella del contratto, oppure un collegamento. Se non lo sai, lascia vuoto.
+    validations:
+      required: false

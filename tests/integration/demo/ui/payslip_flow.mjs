@@ -47,6 +47,7 @@ function scenario() {
     fmt: number => String(number),
     fmtNumber: number => String(number),
     _lists: { ccnls: [], regioni: [] },
+    linkReport: () => {},
     // The fields of the review: the part-time share decides whether the
     // engine accepts the facts.
     py: (call, ...args) => {
