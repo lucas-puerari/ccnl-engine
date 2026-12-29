@@ -269,9 +269,11 @@
       "discriminant": "under_three",
       "rule": "sono riconosciuti trenta giorni per ciascun anno",
       "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 31 c. 5, PDF p. 25, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_child_sickness"
+      ],
+      "remediation": "2008 Art. 31(5), p. 25: 30 paid days per year until age three; 31st day unpaid."
     },
     {
       "id": "compensatory_rest_annual_cap_and_deadline",
@@ -344,9 +346,11 @@
       "discriminant": "suppressed_days",
       "rule": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare",
       "calculation": "holiday_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 28 c. 6, PDF p. 23, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_four_suppressed_holiday_days"
+      ],
+      "remediation": "2024 Art. 95(6), p. 111: four days at 36/5 hours; no additional salary."
     },
     {
       "id": "leave_recovery_unrecovered_hours",
@@ -374,9 +378,11 @@
       "discriminant": "full",
       "rule": "spetta l’intera retribuzione fissa mensile",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 31 c. 2, PDF p. 25, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_maternity_leave"
+      ],
+      "remediation": "2008 Art. 31(2), p. 25: fixed sequence salary paid in full."
     },
     {
       "id": "meal_voucher_agile",
@@ -449,9 +455,11 @@
       "discriminant": "daily_accessory_reduction",
       "rule": "il trattamento economico accessorio",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Daily visit: deduct applicable accessory premium for the first ten days under Art. 71 D.L. 112/2008, never the monthly tabellare."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+      ],
+      "remediation": "2024 Art. 101(6), p. 118: daily accessory deduction is EUR 0 because the sequence pays no guaranteed accessory item."
     },
     {
       "id": "medical_visit_leave_hourly",
@@ -464,9 +472,11 @@
       "discriminant": "hourly",
       "rule": "nella misura massima di 18 ore annuali, comprensive anche",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 101 cc. 1-2, PDF p. 119, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+      ],
+      "remediation": "2024 Art. 101(1-2), p. 117: 18-hour cap, hourly leave does not change sequence salary."
     },
     {
       "id": "medical_visit_leave_hourly_day_conversion",
@@ -479,9 +489,11 @@
       "discriminant": "hourly_day_conversion",
       "rule": "sei ore di permesso fruite su base",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 101 c. 4, PDF p. 87, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+      ],
+      "remediation": "2024 Art. 101(4), p. 118: six hourly visit hours equal one sickness day; no wage deduction."
     },
     {
       "id": "medical_visit_leave_hourly_no_accessory_cut",
@@ -494,9 +506,11 @@
       "discriminant": "hourly_no_accessory_cut",
       "rule": "non sono assoggettati alla decurtazione del trattamento economico",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 101 c. 3 b, PDF p. 87, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+      ],
+      "remediation": "2024 Art. 101(3b), p. 118: hourly visits do not lose accessory pay; no guaranteed accessory item exists in the sequence."
     },
     {
       "id": "overtime_no_extra_pay_except_rest",

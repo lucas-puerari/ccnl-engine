@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b161c76bf3ca32030af8f598cb98df5437cb0292e93e5767c4d075641f2236e5",
+    "source_hash": "a64185f57e82e12b7e036ea186f037723682314f15fdc5ccfdc48e6d528f4f38",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -929,7 +929,30 @@
               "quote": "La durata delle ferie è di 32 giorni lavorativi"
             },
             "transformation": "Six-day entitlement under the legal treatment granted by sequence Art. 2, p. 2."
-          }
+          },
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-ir-2019-2021",
+                    "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                    "published_on": "2024-01-18",
+                    "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+                  },
+                  "page": "111",
+                  "section": "Art. 95 c. 6",
+                  "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+                },
+                "transformation": "Four six-hour days = 24 hours annually."
+              }
+            }
+          ]
         }
       ],
       "ferie_accrual": {
@@ -974,7 +997,35 @@
           "transformation": "The caller certifies impossibility not attributable to the worker. Valuation at monthly sequence salary / 30 is derived, not a quoted cashout rate."
         },
         "requires_cashout_eligibility": true
-      }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 6",
+              "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
+            },
+            "transformation": "Four days at 36/5 hours = 28.8 hours each year; sequence Art. 2, PDF p. 2 extends legal treatment, not university pay."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -1025,6 +1076,24 @@
           "effective_from": "2007-11-29"
         },
         "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+      },
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "117-118",
+          "section": "Art. 101 cc. 1, 3(b), 4, 6",
+          "quote": "fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
+        },
+        "transformation": "Hourly leave preserves sequence tabular pay; daily leave loses only actual accessory pay during first ten days. Six hourly visit hours count as one sickness day; caller supplies used hours."
       }
     },
     "parental_hourly": {
