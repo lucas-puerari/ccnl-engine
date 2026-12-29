@@ -612,6 +612,17 @@
       ]
     },
     {
+      "id": "pay_components",
+      "variant": "fundamental_accessory",
+      "clause": "Art. 38, comma 1",
+      "text": 4,
+      "page": 89,
+      "quote": "A - trattamento fondamentale:",
+      "requirement_ids": [
+        "pay_components_fundamental_accessory"
+      ]
+    },
+    {
       "id": "performance_bonus",
       "variant": "historic_local_distribution",
       "clause": "Art. 45, commi 1-4",

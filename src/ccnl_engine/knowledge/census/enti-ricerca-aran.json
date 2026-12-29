@@ -1027,9 +1027,11 @@
       "discriminant": "multiple_birth_rest",
       "rule": "ccnl/enti-ricerca-aran:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Double statutory nursing breaks for multiple births; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_multiple_birth_rest_preserves_monthly_pay"
+      ],
+      "remediation": "2002 art. 9 c. 9, p. 14: doubled rest hours are recorded as paid nursing rests; monthly salary remains whole."
     },
     {
       "id": "part_time_prorated_pay",
@@ -1042,9 +1044,11 @@
       "discriminant": "prorated_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: src/ccnl_engine/employment/fact/services.py",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Base salary is consumed; add an exact CCNL test of horizontal/vertical part-time proration and each relevant pay component."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_half_time_scales_fixed_salary_and_accessory_element"
+      ],
+      "remediation": "2002 art. 19 c. 9, p. 22: tabellare and duration-linked individual accessory pay scale with 18/36 hours."
     },
     {
       "id": "pay_components_fundamental_accessory",
@@ -1055,11 +1059,13 @@
         "section": "Art. 38"
       },
       "discriminant": "fundamental_accessory",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: bonus events",
       "calculation": "pay_components",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify signed source; represent fundamental and accessory remuneration distinctly and test payroll/TFR treatment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_fundamental_salary_and_accessory_are_separate_items"
+      ],
+      "remediation": "1996 art. 38, p. 89: tabellare is a separate fundamental earning; employer-supplied accessory awards are bonus earnings."
     },
     {
       "id": "pension_fund_perseo_sirio",
@@ -1089,9 +1095,9 @@
       "discriminant": "historic_local_distribution",
       "rule": "ccnl/enti-ricerca-aran:performance_bonus",
       "calculation": "performance_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm supersession of old local productivity ratios; pay only according to actual current entity agreement; test."
+      "remediation": "1996 art. 45 c. 2, p. 97: \"Il presente comma è stato disapplicato\" by 2002 art. 5 c. 2 bis; no old distribution ratio is owed."
     },
     {
       "id": "performance_bonus_top_rating_minimum",
@@ -1104,9 +1110,11 @@
       "discriminant": "top_rating_minimum",
       "rule": "ccnl/enti-ricerca-aran:performance_bonus",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement floor 30% of average award conditional on local bargain and top rating, excluding researchers and technologists under comma 4; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_locally_determined_top_rating_increment"
+      ],
+      "remediation": "2019-2021 art. 19 cc. 1-4, p. 27: the local top-rating award of at least 30% of the average is paid from the body-supplied bonus."
     },
     {
       "id": "personal_allowance_preserved_1989",
@@ -1119,9 +1127,11 @@
       "discriminant": "preserved_1989",
       "rule": "ccnl/enti-ricerca-aran:personal_allowance",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Resolve preserved personal allowance, qualifying cohort and employer-specific increases; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+      ],
+      "remediation": "2002 art. 57 bis c. 1, p. 54: the body-supplied preserved allowance is paid as a non-absorbable individual element."
     },
     {
       "id": "personal_allowance_preserved_historical_directors",
@@ -1134,9 +1144,11 @@
       "discriminant": "preserved_historical_directors",
       "rule": "ccnl/enti-ricerca-aran:personal_allowance",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track individually preserved ad-personam salary for former director/inspector cohort; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+      ],
+      "remediation": "1996 art. 40 c. 4, p. 71: the preserved ad-personam amount supplied for the former director is paid without absorption."
     },
     {
       "id": "position_allowance_legacy_iv_v",
@@ -1149,9 +1161,11 @@
       "discriminant": "legacy_iv_v",
       "rule": "ccnl/enti-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify still applicable 1996 IV/V position allowance and later revisions, require actual individual appointment; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_preserved_allowances_and_appointed_position"
+      ],
+      "remediation": "1996 art. 46 cc. 1-3, p. 80: an appointed IV/V worker receives the employer-stated position element, EUR 1,032.91 yearly."
     },
     {
       "id": "precautionary_allowance_criminal_half_salary",
@@ -1166,7 +1180,7 @@
       "calculation": "precautionary_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 50% tabellare plus eligible family allowances and RIA during criminal suspension; test."
+      "remediation": "EUR 1,297.87/month for IV tabellare at 50%, plus RIA and family pay: criminal-suspension event and automatic half-tabellare pricing are missing."
     },
     {
       "id": "precautionary_suspension_paid",
@@ -1192,11 +1206,13 @@
         "section": "Art. 19"
       },
       "discriminant": "external_project",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "engine: BonusEvent with body-supplied net project award",
       "calculation": "project_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify a signed source and local project fund net of expenses; implement eligible worker distribution and exact CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_legacy_components_text.py::test_external_project_fund_award_is_employer_supplied"
+      ],
+      "remediation": "2006 art. 19, collection p. 88: the body supplies the net project-fund allocation for each worker as a bonus event."
     },
     {
       "id": "protected_leave_violence_paid",
