@@ -89,7 +89,8 @@ def test_legacy_office_frozen_twelve_steps() -> None:
             earned=EarnedIncrements(12, Decimal(120)),
         ),
     )
-    assert amounts(result, "seniority_") == [Decimal("120.00")]
+    # 120 attested (including any pre-1980 EUR 2.06 per step) + EUR 5.
+    assert amounts(result, "seniority_") == [Decimal("125.00")]
 
 
 def test_operaio_to_impiegato_has_five_not_twelve_increments() -> None:
@@ -107,7 +108,8 @@ def test_operaio_to_impiegato_has_five_not_twelve_increments() -> None:
             operaio_months=60,
         ),
     )
-    assert amounts(result, "seniority_") == [Decimal("46.48")]
+    # Five × 9.296 = 46.48, plus the 2025 maxed-step EUR 5.
+    assert amounts(result, "seniority_") == [Decimal("51.48")]
 
 
 def test_promotion_reprices_stone_steps() -> None:

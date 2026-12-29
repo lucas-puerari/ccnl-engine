@@ -3592,7 +3592,7 @@
           "section": "Arts. 45 and 45 bis, renewal of 5 March 2024",
           "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522. [...] Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: Livello Euro 1° 17,39 2° 16,36 3° 14,30 4° 13,26 5° 12,75 6° 12,23 7° 11,20"
         },
-        "transformation": "Only steps maturing from 1 January 2025 use the increased per-level amounts; steps already accrued before that day retain their earlier values. The maximum-step-at-31-December-2024 exception (EUR 5 added to the last step) remains open, and requires a separate cohort treatment.",
+        "transformation": "Only steps maturing from 1 January 2025 use the increased per-level amounts; steps already accrued before that day retain their earlier values. The worker with five completed two-year steps by 31 December 2024 gets EUR 5 added once to the last step from January 2025, including both wood and stone and PMI; earned statements with fewer than five steps do not qualify.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3604,6 +3604,10 @@
         }
       },
       "priced_at_maturation": true,
+      "maxed_bonus": {
+        "cutoff": "2024-12-31",
+        "amount": "5.00"
+      },
       "on_promotion": {
         "at_next_increment": false,
         "kept_fixed": true,
@@ -10419,7 +10423,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "f7333ed6a17b17c3e8f8939ed6d4ddaa4966c0ecce599f51118b38541f24518e",
+    "source_hash": "fce5e56ef97310ef87f07260317f8a3cf8aa5f4a607d1f80b5fa50d7e985fe99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

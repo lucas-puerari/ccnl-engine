@@ -206,6 +206,19 @@ def _resolve_chain(
                     months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
+        bonus = ccnl.parameters.seniority_increments.maxed_bonus
+        if (
+            bonus is not None
+            and as_of > bonus.cutoff
+            and eligible_for_seniority
+            and seniority is not None
+            and chain.seniority > 0
+            and (seniority.earned is None or seniority.earned.count >= 5)
+            and (seniority.service_months_on(bonus.cutoff) or 0)
+            >= ccnl.parameters.seniority_increments.cadence_months
+            * ccnl.parameters.seniority_increments.maximum_count
+        ):
+            chain = replace(chain, seniority=chain.seniority + bonus.amount)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
     chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
     chain = chain.for_apprentice(isinstance(contract_type, Apprentice))
