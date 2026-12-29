@@ -3438,7 +3438,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4a902cca51d70d1f04ea4fb83670b37e63a4a295831648017c46458ddb433f3f",
+      "source_hash": "4f80705d963ba6ec2d73057d4a59095cc661b0a205423f8e884de4c9700617bc",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/enti-ricerca-aran.json.gz",

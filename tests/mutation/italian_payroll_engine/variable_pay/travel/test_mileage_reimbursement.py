@@ -29,8 +29,8 @@ def test_refund_is_cash_but_not_taxable_outside_municipality() -> None:
     assert paid.tax_computation.ordinary_tax == without.tax_computation.ordinary_tax
 
 
-def test_local_vehicle_refund_enters_tax_base() -> None:
-    """EUR 30 of own-car expense within the comune is taxable, not exempt."""
+def test_local_vehicle_refund_is_exempt_too() -> None:
+    """Art. 51 c. 5 TUIR from 2025: EUR 30 of documented own-car cost is exempt."""
     event = TravelAllowanceEvent(
         date(2026, 3, 10),
         1,
@@ -42,9 +42,10 @@ def test_local_vehicle_refund_enters_tax_base() -> None:
     without = march_run("enti-ricerca-aran", "VIII", WorkerCategory.IMPIEGATO)
     refund = [i for i in paid.pay_items if isinstance(i, TravelAllowanceItem)]
     assert [(i.taxable_amount, i.exempt_amount) for i in refund] == [
-        (Decimal(30), Decimal(0))
+        (Decimal(0), Decimal(30))
     ]
-    assert paid.tax_computation.ordinary_tax > without.tax_computation.ordinary_tax
+    assert paid.tax_computation.ordinary_tax == without.tax_computation.ordinary_tax
+    assert paid.progressives.inps_base == without.progressives.inps_base
 
 
 @pytest.mark.parametrize("amount", [Decimal(0), Decimal(-1)])

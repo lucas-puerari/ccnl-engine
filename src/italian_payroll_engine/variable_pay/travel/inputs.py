@@ -87,9 +87,12 @@ class TravelAllowanceEvent:
     within the comune it is income in full.  One event covers days with the
     same daily amount and the same conditions. ``mileage_reimbursement`` is
     instead the employer-confirmed total refund for a documented vehicle trip,
-    without a daily allowance. Outside the municipality it is exempt from tax
-    and contributions; within it, own-vehicle refunds are taxable. It does
-    not enter the TFR base. No mileage rate is inferred.
+    without a daily allowance. It is exempt from tax and contributions, within
+    the municipality too: from 2025 art. 51 c. 5 TUIR leaves out of the income
+    the travel and transport costs "comprovate e documentate" (D.Lgs. 192/2024;
+    Agenzia delle Entrate, circolare 15/E of 22 December 2025). A refund above
+    the ACI cost of the kilometres is pay, which the caller states apart. It
+    does not enter the TFR base. No mileage rate is inferred.
 
     Attributes:
         event_date: Date the block of days is attributed to.

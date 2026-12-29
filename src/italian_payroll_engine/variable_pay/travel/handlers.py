@@ -231,10 +231,9 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
     """Post the employer-stated vehicle refund, without inventing a km rate.
 
     Returns:
-        The exempt or taxable refund, cash posting and decision.
+        The exempt refund, cash posting and decision.
     """
     refund = cast("Decimal", event.mileage_reimbursement)
-    taxable = _ZERO if event.outside_municipality else refund
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(
         item_id=ctx.evt_id,
@@ -242,8 +241,8 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
         payment_date=ctx.payment_date,
         quantity=Decimal(event.days),
         amount=refund,
-        exempt_amount=refund - taxable,
-        taxable_amount=taxable,
+        exempt_amount=refund,
+        taxable_amount=_ZERO,
     )
     rules, year = _tax(ctx)
     decision = replace(
@@ -253,7 +252,7 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
             "mileage_reimbursement": refund,
             "outside_municipality": str(event.outside_municipality).lower(),
         },
-        amount=taxable,
+        amount=_ZERO,
     )
     return EventEffect(
         items=[item],
@@ -267,8 +266,6 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
                 policy_decision_id=resolution.policy_id,
             )
         ],
-        inps_delta=taxable,
-        irpef_delta=taxable,
         decisions=[decision],
     )
 

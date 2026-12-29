@@ -15,14 +15,14 @@ pytestmark = pytest.mark.census("enti-ricerca-aran")
 
 
 @pytest.mark.parametrize(
-    ("kind", "outside", "taxable"),
-    [("inspection", False, "42"), ("remote_shift", True, "0")],
+    ("kind", "outside"),
+    [("inspection", False), ("remote_shift", True)],
 )
-def test_employer_stated_km_refund(kind: str, outside: bool, taxable: str) -> None:
+def test_employer_stated_km_refund(kind: str, outside: bool) -> None:
     """Art. 47 cc. 4-5 p. 81: employer confirms EUR 42 for 70 km; no rate is inferred.
 
-    Art. 51 c. 5 TUIR: private vehicle refund inside the municipality is
-    taxable EUR 42, documented outside-municipality cost is exempt EUR 42.
+    Art. 51 c. 5 TUIR (D.Lgs. 192/2024, from 2025): the documented cost of
+    EUR 42 is exempt inside and outside the municipality.
     """
     trip = TravelAllowanceEvent(
         date(2026, 3, 10),
@@ -38,7 +38,7 @@ def test_employer_stated_km_refund(kind: str, outside: bool, taxable: str) -> No
     ]
     assert [
         (item.amount, item.taxable_amount, item.exempt_amount) for item in refund
-    ] == [(Decimal(42), Decimal(taxable), Decimal(42) - Decimal(taxable))], kind
+    ] == [(Decimal(42), Decimal(0), Decimal(42))], kind
     assert result.period_gross >= Decimal(42)
 
 

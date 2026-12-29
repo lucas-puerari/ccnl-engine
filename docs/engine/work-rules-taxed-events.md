@@ -89,6 +89,6 @@ Per operai agricoli a tempo determinato, art. 58, il TFR è il 10% della paga pe
 
 `TravelAllowanceEvent.mileage_reimbursement` indica il rimborso chilometrico totale approvato dal datore, per esempio EUR 42 su 70 km, senza presumere una tariffa.
 
-`TravelAllowanceEvent.outside_municipality` distingue il rimborso documentato esente fuori comune da quello tassabile del veicolo privato nel comune.
+Il rimborso chilometrico documentato è esente da imposte e contributi, dentro e fuori il comune (art. 51 c. 5 TUIR come modificato dal D.Lgs. 192/2024, in vigore dal 2025).
 
 `FineCap.derived_annual_hours=324` ricava un tetto di multa di EUR 421,52 da quattro ore della retribuzione mensile di EUR 2.845,25, senza modificare il divisore dello straordinario.
