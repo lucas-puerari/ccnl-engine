@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 126 su 139 |
+| **Clausole con risposta** | 129 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -150,13 +150,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 20 clausole, 10 calcolate"
+??? note "Indennità, trasferte e rimborsi: 20 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di posizione | Art. 46 | calcolata |
     | Indennità di responsabilità | Art. 10 | calcolata |
     | Indennità di responsabilità ricercatori | Art. 9 | calcolata |
-    | Indennità di rischio radiologico | Art. 47 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 47 | calcolata |
     | Indennità fissa contrattuale | Art. 147 | non cambia la busta paga |
     | Indennità fissa contrattuale | Art. 14; Tabella C5 | calcolata |
     | Indennità fissa contrattuale | Art. 14; Tabella C6 | calcolata |
@@ -166,8 +166,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Art. 6; Tabella C | non cambia la busta paga |
     | Indennità fissa contrattuale | Tabella C5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Indennità fissa contrattuale | art. 2122 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
-    | Rimborso spese di viaggio | Art. 47, comma 4 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 47, comma 5 | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 4 | calcolata |
+    | Rimborso spese di viaggio | Art. 47, comma 5 | calcolata |
     | Rimborso spese di viaggio | Art. 51, comma 9 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 6, comma 11 | non cambia la busta paga |
     | Rimborso spese di viaggio | Art. 61, comma 5 | non cambia la busta paga |

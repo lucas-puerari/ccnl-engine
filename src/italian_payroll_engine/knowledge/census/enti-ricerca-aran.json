@@ -1915,9 +1915,11 @@
       "discriminant": "inspection_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 5 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for inspections."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[inspection-False-42]"
+      ],
+      "remediation": "1996 art. 47 c. 5 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. Private-vehicle refund within the municipality is taxable under art. 51 c. 5 TUIR."
     },
     {
       "id": "travel_reimbursement_interrupted_leave",
@@ -1945,9 +1947,11 @@
       "discriminant": "remote_shift_km",
       "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1996 art. 47 c. 4 p. 81: EUR unknown/month: DPR 171/1991 per-km rate is not supplied; no verified mileage calculation for remote shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_mileage_refunds_text.py::test_employer_stated_km_refund[remote_shift-True-0]"
+      ],
+      "remediation": "1996 art. 47 c. 4 collection p. 81: the employer states the approved total mileage refund on TravelAllowanceEvent.mileage_reimbursement; EUR 42 for 70 km in the test. The per-km rate is the employer's fact, not supplied by the CCNL. Documented outside-municipality vehicle costs are exempt under art. 51 c. 5 TUIR."
     },
     {
       "id": "travel_reimbursement_researcher_training",

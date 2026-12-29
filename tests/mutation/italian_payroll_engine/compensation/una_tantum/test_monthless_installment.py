@@ -24,11 +24,25 @@ def test_monthless_installment_requires_a_caller_role() -> None:
 def test_repeated_monthless_role_cannot_double_pay() -> None:
     """The same role cannot authorize two payments of EUR 111.70."""
     una = next(
-        item for item in load_ccnl("istruzione-ricerca-aran").parameters.una_tantum
+        item
+        for item in load_ccnl("istruzione-ricerca-aran").parameters.una_tantum
         if item.code == "SCHOOL_2023_24_TEACHER"
     )
     payload = una.model_dump()
     payload["installments"] = [una.installments[0].model_dump()] * 2
+    with pytest.raises(ValidationError):
+        UnaTantum.model_validate(payload)
+
+
+def test_dated_installment_cannot_precede_covered_period() -> None:
+    """The dated EUR 111.70 payment cannot precede the covered service."""
+    una = next(
+        item
+        for item in load_ccnl("istruzione-ricerca-aran").parameters.una_tantum
+        if item.code == "SCHOOL_2023_24_TEACHER"
+    )
+    payload = una.model_dump()
+    payload["installments"][0]["paid_in"] = date(2023, 8, 1)
     with pytest.raises(ValidationError):
         UnaTantum.model_validate(payload)
 
