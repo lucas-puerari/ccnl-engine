@@ -1,0 +1,52 @@
+"""Past absence settled on reinstatement, when a contract provides for it."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import require_decimal
+
+
+@dataclass(frozen=True)
+class ReinstatementBackpayEvent:
+    """Fixed pay of days not worked, net of any indemnity already received.
+
+    ``already_paid`` covers the entire span. If unknown, no sum is posted:
+    paying the full wage could pay the same days twice.
+    """
+
+    event_date: date
+    first_day: date
+    last_day: date
+    already_paid: Decimal | None = None
+    separate_tax_rate: Decimal | None = None
+    unused_deductions: Decimal | None = None
+
+    def __post_init__(self) -> None:
+        """Reject reversed spans and negative or out-of-range caller amounts.
+
+        Raises:
+            InvalidInputError: When the span or an amount is invalid.
+        """
+        if self.last_day < self.first_day:
+            msg = "last_day precedes first_day"
+            raise InvalidInputError(msg, field="last_day")
+        for field in ("already_paid", "unused_deductions"):
+            require_decimal(
+                getattr(self, field),
+                field,
+                minimum=Decimal(0),
+                optional=True,
+                feature="reinstatement_backpay",
+            )
+        require_decimal(
+            self.separate_tax_rate,
+            "separate_tax_rate",
+            minimum=Decimal(0),
+            maximum=Decimal(1),
+            optional=True,
+            feature="reinstatement_backpay",
+        )

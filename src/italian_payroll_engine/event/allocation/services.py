@@ -74,6 +74,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.regime.room.rules import SubstituteRoom
     from italian_payroll_engine.termination.notice.services import NoticeTerms
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+        ReinstatementTerms,
+    )
     from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
     from italian_payroll_engine.working_time.availability.handlers import (
         AvailabilityTerms,
@@ -240,6 +243,7 @@ def _process_events(
     cassa_edile_share: Decimal = _ZERO,
     substitute_room: SubstituteRoom | None = None,
     stretched: StretchTerms | None = None,
+    backpay: ReinstatementTerms | None = None,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
@@ -294,6 +298,7 @@ def _process_events(
         cassa_edile_share=cassa_edile_share,
         substitute_room=substitute_room,
         stretched=stretched,
+        backpay=backpay,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (

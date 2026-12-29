@@ -193,6 +193,7 @@ class Allowance(BaseModel):
     apprentices: bool = True
     absence_relevant: bool = True
     accessory_pay: bool = False
+    reinstatement_relevant: bool = False
     owed_without_pay: bool = False
     indemnity_relevant: bool = True
     part_time_proportionable: bool = True

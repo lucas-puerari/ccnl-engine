@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 140 |
+| **Clausole con risposta** | 133 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -202,10 +202,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | calcolata |
     | Trattenute sindacali | Art. 13 | calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 8 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
+    | Arretrati per reintegro | Art. 28 c. 4 | calcolata |
     | Preavviso | Art. 105 c. 4 | non ancora calcolata |
     | Preavviso | Art. 35 c. 4 | calcolata |
     | Preavviso | Art. 42 c. 3 | calcolata |

@@ -39,6 +39,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.services import NoticeTerms
     from italian_payroll_engine.variable_pay.arrears.models import ApartArrears
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+        ReinstatementTerms,
+    )
     from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
     from italian_payroll_engine.working_time.availability.handlers import (
         AvailabilityTerms,
@@ -134,6 +137,7 @@ class _EventHandlerCtx:
     cassa_edile_share: Decimal = _ZERO
     substitute_room: SubstituteRoom | None = None
     stretched: StretchTerms | None = None
+    backpay: ReinstatementTerms | None = None
 
     @property
     def tax_year(self) -> int:

@@ -37,6 +37,7 @@ from italian_payroll_engine.compensation.ladder.rules import (
 from italian_payroll_engine.compensation.models import CCNLParameters, Level
 from italian_payroll_engine.limitation.models import ModelLimitation
 from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 
@@ -85,6 +86,7 @@ class CCNL(BaseModel):
     work_rules: CCNLWorkRules | None = None
     entry_pay: EntryPay | None = None
     fixed_term_entry_pay: FixedTermEntryPay | None = None
+    reinstatement_backpay: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _validate_cross_fields(self) -> Self:

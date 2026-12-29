@@ -23,6 +23,13 @@ Passa reddito da lavoro dell'anno precedente e rinunce scritte una sola volta in
 
 ## Arretrati da rinnovo { #renewal-arrears }
 
+`ReinstatementBackpayEvent.event_date` indica il giorno del pagamento.
+`first_day` indica il primo giorno non lavorato.
+`last_day` indica l'ultimo giorno non lavorato.
+`already_paid` sottrae le somme già corrisposte, se note.
+`separate_tax_rate` indica l'aliquota degli arretrati di anni precedenti, se nota.
+`unused_deductions` indica le detrazioni non utilizzate, se note.
+
 L'art. 17 c. 1 lett. b TUIR tassa separatamente gli arretrati di anni precedenti dovuti a un accordo collettivo. Passa `separate_tax_rate` oppure `PriorYearTaxFacts.net_income_biennio`: l'art. 21 c. 1 TUIR applica l'aliquota media degli scaglioni dell'anno fiscale a metà del reddito complessivo netto dei due anni precedenti. Se un anno non ha reddito si usa metà dell'altro; se non ne ha nessuno si usa il primo scaglione (c. 3). Le detrazioni non usate negli anni degli arretrati riducono l'imposta (art. 21 c. 4): dichiarale in `ArrearsEvent.unused_deductions`, oppure, per l'una tantum pagata dal motore, in `PriorYearTaxFacts.arrears_unused_deductions`. Se mancano, nessuna riduzione e blocco `arrears_unused_deductions_unknown` con `missing_fact unused_deductions`. Se mancano sia l'aliquota sia il reddito biennale, niente calcolo dell'imposta separata: problema `arrears_separate_rate_unknown` e blocco `missing_fact net_income_biennio`.
 
 Confronta `reference_period` con l'anno fiscale del calcolo: dicembre pagato entro il 12 gennaio appartiene al suo anno.
