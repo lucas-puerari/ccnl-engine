@@ -23,7 +23,8 @@ has the INPS indemnity alone.  INPS pays 80% of the month with the ratei:
 - Ceramica D2, 1,982.15 x 13 / 12 x 80% = 1,717.86; 264.29.
 - Ceramica sanitaria D2, 1,906.02: 1,651.88; 254.14.
 - Contoterzismo level 4, 1,827.82 x 14 / 12 x 80% = 1,705.97; 121.85.
-- Legno B, 1,941.22: 1,682.39, over 0.9081 = 1,852.65; 88.57.
+- Legno B, 1,941.22: 1,682.39, over 0.9056 = 1,857.76; 83.46.
+  The divisor is 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
 - Autoferrotranvieri 143, 1,701.81 x 14 / 12 x 80% = 1,588.36; 113.45.
 """
 
@@ -75,7 +76,7 @@ def _lines(
             "254.14",
         ),
         ("contoterzismo-caiagromec", "4", None, "1705.97", "121.85"),
-        ("legno-lapidei-artigianato-confartigianato", "B", None, "1682.39", "88.57"),
+        ("legno-lapidei-artigianato-confartigianato", "B", None, "1682.39", "83.46"),
         ("autoferrotranvieri-internavigatori", "143", None, "1588.36", "113.45"),
     ],
     ids=[

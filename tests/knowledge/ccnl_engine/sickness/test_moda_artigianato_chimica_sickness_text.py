@@ -13,7 +13,8 @@ two more, two and four over ten years of service.
 
 A day is a 26th, Monday to Saturday: chimica level 3 1,649.46 / 26 = 63.4408,
 ceramica level D 1,621.73 / 26 = 62.3742.  INPS pays an operaio 50% from the 4th
-day, two thirds from the 21st, grossed up by 1 / 0.9081 against the net pay.
+day, two thirds from the 21st, grossed up by 1 / 0.9056 against the net pay.
+The divisor is 1 - 0.0919 INPS - 0.0025 FSBA for 20 employees.
 """
 
 from __future__ import annotations
@@ -83,13 +84,13 @@ def _sick(
 
 @pytest.mark.parametrize("subsector", ["chimica", "vetro"])
 def test_chimica_pays_the_first_days_of_a_long_illness_alone(subsector: str) -> None:
-    """Five days: two at 126.88 less 63.44 / 0.9081 = 57.02.
+    """Five days: two at 126.88 less 63.44 / 0.9056 = 56.83.
 
-    Twelve: the first three whole, 190.32; eight 507.53 less 253.77 / 0.9081 =
-    228.08.
+    Twelve: the first three whole, 190.32; eight 507.53 less 253.77 / 0.9056 =
+    227.31.
     """
-    assert _sick(subsector, _OPERAIO, _SHORT) == ("0.00", "63.44", "57.02")
-    assert _sick(subsector, _OPERAIO, _LONG) == ("190.32", "253.77", "228.08")
+    assert _sick(subsector, _OPERAIO, _SHORT) == ("0.00", "63.44", "56.83")
+    assert _sick(subsector, _OPERAIO, _LONG) == ("190.32", "253.77", "227.31")
 
 
 def test_an_illness_of_six_days_is_short() -> None:
@@ -101,21 +102,28 @@ def test_an_illness_of_six_days_is_short() -> None:
 
 
 def test_ceramica_pays_65_per_cent_of_the_first_days() -> None:
-    """Three days 187.12, 65% 121.63; eight 499.00 less 249.50 / 0.9081."""
-    assert _sick("ceramica", _OPERAIO, _SHORT) == ("0.00", "62.38", "56.06")
-    assert _sick("ceramica", _OPERAIO, _LONG) == ("121.63", "249.50", "224.25")
+    """Three days 187.12, 65% 121.63; eight 499.00 less INPS.
+
+    Long illness: 499.00 - 249.50 / 0.9056 = 223.49; the short illness:
+    124.75 - 62.38 / 0.9056 = 55.87.
+    """
+    assert _sick("ceramica", _OPERAIO, _SHORT) == ("0.00", "62.38", "55.87")
+    assert _sick("ceramica", _OPERAIO, _LONG) == ("121.63", "249.50", "223.49")
 
 
 def test_ceramica_stops_at_the_150th_day() -> None:
     """From 5 January the 150th day is 3 June, chimica going on to 3 July.
 
-    June, three days to the 3rd: 187.12 less two thirds 124.75 / 0.9081 = 49.77.
+    June, three days to the 3rd: three individually rounded days of 62.38
+    give 187.14; less two thirds 124.75 / 0.9056 = 49.39.
+    Chimica in July: three 63.44 days give 190.32, less two thirds
+    126.87 / 0.9056 = 50.23.
     """
     june = (date(2026, 1, 5), date(2026, 6, 30))
     july = (date(2026, 1, 5), date(2026, 7, 31))
-    assert _sick("ceramica", _OPERAIO, june)[2] == "49.77"
+    assert _sick("ceramica", _OPERAIO, june)[2] == "49.39"
     assert _sick("ceramica", _OPERAIO, july)[2] == "0.00"
-    assert _sick("chimica", _OPERAIO, july)[2] == "50.61"
+    assert _sick("chimica", _OPERAIO, july)[2] == "50.23"
 
 
 @pytest.mark.parametrize(

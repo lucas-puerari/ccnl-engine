@@ -24,11 +24,14 @@ from ccnl_engine.pay_item.services import _ZERO
 if TYPE_CHECKING:
     from ccnl_engine.amount.types import _AmountsInput
     from ccnl_engine.contribution.results import ContributionBreakdown
+    from ccnl_engine.employment.inputs import Apprentice, Permanent
+    from ccnl_engine.fund.solidarity.models import SolidarityFund
 
 __all__ = [
     "EMPLOYEE_COMPONENT",
     "EMPLOYER_COMPONENT",
     "FIXED_COMPONENT",
+    "owed_rates",
     "with_solidarity_fund",
 ]
 
@@ -71,6 +74,26 @@ def _with_fixed(
     )
 
 
+def owed_rates(
+    fund: SolidarityFund | None,
+    contract: Permanent | FixedTerm | Apprentice,
+    category: WorkerCategory | None,
+) -> tuple[Decimal, Decimal] | None:
+    """Return the employee and employer rates a worker owes on top of INPS.
+
+    Returns:
+        ``None`` without a fund on top of the sector rates, or for a fixed
+        term or an executive the fund does not cover.
+    """
+    if fund is None or fund.employee_rate is None or fund.employer_rate is None:
+        return None
+    if isinstance(contract, FixedTerm) and not fund.covers_fixed_term:
+        return None
+    if category == WorkerCategory.DIRIGENTE and not fund.covers_executives:
+        return None
+    return fund.employee_rate, fund.employer_rate
+
+
 def with_solidarity_fund(
     inp: _AmountsInput, breakdown: ContributionBreakdown
 ) -> tuple[ContributionBreakdown, Decimal]:
@@ -88,18 +111,13 @@ def with_solidarity_fund(
         :func:`~ccnl_engine.fund.solidarity.models.with_solidarity_tiers`).
     """
     breakdown = _with_fixed(breakdown, inp.solidarity_fixed)
-    fund = inp.solidarity_fund
-    if fund is None or fund.employee_rate is None or fund.employer_rate is None:
-        return breakdown, _ZERO
-    if isinstance(inp.contract_type, FixedTerm) and not fund.covers_fixed_term:
-        return breakdown, _ZERO
-    if (
-        getattr(inp, "category", None) == WorkerCategory.DIRIGENTE
-        and not fund.covers_executives
-    ):
+    rates = owed_rates(
+        inp.solidarity_fund, inp.contract_type, getattr(inp, "category", None)
+    )
+    if rates is None:
         return breakdown, _ZERO
     base = _base(breakdown)
-    employee_rate, employer_rate = fund.employee_rate, fund.employer_rate
+    employee_rate, employer_rate = rates
     employee = money(base * employee_rate)
     employer = money(base * employer_rate)
     components = (
