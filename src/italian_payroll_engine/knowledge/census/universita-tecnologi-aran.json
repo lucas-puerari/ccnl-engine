@@ -781,9 +781,11 @@
       "discriminant": "agile",
       "rule": "le ore di lavoro convenzionali della giornata di lavoro",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only if the employer provides meal vouchers to this profile: adoption and value are employer facts, not a technologist allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_meal_text.py::test_adopted_voucher_for_two_eligible_agile_days"
+      ],
+      "remediation": "2008 art. 60, PDF p. 46: employer-adopted vouchers are subject to caller-supplied eligibility, cost and value, not automatic technologist salary; 2026 art. 3, PDF p. 6 counts agile scheduled hours. See the tested employer event or the one-third worker contribution."
     },
     {
       "id": "meal_voucher_eligibility",
@@ -796,9 +798,11 @@
       "discriminant": "eligibility",
       "rule": "nel caso di orario di lavoro settimanale articolato su cinque giorni",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only where the employer adopts vouchers, apply the five-day or eight-hour shift and meal-break conditions, not an automatic salary allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_meal_text.py::test_adopted_voucher_for_two_eligible_agile_days"
+      ],
+      "remediation": "2008 art. 60, PDF p. 46: employer-adopted vouchers are subject to caller-supplied eligibility, cost and value, not automatic technologist salary; 2026 art. 3, PDF p. 6 counts agile scheduled hours. See the tested employer event or the one-third worker contribution."
     },
     {
       "id": "meal_voucher_employee_contribution",
@@ -811,9 +815,12 @@
       "discriminant": "employee_contribution",
       "rule": "E’ dovuto il contributo di 1/3 da parte del personale",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For an adopted meal voucher or canteen, deduct the one-third employee contribution only when the Art. 60(1) conditions hold; do not assume an employer meal cost."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_meal_text.py::test_share_of_voucher_cost_exceeding_standard_meal",
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_meal_text.py::test_missing_employer_cost_is_not_invented"
+      ],
+      "remediation": "2008 art. 60, PDF p. 46: employer-adopted vouchers are subject to caller-supplied eligibility, cost and value, not automatic technologist salary; 2026 art. 3, PDF p. 6 counts agile scheduled hours. See the tested employer event or the one-third worker contribution."
     },
     {
       "id": "meal_voucher_employer_adopted",
@@ -826,9 +833,11 @@
       "discriminant": "employer_adopted",
       "rule": "in misura pari ad almeno sette euro",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only where the employer decides to provide meal vouchers, apply Art. 60(2) eligibility and the contractual minimum of seven euro in Art. 60(7); employer decides actual voucher value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_meal_text.py::test_adopted_voucher_for_two_eligible_agile_days"
+      ],
+      "remediation": "2008 art. 60, PDF p. 46: employer-adopted vouchers are subject to caller-supplied eligibility, cost and value, not automatic technologist salary; 2026 art. 3, PDF p. 6 counts agile scheduled hours. See the tested employer event or the one-third worker contribution."
     },
     {
       "id": "medical_visit_leave_daily_accessory_reduction",

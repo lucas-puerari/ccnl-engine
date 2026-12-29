@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 26 su 128 |
+| **Clausole con risposta** | 30 su 128 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -135,13 +135,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Art. 109 c. 11 | non ancora calcolata |
     | Part-time (3 clausole) | Art. 109 c. 9 | non ancora calcolata |
 
-??? note "Fondi, previdenza e welfare: 5 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Buoni pasto | Art. 3 | non ancora calcolata |
-    | Buoni pasto | Art. 60 c. 1 | non ancora calcolata |
-    | Buoni pasto | Art. 60 c. 2 | non ancora calcolata |
-    | Buoni pasto | Art. 60 cc. 2, 7 | non ancora calcolata |
+    | Buoni pasto | Art. 3 | calcolata |
+    | Buoni pasto | Art. 60 c. 1 | calcolata |
+    | Buoni pasto | Art. 60 c. 2 | calcolata |
+    | Buoni pasto | Art. 60 cc. 2, 7 | calcolata |
     | Fondo pensione | Art. 94 c. 3 | non ancora calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"

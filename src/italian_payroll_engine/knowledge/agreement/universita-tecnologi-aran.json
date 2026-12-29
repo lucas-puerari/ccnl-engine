@@ -663,6 +663,27 @@
         },
         "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
       }
+    },
+    "meal_employee_contribution": {
+      "numerator": 1,
+      "denominator": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-universita-2006-2009",
+            "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "46",
+          "section": "Art. 60 c. 1",
+          "quote": "E’ dovuto il contributo di 1/3 da parte del personale per l’erogazione del buono pasto nell’ipotesi che il costo del pasto medesimo ecceda l’importo del pasto-tipo."
+        },
+        "transformation": "For a university-adopted voucher, the worker contributes one third of the excess above the standard meal cost; this welfare contribution is not an additional technologist salary item (sequence art. 2, PDF p. 4)."
+      }
     }
   },
   "levels": [
@@ -840,7 +861,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "31c8b64ac7a32450d8947a8bc8b470653910cc2cb0d37c6f02ccc35df25aefa2",
+    "source_hash": "a618e7633385bc965ef2442da8631575a32cf8024b54163579ef1655f20d8615",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
