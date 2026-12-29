@@ -233,6 +233,24 @@
       "remediation": "2008–2009 ENEA grid; not a current 2026–2027 pay table. Verify a signed 2009 source before using historical back-pay amounts."
     },
     {
+      "id": "base_salary_foreign_iis_withholding",
+      "institute": "base_salary",
+      "variant": "foreign_iis_withholding",
+      "source": {
+        "document_id": "aran-ricerca-raccolta-2017",
+        "section": "Notes to arts. 11 and 17, CCNL 7 April 2006"
+      },
+      "discriminant": "foreign_iis_withholding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.foreign_iis_deduction",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[VIII]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[III]"
+      ],
+      "remediation": "2017 collection p. 140, notes to arts. 11 and 17: EUR 120 of caller-stated historic IIS reduces cash salary and IRPEF taxable pay by EUR 120, but remains in the pension and TFR bases; both worker groups are tested."
+    },
+    {
       "id": "base_salary_historical_1999",
       "institute": "base_salary",
       "variant": "historical_1999",
@@ -739,11 +757,15 @@
         "section": "Art. 49, commi 1-3"
       },
       "discriminant": "compensatory_bank",
-      "rule": "ccnl/enti-ricerca-aran:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 49(1)-(3) p. 47: EUR 60/month for three hours at EUR 20; missing requested bank and conditional payout when rest is prevented by next quarter."
+      "rule": "ccnl/enti-ricerca-aran:work_rules.leave_rules.banked_overtime",
+      "calculation": "banked overtime hours, ordinary paid rest and conditional service-prevented payout",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_two_hours_banked_then_rested_stay_in_ordinary_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_service_prevented_hour_paid_only_after_next_quarter",
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_bank_text.py::test_missing_employer_facts_withhold_only_uncertain_amount"
+      ],
+      "remediation": "Signed 2002 art. 49(1-3) p. 47, 2017 collection p. 34: bank authorized overtime on request; rest remains ordinary paid time. The hours the employer says service prevented from being rested after the following quarter are paid at the caller-stated full overtime hourly amount (no rate or divisor in supplied research texts). EUR 20 for one hour at EUR 20; unknown hours or rate leave cash unpaid with a notice."
     },
     {
       "id": "overtime_individual_200_hour_ceiling",

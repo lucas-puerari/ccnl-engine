@@ -215,6 +215,64 @@
         },
         "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
       }
+    },
+    "foreign_iis_deduction": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-universita-2006-2009",
+          "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+          "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+          "published_on": "2008-10-16"
+        },
+        "page": "60",
+        "section": "Art. 84 c. 6",
+        "quote": "verrà applicata una ritenuta sullo stipendio metropolitano corrispondente alla misura dell’indennità integrativa speciale percepita al 31 dicembre 2002"
+      },
+      "transformation": "The worker states the historic personal monthly amount; reduce cash salary and IRPEF taxable pay, but preserve pension and TFR bases."
+    },
+    "meal_employee_contribution": {
+      "numerator": 1,
+      "denominator": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-universita-2006-2009",
+            "title": "CCNL Università 16 ottobre 2008, 2006-2009",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "46",
+          "section": "Art. 60 c. 1",
+          "quote": "E’ dovuto il contributo di 1/3 da parte del personale per l’erogazione del buono pasto nell’ipotesi che il costo del pasto medesimo ecceda l’importo del pasto-tipo."
+        },
+        "transformation": "Worker-favourable reading: one third of the excess above the standard meal, rounded per voucher before multiplication by the stated eligible days."
+      }
+    },
+    "project_pay_cap": {
+      "share": "0.15",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+            "title": "CCNL 18 gennaio 2024, 2019-2021",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d",
+            "published_on": "2024-01-18"
+          },
+          "page": "97",
+          "section": "Art. 81 c. 3 lett. t",
+          "quote": "nel limite massimo pro capite del 15% del trattamento tabellare annuo lordo."
+        },
+        "transformation": "The caller states the exact annual tabular salary and project amount already paid in the year; limit each designated bonus to the remaining 15% of the annual table."
+      }
     }
   },
   "levels": [
@@ -1622,7 +1680,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e4148fca57ab17b84cd62bb17afcc37c08d286ec34aed3fe99f32dd6322f0eff",
+    "source_hash": "714d584c1ebc4b42840da8c1deb72032a7a28453ba56cb7be96045d2636aedee",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

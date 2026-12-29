@@ -223,6 +223,12 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
     meal_benefit_days: int | None = None
+    meal_voucher_count: int | None = None
+    meal_voucher_cost: Decimal | None = None
+    standard_meal_cost: Decimal | None = None
+    project_paid_ytd: Decimal | None = None
+    foreign_service: bool = False
+    foreign_iis_monthly: Decimal | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     category: WorkerCategory | None = None
     extra_month_accrual: ExtraMonthAccrual | None = None
@@ -271,6 +277,10 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "una_tantum_advance",
             "elastic_clause_allowance",
             "union_dues_amount",
+            "foreign_iis_monthly",
+            "meal_voucher_cost",
+            "standard_meal_cost",
+            "project_paid_ytd",
         ):
             require_decimal(
                 getattr(self, name),

@@ -7,6 +7,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.board.price.services import withhold_board
+from italian_payroll_engine.compensation.meal.contribution.services import (
+    contribution_decision,
+    contribution_due,
+    withhold_meal_contribution,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.irpef.prior.rules import taken_in_now
 from italian_payroll_engine.ledger.models import AccountKind
@@ -23,6 +28,9 @@ from italian_payroll_engine.personal_withholding.damage.services import (
     post_with_damages,
 )
 from italian_payroll_engine.personal_withholding.fine.services import withhold_fine
+from italian_payroll_engine.personal_withholding.foreign.services import (
+    foreign_salary_decision,
+)
 from italian_payroll_engine.personal_withholding.net.services import withhold_in_turn
 from italian_payroll_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
@@ -282,6 +290,7 @@ def post_run(
             (withhold_worker_debt, worker_debt),
             (withhold_board, board),
             (withhold_fine, fine),
+            (withhold_meal_contribution, contribution_due(ctx)),
         ),
     )
     union_items, union_entries, union_issues, union_decisions = post_union_dues(
@@ -292,7 +301,10 @@ def post_run(
         items=personal.items + taken_items + union_items,
         entries=personal.entries + taken_entries + union_entries,
         issues=personal.issues + taken_issues + union_issues,
-        decisions=personal.decisions + union_decisions,
+        decisions=personal.decisions
+        + union_decisions
+        + foreign_salary_decision(ctx)
+        + contribution_decision(ctx, taken_entries),
     )
     return RunPostings(
         amounts,

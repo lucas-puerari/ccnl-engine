@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 136 su 139 |
+| **Clausole con risposta** | 138 su 140 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -34,7 +34,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 21 clausole, 11 calcolate"
+??? note "Paga base: 22 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati dopo la reintegrazione | Art. 27, comma 8 | calcolata |
@@ -54,6 +54,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 25 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 69-71 | non cambia la busta paga |
     | Minimo tabellare | Art. 71-73 | non cambia la busta paga |
+    | Minimo tabellare | Notes to arts. 11 e 17, CCNL 7 aprile 2006 | calcolata |
     | Minimo tabellare | Tabelle A-B | non cambia la busta paga |
     | Minimo tabellare | Tabelle D-E | non cambia la busta paga |
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
@@ -78,7 +79,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 129, comma 1 | calcolata |
     | Tredicesima | Art. 17, comma 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Maggiorazione per lavoro notturno | Art. 25 | non cambia la busta paga |
@@ -94,7 +95,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 19, comma 14 | calcolata |
     | Straordinario | Art. 19, comma 15 | calcolata |
     | Straordinario | Art. 34, comma 3(o) | calcolata |
-    | Straordinario | Art. 49, commi 1-3 | non ancora calcolata |
+    | Straordinario | Art. 49, commi 1-3 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |

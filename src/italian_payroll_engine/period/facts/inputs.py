@@ -219,6 +219,12 @@ class PeriodFacts:
     comune_belfiore: str | None = None
     work_province: str | None = None
     meal_benefit_days: int | None = None
+    meal_voucher_count: int | None = None
+    meal_voucher_cost: Decimal | None = None
+    standard_meal_cost: Decimal | None = None
+    project_paid_ytd: Decimal | None = None
+    foreign_service: bool = False
+    foreign_iis_monthly: Decimal | None = None
     family_composition: FamilyComposition | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -265,6 +271,10 @@ class PeriodFacts:
             "service_percentage_pay",
             "piecework_hourly_average",
             "solidarity_lost_tfr_pay",
+            "foreign_iis_monthly",
+            "meal_voucher_cost",
+            "standard_meal_cost",
+            "project_paid_ytd",
         ):
             require_decimal(
                 getattr(self, name),
@@ -273,6 +283,11 @@ class PeriodFacts:
                 minimum=Decimal(0),
                 optional=True,
             )
+        require_instances(
+            "PeriodFacts",
+            (("foreign_service", self.foreign_service, bool, False),),
+            feature=feature,
+        )
         require_decimal(
             self.hourly_pay_elements,
             "PeriodFacts.hourly_pay_elements",
@@ -290,6 +305,7 @@ class PeriodFacts:
         validate_duty_days(self.cash_duty_days, owner="PeriodFacts")
         most_of = {
             "meal_benefit_days": 31,
+            "meal_voucher_count": 31,
             "thirteenth_shift_months": 12,
             "fourteenth_shift_months": 12,
         }

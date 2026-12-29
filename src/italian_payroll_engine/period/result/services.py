@@ -19,6 +19,9 @@ from italian_payroll_engine.capability.registry.services import (
 )
 from italian_payroll_engine.compensation.entry.absences import entry_absences
 from italian_payroll_engine.compensation.home_work.validators import home_work_issues
+from italian_payroll_engine.compensation.meal.contribution.services import (
+    contribution_issue,
+)
 from italian_payroll_engine.compensation.meal.services import meal_benefit_issue
 from italian_payroll_engine.compensation.proration.holiday import paid_holiday_issue
 from italian_payroll_engine.compensation.renewal_minimum.services import renewal_minimum
@@ -66,11 +69,15 @@ from italian_payroll_engine.pension_fund.decision.services import pension_fund_i
 from italian_payroll_engine.period.payslip.services import check_net_covered, run_facts
 from italian_payroll_engine.period.result.rules import employer_cost
 from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.personal_withholding.foreign.services import (
+    foreign_salary_issue,
+)
 from italian_payroll_engine.reconciliation.validators import check_period
 from italian_payroll_engine.seniority.promotion.services import seniority_issues
 from italian_payroll_engine.severance.revaluation.services import tfr_revaluation_issues
 from italian_payroll_engine.termination.notice.deferral.rules import notice_spans
 from italian_payroll_engine.variable_pay.benefit.results import BenefitBreakdown
+from italian_payroll_engine.variable_pay.project.rules import project_issue
 from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
@@ -186,6 +193,9 @@ def _input_issues(
         *service_percentage_issues(ctx),
         *home_work_issues(ctx),
         meal_benefit_issue(ctx),
+        foreign_salary_issue(ctx),
+        contribution_issue(ctx),
+        project_issue(ctx),
         *minimum_base_issues(ctx, amounts.minimum_base),
         naspi_issue(ctx),
         None if ivs is None else ivs.issue(),

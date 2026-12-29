@@ -31,6 +31,7 @@ from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
 from italian_payroll_engine.compensation.intermittent.models import IntermittentPay
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
+from italian_payroll_engine.compensation.meal.models import MealContribution
 from italian_payroll_engine.compensation.payment_day.models import (
     AccrualYear,
     PaymentDay,
@@ -62,6 +63,7 @@ from italian_payroll_engine.fund.solidarity.models import SolidarityFund
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 from italian_payroll_engine.territorial.condition.models import TerritorialCondition
+from italian_payroll_engine.variable_pay.project.models import ProjectPayCap
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
@@ -185,6 +187,9 @@ class CCNLParameters(BaseModel):
     season_end_bonus: SeasonEndBonus | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
     meal_benefit_daily: TimeSeries | None = None
+    meal_employee_contribution: MealContribution | None = None
+    project_pay_cap: ProjectPayCap | None = None
+    foreign_iis_deduction: RuleProvenance | None = None
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)
     meal_indennity_daily: TimeSeries | None = None
     employer_options: dict[str, EmployerOption] = Field(default_factory=dict)
