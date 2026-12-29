@@ -499,22 +499,22 @@
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 3(2)(d) confers no overtime cash premium; Art. 3(2)(b) separately grants compensatory rest."
+      "remediation": "Sequence art. 3(2)(d), PDF p. 5: \"senza che ciò comporti alcun diritto a recuperi o compensi, salvo quanto previsto alla precedente lettera b)\". No overtime cash premium: EUR 0 before/after. The exception of up to 158h of compensatory rest is a separate time-credit row, not an overtime allowance."
     },
     {
       "id": "paid_assembly_all",
       "institute": "paid_assembly",
       "variant": "all",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 16"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 82 c. 2"
       },
       "discriminant": "all",
-      "rule": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
+      "rule": "12 ore annue retribuite pro-capite",
       "calculation": "paid_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 16, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 82(2), PDF p. 100, supersedes the older art. 16: \"12 ore annue retribuite pro-capite\". Under sequence art. 2 PDF p. 4, the monthly tabellare continues paid; no assembly premium is due. EUR 2,878.15 remains EUR 2,878.15."
     },
     {
       "id": "paid_leave_family_events",
@@ -769,7 +769,7 @@
       "calculation": "work_hours",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "160 outside-duty hours are scheduling, not paid by this national sequence."
+      "remediation": "Sequence art. 3(2)(c), PDF p. 5: \"fino a 160 ore annue al di fuori dell’orario di lavoro\" for professional enrichment. No national remuneration is specified; EUR 0 before/after; time outside duty is not an overtime-pay item."
     },
     {
       "id": "protected_leave_law_104",
