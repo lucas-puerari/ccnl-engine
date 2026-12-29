@@ -31,7 +31,7 @@ from ccnl_engine.period.facts.inputs import PeriodFacts as PeriodFacts  # noqa: 
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.run.models import PayrollRun
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.validators import require_date, require_instances
+from ccnl_engine.validators import reject, require_date, require_instances
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.change.rules import MonthSegment
@@ -124,6 +124,15 @@ class PeriodInput:
                 feature="period_input",
             )
             object.__setattr__(self, "planned_payments", planned)
+        if self.facts.weekly_rest_days is not None:
+            for day in self.facts.weekly_rest_days:
+                if (day.year, day.month) != (self.run.year, self.run.month):
+                    reject(
+                        "PeriodFacts.weekly_rest_days",
+                        "dates in the run month",
+                        day,
+                        feature="period_input",
+                    )
         self.employment.check_seniority_in(self.run.year, self.run.month)
         self.calculation_request()
 
@@ -215,6 +224,7 @@ class PeriodInput:
             site_presence_days=facts.site_presence_days,
             cash_duty_days=facts.cash_duty_days,
             holidays_as_permit=facts.holidays_as_permit,
+            weekly_rest_days=facts.weekly_rest_days,
             meal_benefit_days=facts.meal_benefit_days,
             individual_elements=employment.individual_elements,
             category=employment.category,

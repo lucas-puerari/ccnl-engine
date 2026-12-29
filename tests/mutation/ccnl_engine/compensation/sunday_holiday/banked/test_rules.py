@@ -42,10 +42,12 @@ def _ctx(
     rest: Weekday,
     patron: str | None = None,
     period: EmploymentPeriod | None = None,
+    dates: frozenset[date] | None = None,
 ) -> RunContext:
     request = SimpleNamespace(
         period_id=SimpleNamespace(year=2026, month=month),
         weekly_rest_day=rest,
+        weekly_rest_days=dates,
         employment_period=period,
         employer=SimpleNamespace(patron_saint_day=patron, options={}),
     )
@@ -96,6 +98,38 @@ def test_the_days_banked(
             "weekly rest day: the run pays nothing for it and does not credit it; "
             "count it in the bank of hours of the worker"
         )
+
+
+def test_rotating_rest_banks_only_the_listed_rest_date() -> None:
+    """May 2026: 1 May Friday banks one day, 8 May alone banks none."""
+    first = banked_day_issue(
+        _ctx(5, Weekday.SUNDAY, dates=frozenset({date(2026, 5, 1)})),
+        _clause(),
+        "sunday",
+    )
+    assert first is not None
+    assert "2026-05-01" in first.message
+    assert (
+        banked_day_issue(
+            _ctx(5, Weekday.FRIDAY, dates=frozenset({date(2026, 5, 8)})),
+            _clause(),
+            "sunday",
+        )
+        is None
+    )
+    assert (
+        banked_day_issue(
+            _ctx(5, Weekday.FRIDAY, dates=frozenset()), _clause(), "sunday"
+        )
+        is None
+    )
+
+
+def test_a_sunday_of_rest_is_not_banked_too() -> None:
+    """1 November 2026 is a Sunday, whose quota the run pays apart."""
+    ctx = _ctx(11, Weekday.FRIDAY, dates=frozenset({date(2026, 11, 1)}))
+
+    assert banked_day_issue(ctx, _clause(), "sunday") is None
 
 
 def test_the_notice_does_not_block() -> None:

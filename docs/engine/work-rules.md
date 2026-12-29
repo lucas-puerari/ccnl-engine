@@ -205,6 +205,8 @@ Ogni moltiplicatore passato dall'utente è un blocco `caller_supplied_rule`: val
 
 `kind` seleziona la fascia tramite `applies_to_kinds` in `work_rules.time_supplements.overtime_bands`: `WEEKDAY`, `NIGHT`, `HOLIDAY`, `REST_DAY`, `NIGHT_HOLIDAY`. `REST_DAY` è lo straordinario diurno nel riposo settimanale, distinto dalle festività dove previsto (Logistica viaggiante art. 13 c. 6: 30% sabato e domenica, 65% festività); senza fascia propria usa `HOLIDAY`. `HOLIDAY_COMPENSATORY_REST` e `NIGHT_HOLIDAY_COMPENSATORY_REST` valgono solo se il riposo è concesso (metalmeccanici: 35% anziché 55%). Altrimenti usa `HOLIDAY` o `NIGHT_HOLIDAY` a tariffa piena; anche in assenza della fascia compensativa. Per lavoro notturno nel riposo, usa `NIGHT_HOLIDAY` se il CCNL equipara riposo e festivo, altrimenti `NIGHT` (Turismo art. 220: dieci ore notturne del livello 4 valgono 157,74 € nel riposo, 177,46 € nel festivo).
 
+Per il riposo settimanale a rotazione, `PeriodFacts.weekly_rest_days` indica le date del mese e sostituisce `Employment.weekly_rest_day` solo per la coincidenza con le festività.
+
 `SUNDAY` e `NIGHT_SUNDAY` riguardano chi riposa in un altro giorno. Se li invii nel giorno `Employment.weekly_rest_day` (domenica per default), vengono pagati come inviati; se il CCNL prevede un'altra tariffa per il riposo, l'avviso provvisorio `sunday_overtime_on_the_weekly_rest_day` indica `REST_DAY`.
 
 La prima fascia è quella percentuale `OT_*` senza soglie né condizioni. Se esistono soglie, il motore divide le ore e calcola un moltiplicatore ponderato, registrando `hour_tiers`:
