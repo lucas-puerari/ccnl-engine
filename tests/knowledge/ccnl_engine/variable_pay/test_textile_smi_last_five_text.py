@@ -1,9 +1,4 @@
-"""Five employer-stated settlements from signed 2022 arts. 91, 99, 102, 108, 112.
-
-The employer verifies eligibility, actual days, cohort and INPS payments; the
-one-off event states the resulting gross pay. No bonus is inferred from age,
-category or the mere occurrence of a holiday.
-"""
+"""Employer-stated settlements: renewal pp. 26, 33-34 replaced arts. 91-112."""
 
 from __future__ import annotations
 
@@ -35,50 +30,28 @@ def _run(amount: str | None = None, *, tfr: bool = True) -> PeriodResult:
 
 
 def test_impiegato_extra_ferie_paid_after_employer_approves_cash() -> None:
-    """2022 art. 108 p. 107: one eligible extra day, 1853.17 / 173 * 8 = 85.70.
+    """a1 declared reading, R 33: extra day pays 1853.17 / 173 * 8 = 85.70.
 
-    This is beyond four weeks and not taken for production reasons; ordinary
-    four-week leave cannot be bought out during service. Art. 78 has no closed
-    exclusion of this remuneration from the severance base.
+    Only the statutory four-week minimum cannot be bought out during service.
     """
     assert _run("85.70").period_gross - _run().period_gross == Decimal("85.70")
     assert tfr_quota(_run("85.70")) > tfr_quota(_run())
 
 
 def test_intermedio_extra_ferie_paid_after_employer_approves_cash() -> None:
-    """2022 art. 99 p. 102: one extra day is 8 * 1853.17 / 173 = EUR 85.70.
-
-    The employer establishes a production need and chooses cash rather than a
-    paid permit; it reports the day in the month it is liquidated.
-    """
+    """a1 declared reading, R 33: extra day is 8 * 1853.17 / 173 = 85.70."""
     assert _run("85.70").period_gross - _run().period_gross == Decimal("85.70")
 
 
-def test_impiegata_1995_cohort_sixth_month_payment() -> None:
-    """2022 art. 112 note 2 p. 109: 27% * EUR 1853.17 = EUR 500.36.
+def test_repealed_sixth_month_is_not_automatic() -> None:
+    """a1: arts. 102/112 note 2 paid 1853.17 * .27 = 500.36 before 2025.
 
-    The employer confirms employment already in force on 1 July 1995, the
-    sixth month of absence and whether sickness pay is more favourable. The
-    stated one-off is ordinary taxable and contributable earnings and enters
-    severance pay under art. 78. Renewal p. 34 omits, but does not repeal, note 2.
+    R 26 abrogates both and R 34 has no note 2. In 2026 no event is generated:
+    the 500.36 one-off is not owed: April gross is 1853.17 + 71.28 for
+    Saturday 25 April = 1924.45, with zero sixth-month addition.
     """
-    paid, ordinary = _run("500.36"), _run()
-    assert paid.period_gross - ordinary.period_gross == Decimal("500.36")
-    assert paid.period_net - ordinary.period_net < Decimal("500.36")
-    assert (
-        paid.contribution_breakdown.employee > ordinary.contribution_breakdown.employee
-    )
-    assert paid.tax_computation.ordinary_tax > ordinary.tax_computation.ordinary_tax
-    assert tfr_quota(paid) > tfr_quota(ordinary)
-
-
-def test_intermedia_1995_cohort_sixth_month_payment() -> None:
-    """2022 art. 102 note 2 pp. 103-104: 1853.17 * .27 = EUR 500.36.
-
-    The employer attests the 1995 cohort and that sickness treatment, if any,
-    does not exceed this amount. Renewal p. 34 does not explicitly abolish it.
-    """
-    assert _run("500.36").period_gross - _run().period_gross == Decimal("500.36")
+    assert _run().period_gross == Decimal("1924.45")
+    assert not [item for item in _run().pay_items if "cohort" in item.item_id]
 
 
 def test_cig_holiday_employer_stated_inps_difference() -> None:

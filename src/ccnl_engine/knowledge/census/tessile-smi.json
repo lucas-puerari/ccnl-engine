@@ -24,8 +24,8 @@
       "institute": "absence",
       "variant": "variable_monthly_divisor",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 45; Art. 81"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 27, common replacement of 2022 art. 81 (renewal p. 26)"
       },
       "discriminant": "variable_monthly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
@@ -37,15 +37,15 @@
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]",
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_an_unpaid_hour_uses_the_working_hours_of_the_month"
       ],
-      "remediation": "March 2026 two-hour absence uses 176 scheduled hours; 6x6 at 156 contractual hours is not covered."
+      "remediation": "Renewal p. 27 replaces 2022 art. 81 from 2025; March 2026 two-hour absence uses 176 scheduled hours; 6x6 at 156 contractual hours is not covered."
     },
     {
       "id": "annual_leave_abolished_holidays_32_30",
       "institute": "annual_leave",
       "variant": "abolished_holidays_32_30",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 91 2"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 31, common replacement of 2022 art. 91 (renewal p. 26)"
       },
       "discriminant": "abolished_holidays_32_30",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
@@ -54,7 +54,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_abolished_holidays_accrue_by_working_week"
       ],
-      "remediation": "The test checks 32 hours in a five-day week and 30 in 6x6, but not transfer to the bank of hours."
+      "remediation": "Renewal p. 31 replaces 2022 art. 91 from 2025; The test checks 32 hours in a five-day week and 30 in 6x6, but not transfer to the bank of hours."
     },
     {
       "id": "annual_leave_company_rol_monetisation",
@@ -76,8 +76,8 @@
       "institute": "annual_leave",
       "variant": "impiegati_seniority",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 108"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, common replacement of 2022 art. 108 (renewal p. 26)"
       },
       "discriminant": "impiegati_seniority",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
@@ -90,15 +90,15 @@
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[217-25-181.52]",
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_a_fourteen_day_clerk_month_is_credited"
       ],
-      "remediation": "Art. 108: tests cover level 3 and tenure 120, 121, 216 and 217 months; six-day schedules and extra-days cashout remain open."
+      "remediation": "Renewal p. 33 replaces 2022 art. 108 from 2025; Art. 108: tests cover level 3 and tenure 120, 121, 216 and 217 months; six-day schedules and extra-days cashout remain open."
     },
     {
       "id": "annual_leave_impiegati_unused_extra",
       "institute": "annual_leave",
       "variant": "impiegati_unused_extra",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 108"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, Ferie; p. 26, abrogation"
       },
       "discriminant": "impiegati_unused_extra",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -107,15 +107,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_impiegato_extra_ferie_paid_after_employer_approves_cash"
       ],
-      "remediation": "2022 p. 107 art. 108: one eligible extra day EUR 85.70 at level 3 (1853.17 / 173 * 8); employer approves days beyond four weeks and states the gross cash amount, or grants paid permits."
+      "remediation": "Declared reading: renewal p. 33 bars cash substitution only for the minimum four weeks; an approved extra day pays EUR 85.70 at level 3 (1853.17 / 173 x 8)."
     },
     {
       "id": "annual_leave_intermedi_seniority",
       "institute": "annual_leave",
       "variant": "intermedi_seniority",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 99"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, common replacement of 2022 art. 99 (renewal p. 26)"
       },
       "discriminant": "intermedi_seniority",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -124,15 +124,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_intermedi_rows_text.py::test_intermedio_entitlement[241-25-181.52]"
       ],
-      "remediation": "2022 p. 101 Art. 99: \"oltre 12 fino a 20 anni\" earns 21 days; \"oltre 20 anni\" earns 25 days for stated intermedi."
+      "remediation": "Renewal p. 33 replaces 2022 art. 99 from 2025; 2022 p. 101 Art. 99: \"oltre 12 fino a 20 anni\" earns 21 days; \"oltre 20 anni\" earns 25 days for stated intermedi."
     },
     {
       "id": "annual_leave_intermedi_unused_extra",
       "institute": "annual_leave",
       "variant": "intermedi_unused_extra",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 99"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, Ferie; p. 26, abrogation"
       },
       "discriminant": "intermedi_unused_extra",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -141,15 +141,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_intermedio_extra_ferie_paid_after_employer_approves_cash"
       ],
-      "remediation": "2022 p. 102 art. 99: one eligible extra day EUR 85.70 at level 3 (1853.17 / 173 * 8); employer verifies production reasons and states the amount at current pay."
+      "remediation": "Declared reading: renewal p. 33 bars cash substitution only for the minimum four weeks; an approved extra day pays EUR 85.70 at level 3 (1853.17 / 173 x 8)."
     },
     {
       "id": "annual_leave_operai_accrual",
       "institute": "annual_leave",
       "variant": "operai_accrual",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 92"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, common replacement of 2022 art. 92 (renewal p. 26)"
       },
       "discriminant": "operai_accrual",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -159,15 +159,15 @@
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
       ],
-      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
+      "remediation": "Renewal p. 33 replaces 2022 art. 92 from 2025; Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
     },
     {
       "id": "annual_leave_operai_end_unused",
       "institute": "annual_leave",
       "variant": "operai_end_unused",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 92"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, common replacement of 2022 art. 92 (renewal p. 26)"
       },
       "discriminant": "operai_end_unused",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.termination",
@@ -177,15 +177,15 @@
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
       ],
-      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
+      "remediation": "Renewal p. 33 replaces 2022 art. 92 from 2025; Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
     },
     {
       "id": "annual_leave_operai_four_weeks",
       "institute": "annual_leave",
       "variant": "operai_four_weeks",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 92"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 33, common replacement of 2022 art. 92 (renewal p. 26)"
       },
       "discriminant": "operai_four_weeks",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -194,7 +194,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_weeks_of_ferie_accrue_in_twelfths"
       ],
-      "remediation": "Art. 92: test covers 20 days on a five-day week; the 14-day partial-month threshold is still open under operai_accrual."
+      "remediation": "Renewal p. 33 replaces 2022 art. 92 from 2025; Art. 92: test covers 20 days on a five-day week; the 14-day partial-month threshold is still open under operai_accrual."
     },
     {
       "id": "annual_leave_photogravure_2010_seniority",
@@ -612,17 +612,18 @@
       "institute": "cash_allowance",
       "variant": "impiegati_6_percent",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 110"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, Indennità di cassa; p. 26, abrogation"
       },
       "discriminant": "impiegati_6_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[CASH]",
       "calculation": "cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cash_text.py::test_cash_allowance_applies_to_every_category[operaio]"
       ],
-      "remediation": "Art. 110: test checks level 3 in March 2026; eligibility requires normal cash responsibility, supplied by employer role."
+      "remediation": "Renewal p. 34 says “Il lavoratore”: any worker with normal cash liability earns 6% of ERN, EUR 111.19 monthly at level 3. The old impiegati-only art. 110 ended in 2024."
     },
     {
       "id": "cash_handling_sales_reps_six_percent",
@@ -883,8 +884,8 @@
       "institute": "maternity",
       "variant": "impiegati_100_net",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 112"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, common replacement of 2022 art. 112 (renewal p. 26)"
       },
       "discriminant": "impiegati_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
@@ -893,49 +894,49 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
       ],
-      "remediation": "100% for five months of the calendar from the first day of absence."
+      "remediation": "Renewal p. 34 replaces 2022 art. 112 from 2025; 100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "maternity_impiegati_cohort_1995_27",
       "institute": "maternity",
       "variant": "impiegati_cohort_1995_27",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 112 nota"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation; p. 34, common maternity article"
       },
       "discriminant": "impiegati_cohort_1995_27",
       "rule": "ccnl/tessile-smi:maternity",
       "calculation": "maternity",
-      "state": "implemented",
+      "state": "not_applicable",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_impiegata_1995_cohort_sixth_month_payment"
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_repealed_sixth_month_is_not_automatic"
       ],
-      "remediation": "2022 p. 109 art. 112 note 2: 27% of sixth-month pay, EUR 500.36 on EUR 1853.17 minimum-only illustrative pay; employer verifies 1995 cohort and sickness comparison and states actual gross."
+      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
       "institute": "maternity",
       "variant": "intermedi_cohort_1995_27",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 102 nota"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation; p. 34, common maternity article"
       },
       "discriminant": "intermedi_cohort_1995_27",
       "rule": "ccnl/tessile-smi:maternity",
       "calculation": "maternity",
-      "state": "implemented",
+      "state": "not_applicable",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_intermedia_1995_cohort_sixth_month_payment"
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_repealed_sixth_month_is_not_automatic"
       ],
-      "remediation": "2022 pp. 103-104 art. 102 note 2: 27% of sixth-month pay, EUR 500.36 on EUR 1853.17 minimum-only illustrative pay; employer verifies cohort and sickness comparison and states actual gross."
+      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3."
     },
     {
       "id": "maternity_operai_100_net",
       "institute": "maternity",
       "variant": "operai_100_net",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 95"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, common replacement of 2022 art. 95 (renewal p. 26)"
       },
       "discriminant": "operai_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
@@ -944,7 +945,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
       ],
-      "remediation": "100% for five months of the calendar from the first day of absence."
+      "remediation": "Renewal p. 34 replaces 2022 art. 95 from 2025; 100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "night_work_home_worker",
@@ -1040,8 +1041,8 @@
       "institute": "overtime",
       "variant": "machine_cleaning",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 87"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 29, common replacement of 2022 art. 87 (renewal p. 26)"
       },
       "discriminant": "machine_cleaning",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
@@ -1050,7 +1051,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_machine_cleaning_text.py::test_machine_cleaning_after_ordinary_hours_is_overtime"
       ],
-      "remediation": "Art. 87 PDF p. 92: test covers one cleaning hour beyond the shift, not cleaning inside the ordinary shift."
+      "remediation": "Renewal p. 29 replaces 2022 art. 87 from 2025; Art. 87 PDF p. 92: test covers one cleaning hour beyond the shift, not cleaning inside the ordinary shift."
     },
     {
       "id": "overtime_night_holiday",
@@ -1354,8 +1355,8 @@
       "institute": "piecework",
       "variant": "final_settlement",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 88"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 29, common replacement of 2022 art. 88 (renewal p. 26)"
       },
       "discriminant": "final_settlement",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
@@ -1364,7 +1365,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_unfinished_batch_is_paid_at_departure"
       ],
-      "remediation": "Art. 88 k: EUR 30 accrued paid; advance on a batch still open after departure not tested."
+      "remediation": "Renewal p. 29 replaces 2022 art. 88 from 2025; Art. 88 k: EUR 30 accrued paid; advance on a batch still open after departure not tested."
     },
     {
       "id": "piecework_home_worker_22_percent",
@@ -1422,8 +1423,8 @@
       "institute": "piecework",
       "variant": "lost_earnings",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 88"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 29, common replacement of 2022 art. 88 (renewal p. 26)"
       },
       "discriminant": "lost_earnings",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
@@ -1432,15 +1433,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_a_settled_tariff_loses_no_prior_earnings"
       ],
-      "remediation": "Art. 88 g: test does not check the 15-day threshold or prior four-month average calculation."
+      "remediation": "Renewal p. 29 replaces 2022 art. 88 from 2025; Art. 88 g: test does not check the 15-day threshold or prior four-month average calculation."
     },
     {
       "id": "piecework_minimum_4_13",
       "institute": "piecework",
       "variant": "minimum_4_13",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 88"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 29, common replacement of 2022 art. 88 (renewal p. 26)"
       },
       "discriminant": "minimum_4_13",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
@@ -1449,7 +1450,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_minimum_of_piecework_and_paced_chain_work[173-76.54]"
       ],
-      "remediation": "Art. 88 a-c: 40-hour scaled floor and sectors beyond level 3 need tests."
+      "remediation": "Renewal p. 29 replaces 2022 art. 88 from 2025; Art. 88 a-c: 40-hour scaled floor and sectors beyond level 3 need tests."
     },
     {
       "id": "piecework_shift_break",
@@ -1734,18 +1735,18 @@
       "institute": "shift_work",
       "variant": "staggered_1_64",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 85"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation; pp. 27-36, no replacement of art. 85"
       },
       "discriminant": "staggered_1_64",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "implemented",
+      "state": "not_applicable",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[staggered]",
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[ordinary-squad]"
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_historical_staggered_rate"
       ],
-      "remediation": "Tests cover 8 hours at 1.64% versus 1.38%; the signed text does not state when a surviving staggered arrangement ends."
+      "remediation": "Art. 85 has no replacement from 2025: its eight-hour premium at level 3 pays EUR 0.00 rather than EUR 1.41; the ordinary squad premium remains EUR 1.18. A firm continuing 1.64% must state it as an individual element."
     },
     {
       "id": "sickness_apprentice",
@@ -2213,8 +2214,8 @@
       "institute": "sunday_holiday",
       "variant": "discontinuous_no_lodging_38",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 84"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 28, common replacement of 2022 art. 84 (renewal p. 26)"
       },
       "discriminant": "discontinuous_no_lodging_38",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
@@ -2223,7 +2224,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_sunday_text.py::test_a_discontinuous_worker_without_lodging_works_sunday"
       ],
-      "remediation": "Art. 84 p. 91: 8 Sunday hours without lodging earn EUR 32.56; the test does not enforce the 48-hour average or housing eligibility."
+      "remediation": "Renewal p. 28 replaces 2022 art. 84 from 2025; Art. 84 p. 91: 8 Sunday hours without lodging earn EUR 32.56; the test does not enforce the 48-hour average or housing eligibility."
     },
     {
       "id": "sunday_holiday_holiday_transfer_15_aug",
@@ -2266,8 +2267,8 @@
       "institute": "sunday_holiday",
       "variant": "impiegati_overlap_1_26",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 107"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 31, common replacement of 2022 art. 107 (renewal p. 26)"
       },
       "discriminant": "impiegati_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2276,15 +2277,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[impiegato]"
       ],
-      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; patron and coincident holidays remain untested."
+      "remediation": "Renewal p. 31 replaces 2022 art. 107 from 2025; November 2026 Sunday 1 November adds EUR 71.28; patron and coincident holidays remain untested."
     },
     {
       "id": "sunday_holiday_intermedi_overlap_1_26",
       "institute": "sunday_holiday",
       "variant": "intermedi_overlap_1_26",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 98"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 31, common replacement of 2022 art. 98 (renewal p. 26)"
       },
       "discriminant": "intermedi_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2293,7 +2294,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_gets_the_sunday_overlap_as_well"
       ],
-      "remediation": "Art. 98 patron-saint coincidence with a second holiday (2/26) is not tested; November 2026 Sunday 1/26 is EUR 71.28."
+      "remediation": "Renewal p. 31 replaces 2022 art. 98 from 2025; Art. 98 patron-saint coincidence with a second holiday (2/26) is not tested; November 2026 Sunday 1/26 is EUR 71.28."
     },
     {
       "id": "sunday_holiday_night_54",
@@ -2317,8 +2318,8 @@
       "institute": "sunday_holiday",
       "variant": "operai_cig",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 91"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 31, common replacement of 2022 art. 91 (renewal p. 26)"
       },
       "discriminant": "operai_cig",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2327,15 +2328,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_last_five_text.py::test_cig_holiday_employer_stated_inps_difference"
       ],
-      "remediation": "2022 p. 95 art. 91: employer states gross top-up to 100% net less INPS for first two suspension weeks, and for 25 April and 1 May beyond week two; illustrative EUR 51.28 stated gross."
+      "remediation": "Renewal p. 31 replaces 2022 art. 91 from 2025; 2022 p. 95 art. 91: employer states gross top-up to 100% net less INPS for first two suspension weeks, and for 25 April and 1 May beyond week two; illustrative EUR 51.28 stated gross."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",
       "institute": "sunday_holiday",
       "variant": "operai_overlap_1_26",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 91"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 31, common replacement of 2022 art. 91 (renewal p. 26)"
       },
       "discriminant": "operai_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2344,7 +2345,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[operaio]"
       ],
-      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; Saturday and coincident holidays remain untested."
+      "remediation": "Renewal p. 31 replaces 2022 art. 91 from 2025; November 2026 Sunday 1 November adds EUR 71.28; Saturday and coincident holidays remain untested."
     },
     {
       "id": "supplementary_pension_full_tfr_even_no_ern",
@@ -2714,8 +2715,8 @@
       "institute": "thirteenth_month",
       "variant": "impiegati",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 109"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, common replacement of 2022 art. 109 (renewal p. 26)"
       },
       "discriminant": "impiegati",
       "rule": "ccnl/tessile-smi:thirteenth_month",
@@ -2724,15 +2725,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[impiegato]"
       ],
-      "remediation": "December 2026 full-year EUR 1853.17 verified; a 14-day partial month and monthly company elements remain untested."
+      "remediation": "Renewal p. 34 replaces 2022 art. 109 from 2025; December 2026 full-year EUR 1853.17 verified; a 14-day partial month and monthly company elements remain untested."
     },
     {
       "id": "thirteenth_month_intermedi",
       "institute": "thirteenth_month",
       "variant": "intermedi",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 100"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, common replacement of 2022 art. 100 (renewal p. 26)"
       },
       "discriminant": "intermedi",
       "rule": "ccnl/tessile-smi:thirteenth_month",
@@ -2741,15 +2742,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_christmas_month"
       ],
-      "remediation": "EUR 1853.17 full-year December 2026 tested with intermedio role; category-specific bases, piecework and partial months remain untested."
+      "remediation": "Renewal p. 34 replaces 2022 art. 100 from 2025; EUR 1853.17 full-year December 2026 tested with intermedio role; category-specific bases, piecework and partial months remain untested."
     },
     {
       "id": "thirteenth_month_operai",
       "institute": "thirteenth_month",
       "variant": "operai",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 93"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 34, common replacement of 2022 art. 93 (renewal p. 26)"
       },
       "discriminant": "operai",
       "rule": "ccnl/tessile-smi:thirteenth_month",
@@ -2758,7 +2759,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[operaio]"
       ],
-      "remediation": "December 2026 full-year EUR 1853.17 verified; tests do not cover the December piecework average or a 14-day partial month."
+      "remediation": "Renewal p. 34 replaces 2022 art. 93 from 2025; December 2026 full-year EUR 1853.17 verified; tests do not cover the December piecework average or a 14-day partial month."
     },
     {
       "id": "thirteenth_month_sales_reps_commission_average",
@@ -3166,8 +3167,8 @@
       "institute": "worker_category",
       "variant": "graduate_floor",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 105"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 27, common replacement of 2022 art. 105 (renewal p. 26)"
       },
       "discriminant": "graduate_floor",
       "rule": "ccnl/tessile-smi:worker_category",
@@ -3176,7 +3177,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_first_hire_education_floors_after_renewal"
       ],
-      "remediation": "PDF p. 105 and renewal pp. 26-27: \"non potrà essere assegnato a un livello inferiore\"; stated first-hire relevant-degree roles price floors 6/5/4 by date."
+      "remediation": "Renewal p. 27 replaces 2022 art. 105 from 2025; PDF p. 105 and renewal pp. 26-27: \"non potrà essere assegnato a un livello inferiore\"; stated first-hire relevant-degree roles price floors 6/5/4 by date."
     },
     {
       "id": "worker_category_higher_duties",
@@ -3236,15 +3237,15 @@
       "institute": "worker_category",
       "variant": "jolly",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 90"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation of art. 90; pp. 27-36, no replacement of jolly clause"
       },
       "discriminant": "jolly",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 90, 2022 PDF p. 94: \"sarà esaminato a livello aziendale\"; jolly classification is a company decision, not an automatic payroll level increase."
+      "remediation": "Art. 90 ended in 2024 without a common replacement; no automatic jolly pay is due in 2026 (EUR 0.00). Any extra remuneration is a company decision, not a national payroll increase."
     },
     {
       "id": "worker_category_knitwear_level2_18_month",
@@ -3669,8 +3670,8 @@
       "institute": "working_time",
       "variant": "discontinuous_50_72",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 84"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 28, common replacement of 2022 art. 84 (renewal p. 26)"
       },
       "discriminant": "discontinuous_50_72",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_weeks",
@@ -3679,15 +3680,15 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_housed_custodian_has_seventy_two_ordinary_hours"
       ],
-      "remediation": "2022 p. 91: \"fino alla 50ª ... ovvero 72ª\"; caller identifies lodged custodians and attests the 48-hour annual mean; pay follows the role week."
+      "remediation": "Renewal p. 28 replaces 2022 art. 84 from 2025; 2022 p. 91: \"fino alla 50ª ... ovvero 72ª\"; caller identifies lodged custodians and attests the 48-hour annual mean; pay follows the role week."
     },
     {
       "id": "working_time_discontinuous_without_lodging_50",
       "institute": "working_time",
       "variant": "discontinuous_without_lodging_50",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 84"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 28, common replacement of 2022 art. 84 (renewal p. 26)"
       },
       "discriminant": "discontinuous_without_lodging_50",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_week",
@@ -3700,7 +3701,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[later-hour]",
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[other-worker]"
       ],
-      "remediation": "Art. 84 p. 91: tests cover the 50-hour non-lodged week, not the 48-hour mean over 12 months or lodging through 72 hours."
+      "remediation": "Renewal p. 28 replaces 2022 art. 84 from 2025; Art. 84 p. 91: tests cover the 50-hour non-lodged week, not the 48-hour mean over 12 months or lodging through 72 hours."
     },
     {
       "id": "working_time_flex_ordinary_12_15",
@@ -3758,36 +3759,36 @@
       "institute": "working_time",
       "variant": "impiegati_interruption_full",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 106"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation; p. 27, Interruzione del lavoro, point 2"
       },
       "discriminant": "impiegati_interruption_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes.12",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules.reasons",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_employer_ordered_clerk_suspension_retains_salary"
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[no-warning-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_rule_does_not_extend_to_two_days"
       ],
-      "remediation": "March 2026 clerk retains EUR 1,853.17 with no CIG; the test does not exercise a negotiated reduced-pay interruption."
+      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee."
     },
     {
       "id": "working_time_intermedi_interruption_full",
       "institute": "working_time",
       "variant": "intermedi_interruption_full",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 97"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 26, abrogation; p. 27, Interruzione del lavoro, point 2"
       },
       "discriminant": "intermedi_interruption_full",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules.reasons",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_intermediate_keeps_full_monthly_pay_on_employer_interruption",
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_other_worker_cannot_claim_intermediate_interruption",
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_superseded_intermediate_clause_cannot_be_used_in_2025"
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[no-warning-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_rule_does_not_extend_to_two_days"
       ],
-      "remediation": "Art. 97, p. 100: “la retribuzione mensile non subirà riduzioni” for intermedi through 2024; renewal p. 27 abrogates chapter III in 2025."
+      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee."
     },
     {
       "id": "working_time_lost_hours_recovery",

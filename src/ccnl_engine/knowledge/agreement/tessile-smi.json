@@ -112,7 +112,7 @@
       {
         "kind": "info",
         "capability": "working_time_impiegati_interruption_full",
-        "text": "Art. 106, signed 2022 PDF p. 105: \"Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro disposte dall’azienda, la retribuzione mensile non subirà riduzioni.\" Transformation: an impiegato kept from working by the employer without CIG retains EUR 1,853.17 monthly ERN at level 3 in March 2026; no unpaid absence event. Art. 97, p. 100 repeats this for intermedi, but the engine has no intermediate category and that row stays open. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
+        "text": "2022 art. 106 p. 105 and art. 97 p. 100 guaranteed full monthly pay on employer-ordered non-CIG stoppage through 2024. Renewal pp. 26-27 replace both with the common interruption article from 2025: first day retains 100% (EUR 84.24 of 8/176 hours at level 3); the old unconditional full-month guarantee does not survive."
       },
       {
         "kind": "info",
@@ -162,17 +162,17 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-2022-decoded.pdf",
-                "title": "Art. 93",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "97",
-              "section": "Art. 93",
-              "quote": "La liquidazione della tredicesima mensilità sarà effettuata in occasione della ricorrenza natalizia nella misura annua di una mensilità della retribuzione."
+              "page": "33-34",
+              "section": "Tredicesima mensilità",
+              "quote": "nella misura annua di una mensilità della retribuzione."
             },
-            "transformation": "13 monthly pays: twelve and the additional months the article sets."
+            "transformation": "13 monthly pays: twelve and the additional months the article sets. Renewal pp. 33-34 replace 2022 art. 93 for all workers from 2025 (renewal p. 26)."
           }
         }
       ]
@@ -329,17 +329,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "tessile-smi-testo-coordinato-2022",
-            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "document_id": "tessile-smi-rinnovo-2024",
+            "title": "Renewal signed 11 November 2024",
             "kind": "associazione",
-            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
           },
-          "page": "97",
-          "section": "Art. 93 (operai); art. 100 and art. 109 (intermedi, impiegati) alike",
-          "quote": "La frazione di mese non inferiore a due settimane verrà considerata come mese intero."
+          "page": "33-34",
+          "section": "Tredicesima mensilità",
+          "quote": "nella misura annua di una mensilità della retribuzione."
         },
-        "transformation": "A month counts whole with at least two weeks (14 days); the renewal of 2024 repeats it.",
+        "transformation": "A month counts whole with at least two weeks (14 days); the renewal of 2024 repeats it. Renewal pp. 33-34 replace 2022 art. 93 for all workers from 2025 (renewal p. 26).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -990,22 +990,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -2241,15 +2241,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -2271,15 +2271,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -2681,22 +2681,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -3562,15 +3562,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -3592,15 +3592,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -4049,22 +4049,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -4101,15 +4101,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -4131,15 +4131,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -4451,22 +4451,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -5441,15 +5441,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -5471,15 +5471,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -5777,22 +5777,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -5829,15 +5829,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -5859,15 +5859,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -6165,22 +6165,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -7014,15 +7014,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -7044,15 +7044,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -7290,22 +7290,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -8110,15 +8110,15 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "105",
-              "section": "Art. 105 Laureati e diplomati",
-              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+              "page": "26-27",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore"
             },
             "extraction": {
               "method": "ai",
@@ -8325,22 +8325,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -9328,22 +9328,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -10178,22 +10178,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "108",
-              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
-              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2022-01-31",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -10975,22 +10975,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL SMI signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "204",
-              "section": "Allegato viaggiatori e piazzisti, art. 5",
-              "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
-              "effective_from": "2024-11-11",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T21:41:59.277290+01:00",
               "verification_status": "verified",
@@ -11272,22 +11272,22 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL SMI signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "204",
-              "section": "Allegato viaggiatori e piazzisti, art. 5",
-              "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
+            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
-              "effective_from": "2024-11-11",
+              "effective_from": "2025-01-01",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T21:41:59.277290+01:00",
               "verification_status": "verified",
@@ -11740,7 +11740,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "4cb0c432c4184c00eb4b50803d037aadad689be90199726639decc6b53d03f4d",
+    "source_hash": "ac1e615b402e5ad9cc25fe0c5e10ce2e19d7d1fc7d18306ac84b51d016e02e93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13194,14 +13194,19 @@
         },
         {
           "code": "TESS_SCACCHI",
-          "description": "Legacy staggered shifts of art. 85",
+          "description": "Staggered shifts under art. 85, repealed from 1 January 2025",
           "work": "day_shift",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
-                "valid_until": null,
+                "valid_until": "2025-01-01",
                 "value": "0.0164"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
               }
             ]
           },
@@ -13220,7 +13225,7 @@
               "section": "Art. 85 - Turni a scacchi",
               "quote": "I turni a scacchi non potranno essere istituiti laddove attualmente non esistono, se non a seguito del parere concorde favorevole delle Organizzazioni sindacali territoriali competenti.\n  Ai lavoratori è dovuta la maggiorazione dell’1,64% sull’elemento retributivo nazionale."
             },
-            "transformation": "For a worker in an existing staggered-shift arrangement, pay each stated shift hour at 1.64% of national level pay alone, not seniority or allowances; other squad workers retain their distinct 1.38% rate.",
+            "transformation": "Until 31 December 2024 only, each stated shift hour pays 1.64% of hourly ERN. Renewal p. 26 repeals art. 85 without a successor; from 2025 any firm continuing this payment must state it as an individual element.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13230,7 +13235,8 @@
               "verified_at": "2026-12-28T16:54:28+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-scacchi"
-            }
+            },
+            "note": "Renewal p. 26 repeals chapters II-IV from 1 January 2025; pp. 27-36 contain no staggered-shift replacement."
           },
           "role": "staggered_shift",
           "base": "minimo_tabellare"
@@ -13277,17 +13283,17 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "tessile-smi-testo-coordinato-2022",
-              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "document_id": "tessile-smi-rinnovo-2024",
+              "title": "Renewal signed 11 November 2024",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "91",
-            "section": "Art. 84 - Lavori discontinui",
-            "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            "page": "28",
+            "section": "Lavori discontinui",
+            "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
           },
-          "transformation": "For the non-lodged discontinuous role, a 50-hour agreed week pays the ordinary salary in proportion to 40 hours, without an overtime supplement for hours 41 to 50. The 48-hour mean over 12 months is not inferred from a single week.",
+          "transformation": "For the non-lodged discontinuous role, a 50-hour agreed week pays the ordinary salary in proportion to 40 hours, without an overtime supplement for hours 41 to 50. The 48-hour mean over 12 months is not inferred from a single week. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -13321,17 +13327,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13365,17 +13371,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13409,17 +13415,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13583,17 +13589,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13627,17 +13633,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13671,17 +13677,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13729,17 +13735,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "91",
-              "section": "Art. 84 - Lavori discontinui",
-              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+              "page": "28",
+              "section": "Lavori discontinui",
+              "quote": "L'orario normale degli addetti ai lavori discontinui o di semplice attesa o custodia, di cui alla tabella annessa al R.D. 6.12.1923, n. 2657, non può superare le 48 ore medie settimanali."
             },
-            "transformation": "For a custodian or porter housed on site, hours 41 to 72 are ordinary; the caller attests the 48-hour mean over twelve months.",
+            "transformation": "For a custodian or porter housed on site, hours 41 to 72 are ordinary; the caller attests the 48-hour mean over twelve months. Renewal pp. 28 replace 2022 art. 84 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -14148,17 +14154,17 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "tessile-smi-testo-coordinato-2022",
-              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "document_id": "tessile-smi-rinnovo-2024",
+              "title": "Renewal signed 11 November 2024",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "96-97",
-            "section": "Art. 92 - Ferie",
-            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto a un periodo di riposo di 4 settimane con decorrenza della retribuzione corrispondente all’orario settimanale contrattuale. Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
+            "page": "32-33",
+            "section": "Ferie",
+            "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
           },
-          "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read.",
+          "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read. Renewal pp. 32-33 replace 2022 art. 92 for all workers from 2025 (renewal p. 26).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -14177,17 +14183,17 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "tessile-smi-testo-coordinato-2022",
-              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "document_id": "tessile-smi-rinnovo-2024",
+              "title": "Renewal signed 11 November 2024",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "97",
-            "section": "Art. 92 - Ferie",
-            "quote": "All’operaio che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+            "page": "32-33",
+            "section": "Ferie",
+            "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
           },
-          "transformation": "Credit a twelfth of annual ferie for every full month or fraction of at least two weeks (14 calendar days), including a 14-day final month.",
+          "transformation": "Credit a twelfth of annual ferie for every full month or fraction of at least two weeks (14 calendar days), including a 14-day final month. Renewal pp. 32-33 replace 2022 art. 92 for all workers from 2025 (renewal p. 26).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -14242,17 +14248,17 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "tessile-smi-testo-coordinato-2022",
-                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "document_id": "tessile-smi-rinnovo-2024",
+                    "title": "Renewal signed 11 November 2024",
                     "kind": "associazione",
-                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                    "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
                   },
-                  "page": "96",
-                  "section": "Art. 91 2",
-                  "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+                  "page": "31-32",
+                  "section": "Festività e permessi",
+                  "quote": "riposi compensativi pari a 8 ore"
                 },
-                "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+                "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth. Renewal pp. 31-32 replace 2022 art. 91 for all workers from 2025 (renewal p. 26).",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -14270,17 +14276,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "96",
-              "section": "Art. 91 2",
-              "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+              "page": "31-32",
+              "section": "Festività e permessi",
+              "quote": "riposi compensativi pari a 8 ore"
             },
-            "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+            "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth. Renewal pp. 31-32 replace 2022 art. 91 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -14685,17 +14691,17 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "cnel-tessile-smi-2022-187819",
-              "title": "CCNL Tessile Abbigliamento Moda, testo 31 gennaio 2022 (CNEL)",
+              "document_id": "tessile-smi-rinnovo-2024",
+              "title": "Renewal signed 11 November 2024",
               "kind": "associazione",
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "99",
-            "section": "Art. 95, comma 1 (operaie); cf. artt. 102 e 112 (intermedie e impiegate)",
-            "quote": "In caso di gravidanza e puerperio, ferme restando le disposizioni di legge sulla tutela fisica ed economica delle lavoratrici madri, l’azienda deve integrare il trattamento mutualistico per il periodo di assenza fino al 100% della retribuzione netta normale mensile per i primi 5 mesi. Per la determinazione della retribuzione si fa riferimento all’art. 44 del presente contratto. Gli elementi del punto 2.2 si prendono in considerazione se corrisposti mensilmente e, comunque, fatte salve le diverse pattuizioni aziendali."
+            "page": "34",
+            "section": "Trattamento in caso di gravidanza e maternità",
+            "quote": "fino al 100% della retribuzione netta normale mensile per i primi 5 mesi"
           },
-          "transformation": "Top-up to 100% of net normal monthly remuneration for first five months. integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them. extra_months_withheld: the nota a verbale n. 1 of arts. 95, 102 and 112 says the top-up 'non è comprensivo delle quote afferenti la tredicesima mensilità e le retribuzioni differite ad essa equiparate che sono invece a carico dell'INPS'. The quotas in the INPS indemnity are paid with it, outside the top-up, and withheld from the thirteenth, which counts the leave (art. 93, PDF p. 97): INPS has paid that part of it. The rest of the thirteenth is of the employer. After the five months nothing is withheld.",
+          "transformation": "Top-up to 100% of net normal monthly remuneration for first five months. integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them. extra_months_withheld: the nota a verbale n. 1 of arts. 95, 102 and 112 says the top-up 'non è comprensivo delle quote afferenti la tredicesima mensilità e le retribuzioni differite ad essa equiparate che sono invece a carico dell'INPS'. The quotas in the INPS indemnity are paid with it, outside the top-up, and withheld from the thirteenth, which counts the leave (art. 93, PDF p. 97): INPS has paid that part of it. The rest of the thirteenth is of the employer. After the five months nothing is withheld. Renewal pp. 34 replace 2022 art. 95 for all workers from 2025 (renewal p. 26).",
           "note": "Arts. 102 (PDF p. 103) and 112 (PDF p. 108), intermedi and impiegati: \"fino a concorrenza dell'intera retribuzione netta per i primi 5 mesi\". The renewal of 11 November 2024 (PDF p. 34, page image; sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3) repeats \"fino al 100% della retribuzione netta normale mensile per i primi 5 mesi\". It repeats the nota a verbale n. 1 too. The reading not taken: the note does not name the withholding, so the thirteenth is due whole with the quotas already paid, 129.26 gross more for a leave month of 30 days at level 4.",
           "extraction": {
             "method": "ai",
@@ -14828,15 +14834,15 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "tessile-smi-ccnl-2022-01-31",
-            "title": "CCNL tessile abbigliamento 31 gennaio 2022",
-            "kind": "cnel",
-            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            "document_id": "tessile-smi-rinnovo-2024",
+            "title": "Renewal signed 11 November 2024",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
           },
-          "page": "100",
-          "section": "art. 98 (intermedi); artt. 91 e 107",
-          "quote": "Nel caso di coincidenza di uno dei giorni festivi di cui sopra con la domenica o con altro giorno festivo o con il sabato o con il periodo feriale, verrà corrisposto in aggiunta alla retribuzione un importo pari a 1/26 della retribuzione stessa."
+          "page": "31-32",
+          "section": "Festività",
+          "quote": "in caso di festività coincidente con la domenica o con il sabato o con il periodo feriale, verrà corrisposto un trattamento economico corrispondente a 1/26 della retribuzione mensile;"
         },
         "transformation": "Le festività sono quelle elencate nell'art. 91 del CCNL 2022 (PDF p. 95), riprese nel rinnovo 2024 (p. 31); includono 25 aprile, 1 maggio e 2 giugno. L'art. 91, lett. c, prevede 1/26 per domenica e sabato; l'art. 98 (e la previsione parallela dell'art. 107) prevede anche la coincidenza con altro giorno festivo per intermedi e impiegati. Il 4 novembre non è nell'elenco: il compenso contrattuale di 1/26 è assorbito nella retribuzione delle riduzioni d'orario, non erogato come ulteriore quota per festività domenicale né come pagamento autonomo in un mese fisso. Citazione verbatim, art. 33, § 1.1, PDF p. 50, sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1: «I compensi pari a 1/26 della retribuzione lorda mensile previsti dal presente contratto per la coincidenza della festività del 15 agosto (Assunzione) con la domenica o con il sabato o con il periodo feriale e per la festività nazionale del 4 novembre, anziché essere corrisposti nei periodi di paga di agosto e di novembre, saranno corrisposti in occasione del godimento delle predette riduzioni di orario. Resta a carico dell’azienda la differenza tra detti compensi e la retribuzione corrispondente alle riduzioni predette.» Per i settori specificati nello stesso articolo si applica analogo assorbimento del solo 4 novembre. Art. 33 p. 50: for a stated non-listed subsector the August quota is absorbed by the pay of the ROL hours; a missing subsector retains the quota, requiring an employer determination. For the listed subsectors only the November quota is absorbed. The employer states a substituted holiday with PeriodFacts.holidays_as_permit; continuous-cycle company rules must be declared separately.",
         "extraction": {
@@ -16144,17 +16150,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "96-97",
-              "section": "Art. 92 - Ferie",
-              "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto a un periodo di riposo di 4 settimane con decorrenza della retribuzione corrispondente all’orario settimanale contrattuale. Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
+              "page": "32-33",
+              "section": "Ferie",
+              "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
             },
-            "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read.",
+            "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read. Renewal pp. 32-33 replace 2022 art. 92 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -16173,17 +16179,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi-testo-coordinato-2022",
-                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
               },
-              "page": "106-107",
-              "section": "Art. 108 - Ferie",
-              "quote": "All’impiegato che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+              "page": "33",
+              "section": "Ferie",
+              "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
             },
-            "transformation": "Credit a twelfth of clerk ferie when the month or final fraction spans at least two weeks (14 calendar days).",
+            "transformation": "Credit a twelfth of clerk ferie when the month or final fraction spans at least two weeks (14 calendar days). Renewal pp. 33 replace 2022 art. 108 for all workers from 2025 (renewal p. 26).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -16200,15 +16206,15 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "tessile-smi-testo-coordinato-2022",
-              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "document_id": "tessile-smi-rinnovo-2024",
+              "title": "Renewal signed 11 November 2024",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "101-102",
-            "section": "Art. 99 - Ferie",
-            "quote": "4 settimane per anzianità da 1 a 12 anni; 4 settimane più 1 giorno lavorativo per anzianità da oltre 12 fino a 20 anni; 5 settimane per anzianità oltre 20 anni."
+            "page": "32-33",
+            "section": "Ferie",
+            "quote": "ulteriore periodo di ferie aggiuntive"
           },
           "extraction": {
             "method": "ai",
@@ -16238,17 +16244,17 @@
                   "status": "verified",
                   "location": {
                     "source_document": {
-                      "document_id": "tessile-smi-testo-coordinato-2022",
-                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "document_id": "tessile-smi-rinnovo-2024",
+                      "title": "Renewal signed 11 November 2024",
                       "kind": "associazione",
-                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                      "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
                     },
-                    "page": "96",
-                    "section": "Art. 91 2",
-                    "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+                    "page": "31-32",
+                    "section": "Festività e permessi",
+                    "quote": "riposi compensativi pari a 8 ore"
                   },
-                  "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+                  "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth. Renewal pp. 31-32 replace 2022 art. 91 for all workers from 2025 (renewal p. 26).",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -16266,17 +16272,17 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "tessile-smi-testo-coordinato-2022",
-                  "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                  "document_id": "tessile-smi-rinnovo-2024",
+                  "title": "Renewal signed 11 November 2024",
                   "kind": "associazione",
-                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
                 },
-                "page": "96",
-                "section": "Art. 91 2",
-                "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+                "page": "31-32",
+                "section": "Festività e permessi",
+                "quote": "riposi compensativi pari a 8 ore"
               },
-              "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+              "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth. Renewal pp. 31-32 replace 2022 art. 91 for all workers from 2025 (renewal p. 26).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -16570,17 +16576,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "tessile-smi-testo-coordinato-2022",
-            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "document_id": "tessile-smi-rinnovo-2024",
+            "title": "Renewal signed 11 November 2024",
             "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
           },
-          "page": "92-94",
-          "section": "Art. 38; Art. 88 a-c, g, k",
-          "quote": "Qualora non sia possibile praticare tariffe di cottimo, l’azienda dovrà corrispondere agli operai, le cui prestazioni sono vincolate come sopra detto, una percentuale di maggiorazione del loro elemento retributivo nazionale del 4,13%. Nel caso in cui per cause non dipendenti dalla sua capacità o volontà, un operaio lavorando a cottimo non raggiunga il guadagno minimo di cui al punto b), la retribuzione gli sarà integrata fino a raggiungerlo. Ove si verifichi che per un periodo di tempo non inferiore a 15 giorni l’applicazione di una o più voci delle vigenti tariffe determini una minore retribuzione rispetto ai livelli raggiunti nel quadrimestre precedente per ragioni indipendenti dalla laboriosità degli operai, l’azienda dovrà ricercare ed eliminare la causa del fatto e, contemporaneamente, determinerà la quota di minor guadagno che dovrà essere riconosciuta agli operai, ad integrazione delle retribuzioni già riscosse. L’operaio cottimista che lascia il lavoro per dimissioni o licenziamento quando il cottimo è ancora in corso, ha diritto alla liquidazione dell’eventuale guadagno di cottimo spettantegli fino al momento in cui lascia il lavoro. Ai lavoratori cottimisti dovrà essere corrisposto, per la mezzora di riposo goduto, una mezza quota oraria dell’utile di cottimo realizzato nelle ore di effettivo lavoro."
+          "page": "29-30",
+          "section": "Lavoro a cottimo",
+          "quote": "una percentuale di maggiorazione del loro elemento retributivo nazionale del 4,13%."
         },
-        "transformation": "The minimum of each pieceworked or paced hour is 4.13% of ERN / 173. For involuntary tariff loss lasting at least 15 days the caller states the average hourly profit of the prior four months and actual hours; pay the larger of that and the current tariff, never below 4.13% of ERN. At level 3 a month has a EUR 76.54 floor; forty hours previously yielding EUR 1.50 per hour guarantee EUR 60. The worker states already earned profit on leaving mid-batch, EUR 30 for a forty-hour example. The caller attests the 15-day condition, averaging window and whether the batch remains open; advances pending final accounting are not computed. For each paid half-hour shift break actually taken by a pieceworker, treat one event hour as one break and pay half the hourly piecework profit realized in actual working hours. No second 4.13% minimum applies on the break: the guarantee excludes the ordinary minimum. One shift at EUR 1.50 realized hourly profit adds EUR 0.75. The ordinary break wage already belongs to the monthly pay; the caller must state the realized hourly profit and the number of eligible breaks.",
+        "transformation": "The minimum of each pieceworked or paced hour is 4.13% of ERN / 173. For involuntary tariff loss lasting at least 15 days the caller states the average hourly profit of the prior four months and actual hours; pay the larger of that and the current tariff, never below 4.13% of ERN. At level 3 a month has a EUR 76.54 floor; forty hours previously yielding EUR 1.50 per hour guarantee EUR 60. The worker states already earned profit on leaving mid-batch, EUR 30 for a forty-hour example. The caller attests the 15-day condition, averaging window and whether the batch remains open; advances pending final accounting are not computed. For each paid half-hour shift break actually taken by a pieceworker, treat one event hour as one break and pay half the hourly piecework profit realized in actual working hours. No second 4.13% minimum applies on the break: the guarantee excludes the ordinary minimum. One shift at EUR 1.50 realized hourly profit adds EUR 0.75. The ordinary break wage already belongs to the monthly pay; the caller must state the realized hourly profit and the number of eligible breaks. Renewal pp. 29-30 replace 2022 art. 88 for all workers from 2025 (renewal p. 26).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -22081,6 +22087,36 @@
         "findings": [
           "Declared reading R 27: 80%, warning condition and point 3 struck; eight hours at level 3 retain EUR 84.24 rather than EUR 67.39, including when warned.",
           "Declared reading R 12, 18, 33-34: TFR-only exclusion struck; parental month accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual leave."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-a1-replacement",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "a1, renewal p. 26 repeal and common replacement of 2022 chapters II-IV; checked census citations, discontinued art. 85 and maternity notes, common interruption, cash handling and extra leave.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands[TESS_SCACCHI]",
+          "levels[*].fixed_allowances[CASH]",
+          "census.annual_leave_impiegati_unused_extra",
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.working_time_impiegati_interruption_full"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Renewal p. 26 ends arts. 81-116 on 1 January 2025; renewal pp. 27-36 supply the common successor articles.",
+          "Art. 85 and maternity note 2 have no successors; p. 34 extends cash handling to every worker; p. 33 bars cash for four weeks only (declared reading for extra leave)."
         ],
         "outcome": "corrected"
       }
