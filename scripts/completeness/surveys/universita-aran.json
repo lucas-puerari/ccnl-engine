@@ -107,10 +107,10 @@
     {
       "id": "annual_leave",
       "variant": "termination",
-      "clause": "Art. 28 c. 15",
-      "text": 3,
-      "page": 24,
-      "quote": "si procede al pagamento\nsostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "clause": "Art. 95 c. 15",
+      "text": 0,
+      "page": 114,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
       "requirement_ids": [
         "annual_leave_termination"
       ]

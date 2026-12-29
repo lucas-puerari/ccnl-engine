@@ -32,7 +32,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Up to EUR 2,132.25 for a month of unused leave: no gate for involuntary cessation under art. 95(15), declaration 7, p. 112."
+      "remediation": "2024 art. 95(15) and declaration 7, p. 112: up to EUR 2,132.25/month of unused ferie; no involuntary-cessation eligibility gate."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -122,15 +122,17 @@
       "institute": "annual_leave",
       "variant": "termination",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 28 c. 15"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 15"
       },
       "discriminant": "termination",
-      "rule": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "rule": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 95 c. 15 p. 112: up to EUR 2132.25/month of unused leave; exception-aware termination ferie settlement is missing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_termination_maternity_text.py::test_termination_settles_unspent_ferie"
+      ],
+      "remediation": "2024 art. 95(1,15), p. 112: certified unspent ferie at cessation pay at monthly normal remuneration / 30; the payroll settles the residual days."
     },
     {
       "id": "annual_leave_university_prorated",
@@ -264,7 +266,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2008 art. 84(6), p. 60: EUR equal to personal IIS at 31 Dec 2002 per month; no foreign-service IIS withholding and pension-base rule."
+      "remediation": "2008 art. 84(6), p. 60: personal IIS at 31 December 2002 per month; no overseas IIS salary deduction and pension-base treatment."
     },
     {
       "id": "base_salary_promotion_personal_difference",
@@ -452,7 +454,7 @@
       "calculation": "bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2019-2021 art. 81(3)(t) p. 97: up to EUR 292.50/month (15% of EUR 23,399.88/year / 12); the engine does not enforce the annual per-person cap on project awards."
+      "remediation": "2024 art. 81(3)(t), p. 97: up to 15% of annual tabular, EUR 292.50/month equivalent; bonus events lack an annual per-worker cap."
     },
     {
       "id": "cel_work_hours_range",
@@ -633,9 +635,11 @@
       "discriminant": "vertical_part_time",
       "rule": "è comunque riconosciuto per intero il periodo di congedo di maternità e paternità",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 109(9) p. 131: EUR 710.75/month at stake for 24/36 hours; missing vertical part-time monthly pay proration and maternity on nonworking days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_termination_maternity_text.py::test_vertical_part_time_maternity_includes_nonworking_days"
+      ],
+      "remediation": "2024 art. 109(9), pp. 131-132: a 24/36 vertical worker keeps prorated monthly pay throughout maternity, including nonworking weekdays."
     },
     {
       "id": "meal_voucher_agile",
@@ -667,7 +671,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2008 art. 60(1) p. 46: EUR 2.33/month if one meal costs EUR 7 and exceeds the meal-type cost; missing conditional employee one-third withholding."
+      "remediation": "2008 art. 60(1), p. 46: EUR 2.33 per EUR 7 meal above the local meal-type cost; no conditional one-third employee deduction."
     },
     {
       "id": "meal_voucher_employer_adopted",
@@ -1596,7 +1600,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2024 pp. 124-125: up to EUR 2,132.25/month; missing proportional fixed-term sick-pay bands and the under-two-month full-pay exception."
+      "remediation": "2024 art. 105(1)(b), pp. 124-125: up to EUR 2,132.25/month; no proportional fixed-term sick-pay bands or under-two-month exception."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1645,7 +1649,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2008 p. 29 Art. 35 c. 14: about EUR 182.26/month of Ateneo allowance; therapy exclusion pays tabular but cannot restore accessory pay."
+      "remediation": "2008 art. 35(14), p. 29: up to EUR 182.26/month accessory pay; therapy exclusion cannot restore it after the first ten statutory days."
     },
     {
       "id": "solidarity_leave_donation",
@@ -1705,7 +1709,7 @@
       "calculation": "suspension_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2024 p. 40: about EUR 974.99/month plus RIA and family allowance; no criminal-suspension event or 50% tabular indemnity/conguaglio."
+      "remediation": "2024 art. 27(7-9), p. 40: EUR 974.99/month plus RIA and family allowance; no 50% tabular criminal suspension or conguaglio event."
     },
     {
       "id": "suspension_pay_disciplinary_pending",
@@ -1773,7 +1777,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2024 art. 105 c. 4 pp. 125-126: up to EUR 2294.75/month; notice bands derived from contract duration and capped at 30 days are missing."
+      "remediation": "2024 art. 105(4), pp. 125-126: up to EUR 2,294.75/month; notice cannot derive one day per 15 contracted days with a 30-day ceiling."
     },
     {
       "id": "termination_notice_resignation",
