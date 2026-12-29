@@ -534,9 +534,9 @@
       "discriminant": "school_ata_equalisation_embedded",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1]",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods[1] encodes dated school profile/fascia values; engine reads this field. Verify every applicable cell against Tabella C1, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for base_salary_school_ata_equalisation_embedded; none established."
+      "remediation": "Tabella C1 p. 243: \"con EP conglobato\" dal 1.2.2023; sostituita da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
       "id": "base_salary_school_ata_historical",
@@ -549,9 +549,9 @@
       "discriminant": "school_ata_historical",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for base_salary_school_ata_historical established in the school-only bundle/engine. Implement Tabella A1 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Tabella A1 p. 229: \"Rideterminato dal 1.1.2021\"; sostituita da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
       "id": "base_salary_school_ata_increment",
@@ -564,9 +564,11 @@
       "discriminant": "school_ata_increment",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The school bundle contains dated fascia salaries and seniority increments; reconcile the full profile matrix with this table and collect a CCNL-specific pytest node asserting the exact increase and effective date (none established)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
+      ],
+      "remediation": "A1 p. 13: gli \"Incrementi mensili\" ATA sono inclusi nella tabellare A2 p. 15; differenza assistente 2027/2026 EUR 28.87."
     },
     {
       "id": "base_salary_school_collaborators",
@@ -579,9 +581,11 @@
       "discriminant": "school_collaborators",
       "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[COLLABORATORE_SCOLASTICO].base_salary: 1514.59 EUR in 2026, 1540.49 in 2027, equal to /12; collect dated pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[COLLABORATORE_SCOLASTICO-2026-18175.08]"
+      ],
+      "remediation": "A2 p. 15: \"COLLABORATORI\" 0-8, EUR 18,175.08/12 nel 2026 ed EUR 18,485.88/12 nel 2027."
     },
     {
       "id": "base_salary_school_functionaries",
@@ -594,9 +598,11 @@
       "discriminant": "school_functionaries",
       "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[FUNZIONARIO_ED_ESPERTO].base_salary: 2211.44 and 2249.26 EUR; collect dated pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[FUNZIONARIO_ED_ESPERTO-2026-26537.29]"
+      ],
+      "remediation": "A2 p. 15: \"FUNZIONARI ED ELEVATA QUALIFICAZIONE\" 0-8, EUR 26,537.29/12 e 26,991.13/12."
     },
     {
       "id": "base_salary_school_historical_2007",
@@ -609,9 +615,9 @@
       "discriminant": "school_historical_2007",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "This combined base_salary/school_historical_2007 obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of table, then add exact CCNL payroll tests."
+      "remediation": "Tabella 2 p. 123: \"POSIZIONI STIPENDIALI DAL 31.12.2007\"; sostituita da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
       "id": "base_salary_school_history",
@@ -624,9 +630,9 @@
       "discriminant": "school_history",
       "rule": "ccnl/istruzione-ricerca-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "This combined base_salary/school_history obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Art. 71, then add exact CCNL payroll tests."
+      "remediation": "Art. 71 p. 88: \"sono stati incrementati\" secondo A1 2019-2021; sostituito da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
       "id": "base_salary_school_operators",
@@ -639,9 +645,11 @@
       "discriminant": "school_operators",
       "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[OPERATORE].base_salary: 1551.31 EUR in 2026, 1615.41 in 2027, equal to /12; collect dated pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_current_a2_first_fascia[OPERATORE-2027-19384.86]"
+      ],
+      "remediation": "A2 p. 15: \"OPERATORI\" 0-8, EUR 18,615.77/12 nel 2026 ed EUR 19,384.86/12 nel 2027."
     },
     {
       "id": "base_salary_school_part_time",
@@ -654,9 +662,11 @@
       "discriminant": "school_part_time",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle provides repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods and the engine reads salary/accrual fields. Collect an exact CCNL-specific payroll test for base_salary_school_part_time asserting the proportional salary or accrued termination payment; check scope and monetary equality against Art. 39."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_school_part_time_tabellare"
+      ],
+      "remediation": "Art. 39 c. 10 p. 45: \"proporzionale alla prestazione lavorativa\"; 18/36 ore dimezzano la tabellare A2 p. 15."
     },
     {
       "id": "base_salary_school_teacher_increment",
@@ -669,9 +679,11 @@
       "discriminant": "school_teacher_increment",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers[*].amount_by_level",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The school bundle contains dated fascia salaries and seniority increments; reconcile the full profile matrix with this table and collect a CCNL-specific pytest node asserting the exact increase and effective date (none established)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_base_grid_text.py::test_a1_increase_is_embedded_in_a2_fascia"
+      ],
+      "remediation": "A1 p. 14: \"Incrementi mensili\" docenti inclusi in A2 p. 16; 9-14 laureato EUR 2,405.56 nel 2026, 2,446.70 nel 2027."
     },
     {
       "id": "base_salary_school_teachers",
