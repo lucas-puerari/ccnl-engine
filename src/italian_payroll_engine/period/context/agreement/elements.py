@@ -145,6 +145,7 @@ def with_pay_elements(
         level_code,
         request.individual_elements,
         competence,
+        request.seniority,
     )
     ccnl = with_fund_elements(ccnl, request, competence, category)
     ccnl = with_second_level_elements(
