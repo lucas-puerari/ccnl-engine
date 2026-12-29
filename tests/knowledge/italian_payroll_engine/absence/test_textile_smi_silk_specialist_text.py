@@ -71,7 +71,11 @@ def test_specialist_sickness_waiting_days() -> None:
 
 
 def test_specialist_sickness_continues_after_day_180() -> None:
-    """The general half-rate applies after the specialist's 180 full-pay days."""
+    """2022 p. 172 gives full net pay through day 180; renewal p. 20
+    gives 50% thereafter. Eight days x 1853.17 / 26 x 50% = 285.10
+    rounded at the end; the engine rounds daily shares before summing
+    and allocates EUR 285.11 to the eight March days.
+    """
     worker = replace(
         specialist(),
         seniority=SeniorityFact.since(

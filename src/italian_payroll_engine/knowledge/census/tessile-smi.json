@@ -1902,7 +1902,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_finishing_printer]"
       ],
-      "remediation": "T 171-172/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171-172/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_cotton_machine_printers",
@@ -1920,7 +1920,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_machine_printer]"
       ],
-      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_cotton_spinning_assistants",
@@ -1938,7 +1938,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_spinning_assistant]"
       ],
-      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -2133,7 +2133,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_waiting_days",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_continues_after_day_180"
       ],
-      "remediation": "T 172 and R 20: pay 100% net on days 1-180 and general operai 50% thereafter to the end of job protection; eight days in March give EUR 285.11 rather than EUR 0. Declared reading in favour of the worker."
+      "remediation": "T 172 and R 20: pay 100% net on days 1-180 and general operai 50% thereafter to the end of job protection; eight days in March give EUR 285.11 rather than EUR 0. Declared reading in favour of the worker. The engine rounds each daily share before summing, so EUR 285.11 rather than EUR 285.10 from rounding the eight-day product only at the end."
     },
     {
       "id": "sickness_unattended_medical_check",
