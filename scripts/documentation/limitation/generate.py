@@ -20,8 +20,9 @@ if TYPE_CHECKING:
 
 _INTRO = (
     "Ogni voce è un limite noto del modello. Un limite aperto che può cambiare"
-    " gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il"
-    " risultato elenca quelli che lo riguardano in `assurance.limitations`."
+    " gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui"
+    " si applica (`open_limitation`); il risultato elenca quelli che lo riguardano"
+    " in `assurance.limitations`."
 )
 
 
