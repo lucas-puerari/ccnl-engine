@@ -1154,6 +1154,36 @@
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.577,20, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           }
+        },
+        {
+          "code": "POSIZIONE_EP",
+          "description": "Minimum EP position pay (art. 88(6) CCNL 18 January 2024)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "238.38"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca, 18 January 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "105",
+              "section": "Art. 88 c. 6",
+              "quote": "compreso tra un minimo di 3.099 Euro ed un massimo di 18.000 Euro"
+            },
+            "transformation": "EUR 3,099 / 13 = EUR 238.384615...: EUR 238.38 in an ordinary month, with a six-cent annual rounding residual requiring payroll reconciliation. Art. 76 c. 2 CCNL 16 October 2008 (p. 53) grants the minimum to all EP, including after assignment cessation (art. 75 c. 6, p. 52). University-determined excess is caller individual pay."
+          }
         }
       ],
       "provenance": {
@@ -1230,7 +1260,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "356eca348dab5b50e32aadb7f3790947cc3a7bbb717d7db942ae9f469d1697d6",
+    "source_hash": "e9c64cd1041ac4bd16fa1b04c96738873f3e4a6e7c9c682f8cc57c501d1b99e0",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
