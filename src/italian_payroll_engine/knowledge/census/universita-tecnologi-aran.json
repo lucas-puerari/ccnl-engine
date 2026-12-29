@@ -1199,9 +1199,11 @@
       "discriminant": "pretrial_converted_to_discipline",
       "rule": "restando la privazione della retribuzione relativa ai giorni complessivi di",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 26(2) PDF p. 40: a precautionary period converted into an unpaid disciplinary suspension must withhold the total days of the sanction. For two already-paid days at 2,878.15 / 30 the retroactive clawback is EUR 191.88. The engine can deduct an AbsenceEvent in its run month but has no conversion or cross-period recovery event to unwind a previously paid month; cannot model the conversion without engine changes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_converted_suspension_text.py::test_two_converted_days_withheld_in_sanction_month"
+      ],
+      "remediation": "2024 art. 26(2) p. 40: \"privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati\". University-stated sanction days are an unpaid AbsenceEvent in the sanction month: 2 x EUR 2,878.15 / 30 = EUR 191.88 withheld, EUR 2,686.27 remaining."
     },
     {
       "id": "termination_leaver_accrued_salary",
