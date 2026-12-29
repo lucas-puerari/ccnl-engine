@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "6b6b494530543d980bbe250a87112d634eb231c4b375f2ecf48623d71336aeaf",
+    "source_hash": "4640cbd1d3815eb450207226a22ce180e05912b17a6fcb192e2d107096ba2bb2",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1053,6 +1053,24 @@
           "effective_from": "2007-11-29"
         },
         "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+      },
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-ccnl-universita-2006-2009-rev",
+            "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "30",
+          "section": "Art. 39 c. 2",
+          "quote": "al lavoratore spetta l’intera retribuzione di cui all’art. 35, comma 8, lett. a), per tutti i periodi di conservazione del posto"
+        },
+        "transformation": "Sequence art. 2 PDF p. 4 grants the university legal protection, while its own tables set the entire fixed pay. The 2027 entry tabellare is EUR 3,076.87, and service-caused sickness retains all of it even after nine months. No university-area allowance is present; D.L. 112/2008 art. 71 first-ten-day accessory deduction has no accessory base here."
       }
     },
     "parental_hourly": {

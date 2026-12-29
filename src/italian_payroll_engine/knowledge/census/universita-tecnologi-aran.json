@@ -1594,9 +1594,11 @@
       "discriminant": "service_cause",
       "rule": "l'intera retribuzione di cui all'art. 35",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 39 c. 2, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_service_cause_text.py::test_recognized_service_illness_retains_sequence_base"
+      ],
+      "remediation": "2008 art. 39(2) PDF p. 30: recognized service-caused sickness retains full fundamental pay through the protected period. 2027 entry tabellare is EUR 3,076.87, versus EUR 2,769.18 at ordinary 90% after nine months. No university-area accessory exists and first-ten-day statutory accessory deduction has a zero base."
     }
   ]
 }
