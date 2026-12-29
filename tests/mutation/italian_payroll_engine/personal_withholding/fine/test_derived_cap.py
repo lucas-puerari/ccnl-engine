@@ -132,6 +132,11 @@ def test_fine_only_fields_require_one_obligation_and_an_hourly_cap() -> None:
         },
         {"derived_weekly_hours": Decimal(36), "hours": None},
         {"derived_annual_hours": Decimal(360), "hours": None},
+        {
+            "derived_weekly_hours": Decimal(36),
+            "daily_share": Decimal("0.5"),
+            "hours": None,
+        },
     ):
         with pytest.raises(ValidationError):
             FineCap.model_validate({**base, **fields})

@@ -45,6 +45,17 @@ def test_outside_window_and_non_accruing_days_do_not_reduce() -> None:
     assert result.fraction == Decimal(1) / 12
 
 
+def test_reduced_day_in_nonqualifying_month_does_not_remove_next_rateo() -> None:
+    """A 14-day June does not earn a rateo; July earns EUR 100 intact."""
+    accrual = ExtraMonthAccrual.of(
+        ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "thirteenth", 12),
+        2026,
+        EmploymentPeriod(date(2026, 6, 17), date(2026, 7, 31)),
+    )
+    result = with_reduced_pay(accrual, {date(2026, 6, 17): Decimal("0.5")})
+    assert (result.fraction * Decimal(1200)).quantize(Decimal("0.01")) == Decimal(100)
+
+
 def test_explicitly_disabled_clause_changes_nothing() -> None:
     """The provenance of a disabled optional field cannot reduce a rateo."""
     ccnl = load_ccnl("istruzione-ricerca-aran")
