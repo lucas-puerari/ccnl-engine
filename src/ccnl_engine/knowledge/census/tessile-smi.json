@@ -3016,7 +3016,7 @@
         "document_id": "tessile-smi-src-58c099d2",
         "section": "Capitolo VI C - Strumenti di welfare p. 38"
       },
-      "discriminant": "annual_2026",
+      "discriminant": "annual_2024",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
       "calculation": "welfare_benefit",
       "state": "implemented",
@@ -3033,7 +3033,7 @@
         "document_id": "tessile-smi-src-58c099d2",
         "section": "Capitolo VI C - Strumenti di welfare p. 38"
       },
-      "discriminant": "annual_2026",
+      "discriminant": "annual_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
       "calculation": "welfare_benefit",
       "state": "implemented",

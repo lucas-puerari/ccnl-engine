@@ -61,6 +61,17 @@
     },
     {
       "id": "annual_leave",
+      "variant": "fishing_net_2010_seniority",
+      "clause": "Capitolo VIII, retifici da pesca",
+      "text": 0,
+      "page": 177,
+      "quote": "Per i lavoratori intermedi ed impiegati in forza al 21 maggio 2010, l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
+      "requirement_ids": [
+        "annual_leave_fishing_net_2010_seniority"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "impiegati_seniority",
       "clause": "Art. 108",
       "text": 0,
@@ -138,17 +149,6 @@
     },
     {
       "id": "annual_leave",
-      "variant": "photogravure_2010_seniority",
-      "clause": "Capitolo VIII",
-      "text": 0,
-      "page": 177,
-      "quote": "Per i lavoratori intermedi ed impiegati in forza al 21 maggio 2010, l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
-      "requirement_ids": [
-        "annual_leave_photogravure_2010_seniority"
-      ]
-    },
-    {
-      "id": "annual_leave",
       "variant": "photogravure_elba_10_hours",
       "clause": "Capitolo VIII",
       "text": 0,
@@ -167,6 +167,17 @@
       "quote": "riduzione annua dell’orario di lavoro pari a 64 ore;",
       "requirement_ids": [
         "annual_leave_rol_5x8"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_5x8_50_nights",
+      "clause": "Art. 33 2.1",
+      "text": 0,
+      "page": 51,
+      "quote": "ulteriori 8 ore",
+      "requirement_ids": [
+        "annual_leave_rol_5x8_50_nights"
       ]
     },
     {
@@ -200,6 +211,28 @@
       "quote": "i permessi per riduzione di orario annualmente spettanti potranno essere monetizzati",
       "requirement_ids": [
         "annual_leave_rol_monetisation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_50_nights",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "ulteriori 8 ore.",
+      "requirement_ids": [
+        "annual_leave_rol_squad_50_nights"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_52",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;",
+      "requirement_ids": [
+        "annual_leave_rol_squad_52"
       ]
     },
     {
@@ -684,6 +717,17 @@
       "quote": "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a",
       "requirement_ids": [
         "overtime_six_by_six_37_to_40"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 56,
+      "quote": "lavoro straordinario festivo diurno",
+      "requirement_ids": [
+        "overtime_sunday_rest_on_another_day"
       ]
     },
     {
@@ -1271,6 +1315,17 @@
     },
     {
       "id": "sickness",
+      "variant": "probation_no_contractual_pay",
+      "clause": "Art. 62 D",
+      "text": 1,
+      "page": 20,
+      "quote": "trattamento economico di cui sopra non è dovuto durante il periodo di prova",
+      "requirement_ids": [
+        "sickness_probation_no_contractual_pay"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "retail_comporto_6_months",
       "clause": "Protocollo 5 / 7",
       "text": 0,
@@ -1410,6 +1465,17 @@
       "quote": "un importo pari a 1/26 della retribuzione stessa.",
       "requirement_ids": [
         "sunday_holiday_impiegati_overlap_1_26"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "in_ferie_1_26",
+      "clause": "Ferie",
+      "text": 1,
+      "page": 33,
+      "quote": "corso delle ferie, verrà corrisposto il trattamento economico relativo alle festività stesse",
+      "requirement_ids": [
+        "sunday_holiday_in_ferie_1_26"
       ]
     },
     {
@@ -1839,6 +1905,28 @@
       "quote": "nella misura massima del 10% della retribuzione netta",
       "requirement_ids": [
         "wage_deduction_damages_10"
+      ]
+    },
+    {
+      "id": "welfare_benefit",
+      "variant": "annual_2024",
+      "clause": "Capitolo VI C",
+      "text": 1,
+      "page": 38,
+      "quote": "200 euro entro il 31 dicembre 2024",
+      "requirement_ids": [
+        "welfare_benefit_annual_2024"
+      ]
+    },
+    {
+      "id": "welfare_benefit",
+      "variant": "annual_2025",
+      "clause": "Capitolo VI C",
+      "text": 1,
+      "page": 38,
+      "quote": "200 euro entro il 31 dicembre 2025",
+      "requirement_ids": [
+        "welfare_benefit_annual_2025"
       ]
     },
     {
@@ -2294,17 +2382,6 @@
     },
     {
       "id": "working_time",
-      "variant": "discontinuous_without_lodging_50",
-      "clause": "Art. 84",
-      "text": 0,
-      "page": 91,
-      "quote": "fino alla 50ª",
-      "requirement_ids": [
-        "working_time_discontinuous_without_lodging_50"
-      ]
-    },
-    {
-      "id": "working_time",
       "variant": "discontinuous_50_72",
       "clause": "Art. 84",
       "text": 0,
@@ -2312,6 +2389,17 @@
       "quote": "ovvero 72ª ora settimanale",
       "requirement_ids": [
         "working_time_discontinuous_50_72"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "discontinuous_without_lodging_50",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 91,
+      "quote": "fino alla 50ª",
+      "requirement_ids": [
+        "working_time_discontinuous_without_lodging_50"
       ]
     },
     {
@@ -2477,39 +2565,6 @@
       "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno",
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
-      ]
-    },
-    {
-      "id": "sickness",
-      "variant": "probation_no_contractual_pay",
-      "clause": "Art. 62 D",
-      "text": 1,
-      "page": 20,
-      "quote": "trattamento economico di cui sopra non è dovuto durante il periodo di prova",
-      "requirement_ids": [
-        "sickness_probation_no_contractual_pay"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "rol_squad_52",
-      "clause": "Art. 33 1.1",
-      "text": 0,
-      "page": 50,
-      "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;",
-      "requirement_ids": [
-        "annual_leave_rol_squad_52"
-      ]
-    },
-    {
-      "id": "annual_leave",
-      "variant": "rol_squad_50_nights",
-      "clause": "Art. 33 1.1",
-      "text": 0,
-      "page": 50,
-      "quote": "ulteriori 8 ore.",
-      "requirement_ids": [
-        "annual_leave_rol_squad_50_nights"
       ]
     }
   ],
