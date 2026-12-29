@@ -202,7 +202,13 @@ def clause_of(ctx: RunContext) -> SundayHolidayPay | None:
     if clause is not None and clause.by_category:
         category = ctx.worker_category
         clause = None if category is None else clause.by_category.get(category, clause)
-    return None if clause is None else clause.for_roles(ctx.request.roles)
+    return (
+        None
+        if clause is None
+        else clause.for_subsector(ctx.request.employer.subsector).for_roles(
+            ctx.request.roles
+        )
+    )
 
 
 def divisor(

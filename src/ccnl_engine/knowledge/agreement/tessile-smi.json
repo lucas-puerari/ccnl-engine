@@ -131,6 +131,10 @@
       {
         "kind": "info",
         "text": "Renewal p. 38: the OCR entitlement snapshot reads only \"in forza alla data di mes:\". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact."
       }
     ]
   },
@@ -11066,7 +11070,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "126170a0386b55efcdfe5a09e939220efdaede9846d397396b4034d1aa7c856b",
+    "source_hash": "ad35a04b418756457437e11ef6476ec1e4c988a0d27f4997d4056f5ea07bed55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14059,7 +14063,7 @@
           "section": "art. 98 (intermedi); artt. 91 e 107",
           "quote": "Nel caso di coincidenza di uno dei giorni festivi di cui sopra con la domenica o con altro giorno festivo o con il sabato o con il periodo feriale, verrà corrisposto in aggiunta alla retribuzione un importo pari a 1/26 della retribuzione stessa."
         },
-        "transformation": "Le festività sono quelle elencate nell'art. 91 del CCNL 2022 (PDF p. 95), riprese nel rinnovo 2024 (p. 31); includono 25 aprile, 1 maggio e 2 giugno. L'art. 91, lett. c, prevede 1/26 per domenica e sabato; l'art. 98 (e la previsione parallela dell'art. 107) prevede anche la coincidenza con altro giorno festivo per intermedi e impiegati. Il 4 novembre non è nell'elenco: il compenso contrattuale di 1/26 è assorbito nella retribuzione delle riduzioni d'orario, non erogato come ulteriore quota per festività domenicale né come pagamento autonomo in un mese fisso. Citazione verbatim, art. 33, § 1.1, PDF p. 50, sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1: «I compensi pari a 1/26 della retribuzione lorda mensile previsti dal presente contratto per la coincidenza della festività del 15 agosto (Assunzione) con la domenica o con il sabato o con il periodo feriale e per la festività nazionale del 4 novembre, anziché essere corrisposti nei periodi di paga di agosto e di novembre, saranno corrisposti in occasione del godimento delle predette riduzioni di orario. Resta a carico dell’azienda la differenza tra detti compensi e la retribuzione corrispondente alle riduzioni predette.» Per i settori specificati nello stesso articolo si applica analogo assorbimento del solo 4 novembre.",
+        "transformation": "Le festività sono quelle elencate nell'art. 91 del CCNL 2022 (PDF p. 95), riprese nel rinnovo 2024 (p. 31); includono 25 aprile, 1 maggio e 2 giugno. L'art. 91, lett. c, prevede 1/26 per domenica e sabato; l'art. 98 (e la previsione parallela dell'art. 107) prevede anche la coincidenza con altro giorno festivo per intermedi e impiegati. Il 4 novembre non è nell'elenco: il compenso contrattuale di 1/26 è assorbito nella retribuzione delle riduzioni d'orario, non erogato come ulteriore quota per festività domenicale né come pagamento autonomo in un mese fisso. Citazione verbatim, art. 33, § 1.1, PDF p. 50, sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1: «I compensi pari a 1/26 della retribuzione lorda mensile previsti dal presente contratto per la coincidenza della festività del 15 agosto (Assunzione) con la domenica o con il sabato o con il periodo feriale e per la festività nazionale del 4 novembre, anziché essere corrisposti nei periodi di paga di agosto e di novembre, saranno corrisposti in occasione del godimento delle predette riduzioni di orario. Resta a carico dell’azienda la differenza tra detti compensi e la retribuzione corrispondente alle riduzioni predette.» Per i settori specificati nello stesso articolo si applica analogo assorbimento del solo 4 novembre. Art. 33 p. 50: for a stated non-listed subsector the August quota is absorbed by the pay of the ROL hours; a missing subsector retains the quota, requiring an employer determination. For the listed subsectors only the November quota is absorbed. The employer states a substituted holiday with PeriodFacts.holidays_as_permit; continuous-cycle company rules must be declared separately.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -14067,6 +14071,16 @@
           "effective_from": "2022-01-31",
           "verification_status": "unverified"
         }
+      },
+      "subsector_only_holidays": {
+        "08-15": [
+          "abbigliamento",
+          "magliecalze",
+          "cappello",
+          "berretto",
+          "cappello_di_paglia",
+          "copertoni_e_tende"
+        ]
       }
     },
     "parental_hourly": {
@@ -20892,6 +20906,73 @@
           "Home workers first insured before 28 April 1993 pay 1.50% of ERN-only tariff and the employer pays an equal 1.50% plus the renewal insurance of 0.20%, rising to 0.24% on 1 April 2025. The employer transfers 2% of ERN-only tariff in lieu of TFR. On EUR 1,000 full tariff with EUR 800 ERN, in March 2026 worker EUR 12.00, employer EUR 13.92, fund TFR EUR 16.00."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-holiday-transfer",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 33 p. 50 and art. 91 p. 95, 2026-12-29T05:09:54+01:00",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "coverage.notes.18",
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "November 4 is absorbed in all sectors; August 15 is absorbed except in the named subsectors. Unstated subsector retains the quota. EUR 71.28 at level 3 in August and November 2026 was wrongly paid for the ordinary sector."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-planned-absence",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 44 B p. 66, art. 39 p. 59 and art. 45 p. 67, 2026-12-29T05:09:54+01:00",
+        "checked": [
+          "work_rules.time_supplements",
+          "census.shift_work_planned_absence_premium"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Eight already-programmed night hours on a paid absence day receive only the 44% premium: EUR 1,853.17 / 173 x 8 x 44% = EUR 37.71; the EUR 38.89 hint conflicts with the signed rate and divisor."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-holiday-correction",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Correction to holiday-transfer review after November 2026 run, 2026-12-29T05:11:35+01:00",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Correction: the earlier holiday-transfer review mistakenly called the November 2026 EUR 71.28 an error. It pays 1 November 2026 (All Saints on Sunday), not 4 November; art. 91 p. 95 owes that quota. November 4 adds EUR 0. August 15 adds EUR 0 for a stated non-exception subsector and EUR 71.28 for the exception or an unstated subsector."
+        ],
+        "outcome": "corrected"
       }
     ]
   },

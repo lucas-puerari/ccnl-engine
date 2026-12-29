@@ -1691,9 +1691,10 @@
       "discriminant": "planned_absence_premium",
       "rule": "ccnl/tessile-smi:shift_work",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 66: EUR 38.89 for eight scheduled night hours at level 3; no absence-linked schedule of shifts or night premiums."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_scheduled_night_absence"
+      ]
     },
     {
       "id": "shift_work_premium_1_38",
@@ -2213,9 +2214,12 @@
       "discriminant": "holiday_transfer_15_aug",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 50: EUR 71.28 at level 3 for 15 August; automatic 15 August and 4 November transfer to paid ROL, with subsector exceptions, is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-retail_distribution-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_transferred_holiday[8-abbigliamento-71.28]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_last_rows_text.py::test_november_fourth_has_no_separate_quota"
+      ]
     },
     {
       "id": "sunday_holiday_home_worker",

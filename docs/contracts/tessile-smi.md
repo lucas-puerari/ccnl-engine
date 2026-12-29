@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 216 of 228 |
+| **Clauses modelled** | 218 of 228 |
 
 [← Contracts index](index.md)
 
@@ -256,6 +256,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1280,6 +1283,21 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Home workers first insured before 28 April 1993 pay 1.50% of ERN-only tariff and the employer pays an equal 1.50% plus the renewal insurance of 0.20%, rising to 0.24% on 1 April 2025. The employer transfers 2% of ERN-only tariff in lieu of TFR. On EUR 1,000 full tariff with EUR 800 ERN, in March 2026 worker EUR 12.00, employer EUR 13.92, fund TFR EUR 16.00.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 33 p. 50 and art. 91 p. 95, 2026-12-29T05:09:54+01:00
+
+    - November 4 is absorbed in all sectors; August 15 is absorbed except in the named subsectors. Unstated subsector retains the quota. EUR 71.28 at level 3 in August and November 2026 was wrongly paid for the ordinary sector.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Art. 44 B p. 66, art. 39 p. 59 and art. 45 p. 67, 2026-12-29T05:09:54+01:00
+
+    - Eight already-programmed night hours on a paid absence day receive only the 44% premium: EUR 1,853.17 / 173 x 8 x 44% = EUR 37.71; the EUR 38.89 hint conflicts with the signed rate and divisor.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Correction to holiday-transfer review after November 2026 run, 2026-12-29T05:11:35+01:00
+
+    - Correction: the earlier holiday-transfer review mistakenly called the November 2026 EUR 71.28 an error. It pays 1 November 2026 (All Saints on Sunday), not 4 November; art. 91 p. 95 owes that quota. November 4 adds EUR 0. August 15 adds EUR 0 for a stated non-exception subsector and EUR 71.28 for the exception or an unstated subsector.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1456,6 +1474,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     Renewal p. 38: the OCR entitlement snapshot reads only "in forza alla data di mes:". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave.
     
+    Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
 
 ## Raw data
 
