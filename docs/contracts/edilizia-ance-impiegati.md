@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | F012 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 89 su 89 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

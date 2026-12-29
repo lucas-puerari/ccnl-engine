@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2026-01-01 |
 | **Lavoratori** | 804.464 |
 | **Versione delle regole** | `2026.3` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 69 su 69 |
 
 [← Scheda del contratto](../lavoro-domestico-convivente.md)
@@ -45,7 +45,7 @@ Semplificazioni documentate: 9. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 47 verified / 16 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -324,7 +324,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! warning "lavoro-domestico-convivente/tranches_from_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: +30 on BS convivente from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (other levels proportional — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).

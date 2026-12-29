@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2025-09-29 |
 | **Lavoratori** | 195.873 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 153 su 153 |
 
 [← Scheda del contratto](../dmo-federdistribuzione.md)
@@ -42,7 +42,7 @@ Semplificazioni documentate: 3. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 110 verified / 11 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -515,7 +515,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "dmo-federdistribuzione/commission_guarantee · base_salary · effetto sugli importi: yes · resolved"
     Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).

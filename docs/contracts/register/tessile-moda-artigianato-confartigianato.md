@@ -238,7 +238,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · effetto sugli importi: yes · resolved"
     SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.

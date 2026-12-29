@@ -930,7 +930,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "gomma-plastica-federazione-gomma-plastica/q_allowance_2023_unverified · base_salary · effetto sugli importi: unknown · resolved"
     QUADRO FUNCTION ALLOWANCE: signed base Art. 28 c. 5, PDF p. 59: "Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1° settembre 2008 un nuovo elemento retributivo denominato Indennità di funzione, pari a euro 50,00 lordi". The 2023 and 2025 renewals do not amend it.

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2025-06-13 |
 | **Lavoratori** | 368.373 |
 | **Versione delle regole** | `2026.1` |
-| **Verifica** | 🤖 Verificato da AI |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 78 su 78 |
 
 [← Scheda del contratto](../multiservizi-cooperative-confapi.md)
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 173 verified / 24 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
@@ -223,7 +223,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! warning "multiservizi-cooperative-confapi/ipca_after_2028 · base_salary · effetto sugli importi: yes · awaiting_publication"
     AFTER 2028 (CNEL 234754 arts. 72, 73, 73-bis, 73-ter, pp. 12-14): the contract ends on 31 December 2028 and goes on year by year unless denounced. In June 2029 the parties set, on the ISTAT forecast of the IPCA net of imported energy, 'il valore dell'incremento del minimo contrattuale decorrente dal 1° luglio 2029', on tabellare plus contingenza, and settle the period 2025-2028 by the clause of 2021, on which the agreement of 6 August 2025 prints the scatti of March 2029 as 'Valore provvisorio'. Every printed tranche to March 2029 is modelled; no index of those years exists yet.

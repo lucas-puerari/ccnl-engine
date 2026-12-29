@@ -199,7 +199,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ### Di questo contratto
 
-Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "metalmeccanica-cooperative/cooperative_inps_rates_unverified · inps_employer · effetto sugli importi: unknown · resolved"
     INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, a manufacturing one in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever its legal form; the CIGO contributions apply to the cooperative di produzione e lavoro doing work like the operai of industry (D.Lgs. 148/2015 art. 10 c. 1 lett. b), the DPR 602/1970 cooperatives excepted. A cooperative of the DPR 602/1970 list, or a socio paid on conventional wages, is outside this file.

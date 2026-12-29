@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | IC91 |
 | **Ultimo rinnovo** | 18 novembre 2026 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 84 su 84 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

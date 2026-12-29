@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | F018 |
 | **Ultimo rinnovo** | 15 aprile 2025 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 126 su 126 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

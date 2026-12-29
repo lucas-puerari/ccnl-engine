@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H442 |
 | **Ultimo rinnovo** | - |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 151 su 151 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 

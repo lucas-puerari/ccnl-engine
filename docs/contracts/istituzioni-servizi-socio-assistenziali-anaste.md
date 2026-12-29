@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | T131 |
 | **Ultimo rinnovo** | 9 ottobre 2026 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 99 su 99 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 

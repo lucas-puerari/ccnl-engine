@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | K521 |
 | **Ultimo rinnovo** | 17 dicembre 2025 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 127 su 127 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 

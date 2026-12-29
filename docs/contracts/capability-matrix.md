@@ -19,7 +19,6 @@ dei CCNL](index.md) e questa pagina usano lo stesso registro.
 Per controllare una funzione, cerca la sua riga. Per un contratto, apri la
 pagina dalla [copertura dei CCNL](register/index.md#tabella). La presenza
 di una funzione non rende pagabile ogni risultato: controlla `result.blockers`.
-Le descrizioni e le note tratte dai dati sono in inglese.
 
 Ogni funzione ha un **ambito**: `core` (calcolata o decisa a ogni esecuzione,
 il percorso valutato nell'indice dei contratti), `scenario` (un evento, una

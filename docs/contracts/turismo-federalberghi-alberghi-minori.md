@@ -4,7 +4,7 @@
 |---|---|
 | **Codice CNEL** | H052 |
 | **Ultimo rinnovo** | 5 luglio 2024 |
-| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 167 su 167 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
