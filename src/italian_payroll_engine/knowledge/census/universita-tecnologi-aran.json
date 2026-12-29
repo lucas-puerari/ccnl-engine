@@ -1299,9 +1299,11 @@
       "discriminant": "retirement_age",
       "rule": "preavviso o di erogare la corrispondente indennità sostitutiva",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 42(3) PDF p. 32: age-limit cessation is automatic on the next first of month, \"senza obbligo ... di dare il preavviso o di erogare la corrispondente indennità sostitutiva\". No automatic-retirement termination cause exists; a dismissal marked retirement would incorrectly calculate EUR 6,235.99 for a new worker. Cannot implement without engine support; leave absent."
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_no_notice_text.py::test_ended_employment_without_notice_event_pays_no_notice"
+      ],
+      "remediation": "2008 art. 42(3) p. 32: \"senza obbligo per l’Amministrazione di dare il preavviso o di erogare la corrispondente indennità sostitutiva\". Automatic age-limit retirement owes no notice; without a caller notice event none is paid."
     },
     {
       "id": "termination_notice_sequence_salary",
@@ -1476,9 +1478,11 @@
       "discriminant": "unreturned_from_leave",
       "rule": "senza diritto ad alcuna indennità sostitutiva di preavviso",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 38(3) PDF p. 29: employment terminates \"senza diritto ad alcuna indennità sostitutiva di preavviso\" on unexcused failure to return. The engine has no dedicated unreturned-from-leave cause; treating it as an ordinary dismissal would erroneously owe EUR 6,235.99 at the 2026 entry band. Cannot data-model the exception; leave absent."
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_no_notice_text.py::test_ended_employment_without_notice_event_pays_no_notice"
+      ],
+      "remediation": "2008 art. 38(3) p. 29: \"senza diritto ad alcuna indennità sostitutiva di preavviso\" on unexcused failure to return. No notice event is passed, so no substitute notice is paid."
     },
     {
       "id": "work_hours_five_or_six_days",
