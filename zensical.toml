@@ -5,6 +5,20 @@ site_dir     = "docs/_build/docs"
 
 nav = [
   { "Home" = "index.md" },
+  { "Start here" = [
+    { "Check a payslip" = "start/check-a-payslip.md" },
+    { "Simulate a year" = "start/simulate-a-year.md" },
+    { "How far to trust it" = "start/how-far-to-trust-it.md" },
+  ]},
+  { "How a payslip works" = [
+    { "From gross to net" = "payslip/index.md" },
+    { "Contract and level" = "payslip/contract-and-level.md" },
+    { "Contributions" = "payslip/contributions.md" },
+    { "Taxes" = "payslip/taxes.md" },
+    { "Severance pay" = "payslip/severance.md" },
+    { "Hours and absences" = "payslip/hours-and-absences.md" },
+    { "Glossary" = "payslip/glossary.md" },
+  ]},
   { "Get started" = "getting-started/index.md" },
   { "Examples" = "examples.md" },
   { "Guides" = [
