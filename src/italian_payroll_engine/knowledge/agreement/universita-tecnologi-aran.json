@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "c46d9bc44baa02c674b75d6e83bd5b1275195e8f8454eb725f3ecfecf5f53802",
+    "source_hash": "bd9750e873c6f823cd303ebd3d0095220ba2e0bb51ea23c1789afcd51799bce1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1524,6 +1524,26 @@
           "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
         },
         "transformation": "Sequence art. 2 PDF p. 4 makes university disciplinary law applicable but reserves all pay to its own table. Apply 50% of the sequence tabellare only, EUR 1,439.08 from March 2026 in the entry band. No university-area allowance or RIA is defined for this profile; a family allowance, when legally due, is stated separately by the caller."
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "101",
+          "section": "Art. 83 cc. 1-4",
+          "quote": "La delega ha effetto dal primo giorno del mese successivo a quello del rilascio."
+        },
+        "transformation": "The union sets the monthly amount, reported by the caller with the effective first of month after delegation. The sequence art. 2 PDF p. 4 grants the university legal delegation rule but not the pay elements of other university areas. Deduct on 12 regular months only, not the thirteenth."
       }
     }
   },

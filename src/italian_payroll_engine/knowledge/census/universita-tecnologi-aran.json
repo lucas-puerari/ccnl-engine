@@ -1400,15 +1400,17 @@
       "institute": "union_dues",
       "variant": "delegated",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 13"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 83 cc. 1-4"
       },
       "discriminant": "delegated",
-      "rule": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
+      "rule": "La delega ha effetto dal primo giorno del mese successivo a quello del rilascio.",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 13, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_union_dues_text.py::test_delegated_dues_from_regular_net"
+      ],
+      "remediation": "2024 art. 83(1)-(4) PDF p. 101 expressly abrogates older art. 13. The caller reports the union-set EUR 19.82 monthly share and effective delegation; regular net falls by EUR 19.82, with no change to sequence gross."
     },
     {
       "id": "union_leave_pay_retention",
@@ -1421,9 +1423,9 @@
       "discriminant": "pay_retention",
       "rule": "compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 15, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 art. 15(1) PDF p. 13: \"compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario e di quelli collegati all’effettivo svolgimento delle prestazioni.\" With sequence art. 2 PDF p. 4, monthly entry salary EUR 2,878.15 remains EUR 2,878.15; no separate paid leave allowance arises."
     },
     {
       "id": "unpaid_leave_other_employment",
