@@ -1356,9 +1356,11 @@
       "discriminant": "acquittal",
       "rule": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "calculation": "reinstatement_backpay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 2,132.25/month for a 2026 collaborator: no reinstatement backpay calculation across dismissed months, excluding presence and overtime items."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reinstatement_text.py::test_two_months"
+      ],
+      "remediation": "2019-2021 art. 28 c. 4, p. 41: fixed monthly salary and the unconditional fixed allowance, excluding presence items and overtime, prorated by calendar days for partial months and net of prior payments; before the first salary table the engine gives a notice and does not invent a sum. Reading in favour of the worker: the fixed allowance remains due even though it is classified as accessory for sickness."
     },
     {
       "id": "responsibility_allowance_categories",

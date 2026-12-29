@@ -71,6 +71,9 @@ from italian_payroll_engine.variable_pay.inputs import (
     WelfareEvent,
 )
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -136,6 +139,7 @@ __all__ = [
     "PieceworkEvent",
     "PollingDutyEvent",
     "PresenceWorkEvent",
+    "ReinstatementBackpayEvent",
     "SeparateWorkEvent",
     "SeparateWorkKind",
     "SeparateWorkTime",

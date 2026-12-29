@@ -114,6 +114,15 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "deductions, and a withholding run has a missing_fact no_pay_due "
         "blocker",
     ),
+    "ReinstatementBackpayEvent.already_paid": absence_is_fact(
+        "unknown prior payment: the event posts nothing and reports a notice"
+    ),
+    "ReinstatementBackpayEvent.separate_tax_rate": absence_is_fact(
+        "use the prior-year tax facts when available"
+    ),
+    "ReinstatementBackpayEvent.unused_deductions": absence_is_fact(
+        "unknown deductions: separate tax reports the missing fact"
+    ),
     "ArrearsEvent.reference_period": requires_fact(
         "contract_renewal_arrears",
         "event.reference_period",

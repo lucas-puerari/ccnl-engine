@@ -6,6 +6,10 @@ Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga
 
 ::: italian_payroll_engine.events.ArrearsEvent
 
+Per il reintegro, questo evento liquida le mensilità documentate, al netto delle somme già versate.
+
+::: italian_payroll_engine.events.ReinstatementBackpayEvent
+
 ::: italian_payroll_engine.events.BilateralFundEvent
 
 ::: italian_payroll_engine.events.BonusEvent

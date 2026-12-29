@@ -28,6 +28,7 @@ from italian_payroll_engine.contribution.occupational_fund.services import (
     occupational_terms,
 )
 from italian_payroll_engine.contribution.special_fund.services import uplift_excluded
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.spell.models import (
     spell_days,
     unpaid_days_between,
@@ -67,6 +68,9 @@ from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.termination.notice.services import notice_terms
 from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from italian_payroll_engine.variable_pay.project.rules import capped_project_events
+from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+    ReinstatementTerms,
+)
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -132,6 +136,11 @@ def variable_events(
         cassa_edile_share=event_cassa_share(ctx),
         substitute_room=ctx.substitute_room,
         stretched=stretch_terms(ctx),
+        backpay=ReinstatementTerms(
+            ctx.contract.ccnl,
+            ctx.contract.level,
+            part_time_ratio(ctx.request) or Decimal(1),
+        ),
     )
 
 

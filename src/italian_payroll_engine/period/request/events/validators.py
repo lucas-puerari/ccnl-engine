@@ -32,6 +32,9 @@ from italian_payroll_engine.termination.inputs import TerminationTFREvent
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 from italian_payroll_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -279,6 +282,28 @@ def _days_of(event: GenderViolenceLeaveEvent | MilitaryRecallEvent) -> frozenset
     return absence_days(event.started_on, event.ended_on)
 
 
+def reinstatement_overlap_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Reject intersecting spans of backpay in the same run.
+
+    Returns:
+        A reason for each overlapping pair.
+    """
+    spans = sorted(
+        (e for e in events if isinstance(e, ReinstatementBackpayEvent)),
+        key=lambda e: e.first_day,
+    )
+    errors: list[str] = []
+    latest = None
+    for event in spans:
+        if latest is not None and event.first_day <= latest:
+            errors.append(
+                f"ReinstatementBackpayEvent of {event.event_date}: "
+                f"{event.first_day} overlaps a preceding span ending {latest}"
+            )
+        latest = max(latest, event.last_day) if latest is not None else event.last_day
+    return tuple(errors)
+
+
 def event_errors(
     events: tuple[object, ...], employment: EmploymentPeriod | None
 ) -> tuple[str, ...]:
@@ -297,6 +322,7 @@ def event_errors(
         *repeated_paternity_errors(events),
         *paternity_errors(events),
         *shared_day_errors(events),
+        *reinstatement_overlap_errors(events),
         *live_in_errors(events),
         *tfr_advance_errors(events, employment),
         *polling_duty_errors(events, employment),

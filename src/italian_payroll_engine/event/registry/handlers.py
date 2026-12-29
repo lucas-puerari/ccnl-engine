@@ -138,6 +138,12 @@ from italian_payroll_engine.variable_pay.benefit.handlers import (
 )
 from italian_payroll_engine.variable_pay.crew.handlers import _handle_absent_teammate
 from italian_payroll_engine.variable_pay.piecework.handlers import _handle_piecework
+from italian_payroll_engine.variable_pay.reinstatement.handlers import (
+    _handle_reinstatement,
+)
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from italian_payroll_engine.working_time.availability.handlers import (
     _handle_availability,
@@ -174,6 +180,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     FringeEvent: _handle_fringe,
     TravelAllowanceEvent: _handle_travel_allowance,
     ArrearsEvent: _handle_arrears,
+    ReinstatementBackpayEvent: _handle_reinstatement,
     BilateralFundEvent: _handle_bilateral_fund,
     TerminationTFREvent: _handle_termination_tfr,
     TfrAdvanceEvent: _handle_tfr_advance,

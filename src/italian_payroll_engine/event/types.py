@@ -51,6 +51,9 @@ from italian_payroll_engine.variable_pay.inputs import (
     WelfareEvent,
 )
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
+from italian_payroll_engine.variable_pay.reinstatement.inputs import (
+    ReinstatementBackpayEvent,
+)
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -98,6 +101,7 @@ WorkEvent = (
     | TravelAllowanceEvent
     | WelfareEvent
     | ArrearsEvent
+    | ReinstatementBackpayEvent
     | BilateralFundEvent
     | TerminationTFREvent
     | TfrAdvanceEvent
@@ -148,6 +152,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     TravelAllowanceEvent,
     WelfareEvent,
     ArrearsEvent,
+    ReinstatementBackpayEvent,
     BilateralFundEvent,
     TerminationTFREvent,
     TfrAdvanceEvent,

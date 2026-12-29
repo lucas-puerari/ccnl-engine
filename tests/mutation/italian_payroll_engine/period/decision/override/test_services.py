@@ -74,6 +74,7 @@ from italian_payroll_engine.events import (
     PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
+    ReinstatementBackpayEvent,
     SicknessEpisode,
     StandbyEvent,
     StudyPermitEvent,
@@ -218,6 +219,18 @@ class TestOvertimeRun:
             "welfare",
             CALLER_DECLARED_AMOUNT,
             "amount",
+        ),
+        (
+            ReinstatementBackpayEvent(
+                _DAY,
+                date(2026, 1, 1),
+                date(2026, 1, 31),
+                Decimal(0),
+                Decimal("0.23"),
+            ),
+            "contract_renewal_arrears",
+            CALLER_SUPPLIED_RATE,
+            "separate_tax_rate",
         ),
         (
             ArrearsEvent(_DAY, Decimal(300), Decimal("0.23")),

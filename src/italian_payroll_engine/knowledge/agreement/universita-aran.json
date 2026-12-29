@@ -684,7 +684,8 @@
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 1.646,36, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "reinstatement_relevant": true
         },
         {
           "code": "RADIATION_CONTINUOUS",
@@ -956,7 +957,8 @@
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 2.187,17, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "reinstatement_relevant": true
         },
         {
           "code": "RADIATION_CONTINUOUS",
@@ -1228,7 +1230,8 @@
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.026,46, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "reinstatement_relevant": true
         },
         {
           "code": "RADIATION_CONTINUOUS",
@@ -1500,7 +1503,8 @@
             },
             "transformation": "Annual values ('Valori in Euro annui') over 12 monthly payments: from 1/1/2027 the value of this table; from 1/1/2024 3.577,20, the 'Valori annui rideterminati' of CCNL 23/12/2025, tab. B3 (PDF p. 53, sha256 99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a), whose areas refer to the corresponding former categories from 1/1 to 30/4/2024. Art. 85 CCNL 16/10/2008 keeps 'le modalità in corso' of payment: the monthly twelfth is the usual payment, not a contractual amount."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "reinstatement_relevant": true
         },
         {
           "code": "POSIZIONE_EP",
@@ -1680,7 +1684,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "abc58e75050ccfaf8d470fcf4c580c3e4548479aab6c1b09bac986fb1783ffb5",
+    "source_hash": "4f752f184300776d4b90a8cb74c6b28c05a0e8d7a314d9199378df809203044b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -3351,5 +3355,21 @@
         ]
       }
     ]
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-ir-2019-2021",
+        "title": "CCNL Comparto Istruzione e Ricerca, 18 January 2024",
+        "kind": "amministrazione",
+        "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+        "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+      },
+      "page": "41",
+      "section": "Art. 28 c. 4",
+      "quote": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento, tenendo conto anche dell’eventuale periodo di sospensione antecedente escluse le indennità ed istituti comunque legati alla presenza in servizio ovvero alla prestazione di lavoro straordinario."
+    },
+    "transformation": "Restore monthly fixed minimum in each covered month, prorated by calendar days, net of amounts already paid. Individual and presence-linked items are not inferred."
   }
 }
