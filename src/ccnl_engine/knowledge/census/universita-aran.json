@@ -371,9 +371,11 @@
       "discriminant": "university_areas",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].base_salary — Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check whether this bundle field actually covers base_salary_university_areas (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_operative_area_and_cel_salary[COLLABORATORE-23399.88-1949.99]"
+      ],
+      "remediation": "2025-2027 art. 8 p. 7 and table B2 p. 19: the five current annual area/CEL rates yield monthly base pay over twelve months."
     },
     {
       "id": "base_salary_university_equalisation_embedded",
@@ -386,9 +388,9 @@
       "discriminant": "university_equalisation_embedded",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C2."
+      "remediation": "2019-2021 table C2 p. 245: \"conglobamento dell’Elemento perequativo\" was superseded by 2025-2027 table B2 p. 19 from 1 January 2025; no old separate amount is owed."
     },
     {
       "id": "base_salary_university_historical",
@@ -401,9 +403,9 @@
       "discriminant": "university_historical",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A2."
+      "remediation": "2019-2021 table A2 p. 231: \"Incrementi mensili\" superseded by 2025-2027 table B2 p. 19 from 1 January 2025; no old increase is owed separately."
     },
     {
       "id": "base_salary_university_levels",
@@ -416,9 +418,9 @@
       "discriminant": "university_levels",
       "rule": "ccnl/universita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 113."
+      "remediation": "2019-2021 art. 113 p. 135: \"sono stati rideterminati\" in table B2; 2025-2027 table B2 p. 19 replaces those rates from 1 January 2025; nothing remains owed separately."
     },
     {
       "id": "bonus_university_performance",
@@ -431,9 +433,11 @@
       "discriminant": "university_performance",
       "rule": "ccnl/universita-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 81."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
+      ],
+      "remediation": "2019-2021 art. 81(3)(e) p. 96: \"criteri per l’attribuzione\" are locally agreed; a caller-stated performance award is paid as a bonus event."
     },
     {
       "id": "bonus_university_project_cap",
@@ -448,7 +452,7 @@
       "calculation": "bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 81."
+      "remediation": "2019-2021 art. 81(3)(t) p. 97: up to EUR 292.50/month (15% of EUR 23,399.88/year / 12); the engine does not enforce the annual per-person cap on project awards."
     },
     {
       "id": "cel_work_hours_range",
@@ -461,9 +465,11 @@
       "discriminant": "range",
       "rule": "CEL annual hours 500 normally; contracts may provide different hours, never less than 250.",
       "calculation": "cel_work_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model cel_work_hours_range in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_cel_contract_for_250_annual_hours_scales_monthly_pay"
+      ],
+      "remediation": "2019-2021 art. 91(3) p. 107: \"non inferiore alle 250 ore annue\"; caller contract hours scale the CEL tabellare from 500 hours."
     },
     {
       "id": "child_sickness_under_three",
@@ -526,9 +532,9 @@
       "discriminant": "university",
       "rule": "ccnl/universita-aran:exam_leave",
       "calculation": "exam_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 97."
+      "remediation": "2019-2021 art. 97(1)(a),(4) pp. 114-115: \"giorni otto all’anno\" with \"l’intera retribuzione\"; monthly pay remains whole, no separate exam leave amount is owed."
     },
     {
       "id": "hardship_allowance_university",
@@ -541,9 +547,11 @@
       "discriminant": "university",
       "rule": "ccnl/universita-aran:hardship_allowance",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 81."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_locally_determined_performance_and_hardship_awards"
+      ],
+      "remediation": "2019-2021 art. 81(3)(f) p. 96: \"criteri per l’attribuzione\" of hardship allowances are locally agreed; the caller-stated award is paid as an event."
     },
     {
       "id": "higher_duties_temporary",
@@ -556,9 +564,11 @@
       "discriminant": "temporary",
       "rule": "al lavoratore è corrisposta la differenza di trattamento economico con la categoria superiore.",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model higher_duties_temporary in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_universita_open_salary_text.py::test_formally_quantified_higher_duties_difference"
+      ],
+      "remediation": "2006-2009 art. 24(3),(5) p. 20: \"esplicita quantificazione della differenza economica\" in formal assignment; caller states the full temporary differential as an individual element."
     },
     {
       "id": "holiday_leave_suppressed_days",
