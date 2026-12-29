@@ -7930,6 +7930,46 @@
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
           }
+        },
+        {
+          "code": "ATA_POSITION_COLLABORATOR",
+          "description": "ATA selected economic position, Table E1.9",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": null,
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "58.33333333333333333333333333"
+              }
+            ]
+          },
+          "role": "ata_position_collaborator",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "259",
+              "section": "Tabella E1.9 - SCUOLA",
+              "quote": "Collaboratori 700"
+            },
+            "transformation": "Annual EUR 700 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
+          }
         }
       ],
       "provenance": {
@@ -8507,6 +8547,46 @@
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
           }
+        },
+        {
+          "code": "ATA_POSITION_OPERATOR",
+          "description": "ATA selected economic position, Table E1.9",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": null,
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "66.66666666666666666666666667"
+              }
+            ]
+          },
+          "role": "ata_position_operator",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "259",
+              "section": "Tabella E1.9 - SCUOLA",
+              "quote": "Operatori 800"
+            },
+            "transformation": "Annual EUR 800 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
+          }
         }
       ],
       "provenance": {
@@ -9083,6 +9163,86 @@
               "quote": "Collaboratori 5,80 94,60"
             },
             "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
+          }
+        },
+        {
+          "code": "ATA_POSITION_FIRST",
+          "description": "ATA selected economic position, Table E1.9",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": null,
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "108.3333333333333333333333333"
+              }
+            ]
+          },
+          "role": "ata_position_first",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "259",
+              "section": "Tabella E1.9 - SCUOLA",
+              "quote": "Assistenti (1° posizione economica) 1.300"
+            },
+            "transformation": "Annual EUR 1300 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
+          }
+        },
+        {
+          "code": "ATA_POSITION_SECOND",
+          "description": "ATA selected economic position, Table E1.9",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": null,
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": "166.6666666666666666666666667"
+              }
+            ]
+          },
+          "role": "ata_position_second",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "259",
+              "section": "Tabella E1.9 - SCUOLA",
+              "quote": "Assistenti (2° posizione economica) 2.000"
+            },
+            "transformation": "Annual EUR 2000 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
           }
         }
       ],
@@ -13133,7 +13293,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "7db9d123d54b2a8ef087226f0f554465eac4fb849d74a0d3082a46e7ec2e4c1b",
+    "source_hash": "55b8b8ee42329085bb1120d0a0365835b00b24fa5e04779d768e5daa56e055fd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

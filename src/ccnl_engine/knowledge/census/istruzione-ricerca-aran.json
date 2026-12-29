@@ -2027,9 +2027,9 @@
       "discriminant": "fixed_term_long",
       "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
       "calculation": "personal_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_fixed_term_long established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 35 c. 12 p. 57: \"tre giorni di permesso retribuito\". The monthly ordinary wage stays whole; there is no personal-permit event."
     },
     {
       "id": "personal_leave_school_three_days",
@@ -2042,9 +2042,9 @@
       "discriminant": "school_three_days",
       "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
       "calculation": "personal_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_school_three_days established in the school-only bundle/engine. Implement Art. 15 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 15 cc. 2, 5 p. 25: \"tre giorni di permesso retribuito\" and \"intera retribuzione\". Ordinary monthly pay is unchanged; no personal-permit event."
     },
     {
       "id": "position_allowance_ata",
@@ -2057,9 +2057,11 @@
       "discriminant": "ata",
       "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_ata established in the school-only bundle/engine. Implement Art. 52 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[COLLABORATORE_SCOLASTICO-ata_position_collaborator-58.33]"
+      ],
+      "remediation": "Art. 52 cc. 1-2 p. 71: \"posizioni economiche\"; assigned permanent ATA roles receive the Table E1.9 monthly share."
     },
     {
       "id": "position_allowance_ata_annual",
@@ -2072,9 +2074,11 @@
       "discriminant": "ata_annual",
       "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_ata_annual established in the school-only bundle/engine. Implement Tabella E1.9 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]"
+      ],
+      "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month."
     },
     {
       "id": "position_allowance_ata_personal_protection",
@@ -2087,9 +2091,11 @@
       "discriminant": "ata_personal_protection",
       "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_ata_personal_protection established in the school-only bundle/engine. Implement Art. 52 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_promoted_ata_personal_protection"
+      ],
+      "remediation": "Art. 52 c. 5 p. 72: \"conserva ad personam\"; the protected historical difference is paid as an individual monthly element."
     },
     {
       "id": "position_allowance_ata_revalued",
@@ -2102,9 +2108,11 @@
       "discriminant": "ata_revalued",
       "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_ata_revalued established in the school-only bundle/engine. Implement Art. 79 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[OPERATORE-ata_position_operator-66.67]"
+      ],
+      "remediation": "Art. 79 c. 4 p. 96: \"rivalutate\" at Art. 52 rates; assigned prior holders receive the same Table E1.9 monthly share."
     },
     {
       "id": "position_allowance_legacy_incarichi",
@@ -2117,9 +2125,9 @@
       "discriminant": "legacy_incarichi",
       "rule": "ccnl/istruzione-ricerca-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for position_allowance_legacy_incarichi established in the school-only bundle/engine. Implement Art. 92 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 92 c. 8 p. 111: \"Area delle Elevate Professionalità\" refers to the university title, not school staff; no school payroll amount is owed."
     },
     {
       "id": "relocation_allowance_mobility",
@@ -2132,9 +2140,11 @@
       "discriminant": "mobility",
       "rule": "ccnl/istruzione-ricerca-aran:relocation_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for relocation_allowance_mobility established in the school-only bundle/engine. Implement Art. 10 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[95.00]"
+      ],
+      "remediation": "Art. 10 cc. 4, 8 pp. 18-19: \"indennità forfetaria di prima sistemazione\" is negotiated in \"contrattazione integrativa nazionale\"; the assigned lump sum is paid as an event."
     },
     {
       "id": "role_allowance_ata_specific",
@@ -2147,9 +2157,11 @@
       "discriminant": "ata_specific",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_ata_specific established in the school-only bundle/engine. Implement Art. 30 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[75.00]"
+      ],
+      "remediation": "Art. 30 c. 4 p. 48: \"l’importo dell’indennità\" is negotiated; Art. 54 c. 2 p. 73: \"valore è definito\" locally; caller award paid as an event."
     },
     {
       "id": "role_allowance_ata_student_assistance",
@@ -2162,9 +2174,11 @@
       "discriminant": "ata_student_assistance",
       "rule": "ccnl/istruzione-ricerca-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for role_allowance_ata_student_assistance established in the school-only bundle/engine. Implement Art. 54 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_positions_text.py::test_integrative_award_from_caller_fact[85.00]"
+      ],
+      "remediation": "Art. 54 c. 4 p. 73: \"valore varia sulla base dei criteri definiti\" nationally; assigned student-assistance award paid as a caller event."
     },
     {
       "id": "role_allowance_dsga_fixed",
