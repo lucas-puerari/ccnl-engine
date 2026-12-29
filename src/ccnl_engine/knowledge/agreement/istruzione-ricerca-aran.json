@@ -13133,7 +13133,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "3ac9d6f8d285dfeb79f94bbc52b2ddb7c981c61f8467733d7b8fe37b1813cd48",
+    "source_hash": "7db9d123d54b2a8ef087226f0f554465eac4fb849d74a0d3082a46e7ec2e4c1b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -13734,7 +13734,7 @@
               "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
               "quote": "Tabella E1.8 – SCUOLA Misure lorde dell’indennità di lavoro notturno e/o festivo spettante dal 1° gennaio 2024 al personale educativo ed ATA delle istituzioni educative e delle scuole speciali [...] Collaboratori/Operatori/Assistenti € 17,05 € 34,65"
             },
-            "transformation": "17,05 for a night turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The row of the personale educativo (20,90 and 41,25) has no level in this file."
+            "transformation": "17,05 for a night turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The educator row is selected by the separate personale_educativo role."
           }
         },
         {
@@ -13773,7 +13773,7 @@
               "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
               "quote": "Tabella E1.8 – SCUOLA Misure lorde dell’indennità di lavoro notturno e/o festivo spettante dal 1° gennaio 2024 al personale educativo ed ATA delle istituzioni educative e delle scuole speciali [...] Collaboratori/Operatori/Assistenti € 17,05 € 34,65"
             },
-            "transformation": "17,05 for a holiday turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The row of the personale educativo (20,90 and 41,25) has no level in this file."
+            "transformation": "17,05 for a holiday turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The educator row is selected by the separate personale_educativo role."
           }
         },
         {
@@ -13812,7 +13812,112 @@
               "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
               "quote": "Tabella E1.8 – SCUOLA Misure lorde dell’indennità di lavoro notturno e/o festivo spettante dal 1° gennaio 2024 al personale educativo ed ATA delle istituzioni educative e delle scuole speciali [...] Collaboratori/Operatori/Assistenti € 17,05 € 34,65"
             },
-            "transformation": "34,65 for a night and holiday turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The row of the personale educativo (20,90 and 41,25) has no level in this file."
+            "transformation": "34,65 for a night and holiday turn per turn, to the ATA areas (Collaboratori/Operatori/Assistenti) of the istituzioni educative and scuole speciali only: the role istituzione_educativa (Employment.roles). The amount is the indennità of the turn, the hours of the turn being in the monthly pay (hours_paid_apart false). The educator row is selected by the separate personale_educativo role."
+          }
+        },
+        {
+          "code": "SCU_TURNO_NOTTURNO_EDUC",
+          "description": "Indennità di turno personale educativo delle istituzioni educative e scuole speciali (Tabella E1.8)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "20.90"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "role": "personale_educativo",
+          "levels": [],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "258",
+              "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
+              "quote": "Personale educativo € 20,90 € 41,25"
+            },
+            "transformation": "Personnel educator turn at the national table E1.8 rate, for employees identified by the caller as personnel educativo in educational institutions or special schools; paid once per shift."
+          }
+        },
+        {
+          "code": "SCU_TURNO_NOTTURNO_FESTIVO_EDUC",
+          "description": "Indennità di turno personale educativo delle istituzioni educative e scuole speciali (Tabella E1.8)",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "41.25"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "role": "personale_educativo",
+          "levels": [],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "258",
+              "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
+              "quote": "Personale educativo € 20,90 € 41,25"
+            },
+            "transformation": "Personnel educator turn at the national table E1.8 rate, for employees identified by the caller as personnel educativo in educational institutions or special schools; paid once per shift."
+          }
+        },
+        {
+          "code": "SCU_TURNO_FESTIVO_EDUC",
+          "description": "Indennità di turno personale educativo delle istituzioni educative e scuole speciali (Tabella E1.8)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "20.90"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "role": "personale_educativo",
+          "levels": [],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "258",
+              "section": "Tabella E1.8 - SCUOLA (art. 80 c. 3), dal 1 gennaio 2024",
+              "quote": "Personale educativo € 20,90 € 41,25"
+            },
+            "transformation": "Personnel educator turn at the national table E1.8 rate, for employees identified by the caller as personnel educativo in educational institutions or special schools; paid once per shift."
           }
         }
       ]

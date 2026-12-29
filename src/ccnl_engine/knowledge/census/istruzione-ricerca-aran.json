@@ -1447,9 +1447,11 @@
       "discriminant": "illness_treatment",
       "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_illness_treatment established in the school-only bundle/engine. Implement Art. 69 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_treatment_incapacity_is_sickness_for_fixed_pay"
+      ],
+      "remediation": "Art. 69 cc. 11-12 PDF p. 88: \"la relativa assenza è imputata alla malattia\"; sickness event retains EUR 1,514.59 fixed pay."
     },
     {
       "id": "night_work_educational_shift",
@@ -1462,9 +1464,18 @@
       "discriminant": "educational_shift",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.supplement_bands[*].rate encodes 17.05/17.05/34.65 EUR per shift; engine reads this field. Verify every applicable cell against Tabella E1.8, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for night_work_educational_shift; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[ASSISTENTE-roles0-2-34.10]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[COLLABORATORE_SCOLASTICO-roles1-1-17.05]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_night_turn_table_e18[DOCENTE_SECONDARIA-roles2-2-41.80]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_ordinary_school_does_not_get_educational_turn",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
+      ],
+      "remediation": "Tabella E1.8 PDF p. 258: \"Personale educativo\" 20.90/41.25 and \"Collaboratori/Operatori/Assistenti\" 17.05/34.65 per turn; role selects band."
     },
     {
       "id": "night_work_school",
@@ -1477,9 +1488,14 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:night_work",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for night_work_school established in the school-only bundle/engine. Implement Art. 80 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles0-holiday-17.05]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[ASSISTENTE-roles1-night_holiday-34.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
+      ],
+      "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates."
     },
     {
       "id": "overtime_ata_rates",
@@ -1492,9 +1508,19 @@
       "discriminant": "ata_rates",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate encodes 13.75–26.95 EUR/hour (ATA band matrix); engine reads this field. Verify every applicable cell against Art. 80, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for overtime_ata_rates; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+      ],
+      "remediation": "Art. 80 c. 2 PDF p. 96: \"nuovi valori orari\" of E1.7; ATA area and night/festive category select 13.75-26.95 EUR/hour."
     },
     {
       "id": "overtime_dsga_cap_100",
@@ -1509,7 +1535,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_dsga_cap_100 established in the school-only bundle/engine. Implement Art. 89 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 89 PDF p. 80: up to EUR 2,695 for 100 hours at 26.95/hour; no annual DSGA overtime counter/cap in payroll."
     },
     {
       "id": "overtime_overseas_teaching",
@@ -1522,9 +1548,11 @@
       "discriminant": "overseas_teaching",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_overseas_teaching established in the school-only bundle/engine. Implement Art. 107 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_overseas_teaching_uses_the_same_approved_teacher_hours"
+      ],
+      "remediation": "Art. 107 cc. 1, 3 PDF p. 97: \"ore eccedenti\" follow ordinary teacher rules; approved teaching hours paid 38.50/hour under E1.6."
     },
     {
       "id": "overtime_physical_education_sports",
@@ -1537,9 +1565,11 @@
       "discriminant": "physical_education_sports",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_physical_education_sports established in the school-only bundle/engine. Implement Art. 87 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_school_sports_project_lump_sum_is_supplied_by_school"
+      ],
+      "remediation": "Art. 87 c. 2 PDF p. 78: \"ovvero in modo forfetario\"; the school supplies its project award and the payroll pays EUR 120 as an event."
     },
     {
       "id": "overtime_remote_excluded",
@@ -1552,9 +1582,9 @@
       "discriminant": "remote_excluded",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_remote_excluded established in the school-only bundle/engine. Implement Art. 14 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 14 c. 3 PDF p. 25: \"Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario\"; nothing is owed."
     },
     {
       "id": "overtime_school_ata_approved",
@@ -1567,9 +1597,19 @@
       "discriminant": "school_ata_approved",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_school_ata_approved established in the school-only bundle/engine. Implement Art. 51 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+      ],
+      "remediation": "Art. 51 c. 4 PDF p. 53: \"In quanto autorizzate, compatibilmente con gli stanziamenti d’istituto\"; caller supplies approved hours, paid at E1.7."
     },
     {
       "id": "overtime_school_ata_area_rates",
@@ -1582,9 +1622,19 @@
       "discriminant": "school_ata_area_rates",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[0:9].rate encodes 13.75–26.95 EUR/hour (ATA band matrix); engine reads this field. Verify every applicable cell against Tabella E1.7, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for overtime_school_ata_area_rates; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-weekday-13.75]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[COLLABORATORE_SCOLASTICO-night_holiday-18.70]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-weekday-15.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night-18.15]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[ASSISTENTE-night_holiday-20.90]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-weekday-20.35]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
+      ],
+      "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours."
     },
     {
       "id": "overtime_school_ata_recovery_cashout",

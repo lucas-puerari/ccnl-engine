@@ -1012,7 +1012,7 @@
       "clause": "Tabella E1.8",
       "text": 2,
       "page": 258,
-      "quote": "€ 20,90",
+      "quote": "Personale educativo",
       "requirement_ids": [
         "night_work_educational_shift"
       ]
@@ -1100,7 +1100,7 @@
       "clause": "Tabella E1.7",
       "text": 2,
       "page": 257,
-      "quote": "€ 13,75",
+      "quote": "OPERATORI/COLLABORATORI",
       "requirement_ids": [
         "overtime_school_ata_area_rates"
       ]
