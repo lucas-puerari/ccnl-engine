@@ -1,217 +1,221 @@
 # CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 18.203 |
 |---|---|
-| **CNEL code** | `T261` |
-| **Sector** | formazione professionale |
-| **Family** | `istruzione-formazione` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-03-01 |
-| **Workers** | 18,203 |
-| **Ruleset version** | `2026.1` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 14 of 124 |
+| **Codice CNEL** | T261 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 14 su 124 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - CNOS-FAP
-    - CIOFS-FP
-    - FORMA
-    - CNF
-    - FLC-CGIL
-    - FLC-CISL (CISL Scuola)
-    - UIL Scuola RUA
-    - SNALS-CONFSAL
-    - ANIEF
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
 
-## Coverage
+| Livello | Dal 1° giugno 2024 | Dal 1° settembre 2025 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **IX** | 3.160,14 € | 3.222,79 € | +62,65 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=IX&shown=3160.14+from+2024-06-01%3B+3222.79+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **VIII** | 2.576,62 € | 2.627,71 € | +51,09 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=VIII&shown=2576.62+from+2024-06-01%3B+2627.71+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **VII** | 2.393,14 € | 2.440,58 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=VII&shown=2393.14+from+2024-06-01%3B+2440.58+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **VI** | 2.286,10 € | 2.331,43 € | +45,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=VI&shown=2286.10+from+2024-06-01%3B+2331.43+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **V** | 2.017,63 € | 2.057,63 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=V&shown=2017.63+from+2024-06-01%3B+2057.63+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **IV** | 1.936,77 € | 1.975,16 € | +38,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=IV&shown=1936.77+from+2024-06-01%3B+1975.16+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **III** | 1.798,93 € | 1.834,59 € | +35,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=III&shown=1798.93+from+2024-06-01%3B+1834.59+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **II** | 1.697,07 € | 1.730,71 € | +33,64 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=II&shown=1697.07+from+2024-06-01%3B+1730.71+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+| **I** | 1.604,19 € | 1.635,99 € | +31,80 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=I&shown=1604.19+from+2024-06-01%3B+1635.99+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [CCNL Formazione Professionale 2024-2027](https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/).
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Scatti di anzianità
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 48 mesi, al massimo 5.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **I** | 30,00 € | 1° gennaio 2024 |
+| **II** | 30,00 € | 1° gennaio 2024 |
+| **III** | 30,00 € | 1° gennaio 2024 |
+| **IV** | 40,00 € | 1° gennaio 2024 |
+| **V** | 55,00 € | 1° gennaio 2024 |
+| **VI** | 60,00 € | 1° gennaio 2024 |
+| **VII** | 60,00 € | 1° gennaio 2024 |
+| **VIII** | 60,00 € | 1° gennaio 2024 |
+| **IX** | 60,00 € | 1° gennaio 2024 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 7 verified / 33 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Cosa prevede il contratto
 
-## Freshness
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-| | |
-|---|---|
-| **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2025-09-01 |
+??? note "Paga base: 10 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Allegato 11 c.5 | non ancora calcolata |
+    | Minimo tabellare | Allegato 4 G | non ancora calcolata |
+    | Minimo tabellare | Allegato 5 art. 3 | non ancora calcolata |
+    | Minimo tabellare | Art. 25 tabella 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 28 c.4 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 28 c.5 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 28 c.6 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 35 | non ancora calcolata |
+    | Minimo tabellare | Art. 36 A | calcolata, lettura da confermare |
+    | Retribuzione nel periodo di prova | Art. 22 c.6 | non ancora calcolata |
 
-## Review history
+??? note "Scatti e premi di anzianità: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Allegato 12 A.10 | non ancora calcolata |
+    | Scatti di anzianità | Art. 25 A | non ancora calcolata |
+    | Scatti di anzianità | Art. 25 D | calcolata, lettura da confermare |
+    | Scatti di anzianità | Art. 25 tabella 2 | calcolata, lettura da confermare |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-08 | gpt-6-sol (ai) | flagged |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-02 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+??? note "Inquadramento e apprendistato: 31 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (4 clausole) | Allegato 12 B | non ancora calcolata |
+    | Apprendistato | Allegato 12 G.2 | non ancora calcolata |
+    | Apprendistato | Allegato 12 I.1 | non ancora calcolata |
+    | Apprendistato | Allegato 13 a.4 | calcolata |
+    | Apprendistato (4 clausole) | Allegato 13 a.4 | calcolata, lettura da confermare |
+    | Apprendistato (2 clausole) | Allegato 13 b.3 | calcolata |
+    | Apprendistato (4 clausole) | Allegato 13 b.3 | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Allegato 10 §1.1 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §1.3 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §1.4 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §2.1 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §2.2 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §3.1 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §3.2 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §3.3 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §3.4 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §3.5 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §4.1 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §4.2 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 10 §5.1 | non ancora calcolata |
+    | Mansioni superiori | Art. 25 C | non ancora calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Allegato 13 of the CCNL 2024-2027 signed 1 March 2024 (CNEL 236584), pp. 177-181. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 1 A.2 | non ancora calcolata |
+    | Premio di risultato | Art. 25 E.2 | non ancora calcolata |
+    | Tredicesima | Art. 26 | calcolata, lettura da confermare |
 
-    - The first-level and third-level percentages by year on the tabellare match.
-    - Third level (p. 181): 'la percentuale retributiva di ingresso non può essere inferiore a quella percepita al termine dell'apprendistato professionalizzante'; not expressible, recorded as dual_apprenticeship_entry_floor.
-    - Ambiguous in the text, kept as read: the base of the 10% training share ('di quella che gli sarebbe dovuta').
+??? note "Orario, straordinari e turni: 7 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 39 c.6 | non ancora calcolata |
+    | Lavoro notturno | Art. 40 c.3 | calcolata, lettura da confermare |
+    | Straordinario | Art. 36 B.5 | non ancora calcolata |
+    | Straordinario | Art. 38 c.5 | calcolata |
+    | Straordinario (3 clausole) | Art. 38 c.6 | calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 40 c.3 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 41 | calcolata, lettura da confermare |
 
-    - Sourced: 13 monthly pays.
+??? note "Ferie, permessi e congedi: 14 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per disintossicazione | Art. 63 c.2.a | non ancora calcolata |
+    | Ferie | Art. 42 c.1-3 | calcolata |
+    | Ferie | Art. 42 c.4 | calcolata |
+    | Permessi RLS | Allegato 7 punto 3.a | non ancora calcolata |
+    | Permessi RLS | Allegato 7 punto 3.b | non ancora calcolata |
+    | Permessi brevi | Art. 45 c.3 | non ancora calcolata |
+    | Permessi per studio | Art. 54 c.1 | non ancora calcolata |
+    | Permessi per studio | Art. 54 c.2 | non ancora calcolata |
+    | Permessi retribuiti | Art. 43 c.1.a | non ancora calcolata |
+    | Permessi retribuiti | Art. 43 c.1.b | non ancora calcolata |
+    | Permessi retribuiti | Art. 43 c.1.c | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 17 A.3 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 17 B.1 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 17 E.2 | non ancora calcolata |
 
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Art. 41 c. 1 (PDF p. 50), holidays falling on a Sunday.
+??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 51 c.4 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 49 c.4 | calcolata |
+    | Permessi per visite mediche | Art. 45 c.4 | non ancora calcolata |
+    | Retribuzione durante la disintossicazione | Art. 63 c.3 | non ancora calcolata |
 
-    - The clause lists no holiday: by the maintainer's decision of 2026-11-29 the religious and civil holidays are the national holidays and the patron, without Easter Sunday, with 4 November and without 4 October; a working day each, 1/26 of the monthly pay (art. 28 c. 5). The worker's choice of a rest day or the Banca delle ore is not modelled.
+??? note "Maternità, paternità e famiglia: 7 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 50 A.2 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 52 | non ancora calcolata |
+    | Congedo parentale | Art. 50 A.8 | non ancora calcolata |
+    | Congedo per malattia del figlio | Art. 50 C.1 | non ancora calcolata |
+    | Congedo per malattia del figlio | Art. 50 C.3 | non ancora calcolata |
+    | Permessi per visite prenatali | Art. 50 D | non ancora calcolata |
+    | Riposi per allattamento | Art. 50 B.1 | non ancora calcolata |
 
-??? note "Review 2026-12-02: claude-opus-5-5"
-    **Scope:** Allegato 13, lett. b (PDF p. 181) of the CCNL Formazione professionale 2024-2027, located in the cited file by sha256.
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di trasferimento | Art. 47 c.3 | non ancora calcolata |
+    | Indennità di trasferta | Art. 48 c.1 | non ancora calcolata |
+    | Indennità per incarichi particolari | Art. 25 F.d | non ancora calcolata |
+    | Indennità per incarichi particolari | Art. 25 F.e | non ancora calcolata |
+    | Indennità per incarichi particolari | Art. 25 F.f | non ancora calcolata |
+    | Indennità sostitutiva di mensa | Art. 27 | non ancora calcolata |
+    | Rimborso chilometrico | Art. 48 c.2 | non ancora calcolata |
+    | Spese di telelavoro | Allegato 5 art. 6 | non ancora calcolata |
 
-    - Applied: the third-level entry rate is at least the rate at the end of a preceding professionalising apprenticeship.
+??? note "Part-time e contratti a termine: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 15 c.3 | non ancora calcolata |
+    | Part-time | Art. 23 c.5 | non ancora calcolata |
+    | Part-time | Art. 23 c.8 | non ancora calcolata |
+    | Prosecuzione oltre la scadenza (2 clausole) | Allegato 4 D.1 | non ancora calcolata |
 
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Fondi, previdenza e welfare: 14 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 3 c.10-11 | non ancora calcolata |
+    | Enti bilaterali | Art. 3 c.14 | non ancora calcolata |
+    | Fondo per la rappresentanza sindacale | Allegato 8 b.1 | non ancora calcolata |
+    | Fondo per la rappresentanza sindacale | Allegato 8 c.1 | non ancora calcolata |
+    | Fondo sanitario | Allegato 14 accordo 13 giugno 2024 punti 2-7 | non ancora calcolata |
+    | Fondo sanitario | Allegato 14 accordo 13 giugno 2024 punto 4 | non ancora calcolata |
+    | Fondo sanitario | Allegato 14 accordo 13 giugno 2024 punto 8 | non ancora calcolata |
+    | Fondo sanitario | Allegato 14 accordo 13 giugno 2024 punto 9 | non ancora calcolata |
+    | Fondo sanitario | Allegato 14 accordo 27 agosto 2024 | non ancora calcolata |
+    | Fondo sanitario | Art. 25 G | non ancora calcolata |
+    | Previdenza complementare (2 clausole) | Allegato 9 | non ancora calcolata |
+    | Previdenza complementare | Art. 25 A | non ancora calcolata |
+    | Welfare una tantum | Art. 25 E.3 | non ancora calcolata |
 
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.
-    - Left out: travel: kind delegated applied by hand.
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 55 c.2 | non ancora calcolata |
+    | Sospensione disciplinare | Art. 55 c.2 | non ancora calcolata |
+    | Trattenuta per sciopero | Art. 29 | non ancora calcolata |
+    | Trattenute sindacali | Art. 17 D.1 | non ancora calcolata |
 
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.
+??? note "Fine del rapporto e TFR: 10 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Allegato 12 A.9 | non ancora calcolata |
+    | Preavviso (3 clausole) | Art. 56 c.2 | calcolata |
+    | Preavviso | Art. 56 c.4 | non ancora calcolata |
+    | Preavviso | Art. 59 c.1-2 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Allegato 11 c.5 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 60 c.2 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 60 c.7 | non ancora calcolata |
 
-    - A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
+## Per saperne di più
 
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Arts. 57, 60 and 61 (PDF pp. 40 and 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
-
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause makes the indemnity of every continuous element, the 13th among them. The amount does not change.
-    - The indemnity was out of the TFR base while the text counts the notice there: it is now in it.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - The 13th is not named: it enters if it is an element paid 'con carattere continuativo' (art. 60 c. 2). Not confirmed by the text, nor denied.
-    - Open: art. 57 c. 3 makes the notice paid in lieu 'utile a tutti gli effetti contrattuali', art. 60 c. 3 takes away the rights that would mature in it. The file records both readings for the TFR.
-    - The text sets no debt of the worker and no withholding.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 38, PDF p. 48 and 49 (page images); law 260/1949 art. 2 (Normattiva).
-
-    - Overtime on a holiday at night had no rate and was refused: 50%.
-    - Overtime on a Sunday with the rest on another day stays that of a working day: open question.
-    - 15% and 30% match.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `IX` | Livello IX — dirigente o quadro con massima responsabilita gestionale | € 3,222.79 | 2025-09-01 |
-| `VIII` | Livello VIII — quadro superiore, direttore di centro o responsabile senior | € 2,627.71 | 2025-09-01 |
-| `VII` | Livello VII — coordinatore didattico o responsabile di progetto complesso | € 2,440.58 | 2025-09-01 |
-| `VI` | Livello VI — formatore senior o responsabile di area | € 2,331.43 | 2025-09-01 |
-| `V` | Livello V — formatore o tecnico con autonomia operativa | € 2,057.63 | 2025-09-01 |
-| `IV` | Livello IV — impiegato di concetto o tecnico qualificato | € 1,975.16 | 2025-09-01 |
-| `III` | Livello III — operatore specializzato, mansioni tecnico-pratiche | € 1,834.59 | 2025-09-01 |
-| `II` | Livello II — operatore qualificato, mansioni esecutive | € 1,730.71 | 2025-09-01 |
-| `I` | Livello I — personale ausiliario e addetto a mansioni generiche | € 1,635.99 | 2025-09-01 |
-
-## Seniority increments
-
-**Cadence:** every 48 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `I` | € 30.00 |
-| `II` | € 30.00 |
-| `III` | € 30.00 |
-| `IV` | € 40.00 |
-| `V` | € 55.00 |
-| `VI` | € 60.00 |
-| `VII` | € 60.00 |
-| `VIII` | € 60.00 |
-| `IX` | € 60.00 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/ | altro | 2024-03-01 | [↗](https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/) |
-
-??? note "Coverage notes"
-    RENEWAL: CCNL signed 2024-03-01 (CNEL-registered). Original text drafted 18/12/2023. Validity 01/01/2024-31/12/2027. Biennio economico 01/01/2024-31/12/2025.
-    
-    CONGLOBATED MINIMUMS (Art. 25): Art. 25-A lists 'stipendio tabellare' as the sole fundamental salary component. No contingenza or EDR column. Art. 29 defines hourly rate as 'retribuzione mensile/156' — the tabellare IS the total conglobated amount. fixed_allowances=[] for all levels.
-    
-    SALARY TABLE 1 (Art. 20): three tranches from primary CCNL PDF (cislscuola.it, signatory union). Tranche 0: 31/12/2023 carry-over from 01/01/2024. Tranche 1: +01/06/2024. Tranche 2 (secondo biennio): +01/09/2025. Second biennium negotiations collapsed 27/05/2026 — no further increase. valid_until=null on 2025-09-01 period is correct.
-    
-    HOURLY DIVISOR (Art. 29 para 6): 'retribuzione mensile/156'. Art. 29 para 4 states part-time pay is 'tanti trentaseiesimi' (36ths) of full pay, confirming 36h/week. 36x52/12=156. hourly_divisor=156 verified from contract text.
-    
-    ADDITIONAL MONTHS (Art. 27): tredicesima only, paid by 20 December each year. additional_months=13.
-    
-    SENIORITY — P.E.O.I. (Art. 21, Table 2): Progressione Economica Orizzontale Individuale. 5 quadrennial increments (cadence_months=48, maximum_count=5). Monthly amounts by level from Table 2: I=30, II=30, III=30, IV=40, V=55, VI=60, VII=60, VIII=60, IX=60. All from primary PDF.
-    
-    APPRENTICESHIP (Art. 7): Art. 7 para 3 delegates profile and salary definitions entirely to EBiNFoP within 30 days of signing. No specific salary model (percentage or under-classification) is defined in the CCNL text. apprenticeship=[] is correct — no under-classification or percentage model is established by the contract. SIMPLIFICATION: if EBiNFoP has since issued a framework, it is not captured here.
-    
-    INDENNITA (Art. 25 F-G): regional-bargaining indennita minima (700/1400 EUR) and sanita integrativa (7 EUR/month 'dalla data di attivazione dell accordo nazionale specifico'). These are not level-attached fixed allowances; excluded from fixed_allowances. No evidence the national sanita agreement has been activated.
-    
-    OVERTIME (Art. 39): three rates — diurno +15%, notturno or festivo +30%, notturno+festivo +50%. The combined notturno+festivo band (50%) is not in overtime_bands, although the engine supports it (OvertimeKind.NIGHT_HOLIDAY): such an event needs the caller's multiplier. Art. 41 para 3 (15% supplement for ordinary work at night or on holidays) is not modelled as a supplement band (supplement_bands): such an event needs the caller's amount (review of 2026-10-30)
-    
-    LEAVE (Art. 43, p. 30): 32 giorni lavorativi of ferie plus 4 giornate di ferie in place of the festività soppresse, 36 days counted on a 6-day week (on a 5-day week each day of ferie is 1.2 working days); twelfths, a month over 15 calendar days counting whole. The text sets no payment of the days not taken.
-    
-    DAILY DIVISOR (Art. 29 c. 5, p. 23): 'La quota giornaliera si determina convenzionalmente, dividendo la retribuzione mensile per 26'; the hourly quota is the monthly pay over 156 (c. 6, Art. 37: 36 hours a week, 156 a month).
-    
-    FIRST- AND THIRD-LEVEL APPRENTICES (Allegato 13): modelled in dual_apprenticeship (first level 50/55/60/70%, third level 70/80/90/100% of the tabellare by year; training at the employer 10% of the work pay, school hours unpaid).
-    
-    THIRD-LEVEL ENTRY (Allegato 13, lett. b, PDF p. 181): after a professionalising apprenticeship 'la percentuale retributiva di ingresso non può essere inferiore a quella percepita al termine dell'apprendistato professionalizzante': the caller states that rate as Apprentice.prior_rate and the track pays the higher one (entry_floor); None states that no professionalising apprenticeship preceded.
-    
-    Fraction of a month of the extra-month ratei: Art. 27 of the CCNL 2024-2027 pays the tredicesima on 16 December without a rule for a year served in part or for a fraction of a month (art. 43 c. 3, more than 15 days, concerns the ferie only). The text read is the revision of 18 December 2023; the signed text of 1 March 2024 was not found. The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/formazione-professionale.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/formazione-professionale.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/formazione-professionale/example.py"
-```
+- [Registro tecnico](register/formazione-professionale.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

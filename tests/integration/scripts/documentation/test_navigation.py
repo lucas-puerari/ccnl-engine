@@ -68,4 +68,8 @@ def test_the_navigation_lists_existing_pages_only() -> None:
 def test_contract_pages_stay_out_of_the_navigation() -> None:
     """Only the contracts index and the capability matrix are listed."""
     contracts = {page for page in _nav_pages() if page.startswith("contracts/")}
-    assert contracts == {"contracts/index.md", "contracts/capability-matrix.md"}
+    assert contracts == {
+        "contracts/index.md",
+        "contracts/capability-matrix.md",
+        "contracts/register/index.md",
+    }

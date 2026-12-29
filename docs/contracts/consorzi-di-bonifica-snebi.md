@@ -1,258 +1,283 @@
 # CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | circa 4.000 |
 |---|---|
-| **CNEL code** | `A131` |
-| **Sector** | Agricoltura |
-| **Family** | `bonifica-forestazione` |
-| **Tax sector** | `enti-pubblici-economici` |
-| **Last renewal** | 2025-05-21 |
-| **Workers** | ~4,000 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 9 of 217 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - SNEBI
-    - FLAI-CGIL
-    - FAI-CISL
-    - FILBI-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 61 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-05-21 |
-| **Last review** | 2026-12-16 |
-| **Latest salary tranche** | 2026-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | gpt-6-sol (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
-
-??? note "Review 2026-10-31: claude-opus-5-5"
-    **Scope:** The sick pay and the comporto of the CCNL (work_rules.sickness_rules), read on the signed text.
-
-    - Art. 98 (pp. 92-93): the whole pay for the first ten months of absence and half of it for the next five, as an integration of the INPS indemnity. The file kept the INPS indemnity alone (0/0) from a secondary summary: corrected to 100% for days 1-300 and 50% to day 450, the comporto paid. The continuation of an illness within three months of the end of the last is not modelled (note).
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The indennità di funzione of the quadri, Art. 78 (p. 83).
-
-    - Art. 78 (p. 83): 140.00 for 14 months to the quadri; p. 11: the Area Quadri is the parametri 162, 164, 185, 187: levels[AQ*].fixed_allowances[IND_FUNZIONE_QUADRI]. Found by a delegated search, checked again on the PDF text.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 45 values found verbatim on the cited pages and marked verified; 4 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Allegato A (PDF pp. 157, 159) and Allegato Q (p. 230) of the text of 21 May 2025, text layer.
-
-    - Added the table of the staff in service on 15 July 2000 as base_salary_by_cohort.
-    - Corrected the post-2000 base salaries that differed by a cent from the printed table: D115 2026-01-01 1764.29->1764.28; D116 2026-01-01 1779.62->1779.63; C127 2026-01-01 1948.38->1948.39; A157 2026-01-01 2408.65->2408.64; AQ164 2026-01-01 2516.04->2516.03
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 72 scatti table of the CCNL 2023-2026 (PDF p. 72), against the research of a separate model session.
-
-    - The sub-level mapping was inverted: ex 4ª f.f. has the lower scatto (44.44, 47.73), ex 5ª f.f. the higher (47.92, 50.05).
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Sick pay and comporto against the research of a separate model session; quotes checked on the source.
-
-    - Replaced the per-episode tiers with the chain of art. 98 reset after three months, 10 months in full and 5 at half pay.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Amounts of the later seniority increments of art. 72, from the research of a separate model session.
-
-    - Art. 72 gives each of the ten increments the unit amount of its comma 4 or 5: the tiers already pay it.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Hourly base, overtime, night and shift supplements: each quote checked against the text of the signed CCNL of 21/05/2025 (pdftotext of the file at the sha256 below).
-
-    - Art. 80 (p. 84): overtime 25% day, 50% holiday or night, 75% holiday night, on 'il valore orario della retribuzione mensile' = monthly pay over the monthly ordinary hours (38 x 52 / 12 = 164.67, the bundle divisor); art. 65: the retribuzione mensile is minimo and scatti.
-    - Art. 82 (p. 86): ordinary night work 15% for at least 20 nights a month (role notturno_abituale), else 10%.
-    - Art. 83 (p. 86): shifts within the normal hours 10% holiday or Sunday by day (role turnista), 15% weekday night, 20% holiday or Sunday night.
-    - Not modelled: the seasonal avventizi supplements of art. 137 (the engine has no seasonal contract type) and the trasferte of Allegato B (limitation allegato_b_trasferte).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.
-
-    - A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Readings the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_inps_rates_unsourced.
-
-    - The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026.
-
-    - Deviation recorded, not modelled: circ. 104/2023 classifies the consorzi di bonifica CSC 20201 (enti pubblici economici) with FIS and CIGS 0.90% and no CISOA (pp. 3, 6-8); no sector file holds that set, so tax_sector agricoltura stays with the CISOA 1.50% in the operaio and apprentice rates. Gap above 15 employees: employer 3.98 points, worker 0.92, computed in the INPS CLASSIFICATION note.
-    - Corrected: the apprentice note says what the engine charges and what the circular requires instead of the self-contradictory text.
-
-??? note "Review 2026-12-10: gpt-6-sol"
-    **Scope:** FPLD INPS classification, contribution tiers and sickness coverage against INPS circular 104/2023, pp. 5-8
-
-    - Switched FPLD employees from agricultural to economic-public-entity contributions; CUAF charged unless exemption is demonstrable; CPDEL and CA 1D remain out of scope.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of art. 115, its halving on resignation (art. 109) and the norma transitoria, against the coordinated CCNL 2023-2026.
-
-    - Art. 115 (PDF pp. 106-107): the three ladders by area and function; norma transitoria of two further months for 10 to 20 years of service on 31 July 1994.
-    - Art. 109 (PDF p. 104): 'rispettando i termini di preavviso di cui al successivo art. 115, ridotti a metà'.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `AQ187` | AQ187 — quadro | € 2,868.89 | 2026-01-01 |
-| `AQ185` | AQ185 — quadro | € 2,838.21 | 2026-01-01 |
-| `A184` | A184 | € 2,822.87 | 2026-01-01 |
-| `A170` | A170 | € 2,608.08 | 2026-01-01 |
-| `AQ164` | AQ164 — quadro | € 2,516.03 | 2026-01-01 |
-| `AQ162` | AQ162 — quadro | € 2,485.35 | 2026-01-01 |
-| `A160` | A160 | € 2,454.67 | 2026-01-01 |
-| `A159` | A159 | € 2,439.32 | 2026-01-01 |
-| `A157` | A157 | € 2,408.64 | 2026-01-01 |
-| `A135` | A135 | € 2,071.13 | 2026-01-01 |
-| `A134` | A134 | € 2,055.79 | 2026-01-01 |
-| `B132_ex51` | B132 — ex cat. 5ª f.f. 1° livello (scatto 50.05) | € 2,025.10 | 2026-01-01 |
-| `B132` | B132 — ex cat. 4ª f.f. 1° livello (scatto 47.73) | € 2,025.10 | 2026-01-01 |
-| `B128_ex52` | B128 — ex cat. 5ª f.f. 2° livello (scatto 47.92) | € 1,963.73 | 2026-01-01 |
-| `B128` | B128 — ex cat. 4ª f.f. 2° livello (scatto 44.44) | € 1,963.73 | 2026-01-01 |
-| `C127` | C127 | € 1,948.39 | 2026-01-01 |
-| `C122` | C122 | € 1,871.68 | 2026-01-01 |
-| `C118` | C118 | € 1,810.32 | 2026-01-01 |
-| `D117` | D117 | € 1,794.97 | 2026-01-01 |
-| `D116` | D116 | € 1,779.63 | 2026-01-01 |
-| `D115` | D115 | € 1,764.28 | 2026-01-01 |
-| `D112` | D112 | € 1,718.28 | 2026-01-01 |
-| `D107` | D107 | € 1,641.56 | 2026-01-01 |
-| `D104` | D104 | € 1,595.53 | 2026-01-01 |
-| `D100` | D100 | € 1,534.16 | 2026-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 10 increments
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · impact unknown · resolved"
-    Seniority: 10 increments, 6 biennial, 1 after twelve years and 3 quadriennial. Art. 72 (PDF p. 80, https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a): 'L'importo di ciascun aumento periodico è determinato in cifra fissa, di ammontare pari, per ciascuna fascia funzionale e per ciascun livello, a quello indicato al precedente 4° comma', so every tier pays the same unit amount.
-
-    **Applies when:** `seniority` applies.
-
-    **Remediation:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
-
-!!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · impact unknown · resolved"
-    AQ-category levels (AQ162, AQ164, AQ185, AQ187) are quadri. An indennita di funzione may apply per standard quadri CCNL practice, but the amount could not be confirmed from available public sources; not modeled.
-
-    **Applies when:** `base_salary` applies; level in AQ162, AQ164, AQ185, AQ187.
-
-    **Remediation:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/ | tabella_retributiva | 2025-05-21 | [↗](https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/) |
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=286 | tabella_retributiva | 2025-05-21 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=286) |
-| https://ilccnl.it/contratto/ccnl/consorzi-di-bonifica | altro | 2025-05-21 | [↗](https://ilccnl.it/contratto/ccnl/consorzi-di-bonifica) |
-
-??? note "Coverage notes"
-    Salary model: split (paga base + contingenza) per ilccnl.it, contingenza frozen at EUR 0.00, terzo elemento 0.00 (confirmed via ilccnl.it for D100, D104, D107). base_salary is the full minimo tabellare. Note: ilccnl.it tabelle show the pre-2000 cohort (e.g. D100 Jan2026=1513.09); post-2000 values (D100 Jan2026=1534.16) are sourced from redigo.info and kitech=286.
-    
-    Cohort: two salary tables — 'in servizio al 15-07-2000' (pre-2000) and 'in servizio dal 15-07-2000' (post-2000). This file models the post-2000 table. kitech.it CodiceCateg=286 title confirms post-2000 identity; redigo.info column 2 matches (D100 Jan2026=1534.16). Pre-2000 table is ~1.4% lower.
-    
-    Hourly divisor 164.67 h/month from ilccnl.it (single source). Consistent with 38h/week: 52x38/12=164.67. Daily divisor: 26.
-    
-    Additional months: 14 — tredicesima (dicembre) + quattordicesima (giugno). Source: ilccnl.it ('quattordici mensilitA').
-    
-    Tranches: 2025-07-01 (+3%) and 2026-01-01 (+2.2%). Both sourced from redigo.info primary table. No pre-July-2025 salary is modeled; engine returns no result for as_of before 2025-07-01.
-    
-    DUAL COHORT (Allegato A, PDF pp. 157 and 159; Allegato Q p. 230): the 'dipendenti in servizio al 15 luglio 2000' are paid a lower table than those 'assunti a decorrere dal 15/7/2000'; modelled as Level.base_salary_by_cohort, chosen by the hire date (EmploymentPeriod.started_on, else the start of the stated seniority). Tables from 1 July 2025.
-    
-    B128 and B132 each hold two ex-classification sub-levels with the same base salary and different scatti (art. 72, CCNL 2023-2026 PDF p. 72: '4^ f.f. 1° liv. Euro 47,73 2° liv. Euro 44,44 ... 5^ f.f. 1° liv. Euro 50,05 2° liv. Euro 47,92'): B128 (ex 4ª f.f. 2° liv.) 44.44, B128_ex52 (ex 5ª f.f. 2° liv.) 47.92, B132 (ex 4ª f.f. 1° liv.) 47.73, B132_ex51 (ex 5ª f.f. 1° liv.) 50.05; the caller picks the code of the worker's former class. Source https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf sha256 558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097.
-    
-    layer_2 out_of_scope: no apprenticeship data found in available public sources. Full CCNL PDF required.
-    
-    SICKNESS (Art. 98, CCNL 2023-2026, PDF pp. 93-94): 'l'intera retribuzione per i primi dieci mesi di assenza e la metà di essa per i successivi cinque mesi'; 'Qualora entro tre mesi dalla fine di un periodo di malattia se ne verifichi un'altra, l'assenza relativa a quest'ultima malattia viene considerata come prosieguo della prima a tutti gli effetti.' Modelled as sickness_rules.cumulation over the chain; the 12 further unpaid months on request and the 70 days of the apprenticeship form are not modelled. Source: https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a.
-    
-    HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled.
-    
-    TERMINATION NOTICE: art. 115 by area, function and service, halved on resignation; the norma transitoria by the hire cohort of 31 July 1974 to 30 July 1984. The cohort assumes a continuous service from the hire: a worker with credited or interrupted service has the transitional months only if the hire date falls in the cohort. The extension is for a dismissal under art. 107 l); one under art. 107 e) (dispensa nell'interesse del servizio) takes it too in the model, a reading in favour of the worker.
-    
-    APPRENTICE INPS RATES: the enti pubblici economici sector uses FPLD apprenticeship IVS (10% employer, 5.84% worker, reduced employer IVS in the first two years for employers up to nine), NASpI 1.31% plus 0.30%, FIS at every size and CIGS over fifteen employees. INPS circular 104/2023 p. 6 explicitly includes apprentices of every type in FIS; there is no agricultural CISOA.
-    
-    INPS CLASSIFICATION: INPS circular 104/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/12/Circolare_14369/Allegati/14523_Circolare-numero-104-del-14-12-2023.pdf, sha256 2a106520a08b9b2b4f2a4c27d8777f460c09f2a6bc515c72269a0b466afa7cd7), pp. 6-8: CSC 20201, CA 0V/0J, UniEmens. The FPLD sector charges NASpI, TFR guarantee, maternity, sickness (operai only), FIS and CIGS above fifteen, without CISOA or CIGO. CUAF 0.68% is charged by default: the p. 5 exemption requires a family treatment at least equal to ANF, and no existing employer fact represents that condition. CPDEL pension enrolment and consortia with CA 1D (fully public capital and industrial activity, exempt from CIGS under p. 7) are outside the model.
-    
-    Fraction of a month of the extra-month ratei: Art. 76 of the CCNL of 21 May 2025 gives a worker hired or leaving in the year 'tanti dodicesimi [...] quanti sono i mesi di servizio prestati e da prestarsi', without saying when a fraction of a month counts (art. 120, a 15-day rule, concerns the TFR to May 1982 only; the avventizi are paid the months as a percentage, art. 133). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/consorzi-di-bonifica-snebi.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/consorzi-di-bonifica-snebi/example.py"
-```
+| **Codice CNEL** | A131 |
+| **Ultimo rinnovo** | 21 maggio 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 9 su 217 |
+| **Ultimo controllo** | 16 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 164,67.
+
+| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **AQ187** | 2.807,53 € | 2.868,89 € | +61,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ187&shown=2807.53+from+2025-07-01%3B+2868.89+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **AQ185** | 2.777,50 € | 2.838,21 € | +60,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ185&shown=2777.50+from+2025-07-01%3B+2838.21+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A184** | 2.762,49 € | 2.822,87 € | +60,38 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A184&shown=2762.49+from+2025-07-01%3B+2822.87+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A170** | 2.552,30 € | 2.608,08 € | +55,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A170&shown=2552.30+from+2025-07-01%3B+2608.08+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **AQ164** | 2.462,22 € | 2.516,03 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ164&shown=2462.22+from+2025-07-01%3B+2516.03+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **AQ162** | 2.432,19 € | 2.485,35 € | +53,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ162&shown=2432.19+from+2025-07-01%3B+2485.35+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A160** | 2.402,17 € | 2.454,67 € | +52,50 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A160&shown=2402.17+from+2025-07-01%3B+2454.67+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A159** | 2.387,15 € | 2.439,32 € | +52,17 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A159&shown=2387.15+from+2025-07-01%3B+2439.32+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A157** | 2.357,13 € | 2.408,64 € | +51,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A157&shown=2357.13+from+2025-07-01%3B+2408.64+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A135** | 2.026,83 € | 2.071,13 € | +44,30 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A135&shown=2026.83+from+2025-07-01%3B+2071.13+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A134** | 2.011,82 € | 2.055,79 € | +43,97 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A134&shown=2011.82+from+2025-07-01%3B+2055.79+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B132 ex51** | 1.981,79 € | 2.025,10 € | +43,31 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B132_ex51&shown=1981.79+from+2025-07-01%3B+2025.10+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B132** | 1.981,79 € | 2.025,10 € | +43,31 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B132&shown=1981.79+from+2025-07-01%3B+2025.10+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B128 ex52** | 1.921,73 € | 1.963,73 € | +42,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B128_ex52&shown=1921.73+from+2025-07-01%3B+1963.73+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B128** | 1.921,73 € | 1.963,73 € | +42,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B128&shown=1921.73+from+2025-07-01%3B+1963.73+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **C127** | 1.906,71 € | 1.948,39 € | +41,68 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=C127&shown=1906.71+from+2025-07-01%3B+1948.39+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **C122** | 1.831,65 € | 1.871,68 € | +40,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=C122&shown=1831.65+from+2025-07-01%3B+1871.68+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **C118** | 1.771,60 € | 1.810,32 € | +38,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=C118&shown=1771.60+from+2025-07-01%3B+1810.32+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D117** | 1.756,58 € | 1.794,97 € | +38,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D117&shown=1756.58+from+2025-07-01%3B+1794.97+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D116** | 1.741,56 € | 1.779,63 € | +38,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D116&shown=1741.56+from+2025-07-01%3B+1779.63+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D115** | 1.726,55 € | 1.764,28 € | +37,73 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D115&shown=1726.55+from+2025-07-01%3B+1764.28+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D112** | 1.681,53 € | 1.718,28 € | +36,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D112&shown=1681.53+from+2025-07-01%3B+1718.28+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D107** | 1.606,45 € | 1.641,56 € | +35,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D107&shown=1606.45+from+2025-07-01%3B+1641.56+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D104** | 1.561,40 € | 1.595,53 € | +34,13 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D104&shown=1561.40+from+2025-07-01%3B+1595.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D100** | 1.501,35 € | 1.534,16 € | +32,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D100&shown=1501.35+from+2025-07-01%3B+1534.16+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Per chi è stato assunto prima di una certa data alcuni livelli hanno un minimo diverso: è nel file dei dati, collegato dal registro tecnico.
+
+**Fonte dei minimi:** [consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf), p. 159; [consorzi-di-bonifica-snebi](https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/).
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 23 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Arretrati retributivi | Art. 64 | non ancora calcolata |
+    | Indennità di vacanza contrattuale | 164 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Allegato A | calcolata |
+    | Minimo tabellare (2 clausole) | Allegato A | non ancora calcolata |
+    | Minimo tabellare | Allegato Q | non ancora calcolata |
+    | Minimo tabellare | Art. 108 | non ancora calcolata |
+    | Minimo tabellare | Art. 122 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 130 | non ancora calcolata |
+    | Minimo tabellare | Art. 132 | non ancora calcolata |
+    | Minimo tabellare | Art. 135 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 136 | non ancora calcolata |
+    | Minimo tabellare | Art. 142 | non ancora calcolata |
+    | Minimo tabellare | Art. 157 | non ancora calcolata |
+    | Minimo tabellare | Art. 162 | non ancora calcolata |
+    | Minimo tabellare | Art. 40 | non ancora calcolata |
+    | Minimo tabellare | Art. 49 | non ancora calcolata |
+    | Minimo tabellare | Art. 59 | non ancora calcolata |
+    | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 67 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 68 | non ancora calcolata |
+    | Superminimo aziendale | Art. 66 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 16 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Allegato A3 B | non ancora calcolata |
+    | Scatti di anzianità | Art. 122 | non ancora calcolata |
+    | Scatti di anzianità | Art. 155 | non ancora calcolata |
+    | Scatti di anzianità | Art. 158 | non ancora calcolata |
+    | Scatti di anzianità | Art. 69 | calcolata, lettura da confermare |
+    | Scatti di anzianità (9 clausole) | Art. 72 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Art. 72 | non ancora calcolata |
+    | Scatti di anzianità | Art. 75 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 16 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Allegato A1 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato A3 A | non ancora calcolata |
+    | Categoria di inquadramento | Art. 124 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 154 | non ancora calcolata |
+    | Categoria di inquadramento (7 clausole) | Art. 2 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 40 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 41 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 74 | non ancora calcolata |
+    | Mansioni superiori | Art. 130 | non ancora calcolata |
+    | Mansioni superiori | Art. 69 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Incentivi per funzioni tecniche | Art. 152 | non ancora calcolata |
+    | Premio di continuità stagionale (2 clausole) | Art. 139 | non ancora calcolata |
+    | Premio di risultato | Art. 151 | non ancora calcolata |
+    | Quattordicesima | Art. 133 | non ancora calcolata |
+    | Quattordicesima | Art. 76 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 133 | non ancora calcolata |
+    | Tredicesima | Art. 76 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 27 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a turni (3 clausole) | Art. 83 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 137 | non ancora calcolata |
+    | Lavoro notturno (2 clausole) | Art. 49 | non ancora calcolata |
+    | Lavoro notturno (2 clausole) | Art. 82 | calcolata, lettura da confermare |
+    | Orario di lavoro | Art. 129 | calcolata, lettura da confermare |
+    | Orario di lavoro (2 clausole) | Art. 129 | non ancora calcolata |
+    | Orario di lavoro | Art. 47 | calcolata, lettura da confermare |
+    | Orario di lavoro (2 clausole) | Art. 47 | non ancora calcolata |
+    | Pause retribuite al videoterminale | Allegato N part 3 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. 51 | non ancora calcolata |
+    | Straordinario | Allegato T point 12 | non ancora calcolata |
+    | Straordinario | Art. 122 | non ancora calcolata |
+    | Straordinario | Art. 137 | non ancora calcolata |
+    | Straordinario | Art. 51 | non ancora calcolata |
+    | Straordinario | Art. 71 | non ancora calcolata |
+    | Straordinario (4 clausole) | Art. 80 | calcolata, lettura da confermare |
+    | Straordinario | Art. 81 | non ancora calcolata |
+
+??? note "Domeniche e festività: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per riposo non goduto | Art. 15 n. 15 | non ancora calcolata |
+    | Domeniche e festività | Allegato D art. 2 | non ancora calcolata |
+    | Domeniche e festività | Allegato D art. 4 | non ancora calcolata |
+    | Domeniche e festività | Art. 133 | non ancora calcolata |
+    | Domeniche e festività | Art. 137 | non ancora calcolata |
+    | Domeniche e festività | Art. 48 | non ancora calcolata |
+    | Domeniche e festività | Art. 50 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 50 | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 15 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 104 | non ancora calcolata |
+    | Congedo formativo non retribuito | Art. 24 | non ancora calcolata |
+    | Ferie | Art. 122 | non ancora calcolata |
+    | Ferie | Art. 133 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 91 | calcolata, lettura da confermare |
+    | Ferie | Art. 91 | non ancora calcolata |
+    | Ferie | Art. 92 | non ancora calcolata |
+    | Permessi per lutto | Art. 95 | non ancora calcolata |
+    | Permessi retribuiti | Art. 93 | non ancora calcolata |
+    | Permessi retribuiti | Art. 94 | non ancora calcolata |
+    | Permessi retribuiti per formazione | Allegato N part 4 | non ancora calcolata |
+    | Permessi retribuiti per formazione | Art. 26 | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 22 | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 23 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 11 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 143 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 99 | non ancora calcolata |
+    | Malattia | Allegato L art. 8 | non ancora calcolata |
+    | Malattia | Art. 102 | non ancora calcolata |
+    | Malattia | Art. 143 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 98 | calcolata, lettura da confermare |
+    | Malattia | Art. 98 | non ancora calcolata |
+    | Permessi retribuiti per visite mediche | Art. 28 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 11 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno per il nucleo familiare (2 clausole) | Allegato G | non ancora calcolata |
+    | Assegno per il nucleo familiare | Art. 150 | non ancora calcolata |
+    | Assegno per il nucleo familiare | Art. 62 | non ancora calcolata |
+    | Congedo di maternità | Art. 103 | non ancora calcolata |
+    | Congedo di paternità (2 clausole) | Art. 103 | non ancora calcolata |
+    | Congedo familiare non retribuito | Art. 95 | non ancora calcolata |
+    | Congedo matrimoniale (2 clausole) | Art. 96 | non ancora calcolata |
+    | Congedo parentale | Art. 103 | calcolata, lettura da confermare |
+
+??? note "Indennità, trasferte e rimborsi: 21 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per invenzioni | Art. 90 | non ancora calcolata |
+    | Indennità di funzione | Art. 77 | non ancora calcolata |
+    | Indennità di funzione | Art. 78 | calcolata, lettura da confermare |
+    | Indennità di funzione | Art. 79 | non ancora calcolata |
+    | Indennità di trasferta | Allegato B art. 2 | calcolata, lettura da confermare |
+    | Indennità di trasferta (2 clausole) | Allegato B art. 5 | calcolata |
+    | Indennità di trasferta | Allegato B art. 5 | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | Allegato B art. 6 | non ancora calcolata |
+    | Indennità di trasferta | Allegato B art. 7 | non ancora calcolata |
+    | Indennità di trasferta | Allegato B art. 9 | non ancora calcolata |
+    | Indennità di trasferta | Art. 140 | non ancora calcolata |
+    | Rimborso spese di trasferimento | Allegato T cl. 8 | non ancora calcolata |
+    | Rimborso spese di trasferimento | Art. 140 | non ancora calcolata |
+    | Rimborso spese di trasferimento (2 clausole) | Art. 86 | non ancora calcolata |
+    | Rimborso spese legali | Art. 89 | non ancora calcolata |
+    | Vitto e alloggio | Art. 101 | non ancora calcolata |
+    | Vitto e alloggio | Art. 65 | non ancora calcolata |
+    | Vitto e alloggio | Art. 97 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (3 clausole) | Art. 122 | non ancora calcolata |
+    | Prosecuzione oltre la scadenza | Art. 5 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 15 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali (2 clausole) | Art. 36 | non ancora calcolata |
+    | Fondo pensione | Allegato V clause 6 | non ancora calcolata |
+    | Fondo pensione (2 clausole) | Art. 106 | non ancora calcolata |
+    | Fondo pensione | Art. 149 | non ancora calcolata |
+    | Fondo sanitario | Allegato M C | non ancora calcolata |
+    | Garanzia della retribuzione | Art. 150 | non ancora calcolata |
+    | Pensione ai superstiti (3 clausole) | Art. 121 | non ancora calcolata |
+    | Pensione di inabilità | Art. 108 | non ancora calcolata |
+    | Pensione di inabilità | Art. 153 | non ancora calcolata |
+    | Pensione di inabilità (2 clausole) | Art. 99 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 14 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi sindacali non retribuiti | Art. 21 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato N part 2 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato P part 5 | non ancora calcolata |
+    | Permessi sindacali retribuiti (3 clausole) | Art. 20 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 29 | non ancora calcolata |
+    | Permessi sindacali retribuiti (2 clausole) | Art. 33 | non ancora calcolata |
+    | Sospensione disciplinare | Art. 55 | non ancora calcolata |
+    | Trattenute sindacali | Allegato E art. 3 | non ancora calcolata |
+    | Trattenute sindacali | Allegato F art. 3 | non ancora calcolata |
+    | Trattenute sindacali | Art. 31 | non ancora calcolata |
+    | Trattenute sindacali | Art. 32 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 28 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Allegato L art. 10 | non ancora calcolata |
+    | Preavviso | Art. 109 | calcolata |
+    | Preavviso (4 clausole) | Art. 115 | calcolata |
+    | Preavviso | Art. 116 | calcolata, lettura da confermare |
+    | Preavviso | Art. 122 | calcolata, lettura da confermare |
+    | Preavviso | Art. 146 | non ancora calcolata |
+    | Preavviso | Art. 40 | non ancora calcolata |
+    | Preavviso | Art. 57 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato C | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato H cl. 12 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato H cl. 2-3 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato H cl. 4 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato H cl. 9 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato I cl. 1 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Allegato I cl. 2 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 118 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 120 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 134 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 15 n. 16 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 159 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 160 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 44 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 57 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/consorzi-di-bonifica-snebi.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

@@ -19,6 +19,11 @@ nav = [
     { "Ore e assenze" = "payslip/hours-and-absences.md" },
     { "Glossario" = "payslip/glossary.md" },
   ]},
+  { "Contratti" = [
+    { "Elenco dei contratti" = "contracts/index.md" },
+    { "Registro tecnico" = "contracts/register/index.md" },
+    { "Matrice delle funzioni" = "contracts/capability-matrix.md" },
+  ]},
   { "Get started" = "getting-started/index.md" },
   { "Examples" = "examples.md" },
   { "Guides" = [
@@ -64,13 +69,11 @@ nav = [
     { "Validation matrix" = "trust/validation-matrix.md" },
     { "Validation packets" = "trust/validation-packet.md" },
   ]},
-  { "Contracts and domain" = [
+  { "Domain" = [
     { "What is a CCNL" = "domain/index.md" },
     { "Components" = "domain/components.md" },
     { "Employment types" = "domain/employment-types.md" },
     { "Glossary" = "domain/glossary.md" },
-    { "Contracts" = "contracts/index.md" },
-    { "Capability matrix" = "contracts/capability-matrix.md" },
     { "Knowledge base" = "rules/index.md" },
   ]},
   { "API" = [

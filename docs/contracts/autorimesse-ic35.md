@@ -1,335 +1,208 @@
 # CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 33.077 |
 |---|---|
-| **CNEL code** | `IC35` |
-| **Sector** | Autorimesse e noleggio automezzi |
-| **Family** | `servizi-automobilistici` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2025-12-09 |
-| **Workers** | 33,077 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 11 of 99 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - ANIASA
-    - FILT-CGIL
-    - FIT-CISL
-    - UILTRASPORTI
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-4 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 70 verified / 37 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-11-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | ai (ai) | corrected |
-| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** The hourly divisors of the 42- and 44-hour weeks, Art. 40 (PDF p. 86) and the weeks of Art. 19 (PDF p. 43) of the 2022 stesura, text layer.
-
-    - Art. 40: 191 for the custodians and night watchmen (44 hours, art. 19 a), 182 for the drivers (42 hours, art. 19 b), 173 for the 40-hour week: work_rules.time_supplements.week_divisors 42/182 and 44/191, hourly_divisor_weekly_hours 40.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Allegato 1 of the verbale of 9 December 2025 (p. 20, page image): the dates of the new minimi.
-
-    - The third tranche runs 'dal mese di mar-27', not May 2027: the file missed March and April 2027 for every level; the amounts match.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
-
-    - 88 values read identically by both readings and equal to the file.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
-
-    - long_week_divisors: Art. 19 assigns 42 hours to car drivers and 44 to custodians/night watchmen (mixed duties: 40); art. 40 sets hourly divisors 182, 191, and 173 respectively. autorimesse-ic35.json already has 40/173 and week_divisors 42/182 and 44/191. load_contract calls with_week_divisor using r
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Parental indemnity supplement, Art. 68, PDF p. 113.
-
-    - Added work_rules.insured_absence.parental: 0.8 up to 30 eligible days.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** The parental leave clause against the CCNL top-up encoding, by a separate model session.
-
-    - Confirmed the rate and the cap of the clause.
-    - Corrected: the counter of the days already topped up holds only the earlier leave events (documented and tested); the hourly leave, the pay base and adoption and foster care are recorded as limitation parental_top_up_scope.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Parental hourly supplement, Art. 68 and Art. 79, PDF pp. 113–114, 124–125.
-
-    - Art. 79(b): gli importi orari del trattamento economico si determinano dividendo la retribuzione giornaliera per la durata dell’orario giornaliero come determinato dalla lettera a);
-    - Art. 68 grants 80% for the first 30 days and equates adoption and foster care; the current hourly event models half-days only.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto and sick pay against a second research of a separate model session; quotes checked on the source.
-
-    - Added the comporto window of art. 60 (12 months within 36); the sick pay of the operai stays as it was, its two clauses being contradictory.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Ticket restaurant of art. 45 against the research of a separate model session; quotes checked on the text layer.
-
-    - Added the daily meal benefit of 8.00 from 2023 and 10.00 from April 2027.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text.
-
-    - work_rules.sunday_holidays: 01-01, 01-06, easter_monday, 04-25, 05-01, 06-02, 06-29, 08-15, 10-04, 11-01, 11-04, 12-08, 12-25, 12-26, patron; divisor 26
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: bands[0:night], bands[2:holiday], bands[3:rest_day], bands[4:sunday].
-    - Left out: bands[1:night_early]: quote skipped; bands[5:day_shift]: quote skipped; bands[6:night_shift]: quote skipped; travel: kind quotas applied by hand.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (Art. 32, Trattamento economico/normativo, PDF p. 66): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant CONTINGENZA = true: Inclusa nella retribuzione base e quindi nella globale ridotta.
-    - apprenticeship_pct_relevant EAR = true: Incluso nella retribuzione base e quindi nella globale ridotta.
-    - apprenticeship_pct_relevant EDR = true: Incluso nella retribuzione base e quindi nella globale ridotta.
-    - Clause: Agli apprendisti spettano gli istituti previsti dal vigente CCNL, in quanto applicabili, e, per quanto
-concerne la retribuzione, la stessa è determinata come segue:
-• nel primo anno: 85% della retribuzione globale;
-• nel secondo anno: 90% della retribuzione globale.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256.
-
-    - Sourced: parameters.accrual_rule.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[1:night_early], bands[5:day_shift], bands[6:night_shift].
-    - Left out: bands[0:night]: the bundle already has a night band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; travel: kind quotas applied by hand.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Trasferta of art. 22 and the parental top-up of art. 68 and 79: quotes located in the cited file by sha256 with pdftotext, values read against the quotes.
-
-    - Corrected: the research proposal put the abroad amounts 8.50 and 11.00 on the Italian bands of 12-18 and 18-24 hours; the text has 6.50 and 8.50 in Italy, 8.50 and 11.00 abroad.
-    - Applied: work_rules.travel_allowance for the personale viaggiante (meal and overnight quotas in Italy and abroad, no trasferta up to 6 hours, bands of hours away with board and lodging in kind); the altro personale is refunded its costs; no TFR rule.
-    - Applied: the parental top-up re-sourced to art. 68 of the 2025-2027 text; adoption and foster care counted from the entry into the family; the administrative hours of art. 79 are shares of the daily hours, deducted at the daily pay by 26 over the daily hours (work_rules.parental_hourly.daily_quota_hours); limitation parental_top_up_scope resolved.
-
-??? note "Review 2026-12-11: ai"
-    **Scope:** CCNL 2025-2027, PDF p. 25, Indennità di funzione, checked with pdftotext against the full signed text.
-
-    - Q1 receives EUR 67 and Q2 EUR 51 gross monthly from qualification; included in TFR and the 13th and 14th only, not the hourly overtime base or other contractual institutes; ordinary INPS/IRPEF applies.
-
-??? note "Review 2026-12-13: claude-opus-5-5"
-    **Scope:** The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages.
-
-    - Notice article read on PDF p. 99: every band of the table and the resignation rule checked against the proposal; 8 bands encoded.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The overtime bands and the hourly base: art. 21 (PDF p. 47, page image) and art. 40 (PDF p. 87) of the text of 2025-2027.
-
-    - The hourly base left out contingenza, E.D.R. and E.A.R.: the retribuzione individuale of art. 40 holds them.
-    - The four bands cited a secondary site: art. 21 confirms 25%, 50%, 65% and 75%.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The indennità di funzione (p. 25), 'utile ai soli fini del computo' of the TFR, the 13th and the 14th. Whether each is owed in a month wholly without pay.
-
-    - IND_FUNZIONE: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 51.00 or 67.00 by level.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The months the quattordicesima accrues over, its pay and its day of payment, Art. 44 - Quattordicesima mensilità, p. 91 (text layer).
-
-    - Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.
-    - The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June.
-    - Added the day of payment of the same clause, by 15 July: a year plan paid it in June.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the clause by a separate model on the text layer of p. 91 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.
-
-    - MATCH: the clause names the twelve months, 1 July to 30 June.
-    - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
-    - Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.
-    - MATCH: paid by 15 July.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q1` | Livello Q1 (Quadro di primo livello) | € 2,319.11 | 2027-11-01 |
-| `Q2` | Livello Q2 (Quadro di secondo livello) | € 2,319.11 | 2027-11-01 |
-| `A1` | Livello A1 | € 2,319.11 | 2027-11-01 |
-| `A2` | Livello A2 | € 2,183.36 | 2027-11-01 |
-| `B1` | Livello B1 | € 1,991.05 | 2027-11-01 |
-| `B2` | Livello B2 | € 1,900.55 | 2027-11-01 |
-| `B3` | Livello B3 | € 1,821.35 | 2027-11-01 |
-| `C1` | Livello C1 | € 1,753.48 | 2027-11-01 |
-| `C2` | Livello C2 | € 1,561.16 | 2027-11-01 |
-| `C3` | Livello C3 | € 1,448.04 | 2027-11-01 |
-| `C4` | Livello C4 | € 1,131.27 | 2027-11-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 9 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q1` | € 33.10 |
-| `Q2` | € 33.10 |
-| `A1` | € 33.10 |
-| `A2` | € 32.19 |
-| `B1` | € 30.36 |
-| `B2` | € 29.57 |
-| `B3` | € 29.39 |
-| `C1` | € 29.23 |
-| `C2` | € 27.17 |
-| `C3` | € 26.61 |
-| `C4` | € 25.35 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `percentage`)
-
-Destination levels: `Q1`, `Q2`, `A1`, `A2`, `B1`, `B2`, `B3`, `C1`, `C2`, `C3`, `C4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.85 | not applicable |
-| 12 | 24 | 0.90 | not applicable |
-| 24 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "autorimesse-ic35/meal_voucher · welfare · impact yes · resolved"
-    TICKET RESTAURANT (Art. 45, PDF pp. 93-94, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 8.00 a day from 1 January 2023, 10.00 from 1 April 2027, 'per ogni giornata di effettivo lavoro', a day of at least 5 hours, paid hourly leave up to four hours counting as work. The caller states the qualifying days (meal_benefit_days); the engine posts them at parameters.meal_benefit_daily. The Sezione appalti (art. 85) leaves the buono pasto to company agreements and is outside this rate.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: art. 45 read on 2026-11-15; the qualifying days are a caller fact (meal_benefit_days).
-
-!!! note "autorimesse-ic35/apprenticeship_percentages_2019 · base_salary · impact unknown · resolved"
-    APPRENTICESHIP (Art. 32, p. 65 of the text of 15 December 2022): at most 24 months; pay 'nel primo anno: 85% della retribuzione globale; nel secondo anno: 90%'. The renewal of 9 December 2025 does not amend art. 32; after 24 months the full pay of the level.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice.
-
-    **Remediation:** Resolved: 85% and 90% over 24 months, art. 32 of the 2022 text, read on 2026-11-06.
-
-!!! note "autorimesse-ic35/parental_top_up_scope · parental_leave · impact yes · resolved"
-    PARENTAL TOP-UP (Art. 68 and 79, CCNL 2025-2027, PDF pp. 115 and 126, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Il congedo parentale dà diritto ad un’indennità del 30% fino a al compimento del 12° anno di età cosi come previsto dalla legge, elevato al 80% per i primi 30 giorni a carico aziendale, anche frazionato.' The 80% raises the INPS indemnity of 30%, so it is taken on the same base, the daily base of art. 23 D.Lgs. 151/2001. 'L’adozione e l’affido sono equiparati agli effetti del presente articolo alla maternità e paternità': the event states entered_family_on and the leave, its six years at 80% and its cohort are counted from it (art. 36 c. 2 D.Lgs. 151/2001, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art36!vig=2026-11-28, sha256 2fb52855f90e71c30c30558182b4cc32ea94ac276f3725c98199317c7854f939: 'Il congedo parentale può essere fruito dai genitori adottivi e affidatari, qualunque sia l'età del minore, entro ((quattordici)) anni dall'ingresso del minore in famiglia, e comunque non oltre il raggiungimento della maggiore età.'; INPS circ. 95 of 26 May 2025, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/05/Circolare_14931/Allegati/16094_Circolare-numero-95-del-26-05-2025.pdf, sha256 e322ce3c4a98ae904376f2db124f22f3dddd4e720ff813f3e4eed1832afbd7e2, p. 2: 'Per accedere all’indennità maggiorata, i periodi di congedo parentale devono essere fruiti entro il sesto anno di vita del figlio (o entro 6 anni dall’ingresso in famiglia del minore in caso di adozione o di affidamento e, comunque, non oltre il compimento della maggiore età).'; p. 5: 'Se, invece, il minore è nato o adottato, affidato/collocato dal 1° gennaio 2025, il diritto all’80% dell’indennità di congedo parentale spetta per massimo tre mesi a prescindere dalla fruizione del congedo di maternità o di paternità'). Art. 79 lets the administrative staff take the leave 'per multipli di un’ora, e comunque non inferiore a 2 (due) ore' and the others half the daily hours; 'gli importi orari del trattamento economico si determinano dividendo la retribuzione giornaliera per la durata dell’orario giornaliero': hours of leave are a share of the average daily hours, paid, topped up and deducted as that share of a day (the daily pay by 26 of art. 21, not the hourly divisor 173). The engine does not check the two-hour minimum or which staff takes which unit. The days topped up by earlier events are a caller fact (topped_up_days_before), like the INPS counters of the leave.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: art. 68 and 79 read on 2026-11-28; the pay base is the INPS one the 80% raises, adoption and foster care are counted from entered_family_on, the administrative hours are shares of the daily hours, and the earlier topped-up days are a caller fact.
-
-### Without monetary impact
-
-!!! note ""
-    SIMPLIFICATION: Sezione Appalti (Art. 81-89) excluded. The appalto sub-section defines a separate A1-SA to C4-SA level ladder with different tranche dates and amounts, for companies doing washing/shuttling/car prep on behalf of rental firms. Not modeled: out of scope for the main contract coverage.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf | altro | 2025-12-09 | [↗](https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf) |
-| https://www.comuneportofinomare.it/wp-content/uploads/CCNL-Autorimesse.pdf | altro | 2019-10-23 | [↗](https://www.comuneportofinomare.it/wp-content/uploads/CCNL-Autorimesse.pdf) |
-
-??? note "Coverage notes"
-    Salary model: split. base_salary = retribuzione tabellare (Allegato 1 of 2025-12-09 verbale); fixed_allowances = CONTINGENZA (per-level, frozen) + EDR (10.33 all levels, frozen since Protocollo Intesa 1992) + EAR (per-level, frozen; Art. 41 vigente CCNL; labeled 'E.A.S. CCNL 23/10/2019' in Allegato 1) + IND_FUNZIONE for Q1 (67) and Q2 (51). The function allowance is paid monthly from qualification, including the 13th and 14th and TFR, but excluded from other contractual institutes; it remains subject to INPS and IRPEF. The hourly base is minimo_e_anzianita and therefore does not include it.
-    
-    Hourly divisor 173 confirmed from 2019 CCNL primary source. Cross-check: 40h/week x 52 / 12 = 173.33, consistent with 173.
-    
-    Additional months: 14. The 2025-12-09 verbale page 5 explicitly states 'tredicesima, la quattordicesima mensilita' for fixed-term workers, confirming both for all workers.
-    
-    Q1, Q2, A1 share parametro 205 and identical paga base and contingenza per Allegato 1. Allegato 1 gives no salary basis for ordering among the three; order Q1 > Q2 > A1 is conventional.
-    
-    Seniority: biennial (cadence_months=24), max 9 tranches from 2019 CCNL primary source. No seniority modifications found in the 2025 renewal text reviewed; amounts treated as unchanged (absence of evidence, not positive confirmation).
-    
-    Apprenticeship: percentage type, 85/90/95 percent by year of contract. Source: 2019 CCNL primary source. The 2025 renewal does not address apprenticeship provisions (absence of evidence, not positive confirmation).
-    
-    Source status: the 2025-12-09 document is a signed 'ipotesi di accordo' (conditional agreement). OO.SS. were to dissolve the reserve by 31/01/2026. As of 2026-09-05 the January 2026 tranches are in effect per public reporting; formal scioglimento not independently verified. Source is a signatory union PDF and sufficient as primary source.
-    
-    Headcount: 41,438 workers (contratticcnl.it, CNEL/INPS archive, IC35, 2025).
-    
-    APPRENTICE SENIORITY (Art. 32, p. 65 of the CCNL Autonoleggio-Autorimesse 2022-2024, https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf, sha256 fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità di servizio, nonché ai fini degli aumenti periodici di anzianità.' Reading: the apprentice matures the art. 42 increments, paid at the amounts of the level (seniority_increments.apprentice_level_amount).
-    
-    COMPORTO OF SEVERAL ILLNESSES (Art. 60, CCNL 2025-2027, PDF p. 108, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Il diritto alla conservazione del posto in caso di malattia viene a cessare qualora il lavoratore con più periodi di malattia raggiunga in complesso dodici mesi di assenza nell'arco di 36 mesi consecutivi.' Modelled as sickness_rules.comporto_windows (365 days within 36 months). The sick pay is unchanged: for the operai art. 60 has both 100% to the 180th day of the calendar year and 100% for 6 months then 50% for 6, without saying which prevails.
-    
-    TRASFERTA (Art. 22, CCNL 2025-2027, PDF p. 49, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Gli importi di cui al precedente comma sono assorbiti dagli eventuali trattamenti aziendali più favorevoli in atto.' The engine pays the CCNL amounts; a more favourable company treatment is a daily_amount the event states. 'Nei casi in cui il personale venga comandato a prestare servizio fuori sede ai sensi del presente articolo, il ticket restaurant di cui all’articolo 45 non è dovuto.' The caller leaves those days out of meal_benefit_days. 'L’importo dell’indennità di trasferta di cui sopra viene aggiornato in base all’indice di inflazione programmata previsto, per l’anno di riferimento, indicato dal documento di programmazione economica finanziaria (d.p.e.f).' The text of 2025 restates the amounts of 1 January 2020 and no updated amount is published; the engine pays those. Art. 30 (PDF p. 60): 'Il lavoratore a tempo parziale ha diritto all’indennità di trasferta nella stessa misura dei lavoratori a tempo pieno.'
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/autorimesse-ic35.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/autorimesse-ic35/example.py"
-```
+| **Codice CNEL** | IC35 |
+| **Ultimo rinnovo** | 9 dicembre 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 11 su 99 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q2** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q2&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 2.033,94 € | 2.108,65 € | 2.183,36 € | +74,71 € | 537,82 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A2&shown=2033.94+from+2026-10-01%3B+2108.65+from+2027-03-01%3B+2183.36+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 1.854,79 € | 1.922,92 € | 1.991,05 € | +68,13 € | 534,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B1&shown=1854.79+from+2026-10-01%3B+1922.92+from+2027-03-01%3B+1991.05+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.770,48 € | 1.835,52 € | 1.900,55 € | +65,03 € | 532,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B2&shown=1770.48+from+2026-10-01%3B+1835.52+from+2027-03-01%3B+1900.55+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B3** | 1.696,71 € | 1.759,03 € | 1.821,35 € | +62,32 € | 531,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B3&shown=1696.71+from+2026-10-01%3B+1759.03+from+2027-03-01%3B+1821.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.633,48 € | 1.693,48 € | 1.753,48 € | +60,00 € | 531,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C1&shown=1633.48+from+2026-10-01%3B+1693.48+from+2027-03-01%3B+1753.48+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.454,32 € | 1.507,74 € | 1.561,16 € | +53,42 € | 527,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C2&shown=1454.32+from+2026-10-01%3B+1507.74+from+2027-03-01%3B+1561.16+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 1.348,94 € | 1.398,49 € | 1.448,04 € | +49,55 € | 526,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C3&shown=1348.94+from+2026-10-01%3B+1398.49+from+2027-03-01%3B+1448.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C4** | 1.053,85 € | 1.092,56 € | 1.131,27 € | +38,71 € | 521,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C4&shown=1053.85+from+2026-10-01%3B+1092.56+from+2027-03-01%3B+1131.27+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [autorimesse-ic35: renewal-2025.pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/verbale_accordo_ccnl_09_dicembre_2025.pdf), p. 20.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 9.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q1** | 33,10 € | 9 dicembre 2025 |
+| **Q2** | 33,10 € | 9 dicembre 2025 |
+| **A1** | 33,10 € | 9 dicembre 2025 |
+| **A2** | 32,19 € | 9 dicembre 2025 |
+| **B1** | 30,36 € | 9 dicembre 2025 |
+| **B2** | 29,57 € | 9 dicembre 2025 |
+| **B3** | 29,39 € | 9 dicembre 2025 |
+| **C1** | 29,23 € | 9 dicembre 2025 |
+| **C2** | 27,17 € | 9 dicembre 2025 |
+| **C3** | 26,61 € | 9 dicembre 2025 |
+| **C4** | 25,35 € | 9 dicembre 2025 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli Q1, Q2, A1, A2, B1, B2, B3, C1, C2, C3, C4: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 85% del livello finale |
+    | 12 | 24 | 90% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 12 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo (2 clausole) | Art. 6 | non ancora calcolata |
+    | Elemento perequativo (2 clausole) | Art. 6, Elemento di garanzia retributiva | non ancora calcolata |
+    | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 37 | non ancora calcolata |
+    | Minimo tabellare | Art. 40 | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 40 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 41 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 56 | non ancora calcolata |
+    | Minimo tabellare | Art. 67 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 42 | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Art. 15 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 29 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 31 | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 32 | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 6 | non ancora calcolata |
+    | Quattordicesima | Art. 44 | calcolata, lettura da confermare |
+    | Somma una tantum | Una tantum | non ancora calcolata |
+    | Tredicesima | Art. 43 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 10 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a turni (2 clausole) | Art. 45 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 21 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 21 | non ancora calcolata |
+    | Orario di lavoro | Art. 19 | non ancora calcolata |
+    | Riposo settimanale | Art. 19 | non ancora calcolata |
+    | Riposo settimanale | Art. 23 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 19 | non ancora calcolata |
+    | Straordinario | Art. 21 | calcolata |
+
+??? note "Domeniche e festività: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 21 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | Art. 25 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 25 | non ancora calcolata |
+    | Domeniche e festività | Art. 45 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 15 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie (2 clausole) | Art. 26 | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 19 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 58 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 61 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 63 | non ancora calcolata |
+    | Permessi retribuiti | Art. 66 | non ancora calcolata |
+    | Permessi retribuiti | Art. 72 | non ancora calcolata |
+    | Permessi retribuiti | Art. 75 | non ancora calcolata |
+    | Permessi retribuiti | Art. 76 | non ancora calcolata |
+    | Permessi retribuiti | Art. 80 | non ancora calcolata |
+    | Trattenuta per assenze non retribuite | Art. 69 | calcolata, lettura da confermare |
+
+??? note "Malattia e infortunio: 8 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 60 | non ancora calcolata |
+    | Malattia | Art. 29 | non ancora calcolata |
+    | Malattia | Art. 30 | non ancora calcolata |
+    | Malattia | Art. 32 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 60 | calcolata, lettura da confermare |
+    | Malattia | Art. 60 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 6 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 68 | non ancora calcolata |
+    | Congedo di paternità | Art. 68 | non ancora calcolata |
+    | Congedo parentale (2 clausole) | Art. 68 | calcolata |
+    | Congedo parentale | Art. 75 | non ancora calcolata |
+    | Congedo parentale | Art. 79 | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 16 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 45 | non ancora calcolata |
+    | Indennità di funzione | Art. 15 | calcolata |
+    | Indennità di funzione | Art. 15 | non ancora calcolata |
+    | Indennità di lingua straniera | Art. 45 | non ancora calcolata |
+    | Indennità di sportello | Art. 45 | non ancora calcolata |
+    | Indennità di tirocinio | Art. 34 | non ancora calcolata |
+    | Indennità di trasferimento (2 clausole) | Art. 20 | non ancora calcolata |
+    | Indennità di trasferimento (3 clausole) | Art. 54 | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 22 | calcolata |
+    | Indennità di trasferta | Art. 22 | non ancora calcolata |
+    | Indennità di trasporto | Art. 45 | non ancora calcolata |
+    | Vitto e alloggio | Art. 46 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 30 | calcolata, lettura da confermare |
+    | Part-time (2 clausole) | Art. 30 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 8 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assicurazione sanitaria (2 clausole) | Art. 11 | non ancora calcolata |
+    | Enti bilaterali | Art. 10 | non ancora calcolata |
+    | Previdenza complementare (2 clausole) | Art. 9 | non ancora calcolata |
+    | Servizio mensa | Art. 44 | calcolata |
+    | Servizio mensa | Art. 44 | non ancora calcolata |
+    | Servizio mensa | Art. 45 | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute in busta paga | Art. 55 | non ancora calcolata |
+    | Trattenute in busta paga | Art. 58 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 53 | calcolata |
+    | Preavviso | Art. 53 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 49 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 50 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/autorimesse-ic35.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

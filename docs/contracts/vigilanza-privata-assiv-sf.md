@@ -1,263 +1,200 @@
 # CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 55.327 |
 |---|---|
-| **CNEL code** | `HV17` |
-| **Sector** | vigilanza privata — servizi fiduciari (SF) |
-| **Family** | `vigilanza` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2023-05-30 |
-| **Workers** | 55,327 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 24 of 101 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - ASSIV
-    - ANIVP
-    - UNIV
-    - Legacoop Produzione e Servizi
-    - AGCI Servizi
-    - Confcooperative Lavoro e Servizi
-    - FILCAMS-CGIL
-    - FISASCAT-CISL
-    - UILTUCS-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 66 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2026-12-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** CNEL archive of HV17 and HV51; CCNL 8 April 2013 Parte servizi fiduciari Art. 25 (PDF p. 117, page image); ipotesi 30 May 2023 (OCR, 43 pages); UILTUCS tables of 16 February 2024 (no seniority figures).
-
-    - The file holds the HV17 pay tables (A-E 2023-2026 match the accordo of 16 February 2024), not those of FEDERDAT (HV51): renamed vigilanza-privata-assiv-sf, signatories of HV17.
-    - Seniority: six triennial increments A 21, B 19, C 17, D 15, E none; the file had 29/26/22/19/17.50 and a maximum of 10 with no HV17 source.
-    - The apprenticeship note quoted the FEDERDAT text: recorded as an open limitation.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Paga conglobata of levels A-E against the signed tables of 16 February 2024, page 2, read on the page image.
-
-    - Every level was shifted one column: the amount of 1/01/24 was dated 1/06/23, and so on; the December 2026 tranche was missing. Nine periods rebuilt on the printed dates 01/06/23 ... 01/12/26 (an independent reading and a separate investigation agreed).
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto over the calendar year and paid days, against the research of a separate model session; quotes checked on the source.
-
-    - Comporto of 240 days over the calendar year; pay ends after 180 days.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:sunday].
-    - Left out: bands[1:night_holiday]: quote quote_not_in_file; bands[2:night_holiday]: more night_holiday bands the engine cannot tell apart; bands[3:holiday]: quote quote_not_in_file; bands[4:rest_day]: quote skipped; none.shift_work: skipped; none.night: skipped.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: travel.
-    - Left out: bands[0:sunday]: quote skipped; bands[1:night_holiday]: quote skipped; bands[2:night_holiday]: quote skipped; bands[3:holiday]: quote skipped; bands[4:rest_day]: quote skipped; none.shift_work: skipped; none.night: skipped.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256.
-
-    - Sourced: parameters.accrual_rule.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Sezione Servizi Fiduciari of the CCNL 2013-2015 (ANIVP copy, PDF pp. 106-114, OCR at 300 dpi checked on the page images) and the agreement of 16 February 2024 (PDF pp. 2-3); the shared texts of 30 May 2023 (40 pages, OCR) change no clause read here.
-
-    - Overtime re-sourced from art. 11: weekday 25% up to the 48th weekly hour and 30% after, night 35%, Sunday and holiday 50%, at night 60%; the old bands (30/35/40) cited a table PDF of no such clause.
-    - Sunday work by day and at night with the full timeline of the agreement of 16 February 2024 (40/50% until 2023, then 25/30, 20/25, 15/20); the Sunday night rate needs the new work night_sunday.
-    - Holiday work 40% by day and 50% at night, hours paid apart by L. 260/1949 to which art. 17 refers.
-    - Night and shift work: no premium for ordinary weekday night or shift hours (artt. 10, 11, 15, 33).
-    - Holidays on the weekly rest day: art. 18, the eleven holidays of art. 17, daily quota over 22 or 26 (art. 10).
-    - Monthly payments: 13 (art. 26) and 14 from 1 January 2024 (new art. 26).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
-
-    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** A reading the signed texts leave open, settled by the maintainer decision of 2026-12-05: apprenticeship_rule_unsourced.
-
-    - Art. 33 of the servizi fiduciari section applies the general part of the CCNL to this staff; the apprenticeship of the general part pays 100% of the destination level, as for the vigilanza (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Leave, absences, sickness, apprenticeship and the premiums of the servizi fiduciari section against the CCNL of 8 April 2013 (ADAPT searchable copy, quotes checked with pdftotext; ASSIV scan, OCR of pages 104-120), the renewal of 30 May 2023 and the agreement of 16 February 2024.
-
-    - Leave: art. 19, 22 days on five days and 26 on six; the file had 25 days from a FEDERDAT document.
-    - Absences: art. 10, daily quota over 22 or 26 by the week; by_22 added for a five-day week.
-    - Sickness: art. 30 applies art. 125, which keeps art. 124: 100% of the net pay from day 1 for 180 days; the file had 75% from a FEDERDAT document.
-    - Art. 11: the sixth-day 10% added as SF_SESTO_GIORNO; Titolo III: supplementary hours of part-time at 38% added as OT_SUPPLEMENTARE_PT.
-    - Art. 14: the rest-day 10%/15% of the daily quota is not modelled (per day, on a base the bands cannot express): coverage note.
-    - Apprenticeship: the HV17 annex of arts. 35-51 was not found; the note now says the 100% rests on the maintainer decision alone.
-    - The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 80, 101-110) has the same wording of arts. 124-125, SF arts. 10, 11, 19 and the 38% of Titolo III.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Rest-day work and the accrual of ferie of the servizi fiduciari section against the CCNL of 8 April 2013 (ADAPT searchable copy checked with pdftotext, ASSIV scan by OCR) and the agreements of 30 May 2023 and 16 February 2024.
-
-    - Rest-day work, art. 14 (PDF p. 113): 10% of the daily quota of the normale retribuzione, 15% when the rest is recovered after seven consecutive days of work; now two bands paid per day on the daily quota of art. 10 (26, or 22 on a five-day week), chosen by the service of the event.
-    - Ferie: the section had no accrual and no termination basis, so no ferie accrued; art. 33 (p. 120) applies the general part, whose art. 87 (p. 61) accrues a twelfth a month with fractions over 15 days as a month; the indemnity takes the daily quota of art. 10.
-    - The agreements of 30/5/2023 and 16/2/2024 change neither art. 14 nor art. 87; the 2024 agreement changes only the Sunday rows of art. 11 and introduces the 14th.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 29 of the section Servizi Fiduciari of the CCNL of 8 April 2013 (PDF p. 119, page image of the signed scan and searchable copy).
-
-    - The earlier note quoted art. 139, the table of the guards; the fiduciary services have a notice of their own, by level alone.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images).
-
-    - The terms agree with the second reading.
-    - The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The months the quattordicesima accrues over, its pay and its day of payment, Art. 26 della Sezione Servizi Fiduciari, come sostituito dal 1° gennaio 2024, p. 2 (page image).
-
-    - Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.
-    - The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June.
-    - Added the day of payment of the same clause, by 15 July: a year plan paid it in June.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the clause by a separate model on the OCR text of p. 2 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.
-
-    - MATCH: the clause names the twelve months, 1 July to 30 June.
-    - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
-    - Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.
-    - MATCH: paid by 15 July.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `A` | Livello A | € 2,032.24 | 2026-12-01 |
-| `B` | Livello B | € 1,849.18 | 2026-12-01 |
-| `C` | Livello C | € 1,556.29 | 2026-12-01 |
-| `D` | Livello D | € 1,300.00 | 2026-12-01 |
-| `E` | Livello E (entry, primi 9 mesi) | € 1,207.14 | 2026-12-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 6 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `A` | € 21.00 |
-| `B` | € 19.00 |
-| `C` | € 17.00 |
-| `D` | € 15.00 |
-| `E` | € 0.00 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `percentage`)
-
-Destination levels: `E`, `D`, `C`, `B`, `A`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-### Without monetary impact
-
-!!! note ""
-    COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Tabelle retributive GPG e SF, 2023-2026. SF: 14a mensilita introdotta dal 01/01/2024 (ipotesi accordo 16/02/2024). 8 tranches: 01/06/2023, 01/01/2024, 01/07/2024, 01/10/2024, 01/01/2025, 01/07/2025, 01/12/2025, 01/04/2026. | tabella_retributiva | 2024-02-16 | [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) |
-
-??? note "Coverage notes"
-    CCNL HV17 (ASSIV/ANIVP/UNIV with FILCAMS/FISASCAT/UILTUCS), Servizi Fiduciari section. Conglobated, divisor 173. 5 levels (A-E). 14a mensilita from 01/01/2024; before that 13 months. 8 tranches, last at 01/04/2026 (SF schedule). Level F absent from tables (may be entry/apprenticeship only; verify base CCNL 2013).
-    
-    SENIORITY (Parte servizi fiduciari Art. 25, CCNL 2013, PDF p. 117): six triennial increments, A 21, B 19, C 17, D 15 EUR from February 2018, none for level E; unchanged by the ipotesi of 30 May 2023. The earlier amounts (29/26/22/19/17.50) and maximum of 10 came from no HV17 text.
-    
-    ADDITIONAL MONTHS: 13 for Jun 2023-Dec 2023 (pre-quattordicesima); 14 from 01/01/2024 onward (quattordicesima introduced by rinnovo July 2023 renewal, per fiscoetasse.com). Level E: entry-level for first 9 months of tenure per contract text — correct by design.
-    
-    COMPORTO AND PAID DAYS (Artt. 124-125, CCNL 2013 (unchanged by the renewal of 30 May 2023), PDF p. 83-84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; a tier at 0 from the seventh month of 30 days ends the pay on day 180 of the relapse chain.
-    
-    TERMINATION NOTICE (section Servizi Fiduciari, art. 29 of the CCNL of 8 April 2013): 15 calendar days for levels C, D and E, 30 for B, 40 for A, at any service, the same for resignation; from the next 1st or 16th.
-    
-    TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading). The two clauses are of the general part, which art. 33 applies to the fiduciary services 'in quanto applicabili'.
-    
-    APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one. The CCNL of 8 April 2013 (PDF p. 46, Capo 1 - Apprendistato) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no text read holds (CNEL archive, ASSIV, ANIVP, UNIV, UILTUCS copies, the agreements of 2023 and 2024): the 100% rests only on the maintainer decision of 2026-12-05 (art. 33 of the servizi fiduciari section applies the general part, as for the vigilanza). 100% is the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows, so no apprentice is paid less than a signed clause could set.
-    
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
-    
-    REST-DAY WORK (Sezione Servizi Fiduciari art. 14, PDF p. 113, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 10% of the daily quota of the normale retribuzione (paga conglobata and scatti, art. 23) for the rest day worked, 15% instead when the rest is recovered after seven consecutive days of work; the daily quota is the monthly pay over 26, or 22 on a five-day week (art. 10). Bands SF_RIPOSO_SETTIMANALE (service 'recovered') and SF_RIPOSO_SETTIMANALE_OLTRE_7 (service 'recovered_after_seven_days'), paid per day: the HolidayWorkEvent of kind rest_day states the service; without it the event is not derived. A part-time worker's day is not derived either: the caller states the amount.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/vigilanza-privata-assiv-sf.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/vigilanza-privata-assiv-sf/example.py"
-```
+| **Codice CNEL** | HV17 |
+| **Ultimo rinnovo** | 30 maggio 2023 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 24 su 101 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **A** | 2.003,05 € | 2.032,24 € | +29,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=A&shown=2003.05+from+2026-04-01%3B+2032.24+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.822,65 € | 1.849,18 € | +26,53 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=B&shown=1822.65+from+2026-04-01%3B+1849.18+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.534,00 € | 1.556,29 € | +22,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=C&shown=1534.00+from+2026-04-01%3B+1556.29+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.281,43 € | 1.300,00 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=D&shown=1281.43+from+2026-04-01%3B+1300.00+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.188,57 € | 1.207,14 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=E&shown=1188.57+from+2026-04-01%3B+1207.14+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL Vigilanza privata, servizi fiduciari: tabelle retributive firmate 16 febbraio 2024](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf), p. 2.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 6.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **A** | 21,00 € | 1° giugno 2023 |
+| **B** | 19,00 € | 1° giugno 2023 |
+| **C** | 17,00 € | 1° giugno 2023 |
+| **D** | 15,00 € | 1° giugno 2023 |
+| **E** | 0,00 € | 1° giugno 2023 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli E, D, C, B, A: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 15 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | General art. 8; SF art. 31 | non ancora calcolata |
+    | Elemento perequativo | SF art. 32 | non ancora calcolata |
+    | Minimo tabellare | GPG pay table [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | SF art. 10 | calcolata |
+    | Minimo tabellare | SF art. 10 | calcolata, lettura da confermare |
+    | Minimo tabellare | SF arts. 23-24 | calcolata, lettura da confermare |
+    | Minimo tabellare (3 clausole) | SF signed pay table | calcolata, lettura da confermare |
+    | Minimo tabellare | SF signed pay tables | calcolata, lettura da confermare |
+    | Minimo tabellare | SF table A | calcolata, lettura da confermare |
+    | Minimo tabellare | SF table C | calcolata, lettura da confermare |
+    | Minimo tabellare | arts. 111-113 | calcolata, lettura da confermare |
+    | Superminimo aziendale | arts. 8-10 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità (2 clausole) | SF art. 25 | calcolata, lettura da confermare |
+    | Scatti di anzianità | SF arts. 23-24 | non ancora calcolata |
+    | Scatti di anzianità | SF arts. 4-5 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 6 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | 2023 agreement, Servizi di Sicurezza | calcolata, lettura da confermare |
+    | Categoria di inquadramento | General title VI, apprenticeship annex reference | calcolata, lettura da confermare |
+    | Categoria di inquadramento | SF art. 6 | calcolata, lettura da confermare |
+    | Categoria di inquadramento | SF art. 6 | non ancora calcolata |
+    | Categoria di inquadramento | SF art. 6 (2013); renewed 2024 table | calcolata, lettura da confermare |
+    | Categoria di inquadramento | SF renewed level E | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | arts. 10-11 | non ancora calcolata |
+    | Quattordicesima | SF art. 26 as amended | calcolata, lettura da confermare |
+    | Tredicesima | SF art. 26 as amended | calcolata, lettura da confermare |
+    | Tredicesima | arts. 68-70 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 8 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Maggiorazione per il sesto giorno | SF art. 11 | calcolata |
+    | Recupero dei riposi | SF art. 13 | non ancora calcolata |
+    | Straordinario | SF art. 11 | calcolata |
+    | Straordinario (5 clausole) | SF art. 11 | calcolata, lettura da confermare |
+
+??? note "Domeniche e festività: 12 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (2 clausole) | SF art. 11 | calcolata |
+    | Domeniche e festività (2 clausole) | SF art. 11 renewed | calcolata |
+    | Domeniche e festività (2 clausole) | SF art. 14 | calcolata |
+    | Domeniche e festività | SF art. 18 | calcolata |
+    | Domeniche e festività | SF arts. 17-22 | calcolata, lettura da confermare |
+    | Domeniche e festività | arts. 85-87 | non ancora calcolata |
+    | Domeniche e festività | arts. 87-88 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | arts. 88-89 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | General art. 87 | calcolata |
+    | Ferie (2 clausole) | SF art. 19 | calcolata |
+    | Permessi retribuiti | General art. 129; SF art. 33 | non ancora calcolata |
+    | Permessi retribuiti | General art. 16; SF art. 33 | non ancora calcolata |
+    | Permessi retribuiti | General art. 20; SF art. 33 | non ancora calcolata |
+    | Permessi retribuiti | General art. 91 | non ancora calcolata |
+    | Permessi retribuiti | General art. 92 | non ancora calcolata |
+    | Permessi retribuiti | General art. 93 | non ancora calcolata |
+    | Permessi retribuiti | General art. 94 | non ancora calcolata |
+    | Permessi retribuiti | General art. 96 | non ancora calcolata |
+    | Permessi retribuiti | SF art. 16 | non ancora calcolata |
+    | Permessi retribuiti | art. 132 | non ancora calcolata |
+    | Permessi retribuiti | arts. 93-95 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | General art. 127; SF art. 33 | calcolata, lettura da confermare |
+    | Malattia | General art. 124; SF art. 30 | calcolata |
+    | Malattia | General art. 125; SF art. 30 | calcolata, lettura da confermare |
+    | Malattia | General art. 125; SF art. 30 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | General art. 133; SF art. 33 | non ancora calcolata |
+    | Congedo di maternità | arts. 129-130 | non ancora calcolata |
+    | Congedo di maternità | arts. 132-133 | non ancora calcolata |
+    | Congedo di paternità | art. 132 | non ancora calcolata |
+    | Congedo parentale (2 clausole) | art. 132 | non ancora calcolata |
+    | Congedo parentale | arts. 129-130 | non ancora calcolata |
+    | Congedo parentale | arts. 130-132 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di funzione | arts. 10-11 | non ancora calcolata |
+    | Indennità di trasferta | art. 100 | non ancora calcolata |
+    | Rimborso spese di viaggio | SF art. 21 | non ancora calcolata |
+    | Rimborso spese di viaggio | SF art. 22 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | General art. 59 | non ancora calcolata |
+    | Part-time | General art. 61 | non ancora calcolata |
+    | Part-time | SF part time table | calcolata |
+    | Part-time | arts. 35-55 | non ancora calcolata |
+    | Part-time | arts. 55-56 | non ancora calcolata |
+    | Part-time | arts. 59-61 | non ancora calcolata |
+    | Part-time | arts. 63-67 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assistenza sanitaria integrativa | SF art. 32 | non ancora calcolata |
+    | Enti bilaterali | General art. 8; SF art. 31 | non ancora calcolata |
+    | Previdenza complementare | General art. 28 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | General art. 22; SF art. 33 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 11 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 136 (PDF p. 95) | calcolata |
+    | Preavviso | SF art. 29 | calcolata |
+    | Preavviso | SF art. 29 (PDF p. 119) | calcolata |
+    | Preavviso (4 clausole) | arts. 137-139 | non cambia la busta paga |
+    | Trattamento di fine rapporto | SF art. 28 | non ancora calcolata |
+    | Trattamento di fine rapporto | SF arts. 26 (2024), 28 (2013) | non ancora calcolata |
+    | Trattamento di fine rapporto | arts. 141-142 | non ancora calcolata |
+    | Trattamento di fine rapporto | arts. 68-70 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/vigilanza-privata-assiv-sf.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

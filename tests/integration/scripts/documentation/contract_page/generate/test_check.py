@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from scripts.documentation.contract_page.generate import (
     DATA_DIR,
     ROOT,
-    generate_page,
+    expected_pages,
     main,
 )
 
@@ -59,16 +59,15 @@ def test_write_mode_creates_pages_that_then_pass(tmp_path: Path) -> None:
     data_dir, out_dir = _tree(tmp_path)
 
     assert main([], data_dir=data_dir, out_dir=out_dir, root=ROOT) == 0
-    page = out_dir / f"{_CCNL}.md"
-    assert page.read_text(encoding="utf-8") == generate_page(
-        data_dir / f"{_CCNL}.json", ROOT
-    )
+    pages = expected_pages(data_dir, ROOT)
+    assert set(pages) == {f"{_CCNL}.md", f"register/{_CCNL}.md"}
+    for name, content in pages.items():
+        assert (out_dir / name).read_text(encoding="utf-8") == content
     assert _check(data_dir, out_dir) == 0
 
 
-def test_page_does_not_depend_on_the_current_date() -> None:
-    """The freshness card quotes the latest recorded tranche, not a future one."""
-    page = generate_page(DATA_DIR / f"{_CCNL}.json", ROOT)
-
-    assert "Next salary event" not in page
-    assert "| **Latest salary tranche** |" in page
+def test_register_does_not_depend_on_the_current_date(tmp_path: Path) -> None:
+    """The register quotes the latest recorded tranche, not a next one."""
+    data_dir, _ = _tree(tmp_path)
+    page = expected_pages(data_dir, ROOT)[f"register/{_CCNL}.md"]
+    assert "| **Ultimo aumento noto** | 2027-02-01 |" in page

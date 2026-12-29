@@ -1,341 +1,517 @@
 # CCNL Turismo (Assoturismo-Confesercenti)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 52.092 |
 |---|---|
-| **CNEL code** | `H058` |
-| **Sector** | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi |
-| **Family** | `turismo` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-07-22 |
-| **Workers** | 52,092 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 32 of 279 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Assoturismo-Confesercenti
-    - Assohotel
-    - Assocamping
-    - Assoviaggi
-    - FIEPET
-    - FIBA
-    - FILCAMS-CGIL
-    - FISASCAT-CISL
-    - UILTuCS
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 63 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-11-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | confirmed |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | gpt-6-sol (ai) | confirmed |
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** Apprentice seniority: art. 58 c. 1 of the accordo of 18 July 2018 (CNEL 90033, p. 116, OCR); the definition of the retribuzione read in the unified CCNL Turismo of 22 July 2003 (art. 140 c. 1 d) and its Federalberghi successor of 20 February 2010 (art. 148 c. 1 d).
-
-    - The apprentice is paid a percentage of 'la normale retribuzione dei lavoratori qualificati di pari livello' (art. 58); the retribuzione 'è distinta nelle seguenti voci [...] eventuali scatti di anzianità' in the 2003 parent text, a clause the Federalberghi successor keeps; 'A tutto il personale verranno riconosciuti sei scatti' for uninterrupted service: the level increments, scaled by the percentage. The Confesercenti 2010 text itself was not read.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
-
-    - 50 values read identically by both readings and equal to the file.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer.
-
-    - Added work_rules.insured_absence.injury.
-    - Added work_rules.insured_absence.maternity (checked on the page image, no text layer).
-
-??? note "Review 2026-11-13: claude-opus-5-5"
-    **Scope:** Ristorazione collettiva tables of the ipotesi of 22 July 2024 (CNEL 194334, pp. 42-45, scanned pages read on the images).
-
-    - Added base_salary_by_subsector.ristorazione_collettiva, five tranches per level (June 2024, September 2025, September 2026, June 2027, December 2027); limitation other_subsectors_tables removed.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Artt. 54 and 58 of the signed renewal 2018 (three sections) and the apprentice reference of the 2024 renewal.
-
-    - Read Art. 58 and Art. 54 on the page images (pp. 74, 76): 80/85/90% of the same level, 95% only beyond 36 months; destinations 2-6. Replaced the 100% passthrough over all levels, which overpaid every apprentice, and closed apprenticeship_under_classification; recorded the Art. 58 c. 3 net cap as a limitation.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source.
-
-    - The 180 days of art. 165 count over the calendar year.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause of the CNEL deposited text, read from the OCR of the page of the file with the cited sha256.
-
-    - Applied: work_rules.parental_hourly.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[2:holiday], bands[3:sunday].
-    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale con qualifica notturna); travel: kind share applied by hand; none.shift_work: skipped.
-    - Art. 223 cc. 1-2 (p. 162, OCR checked on the page): ordinary night 25%, 12% for the staff with a night qualification (role qualifica_notturna); art. 222: one or two daily shifts with no shift premium (none_in_ccnl); the trasferta of the proposal (15% of 1/26, 10% under 24 hours past 6, 10% for habitual travel).
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Overtime and seniority cadence by comparto (CNEL 246905, a scan): arts. 226 and 298 read on the page images; the other comparti from the OCR of a pi job.
-
-    - Overtime was {'OT_DIURNO': 0.15, 'OT_DIURNO_EXTRA': 0.2, 'OT_FESTIVO': 0.3, 'OT_NOTTURNO': 0.5}: none of these rates had a source. Now 30% daytime, 60% night, festivo at the daytime rate; the 41-48 hour band removed.
-    - Seniority cadence by comparto and agenzie overtime declared as a limitation.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Seniority cadence of the pubblici esercizi, art. 320 (CNEL 246905, OCR of a pi job).
-
-    - Pubblici esercizi and aziende minori: 48-month increments from 2018 (were 36).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Seniority by comparto and agenzie overtime, read on the page images of CNEL 246905 (arts. 164, 320, 339, 364, 385, 394, 395, 407, 408, Allegato G) and of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64).
-
-    - Ristorazione collettiva: 48-month increments from 2018 (were the 36 of the alberghi); its own rule is the service at the outgoing contractor (art. 339 c. 2), a seniority start the caller states.
-    - Stabilimenti balneari and alberghi diurni: the increments of arts. 364 and 385 match those of the sub-sector pubblici_esercizi they are paid with.
-    - Agenzie di viaggio: sub-sector agenzie_viaggio with 36-month increments (eight for the staff in service on 30 April 1990), festivo overtime 40%, night overtime 50% and ordinary festivo 40% (were 30%, 60% and 20%).
-    - Still open: the increment in progress on 31 December 2017 at 36 months, and the agenzie increments matured before 1 July 1993.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** Seniority transition of 1 January 2018 for the pubblici esercizi, aziende minori, stabilimenti balneari, alberghi diurni and ristorazione collettiva, read on the page image of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64, cc. 3-4), against CNEL 246905 arts. 320, 364 and 385 c. 2.
-
-    - Sub-sectors pubblici_esercizi, aziende_minori and ristorazione_collettiva: the increments matured by 31 December 2017 and the one in progress on that day every 36 months, the later ones every 48 (were every 48 for the whole service).
-    - The alberghi and campeggi and the agenzie di viaggio keep the 36-month cadence.
-    - Still open: the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993 (art. 317 of the CCNL of 22 July 2003).
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** Agenzie di viaggio staff in service on 30 April 1990: art. 408 c. 2 of CNEL 246905 (p. 264) and the art. 317 it refers to, read in the plain text of the CCNL of 22 July 2003 (CNEL 715).
-
-    - The limitation agenzie_pre_1993_reproportioning is closed by the maintainer decision of 2026-12-06: the matured amount of the 1990 cohort is the caller's SeniorityFact.earned, later increments at the art. 407 amounts up to eight.
-    - Art. 317 is not applied: art. 78 of the CCNL of 16 February 1987 is available only as an untranscribed scan, and no re-proportioning event falls after about 2015.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The termination notice of arts. 193-195, 217 and 263, from a proposal by gpt-6-sol on the signed text of 22 July 2024.
-
-    - The three tables and art. 194 c. 4 match the page images of pp. 139-140; arts. 217 and 263 (OCR of pp. 161 and 185) set 15 days for the seasonal hotels and campsites.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday or on the weekly rest day: Art. 117 c.1, c.4 - Festività; Art. 118 c.4 - 4 novembre; Art. 142 - Determinazione della retribuzione giornaliera, PDF p. n/a (plain text).
-
-    - Art. 117 c. 1 and c. 4, art. 142: the list of the festività holds the 'S. Patrono della città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 157 cc. 1-2 of the signed text of 22 July 2024 (p. 110, OCR of the scan) and art. 142 of the 2003 text: the daily quota and the deduction of an unpaid absence.
-
-    - The divisor came from a web table and was derived: an unpaid absence was refused. The signed text states it.
-    - An unpaid absence of 1 to 20 July 2026 (17 working days) now deducts 17/26, 1,173.55 EUR at the 4th level.
-    - The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime on a holiday, at night on a holiday and on the weekly rest day: arts. 226-227 (p. 163), 272-273, 298-299, 357-358, 381-382 and, for the travel agencies, 394-395 (pp. 257-258), page images.
-
-    - Overtime on a festività was paid 30%: 50% by day and 80% at night, by maintainer decision of 2026-12-23.
-    - Night overtime on a festività had no band and stopped the run, in the travel agencies too (50%).
-    - The rest day took the holiday band: it has its own, at the rate it had, 30% and 40% in the travel agencies.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Sickness and maternity of every section of the CCNL, the holidays on a rest day and the daily pay, read on the page images of the signed text (PDF pp. 96-97, 110, 127, 129, 134, 166-167, 176, 190, 215, 233, 238-239, 249-250, 265-266).
-
-    - The file paid every sickness 100% from day 1 to 180, on a commercial site and with no page: no section of the CCNL says so. Arts. 236, 281, 322, 366, 387 and 412 set six different treatments, now one for each sub-sector.
-    - Beaches and day hotels are no longer pubblici_esercizi: arts. 366 and 387 give them the general INPS indemnity plus 28%, and the beaches 44 hours a week (art. 356), so 190 hours a month in place of 172 for the non clerical staff.
-    - Art. 134 c. 1 names 4 October: the holiday on a rest day is paid from 2026, and so is the one in a sickness.
-    - Not found in the text: a sickness clause for the rifugi alpini.
-    - Art. 183 gives the maternity top-up for five months: the file counted 150 days and ended it up to three days early.
-    - Art. 157 divides the month by 26, unpaid absences included: the file had the value from a commercial site.
-    - The text is dated 22 July 2024 on its first page; its PDF at the CNEL was last changed on 19 October 2026, so it is the drafted text of that renewal and it came out later.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Pay tables of the travel agencies, of the small agencies and of the small hotels and campsites, every level and date, read on the page images (PDF pp. 111, 116, 164, 171, 187-188, 261-262, 421, 435-436).
-
-    - The agencies were paid the table of the hotels, whose increases come earlier: their own is lower from July 2024 to November 2027 and equal from December 2027.
-    - The small agencies and the small hotels and campsites had no table.
-    - The table of the small agencies after art. 404 and the one in Allegato Z3 differ by cents from June 2027: the first is paid.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The work injury in every section and the holidays in an injury and in the maternity leave, read on the page images (PDF pp. 96-97, 127-128, 168, 191, 215, 239, 250, 266).
-
-    - Arts. 323, 367 and 388 top the INAIL indemnity up to 100% from the day of the injury in the pubblici esercizi, the beaches and the day hotels: the file paid INAIL alone.
-    - Art. 134 cc. 4 and 5: a holiday in a work injury or in the compulsory maternity is paid whole. The file had neither.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the page images alone (PDF pp. 96-97, 110, 126-130, 166-167, 190, 215, 238-239, 249-250, 265-266 and the index): the sickness of the hotels and campsites, of the pubblici esercizi, beaches and day hotels, of the agencies and of the refuges, and the holidays in a sickness. The model was not given the values of this file; its answers were then checked on the pages.
-
-    - Confirmed: the rates, the waiting days and the denial of every section, and a day of pay for a holiday in a denied sickness. No value moved.
-    - Readings it prefers and the file does not take, now declared: the first waiting day in a denied sickness of the hotels, the holiday on top of the indemnity, nothing for 4 November in a denied sickness.
-    - No clause found for the alpine refuges, as the file records.
-    - Two of its answers were wrong on the page: art. 366 is of the beaches and not of the catering, whose title pages it was not given, and art. 412 c. 2 says 'non è tenuto ad integrare'.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Art. 169 of the text of 22 July 2024 (CNEL 246905, pp. 123-125), read on the page images.
-
-    - Missing: Fondo ASTER, 12.00 a month and 15.00 from January 2027, the fee at the hiring, the 16.00 of an employer that does not pay it.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The months the quattordicesima accrues over, Quattordicesima mensilità (artt. 225 e 269 CCNL 4 marzo 2010) cc. 3-4, p. 84 (text layer).
-
-    - Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.
-
-??? note "Review 2026-12-24: gpt-6-sol"
-    **Scope:** Blind reading of the clause by a separate model on the text layer of p. 84 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.
-
-    - MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.
-    - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `QA` | Quadro A | € 2,495.22 | 2027-11-01 |
-| `QB` | Quadro B | € 2,310.11 | 2027-11-01 |
-| `1` | Livello 1 | € 2,152.32 | 2027-11-01 |
-| `2` | Livello 2 | € 1,967.20 | 2027-11-01 |
-| `3` | Livello 3 | € 1,855.32 | 2027-11-01 |
-| `4` | Livello 4 | € 1,750.69 | 2027-11-01 |
-| `5` | Livello 5 | € 1,641.85 | 2027-11-01 |
-| `6S` | Livello 6S | € 1,578.72 | 2027-11-01 |
-| `6` | Livello 6 | € 1,556.35 | 2027-11-01 |
-| `7` | Livello 7 | € 1,458.42 | 2027-11-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 6 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `7` | € 30.47 |
-| `6` | € 30.99 |
-| `6S` | € 31.25 |
-| `5` | € 32.54 |
-| `4` | € 33.05 |
-| `3` | € 34.86 |
-| `2` | € 36.15 |
-| `1` | € 37.70 |
-| `QB` | € 39.25 |
-| `QA` | € 40.80 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `percentage`)
-
-Destination levels: `2`, `3`, `4`, `5`, `6S`, `6`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.80 | not applicable |
-| 12 | 24 | 0.85 | not applicable |
-| 24 | 36 | 0.90 | not applicable |
-| 36 | end of track | 0.95 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Full alberghi sector table, all 5 tranches. Jul 2024 - Nov 2027. | tabella_retributiva | 2024-07-22 | [↗](https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257) |
-| Confirms alberghi table at 01/05/2026. | tabella_retributiva | 2024-07-22 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=82) |
-| Tranche schedule and seniority cadence confirmed. | altro | 2024-07-22 | [↗](https://www.redigo.info/2024/07/24/ccnl-turismo-confesercenti-il-rinnovo-consolida-il-contratto-unico/) |
-
-??? note "Coverage notes"
-    CCNL H058 — Assoturismo-Confesercenti. Conglobated. 10 levels: 7-6-6S-5-4-3-2-1-QB-QA. Divisor 172, 14 months. Seniority 36-month cadence, max 6. 5 tranches: Jul-2024 to Nov-2027.
-    
-    SUB-SECTORS: the file's own table is that of the alberghi and campeggi; the pubblici esercizi (EmployerProfile.subsector pubblici_esercizi), the stabilimenti balneari (stabilimenti_balneari; third and fourth category: stabilimenti_balneari_terza_quarta_categoria, art. 363) and the alberghi diurni (alberghi_diurni), the aziende minori of the pubblici esercizi (aziende_minori, arts. 291 and 345) and the ristorazione collettiva (ristorazione_collettiva, pp. 42-45: the same amounts as the pubblici esercizi, with the 2025 and 2026 tranches in September) are paid the tables of the ipotesi of 22 July 2024. The agenzie di viaggio (agenzie_viaggio) have their own seniority, overtime and festivo rules and their own table (art. 159, CNEL 246905, PDF p. 116); the agenzie minori of art. 403 (agenzie_viaggio_minori: "imprese di viaggi e turismo che svolgono prevalentemente attività di organizzazione e vendita diretta al pubblico senza il tramite di altre agenzie") have the lower table of p. 262. The hotels with one or two stars, the pensioni and locande (art. 229, p. 164) and the campeggi with up to 1.200 presenze-licenza (art. 275, pp. 187-188) are alberghi_minori, with the lower table of p. 421 and every other rule of the hotels. That reduction does not apply to the cuoco, cameriere and barista of level 5 (c. 2 of both articles) nor to the ostelli (art. 241, p. 171): state no sub-sector for them. Each has its own sickness treatment; the rifugi alpini (rifugi_alpini) have none, and are paid the INPS indemnity alone.
-    
-    Indennita di funzione for QA (EUR 75/month) and QB (EUR 70/month) conglobated into base_salary. Consistent with turismo-federalberghi.json modeling for the same allowances. The CCNL H058 does not publish them as separate line items in the tabella retributiva; absorption into base_salary matches the conglobated model.
-    
-    APPRENTICESHIP (Art. 58 c. 1 of the signed renewal 2018, CNEL archive 90033, PDF p. 76 for Assohotel/Assocamping, same clause p. 16 Fiepet/Fiba and p. 116 Assoviaggi; the 2024 renewal, CNEL 194334 p. 81, refers back to Art. 58): the apprentice is paid on 'la normale retribuzione dei lavoratori qualificati di pari livello': 80% the first year, 85% the second, 90% the third, 95% 'nei casi in cui la durata massima [...] è superiore a 36 mesi e per la quarta annualità dei percorsi di apprendistato in cicli stagionali'. Destinations of Art. 54 (p. 74): levels 2, 3, 4, 5, 6S (36 months) and 6 (24 months); the longer profiles (48 months, Addetto alle prenotazioni 42) are the caller's. The text has no under-classification: the earlier two-levels-below reading came from secondary sources. Months elapsed are the caller's, also for the seasonal cycles.
-    
-    TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement).
-    
-    COMPORTO OF SEVERAL ILLNESSES (Art. 165 cc. 1-2, CCNL 2003 as deposited at CNEL (RTF in base64; the 2024 renewal leaves the article unchanged), https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, sha256 of the decoded RTF 1486bf5d6b3347b61638a9146bbbdc527bad9b65ba5d4688614d67317597e651): 'il personale che non sia in periodo di prova o di preavviso ha diritto alla conservazione del posto per un periodo di 180 giorni per anno, intendendosi per tale il periodo compreso tra il 1° gennaio e il 31 dicembre. 2) Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180.
-    
-    SENIORITY BY COMPARTO (CNEL 246905: art. 164, PDF p. 120; arts. 320, 364, 385, 407, 408): six increments at the same amounts by level in every comparto. The alberghi and campeggi (the file's own rule) every 36 months; the pubblici esercizi and their aziende minori (art. 320, p. 213), the stabilimenti balneari (art. 364, p. 237) and the alberghi diurni (art. 385, pp. 248-249), each its own sub-sector, and the ristorazione collettiva (ristorazione_collettiva, art. 320) every 48 months from 1 January 2018; the agenzie di viaggio (agenzie_viaggio, art. 407, p. 263) every 36 months, eight for the staff in service on 30 April 1990 (art. 408, in_service_cohort, read from the stated employment period). The special rule of the ristorazione collettiva is that of the cambi di gestione (art. 339 c. 2, p. 222): the incoming contractor counts 'l'intero periodo di servizio prestato senza interruzione presso la gestione uscente', which the caller states as the start of the recognised seniority (SeniorityFact.since). The agenzie overtime (art. 394, pp. 257-258: 30% daytime, 40% festivo, 50% night from 22 to 6, 'non sono cumulabili fra loro') and ordinary festivo (art. 395, p. 258: 40%) replace the bands of the other comparti; the 22-6 window and the exclusion of regular night shifts are the caller's classification of the hours. The increment in progress on 31 December 2017 in the comparti that turned quadriennial still matures after three years (arts. 320, 364, 385 c. 2: 'resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010'; renewal of 18 July 2018, CNEL 90033, PDF p. 64, cc. 3-4), modelled as the cadence_change of those sub-sectors: the increments matured by 31 December 2017 and the one in progress on that day every 36 months, the later ones every 48; the start of the service is read back from the stated seniority (SeniorityFact months and as_of).
-    
-    TERMINATION NOTICE (art. 193 of the text of 22 July 2024): the same for resignation; Quadri 4, 5, 6 months; 1st 2, 3, 4; 2nd-3rd 1 month, 45 days, 2 months; 4th-5th 20, 30, 45 days; 6S-7th 15, 20, 20 days; up to 5, 10, over 10 years; a dismissal notice starts after sickness or ferie (art. 194); seasonal hotels and campsites 15 days (option seasonal_business, arts. 217 and 263).
-    
-    FUNDS NOT IN THE FILE YET: the bilateral body EBN Turismo (art. 25: 0.20% of the employer and 0.20% of the worker, 0.60% of pay when omitted) and the health and training funds of the quadri (arts. 150-154). A run has no charge for them.
-    
-    AGENZIE STAFF OF 1990: art. 408 c. 2 (CNEL 246905, p. 264) re-proportions the increments of the agenzie staff in service on 30 April 1990 matured before 1 July 1993 by art. 317 of the CCNL of 22 July 2003 (CNEL H058, agreement 715, plain text, sha256 18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171). Art. 317 c. 3: at each new increment 'il numero degli scatti maturati così ragguagliato, compresa l'eventuale frazione, sommato al nuovo scatto maturato, moltiplicato per il valore fisso dello scatto' of art. 78 of the CCNL of 16 February 1987 or of art. 151 of 2003 'darà l'importo complessivo degli scatti spettante'. The caller states the matured amount of such a worker in SeniorityFact.earned and the engine pays it instead of the art. 407 amounts; art. 317 is not applied, because art. 78 of 1987 is available only as an untranscribed scan (CNEL 92818); every member of the cohort had matured all eight increments by about 2015 (288 months from 30 April 1990 at the latest, or from the eighteenth or twenty-first birthday of art. 151 c. 2), so no re-proportioning event falls in a run on the current tables; later increments, if any, add at the amounts of art. 407 up to the eight of art. 408 (maintainer decision of 2026-12-06).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/turismo-confesercenti.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/turismo-confesercenti/example.py"
-```
+| **Codice CNEL** | H058 |
+| **Ultimo rinnovo** | 22 luglio 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 32 su 279 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 172.
+
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **QA** | 2.416,82 € | 2.466,71 € | 2.495,22 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QA&shown=2416.82+from+2026-05-01%3B+2466.71+from+2027-04-01%3B+2495.22+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **QB** | 2.237,53 € | 2.283,72 € | 2.310,11 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QB&shown=2237.53+from+2026-05-01%3B+2283.72+from+2027-04-01%3B+2310.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.084,71 € | 2.127,73 € | 2.152,32 € | +24,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=1&shown=2084.71+from+2026-05-01%3B+2127.73+from+2027-04-01%3B+2152.32+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.905,40 € | 1.944,73 € | 1.967,20 € | +22,47 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=2&shown=1905.40+from+2026-05-01%3B+1944.73+from+2027-04-01%3B+1967.20+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.797,04 € | 1.834,13 € | 1.855,32 € | +21,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=3&shown=1797.04+from+2026-05-01%3B+1834.13+from+2027-04-01%3B+1855.32+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.695,69 € | 1.730,69 € | 1.750,69 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=4&shown=1695.69+from+2026-05-01%3B+1730.69+from+2027-04-01%3B+1750.69+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.590,27 € | 1.623,09 € | 1.641,85 € | +18,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=5&shown=1590.27+from+2026-05-01%3B+1623.09+from+2027-04-01%3B+1641.85+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **6S** | 1.529,13 € | 1.560,69 € | 1.578,72 € | +18,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=6S&shown=1529.13+from+2026-05-01%3B+1560.69+from+2027-04-01%3B+1578.72+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.507,45 € | 1.538,57 € | 1.556,35 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=6&shown=1507.45+from+2026-05-01%3B+1538.57+from+2027-04-01%3B+1556.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.412,60 € | 1.441,76 € | 1.458,42 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=7&shown=1412.60+from+2026-05-01%3B+1441.76+from+2027-04-01%3B+1458.42+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: agenzie viaggio"
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.066,26 € | 2.103,15 € | 2.152,32 € | +49,17 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=1&shown=2066.26+from+2026-09-01%3B+2103.15+from+2027-06-01%3B+2152.32+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.888,55 € | 1.922,26 € | 1.967,20 € | +44,94 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=2&shown=1888.55+from+2026-09-01%3B+1922.26+from+2027-06-01%3B+1967.20+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.781,14 € | 1.812,93 € | 1.855,32 € | +42,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=3&shown=1781.14+from+2026-09-01%3B+1812.93+from+2027-06-01%3B+1855.32+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.680,69 € | 1.710,69 € | 1.750,69 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=4&shown=1680.69+from+2026-09-01%3B+1710.69+from+2027-06-01%3B+1750.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.576,20 € | 1.604,33 € | 1.641,85 € | +37,52 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=5&shown=1576.20+from+2026-09-01%3B+1604.33+from+2027-06-01%3B+1641.85+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.515,60 € | 1.542,65 € | 1.578,72 € | +36,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=6S&shown=1515.60+from+2026-09-01%3B+1542.65+from+2027-06-01%3B+1578.72+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.494,12 € | 1.520,79 € | 1.556,35 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=6&shown=1494.12+from+2026-09-01%3B+1520.79+from+2027-06-01%3B+1556.35+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.400,11 € | 1.425,10 € | 1.458,42 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=7&shown=1400.11+from+2026-09-01%3B+1425.10+from+2027-06-01%3B+1458.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: agenzie viaggio minori"
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.048,88 € | 2.085,76 € | 2.134,94 € | +49,18 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=1&shown=2048.88+from+2026-09-01%3B+2085.76+from+2027-06-01%3B+2134.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.872,20 € | 1.905,91 € | 1.950,86 € | +44,95 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=2&shown=1872.20+from+2026-09-01%3B+1905.91+from+2027-06-01%3B+1950.86+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.766,40 € | 1.798,19 € | 1.840,58 € | +42,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=3&shown=1766.40+from+2026-09-01%3B+1798.19+from+2027-06-01%3B+1840.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.667,01 € | 1.697,01 € | 1.737,01 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=4&shown=1667.01+from+2026-09-01%3B+1697.01+from+2027-06-01%3B+1737.01+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.563,59 € | 1.591,72 € | 1.629,23 € | +37,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=5&shown=1563.59+from+2026-09-01%3B+1591.72+from+2027-06-01%3B+1629.23+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.503,51 € | 1.530,56 € | 1.566,63 € | +36,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=6S&shown=1503.51+from+2026-09-01%3B+1530.56+from+2027-06-01%3B+1566.63+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.482,58 € | 1.509,25 € | 1.544,81 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=6&shown=1482.58+from+2026-09-01%3B+1509.25+from+2027-06-01%3B+1544.81+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.389,08 € | 1.414,07 € | 1.447,39 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=7&shown=1389.08+from+2026-09-01%3B+1414.07+from+2027-06-01%3B+1447.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: alberghi diurni"
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.107,68 € | 2.148,04 € | 2.201,85 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=1&shown=2107.68+from+2026-06-01%3B+2148.04+from+2027-06-01%3B+2201.85+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.916,35 € | 1.951,92 € | 1.999,36 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=2&shown=1916.35+from+2026-06-01%3B+1951.92+from+2027-06-01%3B+1999.36+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.800,73 € | 1.833,42 € | 1.877,00 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=3&shown=1800.73+from+2026-06-01%3B+1833.42+from+2027-06-01%3B+1877.00+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.692,69 € | 1.722,69 € | 1.762,69 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=4&shown=1692.69+from+2026-06-01%3B+1722.69+from+2027-06-01%3B+1762.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.580,09 € | 1.607,26 € | 1.643,50 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=5&shown=1580.09+from+2026-06-01%3B+1607.26+from+2027-06-01%3B+1643.50+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=6S&shown=1514.83+from+2026-06-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: alberghi minori"
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.405,46 € | 2.455,35 € | 2.483,86 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QA&shown=2405.46+from+2026-05-01%3B+2455.35+from+2027-04-01%3B+2483.86+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.227,20 € | 2.273,39 € | 2.299,78 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QB&shown=2227.20+from+2026-05-01%3B+2273.39+from+2027-04-01%3B+2299.78+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.074,38 € | 2.117,40 € | 2.141,99 € | +24,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=1&shown=2074.38+from+2026-05-01%3B+2117.40+from+2027-04-01%3B+2141.99+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.896,62 € | 1.935,95 € | 1.958,42 € | +22,47 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=2&shown=1896.62+from+2026-05-01%3B+1935.95+from+2027-04-01%3B+1958.42+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.789,29 € | 1.826,38 € | 1.847,57 € | +21,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=3&shown=1789.29+from+2026-05-01%3B+1826.38+from+2027-04-01%3B+1847.57+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.688,98 € | 1.723,98 € | 1.743,98 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=4&shown=1688.98+from+2026-05-01%3B+1723.98+from+2027-04-01%3B+1743.98+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.584,07 € | 1.616,89 € | 1.635,65 € | +18,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=5&shown=1584.07+from+2026-05-01%3B+1616.89+from+2027-04-01%3B+1635.65+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.523,45 € | 1.555,01 € | 1.573,04 € | +18,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=6S&shown=1523.45+from+2026-05-01%3B+1555.01+from+2027-04-01%3B+1573.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.501,77 € | 1.532,89 € | 1.550,67 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=6&shown=1501.77+from+2026-05-01%3B+1532.89+from+2027-04-01%3B+1550.67+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.407,44 € | 1.436,60 € | 1.453,26 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=7&shown=1407.44+from+2026-05-01%3B+1436.60+from+2027-04-01%3B+1453.26+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: aziende minori"
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.102,52 € | 2.142,88 € | 2.196,69 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=1&shown=2102.52+from+2026-06-01%3B+2142.88+from+2027-06-01%3B+2196.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.911,96 € | 1.947,53 € | 1.994,97 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=2&shown=1911.96+from+2026-06-01%3B+1947.53+from+2027-06-01%3B+1994.97+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.796,86 € | 1.829,55 € | 1.873,13 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=3&shown=1796.86+from+2026-06-01%3B+1829.55+from+2027-06-01%3B+1873.13+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.689,33 € | 1.719,33 € | 1.759,33 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=4&shown=1689.33+from+2026-06-01%3B+1719.33+from+2027-06-01%3B+1759.33+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.576,99 € | 1.604,16 € | 1.640,40 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=5&shown=1576.99+from+2026-06-01%3B+1604.16+from+2027-06-01%3B+1640.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.511,99 € | 1.537,53 € | 1.571,58 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=6S&shown=1511.99+from+2026-06-01%3B+1537.53+from+2027-06-01%3B+1571.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: pubblici esercizi"
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.107,68 € | 2.148,04 € | 2.201,85 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=1&shown=2107.68+from+2026-06-01%3B+2148.04+from+2027-06-01%3B+2201.85+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.916,35 € | 1.951,92 € | 1.999,36 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=2&shown=1916.35+from+2026-06-01%3B+1951.92+from+2027-06-01%3B+1999.36+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.800,73 € | 1.833,42 € | 1.877,00 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=3&shown=1800.73+from+2026-06-01%3B+1833.42+from+2027-06-01%3B+1877.00+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.692,69 € | 1.722,69 € | 1.762,69 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=4&shown=1692.69+from+2026-06-01%3B+1722.69+from+2027-06-01%3B+1762.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.580,09 € | 1.607,26 € | 1.643,50 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=5&shown=1580.09+from+2026-06-01%3B+1607.26+from+2027-06-01%3B+1643.50+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=6S&shown=1514.83+from+2026-06-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: ristorazione collettiva"
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QA&shown=2462.96+from+2026-09-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QB&shown=2271.61+from+2026-09-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.107,68 € | 2.148,04 € | 2.201,85 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=1&shown=2107.68+from+2026-09-01%3B+2148.04+from+2027-06-01%3B+2201.85+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.916,35 € | 1.951,92 € | 1.999,36 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=2&shown=1916.35+from+2026-09-01%3B+1951.92+from+2027-06-01%3B+1999.36+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.800,73 € | 1.833,42 € | 1.877,00 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=3&shown=1800.73+from+2026-09-01%3B+1833.42+from+2027-06-01%3B+1877.00+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.692,69 € | 1.722,69 € | 1.762,69 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=4&shown=1692.69+from+2026-09-01%3B+1722.69+from+2027-06-01%3B+1762.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.580,09 € | 1.607,26 € | 1.643,50 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=5&shown=1580.09+from+2026-09-01%3B+1607.26+from+2027-06-01%3B+1643.50+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=6S&shown=1514.83+from+2026-09-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: stabilimenti balneari"
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.107,68 € | 2.148,04 € | 2.201,85 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=1&shown=2107.68+from+2026-06-01%3B+2148.04+from+2027-06-01%3B+2201.85+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.916,35 € | 1.951,92 € | 1.999,36 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=2&shown=1916.35+from+2026-06-01%3B+1951.92+from+2027-06-01%3B+1999.36+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.800,73 € | 1.833,42 € | 1.877,00 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=3&shown=1800.73+from+2026-06-01%3B+1833.42+from+2027-06-01%3B+1877.00+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.692,69 € | 1.722,69 € | 1.762,69 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=4&shown=1692.69+from+2026-06-01%3B+1722.69+from+2027-06-01%3B+1762.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.580,09 € | 1.607,26 € | 1.643,50 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=5&shown=1580.09+from+2026-06-01%3B+1607.26+from+2027-06-01%3B+1643.50+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=6S&shown=1514.83+from+2026-06-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    |---|---:|---:|---:|---:|---|
+    | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 2.102,52 € | 2.142,88 € | 2.196,69 € | +53,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=1&shown=2102.52+from+2026-06-01%3B+2142.88+from+2027-06-01%3B+2196.69+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.911,96 € | 1.947,53 € | 1.994,97 € | +47,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=2&shown=1911.96+from+2026-06-01%3B+1947.53+from+2027-06-01%3B+1994.97+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.796,86 € | 1.829,55 € | 1.873,13 € | +43,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=3&shown=1796.86+from+2026-06-01%3B+1829.55+from+2027-06-01%3B+1873.13+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.689,33 € | 1.719,33 € | 1.759,33 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=4&shown=1689.33+from+2026-06-01%3B+1719.33+from+2027-06-01%3B+1759.33+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.576,99 € | 1.604,16 € | 1.640,40 € | +36,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=5&shown=1576.99+from+2026-06-01%3B+1604.16+from+2027-06-01%3B+1640.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6S** | 1.511,99 € | 1.537,53 € | 1.571,58 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6S&shown=1511.99+from+2026-06-01%3B+1537.53+from+2027-06-01%3B+1571.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+    | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [turismo-confesercenti: 194334.pdf](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194334), p. 80.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 6.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **7** | 30,47 € | 1° luglio 2024 |
+| **6** | 30,99 € | 1° luglio 2024 |
+| **6S** | 31,25 € | 1° luglio 2024 |
+| **5** | 32,54 € | 1° luglio 2024 |
+| **4** | 33,05 € | 1° luglio 2024 |
+| **3** | 34,86 € | 1° luglio 2024 |
+| **2** | 36,15 € | 1° luglio 2024 |
+| **1** | 37,70 € | 1° luglio 2024 |
+| **QB** | 39,25 € | 1° luglio 2024 |
+| **QA** | 40,80 € | 1° luglio 2024 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 2, 3, 4, 5, 6S, 6: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 80% del livello finale |
+    | 12 | 24 | 85% del livello finale |
+    | 24 | 36 | 90% del livello finale |
+    | 36 | fine | 95% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 86 clausole, 39 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per formazione | Art. 67 | non ancora calcolata |
+    | Elemento perequativo (2 clausole) | Art. 13 | non ancora calcolata |
+    | Minimo tabellare | 2018 apprendistato qualification pay | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 323 catering guarantee | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 51 hotel higher duties | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 58 apprentice pay | calcolata, lettura da confermare |
+    | Minimo tabellare | 2018 art. 58 travel apprentice | calcolata, lettura da confermare |
+    | Minimo tabellare | 2018 arts. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | 2018 higher-education apprenticeship | non ancora calcolata |
+    | Minimo tabellare | 2018 hotel art. 58 apprentice pay | calcolata, lettura da confermare |
+    | Minimo tabellare | 2018 hotel qualification apprentice | non ancora calcolata |
+    | Minimo tabellare | 2018 travel qualifying apprentice pay | non ancora calcolata |
+    | Minimo tabellare | Agency and smaller agency pay tables | non ancora calcolata |
+    | Minimo tabellare | Agency pay increases | non ancora calcolata |
+    | Minimo tabellare | Allegato 4 | non ancora calcolata |
+    | Minimo tabellare | Allegato B | non ancora calcolata |
+    | Minimo tabellare | Allegato R Bingo artt. 2-3 | non ancora calcolata |
+    | Minimo tabellare | Allegato Z1 2024 hotel table | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z1 hotel 2024 minori ed extra | non ancora calcolata |
+    | Minimo tabellare | Allegato Z2 2024 general Dec 2027/catering | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 2024 general June 2024-2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 2024 general June 2026-2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 collective catering June/Dec 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 collective catering Sept 2025-2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 minori December 2027 and extra | non ancora calcolata |
+    | Minimo tabellare | Allegato Z2 minori June 2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 minori June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z2 small public 2024-2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z3 2024 agencies | calcolata |
+    | Minimo tabellare | Allegato Z3 2024 small agencies | calcolata |
+    | Minimo tabellare (2 clausole) | Appalto di servizi | non ancora calcolata |
+    | Minimo tabellare | Art. 158 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 159 | calcolata |
+    | Minimo tabellare (3 clausole) | Art. 159 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 161 | non ancora calcolata |
+    | Minimo tabellare | Art. 23 and 51 | non ancora calcolata |
+    | Minimo tabellare | Art. 239 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 244 hotel classification | non ancora calcolata |
+    | Minimo tabellare | Art. 275 | calcolata |
+    | Minimo tabellare | Art. 285 | non ancora calcolata |
+    | Minimo tabellare | Art. 305 | non ancora calcolata |
+    | Minimo tabellare | Art. 311 | non ancora calcolata |
+    | Minimo tabellare | Art. 339 | non ancora calcolata |
+    | Minimo tabellare | Artt. 112-113 | non ancora calcolata |
+    | Minimo tabellare | Artt. 155-158 | calcolata |
+    | Minimo tabellare | Artt. 160-161 | non ancora calcolata |
+    | Minimo tabellare | Artt. 228-229 | calcolata |
+    | Minimo tabellare | Artt. 241-244 | non ancora calcolata |
+    | Minimo tabellare | Artt. 302-304 | non ancora calcolata |
+    | Minimo tabellare | Artt. 306-310 | non ancora calcolata |
+    | Minimo tabellare | Artt. 312-316 | non ancora calcolata |
+    | Minimo tabellare | Artt. 324-327 | non ancora calcolata |
+    | Minimo tabellare | Artt. 360-361 | non ancora calcolata |
+    | Minimo tabellare | Artt. 361-363 | calcolata |
+    | Minimo tabellare | Artt. 401-403 | calcolata |
+    | Minimo tabellare | Artt. 404-405 | calcolata |
+    | Minimo tabellare | Artt. 54-56 | non ancora calcolata |
+    | Minimo tabellare | Artt. 64-66 | calcolata, lettura da confermare |
+    | Minimo tabellare | Artt. 72-76 | non ancora calcolata |
+    | Minimo tabellare | Artt. 76-77 | non ancora calcolata |
+    | Minimo tabellare | Fixed term and hotel increases | calcolata, lettura da confermare |
+    | Minimo tabellare | Hotel extra wages | non ancora calcolata |
+    | Minimo tabellare | Hotel pay table | calcolata, lettura da confermare |
+    | Minimo tabellare | Hotel small pay table | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Public establishments classification | non ancora calcolata |
+    | Minimo tabellare | Public establishments extra worker rates | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Public establishments wages | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal catering December 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal catering September 2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal catering September 2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public establishments Dec 2027/catering | non ancora calcolata |
+    | Minimo tabellare | Renewal public establishments June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public small employers 2024 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public small employers December 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public small employers June 2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public small employers June 2026 | calcolata, lettura da confermare |
+    | Minimo tabellare | Renewal public small employers June 2027 | calcolata, lettura da confermare |
+    | Retribuzione onnicomprensiva stagionale | Artt. 15-16 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 9 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | 2018 art. 323 personal quota | non ancora calcolata |
+    | Scatti di anzianità | 2018 seniority amounts | calcolata, lettura da confermare |
+    | Scatti di anzianità | Allegato F | non ancora calcolata |
+    | Scatti di anzianità | Art. 364 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Artt. 162-164 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Artt. 164-165 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Artt. 319-320 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Artt. 385-387 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Artt. 408-410 | calcolata |
+
+??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Artt. 62-64 | non ancora calcolata |
+    | Formazione retribuita | 2018 apprentice training | non ancora calcolata |
+    | Formazione retribuita | 2018 hotel training outside shift | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 19 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 11 | non ancora calcolata |
+    | Premio di risultato (2 clausole) | Art. 13 | non ancora calcolata |
+    | Premio di risultato | Hotel/camping performance award | non ancora calcolata |
+    | Quattordicesima | 2018 fourteenth monthly accrual | non ancora calcolata |
+    | Quattordicesima | Art. 180 | non ancora calcolata |
+    | Quattordicesima | Artt. 144, 160, 161 | non ancora calcolata |
+    | Quattordicesima | Artt. 167-168 | non ancora calcolata |
+    | Quattordicesima | Artt. 233-236 | calcolata, lettura da confermare |
+    | Quattordicesima | Artt. 316-319 | non ancora calcolata |
+    | Quattordicesima | Artt. 320-321 | non ancora calcolata |
+    | Quattordicesima | Artt. 365-366 | non ancora calcolata |
+    | Quattordicesima | Hotel fourteenth month | calcolata, lettura da confermare |
+    | Tredicesima | Art. 166 | non ancora calcolata |
+    | Tredicesima | Art. 178 | non ancora calcolata |
+    | Tredicesima | Artt. 230-233 | calcolata, lettura da confermare |
+    | Tredicesima | Artt. 279-280 | calcolata, lettura da confermare |
+    | Tredicesima | Artt. 410-412 | non ancora calcolata |
+    | Tredicesima | Hotel thirteenth month | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 13 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro agile e telelavoro | Allegato P artt. 3-6 | non ancora calcolata |
+    | Lavoro notturno | Artt. 218-223 | calcolata, lettura da confermare |
+    | Lavoro notturno | Artt. 268-272 | non ancora calcolata |
+    | Lavoro notturno | Artt. 294-298 | non ancora calcolata |
+    | Lavoro notturno | Artt. 378-381 | non ancora calcolata |
+    | Orario di lavoro | Artt. 356-360 | calcolata |
+    | Orario di lavoro | Artt. 391-392 | non ancora calcolata |
+    | Straordinario | 2018 art. 115 travel multiperiod | non ancora calcolata |
+    | Straordinario | 2018 arts. 115, 126, 134 | non ancora calcolata |
+    | Straordinario | 2018 hotel art. 115 multi period | non ancora calcolata |
+    | Straordinario | Artt. 129-130 | non ancora calcolata |
+    | Straordinario | Artt. 223-227 | calcolata |
+    | Straordinario | Artt. 392-394 | calcolata |
+
+??? note "Domeniche e festività: 7 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 133 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 134 | calcolata |
+    | Domeniche e festività | Artt. 134-135 | calcolata |
+    | Domeniche e festività | Artt. 273-275 | calcolata, lettura da confermare |
+    | Domeniche e festività | Artt. 298-301 | non ancora calcolata |
+    | Domeniche e festività | Artt. 381-385 | calcolata, lettura da confermare |
+    | Domeniche e festività | Artt. 394-397 | calcolata |
+
+??? note "Ferie, permessi e congedi: 32 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Artt. 136-137 | calcolata, lettura da confermare |
+    | Permessi retribuiti | 2018 art. 134 travel family leave | non ancora calcolata |
+    | Permessi retribuiti | 2018 art. 327 catering paid leave | non ancora calcolata |
+    | Permessi retribuiti | 2018 arts. 134, 178 | non ancora calcolata |
+    | Permessi retribuiti | 2018 hotel art. 134 family leave | non ancora calcolata |
+    | Permessi retribuiti | 2018 phased paid leave hours | non ancora calcolata |
+    | Permessi retribuiti | Allegato N artt. 7 bis-8 | non ancora calcolata |
+    | Permessi retribuiti | Allegato O section 1 §4 bis | non ancora calcolata |
+    | Permessi retribuiti | Allegato O section 1 §6 bis | non ancora calcolata |
+    | Permessi retribuiti | Allegato O section 1 §§8-10 | non ancora calcolata |
+    | Permessi retribuiti | Art. 117 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 120 | non ancora calcolata |
+    | Permessi retribuiti | Art. 141 | non ancora calcolata |
+    | Permessi retribuiti | Art. 144 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 177 bis | non ancora calcolata |
+    | Permessi retribuiti | Art. 294 | non ancora calcolata |
+    | Permessi retribuiti | Art. 360 | non ancora calcolata |
+    | Permessi retribuiti | Art. 378 | non ancora calcolata |
+    | Permessi retribuiti | Art. 7 bis | non ancora calcolata |
+    | Permessi retribuiti | Artt. 115-117 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 117-120 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 140-141 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 142-143 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 143-144 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 290-294 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 340-343 | non ancora calcolata |
+    | Permessi retribuiti | Artt. 374-378 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Public establishments PTO | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 43 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Artt. 174-176 | calcolata |
+    | Infortunio sul lavoro | Artt. 237-239 | non ancora calcolata |
+    | Infortunio sul lavoro | Artt. 281-284 | non ancora calcolata |
+    | Infortunio sul lavoro | Artt. 387-388 | calcolata |
+    | Malattia | Art. 236 | calcolata |
+    | Malattia | Artt. 177-178 | calcolata |
+    | Malattia | Artt. 179-181 | non ancora calcolata |
+    | Malattia | Artt. 280-281 | calcolata |
+    | Malattia | Artt. 322-323 | calcolata |
+    | Malattia | Artt. 366-368 | calcolata |
+    | Malattia | Artt. 412-414 | calcolata |
+
+??? note "Maternità, paternità e famiglia: 16 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | 2018 arts. 178-180 maternity | calcolata, lettura da confermare |
+    | Congedo di maternità | 2018 hotel art. 179 maternity | calcolata, lettura da confermare |
+    | Congedo di maternità | 2018 travel art. 179 maternity | calcolata, lettura da confermare |
+    | Congedo parentale | 2018 arts. 180-181 bis parental leave | non ancora calcolata |
+    | Congedo parentale | 2018 hotel art. 181 parenting break | non ancora calcolata |
+    | Congedo parentale | 2018 travel art. 181 parenting breaks | non ancora calcolata |
+    | Congedo parentale | Allegato T artt. 178-180 | calcolata, lettura da confermare |
+    | Congedo parentale | Allegato T artt. 181-183 | non ancora calcolata |
+    | Congedo parentale (2 clausole) | Art. 178 | non ancora calcolata |
+    | Congedo parentale (3 clausole) | Art. 182 | non ancora calcolata |
+    | Congedo parentale | Artt. 178-180 | calcolata |
+    | Congedo parentale | Artt. 183-184 | calcolata |
+    | Congedo parentale | Artt. 184-186 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 15 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Divisa di servizio | Artt. 148-149 | non ancora calcolata |
+    | Indennità di cassa | Artt. 406-408 | non ancora calcolata |
+    | Indennità di funzione | Art. 152 | non ancora calcolata |
+    | Indennità di trasferimento | Artt. 398-400 | non ancora calcolata |
+    | Indennità di trasferta | Artt. 397-398 | calcolata, lettura da confermare |
+    | Rimborso spese di trasferta | Artt. 113-114 | non ancora calcolata |
+    | Rimborso spese di trasferta | Artt. 137-139 | non ancora calcolata |
+    | Vitto e alloggio | 2018 annex D1 meal and accommodation | non cambia la busta paga |
+    | Vitto e alloggio | 2018 annex D2 meal | non ancora calcolata |
+    | Vitto e alloggio | Allegato C D1/B | non ancora calcolata |
+    | Vitto e alloggio | Allegato C D2/A D2/B | non ancora calcolata |
+    | Vitto e alloggio | Allegato C D2/B | non ancora calcolata |
+    | Vitto e alloggio | Artt. 347-349 | non ancora calcolata |
+    | Vitto e alloggio | Hotel board and lodging 2026 | non ancora calcolata |
+    | Vitto e alloggio | Hotel board and lodging territorial | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 23 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Clausole elastiche part-time | 2018 art. 75 elastic | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 art. 76 annual alternative | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 arts. 75-76 elastic | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 arts. 75-76 travel elastic | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 hotel elastic variations | non ancora calcolata |
+    | Contratto a tempo determinato | 2018 art. 279 fixed term | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 210-214 | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 216-218 | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 258-262 | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 287-290 | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 352-355 | non ancora calcolata |
+    | Contratto a tempo determinato | Artt. 371-373 | non ancora calcolata |
+    | Lavoro supplementare | 2018 art. 70 supplementary | non ancora calcolata |
+    | Lavoro supplementare | 2018 art. 70 travel supplementary | non ancora calcolata |
+    | Lavoro supplementare | 2018 hotel art. 70 supplemental | non ancora calcolata |
+    | Part-time | 2018 art. 69 part time | non ancora calcolata |
+    | Part-time | 2018 arts. 69-70 part-time | non ancora calcolata |
+    | Part-time | 2018 hotel art. 69 part time | non ancora calcolata |
+    | Part-time | Art. 78 | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 82 | non ancora calcolata |
+    | Part-time | Artt. 79-82 | non ancora calcolata |
+    | Part-time | Artt. 82-83 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 23 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributi all'ente bilaterale | 2018 bilateral fund | non ancora calcolata |
+    | Enti bilaterali | 2018 arts. 13, 23 bilateral fund | non ancora calcolata |
+    | Enti bilaterali | 2018 hotel bilateral fund | non ancora calcolata |
+    | Enti bilaterali | Art. 13 and 23 | non ancora calcolata |
+    | Enti bilaterali | Art. 23 | non ancora calcolata |
+    | Enti bilaterali | Art. 25 | non ancora calcolata |
+    | Enti bilaterali | Art. 25 c. 3 | non ancora calcolata |
+    | Fondo pensione | Artt. 168-169 | non ancora calcolata |
+    | Fondo per la formazione | Artt. 153-154 | non ancora calcolata |
+    | Fondo sanitario | 2018 art. 163 ASTER | non ancora calcolata |
+    | Fondo sanitario | 2018 hotel ASTER substitute | non ancora calcolata |
+    | Fondo sanitario | 2018 travel ASTER substitute | non ancora calcolata |
+    | Fondo sanitario | Art. 163 | calcolata |
+    | Fondo sanitario | Art. 163 | calcolata, lettura da confermare |
+    | Fondo sanitario | Art. 169 | calcolata |
+    | Fondo sanitario | Artt. 111, 130, 144 | non ancora calcolata |
+    | Fondo sanitario | Artt. 150-152 | non ancora calcolata |
+    | Sostegno al reddito (2 clausole) | Allegato K | non ancora calcolata |
+    | Sostegno al reddito (2 clausole) | Allegato L | non ancora calcolata |
+    | Sostegno al reddito | Art. 21 | non ancora calcolata |
+    | Sostegno al reddito | Artt. 21-22 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 46 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 8 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 146 | non ancora calcolata |
+    | Trattenuta disciplinare | Artt. 146-148 | non ancora calcolata |
+    | Trattenute sindacali | Art. 40 | non ancora calcolata |
+    | Trattenute sindacali | Art. 50 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 16 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di licenziamento | Artt. 39-40 | non ancora calcolata |
+    | Preavviso | 2018 art. 178 maternal resignation | calcolata |
+    | Preavviso | 2018 art. 189 resignation | non ancora calcolata |
+    | Preavviso | 2018 hotel art. 178 maternal resignation | calcolata |
+    | Preavviso | 2018 hotel art. 189 resignation | non ancora calcolata |
+    | Preavviso | 2018 travel art. 178 maternal resignation | calcolata |
+    | Preavviso | 2018 travel art. 189 resignation | non ancora calcolata |
+    | Preavviso | Allegato T art. 178 | non ancora calcolata |
+    | Preavviso | Artt. 192-193 | calcolata, lettura da confermare |
+    | Preavviso | Artt. 193-195 | non ancora calcolata |
+    | Preavviso | Artt. 195-197 | non ancora calcolata |
+    | Preavviso | Artt. 263-267 | calcolata, lettura da confermare |
+    | Preavviso | Artt. 60-61 | non ancora calcolata |
+    | Trattamento di fine rapporto | 2018 motorway concessions | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 202 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 346 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/turismo-confesercenti.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

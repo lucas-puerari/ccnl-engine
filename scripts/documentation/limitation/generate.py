@@ -1,6 +1,6 @@
 """Render the model limitations of a CCNL for its documentation page.
 
-The "Known simplifications" section of a contract page is generated from the
+The "Semplificazioni note" section of a contract page is generated from the
 limitation registry: the limitations the simplification notes of the CCNL
 declare, then the engine limitations whose rulesets include it.  The
 simplification notes without a monetary impact follow, as plain notes.
@@ -19,10 +19,10 @@ if TYPE_CHECKING:
     from ccnl_engine.limitation.scope.models import LimitationScope
 
 _INTRO = (
-    "Each simplification below is a model limitation of the registry. An open "
-    "limitation with a monetary impact (`yes` or `unknown`) makes every result "
-    "it applies to not payable, with an `open_limitation` blocker; the result "
-    "lists every applicable limitation in `assurance.limitations`."
+    "Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un"
+    " limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il"
+    " pagamento di ogni risultato a cui si applica (`open_limitation`); il"
+    " risultato elenca quelli che lo riguardano in `assurance.limitations`."
 )
 
 
@@ -79,7 +79,7 @@ def _limitation_block(lim: ModelLimitation) -> list[str]:
 
 
 def limitation_lines(ccnl: CCNL) -> list[str]:
-    """Render the Known simplifications section of the page of *ccnl*.
+    """Render the section on known simplifications of the page of *ccnl*.
 
     Returns:
         Markdown lines, empty when the CCNL has no simplification.
@@ -91,29 +91,29 @@ def limitation_lines(ccnl: CCNL) -> list[str]:
         if note.kind is NoteKind.SIMPLIFICATION and note.limitation is None
     ]
     lines = [
-        "## Known simplifications",
+        "## Semplificazioni note",
         "",
-        "### CCNL-specific coverage notes",
+        "### Di questo contratto",
         "",
         _INTRO,
         "",
     ]
     if not registry and not plain:
-        lines.extend(["No CCNL-specific simplifications are recorded.", ""])
+        lines.extend(["Nessuna semplificazione registrata.", ""])
     for lim in registry:
         lines.extend(_limitation_block(lim))
     if plain:
-        lines.extend(["### Without monetary impact", ""])
+        lines.extend(["### Senza effetto sugli importi", ""])
         for text in plain:
             lines.append('!!! note ""')
             lines.extend(f"    {line.rstrip()}" for line in text.splitlines())
             lines.append("")
     lines.extend([
-        "### Engine-wide limitations",
+        "### Di tutto il motore",
         "",
         (
-            "Inspect the [result](../trust/reading-a-result.md#model-limitations) "
-            "for applicable engine-wide limitations and blockers."
+            "I limiti e i blocchi che si applicano sono nel"
+            " [risultato](../../trust/reading-a-result.md#model-limitations)."
         ),
         "",
     ])

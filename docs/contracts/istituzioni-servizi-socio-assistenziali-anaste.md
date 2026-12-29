@@ -1,389 +1,229 @@
 # CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+| Lavoratori | 10.962 |
 |---|---|
-| **CNEL code** | `T131` |
-| **Sector** | servizi socio-assistenziali |
-| **Family** | `socio-sanitario` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2026-10-09 |
-| **Workers** | 10,962 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 99 of 99 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - ANASTE
-    - CIU-Unionquadri
-    - SNALV Confsal
-    - Confsal
-    - CSE
-    - CSE Sanità
-    - CSE Fulscam
-    - CONFELP
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 85 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2026-10-09 |
-| **Last review** | 2026-12-27 |
-| **Latest salary tranche** | 2028-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-27 | gpt-6-sol (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 74 - Tredicesima mensilità (p. 57): "4. Le frazioni di mese pari o superiori ai 15 giorni saranno considerate come mese intero.". Match: at_least 15. The quattordicesima differs: Art. 75: no separate 14th; an equivalent amount is already included in the minimo conglobato of art. 68, so no fraction rule applies to it.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 69 of the CCNL ANASTE 2026-2028 signed 9 October 2026: the tabellare from 1 October 2026, 1 January 2027 and 1 January 2028 (p. 64, page image).
-
-    - Three tranches of the 2026-2028 renewal; the 'tabellare vigente' column equals the August 2025 values of the file.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 52 values found verbatim on the cited pages and marked verified; 6 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 70(2), p. 55: automatic absorption of the nurse allowance against individual excess.
-
-    - The EUR 155 allowance for twelve months applies only to qualified nurses and is absorbed up to concurrence by individual pay exceeding the minimum.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 70 c. 2 (p. 55), the declaratorie of levels 6 and 7 (p. 31), artt. 68, 74, 75 and 99 of the CCNL ANASTE 2023-2025.
-
-    - Art. 70 c. 2: 155 EUR a month for 12 months to the staff 'con qualifica e mansioni di infermiere', absorbable by an individual pay above the CCNL; no starting date of its own.
-    - The infermiere is named in the declaratorie of levels 6 and 7; art. 99 does not exclude the allowance from the TFR.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 45(23), PDF p. 43: holiday top-up during compulsory maternity.
-
-    - Verified the quoted clause against the cached PDF; encoded only the compulsory maternity holiday target.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** The maternity holiday clause against the encoding, by a separate model session.
-
-    - Confirmed the 100% target net of the INPS share on the holidays of the compulsory leave.
-    - Recorded as limitation maternity_holiday_scope: the Sunday holidays, the patron saint and 4 October, the 20% of the 13th in the compulsory absence; the publication date of the consolidated text corrected to 3 November 2025.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Art. 45(23), cached consolidated PDF p. 43; local holiday listing in the same agreement.
-
-    - Compulsory maternity holiday integration reaches 100% daily pay; the patron saint is a contractual holiday. The 20% thirteenth-month share is still unmodelled.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:holiday], bands[3:holiday_compensatory_rest], bands[4:sunday], bands[5:night_holiday], travel.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (Art. 27, comma 14, PDF p. 25): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant INDENNITA_FUNZIONE = false: La percentuale riguarda solo il minimo conglobato; indennità quadri esterna e non spettante ai livelli apprendibili.
-    - apprenticeship_pct_relevant INDENNITA_PROFESSIONALE_INFERMIERI = false: Il profilo infermiere è espressamente escluso dall’apprendistato (art. 27 c. 4): indennità non dovuta.
-    - Clause: 14. Il trattamento economico dell’apprendista è determinato in percentuale rispetto al minimo contrattuale mensile
-conglobato previsto dall’art. 68 del presente CCNL, con riferimento al livello di inquadramento della qualifica da
-conseguire, secondo le seguenti progressioni:
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Art. 45 c. 23 and art. 55 cc. 1 and 5, read in the 2025 text by sha256 and checked against the text signed on 9 October 2026 (sha256 e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381, PDF pp. 51, 55).
-
-    - Applied: the 13th of the compulsory maternity leave at 20% (decision of the maintainer of 2026-11-16: a share only where the CCNL states it).
-    - The Sunday holiday is paid by art. 55 c. 5 and 4 October is not a holiday of the CCNL: the existing model holds.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività.
-
-    - 4 October covered from 2026 by 1 holiday clauses that name the festività without a closed list.
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Notice article and adjacent PDF pages compared against the agreement level codes and dated sources.
-
-    - The 2026 signed text supersedes the older source.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 77 of the CCNL 2026-2028, PDF p. 67, and art. 77 of the CCNL 2023-2025, PDF p. 58 (page images).
-
-    - Night overtime on a holiday was 60%, cited to a text that does not have it: 50%, the larger of the two premiums that art. 77 c. 6 does not add up.
-    - Overtime on a Sunday with the weekly rest on another day took the 25% of a weekday: art. 77 c. 5 c) names the Sunday, 50%, by day and at night.
-    - 25%, 40% and 50% match the text.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 65 cc. 3-4, 66 and 67, PDF pp. 62, on the page images: the pay of a work injury.
-
-    - Art. 65 c. 3 brings the pay of a work injury to 100% and art. 66 has the employer advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone. The CCNL of 2023-2025 has the same words.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The working week and the hourly divisor, PDF pages 44 and 63, on the page images.
-
-    - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Pay on the page images and the text layer: arts. 22, 27, 29, 68 to 75 and 88 of the text of 9 October 2026 (PDF pp. 24-25, 35-40, 63-66, 72), arts. 22, 68 to 75 of the coordinated text of 2023-2025 (PDF pp. 18-20, 54-57) and the two scanned pages of the Verbale integrativo of 16 December 2025 (sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba).
-
-    - The minimo of level 1 before August 2025 was set equal to the one after: it is 1,224.94, as the Verbale integrativo of 16 December 2025 prints; the increment of level 1 was therefore measured as zero, 70.49 a month.
-    - The professional allowance of the nurses was missing at level 8, whose jobs name the infermiere who coordinates a complex unit: 155.00 a month.
-    - The same allowance was in the hour of the supplements: art. 68 does not list it, 0.95 an hour at level 6.
-    - The quadri had the 32-month apprenticeship of levels 6 to 10: art. 22 lists none for them.
-    - The increments count the service after the age of 18 only.
-    - The renewal of 16 September 2026 was not among the renewals. The signatories were those of another contract.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Hours and holidays: arts. 38 to 44, 55, 56, 77 and 78 of the text of 9 October 2026 (PDF pp. 44-48, 55-56, 66-67), with the same articles of the coordinated text of 2023-2025.
-
-    - A holiday worked without a further rest paid the 15% alone: art. 55 c. 4 pays the hours again, 76.20 for eight hours at level 4.
-    - The premiums were dated 1 January 2026; the CCNL 2023-2025 has the same.
-    - The supplementary hours (15%), the elastic increase (8%), the night of a Sunday (25%), the bank of hours, the 26 hours of ROL and the twelfths of the ferie were missing.
-    - Easter Monday was missing among the holidays: it falls on a weekly rest day of who rests on Monday, and a rest is owed.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Sickness: arts. 62, 63, 66 and 67 of the text of 9 October 2026 (PDF pp. 60-62), against arts. 62 to 64 of the coordinated text of 2023-2025.
-
-    - The file paid every sick day whole: the first 20 of the calendar year are at 90%, 60.08 for ten of them at level 4 before October.
-    - The waiting days are paid up to 21 a calendar year; past them nothing.
-    - The comporto was of 180 days in 36 months: it is of 270 since 2026, the hospital stays and the serious illnesses left out.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Arts. 11 to 13, 79, 91, 103 and 104 of the text of 9 October 2026 (PDF pp. 13-15, 67-68, 73-74, 82-83) and art. 104 of the coordinated text of 2023-2025 (PDF p. 73).
-
-    - The health fund was missing: 10.00 of the employer and 2.00 of the worker a month, or 16.00 of pay on thirteen payments without the enrolment.
-    - The dues of art. 13 have no national rate: the union states it. The pension fund of art. 103 is to be named by 15 November 2026 and has no contribution.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** Leaves and end of the employment: arts. 22, 45 to 54 bis, 57, 59, 98 and 99 of the text of 9 October 2026 (PDF pp. 25, 49-55, 57-58, 79-81).
-
-    - The maternity leave had no top-up to the whole pay for five months: 270.76 for a month of 31 days at level 4.
-    - The article of the parents is art. 46 of the text of 2026.
-    - Overtime, work on holidays and the indemnity of the ferie were not marked out of the TFR.
-    - The leave for gender violence, the hours of study and the notice at the end of an apprenticeship were missing.
-
-??? note "Review 2026-12-27: claude-opus-5-6"
-    **Scope:** What the reading by another model led to change, on arts. 2, 41, 44, 45, 54 bis, 62, 70, 73, 78 and 94 of the text of 9 October 2026. Entry written at 11:19.
-
-    - A supplementary hour on a weekday night had 15% and not the premium of art. 78: 0.95 an hour less at level 4.
-    - The first note dated the minimi of 2027 and 2028 on 1 October: the table and the text say 1 January.
-
-??? note "Review 2026-12-27: gpt-6-sol"
-    **Scope:** What another model compared with the texts on 27 December 2026, with our values in view as statements to be tried: the CCNL of 9 October 2026 and the coordinated text 2023-2025. The list is of the names of the statements, fixed before each reading. Entry written at 11:22.
-
-    - No amount of the pay tables was contradicted by the words of the texts; some digits of the machine reading of the page were damaged and it could not compare them: our values were read on the page images.
-    - CORRECTED on its reading: the supplementary hours of a weekday night, paid 15% and not the premium of art. 78 (0.95 an hour at level 4); the note that dated the minimi of 2027 and 2028 on 1 October in place of 1 January; the notes on the sickness INPS denies, the nurses, the hours in debt, the recall in the probation, the lost licence and the training days of the quadri. The corrected statements were read once more.
-    - CHOICE, declared in the notes with their size: the new text from 1 January 2026; the first three days of an illness INPS denies (162.22); the hospital cut made up (18.02 a day); the 13th part of the INPS maternity indemnity (104.14 a month); the last thirty days of the gender-violence leave on the employer (1,802.42), for which the clause names no payer; the military recall (1,692.27 a month); the study hours and the health element whole in a part time; the fifteen days of the ROL; the premium of banked overtime by art. 77 against the words, which point to art. 78; the seniority from the age of 18; two quotas on 1 November 2026; the day of receipt in the notice.
-    - HELD INCOMPLETE and left so: a study leave is withheld from who resigns within two years; the kept job in a lost licence ends after nine months; the job classification rests on duties and titles the caller answers for.
-    - NOT ON THE PAGES it had: the supplementary agreement on level 1 before August 2025, the laws recalled, the rates of INPS and INAIL, the decision on 4 October, hashes and addresses of the sources.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q` | Quadro: functions of particular importance given on a continuous basis (art. 29) | € 2,252.88 | 2028-01-01 |
-| `10` | Livello 10: direttore di struttura | € 2,085.75 | 2028-01-01 |
-| `9` | Livello 9: responsabile di area; psicologo with five years in the role and a coordination | € 2,002.57 | 2028-01-01 |
-| `8` | Livello 8: professions of level 6 that coordinate a complex unit; psicologo | € 1,871.54 | 2028-01-01 |
-| `7` | Livello 7: professions of level 6 that coordinate a simple unit; impiegato amministrativo coordinating an office | € 1,853.92 | 2028-01-01 |
-| `6` | Livello 6: assistente sociale, infermiere, educatore professionale, terapista, logopedista, psicomotricista, impiegato di concetto | € 1,794.11 | 2028-01-01 |
-| `5` | Livello 5: operatore socio-sanitario with a coordination, assistente infermiere | € 1,731.38 | 2028-01-01 |
-| `4` | Livello 4: operatore socio-sanitario, assistente domiciliare with a coordination, impiegato d'ordine, operaio specializzato, cuoco, autista D/C/CQC | € 1,652.10 | 2028-01-01 |
-| `3S` | Livello 3 Super: assistente domiciliare e dei servizi tutelari, operatore tecnico dell'assistenza, operatore socio-assistenziale | € 1,612.90 | 2028-01-01 |
-| `3` | Livello 3: ausiliario socio-sanitario, operaio qualificato, centralinista, autista generico, bagnino, aiuto cuoco | € 1,573.68 | 2028-01-01 |
-| `2` | Livello 2: addetto alla sorveglianza, alla lavanderia, al guardaroba, alla cucina, fattorino, telefonista, operaio generico, portiere | € 1,470.22 | 2028-01-01 |
-| `1` | Livello 1: addetto alle pulizie | € 1,370.06 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 10 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 35.12 |
-| `10` | € 33.57 |
-| `9` | € 30.99 |
-| `8` | € 30.47 |
-| `7` | € 29.95 |
-| `6` | € 28.92 |
-| `5` | € 28.41 |
-| `4` | € 27.89 |
-| `3S` | € 27.63 |
-| `3` | € 27.37 |
-| `2` | € 26.86 |
-| `1` | € 25.31 |
-
-## Apprenticeship
-
-**professionalizzante_12** (type: `percentage`)
-
-Destination levels: `5`, `4`, `3S`, `3`, `2`, `1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.90 | not applicable |
-| 6 | 12 | 0.95 | not applicable |
-| 12 | end of track | 1.00 | not applicable |
-
-**professionalizzante_32** (type: `percentage`)
-
-Destination levels: `10`, `9`, `8`, `7`, `6`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 28 | 0.90 | not applicable |
-| 28 | 32 | 0.95 | not applicable |
-| 32 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026 | associazione | 2026-10-09 | [↗](https://www.anaste.com/download/?wpdmdl=11171) |
-| CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal) | associazione | 2025-11-03 | [↗](https://snalv.it/docs/anaste25/pdf6.pdf) |
-| Verbale integrativo del CCNL ANASTE 2023-2025, 16 dicembre 2025 | associazione | 2025-12-16 | not available |
-
-??? note "Coverage notes"
-    TEXTS AND DATES: the CCNL 2026-2028 was signed on 9 October 2026 and runs from 1 January 2026 (art. 2 c. 1, PDF p. 6); its new minimi start on 1 October 2026, 1 January 2027 and 1 January 2028 (art. 70, p. 64). The CCNL 2023-2025, renewed on 23 July 2025, holds the minimi to 30 September 2026. DECLARED READING: every other clause of the new text runs from 1 January 2026, its own date, so a payslip of January to September 2026 already issued under the old text may differ: the old text paid whole the first three days of the first four illnesses of the year and 80% from the 4th to the 20th day, the new one 90% of the first twenty days of the year (6.01 a day at level 4, in both directions).
-    
-    UNA TANTUM 2025 (art. 71 of the CCNL 2023-2025, consolidated text of 3 November 2025, pp. 55-56): EUR 300, 200 or 100 by hire year to the workers in service on 23 July 2025, reduced for part-time, paid in three instalments with the pay of September, October and November 2025, outside every institute and the TFR. Paid in 2025: no tax year the engine computes. Art. 71 is suppressed in the text 2026-2028: no una tantum for 2026.
-    
-    CONGLOBATED (art. 69, PDF p. 64): the minimo holds the base wage, the contingenza and the EDR. No separate column.
-    
-    DIVISORS: the hour over 164 and the day over 26 (art. 68 c. 3, PDF p. 63). The hour and the day count the minimo, the increments and the individual elements that are not absorbable; the indennità professionale of the nurses is out of them, paid for twelve months and named by none of the lists.
-    
-    ADDITIONAL MONTHS (art. 74, PDF p. 66): the thirteenth only, with December. Art. 75 states that the fourteenth is already in the monthly minimo.
-    
-    SENIORITY (art. 73, PDF p. 65): an increment every three years, ten at most, from the month after the triennium. The text of 2023 counts it from the age of 18: the words are "per i periodi successivi": the caller states SeniorityFact.birth_date for who was hired younger, else the hire date counts.
-    
-    LEVEL Q (art. 70, PDF p. 64): indennità di funzione 77.47 a month for thirteen months. No clause makes a quadro an apprentice: the engine refuses it.
-    
-    LEVEL 1 BEFORE 1 AUGUST 2025: the table of the signed text has no old row; the supplementary agreement gives 1,295.43 with an increase of 70.49, so 1,224.94 is derived. It moves only the increase the 5% tax of the renewals is on.
-    
-    APPRENTICESHIP (art. 22 cc. 12-15, PDF pp. 24-25): levels 1 to 5 twelve months at 90% for months 1 to 6 and 95% after; levels 6 to 10 thirty-two months at 90% for months 1 to 28 and 95% after; the full pay of the qualification from the end. The first clause of c. 12 says 'fino a 32 mesi' for levels 1 to 5 too, against the 12 months of c. 15: c. 15 sets the duration. DECLARED READING: the increments matured in the apprenticeship are paid whole, not at 90%: 2.79 a month at level 4.
-    
-    NURSES (art. 70, PDF p. 64): 155.00 a month for twelve months to who has both the qualification and the duties of a nurse, stated as the role 'infermiere', levels 6, 7 and 8: the caller states the role. It is offset against the paid individual elements above the minimo.
-    
-    HOLIDAYS (art. 55, PDF pp. 55-56): the list is closed and 4 October is not in it. DECLARED READING: 4 October 2026, a Sunday, pays no quota (61.62 at level 4 from October); 1 November and any listed holiday on a Sunday pay one. A holiday on the weekly rest day of another weekday gives a day of rest (cc. 6-7), banked here: who does not give it owes a daily quota, 61.62, that the caller states. The caller states the local patron day.
-    
-    HOURS (arts. 41, 44, 55, 77 and 78, PDF pp. 46-67): work on a holiday with the compensatory rest has the premium alone, without it the hours too. DECLARED READING: overtime put in the bank pays the premium of art. 77 at once, 2.38 an hour at level 4, not that of art. 78. Supplementary hours have 15% by day; at night, on Sundays and on holidays art. 44 gives them the premiums of art. 78 alone: the caller states them on Sundays and holidays as HolidayWorkEvent, while a supplementary hour on a weekday night is stated as OvertimeKind.SUPPLEMENTARY_NIGHT and takes 25% alone, not 15%: 0.95 more an hour at level 4. DECLARED READING: hours beyond the agreed ones are not in the planned rota, so art. 78 c. 3 b applies rather than the 20% of c. 3 a. The hours only moved by an elastic clause have no premium; those added have 8%.
-    
-    PERMITS AND FERIE (arts. 40, 41 and 56, PDF pp. 45-46 and 56): 26 working days on a week of six and 26 hours of ROL. The hours in debt at the end of the period are withheld (art. 41, p. 46): the caller states them as an AbsenceEvent. DECLARED READING: fifteen days of a month are a whole month for the ROL as for the ferie (20.64 at level 4); the ROL not taken is paid with June of the year after also without a request to bank it, at most 254.00 at level 4.
-    
-    SICKNESS (arts. 60-64, PDF pp. 59-62): the caller states a stay in hospital (hospital_stays), the days out of the comporto (excluded_comporto_days), a serious illness, the earlier episodes of the year and of the 36 months, and the convalescence after a stay. DECLARED READINGS: the first three days stay due when INPS denies the illness, which art. 62 c. 8 excludes only "per cause imputabili al lavoratore": for such a cause, or an absence not notified or not certified, the caller states an AbsenceEvent (162.22 for three days at level 4); the cut of the indemnity in hospital is made up (18.02 a day); the probation is not excluded.
-    
-    PARENTS (art. 46, PDF pp. 49-51): the maternity is topped up to the whole pay for five months, the 13th of the leave paid 'limitatamente all'aliquota corrispondente al 20%', the holidays of the leave to the day over 26. DECLARED READING: the thirteenth part of the INPS indemnity is not set against the top-up, 104.14 a month at level 4, for the employer pays only the 20% of the 13th beside it. 4 October is topped up here as a holiday by law: c. 23 names the festività without the list of art. 55 (L. 151/2025, decision of 2026-11-17). No top-up of the parental leave.
-    
-    LEAVES THE CALLER STATES: the month's pay runs on through marriage (15 days, art. 48), bereavement (3, art. 49), elections (3, art. 50), family illness (3, art. 51), blood, assemblies (15 hours), union officers (24 or 50 hours), prenatal visits and ECM (40 hours): no event. The marriage leave is of who is not in the probation; the training days a quadro chooses are taken off the ferie (art. 31, PDF p. 41): a LeaveTakenEvent. The days without pay (a sick child, eight days of the union officers, the leaves of arts. 51 and 54, the seven of the contractor of art. 81 c. 2 c) are AbsenceEvent with no_pay_due, and suspends_accrual where the clause stops the seniority. DECLARED READING: the 190 hours of study stay whole in a part time (904.88 a year at level 4 on nineteen hours).
-    
-    GENDER VIOLENCE (art. 54 bis, PDF p. 55): 120 days in three years at 100% of the fixed pay. The clause does not say who pays. DECLARED READING: INPS pays the 90 of art. 24 D.Lgs. 80/2015 and the employer the thirty after them, 1,802.42 at level 4.
-    
-    MILITARY RECALL (art. 45, PDF p. 49): the clause keeps the job by the law in force. A recall in the probation suspends it and does not count for the seniority. DECLARED READING: the indemnity of L. 653/1940, advanced by the employer, 1,692.27 a month at level 4.
-    
-    HEALTH FUND (art. 104, PDF p. 83): 10.00 of the employer and 2.00 of the worker a month for twelve months, quadri excluded; who is not enrolled has 16.00 for thirteen months, in the retribuzione di fatto. The engine pays the element when the caller does not name the fund 'sanita_anaste' in EmployerProfile.contractual_funds. DECLARED READING: the amounts are whole in a part time (8.00 a month of the element on nineteen hours).
-    
-    UNION DUES (art. 13, PDF p. 14): the text leaves the amount to the union: the caller states Employment.union_dues_amount.
-    
-    PENSION FUND (art. 103, PDF p. 82): the parties name the fund by 15 November 2026 and set no contribution: the caller names the fund and the shares the worker chose.
-    
-    TFR (art. 99, PDF pp. 80-81): out of the base the indemnity in place of ferie, the overtime and the work on holidays. DECLARED READING: the premiums of the ordinary hours at night and on Sundays are in it when regular (0.85 of TFR for eight Sunday hours at level 4). C. 5 gives the legal interest from the end of the employment on a late payment: it needs the day of payment and is not computed.
-    
-    NOTICE (art. 98, PDF pp. 79-80): calendar days, the same for both sides, the indemnity with the ratei of the 13th. DECLARED READINGS: the day of receipt is the first of the notice (56.41 at level 4); who resigns from a fixed term owes it to the term, at most 2,199.96 at level 4.
-    
-    OF THE LOCAL AGREEMENTS, no national amount: standby (art. 80, PDF p. 68), home care (art. 37 bis, p. 44), residential stays (art. 83), own vehicle (art. 95), second-level elements. The caller states them. Travel (art. 82, p. 69) and a transfer (art. 84) are refunds of documented costs; the quadro moved without the notice of 60 or 80 days (art. 33, p. 41) has those of art. 82.
-    
-    PERSONAL PAY: the excess kept at a promotion is not absorbable (art. 36, PDF p. 43); hours or a period of higher duties are paid at the higher level (arts. 34 and 35, p. 42) and the pay of origin is kept in a temporary unfitness (art. 37, p. 43): the caller states the level or the element.
-    
-    LOST LICENCE (art. 94, PDF p. 78): a driver whose licence is taken away keeps the job without pay, an AbsenceEvent of the caller; when he is moved to other duties, the pay is that of those duties.
-    
-    Evidence of the pay: no payslip, payroll program or official table outside the signed texts confirms the minimi of this CCNL. A second model read the table on the signed text on its own (review 2026-12-27-gpt-anaste-whole-reading). PagheOpen, an independent payroll program without a table of this CCNL, computed INPS, tax, net and TFR on a pay entered by us, so those four totals are compared and the base salary, the gross and the employer cost are not.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/istituzioni-servizi-socio-assistenziali-anaste.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/istituzioni-servizi-socio-assistenziali-anaste/example.py"
-```
+| **Codice CNEL** | T131 |
+| **Ultimo rinnovo** | 9 ottobre 2026 |
+| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 99 su 99 |
+| **Ultimo controllo** | 27 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 164.
+
+| Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **Q** | 2.184,70 € | 2.218,79 € | 2.252,88 € | +34,09 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=Q&shown=2184.70+from+2026-10-01%3B+2218.79+from+2027-01-01%3B+2252.88+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **10** | 2.022,63 € | 2.054,19 € | 2.085,75 € | +31,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=10&shown=2022.63+from+2026-10-01%3B+2054.19+from+2027-01-01%3B+2085.75+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **9** | 1.941,97 € | 1.972,27 € | 2.002,57 € | +30,30 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=9&shown=1941.97+from+2026-10-01%3B+1972.27+from+2027-01-01%3B+2002.57+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 1.814,90 € | 1.843,22 € | 1.871,54 € | +28,32 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=8&shown=1814.90+from+2026-10-01%3B+1843.22+from+2027-01-01%3B+1871.54+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.797,82 € | 1.825,87 € | 1.853,92 € | +28,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=7&shown=1797.82+from+2026-10-01%3B+1825.87+from+2027-01-01%3B+1853.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.739,81 € | 1.766,96 € | 1.794,11 € | +27,15 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=6&shown=1739.81+from+2026-10-01%3B+1766.96+from+2027-01-01%3B+1794.11+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.678,98 € | 1.705,18 € | 1.731,38 € | +26,20 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=5&shown=1678.98+from+2026-10-01%3B+1705.18+from+2027-01-01%3B+1731.38+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.602,10 € | 1.627,10 € | 1.652,10 € | +25,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=4&shown=1602.10+from+2026-10-01%3B+1627.10+from+2027-01-01%3B+1652.10+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.564,08 € | 1.588,49 € | 1.612,90 € | +24,41 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=3S&shown=1564.08+from+2026-10-01%3B+1588.49+from+2027-01-01%3B+1612.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.526,06 € | 1.549,87 € | 1.573,68 € | +23,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=3&shown=1526.06+from+2026-10-01%3B+1549.87+from+2027-01-01%3B+1573.68+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.425,72 € | 1.447,97 € | 1.470,22 € | +22,25 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=2&shown=1425.72+from+2026-10-01%3B+1447.97+from+2027-01-01%3B+1470.22+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.328,60 € | 1.349,33 € | 1.370,06 € | +20,73 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=1&shown=1328.60+from+2026-10-01%3B+1349.33+from+2027-01-01%3B+1370.06+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026](https://www.anaste.com/download/?wpdmdl=11171), p. 64.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 10.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 35,12 € | 1° gennaio 2023 |
+| **10** | 33,57 € | 1° gennaio 2023 |
+| **9** | 30,99 € | 1° gennaio 2023 |
+| **8** | 30,47 € | 1° gennaio 2023 |
+| **7** | 29,95 € | 1° gennaio 2023 |
+| **6** | 28,92 € | 1° gennaio 2023 |
+| **5** | 28,41 € | 1° gennaio 2023 |
+| **4** | 27,89 € | 1° gennaio 2023 |
+| **3S** | 27,63 € | 1° gennaio 2023 |
+| **3** | 27,37 € | 1° gennaio 2023 |
+| **2** | 26,86 € | 1° gennaio 2023 |
+| **1** | 25,31 € | 1° gennaio 2023 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 5, 4, 3S, 3, 2, 1: professionalizzante 12"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 90% del livello finale |
+    | 6 | 12 | 95% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 10, 9, 8, 7, 6: professionalizzante 32"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 28 | 90% del livello finale |
+    | 28 | 32 | 95% del livello finale |
+    | 32 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 14 clausole, 14 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Art. 24(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 34(4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 35(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 36 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 37(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 38(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 68(2-3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 69(1-2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 69(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 70(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 70(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 81(2b) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 88(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Minimo tabellare | Art. 94(1-3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 73 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Scatti di anzianità | Art. 73(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Inquadramento e apprendistato: 9 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. 22(4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Apprendistato (2 clausole) | Art. 22(7,14) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Categoria di inquadramento (6 clausole) | Art. 27 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+
+??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Tredicesima | Art. 74 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Orario, straordinari e turni: 7 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 41(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Banca ore | Art. 41(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Lavoro notturno | Art. 78(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Orario di lavoro | Art. 39 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Reperibilità | Art. 80 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Straordinario | Art. 77(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Tempo di vestizione retribuito | Art. 18(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+
+??? note "Domeniche e festività: 6 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 42(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Domeniche e festività | Art. 55(3-4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Domeniche e festività | Art. 55(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Domeniche e festività | Art. 55(6-7) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Domeniche e festività | Art. 55(9) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Domeniche e festività | Art. 78(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 51(2-3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Aspettativa non retribuita | Art. 54 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Aspettativa non retribuita | Art. 81(2c) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo per servizio militare | Art. 45 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo per violenza di genere | Art. 54 bis [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Ferie | Art. 56(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi elettorali | Art. 50 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Permessi per lutto | Art. 49 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Permessi per studio | Art. 57 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi per studio | Art. 57(9) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi per studio | Art. 59 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Permessi retribuiti | Art. 40(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi sindacali retribuiti | Art. 12 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permesso per donazione sangue | Art. 53 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+
+??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 65(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Infortunio sul lavoro | Art. 65(3-4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Malattia | Art. 62(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Malattia | Art. 62(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Malattia | Art. 62(6-7) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Malattia | Art. 63 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Malattia | Art. 67 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Maternità, paternità e famiglia: 11 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 46(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo di maternità | Art. 46(15) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo di maternità | Art. 46(23) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo di maternità | Art. 46(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Congedo di paternità | Art. 46(7) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo matrimoniale | Art. 48 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Congedo parentale | Art. 46(9) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Congedo per malattia del figlio | Art. 46(18-19) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi legge 104 | Art. 47 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Permessi per malattia dei familiari | Art. 51(1) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Riposi per allattamento | Art. 46(17) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trasferta | Art. 33(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trasferta | Art. 37 bis(6) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trasferta | Art. 82 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trasferta | Art. 83 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trasferta | Art. 84 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trasferta | Art. 95 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 79(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Part-time e contratti a termine: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro in somministrazione | Art. 25 bis [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Part-time | Art. 43(7) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Part-time | Art. 44(4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Part-time | Art. 44(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Part-time | Art. 44(6) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo sanitario | Art. 104(2,4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Fondo sanitario | Art. 104(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Previdenza complementare | Art. 103 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 11 [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+    | Trattenuta disciplinare | Art. 91(4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattenute sindacali | Art. 13 [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+
+??? note "Fine del rapporto e TFR: 10 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 22(16) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Preavviso | Art. 46(22) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Preavviso | Art. 96(3) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Preavviso | Art. 98(1-4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Preavviso | Art. 98(4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattamento di fine rapporto | Art. 24(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattamento di fine rapporto | Art. 91(15) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattamento di fine rapporto | Art. 99(2) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattamento di fine rapporto | Art. 99(3-4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
+    | Trattamento di fine rapporto | Art. 99(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
+
+## Per saperne di più
+
+- [Registro tecnico](register/istituzioni-servizi-socio-assistenziali-anaste.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

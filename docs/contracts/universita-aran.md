@@ -1,179 +1,199 @@
 # CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 1.254.737 |
 |---|---|
-| **CNEL code** | `S305` |
-| **Sector** | Pubblica Amministrazione |
-| **Family** | `pubblico-impiego` |
-| **Tax sector** | `pubblica-amministrazione` |
-| **Last renewal** | 2026-07-01 |
-| **Workers** | 1,254,737 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 9 of 115 |
+| **Codice CNEL** | S305 |
+| **Ultimo rinnovo** | 1° luglio 2026 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 9 su 115 |
+| **Ultimo controllo** | 28 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - ARAN
-    - CISL FSUR
-    - FLC CGIL
-    - UIL SCUOLA RUA
-    - SNALS CONFSAL
-    - GILDA UNAMS
-    - ANIEF
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
 
-## Coverage
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **ELEVATA PROFESSIONALITA** | 2.502,56 € | 2.549,16 € | +46,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=ELEVATA_PROFESSIONALITA&shown=2502.56+from+2026-01-01%3B+2549.16+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **FUNZIONARIO** | 2.224,53 € | 2.265,94 € | +41,41 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=FUNZIONARIO&shown=2224.53+from+2026-01-01%3B+2265.94+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **COLLABORATORE** | 1.949,99 € | 1.986,30 € | +36,31 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=COLLABORATORE&shown=1949.99+from+2026-01-01%3B+1986.30+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORE** | 1.858,31 € | 1.892,91 € | +34,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=OPERATORE&shown=1858.31+from+2026-01-01%3B+1892.91+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **CEL** | 1.582,13 € | 1.618,59 € | +36,46 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=CEL&shown=1582.13+from+2026-01-01%3B+1618.59+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 22.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Cosa prevede il contratto
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-## Assurance
+??? note "Paga base: 15 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno di perequazione AOU | Art. 64 cc. 1-3 | non ancora calcolata |
+    | Assegno di perequazione AOU | Art. 64 cc. 6-7 | non ancora calcolata |
+    | Compensi professionali degli avvocati | Art. 71 c. 3 | non ancora calcolata |
+    | Compenso per formazione (2 clausole) | Art. 54 c. 9 | non ancora calcolata |
+    | Differenziale stipendiale | Art. 86 cc. 1-3 | non ancora calcolata |
+    | Indennità di vacanza contrattuale | Art. 2 c. 6 | non cambia la busta paga |
+    | Minimo tabellare | Art. 11 c. 4 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 16 c. 3 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 68 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 78 c. 7 | non ancora calcolata |
+    | Minimo tabellare | Art. 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 84 c. 6 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 48 cc. 7-9 | non ancora calcolata |
+    | Retribuzione durante la sospensione | Art. 49 | non ancora calcolata |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 22 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+??? note "Scatti e premi di anzianità: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità (4 clausole) | Allegato G | non ancora calcolata |
+    | Scatti di anzianità | Art. 118 c. 2 | non ancora calcolata |
+    | Scatti di anzianità | Art. 118 c. 3 | non ancora calcolata |
+    | Scatti di anzianità | Art. 79 c. 3 | non ancora calcolata |
+    | Scatti di anzianità | Art. 83 | non ancora calcolata |
 
-## Freshness
+??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Formazione retribuita | Art. 73 c. 2 | non ancora calcolata |
+    | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | non ancora calcolata |
+    | Mansioni superiori | Art. 24 c. 5 | non ancora calcolata |
 
-| | |
-|---|---|
-| **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-28 |
-| **Latest salary tranche** | 2027-01-01 |
+??? note "Tredicesima, quattordicesima e premi: 7 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 120 c. 2 | non ancora calcolata |
+    | Premio di risultato | Art. 19 cc. 1-3 | non ancora calcolata |
+    | Premio di risultato | Art. 76 c. 4 | non ancora calcolata |
+    | Premio di risultato | Art. 88 c. 9 | non ancora calcolata |
+    | Premio di risultato | Art. 89 | non ancora calcolata |
+    | Tredicesima | Art. 20 c. 9 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 8 | calcolata, lettura da confermare |
 
-## Review history
+??? note "Orario, straordinari e turni: 12 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di turno | Art. 120 c. 2 c | non ancora calcolata |
+    | Lavoro notturno | Art. 26 c. 6 | non ancora calcolata |
+    | Orario collaboratori linguistici | Art. 91 c. 3 | non ancora calcolata |
+    | Reperibilità | Art. 56 c. 1 | non ancora calcolata |
+    | Straordinario | Art. 109 c. 5 | non ancora calcolata |
+    | Straordinario | Art. 109 c. 6 | non ancora calcolata |
+    | Straordinario | Art. 11 | calcolata, lettura da confermare |
+    | Straordinario | Art. 14 c. 3 | calcolata, lettura da confermare |
+    | Straordinario | Art. 21 c. 14 | calcolata, lettura da confermare |
+    | Straordinario | Art. 25 c. 3 f | calcolata, lettura da confermare |
+    | Straordinario | Art. 27 c. 3 | calcolata, lettura da confermare |
+    | Straordinario | Table B4, PDF p. 24 | calcolata |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-12 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-28 | gpt-6-sol (ai) | corrected |
+??? note "Ferie, permessi e congedi: 24 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 33 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 37 c. 2 | non ancora calcolata |
+    | Congedo per disintossicazione | Art. 40 c. 1 b | non ancora calcolata |
+    | Ferie | Art. 109 c. 9 | non ancora calcolata |
+    | Ferie | Art. 20 c. 9 | non ancora calcolata |
+    | Ferie | Art. 21 c. 10 | non ancora calcolata |
+    | Ferie | Art. 22 c. 2 a | non ancora calcolata |
+    | Ferie | Art. 28 c. 15 | non ancora calcolata |
+    | Ferie | Art. 28 cc. 1-5 | calcolata, lettura da confermare |
+    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | non ancora calcolata |
+    | Ferie | Art. 95 cc. 3-5 | calcolata, lettura da confermare |
+    | Ferie e permessi solidali | Art. 96 cc. 1-9 | non ancora calcolata |
+    | Permessi brevi | Art. 34 c. 3 | non ancora calcolata |
+    | Permessi per festività soppresse | Art. 28 c. 6 | non ancora calcolata |
+    | Permessi per motivi tutelati | Art. 17 cc. 1-5 | calcolata |
+    | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
+    | Permessi per studio | Art. 32 c. 8 | non ancora calcolata |
+    | Permessi per visite mediche | Art. 101 c. 6 | non ancora calcolata |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | non ancora calcolata |
+    | Permessi retribuiti | Art. 105 c. 1 e | non ancora calcolata |
+    | Permessi retribuiti | Art. 30 | non ancora calcolata |
+    | Permessi retribuiti | Art. 98 cc. 1-4 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 15 | non ancora calcolata |
+    | Recupero dei permessi | Art. 100 c. 3 | non ancora calcolata |
 
-??? note "Review 2026-10-12: claude-opus-5-5"
-    **Scope:** Tabellare, indennità di Ateneo and overtime of the university staff, 2024-2027.
+??? note "Malattia e infortunio: 6 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 39 c. 1 | non ancora calcolata |
+    | Malattia | Art. 20 c. 3 | non ancora calcolata |
+    | Malattia | Art. 22 c. 2 b | non ancora calcolata |
+    | Malattia | Art. 35 c. 14 | non ancora calcolata |
+    | Malattia | Art. 35 c. 2 | non ancora calcolata |
+    | Malattia | Art. 35 cc. 1, 8 | calcolata, lettura da confermare |
 
-    - New file for the university staff of the comparto Istruzione e Ricerca, which the scuola file left out: tabellare of Tabella B2 by area, indennità di Ateneo of Tabella B3, overtime of Tabella B4, read on the ARAN texts.
+??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 109 c. 9 | non ancora calcolata |
+    | Congedo di maternità | Art. 31 c. 2 | calcolata |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata, lettura da confermare |
+    | Congedo parentale | Art. 31 c. 4 | calcolata |
+    | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The notice clause (Art. 43, commi 1-4, p. 32).
+??? note "Indennità, trasferte e rimborsi: 18 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per incarico aggiuntivo | Art. 75 c. 9 | non ancora calcolata |
+    | Indennità di ateneo | Art. 10 | calcolata, lettura da confermare |
+    | Indennità di ateneo | Art. 115 | non ancora calcolata |
+    | Indennità di ateneo (4 clausole) | Tabella E2.3 | calcolata, lettura da confermare |
+    | Indennità di posizione | Art. 120 c. 4 | non ancora calcolata |
+    | Indennità di posizione | Art. 122 c. 2 | non ancora calcolata |
+    | Indennità di responsabilità | Art. 117 c. 1 | non ancora calcolata |
+    | Indennità di responsabilità | Art. 91 cc. 2-4 | non ancora calcolata |
+    | Indennità di rischio radiologico | Art. 92 | non ancora calcolata |
+    | Indennità lavoratori somministrati | Art. 106 c. 4 | non ancora calcolata |
+    | Retribuzione di posizione | Art. 75 cc. 5-6 | non ancora calcolata |
+    | Retribuzione di posizione | Art. 76 cc. 1-2 | non ancora calcolata |
+    | Retribuzione di posizione | Art. 88 c. 10 | non ancora calcolata |
+    | Retribuzione in caso di trasferimento | Art. 57 c. 3 | non ancora calcolata |
+    | Retribuzione in caso di trasferimento | Art. 57 c. 6 | non ancora calcolata |
 
-    - Notice bands by level and service checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice.
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 109 c. 10 | non ancora calcolata |
+    | Part-time | Art. 21 | non ancora calcolata |
 
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Perseo Sirio employer and worker pension contributions for university employees
+??? note "Fondi, previdenza e welfare: 4 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Buoni pasto | Art. 3 | non ancora calcolata |
+    | Buoni pasto | Art. 60 c. 1 | non ancora calcolata |
+    | Buoni pasto | Art. 60 cc. 2, 7 | non ancora calcolata |
+    | Fondo pensione | Art. 94 c. 3 | calcolata |
 
-    - University CCNL art. 94 p. 65 points to framework financing; the fund schedule p. 3 specifies 1% each on TFR pay; notional incentives remain outside the cash contribution.
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 16 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 45 c. 1, Art. 46 cc. 2-4 | non ancora calcolata |
+    | Trattenuta per sciopero | Art. 17 | non ancora calcolata |
+    | Trattenute sindacali | Art. 13 | non ancora calcolata |
 
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Perseo Sirio public employee notional allocations versus run amounts
+??? note "Fine del rapporto e TFR: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
+    | Preavviso | Art. 105 c. 4 | non ancora calcolata |
+    | Preavviso | Art. 35 c. 4 | calcolata, lettura da confermare |
+    | Preavviso | Art. 42 c. 3 | calcolata, lettura da confermare |
+    | Preavviso | Art. 43 c. 2 | non ancora calcolata |
+    | Preavviso | Art. 43 cc. 1, 3-4 | calcolata |
+    | Trattamento di fine rapporto | Art. 9 c. 2 | non ancora calcolata |
 
-    - The pre-2001 optant's 28.94% TFR share and applicable 1.5% TFS-base increment are notional accounting outside payroll, not cash fund contributions or extra run costs; the ordinary TFR base remains posted.
+## Per saperne di più
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** University sections of the CCNL 18.1.2024 (art. 95) and art. 35 of the CCNL Università 2008, against the shared scuola rules.
-
-    - Leave and sickness rules of the university staff match the shared rules.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 43 c. 4 (PDF p. 32): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
-
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.
-    - Silent on the indemnity in the TFR base: out of it, as the file has it by default.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Leaves the administration pays itself: CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008; CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 5 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge).
-
-    - The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 97 cc. 2 and 4 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.
-
-    - Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading.
-
-??? note "Review 2026-12-28: gpt-6-sol"
-    **Scope:** The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.
-
-    - The festive band also covers a Sunday worked with the weekly rest on another day. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `ELEVATA_PROFESSIONALITA` | Area delle Elevate Professionalità | € 2,549.16 | 2027-01-01 |
-| `FUNZIONARIO` | Area dei Funzionari | € 2,265.94 | 2027-01-01 |
-| `COLLABORATORE` | Area dei Collaboratori | € 1,986.30 | 2027-01-01 |
-| `OPERATORE` | Area degli Operatori | € 1,892.91 | 2027-01-01 |
-| `CEL` | Collaboratori ed esperti linguistici (CEL) | € 1,618.59 | 2027-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 1 months
-
-**Maximum:** 0 increments
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| CCNL 2025-2027 sui principali aspetti del trattamento economico, signed definitively on 1 July 2026 by ARAN and every union of the comparto. Tabella A2 (pp. 18-19): tabellare from 1.1.2025, 1.1.2026, 1.1.2027. | altro | 2026-07-01 | [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) |
-| CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
-| CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
-| CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
-
-??? note "Coverage notes"
-    SCOPE: personale tecnico-amministrativo of the universities and AOU (Aree Operatori, Collaboratori, Funzionari, Elevate Professionalità) and Collaboratori ed esperti linguistici, from 1.1.2024 (new classification of art. 92 CCNL 18/1/2024 from 1.5.2024, the earlier areas transposed by its allegato F). Tables: CCNL 2022-2024 Tabelle B2-B4 and CCNL 2025-2027 Tabelle B2-B4. The tecnologi a tempo indeterminato (Tabella B2 from 1.3.2026, posizioni stipendiali) are modelled in universita-tecnologi-aran. Not modelled: the differenziali economici di professionalità, which the caller pays as allowances. The Elevate Professionalità have no overtime table (B4). (review of 2026-10-30)
-    
-    SHARED RULES CHECKED: the university staff's leave (CCNL 18.1.2024 art. 95, PDF p. 113: 'La durata delle ferie è di 32 giorni lavorativi', 30 for the first three years, on six working days) and sickness (CCNL Università 16.10.2008 art. 35, PDF p. 28-29, recalled by the 2024 text: 18 months over the three years, 'per i primi 9 mesi di assenza' full pay, 3 months at 90%, 6 months at 50%, further 18 months unpaid in grave cases) are the same as the scuola rules the file uses (https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf sha256 11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d; https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf sha256 53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f). The five-day week (28 days, 26 for new hires) and the 4 days of festività soppresse are not modelled apart.
-    
-    For public employees hired before 2001 who opt into TFR and join Perseo Sirio, 28.94% of the TFR accrual is allocated notionally by INPS or the public employer (for staff not enrolled with INPS for end-of-service benefits). For those enrolled with INPS for TFS, the additional 1.5% of the TFS contribution base is also accrued notionally by INPS. Neither is a monthly cash fund contribution or extra employer payroll cost. The run posts the ordinary TFR base and accrual, not these outside-run notional allocations; transfer to the fund occurs on termination subject to the continuity condition. Fund information note, public employee schedule p. 3, note (1): 'Le quote di TFR dei dipendenti pubblici non sono versate al fondo ma sono accantonate figurativamente presso:'.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/universita-aran.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/universita-aran.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/universita-aran/example.py"
-```
+- [Registro tecnico](register/universita-aran.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

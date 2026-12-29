@@ -1,275 +1,304 @@
 # CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 65.528 |
 |---|---|
-| **CNEL code** | `G011` |
-| **Sector** | grafica-editoria |
-| **Family** | `carta-grafica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2024-01-01 |
-| **Workers** | 65,528 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 18 of 164 |
+| **Codice CNEL** | G011 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 18 su 164 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - Assografici
-    - AIE
-    - ANES
-    - SLC-CGIL
-    - Fistel-CISL
-    - Uilcom-UIL
-    - UGL
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
 
-## Coverage
+| Livello | Dal 1° ottobre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **EDQ** | 2.729,00 € | 2.790,87 € | +61,87 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=EDQ&shown=2729.00+from+2025-10-01%3B+2790.87+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED1** | 2.718,67 € | 2.780,28 € | +61,61 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED1&shown=2718.67+from+2025-10-01%3B+2780.28+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED2** | 2.374,32 € | 2.426,32 € | +52,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED2&shown=2374.32+from+2025-10-01%3B+2426.32+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED3** | 2.257,09 € | 2.307,00 € | +49,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED3&shown=2257.09+from+2025-10-01%3B+2307.00+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED4** | 2.141,01 € | 2.186,76 € | +45,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED4&shown=2141.01+from+2025-10-01%3B+2186.76+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED5** | 2.021,59 € | 2.063,70 € | +42,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED5&shown=2021.59+from+2025-10-01%3B+2063.70+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED6** | 1.765,86 € | 1.804,85 € | +38,99 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED6&shown=1765.86+from+2025-10-01%3B+1804.85+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED7** | 1.566,48 € | 1.602,87 € | +36,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED7&shown=1566.48+from+2025-10-01%3B+1602.87+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **ED8** | 1.399,54 € | 1.424,42 € | +24,88 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED8&shown=1399.54+from+2025-10-01%3B+1424.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 2.805,94 € | 2.882,10 € | +76,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=Q&shown=2805.94+from+2025-10-01%3B+2882.10+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **AS** | 2.758,90 € | 2.834,75 € | +75,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=AS&shown=2758.90+from+2025-10-01%3B+2834.75+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 2.409,37 € | 2.473,60 € | +64,23 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=A&shown=2409.37+from+2025-10-01%3B+2473.60+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **B1S** | 2.363,92 € | 2.425,40 € | +61,48 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=B1S&shown=2363.92+from+2025-10-01%3B+2425.40+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.311,15 € | 2.371,10 € | +59,95 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=B1&shown=2311.15+from+2025-10-01%3B+2371.10+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 2.196,05 € | 2.252,02 € | +55,97 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=B2&shown=2196.05+from+2025-10-01%3B+2252.02+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **B3** | 2.074,84 € | 2.126,84 € | +52,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=B3&shown=2074.84+from+2025-10-01%3B+2126.84+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.954,44 € | 2.002,46 € | +48,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=C1&shown=1954.44+from+2025-10-01%3B+2002.46+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.784,84 € | 1.827,35 € | +42,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=C2&shown=1784.84+from+2025-10-01%3B+1827.35+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 1.663,88 € | 1.702,42 € | +38,54 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=D1&shown=1663.88+from+2025-10-01%3B+1702.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.543,15 € | 1.578,32 € | +35,17 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=D2&shown=1543.15+from+2025-10-01%3B+1578.32+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.415,50 € | 1.446,08 € | +30,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=E&shown=1415.50+from+2025-10-01%3B+1446.08+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 19; [Ipotesi di accordo 19 dicembre 2023 and CCNL 19 gennaio 2021 (authorized printed edition)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 17, 19, 172, 173, 176.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+## Scatti di anzianità
 
-0 documented simplification(s) and 1 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 24 mesi, al massimo 5.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 16,01 € | 1° luglio 2026 |
+| **AS** | 16,01 € | 1° luglio 2026 |
+| **A** | 16,01 € | 1° luglio 2026 |
+| **B1S** | 14,46 € | 1° luglio 2026 |
+| **B1** | 14,46 € | 1° luglio 2026 |
+| **B2** | 13,94 € | 1° luglio 2026 |
+| **B3** | 13,43 € | 1° luglio 2026 |
+| **C1** | 12,91 € | 1° luglio 2026 |
+| **C2** | 12,39 € | 1° luglio 2026 |
+| **D1** | 11,88 € | 1° luglio 2026 |
+| **D2** | 11,36 € | 1° luglio 2026 |
+| **E** | 10,33 € | 1° luglio 2026 |
+| **EDQ** | 16,01 € | 1° luglio 2026 |
+| **ED1** | 16,01 € | 1° luglio 2026 |
+| **ED2** | 16,01 € | 1° luglio 2026 |
+| **ED3** | 14,46 € | 1° luglio 2026 |
+| **ED4** | 13,94 € | 1° luglio 2026 |
+| **ED5** | 13,43 € | 1° luglio 2026 |
+| **ED6** | 12,91 € | 1° luglio 2026 |
+| **ED7** | 11,88 € | 1° luglio 2026 |
+| **ED8** | 10,33 € | 1° luglio 2026 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 11 verified / 113 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Apprendistato
 
-## Freshness
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-| | |
-|---|---|
-| **Last renewal** | 2024-01-01 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2026-07-01 |
+??? note "Per i livelli C2, C1, B3, B2, B1, B1S, A, AS, Q: triennale"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 85% del livello finale |
+    | 24 | 30 | 90% del livello finale |
+    | 30 | 36 | 95% del livello finale |
+    | 36 | fine | 100% del livello finale |
 
-## Review history
+??? note "Per i livelli D2, D1: biennale"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 4 | 70% del livello finale |
+    | 4 | 8 | 75% del livello finale |
+    | 8 | 12 | 80% del livello finale |
+    | 12 | 16 | 85% del livello finale |
+    | 16 | 20 | 90% del livello finale |
+    | 20 | 24 | 95% del livello finale |
+    | 24 | fine | 100% del livello finale |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+## Cosa prevede il contratto
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-    - Parte Terza (Impiegati), Art. 8 - Tredicesima mensilità (p. 98): "Nel caso di inizio o cessazione del rapporto durante il corso dell’anno, l’impiegato non in prova avrà diritto a tanti dodicesimi dell’ammontare della 13a mensilità per quanti sono i mesi di servizio prestato. La frazione di mese non superiore a 15 giorni non sarà considerata, mentre sarà considerata come mese intero la frazione di mese superiore a 15 giorni.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+??? note "Paga base: 18 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Art. 10 | non ancora calcolata |
+    | Elemento retributivo contrattuale | Parte seconda art. 8 | calcolata, lettura da confermare |
+    | Elemento retributivo contrattuale | Parte terza art. 8 | calcolata, lettura da confermare |
+    | Garanzia retributiva quadri | Parte quarta art. 3 | non ancora calcolata |
+    | Interessi per ritardo della paga | Art. 29 | non ancora calcolata |
+    | Minimo tabellare | Allegato 1 | calcolata |
+    | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Misura e decorrenza dell’incremento editori | calcolata |
+    | Minimo tabellare | Misura e decorrenza dell’incremento grafici | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte quinta bis tabella | calcolata |
+    | Minimo tabellare | Parte quinta bis tabella | non ancora calcolata |
+    | Minimo tabellare | Parte seconda art. 3 | calcolata |
+    | Minimo tabellare | Parte settima art. 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte settima art. 1 | non ancora calcolata |
+    | Minimo tabellare | Parte settima art. 2 | non ancora calcolata |
+    | Minimo tabellare | Parte terza art. 3 | calcolata |
+    | Retribuzione per interruzione del lavoro | Parte seconda art. 4 | non ancora calcolata |
+    | Retribuzione per interruzione del lavoro | Parte terza art. 4 | non ancora calcolata |
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The base_salary (minimo + contingenza + EDR) of the twelve Grafici levels against the renewal of 19 December 2023 and the CCNL 19 January 2021 it amends.
+??? note "Scatti e premi di anzianità: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 26 e | non ancora calcolata |
+    | Scatti di anzianità | Parte seconda art. 9 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Parte terza art. 9 | calcolata, lettura da confermare |
 
-    - No signatory text prints the 2024-2026 Grafici totals. The signed ipotesi of 19/12/2023 (PDF p. 17) sets the B3 increments (Marzo 24 € 90, Ottobre 24 € 30, Maggio 25 € 30, Ottobre 25 € 50, Luglio 26 € 52) to be riparametrati and keeps contingenza and EDR unchanged; p. 19 (also printed by SLC-FISTel-UILCOM national secretariats on 11/01/2024) gives the per-level increments; the CCNL 2021 printed text gives the minimi at 01/10/2022 (p. 172), contingenza (p. 176) and EDR 10,33 (p. 173). The file's base_salary is the total minimo + contingenza + EDR, so each value is derived as that sum.
-    - The file's second tranche starts 2024-09-01, but the ipotesi and the increment table date it October 2024: the 12 periods of 2024-09-01 are left unbacked and should be moved to 2024-10-01.
-    - Levels Q, B1S, B1, B2, B3, C1, C2, D1: the 32 periods of 2024-03-01, 2025-05-01, 2025-10-01 and 2026-07-01 are derived; the file values were 0-3 cents higher (aggregator rounding) and 25 are corrected.
-    - Levels E, D2, A, AS: the file exceeds the derived sum by a constant 14.74-14.77 (E), 16.77-16.79 (D2), 30.81-30.83 (A), 36.47-36.49 (AS) at every tranche. These 16 periods are left unbacked pending a printed table; the derived values are in each reason.
-    - The file's meta lists the signatories as AIEG and Acigraf; the texts are signed by Assografici, AIE and ANES with SLC-CGIL, FISTel-CISL and UILCOM-UIL (CNEL G011).
-    - Corrected to the printed table: D1 2024-03-01: 1582.37 -> 1582.36; D1 2025-05-01: 1626.84 -> 1626.82; D1 2025-10-01: 1663.90 -> 1663.88; D1 2026-07-01: 1702.44 -> 1702.42; C2 2024-03-01: 1694.91 -> 1694.90; C2 2025-05-01: 1743.97 -> 1743.96; C2 2025-10-01: 1784.85 -> 1784.84; C2 2026-07-01: 1827.37 -> 1827.35; C1 2024-03-01: 1852.88 -> 1852.87; C1 2025-05-01: 1908.29 -> 1908.27; C1 2025-10-01: 1954.47 -> 1954.44; C1 2026-07-01: 2002.49 -> 2002.46; B3 2024-03-01: 1964.85 -> 1964.84; B3 2025-05-01: 2024.85 -> 2024.84; B3 2025-10-01: 2074.85 -> 2074.84; B3 2026-07-01: 2126.85 -> 2126.84; B2 2025-05-01: 2142.24 -> 2142.23; B2 2025-10-01: 2196.06 -> 2196.05; B2 2026-07-01: 2252.04 -> 2252.02; B1 2025-10-01: 2311.16 -> 2311.15; B1 2026-07-01: 2371.11 -> 2371.10; B1S 2025-10-01: 2363.93 -> 2363.92; B1S 2026-07-01: 2425.41 -> 2425.40; Q 2025-05-01: 2732.71 -> 2732.70; Q 2026-07-01: 2882.11 -> 2882.10.
+??? note "Inquadramento e apprendistato: 34 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. 26 e | non ancora calcolata |
+    | Apprendistato | Art. 26 e tipologia 1 | non ancora calcolata |
+    | Apprendistato (2 clausole) | Art. 26 e tipologia 2 | calcolata, lettura da confermare |
+    | Apprendistato (2 clausole) | Art. 26 e tipologia 2 | non ancora calcolata |
+    | Categoria di inquadramento | Nuovi profili nell'ambito digital | non ancora calcolata |
+    | Categoria di inquadramento (3 clausole) | Parte quinta art. 1 | calcolata |
+    | Categoria di inquadramento (11 clausole) | Parte quinta art. 1 | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Parte sesta art. 5 | non ancora calcolata |
+    | Categoria di inquadramento | Parte sesta art. 7 | non ancora calcolata |
+    | Categoria di inquadramento (5 clausole) | art. 1 | calcolata |
+    | Categoria di inquadramento | art. 2 | non ancora calcolata |
+    | Categoria di inquadramento | art. 3 | non ancora calcolata |
+    | Categoria di inquadramento | art. 4 | non ancora calcolata |
+    | Categoria di inquadramento | parte quinta bis tabella | non ancora calcolata |
+    | Mansioni superiori | Art. 38 | non ancora calcolata |
 
-??? note "Review 2026-10-31: claude-opus-5-5"
-    **Scope:** The comporto and the sick pay of the CCNL counted over several illnesses (work_rules.sickness_rules), read on the signed text.
+??? note "Tredicesima, quattordicesima e premi: 10 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Allegato 14 punto 2 | non ancora calcolata |
+    | Premio di risultato | Allegato 14 punto 5 | non ancora calcolata |
+    | Premio di risultato (2 clausole) | Art. 9 | non ancora calcolata |
+    | Premio di risultato | Art. 9 modalità [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 9 modello 1 [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 9 modello 2 [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 31 | non ancora calcolata |
+    | Tredicesima | Parte seconda art. 8 | calcolata, lettura da confermare |
+    | Tredicesima | Parte terza art. 8 | calcolata, lettura da confermare |
 
-    - Arts. 10 A) and 11 of the CCNL 19.1.2021 (pp. 108-109 of the 2024 edition; the 2024 renewal pages do not touch sickness): comporto 12 months, 180 days of 100% of the net pay and 6 months of 50%, counted over the 36 months before each day of absence, from day 1. The file kept a carenza of 60% and 75% for 180 days of one illness, from a pay-table page: corrected to a cumulation over three years at 100% then 50%.
+??? note "Orario, straordinari e turni: 17 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Conto individuale del tempo | non ancora calcolata |
+    | Lavoro a turni | Art. 27 §1 | calcolata |
+    | Lavoro a turni | Art. 27 §2 | calcolata, lettura da confermare |
+    | Lavoro a turni | Art. 27 §7 | non ancora calcolata |
+    | Lavoro discontinuo | Art. 27 §7 | non ancora calcolata |
+    | Lavoro notturno | Parte seconda art. 2 | calcolata, lettura da confermare |
+    | Lavoro notturno | Parte sesta art. 2 | non ancora calcolata |
+    | Lavoro notturno | Parte terza art. 2 | calcolata, lettura da confermare |
+    | Orario di lavoro | Art. 27 §1 | non ancora calcolata |
+    | Orario flessibile (2 clausole) | Art. 27 §4 | non ancora calcolata |
+    | Orario flessibile (2 clausole) | Art. 27 §5 | non ancora calcolata |
+    | Straordinario | Art. 28 | non ancora calcolata |
+    | Straordinario | Parte seconda art. 2 | calcolata |
+    | Straordinario | Parte sesta art. 2 | non ancora calcolata |
+    | Straordinario | Parte terza art. 2 | calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Data fixes proposed by one session from the signed text and confirmed by a second independent session.
+??? note "Domeniche e festività: 6 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Parte seconda art. 2 | calcolata, lettura da confermare |
+    | Domeniche e festività | Parte seconda art. 2 | non ancora calcolata |
+    | Domeniche e festività | Parte seconda art. 5 | non ancora calcolata |
+    | Domeniche e festività | Parte sesta art. 2 | non ancora calcolata |
+    | Domeniche e festività | Parte terza art. 2 | calcolata, lettura da confermare |
+    | Domeniche e festività | Parte terza art. 5 | calcolata, lettura da confermare |
 
-    - Closed grafica_levels_unreconciled.
+??? note "Ferie, permessi e congedi: 12 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Ferie e ROL solidali | non ancora calcolata |
+    | Ferie | Parte seconda art. 6 | calcolata, lettura da confermare |
+    | Ferie | Parte sesta art. 10 | non ancora calcolata |
+    | Ferie (2 clausole) | Parte sesta art. 9 | non ancora calcolata |
+    | Ferie | Parte sesta premessa | non ancora calcolata |
+    | Ferie | Parte terza art. 6 | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 27 §1 | non ancora calcolata |
+    | Permessi retribuiti | Art. 27 §2 | non ancora calcolata |
+    | Permessi retribuiti | Parte seconda art. 5 | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 37 | non ancora calcolata |
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text.
+??? note "Malattia e infortunio: 8 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 26 e | non ancora calcolata |
+    | Infortunio sul lavoro | Parte seconda art. 10 B | non ancora calcolata |
+    | Infortunio sul lavoro | Parte terza art. 12 | non ancora calcolata |
+    | Malattia | Art. 26 b | non ancora calcolata |
+    | Malattia | Art. 26 e | non ancora calcolata |
+    | Malattia (2 clausole) | Parte seconda art. 10 A | calcolata, lettura da confermare |
+    | Malattia | Parte terza art. 11 | calcolata, lettura da confermare |
 
-    - work_rules.sunday_holidays: 01-01, 01-06, easter_monday, 04-25, 05-01, 06-02, 08-15, 11-01, 11-04, 12-08, 12-25, 12-26, patron; divisor 26
+??? note "Maternità, paternità e famiglia: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 42 | non ancora calcolata |
+    | Congedo di paternità | Art. 42 | non ancora calcolata |
+    | Congedo matrimoniale | Parte seconda art. 7 | non ancora calcolata |
+    | Congedo matrimoniale | Parte terza art. 7 | non ancora calcolata |
+    | Congedo parentale | Art. 42 | non ancora calcolata |
+    | Riposi per allattamento | Art. 42 | non ancora calcolata |
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Indennità, trasferte e rimborsi: 12 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Parte terza art. 10 | non ancora calcolata |
+    | Indennità di trasferimento (2 clausole) | Art. 41 | non ancora calcolata |
+    | Indennità per mansioni particolari | Parte quinta art. 1 | non ancora calcolata |
+    | Indennità per mansioni particolari | Parte quinta bis armonizzazione | non ancora calcolata |
+    | Indennità per mansioni particolari | Parte sesta art. 1 | non ancora calcolata |
+    | Indennità per mansioni particolari | Parte sesta art. 8 | non ancora calcolata |
+    | Indennità per mansioni particolari | Parte settima art. 1 nota bene | non ancora calcolata |
+    | Indennità per mansioni particolari | art. 6 | non ancora calcolata |
+    | Indennità per mansioni particolari | art. 7 | non ancora calcolata |
+    | Indennità per mansioni particolari | art. 7 dichiarazione | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 40 | non ancora calcolata |
 
-    - Applied: hourly_base, bands[1:holiday], bands[5:day_shift], bands[6:night_shift], travel.
-    - Left out: bands[0:night]: quote quote_not_in_file; bands[2:sunday]: quote quote_not_in_file; bands[3:sunday]: quote quote_not_in_file; bands[4:rest_day]: quote quote_not_in_file; bands[7:night_early]: quote skipped.
+??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro supplementare | Art. 26 a | non ancora calcolata |
+    | Orario elastico part-time | Art. 26 a | non ancora calcolata |
+    | Ratei annuali a termine | Art. 26 b | non ancora calcolata |
 
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Identity of the CCNL, overtime and leave against the signed 2024-2026 text and the CNEL deposit G011/196244; minima checked by a pi job (60 of 60 conglobated totals equal).
+??? note "Fondi, previdenza e welfare: 15 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assicurazione dei quadri (2 clausole) | Parte quarta art. 4 | non ancora calcolata |
+    | Enti bilaterali | Art. 11 | non ancora calcolata |
+    | Fondo pensione | Art. 13 | calcolata |
+    | Fondo pensione | Byblos | calcolata, lettura da confermare |
+    | Fondo sanitario | Allegato 18 art. 3bis | non ancora calcolata |
+    | Fondo sanitario | Allegato 18 art. 5 | non ancora calcolata |
+    | Fondo sanitario | Allegato 18 art. 7 | non ancora calcolata |
+    | Fondo sanitario | Allegato 18 art. 9 | non ancora calcolata |
+    | Fondo sanitario (3 clausole) | Art. 14 | non ancora calcolata |
+    | Fondo sanitario | Art. 14 punto 3 [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) | non ancora calcolata |
+    | Fondo sanitario | Art. 14 punto 4 [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) | non ancora calcolata |
+    | Previdenza complementare | Allegato 15 art. 8 | calcolata |
 
-    - No CCNL signed by AIEG or Acigraf is on the CNEL archive; the values are those of the Assografici, AIE, ANES CCNL (G011): name and signatories corrected, the ccnl_id kept.
-    - Night holiday overtime 60% (was 80%).
-    - Leave 27 days on six days, 22.5 on five (was 20).
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi sindacali retribuiti | Allegato 13 punto 1.1 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 13 punto 1.2 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 13 punto 3 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 16 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 20 | non ancora calcolata |
+    | Trattenute sindacali | Art. 19 | non ancora calcolata |
 
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** The hourly divisor of operai and impiegati against Parte seconda art. 3 (p. 84) and Parte terza art. 3 (p. 96) of the signed 2021 text.
+??? note "Fine del rapporto e TFR: 11 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 26 e | non ancora calcolata |
+    | Preavviso | Parte seconda art. 11 | non ancora calcolata |
+    | Preavviso | Parte terza art. 13 | non ancora calcolata |
+    | Preavviso | Trasferimento di azienda — Cessazione di attività | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 9 art. 15 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Allegato 9 art. 17 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 9 art. 19 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 9 art. 22 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 9 art. 23 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 44 | calcolata, lettura da confermare |
 
-    - The bundle divided every worker's pay by 173. Only the operai do (Parte seconda art. 3: 'dividendo gli importi mensili stessi per 173'); the impiegati divide by 170 (Parte terza art. 3), 156 on the night-shift schedule. The impiegati now take 170; the night-shift 156 is not modelled.
+??? note "Altro: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a domicilio | Art. 47 c | non ancora calcolata |
+    | Lavoro a domicilio | Art. 47 d | non ancora calcolata |
+    | Lavoro a domicilio | Art. 47 e | non ancora calcolata |
 
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** The editori levels: minimi, contingenza, EDR, TEM increments 2024-2026 and seniority increments.
+## Per saperne di più
 
-    - The bundle modelled only the grafici levels. The same file prints the editori minimi (p. 146), their contingenza (p. 150), the EDR (p. 147), the TEM increments 2024-2026 (p. 19) and the scatti (Parte seconda and terza art. 9): the nine editori levels Q and 1-8 are added on a ladder of their own, as ED-prefixed codes.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** The night-shift hourly divisor of the impiegati, Parte terza art. 3.
-
-    - The impiegati on the night shift took 170. Parte terza art. 3 (p. 96) sets 156 for the hours of the night shift, whose week is 36 hours (Parte prima art. 27, p. 57).
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: Parte seconda art. 2, PDF p. 101 and 102, and Parte terza art. 2, p. 114 and 115 (page images of p. 102 and 114).
-
-    - Overtime on a Sunday with the rest on another day took the weekday 35%: the Sunday is festivo, 60%.
-    - 35% and 60% match the text.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `EDQ` | Quadro (editori) | € 2,790.87 | 2026-07-01 |
-| `ED1` | Level 1 (editori) | € 2,780.28 | 2026-07-01 |
-| `ED2` | Level 2 (editori) | € 2,426.32 | 2026-07-01 |
-| `ED3` | Level 3 (editori) | € 2,307.00 | 2026-07-01 |
-| `ED4` | Level 4 (editori) | € 2,186.76 | 2026-07-01 |
-| `ED5` | Level 5 (editori) | € 2,063.70 | 2026-07-01 |
-| `ED6` | Level 6 (editori) | € 1,804.85 | 2026-07-01 |
-| `ED7` | Level 7 (editori) | € 1,602.87 | 2026-07-01 |
-| `ED8` | Level 8 (editori) | € 1,424.42 | 2026-07-01 |
-| `Q` | Q — quadro, highest technical or managerial responsibility | € 2,882.10 | 2026-07-01 |
-| `AS` | AS — special grade, senior technical-editorial manager | € 2,834.75 | 2026-07-01 |
-| `A` | A — 6th category worker, production manager | € 2,473.60 | 2026-07-01 |
-| `B1S` | B1S — upper 5th category worker, technical department head | € 2,425.40 | 2026-07-01 |
-| `B1` | B1 — 5th category worker, highly qualified technician | € 2,371.10 | 2026-07-01 |
-| `B2` | B2 — upper 4th category worker, complex equipment operator | € 2,252.02 | 2026-07-01 |
-| `B3` | B3 — 4th category worker, expert graphic technician | € 2,126.84 | 2026-07-01 |
-| `C1` | C1 — 3rd category worker, specialist graphic technician | € 2,002.46 | 2026-07-01 |
-| `C2` | C2 — 3rd category worker, general graphic technician | € 1,827.35 | 2026-07-01 |
-| `D1` | D1 — upper 2nd category worker, qualified operator | € 1,702.42 | 2026-07-01 |
-| `D2` | D2 — 2nd category worker, machine operator | € 1,578.32 | 2026-07-01 |
-| `E` | E — 1st category worker, simple and routine tasks | € 1,446.08 | 2026-07-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 16.01 |
-| `AS` | € 16.01 |
-| `A` | € 16.01 |
-| `B1S` | € 14.46 |
-| `B1` | € 14.46 |
-| `B2` | € 13.94 |
-| `B3` | € 13.43 |
-| `C1` | € 12.91 |
-| `C2` | € 12.39 |
-| `D1` | € 11.88 |
-| `D2` | € 11.36 |
-| `E` | € 10.33 |
-| `EDQ` | € 16.01 |
-| `ED1` | € 16.01 |
-| `ED2` | € 16.01 |
-| `ED3` | € 14.46 |
-| `ED4` | € 13.94 |
-| `ED5` | € 13.43 |
-| `ED6` | € 12.91 |
-| `ED7` | € 11.88 |
-| `ED8` | € 10.33 |
-
-## Apprenticeship
-
-**triennale** (type: `percentage`)
-
-Destination levels: `C2`, `C1`, `B3`, `B2`, `B1`, `B1S`, `A`, `AS`, `Q`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.70 | not applicable |
-| 6 | 12 | 0.75 | not applicable |
-| 12 | 18 | 0.80 | not applicable |
-| 18 | 24 | 0.85 | not applicable |
-| 24 | 30 | 0.90 | not applicable |
-| 30 | 36 | 0.95 | not applicable |
-| 36 | end of track | 1.00 | not applicable |
-
-**biennale** (type: `percentage`)
-
-Destination levels: `D2`, `D1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 4 | 0.70 | not applicable |
-| 4 | 8 | 0.75 | not applicable |
-| 8 | 12 | 0.80 | not applicable |
-| 12 | 16 | 0.85 | not applicable |
-| 16 | 20 | 0.90 | not applicable |
-| 20 | 24 | 0.95 | not applicable |
-| 24 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Ipotesi di accordo CCNL grafici editori 2024-2026 (CNEL G011, accordo 196244) | cnel | 2024-01-01 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196244) |
-| CCNL grafici editoriali 2024-2026, testo (Fistel CISL Veneto) | associazione | 2024-01-01 | [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) |
-
-??? note "Coverage notes"
-    SALARY MODEL: the CCNL Grafica e Editoria Industria (G011) uses a split model with separate paga base (TEM), contingenza (frozen since 1992 per Prot. 31/07/1992), and EDR (10.33 EUR, all levels). The base_salary values in this file are the TOTAL (paga base + contingenza + EDR) per level and tranche, sourced from the official lexplain.it table (all 5 tranches) and kitech.it (July 2026 breakdown). Modeling the total as base_salary produces the same gross_monthly as the split representation. fixed_allowances is empty for all levels (no additional fixed components).
-    
-    CONGLOBATED CHECK: inter-level increase ratios are stable across all 5 tranches (e.g., Q/E = 1.937, C1/E = 1.357 at all dates), confirming a single parametric coefficient system. Contingenza is frozen per level (E=512.87, Q=539.99); EDR=10.33 uniform. Total values from lexplain cross-check with kitech July 2026 breakdown to within ±0.03 EUR (rounding difference).
-    
-    HOURLY DIVISOR: 173. G011 CCNL states orario normale 40 ore medie settimanali (confirmed conflavoro.it CCNL text and ilccnl.it). Formula 40×52/12=173.33→173. Daily divisore convenzionale 26 confirmed by lavoro-economia.it. The exact contractual divisore clause was not retrieved directly from primary text, but the 40h/week is unambiguous; divisor 173 is the correct derived value.
-    
-    TRANCHE DATES: 01.03.2024, 01.09.2024, 01.05.2025, 01.10.2025, 01.07.2026. Values from rinnovo 20.12.2024 (retroactive application). Fonte: lexplain.it (5 tranches, all 12 Grafici levels) and kitech.it (componenti breakdown July 2026).
-    
-    SENIORITY: 5 biennial increments of the amount of the level (Art. 9, CCNL of 19 January 2021: 'L'importo degli aumenti - rapportato a mese - è il seguente: Grafici Gruppo A= € 16,01; B/1S= € 14,46 [...] E= € 10,33'), which the renewal of 19 December 2023 does not amend (its TEM changes the minimums only): the same amounts hold from March 2024, before and after July 2026.
-    
-    SECTOR SCOPE: models the GRAFICI (graphics workers) sector only (12 levels: E, D2, D1, C2, C1, B3, B2, B1, B1S, A, AS, Q). The EDITORI (publishers) sector (9 levels: 8°-0°/Q) with slightly different pay tables is NOT modelled. Coverage marked as layer_1=implemented for Grafici only.
-    
-    ADDITIONAL MONTHS: 13 (tredicesima only). Confirmed by secondary source (lavoro-economia.it / contratticcnl.it). A quattordicesima is not provided for by CCNL G011 Grafici.
-    
-    INPS: reuses 2026-industria.json (Confindustria). AIEG/Acigraf are members of Confindustria; CIGO applicable for the graphic arts industry sector (D.Lgs. 148/2015).
-    
-    APPRENTICESHIP (Art. 26e, Type 2, CCNL 19/01/2021, p.42; confirmed in force in the 20.12.2024 renewal): 'triennale' track (groups C,B,A,Q → levels C2,C1,B3,B2,B1,B1S,A,AS,Q): 36 months / 6 semesters, 70/75/80/85/90/95% then 100%. 'biennale' track (group D → levels D2,D1): 24 months / 6 four-month periods (4 months each), 70/75/80/85/90/95% then 100%. Level E not listed as an apprenticeship destination. EDITORI sector not modelled in this JSON. Source: fistelcisl.it PDF CCNL grafici-editoriali.pdf (p. 41-42).
-    
-    APPRENTICE SENIORITY (X e) Apprendistato, p. 14 of the CCNL 2021-2022): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/grafica-editoria-aieg.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/grafica-editoria-aieg/example.py"
-```
+- [Registro tecnico](register/grafica-editoria-aieg.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

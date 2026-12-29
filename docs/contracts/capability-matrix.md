@@ -18,7 +18,7 @@ index](index.md) and this page all derive from the same registry.
 ## Capabilities
 
 To check a feature, find its row below. To check a specific contract, open
-its page from [CCNL coverage](index.md#matrix). A capability's presence
+its page from [CCNL coverage](register/index.md#tabella). A capability's presence
 does not make an individual result payable; check `result.blockers`.
 
 Each capability has a **scope** on these pages: `core` (computed or decided
@@ -138,4 +138,4 @@ formulas or caller-declared amounts.
 | `pension_fund_contribution` | Previdenza complementare CCNL su adesione e contributo contrattuale | core | net | native | decided | decision | `employment.pension_fund` | ccnl_fund_on_enrolment, ccnl_contractual_contribution | simplified | 252 / 120 / 10 / 0 |
 | `assistance_contribution` | Contributi di assistenza contrattuale per ora retribuita (Cas.Sa.Colf, lavoro domestico) | core | net | native | decided | decision | `facts.contributable_hours` | — | verified | 3 / 0 / 0 / 0 |
 
-For contract-by-contract rows, see the [contracts index](index.md#matrix).
+For contract-by-contract rows, see the [contracts index](register/index.md#tabella).

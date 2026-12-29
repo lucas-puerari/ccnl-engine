@@ -1,259 +1,209 @@
 # CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 14.074 |
 |---|---|
-| **CNEL code** | `C021` |
-| **Sector** | industria |
-| **Family** | `metalmeccanica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2021-12-23 |
-| **Workers** | 14,074 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 12 of 99 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Federorafi
-    - Fim-Cisl
-    - Fiom-Cgil
-    - Uilm-Uil
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 46 verified / 31 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2021-12-23 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-06-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Disciplina speciale Parte prima, Art. 12 - Gratifica natalizia (operai); also Parte terza Art. 8 - Tredicesima mensilità, p. 93 (p. 85): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno, il lavoratore ha diritto a tanti dodicesimi della gratifica natalizia quanti sono i mesi di anzianità di servizio presso l’azienda. La frazione di mese superiore ai 15 giorni viene considerata a questi effetti come mese intero.". Match: more_than 15.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** Minimum pay from 1 October 2026 against the table of the signed 2026 renewal (scanned page 4 read as an image, checked against the FIOM-CGIL table of the same amounts). AI review only.
-
-    - Added the minimums of 01/10/2026, 01/06/2027 and 01/06/2028 for levels 2 to 7 (7Q as 7); each equals the minimum of June 2025 plus the increment of the table 'Incrementi mensili' on the same page (2ª: 1574,39 + 42,85 = 1617,24).
-    - Limitation renewal_2026_tables resolved.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 9 values found verbatim on the cited pages and marked verified; 21 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (disciplina apprendistato, art. 6, PDF p. 119): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant IND_FUNZIONE = false: La retribuzione dell’apprendista è il minimo contrattuale del livello progressivo; qualifiche conseguibili solo dalla 3a alla 6a categoria: livello 7 e quadri 7Q non apprendibili.
-    - apprenticeship_pct_relevant IND_FUNZIONE_QUADRI = false: La retribuzione dell’apprendista è il minimo contrattuale del livello progressivo; qualifiche conseguibili solo dalla 3a alla 6a categoria: livello 7 e quadri 7Q non apprendibili.
-    - Clause: Il livello di inquadramento iniziale del lavoratore sarà inferiore di due livelli rispetto a quello di
-destinazione. La retribuzione sarà corrispondente a quella minima contrattuale prevista per il livello
-iniziale di inquadramento. Trascorso un terzo del periodo di apprendistato la retribuzione e
-l’inquadramento saranno corrispondenti a quella minima contrattuale prevista per il livello superiore
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:night], bands[3:night_shift], bands[4:holiday], bands[5:sunday], bands[6:rest_day], travel.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.
-
-    - Art. 6, Parte prima (pp. 80-81) and Parte terza (p. 91): 'prime due ore 25%, ore successive 30%', with overtime 'contenuto in due ore giornaliere e otto settimanali'. OT_DIURNO_EXTRA had a weekly threshold of 8, which the engine read as 8 hours worked in the week (30% from the first overtime hour). The two hours are daily: the band now has hour_threshold_per_day 2 and no weekly threshold.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** The night, holiday and Saturday overtime bands against art. 6 of the signed text.
-
-    - Art. 6, Parte prima (PDF pp. 80-81) and Parte terza (p. 91), and the single article of the renewal of 23 December 2021 from 1 January 2022 (p. 14, read by OCR): overtime 25% for the first two hours and 30% after, work between 22 and 6 20% in rotating shifts and 30% outside them, holiday 45% (Parte terza 50%), holiday overtime 55%. No rate for night overtime and no clause on cumulation.
-    - OT_NOTTURNO 0.50 had no source in the text (it matches the metalmeccanico table, not this one). Replaced by the overtime premium plus the 22-6 premium, by the turnista column: 55% and 60% past the second daily hour outside shifts, 45% and 50% in rotating shifts. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); the reading of the higher premium alone (30%, or 20%) is the alternative, and the combined holiday-overtime row (55% < 25% + 45%) is the counterpoint, recorded in the provenance.
-    - OT_FESTIVO 0.55 confirmed and sourced; it now also applies to Sunday overtime (art. 5: the Sundays are festivi), which the engine otherwise paid with the weekday bands.
-    - Art. 6 (p. 81; Parte terza p. 91; renewal 2021 pp. 14-15): in a Monday-to-Friday week the Saturday overtime is paid 40% 'per tutte le ore lavorate nella giornata del sabato'. The bundle had no Saturday band, so the engine paid it with the weekday bands (25%): added OT_SABATO 0.40 (saturday kind).
-    - Night-holiday overtime has no band (the text prints none); such an event still needs an explicit multiplier.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Whether the coverage notes say that night-holiday overtime is left to the caller.
-
-    - Art. 6 (PDF pp. 80-81) prints overtime 25%/30%, 22-6 work 30% (20% in rotating shifts), holiday 45% and holiday overtime 55%, and no row for night holiday overtime. The bundle rightly holds no night_holiday band, but only the review of the overtime rates said so: added an info note on the overtime capability that the text is silent and the caller states the multiplier.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of Parte prima art. 7 (renewal of 10 February 2026) and Parte terza art. 11 (CCNL of 18 May 2017).
-
-    - The notice was not encoded; the renewal of 2026 sets the operai notice in working days and the sickness and injury suspend a dismissal notice only.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** The daily hour threshold of the overtime bands: which hours of the day it counts.
-
-    - Overtime is the work 'eseguito dopo l'orario giornaliero' and row a) pays 25% for the 'prime due ore' and 30% for the 'ore successive' (2017 text, p. 81; art. 5 ter of the 2026 renewal, p. 19, read on the page): the hours of a day. The engine now places them from the events of the day; the notes that called the tier unpaid are corrected.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Cometa: art. 44 of the renewal of 23 December 2021 (p. 8, page image) and of the 2017 text (PDF pp. 69-70), with the fund's nota informativa Parte I and its vademecum for the employers, October 2026 (pp. 10-12).
-
-    - The fund was not modelled: employer 2% (2.2% under 35), worker 1.2%, and the one-off fee of 5.16 EUR each of art. 44.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The passages from the second to the third category by the months at it (art. 4 C, points II and III, PDF pp. 37-38), and the two renewals for a change of them.
-
-    - A worker past the months of a passage was paid at the level before with no word on it.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The tables of December 2024 and June 2025 come from the CCNL of 23 December 2021, signed before the window: no 5% tax before October 2026.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `7Q` | Level 7Q — top-level quadri | € 2,624.22 | 2028-06-01 |
-| `7` | Level 7 — quadri with significant managerial functions | € 2,624.22 | 2028-06-01 |
-| `6` | Level 6 — employees with managerial functions or specialist technicians | € 2,413.48 | 2028-06-01 |
-| `5S` | Level 5 Superior — workers with qualified executive autonomy | € 2,245.12 | 2028-06-01 |
-| `5` | Level 5 — highly specialised workers and white-collar employees | € 2,103.47 | 2028-06-01 |
-| `4` | Level 4 — specialist workers and qualified employees | € 1,968.91 | 2028-06-01 |
-| `3` | Level 3 — skilled workers and employees | € 1,892.24 | 2028-06-01 |
-| `2` | Level 2 — general workers and clerical employees | € 1,717.48 | 2028-06-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `2` | € 21.59 |
-| `3` | € 25.05 |
-| `4` | € 26.75 |
-| `5` | € 29.64 |
-| `5S` | € 32.43 |
-| `6` | € 36.41 |
-| `7` | € 40.96 |
-| `7Q` | € 40.96 |
-
-## Apprenticeship
-
-**professionalizzante_standard** (type: `percentage`)
-
-Destination levels: `2`, `3`, `4`, `5`, `5S`, `6`, `7`, `7Q`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.85 | not applicable |
-| 12 | 24 | 0.90 | not applicable |
-| 24 | end of track | 0.95 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf | altro | 2021-12-23 | [↗](https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf) |
-| https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf | altro | 2017-05-18 | [↗](https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf) |
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=51 | tabella_retributiva | — | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=51) |
-
-??? note "Coverage notes"
-    SALARY MODEL: conglobated (table minimum inclusive of contingenza and EDR). Source: CCNL 2021 PDF (UILM, signed 23/12/2021), pay tables pp. 4-5. Three tranches from primary source (Jun 2022, Jun 2023, Dec 2024); fourth tranche (Jun 2025) from kitech.it (secondary).
-    
-    LEVEL 1a REMOVED from 1 June 2022. Art. 4 of the 2021 renewal: workers at level 1a are reclassified to level 2a. The minimum active level post-June 2022 is level 2 (formerly 2a, €1363.86/month). Source: CCNL 2021 PDF Art. 4.
-    
-    HOURLY DIVISOR 173: confirmed by three independent primary sources — (1) CCNL 2021 PDF Annex 9 apprenticeship ('divisore 173'); (2) CCNL 2017 PDF Art. parental leave ('un centosettantreesimo 1/173'); (3) back-calculation on level 7a tables: 2083.89 / 173 = 12.05 EUR/h.
-    
-    ADDITIONAL MONTHS: 13 (tredicesima). Source: CCNL 2021 PDF, Annex 9 Art. 7 which refers to the CCNL provisions on the tredicesima.
-    
-    SENIORITY INCREMENTS: primary source — CCNL 2017 PDF (draft agreement 18/05/2017), General Provisions Section Three 'Aumenti Periodici di Anzianità', 'Valori mensili in vigore dal 1° gennaio 2002'. Confirmed: biennial cadence (24 months), maximum 5 bienniums per category. The 2021 renewal did not modify the increment amounts (not mentioned in the renewal economic clauses). Level Superior (5S) increment = 32.43 EUR confirmed from primary source — value 13.43 on secondary aggregators is incorrect. 7Q increment = 40.96 assumed equal to 7a (no explicit distinction in primary source).
-    
-    APPRENTICESHIP: three-period percentage (85%/90%/95%), standard duration 36 months. Primary source: CCNL 2021 PDF Annex 9 'Apprendistato professionalizzante'. Art. 4 Annex 9: 85% (months 1-12), 90% (months 13-24), 95% (months 25-36). Divisor 173 confirmed in the same Annex. The 36 months are stated as maximum duration; shorter individual contracts would pro-rate the bands — modelled as a fixed standard track (full 36 months).
-    
-    RENEWAL 2026 (ipotesi signed 10/02/2026, art. 47, p. 4): the minimums from 01/10/2026, 01/06/2027 and 01/06/2028; the 2021 tables govern until 30/09/2026. The agreement (p. 3) raises a year's minimums further when the IPCA adjustment exceeds its increments: the printed minimums are modelled. The welfare credit of art. 5 (200 EUR a year, 220 from 2028) is a benefit in kind outside the pay. The 2002 seniority increments and the function allowances of levels 7 and 7Q are not changed by the renewal.
-    
-    JUNE 2025 TRANCHE: values confirmed by two independent secondary sources — kitech.it (category 51) and ilccnl.it (tabelle retributive page, 2025-06-01 data). Both show identical amounts: 2=1574.39, 3=1734.59, 4=1804.87, 5=1928.22, 5S=2058.07, 6=2212.40, 7=2405.58, 7Q=2405.58. 10.54% increase consistent with IPCA+TEM mechanism in Art. 3 CCNL 2021. Cross-confirmed by FIOM-CGIL announcement (fiom-cgil.it, Jun 2025) citing the same mechanism.
-    
-    FUNCTION ALLOWANCE levels 7 and 7Q: Level 7=59.39 EUR/month, 7Q=114.00 EUR/month. Confirmed stable since 2017 by studiocerbone.com (tabella retributiva page, data from June 2017 onwards) and kitech.it. The 2021 renewal did not modify these allowances (not mentioned in the economic clauses). CCNL 2021 PDF Art. 4 and Annex 9 confirm the 7Q structure but do not re-state the allowance amounts (unchanged since prior contract).
-    
-    MINIMUM 7Q equals 7a for all tranches. The CCNL does not publish a separate tabular minimum for the 7Q (Quadri) level: quadri receive the same tabular minimum as 7a workers plus the INDENNITA_FUNZIONE_QUADRI allowance (114.00 EUR/month). This two-part structure (base=7a + separate allowance) is the standard model for quadri levels in Italian industrial CCNLs and is consistent with Art. 44 CCNL 2021 provisions on quadri.
-    
-    INPS: industry sector rates from contribution/2026/industria.json (existing file reused). Employee 9.19% up to 15 employees, 9.49% above; employer (operai): up to 15 employees 30.68%, 16-50 employees 31.28%, >50 employees 31.58% (impiegati and quadri 28.46%, 29.06%, 29.36%) (review of 2026-10-30)
-    
-    COMETA: supplementary pension fund (Art. 44 CCNL 2021 PDF). Employer 2.00% (from Dec 2024), employee 1.20%. Not modelled: parameters.employer_funds holds no COMETA fund for this CCNL, so a PensionFundEnrolment in it is rejected; the engine models CCNL pension funds on enrolment (COMETA in metalmeccanico-federmeccanica) (review of 2026-10-30)
-    
-     Art. 46 (p. 73) and Allegato 9 art. 9 (p. 120) still date the seniority from the qualification, an older wording; either way no increment accrues during the apprenticeship.
-    
-    NIGHT HOLIDAY OVERTIME. Art. 6 (Parte prima PDF pp. 80-81, Parte terza p. 91, renewal of 23 December 2021 p. 14) prints rates for overtime, work between 22 and 6, holiday work and holiday overtime, and none for overtime worked at night on a holiday; it says nothing on how the holiday-overtime and the night premiums combine. The text is silent, so the bundle holds no night_holiday overtime band and does not derive one: the caller states the amount the employer applies with OvertimeEvent.multiplier, and an event of that kind without it is rejected (MissingRuleError).
-    
-    TERMINATION NOTICE: Parte prima art. 7 (2026), operai 15, 20, 30 working days; Parte terza art. 11, impiegati and quadri by category and service; Parte seconda (role parte_seconda at 5 and 5S) takes the Parte terza table. Sickness and injury suspend a dismissal notice only. Levels 2 to 5S hold operai and impiegati: Employment.category selects the ladder, and Employment.roles is asked at 5 and 5S. Service under Parte prima counts 50% in Parte seconda and terza: state the seniority start that weighting gives. The working-day indemnity is a 26th (22nd on a five-day week) of the month per day, the CCNL pays the hours missing; the ferie are not moved out of the notice.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/orafi-argentieri-industria-federorafi.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/orafi-argentieri-industria-federorafi/example.py"
-```
+| **Codice CNEL** | C021 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 12 su 99 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° ottobre 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **7Q** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7Q&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.272,61 € | 2.340,05 € | 2.413,48 € | +73,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=6&shown=2272.61+from+2026-10-01%3B+2340.05+from+2027-06-01%3B+2413.48+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **5S** | 2.114,08 € | 2.176,81 € | 2.245,12 € | +68,31 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=5S&shown=2114.08+from+2026-10-01%3B+2176.81+from+2027-06-01%3B+2245.12+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.980,70 € | 2.039,47 € | 2.103,47 € | +64,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=5&shown=1980.70+from+2026-10-01%3B+2039.47+from+2027-06-01%3B+2103.47+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.853,99 € | 1.909,00 € | 1.968,91 € | +59,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=4&shown=1853.99+from+2026-10-01%3B+1909.00+from+2027-06-01%3B+1968.91+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.781,80 € | 1.834,67 € | 1.892,24 € | +57,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=3&shown=1781.80+from+2026-10-01%3B+1834.67+from+2027-06-01%3B+1892.24+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.617,24 € | 1.665,23 € | 1.717,48 € | +52,25 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=2&shown=1617.24+from+2026-10-01%3B+1665.23+from+2027-06-01%3B+1717.48+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL per gli addetti all'industria orafa, argentiera e della gioielleria, 10 febbraio 2026, firmata (UILM)](https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf), p. 4.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **2** | 21,59 € | 1° giugno 2022 |
+| **3** | 25,05 € | 1° giugno 2022 |
+| **4** | 26,75 € | 1° giugno 2022 |
+| **5** | 29,64 € | 1° giugno 2022 |
+| **5S** | 32,43 € | 1° giugno 2022 |
+| **6** | 36,41 € | 1° giugno 2022 |
+| **7** | 40,96 € | 1° giugno 2022 |
+| **7Q** | 40,96 € | 1° giugno 2022 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 2, 3, 4, 5, 5S, 6, 7, 7Q: professionalizzante standard"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 85% del livello finale |
+    | 12 | 24 | 90% del livello finale |
+    | 24 | fine | 95% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 12 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Art. 47 Elemento perequativo | non ancora calcolata |
+    | Minimo tabellare | Art. 4 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 47 | non ancora calcolata |
+    | Minimo tabellare (4 clausole) | Art. 47 table | calcolata |
+    | Minimo tabellare | Art. 47, table | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte I art. 3 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo (2 clausole) | Parte I art. 2 | non ancora calcolata |
+    | Superminimo aziendale | Art. 10 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Allegato 9 art. 9 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Apprendistato alta formazione art. 7 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 46 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Art. 7 | non ancora calcolata |
+    | Scatti di anzianità | Parte II art. 2 | non ancora calcolata |
+    | Scatti di anzianità | Parte III artt. 2-3 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 12 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Allegato 9 art. 3 | non ancora calcolata |
+    | Apprendistato | Allegato 9 art. 4 | calcolata, lettura da confermare |
+    | Apprendistato | Allegato 9 art. 6 | calcolata, lettura da confermare |
+    | Apprendistato | Apprendistato alta formazione art. 5 | non ancora calcolata |
+    | Apprendistato | Apprendistato primo livello art. 5 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 13 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 4 | calcolata, lettura da confermare |
+    | Categoria di inquadramento (2 clausole) | Art. 4 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 4 C | calcolata |
+    | Categoria di inquadramento | Art. 7 B | non ancora calcolata |
+    | Categoria di inquadramento | Parte III art. 7 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 10 | non ancora calcolata |
+    | Premio di risultato | Art. 7 | non ancora calcolata |
+    | Tredicesima | Parte I art. 12 | calcolata, lettura da confermare |
+    | Tredicesima | Parte III art. 8 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 11 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Art. 5 ter | calcolata |
+    | Lavoro notturno (2 clausole) | Art. 5 ter | calcolata, lettura da confermare |
+    | Orario flessibile | Art. 5 bis | non ancora calcolata |
+    | Pausa retribuita | Art. 5 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. Reperibilità | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 5 ter | calcolata |
+    | Straordinario | Parte I art. 6 | non ancora calcolata |
+    | Tempi di inattività | Art. 40 | non ancora calcolata |
+
+??? note "Domeniche e festività: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 5 ter | calcolata |
+    | Domeniche e festività | Parte I art. 5 | calcolata, lettura da confermare |
+    | Domeniche e festività | Parte III art. 5 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 17 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assenze dal lavoro | Art. 37 | non ancora calcolata |
+    | Ferie | Apprendistato primo livello art. 6 | non ancora calcolata |
+    | Ferie | Parte I art. 11 | calcolata, lettura da confermare |
+    | Ferie | Parte III art. 10 | non ancora calcolata |
+    | Permessi per formazione (2 clausole) | Art. 27 | non ancora calcolata |
+    | Permessi per lutto | Art. 45 | non ancora calcolata |
+    | Permessi per studio | Art. 27 bis | non ancora calcolata |
+    | Permessi per studio | Art. 28 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 5 | non ancora calcolata |
+    | Permessi retribuiti | Art. Banca ore Solidale | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 7 clause 4 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 8 art. 5 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Sez. II art. 1 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Sez. II art. 4 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 34 | non ancora calcolata |
+    | Malattia | Allegato 9 art. 10 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 35 | calcolata, lettura da confermare |
+    | Malattia | Art. 35 | non ancora calcolata |
+    | Malattia | Art. 7 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 33 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 33 ter | non ancora calcolata |
+    | Congedo parentale | Art. 33 bis | calcolata, lettura da confermare |
+
+??? note "Indennità, trasferte e rimborsi: 6 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 36 | non ancora calcolata |
+    | Indennità di funzione | Art. 4 B.6 | calcolata, lettura da confermare |
+    | Indennità di trasferta (2 clausole) | Art. Trasferta | non ancora calcolata |
+    | Tempo di viaggio | Art. Trasferta | non ancora calcolata |
+    | Vitto e alloggio | Art. 12 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (2 clausole) | Art. 6 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Credito welfare (2 clausole) | Art. 43 | non ancora calcolata |
+    | Fondo sanitario | Art. 42 | non ancora calcolata |
+    | Previdenza complementare (2 clausole) | Art. 44 | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 21 | non ancora calcolata |
+    | Trattenute disciplinari | Art. 16 | non ancora calcolata |
+    | Trattenute sindacali | Sez. II art. 6 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Allegato 9 art. 11 | non ancora calcolata |
+    | Preavviso | Parte III art. 11 | calcolata, lettura da confermare |
+    | Preavviso | Parte prima art. 7 | calcolata |
+    | Preavviso | Parte prima art. 7 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Parte I art. 9 | non ancora calcolata |
+
+??? note "Altro: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a domicilio | Allegato 3 clause 4 | non ancora calcolata |
+    | Lavoro a domicilio | Allegato 3 clause 5 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/orafi-argentieri-industria-federorafi.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

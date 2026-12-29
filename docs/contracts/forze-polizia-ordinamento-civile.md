@@ -1,234 +1,159 @@
 # DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 133.775 |
 |---|---|
-| **CNEL code** | `N/A` |
-| **Sector** | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile |
-| **Family** | `forze-polizia` |
-| **Tax sector** | `pubblica-amministrazione` |
-| **Last renewal** | 2025-03-24 |
-| **Workers** | 133,775 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 16 of 64 |
+| **Codice CNEL** | N/A |
+| **Ultimo rinnovo** | 24 marzo 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 16 su 64 |
+| **Ultimo controllo** | 24 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - Presidenza del Consiglio dei Ministri
-    - SIULP
-    - SAP
-    - SIAP
-    - FSP Polizia di Stato
-    - Federazione COISP-MOSAP
-    - SILP CGIL
-    - SAPPE
-    - SINAPPE
-    - OSAPP
-    - UILPA PP
-    - USPP
-    - CISL FNS
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
 
-## Coverage
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **COMM CAPO** | 2.576,06 € | 2.602,52 € | +26,46 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=COMM_CAPO&shown=2576.06+from+2026-01-01%3B+2602.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOST COMM COORD** | 2.533,27 € | 2.559,29 € | +26,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOST_COMM_COORD&shown=2533.27+from+2026-01-01%3B+2559.29+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **COMMISSARIO** | 2.533,27 € | 2.559,29 € | +26,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=COMMISSARIO&shown=2533.27+from+2026-01-01%3B+2559.29+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOST COMM** | 2.456,24 € | 2.481,47 € | +25,23 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOST_COMM&shown=2456.24+from+2026-01-01%3B+2481.47+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISP SUP 8A** | 2.396,33 € | 2.420,95 € | +24,62 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ISP_SUP_8A&shown=2396.33+from+2026-01-01%3B+2420.95+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISP SUPERIORE** | 2.353,54 € | 2.377,72 € | +24,18 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ISP_SUPERIORE&shown=2353.54+from+2026-01-01%3B+2377.72+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VICE COMM** | 2.340,70 € | 2.364,75 € | +24,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=VICE_COMM&shown=2340.70+from+2026-01-01%3B+2364.75+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISP CAPO** | 2.285,08 € | 2.308,55 € | +23,47 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ISP_CAPO&shown=2285.08+from+2026-01-01%3B+2308.55+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOV CAPO COORD** | 2.242,28 € | 2.265,32 € | +23,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOV_CAPO_COORD&shown=2242.28+from+2026-01-01%3B+2265.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISPETTORE** | 2.242,28 € | 2.265,32 € | +23,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ISPETTORE&shown=2242.28+from+2026-01-01%3B+2265.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOV CAPO 4A** | 2.152,42 € | 2.174,53 € | +22,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOV_CAPO_4A&shown=2152.42+from+2026-01-01%3B+2174.53+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VICE ISP** | 2.135,30 € | 2.157,24 € | +21,94 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=VICE_ISP&shown=2135.30+from+2026-01-01%3B+2157.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOV CAPO** | 2.126,75 € | 2.148,59 € | +21,84 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOV_CAPO&shown=2126.75+from+2026-01-01%3B+2148.59+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTE CAPO COORD** | 2.079,68 € | 2.101,04 € | +21,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ASSISTENTE_CAPO_COORD&shown=2079.68+from+2026-01-01%3B+2101.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **SOVRINTENDENTE** | 2.079,68 € | 2.101,04 € | +21,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOVRINTENDENTE&shown=2079.68+from+2026-01-01%3B+2101.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTE CAPO 5A** | 2.002,65 € | 2.023,22 € | +20,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ASSISTENTE_CAPO_5A&shown=2002.65+from+2026-01-01%3B+2023.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VICE SOV** | 1.998,37 € | 2.018,90 € | +20,53 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=VICE_SOV&shown=1998.37+from+2026-01-01%3B+2018.90+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTE CAPO** | 1.994,09 € | 2.014,58 € | +20,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ASSISTENTE_CAPO&shown=1994.09+from+2026-01-01%3B+2014.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTE** | 1.917,07 € | 1.936,76 € | +19,69 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ASSISTENTE&shown=1917.07+from+2026-01-01%3B+1936.76+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AGENTE SCELTO** | 1.857,16 € | 1.876,24 € | +19,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE_SCELTO&shown=1857.16+from+2026-01-01%3B+1876.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AGENTE** | 1.801,53 € | 1.820,04 € | +18,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE&shown=1801.53+from+2026-01-01%3B+1820.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027)](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf), p. 29.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+## Cosa prevede il contratto
 
-5 documented simplification(s) and 1 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-## Assurance
+??? note "Paga base: 10 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno pensionabile | Art. 4 | non ancora calcolata |
+    | Assegno pensionabile | Art. 4 | non cambia la busta paga |
+    | Assegno pensionabile | Art. 4(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Assegno pensionabile | Art. 4(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. 2(1) | non cambia la busta paga |
+    | Minimo tabellare | Art. 2(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Minimo tabellare | Art. 2(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Minimo tabellare | Art. 2(3) | calcolata |
+    | Minimo tabellare | Art. 2(3) | non cambia la busta paga |
+    | Minimo tabellare | Art. 2(3) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 73 verified / 130 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di anzianità | Art. 5 | calcolata |
+    | Indennità di anzianità | Art. 8 | calcolata |
 
-## Freshness
+??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Tredicesima | Art. 3(1) | calcolata, lettura da confermare |
 
-| | |
-|---|---|
-| **Last renewal** | 2025-03-24 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-01-01 |
+??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Art. 14 | calcolata, lettura da confermare |
+    | Straordinario | Art. 6 | calcolata |
+    | Straordinario | Art. 6(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Straordinario | Art. 6(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Straordinario | Art. 6(3) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Straordinario | Art. 8 | non cambia la busta paga |
 
-## Review history
+??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 15 | calcolata, lettura da confermare |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+??? note "Ferie, permessi e congedi: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 25 | calcolata |
+    | Ferie | Art. 28 | non ancora calcolata |
+    | Permessi brevi | Art. 10 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
+    | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Functional seniority allowance annual tables, targeted amendment and stipend conversion convention.
+??? note "Malattia e infortunio: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Malattia | Art. 16 | non ancora calcolata |
+    | Malattia | Art. 17 | non ancora calcolata |
+    | Malattia | Art. 29 | non ancora calcolata |
 
-    - The allowance is paid on the thirteenth; the source does not print the installment divisor. Disciplinary and special-rank eligibility remains limited.
+??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo parentale | Art. 19 | non ancora calcolata |
+    | Congedo parentale | Art. 26 | non ancora calcolata |
+    | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Rimborso spese per asilo nido | Art. 20 | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Indennità, trasferte e rimborsi: 29 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità artificieri | Art. 20 | non ancora calcolata |
+    | Indennità di bilinguismo | Art. 12 | non ancora calcolata |
+    | Indennità di comando | Art. 14 | non ancora calcolata |
+    | Indennità di comando | Art. 15 | non ancora calcolata |
+    | Indennità di controllo del territorio | Art. 16 | calcolata |
+    | Indennità di missione | Art. 13 | non ancora calcolata |
+    | Indennità di missione | Art. 9 | calcolata, lettura da confermare |
+    | Indennità di missione | Art. 9 | non ancora calcolata |
+    | Indennità di pattuglia | Art. 9 | non ancora calcolata |
+    | Indennità di rischio | Art. 10 | non ancora calcolata |
+    | Indennità di rischio | Art. 11 | non ancora calcolata |
+    | Indennità di rischio | Art. 7 | non ancora calcolata |
+    | Indennità di soccorso alpino | Art. 21 | non ancora calcolata |
+    | Indennità di specializzazione | Art. 11 | non ancora calcolata |
+    | Indennità di specializzazione | Art. 12 | non ancora calcolata |
+    | Indennità di specializzazione | Art. 13 | non ancora calcolata |
+    | Indennità di specializzazione | Art. 16 | non ancora calcolata |
+    | Indennità di trasferimento | Art. 14 | non ancora calcolata |
+    | Indennità di trasferimento | Art. 23 | non ancora calcolata |
+    | Indennità istruttori di paracadutismo | Art. 15 | non ancora calcolata |
+    | Indennità operativa | Art. 11 | non ancora calcolata |
+    | Indennità operativa | Art. 8 | non ancora calcolata |
+    | Indennità penitenziaria | Art. 10 | non ancora calcolata |
+    | Indennità per operazioni speciali | Art. 13 | non ancora calcolata |
+    | Indennità per operazioni speciali | Art. 9 | non ancora calcolata |
+    | Indennità per servizio penitenziario | Art. 18 | non ancora calcolata |
+    | Indennità per servizio penitenziario | Art. 19 | non ancora calcolata |
+    | Indennità per specialisti informatici | Art. 17 | non ancora calcolata |
+    | Maggiorazione fissa di polizia | Art. 11(4) | non ancora calcolata |
 
-    - Applied: bands[0:night], bands[1:holiday], bands[2:rest_day].
-    - Left out: hourly_base: no method; bands[3:day_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); bands[4:night_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); travel: kind bands applied by hand.
+??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Buoni pasto | Art. 7 | non ancora calcolata |
 
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The indennità di missione against DPR 57/2022 art. 9.
+## Per saperne di più
 
-    - The file had no travel allowance.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.
-
-    - 2 bands had no hours_paid_apart.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Renewal 2025-2027 stipends and overtime (D.P.R. 226/2026), the 2024 overtime (D.P.R. 53/2025 art. 6), the thirteenth monthly payment, the functional allowance of the intermediate and coordinator ranks, the art. 16 territory-control shift allowance and the aspettativa per infermità.
-
-    - The 2025-2027 stipend periods were missing; the overtime bands were percentages with no source, the decrees fix an hourly amount by qualifica.
-    - Seven ranks had no functional allowance; the sickness rule (270 days at full pay) had no source: D.P.R. 3/1957 art. 68 gives 12 months full and 6 at half pay.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Leaves the administration pays itself: D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022), Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.
-
-    - The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** What a day without pay takes off: the decrees of the police searched for a daily pay, then the rules of the State on the parts of a monthly pay.
-
-    - The divisor was 26 with no clause behind it; both rules of the State count thirtieths. No text names a day of absence: the record stays derived.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: D.P.R. 10 gennaio 1957 n. 3, art. 40 (Normattiva, testo vigente al 24/12/2026), Art. 40 c. 1 D.P.R. 3/1957; L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.
-
-    - Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `COMM_CAPO` | Commissario Capo (param 150,50) | € 2,602.52 | 2027-01-01 |
-| `SOST_COMM_COORD` | Sostituto Commissario Coordinatore (param 148,00) | € 2,559.29 | 2027-01-01 |
-| `COMMISSARIO` | Commissario (param 148,00) | € 2,559.29 | 2027-01-01 |
-| `SOST_COMM` | Sostituto Commissario (param 143,50) | € 2,481.47 | 2027-01-01 |
-| `ISP_SUP_8A` | Ispettore Superiore con 8 anni di qualifica (param 140,00) | € 2,420.95 | 2027-01-01 |
-| `ISP_SUPERIORE` | Ispettore Superiore (param 137,50) | € 2,377.72 | 2027-01-01 |
-| `VICE_COMM` | Vice Commissario (param 136,75) | € 2,364.75 | 2027-01-01 |
-| `ISP_CAPO` | Ispettore Capo (param 133,50) | € 2,308.55 | 2027-01-01 |
-| `SOV_CAPO_COORD` | Sovrintendente Capo Coordinatore (param 131,00) | € 2,265.32 | 2027-01-01 |
-| `ISPETTORE` | Ispettore (param 131,00) | € 2,265.32 | 2027-01-01 |
-| `SOV_CAPO_4A` | Sovrintendente Capo con 4 anni di qualifica (param 125,75) | € 2,174.53 | 2027-01-01 |
-| `VICE_ISP` | Vice Ispettore (param 124,75) | € 2,157.24 | 2027-01-01 |
-| `SOV_CAPO` | Sovrintendente Capo (param 124,25) | € 2,148.59 | 2027-01-01 |
-| `ASSISTENTE_CAPO_COORD` | Assistente Capo Coordinatore (param 121,50) | € 2,101.04 | 2027-01-01 |
-| `SOVRINTENDENTE` | Sovrintendente (param 121,50) | € 2,101.04 | 2027-01-01 |
-| `ASSISTENTE_CAPO_5A` | Assistente Capo con 5 anni di qualifica (param 117,00) | € 2,023.22 | 2027-01-01 |
-| `VICE_SOV` | Vice Sovrintendente (param 116,75) | € 2,018.90 | 2027-01-01 |
-| `ASSISTENTE_CAPO` | Assistente Capo (param 116,50) | € 2,014.58 | 2027-01-01 |
-| `ASSISTENTE` | Assistente (param 112,00) | € 1,936.76 | 2027-01-01 |
-| `AGENTE_SCELTO` | Agente Scelto (param 108,50) | € 1,876.24 | 2027-01-01 |
-| `AGENTE` | Agente (param 105,25) | € 1,820.04 | 2027-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 1 months
-
-**Maximum:** 0 increments
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks · seniority · impact yes · resolved"
-    Functional seniority allowance at 17, 27 and 32 years (D.P.R. 51/2009 art. 8): the annual measure / 12, also paid in the thirteenth. Every rank holds the row of its ruolo; commissioners only with the promoted_from_lower_rank role (art. 8 c. 3); the 'coordinatore' increment of D.P.R. 57/2022 art. 5 from four years after the denomination (level_started_on).
-
-    **Applies when:** `seniority` applies.
-
-    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the service that counts is the service without demerit (D.P.R. 51/2009 art. 8 c. 4) less the years D.P.R. 254/1999 art. 5 c. 3 excludes (a sanction above the deplorazione, a judgement below buono in the two years before the threshold); the caller states it as the recognised seniority (Employment.seniority). The intermediate ranks take the row of their ruolo (worker-favourable reading); the commissioner origin is the promoted_from_lower_rank role.
-
-!!! note "forze-polizia-ordinamento-civile/ctps_rates_proxy · inps_employer · impact unknown · resolved"
-    aliquote INPS/CTPS — dipendente 8,80%, datore 24,20% — proxy dal file 2026-pubblica-amministrazione.json già presente; verificare circolare INPS annuale per valori esatti (regime CTPS ex-INPDAP, identico a PA ordinaria).
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Resolved (review of 2026-10-30): the CTPS rates of the bundle (employer 24.20%, employee 8.80%) are read from the INPS page 'I contributi dei dipendenti pubblici' (contribution/2026/pubblica-amministrazione.json, inps.provenance, verified, checked on 2026-10-09 and 2026-10-17), as for funzioni-centrali-aran/ctps_rates_proxy.
-
-!!! note "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr · base_salary · impact yes · resolved"
-    Triennio 2025-2027: D.P.R. 13 ottobre 2026 n. 226 (GU 4 dicembre 2026, SO 44/L) fixes the punto parametrale at EUR 200.90 from 2025-01-01, 205.40 from 2026-01-01 and 207.51 from 2027-01-01 (art. 2) and the hourly overtime measures (art. 6). The stipend values include the indennità di vacanza contrattuale already paid (art. 2 c. 5); the arrears are the difference from earlier payslips, a fact of the payroll.
-
-    **Applies when:** `base_salary` applies; from 2025-01-01.
-
-    **Remediation:** Resolved (review of 2026-12-07): the 2025, 2026 and 2027 stipend periods of every level are read from the D.P.R. 226/2026 art. 2 tables (sha256 30b0b583...), each annual value checked against parametro x punto.
-
-### Without monetary impact
-
-!!! note ""
-    cnel_code = 'N/A' — il CNEL non assegna codici agli accordi DPR-based (questo comparto è escluso dalla contrattazione collettiva ordinaria ex D.Lgs. 195/1995 e resta in regime di diritto pubblico). Il CNEL medesimo non include questo comparto nel proprio archivio contratti.
-
-!!! note ""
-    valori mensili arrotondati col metodo a due passi (annual = round(param × punto, 2); monthly = round(annual / 12, 2)) per allineamento con le tavole dell'ipotesi di accordo 18/12/2024. Differenza massima da calcolo diretto: 1 centesimo.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| DPR 24 marzo 2025 n. 53, GU n. 91 del 18/04/2025 SO n. 12. Recepimento accordi sindacali triennio 2022-2024 per personale Forze di polizia ad ordinamento civile e militare. In vigore dal 03/05/2025. Testo normativo di riferimento; tavole retributive Art. 6 non direttamente estratte da questo atto — verificare allegati DPR per conferma. I valori sono stati estratti dall'ipotesi di accordo 18/12/2024 (seconda fonte). | altro | 2025-03-24 | [↗](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f) |
-| Ipotesi di accordo sindacale Forze di Polizia ad ordinamento civile triennio 2022/2024 sottoscritta il 18/12/2024 (fonte Autonomi di Polizia). Tavole retributive Art. 6 usate per estrazione dei parametri e valori mensili. | altro | 2024-12-18 | [↗](https://nazionale.autonomidipolizia.it/wp-content/uploads/2024/12/ipotesi-accordo-18-12-2024.pdf) |
-| D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027) | legge | 2026-12-04 | [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) |
-
-??? note "Coverage notes"
-    Primo accordo DPR-based nel repository. Il Comparto Sicurezza-Difesa è disciplinato dal D.Lgs. 195/1995 — non da ARAN né da CCNL. Gli accordi sindacali sono recepiti con DPR (non con CCNL). DPR 53/2025 copre Polizia di Stato (97.931 effettivi, fonte poliziadistato.it 2024) e Corpo di Polizia Penitenziaria (~31.000 effettivi, fonte Rapporto Antigone 2025 / DAP): totale ~129.000 dipendenti.
-    
-    Perimetro DPR 53/2025 — Art. 1: personale non dirigente delle Forze di polizia ad ordinamento civile (Polizia di Stato) e militare (Polizia Penitenziaria). Forze Armate (Esercito, Marina, Aeronautica), Carabinieri e Guardia di Finanza non rientrano.
-    
-    Modello parametrico. Stipendio mensile = param × punto_parametrale_annuo / 12. Punto parametrale: T1 183,6993 €/anno (1/4/2022), T2 184,0659 €/anno (1/7/2022–31/12/2023), T3 195,50 €/anno (1/1/2024–). Fonte: Art. 6 DPR 53/2025 e ipotesi di accordo 18/12/2024.
-    
-    Confirmed consolidated base salary: IIS was incorporated from 1 January 2005 (D.Lgs. 193/2003). The functional seniority allowance is separate from the consolidated base salary and is recorded in fixed_allowances for the sourced standard ranks.
-    
-    `order` assegnato per parametro crescente, non per gerarchia di carriera. Tre inversioni strutturali: Vice Sovrintendente (116,75) > Assistente Capo (116,50); Vice Ispettore (124,75) > Sovrintendente Capo (124,25); Vice Commissario (136,75) < Sostituto Commissario (143,50). Tre parità: SOVRINTENDENTE/ASSISTENTE_CAPO_COORD (121,50), ISPETTORE/SOV_CAPO_COORD (131,00), COMMISSARIO/SOST_COMM_COORD (148,00).
-    
-    divisore orario 156 (36h/settimana) — DPR 18 giugno 2002 n. 164 (orario di lavoro Polizia di Stato), 36h × 52 / 12 = 156. Stessa derivazione degli altri contratti PA.
-    
-    Tredicesima mensilità prevista — additional_months = 13.
-    
-    Apprendistato assente — il reclutamento avviene per concorso pubblico (D.Lgs. 195/1995 art. 6). apprenticeship: [].
-    
-    validity.valid_from = 2022-01-01 (inizio periodo normativo ex Art. 1 DPR 53/2025). Gli effetti retributivi iniziano il 2022-04-01 (prima tranche stipendiale), che coincide con la data valid_from del primo periodo base_salary.
-    
-    Firmatari Polizia di Stato: SIULP, SAP, SIAP, FSP Polizia di Stato (ES-LS-CONSAP-M.P.), Federazione COISP-MOSAP, SILP CGIL. Firmatari Polizia Penitenziaria: SAPPE, SINAPPE, OSAPP, UILPA PP, USPP, CISL FNS. Fonte: testo DPR 53/2025.
-    
-    ASSICURAZIONE SOCIALE VITA. The employers of this CCNL are Amministrazioni dello Stato (the State schools; the forze di polizia), which INPS circ. 104/2014 leaves out of the Assicurazione Sociale Vita (ex ENPDEP): meta.public_life_insurance is false.
-    
-    Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not applied by the engine: it does not stop at the 30 months, and it counts the service-wound days in the 18 months unless the caller leaves them out of the episodes. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/forze-polizia-ordinamento-civile.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/forze-polizia-ordinamento-civile/example.py"
-```
+- [Registro tecnico](register/forze-polizia-ordinamento-civile.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

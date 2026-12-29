@@ -1,265 +1,282 @@
 # CCNL Carta e Cartone — Aziende Industriali (Assocarta)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 56.049 |
 |---|---|
-| **CNEL code** | `G022` |
-| **Sector** | carta-cartone |
-| **Family** | `carta-grafica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2026-02-10 |
-| **Workers** | 56,049 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 10 of 166 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Assocarta
-    - Assografici
-    - SLC-CGIL
-    - Fistel-CISL
-    - Uilcom-UIL
-    - UGL-carta e stampa
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 26 verified / 59 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2026-02-10 |
-| **Last review** | 2026-12-25 |
-| **Latest salary tranche** | 2028-09-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-17 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The minimi di stipendio (TEM + Elemento di Modernizzazione Contrattuale) of the 13 levels: the 1 July 2024 tranche against the table of the ipotesi of 28 July 2021, and the four tranches of the ipotesi of 10 February 2026 (1/4/2026, 1/1/2027, 1/1/2028, 1/9/2028) derived from its C1 increments and parameter scale; both texts as deposited at CNEL.
-
-    - The four tranches of the 2026 renewal (52 periods) are corrected upward by the level's EMC: the file built them on the TEM-only minimo (C1 1835.11 + 125 = 1960.11), dropping the Elemento di Modernizzazione Contrattuale of EUR 20 at C1 (EUR 32.68 at Q, 13.07 at E) that the file's own 2024-07-01 value includes. The signed ipotesi of 10 February 2026 (CNEL 246200, 8-page scan read on the page images) neither abolishes nor conglobates the EMC (Art. 100 bis) and does not amend Art. 49, which defines the stipendio contrattuale as TEM + EMC; it only adds increments 'parametrati su livello C1' of 125 (aprile 2026), 45 (gennaio 2027), 45 (gennaio 2028) and 60 (settembre 2028), p. 8. The signatories' unitary communiqué of 10 February 2026 gives an overall increase of 14,8% (EUR 291 package, 275 on the minimi); ADAPT's analysis (not a signatory) gives +275 = 14,82% on the previous minimo, which is 275 / 1855.11 (with the EMC), not 275 / 1835.11 (14,99%). The values are derived as previous minimo + increment x parameter / 153, with the parameters of the Art. 48 table on p. 3 (Q 250 ... C1 153 ... E 100, the same scale as the 2021 table). On 1/4/2026 the difference from the file equals the level's EMC (e.g. C1 1960.11 -> 1980.11, Q 2882.91 -> 2915.59, B2S +23.82 against an EMC of 23.80 because of a 2-cent rounding in the file's TEM base); on the later dates it also includes the reparametrisation error below. C1 differs by exactly 20.00 on all four dates.
-    - The future tranches of the file (1/1/2027, 1/1/2028, 1/9/2028) were also reparametrised on the ratio of the 2026 minimi (level / C1) instead of the contractual parameter scale (level / 153): e.g. Q +66.19 instead of 45 x 250/153 = 73.53 on 1/1/2027, E +33.44 instead of 29.41; the error grows with the distance from C1 and reaches -0.37 net at E on 1/9/2028 after the EMC offset. The derivation uses the parameter scale the ipotesi refers to.
-    - Ipotesi 28 luglio 2021 (CNEL 138131, p. 46, table image): the 'Minimi dal 1.7.2024' column (TEM + EMC cumulated) matches 12 of the 13 file values; C1S is 1.924,37 against 1924.38 in the file and is corrected.
-    - The coverage note of the file (EMC 'absorbed' into the 2026 paga base, net +105 at C1) is not supported by the signed text and will contradict the corrected values: the maintainer must rewrite it (base_salary = TEM + EMC throughout).
-    - The ruleset now names the CNEL deposit of the text signed by Assocarta, Assografici, SLC-CGIL, Fistel-CISL, Uilcom-UIL and UGL carta e stampa: source_type contracting_party.
-    - Corrected to the printed table: C1S 2024-07-01: 1924.38 -> 1924.37; Q 2026-04-01: 2882.91 -> 2915.59; Q 2027-01-01: 2949.10 -> 2989.12; Q 2028-01-01: 3015.29 -> 3062.65; Q 2028-09-01: 3103.54 -> 3160.69; AS 2026-04-01: 2873.55 -> 2906.09; AS 2027-01-01: 2939.52 -> 2979.33; AS 2028-01-01: 3005.49 -> 3052.57; AS 2028-09-01: 3093.45 -> 3150.22; A 2026-04-01: 2521.80 -> 2549.50; A 2027-01-01: 2579.70 -> 2611.85; A 2028-01-01: 2637.60 -> 2674.20; A 2028-09-01: 2714.79 -> 2757.34; B1 2026-04-01: 2292.49 -> 2317.07; B1 2027-01-01: 2345.12 -> 2372.36; B1 2028-01-01: 2397.75 -> 2427.65; B1 2028-09-01: 2467.92 -> 2501.38; B2S 2026-04-01: 2234.61 -> 2258.43; B2S 2027-01-01: 2285.91 -> 2311.96; B2S 2028-01-01: 2337.21 -> 2365.49; B2S 2028-09-01: 2405.61 -> 2436.86; B2 2026-04-01: 2159.89 -> 2182.63; B2 2027-01-01: 2209.48 -> 2233.81; B2 2028-01-01: 2259.07 -> 2284.99; B2 2028-09-01: 2325.19 -> 2353.23; C1S 2026-04-01: 2034.87 -> 2055.91; C1S 2027-01-01: 2081.59 -> 2103.26; C1S 2028-01-01: 2128.31 -> 2150.61; C1S 2028-09-01: 2190.60 -> 2213.75; C1 2026-04-01: 1960.11 -> 1980.11; C1 2027-01-01: 2005.11 -> 2025.11; C1 2028-01-01: 2050.11 -> 2070.11; C1 2028-09-01: 2110.11 -> 2130.11; C2 2026-04-01: 1826.94 -> 1845.10; C2 2027-01-01: 1868.88 -> 1885.98; C2 2028-01-01: 1910.82 -> 1926.86; C2 2028-09-01: 1966.74 -> 1981.37; C3 2026-04-01: 1732.11 -> 1748.97; C3 2027-01-01: 1771.88 -> 1786.91; C3 2028-01-01: 1811.65 -> 1824.85; C3 2028-09-01: 1864.67 -> 1875.44; D1 2026-04-01: 1656.25 -> 1672.07; D1 2027-01-01: 1694.27 -> 1707.66; D1 2028-01-01: 1732.29 -> 1743.25; D1 2028-09-01: 1782.99 -> 1790.70; D2 2026-04-01: 1561.08 -> 1575.58; D2 2027-01-01: 1596.92 -> 1608.23; D2 2028-01-01: 1632.76 -> 1640.88; D2 2028-09-01: 1680.55 -> 1684.41; E 2026-04-01: 1456.61 -> 1469.67; E 2027-01-01: 1490.05 -> 1499.08; E 2028-01-01: 1523.49 -> 1528.49; E 2028-09-01: 1568.08 -> 1567.71.
-
-??? note "Review 2026-10-31: claude-opus-5-5"
-    **Scope:** The comporto and the sick pay of the CCNL counted over several illnesses (work_rules.sickness_rules), read on the signed text.
-
-    - Art. 70 of the 2021 renewal (CNEL 138131, pp. 40-42) and Art. 89 of the impiegati: comporto 12 months, 180 days of 100% of the net pay and 6 months of 50%, all counted over the 36 months before each day of absence. The file kept 180 days of one illness: corrected to a cumulation over three years.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:day_shift], bands[5:night_shift].
-    - Left out: travel: kind expenses_only applied by hand.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
-
-    - Applied: work_rules.sunday_holidays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Arts. 49 and 100 bis of the CCNL of 2021 (CNEL 138131) against the signed ipotesi of 10/02/2026 (CNEL 246200), read in full by sha256, and the unitary communiqué.
-
-    - The EMC stays in the minimi: no clause of the renewal absorbs it. The residual is resolved.
-
-??? note "Review 2026-12-17: claude-opus-5-5"
-    **Scope:** Art. 31 and art. 95 of the 2021 text (IPSOA reproduction) by sha256; the ipotesi of 10 February 2026 (CNEL 246200) by OCR, for work_rules.notice.
-
-    - Art. 31 bands encoded as derived: the full text is a third-party reproduction, the 2026 renewal an ipotesi that leaves arts. 31 and 95 unchanged.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Art. 11 of the 2021 text (IPSOA reproduction) by sha256, for work_rules.union_dues; the ipotesi of 10 February 2026 (CNEL 246200) checked by OCR for amendments.
-
-    - The union dues of art. 11 were missing: 1% of the contractual salary each month, encoded as derived (third-party reproduction).
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** 4 October in the ipotesi of 10 February 2026, PDF pp. 1 and 4 (page images).
-
-    - 4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 21, PDF p. 35 and 36, and art. 41 of the renewal of 2026, p. 3 (page images); art. 49, p. 151 (text layer).
-
-    - Overtime on a holiday was 80%, the rate of the Sunday with the rest on another day: 55%.
-    - Overtime on that Sunday was 30%: 80%.
-    - Overtime on a holiday at night had no rate and was refused: 55%.
-    - 30% by day and 55% at night match.
-    - Not modelled: the minimum of three and four hours of the overtime apart from the normal time.
-
-??? note "Review 2026-12-25: claude-opus-5-6"
-    **Scope:** The sick days that count for the comporto and the pay: art. 70 of the signed renewal of 2021, p. 42, and the article of the impiegati of the printed text, p. 88 (page images).
-
-    - The hospital stays, the therapies and the absences over a month (90 days at most) counted like the others: now out of both counts.
-    - The absences of up to 3 days counted once: now twice from the fifth.
-    - The half pay of the second six months topped up INPS: it is owed on the days INPS does not pay.
-    - The sha256 of the renewal of 2021 in the review of 31 October 2026 was not that of the decoded PDF: corrected.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q` | Q — executive manager, maximum technical or managerial responsibility | € 3,160.69 | 2028-09-01 |
-| `AS` | AS — special level, senior technical manager | € 3,150.22 | 2028-09-01 |
-| `A` | A — 6th category worker, production process supervisor | € 2,757.34 | 2028-09-01 |
-| `B1` | B1 — 5th category worker, highly qualified technician | € 2,501.38 | 2028-09-01 |
-| `B2S` | B2S — 4th category worker (super), plant-responsible technician | € 2,436.86 | 2028-09-01 |
-| `B2` | B2 — 4th category worker, technician with advanced specialisation | € 2,353.23 | 2028-09-01 |
-| `C1S` | C1S — 3rd category worker (super), highly specialised operator | € 2,213.75 | 2028-09-01 |
-| `C1` | C1 — 3rd category worker (higher grade), specialised operator | € 2,130.11 | 2028-09-01 |
-| `C2` | C2 — 3rd category worker, assigned to specialised processing | € 1,981.37 | 2028-09-01 |
-| `C3` | C3 — 3rd category worker, assigned to semi-specialised processing | € 1,875.44 | 2028-09-01 |
-| `D1` | D1 — 2nd category worker (higher grade), qualified operator | € 1,790.70 | 2028-09-01 |
-| `D2` | D2 — 2nd category worker, auxiliary machinery operator | € 1,684.41 | 2028-09-01 |
-| `E` | E — 1st category worker, simple and executive tasks | € 1,567.71 | 2028-09-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 15.49 |
-| `AS` | € 15.49 |
-| `A` | € 15.49 |
-| `B1` | € 13.94 |
-| `B2S` | € 13.69 |
-| `B2` | € 13.69 |
-| `C1S` | € 13.43 |
-| `C1` | € 13.43 |
-| `C2` | € 13.17 |
-| `C3` | € 12.91 |
-| `D1` | € 12.39 |
-| `D2` | € 11.88 |
-| `E` | € 11.62 |
-
-## Apprenticeship
-
-**triennale** (type: `percentage`)
-
-Destination levels: `C3`, `C2`, `C1`, `C1S`, `B2`, `B2S`, `B1`, `A`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.70 | not applicable |
-| 6 | 12 | 0.75 | not applicable |
-| 12 | 18 | 0.80 | not applicable |
-| 18 | 24 | 0.85 | not applicable |
-| 24 | 30 | 0.90 | not applicable |
-| 30 | end of track | 0.95 | not applicable |
-
-**biennale_categoria_D** (type: `percentage`)
-
-Destination levels: `D2`, `D1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 4 | 0.70 | not applicable |
-| 4 | 8 | 0.75 | not applicable |
-| 8 | 12 | 0.80 | not applicable |
-| 12 | 16 | 0.85 | not applicable |
-| 16 | 20 | 0.90 | not applicable |
-| 20 | end of track | 0.95 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "carta-cartone-assocarta/emc_absorption_unconfirmed · base_salary · impact unknown · resolved"
-    EMC CHECK: art. 49 of the CCNL of 2021 defines the stipendio as 'i valori del TEM e dell'Elemento di Modernizzazione Contrattuale dei minimi tabellari' (CNEL 138131, p. 44), and art. 100 bis keeps the EMC as a voce of the minimi. The signed ipotesi of 10/02/2026 (CNEL 246200, read in full, 8 pages by OCR) sets increments of the minimi and amends neither article; its only 'assorbono' is the coverage of the months of vacanza contrattuale. The unitary union communiqué of 10/02/2026 gives 275 of the 291 euro to the minimi tabellari. The 2026-2028 minimi are the minimi of 2024, EMC included, plus those increments: the model holds.
-
-    **Applies when:** `base_salary` applies; from 2026-04-01.
-
-    **Remediation:** Resolved on 2026-11-28: the signed renewal read in full has no clause absorbing or abolishing the EMC (sources in review 2026-11-28-ai-carta-emc).
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.lexplain.it/tabelle-retributive-ccnl-carta-industria-anno-2024-e-precedenti/ | tabella_retributiva | 2024-07-01 | [↗](https://www.lexplain.it/tabelle-retributive-ccnl-carta-industria-anno-2024-e-precedenti/) |
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx | tabella_retributiva | 2026-04-01 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx) |
-| https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf | altro | 2021-07-28 | [↗](https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf) |
-| https://www.zetaservice.com/wp-content/uploads/2026/02/RINNOVO-CCNL-CARTA-AZIENDE-INDUSTRIALI-G022.pdf | altro | 2026-02-10 | [↗](https://www.zetaservice.com/wp-content/uploads/2026/02/RINNOVO-CCNL-CARTA-AZIENDE-INDUSTRIALI-G022.pdf) |
-
-??? note "Coverage notes"
-    SALARY MODEL: base_salary is the stipendio of Art. 49, TEM + EMC (Elemento di Modernizzazione Contrattuale, EUR 20.00 at C1, parametrised). 2024-07-01: column 'Minimi dal 1.7.2024' of the ipotesi of 28/07/2021 (CNEL G022, deposit 138131, p. 46), which already includes the EMC. 2026-04-01 to 2028-09-01: previous minimo + the C1 increments of the ipotesi of 10/02/2026 (CNEL deposit 246200, p. 8: 125, 45, 45, 60) reparametrised by level parameter / 153 (Art. 48 table, p. 3). The 2026 ipotesi neither abolishes nor conglobates the EMC (Art. 100 bis) and keeps Art. 49 in force, so the EMC stays in base_salary; fixed_allowances=[] for all levels.
-    
-    FUTURE TRANCHES: +45 EUR at C1 from 01.01.2027, +45 from 01.01.2028, +60 from 01.09.2028 confirmed from rinnovo 10.02.2026 (zetaservice PDF). Per-level amounts are parametrically derived: each level increment = C1_increment × (level_2026-04-01 / C1_2026-04-01), rounded to cent. Math-verified all 13 levels × 3 tranches: all within ±0.02 EUR of parametric formula — consistent with the conglobated coefficient scale of the 2026 rinnovo.
-    
-    HOURLY DIVISOR: 173 (40h/week, Art. Orario di Lavoro CCNL 28/07/2021; confirmed ilccnl.it).
-    
-    ADDITIONAL MONTHS: 13 (tredicesima only). Source: CCNL 28/07/2021 Art. Tredicesima mensilità. Quattordicesima not provided.
-    
-    SENIORITY: biennale (24 months), max 5 scatti. Per-level amounts from CCNL 28/07/2021 Art. Aumenti periodici di anzianità (pisacaneboxes.com PDF, verified). Amounts unchanged in rinnovo 10/02/2026.
-    
-    APPRENTICESHIP professionalizzante, percentage type (CCNL 28/07/2021 Art. Apprendistato professionalizzante, pisacaneboxes.com PDF): track 'triennale' (36 months, 6 semesters 70/75/80/85/90/95%) for destination levels C3, C2, C1, C1S, B2, B2S, B1, A; track 'biennale_categoria_D' (24 months, 6 quadrimestri with the same percentages) for D2 and D1. E, AS and Q are not apprenticeship destinations. The final 95% period is open-ended: after the contractual duration the worker is qualified and paid at 100% as a permanent employee.
-    
-    INPS: reuses 2026-industria.json (Confindustria/CIGO). Assocarta is a Confindustria federation; CIGO applicable per D.Lgs. 148/2015.
-    
-    APPRENTICE SENIORITY (Art. 18 e), p. 13 of the CCNL 28 July 2021): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00).
-    
-    TERMINATION NOTICE (art. 31, derived): groups A (with Q by art. 95), B, C, D-E by service up to or over 5 years, from the 1st or the 15th of the month, in the TFR base. Read from an IPSOA reproduction of the 2021 text; the 2026 ipotesi does not amend it. Derived until the signed text (maintainer decision of 2026-12-17).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/carta-cartone-assocarta.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/carta-cartone-assocarta/example.py"
-```
+| **Codice CNEL** | G022 |
+| **Ultimo rinnovo** | 10 febbraio 2026 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 10 su 166 |
+| **Ultimo controllo** | 25 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q** | 2.915,59 € | 2.989,12 € | 3.062,65 € | 3.160,69 € | +98,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=Q&shown=2915.59+from+2026-04-01%3B+2989.12+from+2027-01-01%3B+3062.65+from+2028-01-01%3B+3160.69+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **AS** | 2.906,09 € | 2.979,33 € | 3.052,57 € | 3.150,22 € | +97,65 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=AS&shown=2906.09+from+2026-04-01%3B+2979.33+from+2027-01-01%3B+3052.57+from+2028-01-01%3B+3150.22+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 2.549,50 € | 2.611,85 € | 2.674,20 € | 2.757,34 € | +83,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=A&shown=2549.50+from+2026-04-01%3B+2611.85+from+2027-01-01%3B+2674.20+from+2028-01-01%3B+2757.34+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.317,07 € | 2.372,36 € | 2.427,65 € | 2.501,38 € | +73,73 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=B1&shown=2317.07+from+2026-04-01%3B+2372.36+from+2027-01-01%3B+2427.65+from+2028-01-01%3B+2501.38+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **B2S** | 2.258,43 € | 2.311,96 € | 2.365,49 € | 2.436,86 € | +71,37 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=B2S&shown=2258.43+from+2026-04-01%3B+2311.96+from+2027-01-01%3B+2365.49+from+2028-01-01%3B+2436.86+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 2.182,63 € | 2.233,81 € | 2.284,99 € | 2.353,23 € | +68,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=B2&shown=2182.63+from+2026-04-01%3B+2233.81+from+2027-01-01%3B+2284.99+from+2028-01-01%3B+2353.23+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **C1S** | 2.055,91 € | 2.103,26 € | 2.150,61 € | 2.213,75 € | +63,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=C1S&shown=2055.91+from+2026-04-01%3B+2103.26+from+2027-01-01%3B+2150.61+from+2028-01-01%3B+2213.75+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.980,11 € | 2.025,11 € | 2.070,11 € | 2.130,11 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=C1&shown=1980.11+from+2026-04-01%3B+2025.11+from+2027-01-01%3B+2070.11+from+2028-01-01%3B+2130.11+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.845,10 € | 1.885,98 € | 1.926,86 € | 1.981,37 € | +54,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=C2&shown=1845.10+from+2026-04-01%3B+1885.98+from+2027-01-01%3B+1926.86+from+2028-01-01%3B+1981.37+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 1.748,97 € | 1.786,91 € | 1.824,85 € | 1.875,44 € | +50,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=C3&shown=1748.97+from+2026-04-01%3B+1786.91+from+2027-01-01%3B+1824.85+from+2028-01-01%3B+1875.44+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 1.672,07 € | 1.707,66 € | 1.743,25 € | 1.790,70 € | +47,45 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D1&shown=1672.07+from+2026-04-01%3B+1707.66+from+2027-01-01%3B+1743.25+from+2028-01-01%3B+1790.70+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.575,58 € | 1.608,23 € | 1.640,88 € | 1.684,41 € | +43,53 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D2&shown=1575.58+from+2026-04-01%3B+1608.23+from+2027-01-01%3B+1640.88+from+2028-01-01%3B+1684.41+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.469,67 € | 1.499,08 € | 1.528,49 € | 1.567,71 € | +39,22 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=E&shown=1469.67+from+2026-04-01%3B+1499.08+from+2027-01-01%3B+1528.49+from+2028-01-01%3B+1567.71+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Ipotesi di accordo 10 febbraio 2026 per il rinnovo del CCNL carta e cartotecnica del 28 luglio 2021, signed scan (CNEL G022, deposito 246200)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200), p. 8.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 15,49 € | 1° luglio 2024 |
+| **AS** | 15,49 € | 1° luglio 2024 |
+| **A** | 15,49 € | 1° luglio 2024 |
+| **B1** | 13,94 € | 1° luglio 2024 |
+| **B2S** | 13,69 € | 1° luglio 2024 |
+| **B2** | 13,69 € | 1° luglio 2024 |
+| **C1S** | 13,43 € | 1° luglio 2024 |
+| **C1** | 13,43 € | 1° luglio 2024 |
+| **C2** | 13,17 € | 1° luglio 2024 |
+| **C3** | 12,91 € | 1° luglio 2024 |
+| **D1** | 12,39 € | 1° luglio 2024 |
+| **D2** | 11,88 € | 1° luglio 2024 |
+| **E** | 11,62 € | 1° luglio 2024 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli C3, C2, C1, C1S, B2, B2S, B1, A: triennale"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 70% del livello finale |
+    | 6 | 12 | 75% del livello finale |
+    | 12 | 18 | 80% del livello finale |
+    | 18 | 24 | 85% del livello finale |
+    | 24 | 30 | 90% del livello finale |
+    | 30 | fine | 95% del livello finale |
+
+??? note "Per i livelli D2, D1: biennale categoria D"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 4 | 70% del livello finale |
+    | 4 | 8 | 75% del livello finale |
+    | 8 | 12 | 80% del livello finale |
+    | 12 | 16 | 85% del livello finale |
+    | 16 | 20 | 90% del livello finale |
+    | 20 | fine | 95% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 18 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Page 38 | non ancora calcolata |
+    | Interessi per ritardo della paga | Art. 72 | non ancora calcolata |
+    | Minimo tabellare | Page 15 | non ancora calcolata |
+    | Minimo tabellare | Page 16 | calcolata, lettura da confermare |
+    | Minimo tabellare | Page 16 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Page 30 | non ancora calcolata |
+    | Minimo tabellare | Page 32 | non ancora calcolata |
+    | Minimo tabellare | Page 40 | calcolata |
+    | Minimo tabellare | Page 40 | non ancora calcolata |
+    | Minimo tabellare | Page 49 | calcolata, lettura da confermare |
+    | Minimo tabellare | Page 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | Page 8 | non ancora calcolata |
+    | Minimo tabellare | Page 86 | non ancora calcolata |
+    | Minimo tabellare | Page 91 | non ancora calcolata |
+    | Minimo tabellare | Page 92 | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Page 93 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 6 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Aumenti periodici di anzianità | non ancora calcolata |
+    | Scatti di anzianità | Page 13 | non ancora calcolata |
+    | Scatti di anzianità | Page 38 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Page 48 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Page 85 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 9 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Page 20 | non ancora calcolata |
+    | Categoria di inquadramento | Page 21 | non ancora calcolata |
+    | Categoria di inquadramento | Page 22 | non ancora calcolata |
+    | Categoria di inquadramento | Page 23 | non ancora calcolata |
+    | Categoria di inquadramento | Page 24 | non ancora calcolata |
+    | Categoria di inquadramento | Page 26 | non ancora calcolata |
+    | Categoria di inquadramento | Page 29 | non ancora calcolata |
+    | Categoria di inquadramento | Page 75 | non ancora calcolata |
+    | Categoria di inquadramento | Page 76 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 10 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Page 13 | non ancora calcolata |
+    | Premio di risultato | Page 37 | non ancora calcolata |
+    | Premio di risultato | Page 38 | non ancora calcolata |
+    | Tredicesima | Page 12 | non ancora calcolata |
+    | Tredicesima | Page 49 | non ancora calcolata |
+    | Tredicesima (3 clausole) | Page 65 | non ancora calcolata |
+    | Tredicesima (2 clausole) | Page 86 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 30 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Page 23 | non ancora calcolata |
+    | Banca ore | Page 24 | non ancora calcolata |
+    | Banca ore | Page 32 | non ancora calcolata |
+    | Banca ore | Page 33 | non ancora calcolata |
+    | Banca ore | Page 34 | non ancora calcolata |
+    | Indennità di turno | Art. 50 | non ancora calcolata |
+    | Indennità di turno | Page 20 | non ancora calcolata |
+    | Indennità di turno (3 clausole) | Page 32 | non ancora calcolata |
+    | Indennità di turno | Page 36 | non ancora calcolata |
+    | Indennità di turno | Page 40 | non ancora calcolata |
+    | Indennità di turno | Page 49 | non ancora calcolata |
+    | Interruzione del lavoro | Art. 61 | non ancora calcolata |
+    | Lavoro notturno | Art. 59 | non ancora calcolata |
+    | Lavoro notturno | Page 36 | calcolata, lettura da confermare |
+    | Lavoro notturno | Page 36 | non ancora calcolata |
+    | Reperibilità | Page 42 | non ancora calcolata |
+    | Straordinario | Cambio delle squadre | non ancora calcolata |
+    | Straordinario | Page 3 | non ancora calcolata |
+    | Straordinario (2 clausole) | Page 31 | non ancora calcolata |
+    | Straordinario | Page 35 | calcolata |
+    | Straordinario (2 clausole) | Page 36 | calcolata |
+    | Straordinario (4 clausole) | Page 36 | non ancora calcolata |
+    | Straordinario | Page 56 | non ancora calcolata |
+
+??? note "Domeniche e festività: 12 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Giorni Festivi | calcolata, lettura da confermare |
+    | Domeniche e festività | Page 35 | non ancora calcolata |
+    | Domeniche e festività | Page 36 | calcolata, lettura da confermare |
+    | Domeniche e festività | Page 36 | non ancora calcolata |
+    | Domeniche e festività | Page 4 | non ancora calcolata |
+    | Domeniche e festività (3 clausole) | Page 59 | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Page 60 | non ancora calcolata |
+    | Domeniche e festività | Page 76 | non ancora calcolata |
+    | Domeniche e festività | Page 78 | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 21 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Page 47 | non ancora calcolata |
+    | Ferie | Page 10 | non ancora calcolata |
+    | Ferie | Page 12 | non ancora calcolata |
+    | Ferie | Page 135 | non ancora calcolata |
+    | Ferie (2 clausole) | Page 4 | non ancora calcolata |
+    | Ferie | Page 5 | non ancora calcolata |
+    | Ferie | Page 61 | non ancora calcolata |
+    | Ferie | Page 63 | non ancora calcolata |
+    | Ferie | Page 72 | non ancora calcolata |
+    | Ferie | Page 80 | non ancora calcolata |
+    | Permessi RLS (2 clausole) | Art. 58 | non ancora calcolata |
+    | Permessi per studio (2 clausole) | Page 44 | non ancora calcolata |
+    | Permessi retribuiti | Giorni Festivi | non ancora calcolata |
+    | Permessi retribuiti | Page 29 | non ancora calcolata |
+    | Permessi retribuiti | Page 30 | non ancora calcolata |
+    | Permessi retribuiti | Page 5 | non ancora calcolata |
+    | Permessi retribuiti | Page 8 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 12 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 15 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Page 14 | non ancora calcolata |
+    | Infortunio sul lavoro | Page 69 | non ancora calcolata |
+    | Infortunio sul lavoro | Page 90 | non ancora calcolata |
+    | Infortunio sul lavoro | Page 91 | non ancora calcolata |
+    | Infortunio sul lavoro | Page 92 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 70 | calcolata |
+    | Malattia | Art. 70 | calcolata, lettura da confermare |
+    | Malattia | Page 12 | non ancora calcolata |
+    | Malattia | Page 14 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Page 70 | non ancora calcolata |
+    | Malattia (2 clausole) | Page 88 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Page 46 | non ancora calcolata |
+    | Congedo di paternità | Page 47 | non ancora calcolata |
+    | Congedo matrimoniale (2 clausole) | Congedo matrimoniale | non ancora calcolata |
+    | Congedo parentale | Page 46 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Page 84 | non ancora calcolata |
+    | Indennità di funzione | Page 27 | non ancora calcolata |
+    | Rimborso per trasferimento (2 clausole) | Page 68 | non ancora calcolata |
+    | Rimborso per trasferimento | Page 86 | non ancora calcolata |
+    | Rimborso per trasferimento | Page 87 | non ancora calcolata |
+    | Rimborso spese di telelavoro | Page 18 | non ancora calcolata |
+    | Rimborso spese di trasferta | Page 42 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (2 clausole) | Page 10 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 12 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributo per assistenza sanitaria | Page 131 | non ancora calcolata |
+    | Contributo per assistenza sanitaria | Page 39 | non ancora calcolata |
+    | Contributo per assistenza sanitaria | Page 8 | non ancora calcolata |
+    | Enti bilaterali | Page 30 | non ancora calcolata |
+    | Previdenza complementare | Page 112 | non ancora calcolata |
+    | Previdenza complementare | Page 115 | non ancora calcolata |
+    | Previdenza complementare | Page 116 | non ancora calcolata |
+    | Previdenza complementare (3 clausole) | Page 25 | calcolata, lettura da confermare |
+    | Previdenza complementare | Page 39 | calcolata, lettura da confermare |
+    | Previdenza complementare | Page 8 | calcolata, lettura da confermare |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 9 | non ancora calcolata |
+    | Trattenute sindacali | Art. 11 | calcolata |
+
+??? note "Fine del rapporto e TFR: 16 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Page 13 | non ancora calcolata |
+    | Preavviso (2 clausole) | Page 41 | calcolata |
+    | Preavviso | Page 57 | non ancora calcolata |
+    | Preavviso | Page 83 | non ancora calcolata |
+    | Preavviso | Page 86 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 4, Art. 24 | non ancora calcolata |
+    | Trattamento di fine rapporto | Allegato 4, Art. 27 | non ancora calcolata |
+    | Trattamento di fine rapporto | Page 10 | non ancora calcolata |
+    | Trattamento di fine rapporto | Page 41 | non ancora calcolata |
+    | Trattamento di fine rapporto | Page 49 | non ancora calcolata |
+    | Trattamento di fine rapporto | Page 51 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto (3 clausole) | Page 51 | non ancora calcolata |
+    | Trattamento di fine rapporto | Page 52 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/carta-cartone-assocarta.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

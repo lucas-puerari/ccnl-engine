@@ -1,288 +1,245 @@
 # CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 11.594 |
 |---|---|
-| **CNEL code** | `T091` |
-| **Sector** | residenze sanitarie assistenziali — personale non medico |
-| **Family** | `socio-sanitario` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2012-03-22 |
-| **Workers** | 11,594 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 26 of 132 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - AIOP
-    - FP-CGIL
-    - CISL-FP
-    - UIL-FPL
-    - UGL Sanità
-    - FISMIC-CONFSAL
-    - FIALS
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 95 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2012-03-22 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2028-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 24 values found verbatim on the cited pages and marked verified; 0 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** AIOP signed agreement: signing, validity, seniority premium, TFR, thirteen payments and ratification; renewal provision inspected.
-
-    - Premium verified on PDF page 11; ratification on page 12, start date on page 8, signing date on page 7. No later replacement verified.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source text.
-
-    - Added the comporto window of the CCNL.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (art. 23, PDF p. 12): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant PREMIO_ANZIANITA_2023 = false: Percentuale sul minimo contrattuale della retribuzione base; premio anzianità legato a dieci anni di servizio alla firma 2023 non spettante agli apprendisti di nuova assunzione.
-    - Clause: Il trattamento dell'apprendista viene fissato sulla base del minimo contrattuale della retribuzione
-base previsto per livello, secondo le percentuali della seguente tabella:
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Whether and how apprentices accrue seniority increments.
-
-    - Articolo 23 - Apprendistato (PDF p. 11): Per quanto non espressamente contemplato dalle disposizioni normative, valgono le norme previste dal presente articolo contrattuale o, in carenza, quelle relative al personale assunto a tempo indeterminato.
-    - The apprentice_seniority limitation is replaced by the rule the text gives.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Hourly base and divisor, night, holiday and shift supplements, travel allowance, apprentice pay: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.
-    - Hourly divisor 165 corrected to 173 (art. 51, p. 26); the base is the minimo conglobato of art. 52.
-    - Sunday: art. 12 and art. 52 conflict; the file follows the 15% of art. 52.
-    - Travel: art. 45 c. 3 leaves the forfait to the employer (employer_discretion).
-    - Apprentice pay: art. 23 percentages (80% then 90%) replace the 100% passthrough; 'Dal 13° mese' read as month 19.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: seniority_premium_2023.
-
-    - The service in the Azienda or Gruppo is a fact of the employer: the caller states it as the start of service (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The termination notice of art. 66 and the TFR base of art. 67, from a proposal by gpt-6-sol on the signed text of 10 December 2026, against art. 60 of the CCNL of 2012.
-
-    - The quotes match the text layer of the signed PDF (sha256 recorded), p. 40 and p. 5. The proposal applied the new start to every act and listed level D4: the start now applies from 11 December 2026 (starts_from), and D4 is left out because the bundle has no such level and art. 54 gives it no pay.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** Arts. 4, 54 and 56 of the signed CCNL of 10 December 2026: the pay tables of 1 January 2027 and 2028 and the hourly divisor.
-
-    - The bundle stopped at the 2023 bridge tables, open-ended: art. 54 sets the minimo totale of every level from 1 January 2027 and 1 January 2028 (pp. 36-37); no table applies before 2027.
-    - The hourly divisor was 173 of the 2012 CCNL: art. 56 sets 165, in force from 11 December 2026 (art. 4: effects from the day after the signature).
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** Arts. 43, 57 and 60 of the signed CCNL of 10 December 2026: sickness top-up, weekday overtime and holiday allowance.
-
-    - Sickness top-up 90% for days 1-17 and 100% for days 18-180 from 11 December 2026 (art. 43, p. 30); the 2012 rules stay for the earlier months.
-    - Weekday daytime overtime at 20% (art. 57, p. 38), was 15%.
-    - Holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, p. 39) replaces the 15% hourly supplement.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** Art. 48 of the CCNL RSA AIOP 2012 and art. 53 of the CCNL of 10 December 2026: the position allowance by years in the same company and level.
-
-    - Art. 48 of 2012 (p. 25): 40.00 euro at 5 years in the same company and level, for 13 months and TFR-relevant, levels A to E3; it was not encoded.
-    - Art. 53 of 2026 (p. 36): the same 40.00 at 5 years, 20.00 more at 10 and at 20, from 11 December 2026; not for D4, F, G, H.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The pronta disponibilità of art. 53 of 2012, the agreement of 22 October 2013 as AIOP's integrated text records it, and art. 58 of the CCNL of 10 December 2026.
-
-    - The pronta disponibilità was not encoded: 12.00 euro per 12 hours from 2012 (p. 26), 15.00 from the agreement of 22 October 2013 (AIOP integrated text, p. 63, note 11), 17.00 from 11 December 2026 with a shorter turn paid pro rata plus 10% (p. 38).
-    - The agreement of 22 October 2013 itself was not found; its amount rests on AIOP's integrated text.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The residential standby of art. 55 of the CCNL of 2012 and art. 60 of the CCNL of 10 December 2026.
-
-    - Art. 55 of 2012 (p. 27) and art. 60 of 2026 (p. 39): the residential standby was not encoded; 79.47 a month, 6.16 a day up to 10 days a month.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The sickness and injury treatment of art. 39 of the CCNL of 2012 and art. 43 of the CCNL of 10 December 2026.
-
-    - Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.
-    - Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.
-    - Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 52 of the CCNL of 2012, PDF p. 26, and art. 57 of that of 10 December 2026, p. 38 (page images).
-
-    - 15%, then 20% from 11 December 2026, 30% and 50% match the texts; the source had no page.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The working week and the hourly divisor, PDF pages 8 and 37, on the page images.
-
-    - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `H` | Livello H | € 3,624.15 | 2028-01-01 |
-| `G` | Livello G | € 3,024.44 | 2028-01-01 |
-| `F` | Livello F | € 2,305.05 | 2028-01-01 |
-| `E3` | Livello E3 | € 1,986.60 | 2028-01-01 |
-| `E2` | Livello E2 | € 1,920.60 | 2028-01-01 |
-| `E1` | Livello E1 | € 1,705.62 | 2028-01-01 |
-| `D3` | Livello D3 | € 1,645.67 | 2028-01-01 |
-| `D2` | Livello D2 | € 1,609.66 | 2028-01-01 |
-| `D1` | Livello D1 | € 1,561.78 | 2028-01-01 |
-| `C` | Livello C | € 1,561.78 | 2028-01-01 |
-| `B` | Livello B | € 1,442.85 | 2028-01-01 |
-| `A` | Livello A | € 1,345.93 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 60 months
-
-**Maximum:** 1 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `A` | € 40.00 |
-| `B` | € 40.00 |
-| `C` | € 40.00 |
-| `D1` | € 40.00 |
-| `D2` | € 40.00 |
-| `D3` | € 40.00 |
-| `E1` | € 40.00 |
-| `E2` | € 40.00 |
-| `E3` | € 40.00 |
-| `F` | € 0.00 |
-| `G` | € 0.00 |
-| `H` | € 0.00 |
-
-## Apprenticeship
-
-**professionalizzante - livelli A-D** (type: `percentage`)
-
-Destination levels: `A`, `B`, `C`, `D1`, `D2`, `D3`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | 0.80 | not applicable |
-| 18 | end of track | 0.90 | not applicable |
-
-**professionalizzante - livelli E-F** (type: `percentage`)
-
-Destination levels: `E1`, `E2`, `E3`, `F`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 21 | 0.80 | not applicable |
-| 21 | end of track | 0.90 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · impact yes · resolved"
-    Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Original CCNL signed 22/03/2012, effective 01/04/2012. Art. 49 salary table, Art. 51 hourly divisor, Art. 54 tredicesima. | altro | 2012-03-22 | [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) |
-| Accordo ponte 03/10/2023, effective 01/10/2023, valid to 30/06/2024. Full salary table confirmed. | altro | 2023-10-03 | [↗](https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf) |
-| AIOP RSA bridge agreement signed 3 October 2023, ratified 24 October 2023 | associazione | 2023-10-03 | [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) |
-
-??? note "Coverage notes"
-    CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51 of 2012) until 10 December 2026, 165 from 11 December 2026 (art. 56 of the CCNL of 10 December 2026), 13 months. Original 2012 contract, updated by the accordo ponte of October 2023 and renewed on 10 December 2026.
-    
-    Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the further comporto of a disabled worker (art. 43); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% of the gross pay then 100% of the net pay (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on), the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%) and the residential reperibilità of art. 60, already in art. 55 of 2012 (StandbyEvent residential_month at 79.47 EUR, residential_day at 6.16 for up to 10 occasional days a month; beyond 10 days report the month). (review of 2026-12-16)
-    
-    APPRENTICE SENIORITY (art. 23, PDF p. 11): what the apprenticeship article does not rule follows the rules of the staff hired without a term, so an apprentice accrues the seniority award of art. 48 of the level (40 euro after five years in the same firm and level), which a 36- or 42-month apprenticeship does not reach on its own.
-    
-    COMPORTO OF SEVERAL ILLNESSES (Malattia - conservazione del posto, PDF p. 39, https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf, sha256 278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e): 'Il datore di lavoro può recedere dal rapporto allorquando il lavoratore si assenti oltre il limite dei dodici mesi complessivi (sommando tutti gli eventi) nell'arco di un quadriennio mobile.' Modelled as sickness_rules.comporto_windows: 365 days within the 48 months before the day; 12 months as 365 days; the 2 more months of a relapse with a long hospital stay are not modelled.
-    
-    TERMINATION NOTICE (art. 66 of the CCNL of 10 December 2026, same lengths as art. 60 of 2012): 15 days of actual work for levels A, B and C, 30 calendar days for the others, dismissal and resignation alike; from the next 16th or 1st for an act received from 11 December 2026, the day after before; the indemnity is in the TFR base (art. 67). Level D4 (assistente infermiere) of art. 45 is not in the bundle: the signed text sets no pay for it.
-    
-    SICKNESS AND INJURY (art. 39 of 2012, art. 43 of 2026): before 11 December 2026 sickness is topped up to 100% of the net pay up to the 180th day, counted per episode, not over the two years the clause names (repeated episodes are paid more); from 11 December 2026 90% of the gross pay to day 17 and 100% of the net pay from day 18 to day 180, the net cap of the clause. A work injury: full pay up to the INAIL indemnity, then 100% of the net pay up to the 180th day.
-    
-    Seniority: CCNL RSA-AIOP provides a flat EUR 40/month after 5 years of service (levels A-E3 only; F/G/H excluded). Modelled as cadence_months=60, maximum_count=1 — correct for new hires (single increment at month 60). The separate October 2023 seniority premium is modelled for employees with ten years at the same employer or group at signing (3 October 2023), using the caller-supplied employment start date as the start of group service. Earlier service at another group company must be reflected in that date; without a known start date the premium is not paid. Ratification is confirmed by the signed AIOP copy. The premium clause does not separately state a start date; 1 October 2023 is inferred from the agreement's effective date. No later replacement agreement has been verified; the 2023 agreement provides for continuation or annual renewal pending replacement, so the allowance remains open-ended pending evidence of a later change or absorption. The service in the Azienda or Gruppo is a fact of the employer: the caller states it as the start of service (maintainer decision of 2026-12-05).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/rsa-aiop.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/rsa-aiop.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/rsa-aiop/example.py"
-```
+| **Codice CNEL** | T091 |
+| **Ultimo rinnovo** | 22 marzo 2012 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 26 su 132 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 165.
+
+| Livello | Dal 1° ottobre 2023 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **H** | 3.294,68 € | 3.558,25 € | 3.624,15 € | +65,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=H&shown=3294.68+from+2023-10-01%3B+3558.25+from+2027-01-01%3B+3624.15+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **G** | 2.749,49 € | 2.969,45 € | 3.024,44 € | +54,99 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=G&shown=2749.49+from+2023-10-01%3B+2969.45+from+2027-01-01%3B+3024.44+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 2.095,50 € | 2.263,14 € | 2.305,05 € | +41,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=F&shown=2095.50+from+2023-10-01%3B+2263.14+from+2027-01-01%3B+2305.05+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **E3** | 1.806,00 € | 1.950,48 € | 1.986,60 € | +36,12 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=E3&shown=1806.00+from+2023-10-01%3B+1950.48+from+2027-01-01%3B+1986.60+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **E2** | 1.746,00 € | 1.885,68 € | 1.920,60 € | +34,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=E2&shown=1746.00+from+2023-10-01%3B+1885.68+from+2027-01-01%3B+1920.60+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **E1** | 1.550,56 € | 1.674,60 € | 1.705,62 € | +31,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=E1&shown=1550.56+from+2023-10-01%3B+1674.60+from+2027-01-01%3B+1705.62+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **D3** | 1.496,06 € | 1.615,74 € | 1.645,67 € | +29,93 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=D3&shown=1496.06+from+2023-10-01%3B+1615.74+from+2027-01-01%3B+1645.67+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.463,33 € | 1.580,40 € | 1.609,66 € | +29,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=D2&shown=1463.33+from+2023-10-01%3B+1580.40+from+2027-01-01%3B+1609.66+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 1.419,80 € | 1.533,38 € | 1.561,78 € | +28,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=D1&shown=1419.80+from+2023-10-01%3B+1533.38+from+2027-01-01%3B+1561.78+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.419,80 € | 1.533,38 € | 1.561,78 € | +28,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=C&shown=1419.80+from+2023-10-01%3B+1533.38+from+2027-01-01%3B+1561.78+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.311,68 € | 1.416,61 € | 1.442,85 € | +26,24 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=B&shown=1311.68+from+2023-10-01%3B+1416.61+from+2027-01-01%3B+1442.85+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 1.223,57 € | 1.321,46 € | 1.345,93 € | +24,47 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=A&shown=1223.57+from+2023-10-01%3B+1321.46+from+2027-01-01%3B+1345.93+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026](https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf), p. 37.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 60 mesi, al massimo 1.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **A** | 40,00 € | 1° aprile 2012 |
+| **B** | 40,00 € | 1° aprile 2012 |
+| **C** | 40,00 € | 1° aprile 2012 |
+| **D1** | 40,00 € | 1° aprile 2012 |
+| **D2** | 40,00 € | 1° aprile 2012 |
+| **D3** | 40,00 € | 1° aprile 2012 |
+| **E1** | 40,00 € | 1° aprile 2012 |
+| **E2** | 40,00 € | 1° aprile 2012 |
+| **E3** | 40,00 € | 1° aprile 2012 |
+| **F** | 0,00 € | 1° aprile 2012 |
+| **G** | 0,00 € | 1° aprile 2012 |
+| **H** | 0,00 € | 1° aprile 2012 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli A, B, C, D1, D2, D3: professionalizzante - livelli A-D"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 80% del livello finale |
+    | 18 | fine | 90% del livello finale |
+
+??? note "Per i livelli E1, E2, E3, F: professionalizzante - livelli E-F"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 21 | 80% del livello finale |
+    | 21 | fine | 90% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 19 clausole, 12 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Interessi per ritardo della paga | Art. 61 | non ancora calcolata |
+    | Minimo tabellare | Allegato A [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 19 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 20 E | non ancora calcolata |
+    | Minimo tabellare | Art. 23 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 46 and Art. 54 | non ancora calcolata |
+    | Minimo tabellare | Art. 51 integrated 2013 | calcolata, lettura da confermare |
+    | Minimo tabellare (3 clausole) | Art. 54 | calcolata |
+    | Minimo tabellare | Art. 54 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 54 | non ancora calcolata |
+    | Minimo tabellare | Art. 56 | calcolata |
+    | Minimo tabellare | Art. 56 | calcolata, lettura da confermare |
+    | Minimo tabellare | arts 10-11 | non ancora calcolata |
+    | Minimo tabellare | arts 47-51 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | arts 7-9 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Minimo tabellare | arts 9-11 | calcolata |
+    | Minimo tabellare | arts 9-11 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 53 | calcolata |
+    | Scatti di anzianità | Premio di anzianità [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) | calcolata |
+
+??? note "Inquadramento e apprendistato: 19 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | annex 1 arts 1-4 | non ancora calcolata |
+    | Categoria di inquadramento | appendix 1 | non ancora calcolata |
+    | Categoria di inquadramento | appendix 2 | non ancora calcolata |
+    | Categoria di inquadramento | appendix 3 | non ancora calcolata |
+    | Categoria di inquadramento (4 clausole) | art 42 | non ancora calcolata |
+    | Categoria di inquadramento | art 42 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | art 46 | non ancora calcolata |
+    | Categoria di inquadramento | arts 40-42 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
+    | Categoria di inquadramento | arts 42-43 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | arts 44-46 | non ancora calcolata |
+    | Categoria di inquadramento | arts 46-48 | non ancora calcolata |
+    | Formazione retribuita | Art. 39 | non ancora calcolata |
+    | Formazione retribuita | art 23 | non ancora calcolata |
+    | Mansioni superiori | Art. 8 | non ancora calcolata |
+    | Mansioni superiori | Art. 9 | non ancora calcolata |
+    | Ratei nel periodo di prova | arts 7-8 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 72 a | non ancora calcolata |
+    | Premio di risultato (2 clausole) | appendix 3 | non cambia la busta paga |
+    | Premio di risultato | art 39 | non ancora calcolata |
+    | Tredicesima | Art. 59 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 21 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 15 | non ancora calcolata |
+    | Banca ore | arts 12-15 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Banca ore | arts 13-15 | non ancora calcolata |
+    | Lavoro a turni | arts 53-55 | non cambia la busta paga |
+    | Lavoro a turni | arts 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Lavoro notturno | Art. 60 | calcolata, lettura da confermare |
+    | Lavoro notturno | appendix 3 | non cambia la busta paga |
+    | Lavoro notturno | arts 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Lavoro notturno | arts 55-56 | non cambia la busta paga |
+    | Reperibilità (2 clausole) | Art. 58 | calcolata |
+    | Reperibilità (2 clausole) | Art. 60 | calcolata |
+    | Reperibilità | arts 51-53 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Straordinario (2 clausole) | Art. 19 | non ancora calcolata |
+    | Straordinario (3 clausole) | Art. 57 | calcolata |
+    | Straordinario | arts 54-57 | non ancora calcolata |
+    | Tempo di vestizione | TEMPI VESTIZIONE [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) | non ancora calcolata |
+
+??? note "Domeniche e festività: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 13 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 16 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | Art. 60 | calcolata |
+    | Domeniche e festività | arts 15-16 | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 32 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita (2 clausole) | arts 25-26 | non ancora calcolata |
+    | Aspettativa non retribuita | arts 25-26 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Aspettativa non retribuita | arts 32-34 | non ancora calcolata |
+    | Aspettativa non retribuita | arts 34-37 | non ancora calcolata |
+    | Ferie | Art. 17 | calcolata, lettura da confermare |
+    | Ferie | Art. 17 | non ancora calcolata |
+    | Ferie | Art. 18 | non ancora calcolata |
+    | Ferie | Art. 19 | calcolata, lettura da confermare |
+    | Ferie | arts 15-16 | non ancora calcolata |
+    | Ferie | arts 16-18 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Ferie | arts 17-18 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Annex 2 | non ancora calcolata |
+    | Permessi retribuiti | Art. 25 a | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 25 c | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 25 h | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 25 m | non ancora calcolata |
+    | Permessi retribuiti | Art. 25 p | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 27 | non ancora calcolata |
+    | Permessi retribuiti | Art. 30 | non ancora calcolata |
+    | Permessi retribuiti | Art. 39 | non ancora calcolata |
+    | Permessi retribuiti | Art. 6 | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 75 | non ancora calcolata |
+    | Permessi retribuiti | Art. 76 | non ancora calcolata |
+    | Permessi retribuiti | annex 2 | non ancora calcolata |
+    | Permessi retribuiti | appendix 3 | non ancora calcolata |
+    | Permessi retribuiti | art 32 | non ancora calcolata |
+    | Permessi retribuiti | arts 27-28 | non ancora calcolata |
+    | Permessi retribuiti | arts 30-32 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Permessi retribuiti | arts 32-35 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+
+??? note "Malattia e infortunio: 9 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 43 | calcolata, lettura da confermare |
+    | Malattia | Art. 23 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
+    | Malattia | Art. 39 (integr. 2013) | calcolata, lettura da confermare |
+    | Malattia | Art. 43 | calcolata |
+    | Malattia | Art. 43 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 43 | non ancora calcolata |
+    | Malattia | art 39 | non ancora calcolata |
+    | Permessi retribuiti per visite mediche | arts 5-7 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 27 | non ancora calcolata |
+    | Congedo parentale (2 clausole) | Art. 27 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di trasferta | Art. 49 | non ancora calcolata |
+    | Indennità per assistenza domiciliare | Annex 1 art. 5 | non ancora calcolata |
+    | Vitto e alloggio (3 clausole) | Art. 62 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 42 | non ancora calcolata |
+    | Sospensione disciplinare | Art. 42 | non ancora calcolata |
+    | Trattenute sindacali | Art. 77 | non ancora calcolata |
+    | Trattenute sulla retribuzione | Art. 41 | non ancora calcolata |
+    | Trattenute sulla retribuzione | art 32 | non ancora calcolata |
+    | Trattenute sulla retribuzione | art 35 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità in caso di decesso | Art. 68 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 66 | calcolata, lettura da confermare |
+    | Preavviso | appendix 1 clauses 5-7 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 67 | calcolata, lettura da confermare |
+
+??? note "Altro: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Decorrenza del contratto | arts 1-5 exclusion scope and procedure; | calcolata, lettura da confermare |
+
+## Per saperne di più
+
+- [Registro tecnico](register/rsa-aiop.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

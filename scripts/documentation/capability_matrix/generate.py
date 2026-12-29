@@ -81,7 +81,7 @@ index](index.md) and this page all derive from the same registry.
 ## Capabilities
 
 To check a feature, find its row below. To check a specific contract, open
-its page from [CCNL coverage](index.md#matrix). A capability's presence
+its page from [CCNL coverage](register/index.md#tabella). A capability's presence
 does not make an individual result payable; check `result.blockers`.
 
 Each capability has a **scope** on these pages: `core` (computed or decided
@@ -209,7 +209,7 @@ def build_page(year: int) -> str:
         "",
         *capability_rows(catalog, count_by_capability(rules)),
         "",
-        "For contract-by-contract rows, see the [contracts index](index.md#matrix).",
+        "For contract-by-contract rows, see the [contracts index](register/index.md#tabella).",
     ]
     return "\n".join(lines) + "\n"
 

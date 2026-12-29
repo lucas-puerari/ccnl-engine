@@ -1,273 +1,229 @@
 # CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 132.714 |
 |---|---|
-| **CNEL code** | `K411` |
-| **Sector** | telecomunicazioni |
-| **Family** | `ict-telecomunicazioni` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-11-11 |
-| **Workers** | 132,714 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 21 of 174 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Assotelecomunicazioni-Asstel
-    - SLC-CGIL
-    - Fistel-CISL
-    - Uilcom-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 29 verified / 40 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-11-11 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-12-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 42 - 13ª mensilità (p. 83): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di anzianità di servizio presso l’azienda. La frazione di mese superiore a quindici giorni va considerata a questi effetti come mese intero.". Match: more_than 15.
-
-??? note "Review 2026-10-31: claude-opus-5-5"
-    **Scope:** The comporto and the sick pay of the CCNL counted over several illnesses (work_rules.sickness_rules), read on the signed text.
-
-    - Art. 36 (pp. 73-75) of the CCNL 12.11.2020: 180 days at the whole pay and 185 at 50%, summed over the three years before each new episode. The file kept 180 days of one illness: corrected to a cumulation over three years. A 2025 carenza reduction by event was seen only in a non-primary transcription and is not stored.
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** Apprentice seniority: artt. 20 and 41 of the CCNL of 12 November 2020 (pp. 32, 82).
-
-    - Art. 20: apprenticeship is 'un contratto a tempo indeterminato', the apprentice classified two then one level below; art. 41 c. 1: 'Il lavoratore ha diritto, per ogni biennio di servizio maturato [...] al riconoscimento di un importo in cifra fissa [...] per ciascun livello retributivo [...] a partire dalla data di assunzione': the increments of the level the apprentice is paid at.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 11 values found verbatim on the cited pages and marked verified; 27 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-07: gpt-6-sol"
-    **Scope:** Monthly values of tabella b, Allegato 1, read from the page by an independent session of another model without being told the expected value.
-
-    - 27 values equal to the printed minimum plus the Elemento retributivo di settore of the same row (the reader returned the minimum column; the file stores the conglobated amount).
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer.
-
-    - Added work_rules.insured_absence.maternity.
-    - Added work_rules.insured_absence.injury.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Rows of the seniority table of art. 41 of the testo coordinato 2025, from the targeted research of a separate model session; text layer.
-
-    - C2 is in the 5° row (25.56) and D1 in the 7° (30.73); A1 passes to A2 after 18 months, before any biennio.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:holiday], bands[3:rest_day], bands[4:holiday_compensatory_rest], bands[5:sunday], bands[6:night_holiday_shift], bands[7:night_holiday], bands[8:night_holiday_shift_compensatory_rest], bands[9:night_holiday_compensatory_rest].
-    - Left out: bands[10:night]: quote skipped; travel: kind delegated applied by hand.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Fondo TLC: D.I. 4 agosto 2023 art. 7 and 10, D.I. 1 settembre 2026 art. 1, INPS circ. 107/2023, read in the cited files by sha256.
-
-    - Applied: the Fondo TLC by INPS sector and date.
-    - The INPS sector is the employer's: industria or terziario.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Art. 43 Trasferte (PDF p. 84) read in the cited file by sha256; the renewal of 11 November 2025 checked for changes.
-
-    - Applied: travel delegated to the company level.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203).
-
-    - Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.
-    - Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday: Art. 28 - Giorni festivi, PDF p. 78-79.
-
-    - Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83.
-
-    - Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.
-    - Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime table of art. 30 c. 11 with its definitions (cc. 1 to 10) and the time bank, PDF p. 81 to 83; art. 26 cc. 3, 6 and 12, p. 73 to 75; art. 29 c. 2, p. 80 (page images). Same table in the 2020 text, p. 62.
-
-    - The bands had 25% for every daytime hour, 50% on holidays, 70% at night on holidays and one rate at night: the table has 30% after two hours, 55%, 75% (65% on shifts), and 40% and 45% at night on shifts.
-    - The festive overtime with a compensatory rest had no band and took the weekday or the night rate: 35%, and 55% at night (50% on shifts).
-    - The festive overtime with rest of a worker on shifts is a reading of the table (derived): arts. 29 c. 2 and 30 c. 8 point to the weekday rates.
-    - Added: half of the premium on the hours put in the time bank (p. 83) and the 15% past 45 hours of a multi-week schedule (art. 26 c. 3, p. 73). The supplementary hours of c. 2 take the same table.
-    - Not encoded: the account of the banked hours, and the part-time supplementary hours of art. 18 c. 8.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** How long the maternity top-up lasts: Art. 38, comma 2, PDF p. 99 (page image).
-
-    - The file counted 150 days of leave, which the clause does not say: "Nei periodi di interdizione obbligatoria dal lavoro previsti dalla legge": every compulsory period of the law, so the days of early interdiction too.
-    - The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 36 c. 10 and 37, PDF pp. 96 and 98, on the page images: the pay of a work injury.
-
-    - Art. 37 c. 3 pays a work injury the whole pay for 180 days and half for 185, less what INAIL pays: the file held the waiting days alone, never topped up the INAIL indemnity, and gave the waiting days to the fixed-term workers and in the probation too, whom the clause leaves out.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `D1` | D1 — Quadri, maximum managerial and professional responsibility | € 2,814.86 | 2028-12-01 |
-| `C4` | C4 — Grade 7, managerial functions of high organisational complexity | € 2,814.86 | 2028-12-01 |
-| `C3` | C3 — Grade 6, high and consolidated professional and managerial expertise | € 2,559.28 | 2028-12-01 |
-| `C2` | C2 — Grade 5S, specialist profiles with a high degree of specialisation | € 2,263.82 | 2028-12-01 |
-| `C1` | C1 — Grade 5, advanced professional and managerial capabilities with high-level knowledge | € 2,186.73 | 2028-12-01 |
-| `B2` | B2 — Grade 4, qualified specialist knowledge | € 2,020.45 | 2028-12-01 |
-| `B1` | B1 — Grade 3, theoretical and practical knowledge of medium complexity | € 1,862.81 | 2028-12-01 |
-| `A2` | A2 — Grade 2, basic professional knowledge | € 1,701.25 | 2028-12-01 |
-| `A1` | A1 — Grade 1, predominantly manual tasks requiring no professional knowledge | € 1,518.96 | 2028-12-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 7 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `A1` | € 21.54 |
-| `A2` | € 21.54 |
-| `B1` | € 23.24 |
-| `B2` | € 24.38 |
-| `C1` | € 25.56 |
-| `C2` | € 25.56 |
-| `C3` | € 28.10 |
-| `C4` | € 30.73 |
-| `D1` | € 30.73 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `under_classification`)
-
-Destination levels: `B1`, `B2`, `C1`, `C2`, `C3`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 18 | not applicable | 2 |
-| 18 | 36 | not applicable | 1 |
-| 36 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "telecomunicazioni-asstel/seniority_adjacent_level_amounts · seniority · impact unknown · resolved"
-    SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1) has no row: its workers pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio, so the A1 amount (21.54, as A2) is not paid at that level.
-
-    **Applies when:** `seniority` applies; level in A1, C2, D1.
-
-    **Remediation:** Resolved: art. 41 and capitolo D of the testo coordinato 2025 read on 2026-11-14.
-
-### Without monetary impact
-
-!!! note ""
-    APPRENTICESHIP professionalizzante, under_classification (Art. 20 CCNL 12/11/2020): 36 months, first 18 months two levels below the destination, next 18 months one level below, then the destination. Track covers destinations B1, B2, C1, C2, C3; A1/A2 (no level two steps below), C4 and D1 (funzioni direttive/Quadri) are not destinations.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/ | altro | 2025-11-11 | [↗](https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/) |
-| https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf | altro | 2020-11-12 | [↗](https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf) |
-
-??? note "Coverage notes"
-    SALARY MODEL: conglobated (TEM = minimo tabellare + ex-contingenza + EDR + Elemento Retributivo di Settore), confirmed by footnote in rinnovo PDF (11/11/2025), tabelle retributive p.99-100. Back-calculation: C1(01/01/2026)=1988.73/173=11.50 EUR/h; A1=1399.68/173=8.09 EUR/h; C3=2317.44/173=13.39 EUR/h — all consistent with divisor 173. base_salary = TEM; fixed_allowances=[] for levels A1-C3.
-    
-    FIXED ALLOWANCES: C4 (7° livello) carries Elemento Retributivo di Settore EUR 59.39/month separate from TEM (rinnovo PDF p.97). D1 (Quadri) carries Indennità di Funzione EUR 98.13/month inclusive of the 59.39 ERS (rinnovo PDF + CCNL 12/11/2020 sezione Quadri). Both use TEM parametro=228, identical base_salary. The validator checks base_salary only so the equal values are valid.
-    
-    SALARY TRANCHES: four tranches from rinnovo 11/11/2025 — 01/01/2026, 01/12/2026, 01/07/2027, 01/12/2028. Pre-rinnovo salary tables (CCNL 12/11/2020) not modelled; engine scope starts from first 2026 tranche.
-    
-    NEW CLASSIFICATION SYSTEM: rinnovo 11/11/2025 Art. 23 introduces Professional Areas A-D (effective 01/07/2026). Old→new mapping: 1°→A1, 2°→A2, 3°→B1, 4°→B2, 5°→C1, 5°S→C2, 6°→C3, 7°→C4, Q→D1. TEM values are identical regardless of which code system is in use; engine uses new codes throughout.
-    
-    HOURLY DIVISOR: 173 (Art. 40, CCNL 12/11/2020: 'dividendo per 173'; 40h/week standard).
-    
-    ADDITIONAL MONTHS: 13 (tredicesima only). Source: Art. 42, CCNL 12/11/2020. Quattordicesima not provided by this CCNL.
-    
-    INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti.
-    
-    TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/telecomunicazioni-asstel.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/telecomunicazioni-asstel/example.py"
-```
+| **Codice CNEL** | K411 |
+| **Ultimo rinnovo** | 11 novembre 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 21 su 174 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **D1** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C4** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 2.378,51 € | 2.439,58 € | 2.559,28 € | +119,70 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C3&shown=2378.51+from+2026-12-01%3B+2439.58+from+2027-07-01%3B+2559.28+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 2.108,93 € | 2.161,26 € | 2.263,82 € | +102,56 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C2&shown=2108.93+from+2026-12-01%3B+2161.26+from+2027-07-01%3B+2263.82+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 2.038,73 € | 2.088,73 € | 2.186,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=2038.73+from+2026-12-01%3B+2088.73+from+2027-07-01%3B+2186.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.887,02 € | 1.932,10 € | 2.020,45 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1887.02+from+2026-12-01%3B+1932.10+from+2027-07-01%3B+2020.45+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 1.743,34 € | 1.783,70 € | 1.862,81 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1743.34+from+2026-12-01%3B+1783.70+from+2027-07-01%3B+1862.81+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.596,04 € | 1.631,58 € | 1.701,25 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1596.04+from+2026-12-01%3B+1631.58+from+2027-07-01%3B+1701.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 1.429,80 € | 1.459,92 € | 1.518,96 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1429.80+from+2026-12-01%3B+1459.92+from+2027-07-01%3B+1518.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 7.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **A1** | 21,54 € | 1° gennaio 2026 |
+| **A2** | 21,54 € | 1° gennaio 2026 |
+| **B1** | 23,24 € | 1° gennaio 2026 |
+| **B2** | 24,38 € | 1° gennaio 2026 |
+| **C1** | 25,56 € | 1° gennaio 2026 |
+| **C2** | 25,56 € | 1° gennaio 2026 |
+| **C3** | 28,10 € | 1° gennaio 2026 |
+| **C4** | 30,73 € | 1° gennaio 2026 |
+| **D1** | 30,73 € | 1° gennaio 2026 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli B1, B2, C1, C2, C3: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | 36 | un livello sotto |
+    | 36 | fine | come il livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 37 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo (3 clausole) | Art. 56 | non ancora calcolata |
+    | Elemento retributivo di settore (2 clausole) | Allegato 1 | non ancora calcolata |
+    | Minimi dei vecchi livelli (3 clausole) | Allegato 1 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Allegato 1 | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Allegato 1 | non ancora calcolata |
+    | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | Art. 20 comma 12 | non ancora calcolata |
+    | Minimo tabellare | Art. 23 area A | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area B | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area B fascia 2 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area C | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area C fascia 2 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area C fascia 3 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area C fascia 4 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 area D fascia 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 23 nota a verbale | non ancora calcolata |
+    | Minimo tabellare | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
+    | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
+    | Minimo tabellare | Art. 40 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 40 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 41 | non ancora calcolata |
+    | Scatti di anzianità | Art. 42 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 7 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento (2 clausole) | Allegato 9 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 23 comma 3 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 23 from 1 July 2026 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
+    | Mansioni superiori | Art. 24 comma 3 | calcolata |
+    | Mansioni superiori | Art. 24 comma 4 | calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 3 comma 10 | non ancora calcolata |
+    | Premio di risultato | Art. 45 | non ancora calcolata |
+    | Premio una tantum pregresso | Allegato 1 | non ancora calcolata |
+    | Premio una tantum pregresso | Allegato 7 | non ancora calcolata |
+    | Tredicesima (2 clausole) | Art. 43 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 25 clausole, 14 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 30 | calcolata, lettura da confermare |
+    | Flessibilità oraria CRM/BPO (3 clausole) | Art. 1 Parte speciale CRM/BPO | non ancora calcolata |
+    | Lavoro notturno (3 clausole) | Art. 30 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 30 | non ancora calcolata |
+    | Orario di lavoro | Art. 26 comma 1 | non ancora calcolata |
+    | Pausa retribuita | Art. 26 comma 7 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. 27 comma 4 | non ancora calcolata |
+    | Straordinario | Art. 26 comma 2 | non ancora calcolata |
+    | Straordinario | Art. 26 comma 3 | calcolata |
+    | Straordinario | Art. 26 comma 6 | non ancora calcolata |
+    | Straordinario | Art. 26 nota a verbale | calcolata |
+    | Straordinario (8 clausole) | Art. 30 | calcolata |
+    | Straordinario | Art. 37 | non ancora calcolata |
+
+??? note "Domeniche e festività: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 28 comma 3 | non ancora calcolata |
+    | Domeniche e festività | Art. 28 comma 4 | calcolata |
+    | Domeniche e festività | Art. 28 comma 7 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 29 comma 2 | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Art. 30 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 23 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 32 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 39 | non ancora calcolata |
+    | Assenze non retribuite | Art. 32 | non ancora calcolata |
+    | Congedo per studio non retribuito (3 clausole) | Art. 34 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 31 | calcolata, lettura da confermare |
+    | Ferie (4 clausole) | Art. 31 | non ancora calcolata |
+    | Permessi retribuiti | Art. 26 comma 12 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 26 comma 9 | non ancora calcolata |
+    | Permessi retribuiti | Art. 28 comma 6 | non ancora calcolata |
+    | Permessi retribuiti (4 clausole) | Art. 32 | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
+    | Permessi retribuiti per studio (2 clausole) | Art. 34 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 9 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per cure degli invalidi | Art. 39 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 37 | calcolata |
+    | Malattia (2 clausole) | Art. 36 | calcolata, lettura da confermare |
+    | Malattia (5 clausole) | Art. 36 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 38 | calcolata |
+    | Congedo di paternità (2 clausole) | Art. 38 | non ancora calcolata |
+    | Congedo parentale | Art. 38 | calcolata, lettura da confermare |
+    | Permessi retribuiti legge 104 | Art. 39 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di trasferta | Art. 44 | calcolata, lettura da confermare |
+    | Indennità fissa contrattuale | Allegato 1 | calcolata, lettura da confermare |
+    | Indennità fissa contrattuale | Allegato 1 | non ancora calcolata |
+    | Indennità fissa contrattuale | Art. 23 C comma 5 | calcolata, lettura da confermare |
+    | Indennità fissa contrattuale | Art. 23 area D | calcolata, lettura da confermare |
+    | Indennità fissa contrattuale | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 44 | non ancora calcolata |
+    | Spese di telelavoro | Art. 22 comma 11 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 18 comma 5 | non ancora calcolata |
+    | Part-time | Art. 18 comma 7 | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 18 comma 8 | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 2 Parte speciale CRM/BPO | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 21 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributi al fondo Telemaco | Allegato 4 | non ancora calcolata |
+    | Contributi al fondo di solidarietà (3 clausole) | Allegato 5 | non ancora calcolata |
+    | Contributi alla previdenza complementare (2 clausole) | Allegato 1 | non ancora calcolata |
+    | Contributi alla previdenza complementare (2 clausole) | Allegato 10 | non ancora calcolata |
+    | Fondo di solidarietà (4 clausole) | Allegato 5 | non ancora calcolata |
+    | Fondo di solidarietà (5 clausole) | Allegato 6 | non ancora calcolata |
+    | Fondo sanitario (4 clausole) | Art. 55 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi sindacali retribuiti | Art. 10 comma 2 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 9 comma 2 | non ancora calcolata |
+    | Trattenuta disciplinare (2 clausole) | Art. 46 | non ancora calcolata |
+    | Trattenute sindacali | Art. 13 comma 2 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 12 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 15 comma 3 | calcolata |
+    | Preavviso | Art. 20 comma 8 | calcolata |
+    | Preavviso (2 clausole) | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
+    | Preavviso | Art. 35 | non ancora calcolata |
+    | Preavviso | Art. 48 | calcolata |
+    | Preavviso (3 clausole) | Art. 50 | calcolata |
+    | Trattamento di fine rapporto | Art. 32 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 51 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

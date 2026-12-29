@@ -1,226 +1,192 @@
 # CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 661 |
 |---|---|
-| **CNEL code** | `T611` |
-| **Sector** | Case popolari |
-| **Family** | `servizi-immobiliari` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-11-06 |
-| **Workers** | 661 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 2 of 63 |
+| **Codice CNEL** | T611 |
+| **Ultimo rinnovo** | 6 novembre 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 2 su 63 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - Federcasa
-    - FP CGIL
-    - FPS CISL
-    - UIL FPL
-    - Fesica Confsal
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 156.
 
-## Coverage
+| Livello | Dal 1° dicembre 2024 | Errore? |
+|---|---:|---|
+| **Q1** | 3.483,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=Q1&shown=3483.40+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **Q2** | 3.001,82 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=Q2&shown=3001.82+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **As** | 2.773,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=As&shown=2773.72+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.542,96 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=A1&shown=2542.96+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 2.358,35 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=A2&shown=2358.35+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **A3** | 2.169,12 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=A3&shown=2169.12+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **Bs** | 2.143,87 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=Bs&shown=2143.87+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.084,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=B1&shown=2084.39+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.979,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=B2&shown=1979.16+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **B3** | 1.874,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=B3&shown=1874.51+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.829,95 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=C1&shown=1829.95+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.762,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=C2&shown=1762.49+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 1.706,87 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=C3&shown=1706.87+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **Ds** | 1.699,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=Ds&shown=1699.39+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 1.601,65 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=D1&shown=1601.65+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.548,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=D2&shown=1548.03+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [ccnl-federcasa-2022-2024-pdf](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf).
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Scatti di anzianità
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 24 mesi, al massimo 14.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q1** | 38,25 € | 1° dicembre 2024 |
+| **Q2** | 31,50 € | 1° dicembre 2024 |
+| **As** | 28,35 € | 1° dicembre 2024 |
+| **A1** | 25,20 € | 1° dicembre 2024 |
+| **A2** | 22,05 € | 1° dicembre 2024 |
+| **A3** | 19,35 € | 1° dicembre 2024 |
+| **Bs** | 18,90 € | 1° dicembre 2024 |
+| **B1** | 18,45 € | 1° dicembre 2024 |
+| **B2** | 16,74 € | 1° dicembre 2024 |
+| **B3** | 15,39 € | 1° dicembre 2024 |
+| **C1** | 14,85 € | 1° dicembre 2024 |
+| **C2** | 13,95 € | 1° dicembre 2024 |
+| **C3** | 13,05 € | 1° dicembre 2024 |
+| **Ds** | 12,60 € | 1° dicembre 2024 |
+| **D1** | 12,06 € | 1° dicembre 2024 |
+| **D2** | 11,61 € | 1° dicembre 2024 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 6 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Cosa prevede il contratto
 
-## Freshness
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-| | |
-|---|---|
-| **Last renewal** | 2024-11-06 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2024-12-01 |
+??? note "Paga base: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di vacanza contrattuale | Art. 4 B cc. 5-8 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 72, tabella p. 64 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 72, tabella p. 65 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Paga oraria | Art. 71 c. 5 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Retribuzione individuale | Art. 74 cc. 1-4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Retribuzione individuale | Art. 83 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-## Review history
+??? note "Scatti e premi di anzianità: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 18 c. 32 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Scatti di anzianità | Art. 73 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Scatti di anzianità | Art. 73 cc. 1-4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+??? note "Inquadramento e apprendistato: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Art. 16 c. 12 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 55 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 70, livello C2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 70, livello D1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Incentivi per funzioni tecniche | Art. 74 ter [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 75 cc. 3-13 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 85 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Quattordicesima | Art. 76 cc. 2, 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Tredicesima | Art. 76 cc. 1, 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
-    - Art. 76 - Tredicesima e quattordicesima mensilità (p. 68): "In tali casi il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare delle predette mensilità quanti sono i mesi interi di servizio prestato. Le frazioni di mese superiore a quindici giorni vanno computate come un mese intero.". Match: more_than 15.
+??? note "Orario, straordinari e turni: 7 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Orario di lavoro | Art. 41 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Orario di lavoro | Art. 42 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Reperibilità | Art. 78 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Straordinario | Art. 44 c. 5 a [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata |
+    | Straordinario | Art. 44 c. 5 b-d [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata |
+    | Straordinario | Art. 44 c. 6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Straordinario | Art. 45 c. 6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
+??? note "Domeniche e festività: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 49 c. 6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 49 c. 8 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Domeniche e festività | Art. 49 c. 9 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
-    - pre_2018_seniority_cohort: Art. 73(4) preserves increments matured before 01/01/2018 at their full amounts; later increments use the 10%-reduced column. federcasa.json has 24-month cadence, maximum 14, and the reduced amounts (A1 €25.20). The existing SeniorityFact.earned (count, monthly, as_of) is paid un
+??? note "Ferie, permessi e congedi: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 54 c. 3 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Ferie | Art. 49 c. 10 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Ferie | Art. 49 cc. 12-13 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 46 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 46 cc. 5-6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 47 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 57 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 58 c. 1 a-b [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+??? note "Malattia e infortunio: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 51 c. 6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 56 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Malattia | Art. 38 c. 7 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Malattia | Art. 51 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Malattia | Art. 51 c. 5 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-    - Sourced: 14 monthly pays.
+??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 53 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Congedo parentale | Art. 53 c. 13 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 78 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Indennità di funzione | Art. 69, area Quadri [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Indennità di funzione | Art. 74 bis [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Indennità di funzione | Art. 78 c. 5 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Indennità di trasferta | Art. 77 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-    - Applied: work_rules.sunday_holidays.
+??? note "Part-time e contratti a termine: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 18 c. 11 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Part-time | Art. 18 c. 22 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Part-time | Art. 18 c. 29 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Fondi, previdenza e welfare: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Buoni pasto | Art. 78 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Fondo pensione | Art. 82 cc. 1-3 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Fondo pensione | Art. 82 cc. 6-8 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-    - Applied: hourly_base, none.shift_work.
-    - Left out: travel: kind delegated applied by hand; none.night_work: skipped; none.ordinary_holiday_and_sunday_work: skipped.
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Sospensione per procedimento penale | Art. 65 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Art. 7 septies [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Night, holiday and shift work and the travel allowance: whether the national CCNL pays them.
+??? note "Fine del rapporto e TFR: 7 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di fine rapporto | Art. 16, Esonero agevolato, tabella e lett. C [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Indennità di fine rapporto | Art. 38 c. 11 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Preavviso | Art. 68 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Preavviso | Art. 68 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Preavviso | Art. 68 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 79 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 80 cc. 5-6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-    - Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).
-    - Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets.
-    - INPS classification: the CCNL states none and the research of 13 November 2026 found no public source; terziario_rates_proxy declared an unsourced residual.
+## Per saperne di più
 
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: terziario_rates_proxy, ivc_renewal_gap.
-
-    - The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).
-    - The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The termination notice of art. 68, from a proposal by gpt-6-sol on the signed CCNL of 6 November 2024.
-
-    - The three terms, the halving and the 1st or 16th start match the page image of p. 56; the area codes follow art. 69.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 44, PDF p. 41, and art. 71, p. 63 and 64 (page images).
-
-    - The overtime hour left out the quote of the 13th and 14th (art. 71 c. 5).
-    - No rule said if the individual elements enter the hour, and a worker with one was refused: art. 71 leaves them out.
-    - 15%, 30% and 50% match the text.
-    - Not modelled: half the percentage for work from remote during a reperibilità (c. 6).
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q1` | Quadro 1 (parametro 220) | € 3,483.40 | 2024-12-01 |
-| `Q2` | Quadro 2 (parametro 190) | € 3,001.82 | 2024-12-01 |
-| `As` | Area A Super (parametro 176) | € 2,773.72 | 2024-12-01 |
-| `A1` | Area A 1 (parametro 162) | € 2,542.96 | 2024-12-01 |
-| `A2` | Area A 2 (parametro 150) | € 2,358.35 | 2024-12-01 |
-| `A3` | Area A 3 (parametro 138) | € 2,169.12 | 2024-12-01 |
-| `Bs` | Area B Super (parametro 137) | € 2,143.87 | 2024-12-01 |
-| `B1` | Area B 1 (parametro 135) | € 2,084.39 | 2024-12-01 |
-| `B2` | Area B 2 (parametro 128) | € 1,979.16 | 2024-12-01 |
-| `B3` | Area B 3 (parametro 121) | € 1,874.51 | 2024-12-01 |
-| `C1` | Area C 1 (parametro 118) | € 1,829.95 | 2024-12-01 |
-| `C2` | Area C 2 (parametro 114) | € 1,762.49 | 2024-12-01 |
-| `C3` | Area C 3 (parametro 110) | € 1,706.87 | 2024-12-01 |
-| `Ds` | Area D Super (parametro 108) | € 1,699.39 | 2024-12-01 |
-| `D1` | Area D 1 (parametro 103) | € 1,601.65 | 2024-12-01 |
-| `D2` | Area D 2 (parametro 100) | € 1,548.03 | 2024-12-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 14 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q1` | € 38.25 |
-| `Q2` | € 31.50 |
-| `As` | € 28.35 |
-| `A1` | € 25.20 |
-| `A2` | € 22.05 |
-| `A3` | € 19.35 |
-| `Bs` | € 18.90 |
-| `B1` | € 18.45 |
-| `B2` | € 16.74 |
-| `B3` | € 15.39 |
-| `C1` | € 14.85 |
-| `C2` | € 13.95 |
-| `C3` | € 13.05 |
-| `Ds` | € 12.60 |
-| `D1` | € 12.06 |
-| `D2` | € 11.61 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf | altro | 2024-11-06 | [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) |
-| https://cislfp.it/wp-content/uploads/2024/11/Tabelle-economiche-CCNL-Federcasa-2022-2024.pdf | altro | 2024-11-06 | [↗](https://cislfp.it/wp-content/uploads/2024/11/Tabelle-economiche-CCNL-Federcasa-2022-2024.pdf) |
-| https://ilccnl.it/ccnl/federcasa/federcasa/tabelleretributive | altro | 2024-11-06 | [↗](https://ilccnl.it/ccnl/federcasa/federcasa/tabelleretributive) |
-
-??? note "Coverage notes"
-    Salary model: conglobated. Art. 71 (p.63): retribuzione base = minimi tabellari. Art. 72 (p.64): single importo column, no contingenza or EDR columns. Confirmed by ilccnl.it (A1, A2, A3, As, B1 at 01/12/2024).
-    
-    16 levels (highest to lowest): Q1, Q2, As, A1, A2, A3, Bs, B1, B2, B3, C1, C2, C3, Ds, D1, D2.
-    
-    Single salary period from 01/12/2024 (Art. 72). Increases for 2022, 2023, and pre-Dec 2024 paid as una tantum (IVC and arretrati), not as tabellare changes.
-    
-    Dec 2024 increase formula: NUOVO = round(OLD x 1.075, 2). Confirmed: A1 2365.54 x 1.075 = 2542.96, A2 2193.81 x 1.075 = 2358.35, A3 2017.79 x 1.075 = 2169.12, As 2580.20 x 1.075 = 2773.72, B1 1938.97 x 1.075 = 2084.39 (all matching ilccnl.it to the cent).
-    
-    Hourly divisor 156 from Art. 71.5: 'un importo pari ad 1/156 della retribuzione individuale mensile'. Also derived from 36h/week x 52/12 = 156.
-    
-    Art. 71.5 defines 'retribuzione oraria' as 1/156 of monthly including tredicesima and quattordicesima quotas. The engine derives no hourly rate for this CCNL (no verified hourly_base_provenance): overtime and hourly events take the caller's rate, which should include those quotas (review of 2026-10-30)
-    
-    Additional months: 14. Art. 76 (p.68): tredicesima in December + quattordicesima in June.
-    
-    Seniority: biennale cadence (Art. 73.1: 'al compimento di ogni biennio'), maximum 14 (Art. 73.2: 'un massimo di 14 aumenti periodici'). Art. 73.4: scatti maturated from 01/01/2018 reduced by 10%.
-    
-    Apprenticeship: Art. 19 defers terms to accordo interconfederale 18/05/2016 and a CCNL-specific agreement within 6 months of signing. No public text of that agreement found.
-    
-    Headcount: not verified. No CNEL/ADAPT figure located for T611 Federcasa.
-    
-    TERMINATION NOTICE (art. 68 of the CCNL of 6 November 2024): areas C and D 2 months, B 3, A and Q 4, at any service; resignation at half; from the next 1st or 16th.
-    
-    tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine. The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05).
-    
-    IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/federcasa.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/federcasa.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/federcasa/example.py"
-```
+- [Registro tecnico](register/federcasa.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

@@ -1,360 +1,177 @@
 # CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 72.740 |
 |---|---|
-| **CNEL code** | `H016` |
-| **Sector** | distribuzione-cooperativa |
-| **Family** | `commercio` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-03-29 |
-| **Workers** | 72,740 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 4 of 73 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - ANCC-Coop
-    - Confcooperative Consumo e Utenza
-    - AGCI Agrital
-    - Filcams-CGIL
-    - Fisascat-CISL
-    - Uiltucs-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 27 verified / 48 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-03-29 |
-| **Last review** | 2026-12-25 |
-| **Latest salary tranche** | 2027-03-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | gpt-6-sol (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-13 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-25 | gpt-6-sol (ai) | flagged |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 190 - Mensilita' supplementari (13a e 14a) (p. 202): "il lavoratore avrà diritto a tanti dodicesimi dell'ammontare della 13a mensilità, per quanti sono i mesi interi di servizio prestati nella cooperativa intendendosi per tali le frazioni di mese superiori ai 15 giorni.". Match: more_than 15.
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The paga base nazionale of the 9 levels on the four modelled tranches of the renewal of 29 March 2024 (1/05/2025, 1/12/2025, 1/11/2026, 1/03/2027), derived from the paga base printed by the economic renewal of 19 February 2019 plus the Art. 185 increments printed by the 2024 renewal; all texts as deposited at CNEL.
-
-    - Ipotesi 29 marzo 2024 (CNEL 183889, 73-page scan read on the page image of PDF p. 70): Art. 185 prints only the per-level increments (01/04/2023, 01/04/2024, 01/05/2025, 01/12/2025, 01/11/2026, 01/03/2027; IV livello 30, 70, 30, 35, 35, 40 = 240), not the resulting minimi. The level labels (quadro, 1, 2, 3S, 3, 4S, 4, 5, 6) are the file codes; each row's increments sum to the printed TOTALE (within one or two cents of rounding, e.g. quadro 425,01 against 425,00).
-    - The base is the 'Paga Base Nazionale dal 01.07.2019' table of the economic renewal of 19 February 2019 (CNEL 100291, p. 3; 'III° Liv.Super' = 3S, 'IV° Liv. Super' = 4S). No minimi increase applied between 1.7.2019 and 31.3.2023: the 2019 accord ran to 31.12.2019 in ultrattività, and the Protocollo straordinario of 12 December 2022 (CNEL 161824) granted una tantum amounts plus the 30-euro acconto from 1/4/2023 that Art. 185 lists as its first tranche.
-    - 35 of the 36 file values equal paga base 1.7.2019 + cumulated Art. 185 increments to the cent; 4S on 1/03/2027 is 1411.61 in the file against 1153.29 + 32.29 + 75.35 + 32.29 + 37.67 + 37.67 + 43.06 = 1411.62 and is corrected. The file's base_salary is the paga base nazionale (conglobata) only, with contingenza and terzo elemento as fixed allowances; this matches the item both tables print.
-    - The file's coverage note calls the 2026-11-01 and 2027-03-01 tranches 'derived' by per-level ratios; they are printed increments in Art. 185 and the note can be updated.
-    - The ruleset now names the CNEL deposit of the text signed by ANCC-Coop, Confcooperative Consumo e Utenza, AGCI Agrital, Filcams-CGIL, Fisascat-CISL and Uiltucs: source_type contracting_party.
-    - Corrected to the printed table: 4S 2027-03-01: 1411.61 -> 1411.62.
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** The hourly divisors of art. 187 (PDF p. 201) and the normal week of art. 113 (PDF pp. 151-152) of the 2011 official text, read by a separate research session and checked again on the text layer.
-
-    - Art. 187 c. 2: 165 for 38 hours, 167 for 38.5, 168 for 40 and 39, 182 for 42, 184 from 42.5 to 44: work_rules.time_supplements.week_divisors, hourly_divisor_weekly_hours 38.
-    - The coverage note cited art. 198 and a 195 divisor for 45 hours: art. 198 is the resignation for marriage and art. 187 sets no 45-hour divisor.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 10 values found verbatim on the cited pages and marked verified; 36 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-07: gpt-6-sol"
-    **Scope:** Terzo elemento against art. 186 of the signed text and the later renewals.
-
-    - The file paid 3.07 from a secondary table; art. 186 c. 4 prints 3,10 and no later renewal amends it (research .private/research/work/r-distr-coop). Corrected on all levels.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 19 values found verbatim on the cited pages and marked verified; 36 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 187 c. 2 of the 2011 official text (PDF p. 201, text layer).
-
-    - The divisors of the half-hour weeks (167 for 38.5, 184 from 42.5) are now expressible: added 38.5, 42.5 and 43.5 to time_supplements.week_divisors.
-
-??? note "Review 2026-11-13: claude-opus-5-5"
-    **Scope:** Art. 75 of the signed ipotesi di accordo of 29 March 2024 deposited at the CNEL (accordo 183889, PDF p. 43, OCR of the page image).
-
-    - The 2024 renewal keeps two levels below for the first 24 months and one below after for destinations 4 to 1, one below throughout for level 5: the encoded tracks hold; limitation apprenticeship_2024_text_unread removed.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 182 of the testo ufficiale 2011 (seniority), against the renewals 2019 and 2024.
-
-    - Read Art. 182 in the text PDF (pp. 195-196): the seven amounts of the file match the table; the service counts from the 21st year of age, which the file did not apply. Upgraded the provenance from the aggregator to the signed text, added counted_from_age 21, and narrowed the proxy limitation to the 3S and 4S amounts, which the table does not print.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Artt. 61 C, 113, 115 and Allegato 13 of the testo ufficiale 2011; Art. 147 of the renewal of 29 March 2024.
-
-    - The file had the ferie but no permit. Added the 104-hour pool with the 38-hour absorption that leaves 24 hours, the ramp of the hires after 22 December 2011 and the fixed 30 June deadline; recorded the imprese minori hours of Art. 147 (2024) as a limitation, the file having no input for them.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 147 of the renewal of 29 March 2024 (imprese minori).
-
-    - Added the hours of the small imprese minori (60, +6 from April 2025, +6 from April 2026) under the sub-sector piccola_impresa_minore and closed imprese_minori_permits; the other imprese minori work 40 hours and keep the 104. Recorded that the Art. 61 C ramp still applies to their new hires.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 147 of the renewal of 29 March 2024 against the ramp of Art. 61 C.
-
-    - The 60 hours of the small imprese minori are 'per tutti i lavoratori dipendenti': the ramp now excludes the sub-sector piccola_impresa_minore; closed small_cooperative_new_hire_ramp.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Ferie at termination and Art. 187 of the testo ufficiale 2011.
-
-    - The file had no basis for the leave left at termination: added the twelfths (more than 15 days a month), the 1/26 indemnity and the hourly quota of the permits.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 132 c. 2-3 - Lavoro festivo (holiday on a Sunday).
-
-    - The file had no clause for a holiday falling on a Sunday, so its further daily quota was not paid: added the clause with the holidays the text lists and 4 November.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Artt. 121, 126, 128, 129 and 132 of the testo ufficiale 2011.
-
-    - The overtime bands came from an aggregator (15/30/30/50%, premiums on the minimo): set the rates of Art. 126 (20/25/35/55%, highest when concurring) on the de facto hourly quota, the 48th-hour threshold, and the ordinary night, rest-day and holiday premiums.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 16 of the renewal of 29 March 2024; Art. 58 and the pension fund clause of the testo ufficiale 2011.
-
-    - The file had no fund: added Coopersalute (14 EUR a month from 2025), the quadri health cover (1,000 + 100 EUR a year) and Previcooper (1,55% employer, 0,55% worker minimum on the TFR base).
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Shift work and travel allowance: whether the national CCNL pays them.
-
-    - Art. 116 (PDF pp. 153-154): shifts organise the hours, with no allowance: shift_work none_in_ccnl.
-    - Art. 151 c. 2 (PDF p. 176): any travel allowance is set by the company agreement: travel_allowance delegated_to_second_level.
-    - The renewal of 29 March 2024 does not touch arts. 116 and 151.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The window the paid sick days are counted over, and the number of monthly payments.
-
-    - Art. 162 c. 1 III: the 180 paid days are per calendar year; the renewal of 2024 (scanned, p. 61) restates the article and adds a further month for oncological illness past the comporto (c. 3, not modelled here).
-    - Art. 190 cc. 1 and 4 (PDF pp. 202-203): a 13th at Christmas and a 14th by 30 June: additional_months 14 verified.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
-
-    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The residual seniority_super_levels, settled by the maintainer decision of 2026-12-05.
-
-    - Levels 3S and 4S are sub-levels of III and IV and take the increments of their row of art. 182 (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The termination notice of art. 200, from a proposal by gpt-6-sol on the 2011 text and the renewals of 2019 and 2024.
-
-    - The table, the calendar days and the 1st or 16th start match the text layer of PDF pp. 207-208; art. 202 c. 3 IV excludes the indemnity from the TFR base. The OCR of the 2024 renewal holds no replacement of arts. 197-202 (its new 30-day notice is the end of the apprenticeship).
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Artt. 162 and 164 of the CCNL (2011 text, PDF pp. 182-184; art. 162 in the renewal of 29 March 2024, CNEL p. 61): carenza and sick pay.
-
-    - The carenza was paid at 50% (a note of a web summary, '50% gg 1-3, 75% gg 4-21'): art. 164 c. 5 keeps the normal pay for the first three days.
-    - The 100% to 180 days in the calendar year is confirmed.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The month served in part of the ferie and of the permits: Art. 181 c. 1, PDF p. 195, and the clause of the permits, PDF p. 153 (page images).
-
-    - Art. 181 c. 1 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 44 note 1 (PDF p. 34) and arts. 75 (p. 43), 80 (pp. 44-45) and 185 (p. 70) of the agreement of 29 March 2024, read on the images of the pages.
-
-    - No amount changes. The text gives two ways to count the levels below the destination: the one in use pays the apprentice more, and the other one is now declared.
-
-??? note "Review 2026-12-25: claude-opus-5-6"
-    **Scope:** The 13th, the 14th and the paid permits in the periods without pay: arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203).
-
-    - April 2026 without pay, level 4: 14th from 1,236.43 to 1,133.39, 13th from 1,271.43 to 1,165.48; a leave to the 15th costs the same, because fifteen days are not more than fifteen.
-    - The permits do not change: the clause is for a year cut short by the start or the end of the employment.
-
-??? note "Review 2026-12-25: gpt-6-sol"
-    **Scope:** Arts. 115 and 190 (text of 2011, PDF pp. 153 and 202-203), on the text of the pages, without this file nor its answers.
-
-    - Confirmed: eleven twelfths of the 13th and of the 14th for a month without pay, if the absence is one of the causes of the agreement.
-    - Confirmed for the permits: twelve months, because the clause opens with the start and the end of the employment; the reader gives eleven as the other reading.
-    - OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.
-    - OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `Q` | Quadro — middle managers with coordination and responsibility (L. 190/1985) | € 2,322.33 | 2027-03-01 |
-| `1` | Livello 1 — senior specialists and team coordinators | € 2,112.86 | 2027-03-01 |
-| `2` | Livello 2 — highly qualified workers, responsible for complex processes | € 1,839.64 | 2027-03-01 |
-| `3S` | Livello 3S — senior skilled workers, multi-competency roles | € 1,639.29 | 2027-03-01 |
-| `3` | Livello 3 — skilled workers, complex tasks requiring specific competencies | € 1,520.91 | 2027-03-01 |
-| `4S` | Livello 4S — intermediate between 4 and 3, specialised operations | € 1,411.62 | 2027-03-01 |
-| `4` | Livello 4 — qualified workers with autonomous task execution | € 1,311.43 | 2027-03-01 |
-| `5` | Livello 5 — semi-skilled workers, routine operations with basic training | € 1,183.91 | 2027-03-01 |
-| `6` | Livello 6 — entry-level workers, basic operations | € 910.71 | 2027-03-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 10 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 27.82 |
-| `1` | € 26.64 |
-| `2` | € 24.52 |
-| `3S` | € 21.79 |
-| `3` | € 21.79 |
-| `4S` | € 19.93 |
-| `4` | € 19.93 |
-| `5` | € 18.84 |
-| `6` | € 16.51 |
-
-## Apprenticeship
-
-**livelli_1_a_4** (type: `under_classification`)
-
-Destination levels: `1`, `2`, `3S`, `3`, `4S`, `4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 24 | not applicable | 2 |
-| 24 | end of track | not applicable | 1 |
-
-**livello_5** (type: `under_classification`)
-
-Destination levels: `5`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H016 | tabella_retributiva | 2024-03-29 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=H016) |
-| https://olympus.uniurb.it/index.php?option=com_content&view=article&id=31717:coop29324&catid=262&Itemid=139 | altro | 2024-03-29 | [↗](https://olympus.uniurb.it/index.php?option=com_content&view=article&id=31717:coop29324&catid=262&Itemid=139) |
-| https://ilccnl.it/contratto/ccnl/cooperative-di-consumo | tabella_retributiva | 2024-03-29 | [↗](https://ilccnl.it/contratto/ccnl/cooperative-di-consumo) |
-| Ipotesi di accordo di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, Roma 29 marzo 2024 (deposito CNEL, accordo 183889, scansione firmata) | cnel | 2024-03-29 | [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) |
-
-??? note "Coverage notes"
-    SALARY MODEL: split. base_salary = minimo tabellare only. fixed_allowances per level: (1) CONTINGENZA frozen since January 1993, level-specific constant; (2) TERZO_ELEMENTO 3.07 EUR all levels, constant; (3) INDENNITA_FUNZIONE 250.76 EUR, Q only, constant since 2008. Total monthly = base_salary + CONTINGENZA + TERZO_ELEMENTO (+ INDENNITA_FUNZIONE for Q). Verified against kitech.it Dec 2025 table: Q=2985.20 (expected 2985.23), L1=2533.93 (expected 2533.96), L4=1763.99 (expected 1764.02). 3-cent gap = TERZO_ELEMENTO rounding (3.07 filcams vs 3.10 kitech); filcams used.
-    
-    MODELLED TRANCHES: 2025-05-01 (third tranche, source-confirmed from filcams.cgil.it and kitech.it), 2025-12-01 (fourth tranche, confirmed), 2026-11-01 (fifth, derived), 2027-03-01 (sixth and final, derived). April 2023 and April 2024 tranches not modelled — pre-signing period. Derivation method: per-level ratios from confirmed Dec 2025 L4 increments (35 EUR/tranche); validated by independent check pre-2023 Q minimo = 1,897.32 EUR matching search snippet.
-    
-    ADDITIONAL MONTHS: 14 (tredicesima December + quattordicesima June). Source: CCNL text (olympus.uniurb.it summary, kitech.it).
-    
-    SENIORITY (Art. 182 of the testo ufficiale 2011, PDF pp. 195-196): ten triennial scatti of the service 'a decorrere dal 21° anno di età' (counted_from_age 21, from SeniorityFact.birth_date; without it the service counts from the start; c. 2 is the transition of 1 July 1975, kept as the first hire the rule covers), fixed amounts 'Dal 1° aprile 1987': Q 27,82, I 26,64, II 24,52, III 21,79, IV 19,93, V 18,84, VI 16,51, paid from the month after the triennium (c. 5). The economic renewal 2019 (CNEL 100291) replaces only art. 185 and the 2024 renewal (CNEL 183889) does not amend art. 182.
-    
-    INPS: uses 2026-terziario.json (terziario sector). No bilateral fund substituting INPS contributions. CNEL code: H016.
-    
-    APPRENTICESHIP (2024 RENEWAL): art. 75 of the signed ipotesi of 29 March 2024 (CNEL 183889, p. 43, read on the image of the page) keeps the under-classification of the 2020 text: 'di due livelli inferiori [...] per i primi 24 mesi dal 4° livello al 1° livello e di un livello inferiore [...] per la restante durata dello stesso'; 'di un livello inferiore [...] per l'intera durata del percorso di apprendistato per il 5° livello'. Tracks livelli_1_a_4 (1, 2, 3S, 3, 4S, 4) and livello_5 unchanged. The text does not settle whether 4S and 3S are levels of the count: they are counted, the reading more favourable to the worker, and the other one is declared with its amounts in the provenance of the track.
-    
-    HOURLY DIVISOR: Art. 187 c. 2 (2011 official text, p. 201): 165 for the normal week of 38 hours (art. 113 c. 1), 167 for 38.5, 168 for 39 and 40, 182 for 42, 184 from 42.5 to 44. The engine keeps 165 and reads the others from Employment.full_time_weekly_hours (38.5, 39, 40, 42, 42.5, 43, 43.5, 44); for the life of that contract, the staff hired after its signature work 40 hours (art. 113 c. 5) and state it. The cooperative minori of title XV keep their own 40-hour week and divisor (art. 187 c. 3, art. 147): not told apart.
-    
-    MODELLED TRANCHES (Nov 2026 / Mar 2027): confirmed by studioagostini.org (secondary source, June 2024 commentary on the Mar 2024 renewal). L4 increments: +35.00 EUR (01/11/2026), +40.00 EUR (01/03/2027). L1 increments: +56.39 EUR (01/11/2026), +64.44 EUR (01/03/2027). All per-level values match the reparametrized ratio from confirmed prior tranches. Source: studioagostini.org/ccnl-distribuzione-cooperativa-aumenti-fino-a-240-euro/
-    
-    INDENNITA_FUNZIONE (Q): 250.76 EUR constant throughout 2023-2027 contract. Confirmed at Dec 2025 by kitech.it, unchanged since at least 2008. The 2024 renewal (IPSOA analysis, lavorofacile.it) modified Arts. 75 and 80-82 but did not alter the Q function allowance. Modelled with valid_from at the earliest salary period.
-    
-    UNA TANTUM: 350 EUR gross at L4 level (proportionally reparametrized per other levels), paid April 2024 and April 2025 to workers in service at 2024-03-29 signing date. One-off payment with no engine representation; deliberately excluded.
-    
-    PRE-SIGNING TRANCHES: April 2023 (retroactive) and April 2024 tranches not modelled. Coverage starts at 2025-05-01 (first source-confirmed post-signing tranche).
-    
-    TERZO ELEMENTO (art. 186 c. 4): 3,10 EUR a month in provinces without collective surpluses, as the signed text prints; the renewal of 29 March 2024 does not amend art. 186. A Filcams pay table 2025-2027 prints 3,07: a summary table, not a signed text, so the signed amount is used. Where collective surpluses are in force, the frozen provincial amounts apply instead (not modelled: they depend on local bargaining).
-    
-    PERMITS, LARGE COOPERATIVES (Allegato 13, Art. 113, Art. 115, Art. 61 C of the testo ufficiale 2011, signed 22 December 2011): a pool of 104 hours a year, 32 for the abolished holidays and 72 of reduction; the 38-hour week of Art. 113 c. 1 absorbs 96 of them and leaves 24 (8 plus 16 not absorbable, Art. 115 c. 1), the 40-hour week of the hires after the signing (Art. 113 c. 5) absorbs none (EmployerProfile/Employment full_time_weekly_hours); the hires after 22 December 2011 take the 72 hours at 50% after two years and 100% after four (Art. 61 C); a twelfth per whole month of service; not taken by 30 June of the next year, paid with the pay of that date, with no choice of the employer (Art. 115 c. 4). The 2019 and 2024 renewals do not amend these articles.
-    
-    PERMITS, IMPRESE MINORI (Title XV, Art. 147 as renewed on 29 March 2024, CNEL 183889 pp. 59-60): a 40-hour week for every worker (Employment full_time_weekly_hours 40: the 104 hours, not absorbed); in the small firms of one unit or up to 20 full-time staff a unit (EmployerProfile.subsector 'piccola_impresa_minore') 60 hours a year, read as the 32 of ex festività and 28 of reduction, plus 6 from 1 April 2025 and 6 from 1 April 2026 (72, aim 88). Their new hires take the hours in full: the ROL ramp of Art. 61 C does not reach this sub-sector.
-    
-    LEAVE AT TERMINATION (testo ufficiale 2011, p. 166 and Art. 187): ferie in twelfths, a fraction above fifteen days counting as a month, the indemnity 'dividendo per ventisei la retribuzione mensile di fatto'; the permit hours left at the hourly quota of Art. 187 (168 at 40 hours, 165 at 38).
-    
-    HOLIDAY ON A SUNDAY (Art. 132 c. 2-3 - Lavoro festivo, p. 164 (printed 162-163)): a listed holiday falling on a Sunday pays a further daily quota (1/26 of the monthly pay); 4 November, celebrated on the first Sunday of November, takes the same treatment.
-    
-    OVERTIME AND ORDINARY PREMIUMS (testo ufficiale 2011): overtime at the hourly quota of the retribuzione di fatto with 20% up to the 48th weekly hour, 25% beyond, 35% on holidays, 55% at night, the highest when several concur (Art. 126); ordinary night work 25% (Art. 121); work on the weekly rest day the premium of 35% alone (Art. 129); work on a holiday paid as holiday overtime (Art. 132 c. 1); ordinary Sunday work in an authorised opening takes no premium (Art. 128 c. 3). The bands previously came from an aggregator at 15/30/30/50%.
-    
-    FUNDS: Coopersalute (renewal 2024, art. 16): 14 EUR a month paid by the employer from January 2025 for the permanent workers, full or part time, and the apprentices, quadri excluded, with the 10% INPS solidarity contribution (the 30 EUR one-off enrolment fee is not modelled as a monthly charge); quadri (art. 58): 1,000 EUR a year by the employer and 100 EUR by the quadro; Previcooper: employer 1,55% and worker at least 0,55% of the TFR base for the enrolled worker (Employment.pension_fund). The employer names the health funds it pays (EmployerProfile.contractual_funds); none has an element in its place (Coopersalute is compulsory).
-    
-    SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery.
-    
-    TERMINATION NOTICE (art. 200 of the 2011 text, unchanged by the renewals of 2019 and 2024): calendar days, the same for resignation; Quadri and I 60, 90, 120; II and III 30, 45, 60; IV and V 20, 30, 45; VI 15, 20, 20; up to 5, up to 10, over 10 years; from the next 1st or 16th; indemnity out of the TFR base (art. 202).
-    
-    SENIORITY OF LEVELS 3S AND 4S: the Art. 182 table has rows III and IV only, while the minimum table of the 2024 renewal (art. 185, p. 70) prints 3S and 4S apart; the file pays 3S the III amount (21,79) and 4S the IV amount (19,93), a reading the text does not state. Levels 3S and 4S are sub-levels of III and IV and take the increments of their row of art. 182 (maintainer decision of 2026-12-05).
-    
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/distribuzione-cooperativa-ancc.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/distribuzione-cooperativa-ancc/example.py"
-```
+| **Codice CNEL** | H016 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 4 su 73 |
+| **Ultimo controllo** | 25 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 165.
+
+| Livello | Dal 1° novembre 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---|
+| **Q** | 2.251,50 € | 2.322,33 € | +70,83 € | 541,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=Q&shown=2251.50+from+2026-11-01%3B+2322.33+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.048,42 € | 2.112,86 € | +64,44 € | 538,83 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=1&shown=2048.42+from+2026-11-01%3B+2112.86+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.783,53 € | 1.839,64 € | +56,11 € | 533,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=2&shown=1783.53+from+2026-11-01%3B+1839.64+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.589,29 € | 1.639,29 € | +50,00 € | 529,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3S&shown=1589.29+from+2026-11-01%3B+1639.29+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.474,52 € | 1.520,91 € | +46,39 € | 528,28 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3&shown=1474.52+from+2026-11-01%3B+1520.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4S** | 1.368,56 € | 1.411,62 € | +43,06 € | 525,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4S&shown=1368.56+from+2026-11-01%3B+1411.62+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.271,43 € | 1.311,43 € | +40,00 € | 524,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4&shown=1271.43+from+2026-11-01%3B+1311.43+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.147,80 € | 1.183,91 € | +36,11 € | 522,18 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=5&shown=1147.80+from+2026-11-01%3B+1183.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 882,93 € | 910,71 € | +27,78 € | 517,25 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=6&shown=882.93+from+2026-11-01%3B+910.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889), p. 70.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 36 mesi, al massimo 10.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 27,82 € | 1° maggio 2025 |
+| **1** | 26,64 € | 1° maggio 2025 |
+| **2** | 24,52 € | 1° maggio 2025 |
+| **3S** | 21,79 € | 1° maggio 2025 |
+| **3** | 21,79 € | 1° maggio 2025 |
+| **4S** | 19,93 € | 1° maggio 2025 |
+| **4** | 19,93 € | 1° maggio 2025 |
+| **5** | 18,84 € | 1° maggio 2025 |
+| **6** | 16,51 € | 1° maggio 2025 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 1, 2, 3S, 3, 4S, 4: livelli 1 a 4"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 2 livelli sotto |
+    | 24 | fine | un livello sotto |
+
+??? note "Per il livello 5: livello 5"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di vacanza contrattuale (2 clausole) | Art. 9(A) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Minimo tabellare | Art. 185 (protocollo 2022) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 185 (rinnovo 2019) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 185 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 43(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 19 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento (8 clausole) | Art. 44 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 44, II livello, profilo 8 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 44, III parametro 180 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Art. 44, IV parametro 155 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Art. 69 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 72 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 76 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Art. 80 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 81 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Retribuzione per promozione (2 clausole) | Art. 45 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Tredicesima | Art. 190 | calcolata |
+    | Una tantum contrattuale | Addendum 29 marzo 2024 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Orario di lavoro | Art. 145 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 10 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi per rappresentanti sindacali | Art. 17 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 115 | calcolata |
+    | Permessi retribuiti | Art. 147 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Permessi retribuiti | Art. 147(1) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 17 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 171 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 172 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Congedo vittime di violenza [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Malattia e infortunio: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Malattia | Art. 162(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 12 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità (2 clausole) | Art. 169 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo di maternità | Art. 169(8) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo di maternità | Art. 169(9) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo di maternità | Art. 173 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo parentale (3 clausole) | Art. 170 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo parentale | Art. 170(6) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo parentale | Il primo anno con il tuo bambino [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo parentale | Permessi per paternità [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Riposi per allattamento | Art. 171 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Rimborso spese legali | Art. 48 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 6 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 106(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Part-time | Art. 108(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 109(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Part-time | Art. 109(5) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Part-time | Art. 74 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 8 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo sanitario | Art. 16 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Fondo sanitario | Art. 16(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Fondo sanitario (3 clausole) | Art. 16(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Fondo sanitario | Art. 16(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Fondo sanitario | Art. 16(6) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Previdenza complementare | Art. 78 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Art. 26 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 26(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Distacco sindacale retribuito | Art. 30 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi sindacali RSU (2 clausole) | Art. 22(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Trattenute sindacali | Art. 18 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 70 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/distribuzione-cooperativa-ancc.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

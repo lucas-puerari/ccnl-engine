@@ -1,243 +1,289 @@
 # CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)
 
-| | |
+*Testo scritto con l'aiuto dell'intelligenza artificiale, non rivisto da una persona. Può contenere errori: verifica sulla fonte indicata.*
+
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 34.141 |
 |---|---|
-| **CNEL code** | `C01A` |
-| **Sector** | metalmeccanico |
-| **Family** | `metalmeccanica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-10-28 |
-| **Workers** | 34,141 |
-| **Ruleset version** | `2025.1` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 9 of 275 |
+| **Codice CNEL** | C01A |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 9 su 275 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - CONFIMI IMPRESA MECCANICA
-    - FIM-CISL
-    - UILM-UIL
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
 
-## Coverage
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---:|---|
+| **9Q** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9Q&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **9** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **8Q** | 2.818,30 € | 2.887,15 € | 2.943,48 € | +56,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=8Q&shown=2818.30+from+2026-06-01%3B+2887.15+from+2027-06-01%3B+2943.48+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **8** | 2.818,30 € | 2.887,15 € | 2.943,48 € | +56,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=8&shown=2818.30+from+2026-06-01%3B+2887.15+from+2027-06-01%3B+2943.48+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **7** | 2.591,17 € | 2.654,47 € | 2.706,26 € | +51,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=7&shown=2591.17+from+2026-06-01%3B+2654.47+from+2027-06-01%3B+2706.26+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **6** | 2.414,69 € | 2.473,68 € | 2.521,94 € | +48,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=6&shown=2414.69+from+2026-06-01%3B+2473.68+from+2027-06-01%3B+2521.94+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **5** | 2.251,35 € | 2.306,35 € | 2.351,35 € | +45,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=5&shown=2251.35+from+2026-06-01%3B+2306.35+from+2027-06-01%3B+2351.35+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **4** | 2.101,93 € | 2.153,28 € | 2.195,29 € | +42,01 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=4&shown=2101.93+from+2026-06-01%3B+2153.28+from+2027-06-01%3B+2195.29+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **3** | 2.013,98 € | 2.063,18 € | 2.103,44 € | +40,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=3&shown=2013.98+from+2026-06-01%3B+2063.18+from+2027-06-01%3B+2103.44+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+| **2** | 1.816,13 € | 1.860,50 € | 1.896,80 € | +36,30 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=2&shown=1816.13+from+2026-06-01%3B+1860.50+from+2027-06-01%3B+1896.80+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [CCNL Metalmeccanici CONFIMI — Tabelle 2026-2028 (consulentidellavoro.ts.it, agosto 2026)](https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028); [metalmeccanico-confimi-pmi: rinnovo-2026.pdf](https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf), p. 3.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Scatti di anzianità
 
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 24 mesi, al massimo 5.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **2** | 21,59 € | 1° gennaio 2022 |
+| **3** | 25,05 € | 1° gennaio 2022 |
+| **4** | 26,75 € | 1° gennaio 2022 |
+| **5** | 29,64 € | 1° gennaio 2022 |
+| **6** | 32,43 € | 1° gennaio 2022 |
+| **7** | 36,41 € | 1° gennaio 2022 |
+| **8** | 40,95 € | 1° gennaio 2022 |
+| **8Q** | 40,95 € | 1° gennaio 2022 |
+| **9** | 45,96 € | 1° gennaio 2022 |
+| **9Q** | 45,96 € | 1° gennaio 2022 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 49 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Cosa prevede il contratto
 
-## Freshness
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-| | |
-|---|---|
-| **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-06-01 |
+??? note "Paga base: 55 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elementi retributivi fissi | Allegato 9 - Art. 10, norme transitorie | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 36 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 91 | calcolata, lettura da confermare |
+    | Elemento perequativo | Art. 44 | non ancora calcolata |
+    | Elemento perequativo | III - Contrattazione di secondo livello | non ancora calcolata |
+    | Minimo tabellare | Accordo 13 giugno 2024 - Art. 36 | non ancora calcolata |
+    | Minimo tabellare | Accordo 13 giugno 2024 - Art. 4 A | non ancora calcolata |
+    | Minimo tabellare | Accordo 28 ottobre 2025 - Art. 36 | calcolata, lettura da confermare |
+    | Minimo tabellare | Accordo 28 ottobre 2025 - Art. 4 A | non ancora calcolata |
+    | Minimo tabellare | Allegato 8, punto 18 | non ancora calcolata |
+    | Minimo tabellare | Allegato 9 - Art. 10 | calcolata |
+    | Minimo tabellare | Art. 10 B, p. 112 | calcolata |
+    | Minimo tabellare | Art. 11 | non ancora calcolata |
+    | Minimo tabellare | Art. 11 - Passaggio temporaneo e cumulo di mansioni | non ancora calcolata |
+    | Minimo tabellare | Art. 14 | non ancora calcolata |
+    | Minimo tabellare | Art. 15 | non ancora calcolata |
+    | Minimo tabellare | Art. 15-17 | non ancora calcolata |
+    | Minimo tabellare | Art. 17-18 | non ancora calcolata |
+    | Minimo tabellare | Art. 19 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 24 | non ancora calcolata |
+    | Minimo tabellare | Art. 3 - Periodo di prova | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 32 | non ancora calcolata |
+    | Minimo tabellare | Art. 34 | non ancora calcolata |
+    | Minimo tabellare | Art. 35 | non ancora calcolata |
+    | Minimo tabellare | Art. 36 | calcolata |
+    | Minimo tabellare | Art. 36 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 4 A - Assunzione e retribuzione | non ancora calcolata |
+    | Minimo tabellare | Art. 4 A - Salario minimo OSC | non ancora calcolata |
+    | Minimo tabellare | Art. 4 B - Contratto di lavoro a tempo determinato | non ancora calcolata |
+    | Minimo tabellare | Art. 4 D | non ancora calcolata |
+    | Minimo tabellare | Art. 4 D - Norme particolari | non ancora calcolata |
+    | Minimo tabellare | Art. 5 - Telelavoro | non ancora calcolata |
+    | Minimo tabellare | Art. 5-bis - Trattamento economico e normativo | non ancora calcolata |
+    | Minimo tabellare | Art. 7 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 7 - Trasferte | non ancora calcolata |
+    | Minimo tabellare (4 clausole) | Art. 9 | non ancora calcolata |
+    | Minimo tabellare | Art. 9 - Apprendistato | calcolata, lettura da confermare |
+    | Minimo tabellare (3 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
+    | Minimo tabellare | Minimi tabellari - livelli retributivi mensili | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 13 | non ancora calcolata |
+    | Retribuzione a cottimo (5 clausole) | Art. 33 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 7 | non ancora calcolata |
 
-## Review history
+??? note "Scatti e premi di anzianità: 12 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 31 | non ancora calcolata |
+    | Scatti di anzianità | Art. 37 | calcolata, lettura da confermare |
+    | Scatti di anzianità (5 clausole) | Art. 37 | non ancora calcolata |
+    | Scatti di anzianità | Art. 37 - Aumenti periodici di anzianità | non ancora calcolata |
+    | Scatti di anzianità | Art. 4 B | non ancora calcolata |
+    | Scatti di anzianità | Art. 47 | non ancora calcolata |
+    | Scatti di anzianità | Art. 48 | non ancora calcolata |
+    | Scatti di anzianità | Art. 9 | non ancora calcolata |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+??? note "Inquadramento e apprendistato: 19 clausole, 11 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Allegato 3 | non ancora calcolata |
+    | Categoria di inquadramento (6 clausole) | Art. 10 | calcolata, lettura da confermare |
+    | Categoria di inquadramento (4 clausole) | Art. 10 - Declaratorie | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Art. 10 B | calcolata |
+    | Categoria di inquadramento | Art. 10 B | non ancora calcolata |
+    | Categoria di inquadramento | Art. 10 B - Mobilità professionale | non ancora calcolata |
+    | Categoria di inquadramento | Art. 11 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 14 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 86 | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 4 B - Contratto di lavoro a tempo determinato | non ancora calcolata |
+    | Premio di risultato | Art. 4 E | non ancora calcolata |
+    | Premio di risultato | Art. 4 E - Lavoro in somministrazione | non ancora calcolata |
+    | Premio di risultato (2 clausole) | Art. 43 | non ancora calcolata |
+    | Premio di risultato | III - Linee guida per la contrattazione territoriale | non ancora calcolata |
+    | Tredicesima (2 clausole) | Art. 38 | non ancora calcolata |
+    | Tredicesima | Art. 9 - Apprendistato | non ancora calcolata |
 
-    - Art. 38 - Tredicesima mensilità (p. 119): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno il lavoratore, ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di anzianità di servizio presso l'azienda. La frazione di mese superiore ai 15 giorni va considerata a questi effetti come mese intero.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+??? note "Orario, straordinari e turni: 27 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Art. 27 | non ancora calcolata |
+    | Orario di lavoro | Art. 14 | non ancora calcolata |
+    | Orario di lavoro | Art. 15-17 | non ancora calcolata |
+    | Orario di lavoro | Art. 17-18 | non ancora calcolata |
+    | Orario di lavoro | Art. 19 | non ancora calcolata |
+    | Pausa retribuita | Art. 18 | non ancora calcolata |
+    | Reperibilità (4 clausole) | Art. 26 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 14 | non ancora calcolata |
+    | Straordinario | Art. 17-18 | non ancora calcolata |
+    | Straordinario (5 clausole) | Art. 19 | non ancora calcolata |
+    | Straordinario | Art. 26 | non ancora calcolata |
+    | Straordinario | Art. 27 | calcolata, lettura da confermare |
+    | Straordinario (4 clausole) | Art. 27 | non ancora calcolata |
+    | Straordinario | Art. 27 rows f) and m), PDF pp. 135-136; art. 29, PDF p. 138 | calcolata |
+    | Straordinario | Art. 4 D - Lavoro supplementare | non ancora calcolata |
+    | Straordinario | Art. 4 D - Norme particolari | non ancora calcolata |
 
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
+??? note "Domeniche e festività: 9 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 28 | calcolata, lettura da confermare |
+    | Domeniche e festività (3 clausole) | Art. 29 | calcolata, lettura da confermare |
+    | Domeniche e festività (3 clausole) | Art. 29 | non ancora calcolata |
+    | Domeniche e festività | Art. 29 - Festività | calcolata, lettura da confermare |
+    | Lavoro domenicale | Art. 27 row d), PDF p. 135 | calcolata |
 
-    - 6 values found verbatim on the cited pages and marked verified; 30 left as they were (derived or not on a text page).
+??? note "Ferie, permessi e congedi: 38 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 58 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 59 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 67 | non ancora calcolata |
+    | Congedo per vittime di violenza | Art. 58-bis | non ancora calcolata |
+    | Ferie | Art. 14 | non ancora calcolata |
+    | Ferie | Art. 21 - Permessi annui retribuiti | non ancora calcolata |
+    | Ferie | Art. 30 | calcolata, lettura da confermare |
+    | Ferie (4 clausole) | Art. 30 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 30 bis | non ancora calcolata |
+    | Ferie | Art. 48 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Allegato 7, artt. 4-5 | non ancora calcolata |
+    | Permessi retribuiti | Art. 18 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 20 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 21 | non ancora calcolata |
+    | Permessi retribuiti (4 clausole) | Art. 22 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 53 | non ancora calcolata |
+    | Permessi retribuiti | Art. 55 | non ancora calcolata |
+    | Permessi retribuiti | Art. 57 | non ancora calcolata |
+    | Permessi retribuiti | Art. 60 | non ancora calcolata |
+    | Permessi retribuiti | Art. 60 G | non ancora calcolata |
+    | Permessi retribuiti | Art. 7 | non ancora calcolata |
+    | Permessi retribuiti | Art. 7 - Trasferte | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 72 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 77 | non ancora calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
+??? note "Malattia e infortunio: 14 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro (3 clausole) | Art. 47 | calcolata |
+    | Malattia | Art. 23 | non ancora calcolata |
+    | Malattia (5 clausole) | Art. 48 | calcolata, lettura da confermare |
+    | Malattia | Art. 48 | non ancora calcolata |
+    | Malattia | Art. 48 - Conservazione del posto | non ancora calcolata |
+    | Malattia | Art. 48 bis | non ancora calcolata |
+    | Malattia | Art. 51 bis - Congedi per la malattia del figlio | non ancora calcolata |
+    | Malattia | Art. 9 - Apprendistato | non ancora calcolata |
 
-    - 24 values read identically by both readings and equal to the file.
+??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 50 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 49 | non ancora calcolata |
+    | Congedo parentale (2 clausole) | Art. 51 | non ancora calcolata |
+    | Congedo per malattia del figlio | Art. 51-bis | non ancora calcolata |
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source.
+??? note "Indennità, trasferte e rimborsi: 28 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 42 | non ancora calcolata |
+    | Indennità di reperibilità | Accordo 13 giugno 2024 - Art. 26 | non ancora calcolata |
+    | Indennità di reperibilità | Accordo 28 ottobre 2025 - Art. 26 | non ancora calcolata |
+    | Indennità di trasferta | Accordo 13 giugno 2024 - Art. 7 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Accordo 28 ottobre 2025 - Art. 7 | calcolata, lettura da confermare |
+    | Indennità di trasferta (4 clausole) | Art. 7 | non ancora calcolata |
+    | Indennità di trasferta (3 clausole) | Art. 7 - Trasferte | calcolata, lettura da confermare |
+    | Indennità di trasferta (5 clausole) | Art. 7 - Trasferte | non ancora calcolata |
+    | Indennità di trasferta | Minimi tabellari - indicizzazione trasferte | non ancora calcolata |
+    | Indennità per sedi disagiate (2 clausole) | Art. 40-41 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 26 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 30 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 7 | non ancora calcolata |
+    | Tempo di viaggio | Art. 7 | non ancora calcolata |
+    | Tempo di viaggio (2 clausole) | Art. 7 - Trasferte | non ancora calcolata |
+    | Vitto e alloggio | Art. 14 | non ancora calcolata |
+    | Vitto e alloggio | Art. 5-bis - Trattamento economico e normativo | non ancora calcolata |
 
-    - Replaced the flat 60%/75% rates with the treatment chain of art. 48: 100% then 80% by seniority, comporto breve over three years, 61-day restart, short-absence cuts and the hospital top-up.
+??? note "Part-time e contratti a termine: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (3 clausole) | Art. 4 D | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 4 D - Clausole elastiche | non ancora calcolata |
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Fondi, previdenza e welfare: 23 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Copertura assicurativa dei quadri (3 clausole) | Art. 87 | non ancora calcolata |
+    | Copertura assicurativa dei quadri | Art. 88 | non ancora calcolata |
+    | Enti bilaterali | Art. 4 A - Welfare | non ancora calcolata |
+    | Enti bilaterali | Art. 81 bis | non ancora calcolata |
+    | Fondo pensione (6 clausole) | Previdenza complementare | non ancora calcolata |
+    | Fondo sanitario (4 clausole) | Sanità integrativa | non ancora calcolata |
+    | Previdenza complementare | Art. 46 - Previdenza complementare | non ancora calcolata |
+    | Previdenza complementare | Art. 9 - Apprendistato | non ancora calcolata |
+    | Welfare aziendale (4 clausole) | Art. 46 | non ancora calcolata |
+    | Welfare aziendale | Art. 46 - Welfare aziendale | non ancora calcolata |
 
-    - Applied: hourly_base, bands[0:night_early], bands[1:night].
-    - Left out: bands[2:night_shift]: quote quote_not_in_file; travel: kind quotas applied by hand; none.shift_work: skipped.
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute in busta paga | Art. 63 | non ancora calcolata |
+    | Trattenute in busta paga (2 clausole) | Art. 67 | non ancora calcolata |
+    | Trattenute sindacali | Accordo 28 ottobre 2025 - Quota associativa straordinaria | non ancora calcolata |
+    | Trattenute sindacali | Art. 79 | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Travel allowance of art. 7 and the shift column of art. 27: night shift and night holiday bands.
+??? note "Fine del rapporto e TFR: 26 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso (2 clausole) | Art. 24 | non ancora calcolata |
+    | Preavviso | Art. 3 - Periodo di prova | non ancora calcolata |
+    | Preavviso | Art. 35 | non ancora calcolata |
+    | Preavviso | Art. 48 | non ancora calcolata |
+    | Preavviso | Art. 54 | non ancora calcolata |
+    | Preavviso | Art. 6-bis | non ancora calcolata |
+    | Preavviso | Art. 67 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 68 | calcolata, lettura da confermare |
+    | Preavviso | Art. 68 | non ancora calcolata |
+    | Preavviso | Art. 69 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 9 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 26 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 39 | non ancora calcolata |
+    | Trattamento di fine rapporto (8 clausole) | Art. 70 | non ancora calcolata |
 
-    - Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.
-    - The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts.
-    - Art. 27 (CCNL 2021, PDF p. 135): the column a turni pays the ordinary night 25% before and after 22 (night_shift); notturno e festivo 60% / 55% a turni, with riposo compensativo 35% / 30% a turni.
-    - Art. 27 overtime, column a turni: night 40% for the first two hours and 45% after, holiday night beyond 8 hours 65% (PDF pp. 135-136); the existing night and holiday-night overtime bands now apply to the workers not on shifts.
+## Per saperne di più
 
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** The column 'Minimo 01/11/2025' of the art. 36 table of the ipotesi di rinnovo economico of 28 October 2025 (PDF p. 1, scan, OCR checked against the image).
-
-    - The minimi of 1 November 2025 (2ª 1775.80 ... 9ª 3063.66) cover January to May 2026; added as base_salary periods until 1 June 2026, the quadri at the minimo of their categoria.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Art. 48 of the CCNL 2021 (PDF pp. 172-175) and of the ipotesi 6 agosto 2026 (pp. 16-19).
-
-    - Art. 48: the comporto prolungato (274/411/548 days) for one continuous illness with at most one return of 61 days, two illnesses of 91 days or more, or a running illness of 91 days or more; modelled as cumulation.prolonged.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of art. 68 of the CCNL of 7 June 2021, unchanged by the renewals to 2026.
-
-    - Art. 68 (pp. 214-215): the notice was not encoded; every day without work suspends it, now the sickness, injury, ferie and unpaid absences the engine knows.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** The daily hour threshold of the overtime bands: which hours of the day it counts.
-
-    - Row g) (p. 135) pays the turnisti 40% for the 'prime 2 ore' of night overtime and 45% for the 'ore successive'; overtime is the work past the weekly or the agreed daily schedule and is kept within two hours a day: the two hours are read per day and the engine now places them from the events of the day. Daytime overtime is a flat 20%, with no daily tier.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The passages from the second to the third category by the months at it (art. 10 B, points II and III, PDF p. 112), and the agreement of 6 August 2026 for a change of them.
-
-    - A worker past the months of a passage was paid at the level before with no word on it.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The Sunday of a worker who rests on another day: Art. 27, rows d), f) and m), PDF pp. 135-136, and art. 29, PDF p. 138 (page images).
-
-    - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days, and the table has rows of its own for the festive overtime with a compensatory rest: 35% by day, 55% at night, 50% at night in shifts.
-    - The ordinary hours of that Sunday had no rate and stopped the run: row d) pays them 10%.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico, PDF pp. 170-171, 173-175, on the page images: the pay of a work injury.
-
-    - Art. 47 brings the pay of a work injury to the whole net pay and has the firm advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `9Q` | Category 9Q — senior quadro (senior management), with funzione quadro allowance | € 3,272.42 | 2028-06-01 |
-| `9` | Category 9 — expert specialist, senior impiegato direttivo; includes elemento retributivo | € 3,272.42 | 2028-06-01 |
-| `8Q` | Category 8Q — quadro (middle management), with funzione quadro allowance | € 2,943.48 | 2028-06-01 |
-| `8` | Category 8 — senior specialist or impiegato direttivo; includes elemento retributivo | € 2,943.48 | 2028-06-01 |
-| `7` | Category 7 — expert specialist, university-level role or equivalent experience | € 2,706.26 | 2028-06-01 |
-| `6` | Category 6 — senior specialist, team coordinator or technical reference | € 2,521.94 | 2028-06-01 |
-| `5` | Category 5 — highly skilled worker, autonomous complex tasks | € 2,351.35 | 2028-06-01 |
-| `4` | Category 4 — specialist worker, complex independent operations | € 2,195.29 | 2028-06-01 |
-| `3` | Category 3 — skilled worker, qualified operations | € 2,103.44 | 2028-06-01 |
-| `2` | Category 2 — semi-skilled worker, standard repetitive operations | € 1,896.80 | 2028-06-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `2` | € 21.59 |
-| `3` | € 25.05 |
-| `4` | € 26.75 |
-| `5` | € 29.64 |
-| `6` | € 32.43 |
-| `7` | € 36.41 |
-| `8` | € 40.95 |
-| `8Q` | € 40.95 |
-| `9` | € 45.96 |
-| `9Q` | € 45.96 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "metalmeccanico-confimi-pmi/overtime_shift_column · overtime · impact unknown · resolved"
-    WORK RULES (Art. 27, CCNL 2021 PDF pp. 135-136): overtime 20% by day, night 50% (shift workers 40% for the first two hours and 45% after), holiday 55%, holiday night beyond 8 hours 75% (shift workers 65%); OvertimeEvent.in_periodic_shift chooses the column. Ordinary night 25% until 22 and 35% after (shift workers 25%), holiday 55% and 10% with a compensatory rest day, night holiday 60% / 55% on shifts, 35% / 30% with a compensatory rest day. The overtime with a compensatory rest day (letters f and m: 35%, 55% / 50% on shifts) has no work kind of its own: the caller states it as OvertimeEvent.multiplier.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: the shift column as overtime bands with shift_workers and the night shift supplements (review of 2026-11-28); the compensatory-rest overtime by OvertimeEvent.multiplier.
-
-### Without monetary impact
-
-!!! note ""
-    APPRENTICESHIP OMITTED: Art. 10 CCNL (2022-01-01 update) provides an under_classification model where the destination cat.3 requires initial classification at 90% of cat.2 salary (a hybrid percentage+under_classification mechanism not directly supported). Apprenticeship omitted from this model; affected employers should refer to the CCNL text.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=445 | tabella_retributiva | 2025-10-28 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=445) |
-| https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028 | tabella_retributiva | 2025-10-28 | [↗](https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028) |
-| https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/ | altro | 2025-10-28 | [↗](https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/) |
-| https://www.direzionelavoro.it/sites/default/files/files_pubblici/Accordo%20C01A%20CONFIMI.pdf | altro | — | [↗](https://www.direzionelavoro.it/sites/default/files/files_pubblici/Accordo%20C01A%20CONFIMI.pdf) |
-
-??? note "Coverage notes"
-    CONGLOBATED MODEL (levels 2-7): base_salary = total minimo tabellare per the CONFIMI table (paga base + contingenza + EDR all consolidated). fixed_allowances is empty for levels 2-7.
-    
-    ELEMENTO RETRIBUTIVO (levels 8, 9, 8Q, 9Q): per the official CNEL/CONFIMI text, categories 8 and 9 carry an 'elemento retributivo' of EUR 59.39/month fixed alongside the minimo. Modelled as a fixed_allowance with code ELEMENTO_RETRIBUTIVO.
-    
-    FUNZIONE QUADRO (levels 8Q, 9Q): quadri in cat.8 receive EUR 49.06/month and in cat.9 EUR 69.72/month as 'funzione quadro'. Modelled as fixed_allowance FUNZIONE_QUADRO. Amounts treated as perpetual; future tranche indexation not sourced.
-    
-    CATEGORY ELIMINATION: Art. of the CCNL eliminated Category 1 from 2022-01-01; workers formerly in cat.1 automatically moved to cat.2. This JSON models levels 2-9 (plus 8Q/9Q) as in force from 2026-06-01.
-    
-    SALARY TRANCHES: the October 2025 renewal schedules the first increase at 2026-06-01 (no tranche at signature). Three tranches modelled: 2026-06-01, 2027-06-01, 2028-06-01.
-    
-    HOURLY DIVISOR: 173 hours/month (40 h/week x 52/12). Confirmed by kitech.it and the official CCNL text for calculation of hourly pay.
-    
-    MONTHLY PAYMENTS: 13 (tredicesima only). Source: ilccnl.it and official CNEL PDF.
-    
-    SENIORITY: 5 biennali. Amounts from the official CNEL C01A text: cat.2=21.59, cat.3=25.05, cat.4=26.75, cat.5=29.64, cat.6=32.43, cat.7=36.41, cat.8=40.95, cat.9=45.96. Levels 8Q and 9Q use the same scatto as cat.8 and cat.9 respectively.
-    
-    INPS: uses 2026-industria.json. Standard industry rates.
-    
-    SICKNESS (Art. 48, CCNL 2021, PDF pp. 174-175, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; comporto as renewed by the ipotesi 6 agosto 2026, PDF pp. 17-18, https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf, sha256 535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6): 'comporto breve, di: a) 183 giorni di calendario per anzianità di servizio fino a 3 anni compiuti; b) 274 giorni [...] oltre i 3 anni e fino ai 6 anni compiuti; c) 365 giorni [...] oltre i 6 anni. [...] riferiti alle assenze complessivamente verificatesi nei tre anni precedenti ogni ultimo episodio morboso'; 'alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui' (153 from three to six years, 214 over six); 'Il suddetto trattamento economico ricomincia ex novo in caso di malattia [...] intervenuto dopo un periodo di 61 giorni di calendario dalla ripresa del servizio'; hospital stays over 10 days paid in full up to 61 days; the first three days of the fourth short absence (at most 5 days) of the calendar year at 66%, of the fifth and later at 50%. Modelled as sickness_rules.cumulation, the same model as Federmeccanica.
-    
-    COMPORTO PROLUNGATO (art. 48, CCNL 2021 PDF pp. 172-173, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; thresholds restated by the ipotesi 6 agosto 2026, PDF pp. 17-18): 'Il lavoratore ha diritto ad un periodo di conservazione del posto, definito comporto prolungato, nei seguenti casi: - evento morboso continuativo con assenza ininterrotta o interrotta da un'unica ripresa del lavoro per un periodo non superiore a 61 giorni di calendario; - quando si siano verificate almeno due malattie comportanti, ciascuna, una assenza continuativa pari o superiore a 91 giorni di calendario; - quando alla scadenza del periodo di comporto breve sia in corso una malattia con prognosi pari o superiore a 91 giorni di calendario.' 274/411/548 days by seniority, over the absences of the three years before the last episode (sickness_rules.cumulation.prolonged). The prognosis of the running illness is read as the days of its episode; the reduced pay (80%) runs to the end of the comporto reached.
-    
-    TERMINATION NOTICE: art. 68 by level group and service, the indemnity in the monthly pays the article states; the days without work suspend the notice: the documented sickness, work injuries, ferie and the unpaid absences of the run (AbsenceEvent; those of earlier runs are not kept), not other leave. Art. 68 also owes the indemnity to a worker dismissed while suspended (CIG), which the engine does not distinguish.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/metalmeccanico-confimi-pmi.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/metalmeccanico-confimi-pmi/example.py"
-```
+- [Registro tecnico](register/metalmeccanico-confimi-pmi.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)
