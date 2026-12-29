@@ -1,0 +1,117 @@
+"""AFAM 2019-2021 Arts. 149, 161, 167, 173, pp. 177, 191-192, 196, 202.
+
+AFAM 2005 Art. 67 p. 54: one twelfth for each month or fraction over 15 days;
+Art. 15 p. 15: full salary until clinical recovery after a work injury.
+2025-2027 Table D2 p. 30: Operatori 2026 EUR 18,285.99/12 = 1,523.83;
+2027 EUR 18,620.19/12 = 1,551.68. Table D3 p. 31: first teacher
+band EUR 231.28 in 2026, EUR 239.88 in 2027, twelve payments.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from ccnl_engine.inputs import EmploymentPeriod, IndividualElement
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.run.models import PayrollRun
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+
+pytestmark = pytest.mark.census("afam-aran")
+
+
+def _pay(
+    *events: WorkInjuryEvent,
+    level: str = "OPERATORE",
+    employment_period: EmploymentPeriod | None = None,
+    run: PayrollRun | None = None,
+    month: int = 3,
+    roles: frozenset[str] = frozenset(),
+    individual_elements: tuple[IndividualElement, ...] = (),
+) -> PeriodResult:
+    return commercio_run(
+        *events,
+        ccnl_id="afam-aran",
+        level_code=level,
+        employment_period=employment_period or EmploymentPeriod(date(2026, 1, 1)),
+        run=run,
+        month=12 if run else month,
+        roles=roles,
+        individual_elements=individual_elements,
+    )
+
+
+@pytest.mark.parametrize("level", ["OPERATORE", "ASSISTENTE"])
+def test_local_responsibility(level: str) -> None:
+    """Arts. 149(3)(b8), 161(2): local EUR 120/month for assigned staff.
+
+    The school supplies both the assignment and the locally agreed amount;
+    it is not a national fixed allowance nor a thirteenth-month entitlement.
+    """
+    result = _pay(
+        level=level,
+        roles=frozenset({"responsibility_assignment"}),
+        individual_elements=(
+            IndividualElement(
+                code="specific_responsibility",
+                monthly=Decimal("120.00"),
+                extra_months=False,
+                tfr_relevant=False,
+            ),
+        ),
+    )
+    assert amounts(result, "allowance_specific_responsibility") == [Decimal("120.00")]
+
+
+def test_teacher_allowance() -> None:
+    """Art. 173(1)(a), p. 202: RPD, 2025-2027 D3 p. 31: EUR 231.28."""
+    result = commercio_run(
+        ccnl_id="afam-aran",
+        level_code="DOCENTE_PRIMA_FASCIA",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert amounts(result, "allowance_RPD_0") == [Decimal("231.28")]
+
+
+@pytest.mark.parametrize(
+    ("hire_day", "expected"),
+    [(15, "507.94"), (16, "380.96")],
+)
+def test_monthly_proration(hire_day: int, expected: str) -> None:
+    """Art. 67(4), p. 54: 16 September days earn 4/12, 15 earn 3/12.
+
+    EUR 1,523.83 x 4/12 = 507.94; x 3/12 = 380.96.
+    """
+    result = _pay(
+        employment_period=EmploymentPeriod(date(2026, 9, hire_day)),
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+    assert result.period_gross == Decimal(expected)
+
+
+def test_probation_exit() -> None:
+    """Art. 167(8), p. 196: accrued 13th at exit, EUR 1,523.83 x 3/12 = 380.96.
+
+    A 16-day January and February/March earn three twelfths on exit 31 March.
+    """
+    result = _pay(
+        employment_period=EmploymentPeriod(date(2026, 1, 16), date(2026, 3, 31)),
+        month=3,
+    )
+    assert amounts(result, "extra_month") == [Decimal("380.96")]
+
+
+def test_injury() -> None:
+    """Art. 15(1), p. 15: salary of EUR 1,523.83 remains until recovery.
+
+    The injury lasts 11-27 March: the injury day stays on ordinary salary;
+    16 later days remove (1,523.83 + 115.90) x 16/30 = 874.52;
+    restore base salary only: 1,523.83 x 3/30 = 152.38 and x 13/30 =
+    660.33. Art. 11(8)(a) excludes accessory CIA for long absences.
+    """
+    result = _pay(WorkInjuryEvent(date(2026, 3, 11), date(2026, 3, 27)))
+    assert amounts(result, "2026-03-regular_evt0_abs") == [Decimal("874.52")]
+    assert amounts(result, "2026-03-regular_evt0_crnz") == [Decimal("152.38")]
+    assert amounts(result, "2026-03-regular_evt0_intg") == [Decimal("660.33")]
+    assert not amounts(result, "inail")

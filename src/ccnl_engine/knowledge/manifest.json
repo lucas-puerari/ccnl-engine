@@ -48,7 +48,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/afam-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "46e1af923a2abd7354f17f1f4a6343ed20c89e87666151dd4d53606fb7dab34a",
+      "source_hash": "66af1c5c1721a62fb13c0eedd73fd5f0f157d60b0f305784b1f4b1a172c3deee",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/afam-aran.json.gz"
@@ -2458,7 +2458,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "002acb0b528562ec804a91321c52cac27b8a09f6686d2554162571c6a91ec4cf",
+      "source_hash": "4514367de632f98ba406e930e81a0a16606fa2c76738922c001ad887dff6e3c7",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/afam-aran.json.gz",

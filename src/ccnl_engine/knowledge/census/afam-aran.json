@@ -860,9 +860,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:responsibility_allowance",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_local_responsibility[OPERATORE]"
+      ],
+      "remediation": "Art. 149(3)(b8), p. 177: “gli importi dell’indennità di specifiche responsabilità” are locally agreed; the caller supplies the amount as an individual element."
     },
     {
       "id": "responsibility_allowance_local_technical_staff",
@@ -873,11 +875,13 @@
         "section": "Art. 161"
       },
       "discriminant": "local_technical_staff",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (responsibility allowance missing)",
+      "rule": "Employment.individual_elements",
       "calculation": "responsibility_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement local technical-staff responsibility allowance with locally supplied amount and eligibility; collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_local_responsibility[ASSISTENTE]"
+      ],
+      "remediation": "Art. 161(1-2), pp. 191-192: “il valore è definito in sede di contrattazione integrativa”; an assigned assistant receives the caller-supplied amount."
     },
     {
       "id": "role_allowance_afam_admin",
@@ -890,9 +894,9 @@
       "discriminant": "afam_admin",
       "rule": "ccnl/afam-aran:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "remediation": "Art. 173(1)(b), p. 202: “indennità di amministrazione”; 2022-2024 Tabella D5, p. 63: “previgente voce retributiva denominata indennità di amministrazione” last applies 30 April 2024."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1016,9 +1020,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:teacher_allowance",
       "calculation": "teacher_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_allowance"
+      ],
+      "remediation": "Art. 173(1)(a), p. 202: “retribuzione professionale docenti” is paid for twelve months at the updated national rate."
     },
     {
       "id": "termination_tfr_afam",
@@ -1080,9 +1086,11 @@
       "discriminant": "afam_probation_exit",
       "rule": "ccnl/afam-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_probation_exit"
+      ],
+      "remediation": "Art. 167(8), p. 196: “compresi i ratei della tredicesima mensilità ove maturati”; exit pays the earned twelfths."
     },
     {
       "id": "thirteenth_month_monthly_proration",
@@ -1095,9 +1103,12 @@
       "discriminant": "monthly_proration",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#parameters.additional_months; parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "13 months and >15-day accrual threshold encoded; collect AFAM 1/12 per month, partial month and 2026/2027 thirteenth tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_monthly_proration[15-507.94]",
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_monthly_proration[16-380.96]"
+      ],
+      "remediation": "Art. 67(4), p. 54: “un dodicesimo per ogni mese ... o frazione di mese superiore a 15 giorni”; December pays the earned twelfths."
     },
     {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
@@ -1141,11 +1152,13 @@
         "section": "Art. 15"
       },
       "discriminant": "full_salary_until_recovery",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules (work injury full-pay rule missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.insured_absence.injury",
       "calculation": "work_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add injury-specific full salary through recovery, distinct from ordinary sickness tiers; collect AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
+      ],
+      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
     }
   ]
 }

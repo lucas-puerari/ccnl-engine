@@ -512,7 +512,7 @@
       "clause": "Art. 67",
       "text": 3,
       "page": 54,
-      "quote": "un dodicesimo per ogni mese di servizio prestato",
+      "quote": "un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15 giorni.",
       "requirement_ids": [
         "thirteenth_month_monthly_proration"
       ]
@@ -545,7 +545,7 @@
       "clause": "Art. 15",
       "text": 3,
       "page": 15,
-      "quote": "al dipendente spetta l'intera retribuzione",
+      "quote": "In tale periodo al dipendente spetta l'intera retribuzione di cui all’art. 11, comma 8, lett. a).",
       "requirement_ids": [
         "work_injury_full_salary_until_recovery"
       ]
