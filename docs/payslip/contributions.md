@@ -1,13 +1,17 @@
-# Contributions
+# Contributi
 
-Contributions reduce your take-home pay, but the employer also pays a separate share. The two shares should not be confused when you read a payslip.
+I contributi a tuo carico riducono il netto; quelli del datore sono una spesa separata e non vanno sottratti un'altra volta.
 
-The main social security deduction is for INPS, the public social security institution. Look for *contributi previdenziali* or a similar label among your deductions. Your share comes out of gross pay. The employer's share is an additional cost to the firm. In the [worked month](index.md), the engine calculates €173.86 as the worker's share and €536.62 as the employer's share. Those are different lines. Do not subtract the employer share from your gross pay again.
+## Due quote diverse
 
-Contributions help fund pensions and other protections, including certain payments during sickness, maternity and unemployment. The amount is not a personal savings account that you can withdraw each month. The applicable contribution rate can depend on the kind of job, the sector and the employer's size. An annual earnings ceiling, *massimale contributivo*, can limit pension contributions in cases where it applies. It is not a general ceiling on gross pay. Pay from another job in the same year can matter when a ceiling applies. Ask payroll which contribution base and categories it used if your deduction changes unexpectedly.
+Trovi la tua quota INPS tra le trattenute. Nel [mese di esempio](index.md) è di 173,86 euro; il datore paga 536,62 euro. I contributi finanziano pensioni e altre tutele, tra cui alcune prestazioni per malattia, maternità e disoccupazione. Non sono un risparmio che puoi prelevare ogni mese.
 
-Some contracts provide contractual funds, *fondi contrattuali*, and health funds, *fondi sanitari*. Their entries may show a worker share, an employer share or both. A supplementary pension fund is another choice, and directing the end-of-employment saving there changes where that money goes. Check whether you are enrolled before expecting those lines. Not every fund is present for every contract or worker. An unlisted fund on a calculated result does not prove that your employer owes nothing.
+La quota può dipendere dal tipo di rapporto, dal settore e dalle dimensioni dell'azienda. In alcuni casi un **massimale contributivo** limita i contributi pensionistici sopra una certa paga annua; non è un limite allo stipendio lordo. Anche la paga ricevuta da un altro datore nello stesso anno può contare. Se la trattenuta cambia, chiedi all'ufficio paghe quale importo e quale categoria ha usato.
 
-Accident insurance is handled through INAIL. Its premium is an employer cost, not a worker deduction from net pay. The calculation needs the employer's insurance rate unless the sector supplies one. Without that information, the employer cost can be incomplete even if the worker's net pay is available. If you have suffered an injury, the payments during the absence are a separate question from the insurance premium.
+## Altre voci da distinguere
 
-Next: [Taxes](taxes.md).
+Alcuni CCNL prevedono fondi contrattuali o sanitari, pagati da te, dal datore o da entrambi. Se hai scelto un fondo pensione, anche il TFR può esservi destinato. Controlla se sei iscritto: l'assenza di una voce nella stima non prova che il fondo non sia dovuto.
+
+Il premio INAIL per gli infortuni è invece a carico del datore. Per stimarlo serve la tariffa dell'azienda, salvo quando è disponibile una tariffa di settore. Se manca, il costo del datore può essere incompleto anche quando il tuo netto è disponibile.
+
+Prosegui con [le imposte](taxes.md).

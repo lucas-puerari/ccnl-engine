@@ -1,19 +1,22 @@
-# Understand your Italian payslip
+# Capire la tua busta paga
 
-This calculator estimates Italian pay from your national employment contract and tax rules. You can compare a payslip or see how a year of pay might unfold.
+Qui puoi confrontare la tua busta paga con una stima, oppure vedere come potrebbe cambiare lo stipendio durante l'anno.
 
-## Choose what you want to do
+## Scegli da dove iniziare
 
-**Check a payslip.** Have a payslip for a particular month? Use the [payslip demo](../demo/payslip.html) to read its totals and compare them with a calculation for that month. Start with [how to check a payslip](start/check-a-payslip.md) to learn what you need and what a difference means. A difference does not by itself show that your employer made a mistake. The calculator might not know where you live, what happened in earlier months or who depends on you.
+| Vuoi... | Parti da qui |
+| --- | --- |
+| Controllare una busta paga | [Come confrontare un mese](start/check-a-payslip.md) e poi [apri il confronto](../demo/payslip.html). |
+| Simulare un anno | [Come simulare un anno](start/simulate-a-year.md) e poi [apri la simulazione](../demo/simulator.html). |
 
-**Simulate a year.** Want to see pay month by month? Use the [year simulator](../demo/simulator.html) and read [how to simulate a year](start/simulate-a-year.md). The result shows estimated gross pay, net pay and employer cost. It is not a promise of what you will receive. Your hours, absences and personal circumstances can change the result.
+Nel confronto scegli un PDF di testo. Controlli i dati letti e vedi, voce per voce, quanto risulta nella busta paga e quanto nella stima.
 
-## Before you rely on an amount
+Nella simulazione scegli anno, contratto e livello. Vedi lordo, netto e costo per il datore di lavoro mese per mese. Le ore e le assenze che non inserisci non compaiono nel risultato.
 
-Find your national contract in the [contracts list](contracts/index.md). It tells you whether a person, an AI review or neither has checked its values. Read [how far to trust a calculation](start/how-far-to-trust-it.md) before treating a match as proof. Some details are not known until you provide them, and some payments are outside this calculation. Ask a payroll professional to check amounts before you rely on them.
+## Trova il tuo contratto
 
-If you want to understand the lines of your payslip, start at [from gross to net](payslip/index.md). It follows one month of pay and points you to the words you might see on your own payslip.
+Cerca il nome del CCNL nella tua busta paga. Poi cercalo nell'[elenco dei contratti](contracts/index.md). Controlla anche il livello: due livelli dello stesso contratto possono avere minimi diversi.
 
-If you are a developer, see [getting started](getting-started/index.md).
+Una coincidenza tra importi non dimostra che tutte le voci siano giuste. Leggi [quanto fidarti del risultato](start/how-far-to-trust-it.md). Prima di prendere decisioni sul tuo stipendio, chiedi a un consulente di controllare gli importi.
 
-Next: [Check a payslip](start/check-a-payslip.md).
+Se vuoi capire le voci, segui [il percorso dal lordo al netto](payslip/index.md). Se sviluppi software, vai alla [guida per sviluppatori](getting-started/index.md).

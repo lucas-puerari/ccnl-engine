@@ -1,23 +1,27 @@
-# From gross to net
+# Dal lordo al netto
 
-Your net pay is what remains after worker contributions and tax are taken from gross pay. Employer cost is larger because your employer also pays contributions and sets aside end-of-employment pay.
+Il netto è il lordo dopo i contributi a tuo carico e l'IRPEF. Il costo per il datore comprende anche i suoi contributi e il TFR.
 
-Here is one ordinary month calculated by the engine. It is January 2026 for a permanent, full-time worker at level 4 of Commercio Confcommercio, in a firm with 50 employees. The example states Modena in Emilia-Romagna and no dependants. It does not include overtime, absence or a personal pay increase. This is a calculation for one set of facts, not a sample payslip from an employer.
+## Un mese, voce per voce
 
-| Line | Amount | What it means |
+Questo esempio riguarda gennaio 2026: contratto Commercio Confcommercio, livello 4, tempo indeterminato e pieno, azienda con 50 dipendenti. La residenza è a Modena, in Emilia-Romagna, senza familiari a carico. Non ci sono ore extra, assenze o aumenti personali. Non è un cedolino ricevuto da un lavoratore.
+
+| Voce | Importo | Che cosa indica |
 | --- | ---: | --- |
-| Contractual minimum, *minimo tabellare* | €1257.46 | Pay set by the contract for this level. |
-| Fixed allowance, *contingenza* | €524.22 | Another fixed part of ordinary pay. |
-| Gross pay, *lordo* | €1781.68 | The two earnings above added together. |
-| Worker contributions, *contributi INPS* | €173.86 | Taken from gross pay. |
-| Income tax, *IRPEF* | €79.97 | Tax withheld in this month. |
-| Net pay, *netto* | €1527.85 | Gross pay less those two deductions. |
-| Employer contributions | €536.62 | Paid by the firm, not deducted from your net. |
-| End-of-employment saving, *TFR* | €123.07 | Set aside rather than added to this month's net. |
-| Employer cost | €2441.37 | Gross pay plus employer contributions and that saving. |
+| Minimo tabellare | 1.257,46 euro | Importo previsto per il livello. |
+| Contingenza | 524,22 euro | Parte fissa della paga. |
+| Lordo | 1.781,68 euro | Somma delle due voci sopra. |
+| Contributi del lavoratore | 173,86 euro | Trattenuti dal lordo. |
+| IRPEF | 79,97 euro | Imposta trattenuta nel mese. |
+| Netto | 1.527,85 euro | Quello che resta. |
+| Contributi del datore | 536,62 euro | Non sono trattenuti dal tuo netto. |
+| TFR | 123,07 euro | Accantonato, non pagato nel netto. |
+| Costo per il datore | 2.441,37 euro | Lordo più contributi del datore e TFR. |
 
-Look at the order of the lines. A rise in gross pay can also change the contributions and tax, so the same increase will not necessarily appear in net pay. The tax shown here is the amount withheld this month. Tax may be recalculated later in the year. Your own payslip may also show local tax, benefits, pension contributions, extra months or adjustments for earlier months.
+**Lordo meno contributi meno IRPEF = netto:** 1.781,68 meno 173,86 meno 79,97 = 1.527,85 euro.
 
-The firm cost is not money you can take home. Neither are your contributions an extra deduction after net pay: they are already included in the move from gross to net. Compare each line with the matching line of your payslip before comparing the final totals. For another month or another contract, calculate again rather than copying these figures. Ask a payroll professional to check amounts you intend to use.
+**Lordo più contributi del datore più TFR = costo:** 1.781,68 più 536,62 più 123,07 = 2.441,37 euro.
 
-Next: [Contract and level](contract-and-level.md).
+La tua busta paga può mostrare anche imposte locali, altri fondi, mensilità aggiuntive e correzioni di mesi precedenti. Confronta le singole voci prima del totale: se cambia il lordo, possono cambiare anche contributi e imposte.
+
+Prosegui con [contratto e livello](contract-and-level.md).

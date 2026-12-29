@@ -1,13 +1,26 @@
-# How far to trust a calculation
+# Quanto fidarti del risultato
 
-A calculated amount is an estimate, even when your contract has been checked. Check both the contract's review state and the facts used for your particular payslip.
+Anche con un contratto controllato, il risultato resta una stima: dipende dai dati che inserisci.
 
-Every contract has one of three states. **Draft** means its values have been entered but have not passed the separate check needed for the next state. Use it to explore possibilities, not to decide what someone should be paid. **Verified by AI** means a separate AI review checked its values against the signed contract text, and at least one result was compared with a payslip or another outside example. It does not mean a payroll professional checked your payslip. It does not mean every possible working arrangement has been tested. **Verified by a person** means a person checked the same values again. That still does not establish that the facts of your job were supplied correctly.
+## Chi ha controllato il contratto?
 
-Find your contract in the [contracts list](../contracts/index.md). Search for its name, then read the review state beside it. Check the contract page for limits as well. If the name on your payslip is unclear, ask your payroll office which contract applies. A similar name is not enough. The list also distinguishes a contract's review state from whether a particular calculation can account for your circumstances.
+Trova il CCNL nell'[elenco dei contratti](../contracts/index.md) e leggi lo stato indicato accanto al nome.
 
-Some things are not calculated automatically. The employer's accident insurance charge needs the employer's rate, unless a sector rate applies. Tax returns are never recomputed: amounts from a statement must be supplied. The annual settlement of the employer's accident insurance premium and rounding net pay to a whole euro are not calculated. Some hiring incentives, contractual payments and funds are outside the data for a particular contract. Your personal deductions, prior employment and tax history cannot be guessed from a single payslip. These gaps may change net pay or employer cost. Even a calculation that gives a number can have an important unknown behind it.
+| Stato | Cosa significa | Cosa non significa |
+| --- | --- | --- |
+| Bozza | Gli importi sono stati inseriti, ma non hanno ancora superato un secondo controllo. | Che siano pronti per decidere una paga. |
+| Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato; almeno un risultato è stato confrontato con una busta paga o un esempio esterno. | Che una persona abbia controllato la tua busta paga o che siano stati provati tutti i casi. |
+| Verificato da una persona | Una persona ha ricontrollato gli stessi importi. | Che i dati del tuo lavoro siano stati inseriti correttamente. |
 
-Use a result to ask a precise question about a line. Do not treat agreement with a payslip as a complete audit. Have a payroll professional check any figure before you make a pay decision.
+Se il nome del CCNL è abbreviato sulla busta paga, chiedi all'ufficio paghe quello esatto. Controlla anche le note nella pagina del contratto.
 
-Next: [From gross to net](../payslip/index.md).
+## Cosa non viene calcolato da solo
+
+- La tariffa INAIL dell'azienda, se non ne è prevista una per il settore, e il saldo annuale del premio.
+- Gli importi della dichiarazione dei redditi: devi fornirli tu.
+- L'arrotondamento del netto all'euro intero.
+- Alcuni incentivi, fondi e pagamenti contrattuali che possono riguardare il tuo caso.
+
+Un solo cedolino non racconta le tue detrazioni personali, i lavori precedenti e le imposte già trattenute. Anche se gli importi coincidono, non hai una verifica completa. Prima di decidere sulla paga, chiedi a un consulente di controllare il caso concreto.
+
+Prosegui con [il percorso dal lordo al netto](../payslip/index.md).

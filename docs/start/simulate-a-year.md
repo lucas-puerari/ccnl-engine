@@ -1,13 +1,21 @@
-# Simulate a year of pay
+# Simulare un anno
 
-You can estimate each payslip in a year before you know what every month will bring. Treat the result as a scenario, not the pay you are owed.
+Puoi vedere una stima dello stipendio mese per mese, non una promessa di quanto riceverai.
 
-Open the [year simulator](../../demo/simulator.html). Choose the year, the national employment contract (CCNL), your level and the kind of employment. Check whether you work full time. If you have an apprenticeship, give the time already served when the form asks. State the other facts the form lets you enter. Your contract and level matter because they set the minimum pay and may affect extra months, allowances and the way absences are paid. Use the contract shown on your payslip rather than one with a similar name.
+## Inserisci i dati
 
-The result shows gross pay, net pay and employer cost. Open the month-by-month view. You may see extra payments such as the thirteenth month, changes in contractual minimum pay or payments for holidays. The cost to your employer is not the same thing as your net pay: it also includes employer charges and money set aside for your end-of-employment payment. Compare the months, not just the yearly total. Read any messages about facts that are missing before you use the amounts.
+Apri la [simulazione annuale](../../demo/simulator.html). Scegli anno, CCNL, livello e tipo di rapporto. Indica se lavori a tempo pieno. Se sei apprendista, inserisci l'anzianità già maturata quando viene richiesta.
 
-When you do not state a fact, the calculation can proceed with a default or leave that part uncertain. In particular, it cannot infer your municipality, your dependants, previous pay, your employer's insurance rate or all choices about pension savings from your contract and level alone. A first-month calculation cannot know what tax was already withheld earlier in the year. Ordinary months do not stand in for overtime, unpaid time away, illness or personal deductions that you have not described. Check the facts shown with the result. Enter what you know, then run the scenario again and compare it with the first one.
+Prendi il nome del contratto dalla tua busta paga. Un contratto dal nome simile può avere importi diversi. Il livello serve a trovare il minimo previsto per il tuo lavoro.
 
-If you need to plan a household budget, leave room for differences. Ask a payroll professional to check any amount you intend to rely on. The contract's review state is another reason to be cautious, even when your inputs seem complete.
+Aggiungi i dati che conosci e controlla quelli mostrati nel risultato. Se lasci un campo vuoto, una parte della stima può usare un valore già previsto oppure restare incerta.
 
-Next: [How far to trust it](how-far-to-trust-it.md).
+## Leggi i mesi, non solo il totale
+
+Trovi lordo, netto e costo per il datore di lavoro. Quest'ultimo comprende anche spese del datore e TFR: non è ciò che ricevi sul conto.
+
+Un mese può includere tredicesima, ferie pagate o un nuovo minimo contrattuale. Non usare il netto di un mese normale per indovinare quello dei mesi con pagamenti extra.
+
+La simulazione non può sapere da sola dove risiedi, chi è a tuo carico, i redditi precedenti o la tariffa assicurativa dell'azienda. Ore extra, malattia e assenze non dichiarate possono cambiare il risultato.
+
+Inserisci i dati mancanti e riprova. Prima di usare le cifre per un budget, leggi [quanto fidarti del risultato](how-far-to-trust-it.md).

@@ -1,13 +1,24 @@
-# Check a payslip
+# Controllare una busta paga
 
-You can compare the main amounts on your payslip with an estimate for the same month. A difference is a question to investigate, not proof that your pay is wrong.
+Puoi confrontare gli importi principali della tua busta paga con una stima per lo stesso mese. Una differenza non significa, da sola, che lo stipendio sia sbagliato.
 
-Have a text PDF of the payslip ready. A scan made of pictures may not work. Look for the month and year, your national contract (CCNL), your level, gross pay, contributions, income tax and net pay. Check the type of employment and whether you worked the whole month. Keep any record of overtime, sickness or leave nearby. You can compare the totals even when you do not know every detail, but a missing detail can change the answer.
+## Tre passi
 
-Open the [payslip demo](../../demo/payslip.html). First, choose the PDF. The page reads the PDF in your browser. The PDF and its text are not sent anywhere. Next, review what was found. Correct any wrong entry and fill in missing entries. The page also shows items it recognized, personal details it discarded and facts you must enter yourself. Finally, select the comparison button.
+1. **Scegli il PDF.** Apri il [confronto della busta paga](../../demo/payslip.html) e scegli un PDF con testo, non una scansione o una foto. Il PDF e il suo testo restano nel browser: non vengono caricati.
+2. **Controlla i dati letti.** Verifica mese, anno, CCNL, livello, tipo di rapporto, lordo, contributi, IRPEF e netto. Correggi ciò che non torna e inserisci i dati mancanti. La pagina ti mostra anche quali dati personali ha scartato.
+3. **Confronta.** Premi il pulsante di confronto. Per ogni voce vedi l'importo letto, quello stimato e la differenza. Parti dal lordo, poi guarda contributi, IRPEF e netto. Leggi anche i dati usati sotto la tabella.
 
-Read the report across each row. It shows the payslip amount, the calculated amount and the calculated amount minus the payslip amount. Look at gross pay, worker contributions, income tax and net pay separately. A net difference can start in gross pay or in a deduction. Read the facts used for the calculation below the table. The demo does not know your employer's size, municipality, family or earlier months. Those gaps can affect contributions and tax. Overtime or absences missing from the entries can change gross pay too.
+Se trovi un importo sbagliato nel contratto, puoi [segnalarlo su GitHub](https://github.com/lucas-puerari/ccnl-engine/issues/new). Non allegare la tua busta paga.
 
-If the amounts differ, first check the month, contract, level and entries you reviewed. Then check where you live, prior months, dependants and extra hours against the information your payroll office used. Ask that office to explain the particular line. Take your payslip and the comparison to a payroll professional before acting on an estimate. If the numbers match, that still does not establish that every item was included.
+## Se gli importi non coincidono
 
-Next: [Simulate a year](simulate-a-year.md).
+Controlla in quest'ordine:
+
+- Mese, contratto, livello e cifre lette dal PDF.
+- Ore extra, malattia, ferie e altri giorni non lavorati che non hai inserito.
+- Comune di residenza, familiari a carico e stipendi dei mesi precedenti.
+- Dimensioni dell'azienda e dati che puoi chiedere all'ufficio paghe.
+
+Chiedi all'ufficio paghe di spiegarti la voce precisa.
+
+Per capire cosa può mancare anche quando le cifre coincidono, leggi [quanto fidarti del risultato](how-far-to-trust-it.md).

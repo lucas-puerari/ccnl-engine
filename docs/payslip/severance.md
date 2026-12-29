@@ -1,13 +1,21 @@
-# Severance pay
+# TFR
 
-Your end-of-employment payment, *trattamento di fine rapporto* or TFR, builds up while you work. It is not usually part of the net pay transferred to you each month.
+Il trattamento di fine rapporto, o TFR, si accumula mentre lavori e di solito non entra nel netto versato ogni mese.
 
-Each eligible month adds a share based on pay counted for this purpose. The basic yearly calculation divides the eligible pay by 13.5. An additional pension contribution is taken into account in the amount set aside. In the [worked January month](index.md), the engine sets aside €123.07. That figure comes from the same calculation as the gross and net lines on that page. It is not an extra payment on top of that month's net pay. An absence or a payment that does not count towards this saving may change the share.
+## Quanto matura nell'esempio
 
-Money held from previous years can grow through *rivalutazione*. The annual rule combines 1.5% with 75% of the rise in the relevant consumer price index. The revaluation has its own 17% tax. You need the prior balance and the published index to calculate it. A month without that information cannot give you a dependable updated balance. Look for opening and closing balances on your employer's records rather than adding up one month's share by eye.
+Per calcolare la quota si divide la paga utile per 13,5 e si sottrae il contributo aggiuntivo dello 0,5% della stessa paga. Nel [mese di esempio](index.md), la paga utile è 1.781,68 euro:
 
-The TFR may remain with the firm, be transferred to the INPS treasury under the conditions that apply to the employer, or go to a supplementary pension fund if you made that choice. Where it is held matters for how you receive it later, not for whether the ordinary monthly net pay already includes it. Check your enrollment and ask payroll where your current share goes. Do not assume that a firm with a certain number of workers always holds the money itself.
+**1.781,68 diviso 13,5 meno lo 0,5% di 1.781,68 = 123,07 euro** (arrotondati ai centesimi).
 
-An advance, *anticipazione TFR*, may be possible under the applicable conditions. It reduces what remains to be paid at the end. At the end of employment, TFR is paid and taxed separately from ordinary monthly wages. Earlier advances and tax already withheld affect the settlement. Ask for the detailed balance and tax calculation if the final figure differs from the sum you expected.
+Questi 123,07 euro non si aggiungono al netto del mese. Assenze e voci che non contano per il TFR possono cambiare la quota.
 
-Next: [Hours and absences](hours-and-absences.md).
+## Dove va e come cambia
+
+Il TFR può restare presso il datore, andare alla tesoreria INPS nei casi previsti o essere destinato a un fondo pensione che hai scelto. Chiedi all'ufficio paghe dove va la tua quota.
+
+Le somme degli anni precedenti possono crescere con la **rivalutazione**: la regola annua somma l'1,5% al 75% dell'aumento dell'indice dei prezzi previsto. Sulla rivalutazione si applica un'imposta del 17%. Per conoscere il saldo servono quello precedente e l'indice pubblicato, non basta moltiplicare la quota di un mese.
+
+Puoi chiedere un'**anticipazione** nei casi previsti; riduce ciò che resta alla fine. Alla fine del rapporto il TFR è pagato con una tassazione separata dalla normale paga. Controlla il saldo e le eventuali anticipazioni sul prospetto del datore.
+
+Prosegui con [ore e assenze](hours-and-absences.md).

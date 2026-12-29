@@ -1,29 +1,35 @@
-# Words on your payslip
+# Parole della busta paga
 
-Use this list to identify a line before you compare amounts. Names vary between employers, so ask payroll if a label on your payslip is unclear.
+Qui trovi il significato delle voci più comuni, per capire quale importo stai guardando prima di confrontarlo.
 
-- *Addizionale comunale*: municipal income tax. The municipality and the tax year matter. See [taxes](taxes.md).
-- *Addizionale regionale*: regional income tax. A line this year may settle last year's amount. See [taxes](taxes.md).
-- *Anticipazione TFR*: an advance from your end-of-employment saving, not another month's wages. See [severance pay](severance.md).
-- *Arretrati*: back pay for earlier months, often after a contract renewal. See [contract and level](contract-and-level.md).
-- *Carenza*: the initial waiting days of a sickness episode. The contract can determine payment. See [hours and absences](hours-and-absences.md).
-- *Conguaglio*: a recalculation after earlier tax withholdings. December can therefore look different. See [taxes](taxes.md).
-- *Contingenza*: a fixed pay item that can appear beside your contractual minimum. See [contract and level](contract-and-level.md).
-- *Contributi INPS*: social security contributions. Your share reduces net pay; the employer pays another share. See [contributions](contributions.md).
-- *Detrazioni*: deductions that reduce income tax, including work and eligible family deductions. See [taxes](taxes.md).
-- *Ferie*: paid holiday leave. Check the balance as well as what was paid. See [hours and absences](hours-and-absences.md).
-- *Imponibile*: the pay counted for a particular calculation. Tax and contributions can use different bases. See [taxes](taxes.md).
-- *IRPEF*: national income tax on taxable income. Your payslip shows what was withheld. See [taxes](taxes.md).
-- *Lordo*: gross pay before worker deductions. It is not what reaches your account. See [from gross to net](index.md).
-- *Malattia*: sickness absence. Dates and previous months can change the payment. See [hours and absences](hours-and-absences.md).
-- *Minimo tabellare*: the contractual minimum for your level and date. See [contract and level](contract-and-level.md).
-- *Netto*: what remains after deductions and adjustments in this payslip. See [from gross to net](index.md).
-- *Permessi*: leave or permitted time away, sometimes paid. Check which kind applies. See [hours and absences](hours-and-absences.md).
-- *Quattordicesima*: a further extra monthly payment where the contract provides it. See [contract and level](contract-and-level.md).
-- *Scatti di anzianità*: contractual pay increases linked to service. See [contract and level](contract-and-level.md).
-- *Straordinario*: extra work beyond ordinary hours. Date and premium matter. See [hours and absences](hours-and-absences.md).
-- *Superminimo*: an individual supplement above contract pay. Check whether it can be absorbed. See [contract and level](contract-and-level.md).
-- *TFR*: end-of-employment saving that builds up while you work. See [severance pay](severance.md).
-- *Tredicesima*: an extra monthly payment earned over eligible time. See [contract and level](contract-and-level.md).
+## Paga
 
-Next: [Check a payslip](../start/check-a-payslip.md).
+- **Lordo:** paga prima delle trattenute. Vedi [dal lordo al netto](index.md).
+- **Netto:** quanto resta dopo trattenute e correzioni del mese.
+- **Minimo tabellare:** paga minima del tuo livello alla data del cedolino. Vedi [contratto e livello](contract-and-level.md).
+- **Contingenza:** voce fissa che può affiancare il minimo.
+- **Superminimo:** aumento individuale; controlla se può essere assorbito dagli aumenti contrattuali.
+- **Scatti di anzianità:** aumenti legati al servizio, se previsti dal contratto.
+- **Arretrati:** differenze per mesi passati, spesso dopo un rinnovo.
+- **Tredicesima e quattordicesima:** mensilità aggiuntive; la seconda dipende dal CCNL.
+
+## Trattenute e imposte
+
+- **Contributi INPS:** la tua quota riduce il netto; il datore versa anche la sua. Vedi [contributi](contributions.md).
+- **Imponibile:** importo su cui si calcola una trattenuta; non è sempre lo stesso per imposte e contributi.
+- **IRPEF:** imposta nazionale trattenuta sul reddito imponibile. Vedi [imposte](taxes.md).
+- **Detrazioni:** riducono l'imposta, per esempio quelle per lavoro dipendente.
+- **Addizionale regionale e comunale:** imposte legate alla residenza; la trattenuta può riferirsi all'anno precedente.
+- **Conguaglio:** ricalcolo delle imposte rispetto a quanto già trattenuto.
+
+## Tempo di lavoro e fine rapporto
+
+- **Straordinario:** lavoro oltre l'orario ordinario. Vedi [ore e assenze](hours-and-absences.md).
+- **Ferie:** giorni di riposo pagati; controlla il saldo.
+- **Permessi:** tempo di assenza autorizzato, che può essere pagato.
+- **Malattia:** assenza per motivi di salute; contano anche le date precedenti.
+- **Carenza:** primi giorni di malattia, pagati o no secondo il contratto.
+- **TFR:** somma che matura durante il rapporto. Vedi [TFR](severance.md).
+- **Anticipazione TFR:** parte del TFR ricevuta prima della fine del rapporto.
+
+Se un nome sul tuo cedolino non è chiaro, chiedi all'ufficio paghe a quale voce corrisponde. Puoi poi [confrontare la busta paga](../start/check-a-payslip.md).

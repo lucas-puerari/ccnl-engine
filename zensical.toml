@@ -5,19 +5,19 @@ site_dir     = "docs/_build/docs"
 
 nav = [
   { "Home" = "index.md" },
-  { "Start here" = [
-    { "Check a payslip" = "start/check-a-payslip.md" },
-    { "Simulate a year" = "start/simulate-a-year.md" },
-    { "How far to trust it" = "start/how-far-to-trust-it.md" },
+  { "Inizia qui" = [
+    { "Controlla la busta paga" = "start/check-a-payslip.md" },
+    { "Simula un anno" = "start/simulate-a-year.md" },
+    { "Quanto fidarti" = "start/how-far-to-trust-it.md" },
   ]},
-  { "How a payslip works" = [
-    { "From gross to net" = "payslip/index.md" },
-    { "Contract and level" = "payslip/contract-and-level.md" },
-    { "Contributions" = "payslip/contributions.md" },
-    { "Taxes" = "payslip/taxes.md" },
-    { "Severance pay" = "payslip/severance.md" },
-    { "Hours and absences" = "payslip/hours-and-absences.md" },
-    { "Glossary" = "payslip/glossary.md" },
+  { "Come funziona una busta paga" = [
+    { "Dal lordo al netto" = "payslip/index.md" },
+    { "Contratto e livello" = "payslip/contract-and-level.md" },
+    { "Contributi" = "payslip/contributions.md" },
+    { "Imposte" = "payslip/taxes.md" },
+    { "TFR" = "payslip/severance.md" },
+    { "Ore e assenze" = "payslip/hours-and-absences.md" },
+    { "Glossario" = "payslip/glossary.md" },
   ]},
   { "Get started" = "getting-started/index.md" },
   { "Examples" = "examples.md" },
