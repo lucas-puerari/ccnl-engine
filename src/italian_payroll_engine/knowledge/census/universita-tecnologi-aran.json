@@ -1227,9 +1227,11 @@
       "discriminant": "death",
       "rule": "l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "2008 art. 42(3) PDF p. 32 pays eligible survivors the two-month substitute notice, EUR 6,235.99 at 2,878.15 x (13/12) x 2, no university-area allowance."
     },
     {
       "id": "termination_notice_dismissal",
@@ -1242,9 +1244,11 @@
       "discriminant": "dismissal",
       "rule": "anni di servizio                         mesi di preavviso",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 cc. 1, 3-4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "2008 art. 43(1),(4) PDF p. 32: up to five years, two months; at sequence tabellare 2,878.15 plus thirteenth rateo the substitute indemnity is EUR 6,235.99."
     },
     {
       "id": "termination_notice_missing_period_indemnity",
@@ -1257,9 +1261,11 @@
       "discriminant": "missing_period_indemnity",
       "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_resignation_half_length_and_missing_notice"
+      ],
+      "remediation": "2008 art. 43(4) PDF p. 32: failure to serve notice owes the other party the unserved pay; a new worker resigning without the one-month notice owes EUR 3,118.00, including thirteenth rateo."
     },
     {
       "id": "termination_notice_resignation",
@@ -1272,9 +1278,11 @@
       "discriminant": "resignation",
       "rule": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 2, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_resignation_half_length_and_missing_notice"
+      ],
+      "remediation": "2008 art. 43(2) PDF p. 32 halves the two, three, four month dismissal terms to one, one-and-a-half, two; the one-month entry-band notice is EUR 3,118.00."
     },
     {
       "id": "termination_notice_retirement_age",
@@ -1289,7 +1297,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 art. 42(3) PDF p. 32: age-limit cessation is automatic on the next first of month, \"senza obbligo ... di dare il preavviso o di erogare la corrispondente indennità sostitutiva\". No automatic-retirement termination cause exists; a dismissal marked retirement would incorrectly calculate EUR 6,235.99 for a new worker. Cannot implement without engine support; leave absent."
     },
     {
       "id": "termination_notice_sequence_salary",
@@ -1302,9 +1310,11 @@
       "discriminant": "sequence_salary",
       "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use sequence tabellare at exit as notice salary, with no university area allowances and no duplication of calculated notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "Sequence art. 2 PDF p. 4 reserves all economic treatment to the sequence: two months of entry-band 2,878.15 plus thirteenth rateo = EUR 6,235.99 notice; no university-area allowances, and no second notice payment."
     },
     {
       "id": "termination_notice_sickness_incapacity",

@@ -5078,7 +5078,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "728c5367e09efb3a863096601331eaef992c9be02a1ee568f81bf2335eecaf7b",
+      "source_hash": "11c730691cb140ac7358b5465f84018ccc81ed3da20b6b9a324be8137c6b2b07",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/universita-tecnologi-aran.json.gz",
