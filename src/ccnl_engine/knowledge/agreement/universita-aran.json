@@ -1260,7 +1260,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "9a220f77fd0b69b130523486aeac76922f50647be2a4ba8dd2647a74fac6616b",
+    "source_hash": "aef864e51e8b4a0c7c5c64f47522d42310c05cb905472e67884ac2de7fb2d08e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2302,6 +2302,28 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-universita-2006-2009-rev",
+              "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "published_on": "2008-10-16",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "page": "30",
+            "section": "Art. 39 c. 1",
+            "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
+          },
+          "transformation": "The injury event preserves full monthly treatment for the waiting days and insured days through the employer advance and top-up; art. 35 c. 8(a), p. 28 specifies fundamental pay."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

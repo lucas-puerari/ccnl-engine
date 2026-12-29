@@ -2277,9 +2277,11 @@
       "discriminant": "university",
       "rule": "ccnl/universita-aran:welfare",
       "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 110."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_locally_funded_welfare_benefit"
+      ],
+      "remediation": "2024 art. 110(1-2) p. 133, \"contrattazione integrativa\": employer supplies locally granted benefit as a welfare event; employer cost reflects it."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2292,9 +2294,11 @@
       "discriminant": "full_pay",
       "rule": "In tali periodi al dipendente spetta l'intera retribuzione",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model workplace_injury_full_pay in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_full_monthly_pay"
+      ],
+      "remediation": "2008 art. 39(1) p. 30, \"intera retribuzione\": full waiting pay, advanced INAIL indemnity and employer top-up preserve monthly pay."
     }
   ]
 }
