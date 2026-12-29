@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 133 su 140 |
+| **Clausole con risposta** | 134 su 140 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -106,7 +106,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 26 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 26 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -129,7 +129,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
     | Permessi per studio | Art. 32 c. 8 | non cambia la busta paga |
     | Permessi per visite mediche | Art. 101 c. 6 | calcolata |
-    | Permessi per visite mediche | Art. 101 cc. 1-2 | non cambia la busta paga |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | calcolata |
     | Permessi retribuiti | Art. 105 c. 1 e | non cambia la busta paga |
     | Permessi retribuiti | Art. 30 | non cambia la busta paga |
     | Permessi retribuiti | Art. 98 cc. 1-4 | non cambia la busta paga |
@@ -146,12 +146,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 35 cc. 1, 8 | calcolata |
     | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 109 c. 9 | calcolata |
     | Congedo di maternità | Art. 31 c. 2 | calcolata |
-    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | non ancora calcolata |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata |
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 

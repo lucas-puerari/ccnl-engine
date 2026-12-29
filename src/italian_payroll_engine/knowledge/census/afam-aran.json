@@ -559,9 +559,11 @@
       "discriminant": "hourly_vs_daily_deduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (medical-visit hourly/daily treatment missing)",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 170 pp. 199-200: EUR 4.23 CIA/day for a 2026 assistant is at stake; no AFAM visit rules distinguish hourly protection from daily accessory cuts and comporto."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_afam_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 170 pp. 199-200: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 62.08 deducted, EUR 57.85 sick pay: EUR 4.23/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "notice_period_seniority_2_3_4_months",

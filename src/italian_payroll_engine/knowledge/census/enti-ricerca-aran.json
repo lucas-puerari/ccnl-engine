@@ -82,11 +82,13 @@
         "section": "Art. 125, comma 1"
       },
       "discriminant": "payout_at_termination",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 125 c. 1 p. 149: up to EUR 2,170.13/month of leave at stake; no service-prevented eligibility or research termination payout basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_probation_exit",
@@ -97,11 +99,13 @@
         "section": "Art. 124, comma 9 (replaces Art. 4, comma 9)"
       },
       "discriminant": "probation_exit",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 124 c. 9 p. 149 omits the former automatic probation leave payout; art. 125 c. 1 still allows service-prevented payouts, but no eligibility or pay basis is implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_radiation_recovery",
@@ -910,9 +914,11 @@
       "discriminant": "medical_visits_18_hours",
       "rule": "ccnl/enti-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 0 fixed monthly; employer accessory pay varies. No 18-hour art. 130 visit event differentiates daily accessory deduction from protected hourly leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -1458,9 +1464,11 @@
       "discriminant": "day_hospital_equivalent",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 131 p. 156: up to EUR 2,170.13/month plus productivity; hospital-equivalent dates lack an accessory-pay exception for the first 10 days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it"
+      ],
+      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates."
     },
     {
       "id": "sickness_eighteen_month_comporto",
@@ -1507,9 +1515,11 @@
       "discriminant": "medical_visits_hourly_exception",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 130 cc. 3(b), 6, p. 154: up to EUR 120/month accessory pay; missing hourly versus daily visit events and first-ten-day accessory deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "sickness_research_probation",

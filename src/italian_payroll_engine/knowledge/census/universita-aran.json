@@ -705,9 +705,9 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_daily_medical_visit_loses_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_university_daily_and_hourly_visit"
       ],
-      "remediation": "2024 art. 101(6) p. 120, \"medesima decurtazione\": daily medical visit follows sickness; art. 71 D.L. 112/2008 removes the daily accessory share."
+      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "medical_visit_leave_hourly",
@@ -720,9 +720,11 @@
       "discriminant": "hourly",
       "rule": "nella misura massima di 18 ore annuali, comprensive anche",
       "calculation": "medical_visit_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2024 art. 101(1-3)(b) pp. 119-120: \"non sono assoggettati alla decurtazione\"; hourly paid leave changes no monthly wage, and the 18-hour cap is leave administration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_university_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "night_work_local_rate",
@@ -1022,9 +1024,11 @@
       "discriminant": "hourly",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py)",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 102(2), p. 120: EUR 12.50/hour at 1,949.99/156; missing verified hourly deduction base, so even six-hour leave posts no INPS pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_hourly_parental_text.py::test_six_hours_use_daily_quota_for_full_and_partial_parental_leave"
+      ],
+      "remediation": "2024 art. 102(1-2), PDF p. 122: six hours equal one leave day, scaled for part time. Reading favourable to the worker: deduct the monthly pay over the sourced daily quota (EUR 2,132.25/30 = EUR 71.08 per six hours), not the overtime hourly rate that includes a thirteenth-rateo. The first 30 days retain EUR 71.08 of that pay."
     },
     {
       "id": "part_time_all",

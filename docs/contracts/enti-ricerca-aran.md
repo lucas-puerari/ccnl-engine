@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 125 su 139 |
+| **Clausole con risposta** | 130 su 139 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -96,7 +96,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 34, comma 3(o) | calcolata |
     | Straordinario | Art. 49, commi 1-3 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 32 clausole, 19 calcolate"
+??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 12, comma 1 | calcolata |
@@ -108,8 +108,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Aspettativa non retribuita | Art. 18 bis, comma 2 | calcolata |
     | Congedo per disintossicazione | Art. 18 bis, comma 1 | non cambia la busta paga |
     | Congedo per ricerca all’estero | Art. 139, comma 1 | calcolata |
-    | Ferie | Art. 124, comma 9 (replaces Art. 4, comma 9) | non ancora calcolata |
-    | Ferie | Art. 125, comma 1 | non ancora calcolata |
+    | Ferie | Art. 124, comma 9 (replaces Art. 4, comma 9) | calcolata |
+    | Ferie | Art. 125, comma 1 | calcolata |
     | Ferie | Art. 126, comma 1 | non cambia la busta paga |
     | Ferie (2 clausole) | Art. 142, comma 1(a) | calcolata |
     | Ferie | Art. 19, comma 10 | calcolata |
@@ -123,19 +123,19 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 127, comma 2 | calcolata |
     | Permessi retribuiti | Art. 128, commi 1-4 | non cambia la busta paga |
     | Permessi retribuiti | Art. 129, comma 1 | calcolata |
-    | Permessi retribuiti | Art. 130, commi 1-7 | non ancora calcolata |
+    | Permessi retribuiti | Art. 130, commi 1-7 | calcolata |
     | Permessi retribuiti | Art. 142, comma 1(e-f) | non cambia la busta paga |
     | Permessi retribuiti | Art. 16, comma 1 | non cambia la busta paga |
     | Permessi retribuiti (2 clausole) | Art. 8, comma 1 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 47 bis, comma 1 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 8 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 18, comma 1 | calcolata |
     | Malattia | Art. 124 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Malattia | Art. 130, comma 3(b) | non ancora calcolata |
-    | Malattia | Art. 131 | non ancora calcolata |
+    | Malattia | Art. 130, comma 3(b) | calcolata |
+    | Malattia | Art. 131 | calcolata |
     | Malattia | Art. 142, comma 1(b) | calcolata |
     | Malattia | Art. 17, comma 1 | calcolata |
     | Malattia | Art. 17, comma 3 | calcolata |
