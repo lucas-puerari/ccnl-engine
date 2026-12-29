@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
 from ccnl_engine.employer.option.rules import option_choice
+from ccnl_engine.employment.rest_day.models import RestDays
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -105,7 +105,7 @@ def patron_day(
     patron: str | None,
     year: int,
     dated: list[tuple[NationalHoliday, date | None]],
-    rest_day: RestDays | int,
+    rest_day: RestDays,
     unworked: frozenset[int] = frozenset(),
 ) -> date | None:
     """Return the patron saint holiday when the clause pays its coincidence.
@@ -125,8 +125,7 @@ def patron_day(
         return None
     month, day_of_month = (int(part) for part in patron.split("-"))
     day = date(year, month, day_of_month)
-    rest = RestDays(rest_day) if isinstance(rest_day, int) else rest_day
-    if rest.falls_on(day) or day.weekday() in unworked:
+    if rest_day.falls_on(day) or day.weekday() in unworked:
         return day
     on_saturday = clause.on_saturday and day.weekday() == 5
     coincident = clause.on_coincident_holiday and any(

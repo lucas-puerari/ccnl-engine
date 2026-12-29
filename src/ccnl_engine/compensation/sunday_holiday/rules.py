@@ -31,7 +31,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     unworked_weekdays,
 )
 from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
-from ccnl_engine.compensation.sunday_holiday.rest import RestDays
+from ccnl_engine.employment.rest_day.models import RestDays
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -93,17 +93,14 @@ def _first_sunday_of_november(year: int) -> dt.date:
 
 
 def rest_day(ctx: RunContext, clause: SundayHolidayPay | None) -> RestDays:
-    """Return the weekday the clause pays a holiday on.
+    """Return the rest the clause pays a holiday on.
 
     Returns:
         Sunday (6) unless the clause pays the rest day, then the worker's.
     """
     if clause is None or not clause.on_rest_day:
         return RestDays(_SUNDAY)
-    return RestDays(
-        ctx.request.weekly_rest_day.number,
-        getattr(ctx.request, "weekly_rest_days", None),
-    )
+    return RestDays.of(ctx.request)
 
 
 def _fourth_november(year: int, clause: SundayHolidayPay | None) -> dt.date:
@@ -160,10 +157,7 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
     rest = rest_day(ctx, clause)
     calendar = ctx.repo.load_national_holidays().holidays
     dated = [(holiday, holiday.on(year)) for holiday in calendar]
-    rest_number = RestDays(
-        ctx.request.weekly_rest_day.number,
-        getattr(ctx.request, "weekly_rest_days", None),
-    )
+    own_rest = RestDays.of(ctx.request)
     unworked = unworked_weekdays(clause, ctx.request)
     found = []
     for holiday, day in dated:
@@ -173,7 +167,7 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
         if (
             rest.falls_on(day)
             or on_sunday
-            or extra_day(clause, holiday, day, dated, rest_number, unworked)
+            or extra_day(clause, holiday, day, dated, own_rest, unworked)
         ) and employed(ctx, day):
             found.append((holiday.day, day))
     found.extend(_patron(ctx, clause, dated, rest))

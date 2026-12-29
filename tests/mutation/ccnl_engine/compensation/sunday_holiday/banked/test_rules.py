@@ -125,6 +125,13 @@ def test_rotating_rest_banks_only_the_listed_rest_date() -> None:
     )
 
 
+def test_a_sunday_of_rest_is_not_banked_too() -> None:
+    """1 November 2026 is a Sunday, whose quota the run pays apart."""
+    ctx = _ctx(11, Weekday.FRIDAY, dates=frozenset({date(2026, 11, 1)}))
+
+    assert banked_day_issue(ctx, _clause(), "sunday") is None
+
+
 def test_the_notice_does_not_block() -> None:
     """A provisional condition of the capability asked."""
     issue = banked_day_issue(_ctx(5, Weekday.FRIDAY), _clause(), "sunday")

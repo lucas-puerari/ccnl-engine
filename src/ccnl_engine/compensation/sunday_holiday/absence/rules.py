@@ -13,12 +13,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
     sundays,
 )
+from ccnl_engine.employment.rest_day.models import RestDays
 from ccnl_engine.sickness.holiday.rules import sunday_target_holidays
 
 if TYPE_CHECKING:
@@ -57,8 +57,5 @@ def worked_sundays(ctx: RunContext, target: SicknessHoliday | None) -> frozenset
         ctx.request.period_id.year,
         ctx.request.employer,
     )
-    rest = RestDays(
-        ctx.request.weekly_rest_day.number,
-        getattr(ctx.request, "weekly_rest_days", None),
-    )
+    rest = RestDays.of(ctx.request)
     return frozenset(day for day in found if not rest.falls_on(day)) - _paid_apart(ctx)

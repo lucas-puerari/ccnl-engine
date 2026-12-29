@@ -22,6 +22,7 @@ from ccnl_engine.termination.notice.inputs import single_notice
 from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     reject,
+    require_date,
     require_decimal,
     require_instances,
     require_int,
@@ -149,8 +150,10 @@ class PeriodFacts:
             means not supplied.
         cash_duty_days: Employer-certified pairs of cash-desk hours and scheduled
             hours for each qualifying day. ``None`` means unknown; empty means none.
-        weekly_rest_days: Dates of weekly rest taken in the run month; ``None``
-            uses the employment's regular rest weekday for holiday pay.
+        weekly_rest_days: Days of weekly rest of the month, for a worker whose
+            rest rotates: a holiday is compared with them, not with
+            ``Employment.weekly_rest_day``.  Empty states no day of rest;
+            ``None`` a rest that does not rotate.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
             the month the worker takes as a paid permit, in the place of the
             further day of pay, where the CCNL gives the choice (Cooperative
@@ -311,10 +314,10 @@ class PeriodFacts:
         if self.weekly_rest_days is not None:
             path = "PeriodFacts.weekly_rest_days"
             days = self.weekly_rest_days
-            if not isinstance(days, (set, frozenset, list, tuple)) or any(
-                not isinstance(day, date) for day in days
-            ):
-                reject(path, "a collection of dates", days, feature="period_facts")
+            if not isinstance(days, (set, frozenset, list, tuple)):
+                reject(path, "a collection of dates", days, feature=feature)
+            for day in days:
+                require_date(day, path, feature=feature)
             object.__setattr__(self, "weekly_rest_days", frozenset(days))
         events = tuple_of(
             self.events,

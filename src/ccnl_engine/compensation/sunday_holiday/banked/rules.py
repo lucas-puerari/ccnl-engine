@@ -13,13 +13,13 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import day_of
 from ccnl_engine.compensation.sunday_holiday.coincidence import PATRON, patron_holiday
-from ccnl_engine.compensation.sunday_holiday.rest import RestDays
 from ccnl_engine.compensation.sunday_holiday.rules import employed
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.employment.rest_day.models import RestDays
 
 if TYPE_CHECKING:
     import datetime as dt
@@ -37,14 +37,9 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
     """Return the listed holidays of the month on the weekly rest day.
 
     Returns:
-        The days in order; none for a worker who rests on Sunday.
+        The days in order; none on a Sunday, which the clause pays.
     """
-    rest = RestDays(
-        ctx.request.weekly_rest_day.number,
-        getattr(ctx.request, "weekly_rest_days", None),
-    )
-    if rest.dates is None and rest.weekday == SUNDAY:
-        return []
+    rest = RestDays.of(ctx.request)
     period = ctx.request.period_id
     calendar = ctx.repo.load_national_holidays().holidays
     dated = [(holiday.day, holiday.on(period.year)) for holiday in calendar]
@@ -57,6 +52,7 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
         for code, day in dated
         if day is not None
         and day.month == period.month
+        and day.weekday() != SUNDAY
         and rest.falls_on(day)
         and code in clause.holidays
         and employed(ctx, day)
