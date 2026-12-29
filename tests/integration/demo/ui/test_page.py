@@ -12,6 +12,7 @@ import importlib.util
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -340,6 +341,22 @@ def test_only_pyodide_comes_from_another_site_pinned_with_integrity() -> None:
         for tag in tags:
             assert "cdn.jsdelivr.net/pyodide/v0.27.0/" in tag, tag
             assert 'integrity="sha384-' in tag, tag
+
+
+def test_the_documentation_asks_no_font_from_google() -> None:
+    """The reader's address goes to the host of the site, not to a font server."""
+    settings = (_DEMO.parent / "zensical.toml").read_text(encoding="utf-8")
+
+    assert tomllib.loads(settings)["theme"]["font"] is False
+
+
+@pytest.mark.parametrize("lang", sorted(_LANGS))
+def test_the_notices_say_who_receives_the_address(lang: str) -> None:
+    """No page claims to collect nothing: its hosts receive the IP address."""
+    notices = [v for k, v in _LANGS[lang].items() if k.startswith("footer.privacy.")]
+
+    assert len(notices) == 3
+    assert all("IP" in notice for notice in notices)
 
 
 def test_the_year_is_shown_month_by_month() -> None:
