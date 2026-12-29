@@ -34,7 +34,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.absence.insured.parental.handlers import _top_up_days
+from ccnl_engine.absence.insured.parental.handlers import _deducted, _top_up_days
 from ccnl_engine.absence.insured.parental.holiday import (
     covered_parental_holidays,
     parental_holiday_extra,
@@ -47,6 +47,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.inputs import WorkPattern
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     InpsSicknessBase,
@@ -96,6 +97,7 @@ def _run(
     level_code: str = "C3",
     year: int = 2026,
     month: int = 3,
+    work_pattern: WorkPattern | None = None,
 ) -> PeriodResult:
     """Return March 2026 with ``events``.
 
@@ -115,6 +117,7 @@ def _run(
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                work_pattern=work_pattern,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
             facts=PeriodFacts(events=events),
@@ -128,6 +131,69 @@ def _amounts(result: PeriodResult) -> dict[str, tuple[str, Decimal]]:
         for i in result.pay_items
         if "_evt" in i.item_id
     }
+
+
+def test_no_leave_days_take_no_quota_or_pay() -> None:
+    """An empty leave takes 0 of the 30 daily quotas and 0 of 3000 EUR.
+
+    Art. 34 D.Lgs. 151/2001 compensates leave actually taken, not the
+    calendar span of a payroll run without leave days.
+    """
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
+        0,
+        Decimal(0),
+    )
+    assert _deducted(pay, (date(2026, 6, 1), date(2026, 6, 30)), []) == (
+        Decimal(0),
+        Decimal(0),
+    )
+
+
+def test_vertical_leave_excludes_contractual_pauses_from_the_run() -> None:
+    """INPS circ. 130/2026 §6: 1-7 June has Mon-Wed leave, not Thu-Sun.
+
+    Three covered days at 30% of (2400 + 2400/12)/30 = 86.666667
+    amount to 3 * 26 = 78 EUR; a seven-day calendar leave would pay 182.
+    The child's 2022 birth makes the statutory rate 30%, not 80%.
+    """
+    pattern = WorkPattern(weekday_hours=tuple(map(Decimal, (8, 8, 8, 0, 0, 0, 0))))
+    leave = ParentalLeaveEvent(
+        date(2026, 6, 1),
+        date(2026, 6, 7),
+        date(2022, 1, 1),
+        _NOTHING,
+        parental_base_pay=_FEBRUARY,
+    )
+    result = _run(leave, month=6, work_pattern=pattern)
+    assert _amounts(result)["maternity_item"] == ("inps", Decimal("78.00"))
+    (item,) = (i for i in result.pay_items if i.kind == "maternity_item")
+    assert item.absence_days == Decimal(3)
+
+
+def test_autoscuole_top_up_uses_monthly_pay_not_the_inps_base() -> None:
+    """Autoscuole art. 24 c. 6: 40% of monthly pay less the INPS share.
+
+    Level 4 pays 1057.07 + 442.41 + 10.33 = 1509.81 a month.
+    Art. 23 base from the preceding month is (1000 + 2*1000/12)/30
+    with 14 monthly payments; at 30% INPS pays 11.666667/day.
+    Ten of the first thirty days receive
+    10 * (0.40 * 1509.81/30 - 11.666667) = 84.64 EUR.
+    """
+    leave = ParentalLeaveEvent(
+        date(2026, 3, 1),
+        date(2026, 3, 10),
+        date(2022, 1, 1),
+        _NOTHING,
+        parental_base_pay=InpsSicknessBase(Decimal(1000), Decimal(0)),
+        topped_up_days_before=0,
+    )
+    result = _run(leave, ccnl_id="autoscuole-unasca", level_code="4")
+    assert _amounts(result)["absence_integration_item"] == (
+        "intg",
+        Decimal("84.64"),
+    )
 
 
 def test_ced_optional_may_holiday_with_and_without_target() -> None:
