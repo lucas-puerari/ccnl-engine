@@ -1,9 +1,7 @@
-"""SMI arts. 83, 97 and 106, signed 2022 PDF pp. 90, 100, 105.
+"""SMI renewal p. 27 and signed 2022 arts. 97, 106 pp. 100, 105.
 
-At level 3 the March 2026 monthly ERN is EUR 1,853.17; 22 working
-weekdays have 176 hours. An unwarned first day of eight lost hours
-costs 20% x 8 x 1853.17 / 176 = EUR 16.85. Employer-ordered suspension
-of a clerk or intermediate does not reduce the monthly salary.
+At level 3 March 2026 ERN is EUR 1,853.17; 22 weekdays have 176 hours.
+The first day sent home retains full pay, whether warned or not.
 """
 
 from __future__ import annotations
@@ -14,6 +12,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
+from ccnl_engine.absence.paid import paid_share
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
@@ -37,10 +37,18 @@ def _worker(category: WorkerCategory) -> Employment:
     )
 
 
-def test_first_day_sent_home_unwarned_keeps_eighty_percent() -> None:
-    """The absence is the eight hours lost, not time retained at the plant."""
+@pytest.mark.parametrize("category", list(WorkerCategory), ids=lambda c: c.value)
+@pytest.mark.parametrize(
+    "reason",
+    ["work_interruption_first_day", "work_interruption_warned"],
+    ids=["no-warning", "warned"],
+)
+def test_first_day_sent_home_keeps_full_pay(
+    category: WorkerCategory, reason: str
+) -> None:
+    """a2: 8 x 1853.17 / 176 = EUR 84.24, fully paid; deduction EUR 0.00."""
     result = regular_period(
-        employment=_worker(WorkerCategory.OPERAIO),
+        employment=_worker(category),
         year=2026,
         month=3,
         events=(
@@ -48,27 +56,50 @@ def test_first_day_sent_home_unwarned_keeps_eighty_percent() -> None:
                 date(2026, 3, 10),
                 Decimal(8),
                 no_pay_due=False,
-                reason="work_interruption_unannounced",
+                reason=reason,
             ),
         ),
     )
     assert [
         item.amount for item in result.pay_items if item.kind == "absence_deduction"
-    ] == [Decimal("16.85")]
+    ] == [Decimal("0.00")]
+    assert result.period_gross == Decimal("1853.17")
 
 
-@pytest.mark.parametrize(
-    ("category", "end", "hours"),
-    [
-        (WorkerCategory.IMPIEGATO, date(2026, 3, 10), Decimal(8)),
-        (WorkerCategory.OPERAIO, date(2026, 3, 11), Decimal(16)),
-    ],
-    ids=["clerk", "two-days"],
-)
-def test_unannounced_first_day_does_not_leak(
-    category: WorkerCategory, end: date, hours: Decimal
-) -> None:
-    """The eighty percent is only for operai on the first day."""
+def test_historical_first_day_keeps_eighty_percent() -> None:
+    """T 90 before 2025: 8 x 1798.45 / 176 = EUR 81.75.
+
+    20% withheld = EUR 16.35, so EUR 65.40 of those hours remains paid.
+    """
+    work = load_ccnl("tessile-smi").work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    rules = work.absence_rules.reasons
+    historical = next(r for r in rules if r.reason == "work_interruption_unannounced")
+    assert historical.categories == (WorkerCategory.OPERAIO,)
+    assert historical.valid_until == date(2025, 1, 1)
+    old = paid_share(rules, "work_interruption_unannounced", date(2024, 12, 10))
+    new = paid_share(rules, "work_interruption_first_day", date(2025, 1, 1))
+    assert old is not None
+    assert old.share == Decimal("0.80")
+    assert new is not None
+    assert new.share == Decimal(1)
+    assert paid_share(rules, "work_interruption_first_day", date(2024, 12, 31)) is None
+
+
+def test_hours_kept_at_the_firm_remain_fully_paid() -> None:
+    """a2: eight hours at the firm retain EUR 84.24 (8 x 1853.17 / 176).
+
+    No absence event is entered for hours actually spent in the firm.
+    """
+    result = regular_period(ccnl_id="tessile-smi", level_code="3", year=2026, month=3)
+    assert result.period_gross == Decimal("1853.17")
+    assert not [item for item in result.pay_items if item.kind == "absence_deduction"]
+
+
+def test_first_day_rule_does_not_extend_to_two_days() -> None:
+    """a2: two days cannot claim the first-day exception (16 hours)."""
+    category, end, hours = WorkerCategory.OPERAIO, date(2026, 3, 11), Decimal(16)
     with pytest.raises(InvalidInputError):
         regular_period(
             employment=_worker(category),
@@ -80,7 +111,7 @@ def test_unannounced_first_day_does_not_leak(
                     hours,
                     end_date=end,
                     no_pay_due=False,
-                    reason="work_interruption_unannounced",
+                    reason="work_interruption_first_day",
                 ),
             ),
         )

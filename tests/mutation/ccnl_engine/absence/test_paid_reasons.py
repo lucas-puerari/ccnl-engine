@@ -129,7 +129,7 @@ def test_a_reason_has_one_effect(effects: dict[str, object]) -> None:
     """Shares, the accrual suspended, or the pay of the hourly base."""
     data = {**_paid()[0].model_dump(), **effects}
 
-    with pytest.raises(ValidationError, match="one of the three"):
+    with pytest.raises(ValidationError, match="one of the four"):
         AbsenceReason.model_validate(data)
 
 

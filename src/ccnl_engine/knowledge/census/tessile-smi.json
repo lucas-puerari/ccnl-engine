@@ -1250,17 +1250,18 @@
       "institute": "parental_leave",
       "variant": "tfr_only_accrual",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 56"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "pp. 12, 18, 33-34"
       },
       "discriminant": "tfr_only_accrual",
       "rule": "ccnl/tessile-smi:parental_leave",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_keeps_tfr_alone"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_accrues_all_institutes",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_accrual_changes_at_renewal"
       ],
-      "remediation": "2022 Art. 56 p. 75: parental absence leaves only TFR accruing; named absence suspends indirect accrual."
+      "remediation": "Declared reading of the struck art. 56 exclusion: March 2026 level 3 parental absence accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual ferie and reduction hours, not TFR alone. The older TFR-only rule ends at 2025."
     },
     {
       "id": "part_time_elastic_extra_24",
@@ -3810,17 +3811,22 @@
       "institute": "working_time",
       "variant": "operai_interruption_80",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 83"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "p. 27, Interruzione del lavoro"
       },
       "discriminant": "operai_interruption_80",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules.reasons",
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_unwarned_keeps_eighty_percent"
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[no-warning-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[warned-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[warned-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_rule_does_not_extend_to_two_days",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_historical_first_day_keeps_eighty_percent",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_hours_kept_at_the_firm_remain_fully_paid"
       ],
-      "remediation": "One first day in March 2026 deducts EUR 16.85; later days and the 60-day recovery option are not exercised."
+      "remediation": "Declared reading of struck 80%, warning condition and point 3: a first day without recovery retains EUR 84.24 for eight hours at level 3 in March 2026 (deduction EUR 0.00), even when warned; in December 2024 the earlier text retains EUR 65.40 of EUR 81.75. Hours kept in the firm retain full pay; a second day and the recovery option are not calculated by this reason."
     },
     {
       "id": "working_time_retail_40_hours",

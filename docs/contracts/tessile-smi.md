@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 237 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 251 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -267,6 +267,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
 | 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1346,6 +1349,26 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - An indefinite worker past probation dying before five calendar years has TFR and notice computed at five conventional years, only for the surviving spouse or minor children already living with and dependent on the worker. Level 3 at EUR 1853.17 with 13 monthly payments adds EUR 7138.14 for four deemed years before any statutory deduction. Other recipients keep ordinary entitlement.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Points 9-11: photogravure award (T 176), silk finishing sickness and injury (T 77, 172; R 20), cotton sickness (T 171; R 20).
+
+    - T 176: level 3 EUR 917.37 / 12 = EUR 76.45 (was 84.72), level 4 EUR 1016.69 / 12 = EUR 84.72 (was 110.77), level 5 EUR 1164.72 / 12 = EUR 97.06 and level 6 EUR 1329.29 / 12 = EUR 110.77. New hires without the previous award take the 20/40/60/100% tiers; already awarded hires receive the full level amount from hiring plus employer-stated destination-company collective superminimi, if present.
+    - T 172/R 20: specialist sick days after 180 retain 50% general pay, eight March days pay EUR 285.11 rather than EUR 0. T 77: art. 61 targets 100% net to clinical recovery; in March's test INAIL covers the remaining days and no employer difference is due. Both readings favour the worker.
+    - T 171/R 20: each cotton role gets EUR 213.83 instead of EUR 142.55 on the first short illness; second short illness pays EUR 142.55, and the second long illness's waiting days EUR 213.82 in the two-event March run. Declared reading: better of the two rules.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** Points 1-3 and 11: temporary duties, retained difference, permanent passage reading, transitional coverage note.
+
+    - T 69-70: level 3 to 4 adds EUR 85.78 (EUR 42.89 at half time) over four seniority steps; formerly EUR 54.78 (EUR 27.39).
+    - T 70: six months' qualifying replacement retains EUR 42.89; an equal or higher promotion retains zero. Three months remains the permanent passage; five months expired with the 2022 contract (declared reading).
+    - R 21, 26, 34: the January 2025 effective dates are not modeled for November and December 2024; coverage explicitly warns against using the new rules for those two months.
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** a2 and a4: renewal p. 27 first-day interruption and pp. 12, 18, 33-34 parental leave accrual (maintainer-declared struck words).
+
+    - Declared reading R 27: 80%, warning condition and point 3 struck; eight hours at level 3 retain EUR 84.24 rather than EUR 67.39, including when warned.
+    - Declared reading R 12, 18, 33-34: TFR-only exclusion struck; parental month accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual leave.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1486,6 +1509,8 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
 | https://www.kitech.it/tabelle-retributive-tessile-abbigliamento | tabella_retributiva | — | [↗](https://www.kitech.it/tabelle-retributive-tessile-abbigliamento) |
 
 ??? note "Coverage notes"
+    Renewal pp. 21, 26, 34: sickness pay, notice and the replacement of chapters II-IV start on 1 January 2025, although this ruleset starts on 11 November 2024. November and December 2024 are not computed with the old articles; do not use their sickness, notice or chapter II-IV calculations as pre-2025 pay.
+
     DECEMBER 2024 TRANCHE (renewal of 11 November 2024, Tabella E.R.N. p. 37): the ERN of each level from December 2024 is read off the table (level 1 1.379,36, not the 1401.94 the parameters gave).
     
     Level 8 function allowance: the total ERN published on lexplain.it (2,316.33) includes the function allowance (EUR 51.65). base_salary = ERN - 51.65 = 2,264.68 (pre-Dec 2024) and 2,457.72 (Jan 2026). Source kitech.it reports minimum and total separately for Level 8. Verification: combined increase (Dec2024+Jan2026) at Level 8 = EUR 193.04, expected proportional = 126.74% × 152.24 = EUR 193.12 (delta < 0.1 EUR). Interpretation confirmed.

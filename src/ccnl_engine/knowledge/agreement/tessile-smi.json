@@ -11740,7 +11740,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "8f07feb3ff05dc7d82a94cb97c33ef8922efa9e05dacba4bd37b992fed603c34",
+    "source_hash": "4cb0c432c4184c00eb4b50803d037aadad689be90199726639decc6b53d03f4d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13820,6 +13820,79 @@
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-interruption-operai"
             }
+          },
+          "valid_until": "2025-01-01"
+        },
+        {
+          "reason": "work_interruption_first_day",
+          "shares": [
+            {
+              "valid_from": "2025-01-01",
+              "share": "1"
+            }
+          ],
+          "longest_days": 1,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "27",
+              "section": "Interruzione del lavoro",
+              "quote": "Nel caso in cui il recupero non venga disposto, per la prima giornata di sospensione sarà corrisposto il 100% della retribuzione."
+            },
+            "transformation": "Declared reading of the struck 80%, warning condition and point 3: all workers retain full pay on the first day sent home when recovery is not ordered, even if warned. Eight of 176 hours at level 3 in March 2026 deduct EUR 0.00; hours kept in the firm also retain full pay. The caller states that recovery was not ordered.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:01:39+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:01:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-interruption-parental"
+            }
+          }
+        },
+        {
+          "reason": "work_interruption_warned",
+          "shares": [
+            {
+              "valid_from": "2025-01-01",
+              "share": "1"
+            }
+          ],
+          "longest_days": 1,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "27",
+              "section": "Interruzione del lavoro",
+              "quote": "Nel caso in cui il recupero non venga disposto, per la prima giornata di sospensione sarà corrisposto il 100% della retribuzione."
+            },
+            "transformation": "Declared reading of the struck 80%, warning condition and point 3: all workers retain full pay on the first day sent home when recovery is not ordered, even if warned. Eight of 176 hours at level 3 in March 2026 deduct EUR 0.00; hours kept in the firm also retain full pay. The caller states that recovery was not ordered.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:01:39+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:01:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-interruption-parental"
+            }
           }
         },
         {
@@ -13924,6 +13997,38 @@
               "verified_at": "2026-12-28T23:10:53.069224+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-six-parental-tfr"
+            }
+          },
+          "valid_until": "2025-01-01"
+        },
+        {
+          "reason": "parental_leave_all_accrual",
+          "accrues_unpaid": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "18, 33-34, 12",
+              "section": "Art. 56; ferie, tredicesima e riduzione orario",
+              "quote": "I periodi di assenza per maternità e congedo parentale, in applicazione delle specifiche disposizioni di legge, sono computati."
+            },
+            "transformation": "Declared reading of the struck art. 56 exclusion and the accrual clauses on pp. 12, 33-34: unpaid parental leave accrues all institutes for every category, including TFR, leave, reduction hours and thirteenth. At level 3 one March month retains EUR 137.27 TFR and accrues one twelfth of annual leave and EUR 154.43 of thirteenth. ",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-interruption-parental"
             }
           }
         },
@@ -21948,6 +22053,34 @@
           "T 69-70: level 3 to 4 adds EUR 85.78 (EUR 42.89 at half time) over four seniority steps; formerly EUR 54.78 (EUR 27.39).",
           "T 70: six months' qualifying replacement retains EUR 42.89; an equal or higher promotion retains zero. Three months remains the permanent passage; five months expired with the 2022 contract (declared reading).",
           "R 21, 26, 34: the January 2025 effective dates are not modeled for November and December 2024; coverage explicitly warns against using the new rules for those two months."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-interruption-parental",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "a2 and a4: renewal p. 27 first-day interruption and pp. 12, 18, 33-34 parental leave accrual (maintainer-declared struck words).",
+        "checked": [
+          "work_rules.absence_rules.reasons",
+          "census.working_time_operai_interruption_80",
+          "census.parental_leave_tfr_only_accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Declared reading R 27: 80%, warning condition and point 3 struck; eight hours at level 3 retain EUR 84.24 rather than EUR 67.39, including when warned.",
+          "Declared reading R 12, 18, 33-34: TFR-only exclusion struck; parental month accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual leave."
         ],
         "outcome": "corrected"
       }
