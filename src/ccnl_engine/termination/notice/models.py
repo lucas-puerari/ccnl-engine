@@ -61,6 +61,9 @@ class NoticeRules(BaseModel):
         start_deferred_on_dismissal: Whether a dismissal notice may not
             start during a documented sickness, work injury or ferie, and
             starts after them instead (FIAVET art. 190 c. 4).
+        death_minimum_service_years: Conventional minimum years for the TFR
+            and notice owed on the death of a permanent worker past probation
+            to an eligible survivor; None when no such clause applies.
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
             (Cass. 19 January 2023 n. 1581).  A band may say otherwise
@@ -156,6 +159,7 @@ class NoticeRules(BaseModel):
     open_on_resignation: bool = False
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
+    death_minimum_service_years: int | None = Field(default=None, ge=1)
     seasonal_bands: tuple[NoticeBand, ...] = ()
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()

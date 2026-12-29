@@ -11,6 +11,16 @@ _PERIOD_REPORTED = FactEnforcement.REPORTED
 _PERIOD_REQUIREMENT = FactEnforcement.REQUIREMENT
 
 PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
+    "TerminationTFREvent.eligible_death_survivor": requires_fact(
+        "termination_tfr",
+        "events.eligible_death_survivor",
+        _PERIOD_REPORTED,
+        "unknown recipient eligibility on a death before the contractual "
+        "minimum service: pay ordinary TFR and notice, with a provisional "
+        "nonblocking notice; false pays ordinary amounts; true pays the "
+        "conventional minimum to the surviving spouse or dependent minor "
+        "child already living with the worker; other agreements ignore it",
+    ),
     "PeriodFacts.ordinary_hours_worked": requires_fact(
         "pension_fund_contribution",
         "facts.ordinary_hours_worked",
@@ -189,6 +199,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "worker (Comunicazione art. 54, role lavorante_a_domicilio) is left out, "
         "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
         "without work; for any other worker a stated pay is rejected",
+    ),
+    "HomeWorkFacts.ern_tariff_pay": requires_fact(
+        "pension_fund_contribution",
+        "facts.home_work.ern_tariff_pay",
+        _PERIOD_REPORTED,
+        "the ERN-only portion of the full piecework tariff is a separately "
+        "reported amount for an enrolled home worker first insured before "
+        "28 April 1993; without it the fund contribution cannot be computed "
+        "and the request is rejected; it cannot exceed tariff_pay",
     ),
     "HomeWorkFacts.tariff_minutes": absence_is_fact(
         "no additional measured minutes beyond the stated tariff pay"

@@ -9,6 +9,28 @@ from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SicknessEpisode
 
 
+def serious_window(
+    window: ComportoWindow | None, serious: bool | None, days: int | None
+) -> ComportoWindow | None:
+    """Extend a rolling window for a documented serious illness.
+
+    Returns:
+        The extended window when applicable, otherwise the original one.
+    """
+    if window is None or not serious or days is None:
+        return window
+    return window.model_copy(update={"comporto_days": max(window.comporto_days, days)})
+
+
+def serious_limit(ordinary: int, serious: bool | None, days: int | None) -> int:
+    """Extend a single-illness limit for a documented serious illness.
+
+    Returns:
+        The greater of the ordinary and qualifying limits, or the ordinary one.
+    """
+    return max(ordinary, days) if serious and days is not None else ordinary
+
+
 def disability_window(
     window: ComportoWindow | None, disabled: bool | None, days: int | None
 ) -> ComportoWindow | None:

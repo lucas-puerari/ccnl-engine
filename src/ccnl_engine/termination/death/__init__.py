@@ -1,0 +1,1 @@
+"""Death indemnity service rules."""

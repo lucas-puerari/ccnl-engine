@@ -66,13 +66,16 @@ def suspending_leave(ccnl: CCNL | None, event: object) -> AbsenceReason | None:
 
 
 def tfr_goes_on(ccnl: CCNL | None, event: object) -> bool:
-    """Return whether ``event`` is a leave whose months count for the TFR alone.
+    """Return whether a named unpaid leave preserves the TFR base.
 
     Returns:
-        ``True`` for a named leave with ``tfr_accrues``.
+        ``True`` for an absence reason with ``tfr_accrues``.
     """
-    leave = suspending_leave(ccnl, event)
-    return leave is not None and leave.tfr_accrues
+    work = None if ccnl is None else ccnl.work_rules
+    rules = None if work is None else work.absence_rules
+    if rules is None or not isinstance(event, AbsenceEvent):
+        return False
+    return any(r.reason == event.reason and r.tfr_accrues for r in rules.reasons)
 
 
 def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEvent, ...]:

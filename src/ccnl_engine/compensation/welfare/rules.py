@@ -182,6 +182,14 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     )
     if given >= value or _too_short(request, clause, first):
         return None
+    leave_day = (
+        check if clause.eligibility_month is not None else date(first.year, 12, 31)
+    )
+    leave_name = (
+        "unpaid, unindemnified leave"
+        if clause.eligibility_month is not None
+        else "unpaid leave"
+    )
     return CalculationIssue(
         code=WELFARE_CREDIT_DUE,
         capability="welfare",
@@ -191,10 +199,10 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
             "sum of the payslip and the run posts nothing; state the benefits "
             "given as WelfareEvent"
             + (
-                f"; only if not on unpaid, unindemnified leave on {check}; "
+                f"; only if not on {leave_name} on {leave_day}; "
                 "if that past-day fact is not available, confirm eligibility "
                 "outside this run"
-                if clause.eligibility_month is not None
+                if clause.eligibility_month is not None or clause.unpaid_leave_check
                 else ""
             )
         ),

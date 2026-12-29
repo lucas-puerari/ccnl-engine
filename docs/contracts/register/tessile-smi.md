@@ -10,7 +10,7 @@
 | **Lavoratori** | 157.917 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 200 su 228 |
+| **Clausole con risposta** | 232 su 232 |
 
 [← Scheda del contratto](../tessile-smi.md)
 
@@ -41,7 +41,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 221 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 287 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -49,7 +49,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-11-11 |
-| **Ultimo controllo** | 2026-12-28 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2027-01-01 |
 
 ## Storia dei controlli
@@ -230,6 +230,53 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | flagged |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-sonnet-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** The monthly values of the levels against the primary tables (text layer).
@@ -1124,6 +1171,256 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - Art. 97 p. 100 retains full monthly pay during non-CIG employer-ordered suspension of intermedi through 2024. Renewal p. 27 abrogates chapter III from 1 January 2025. December 2024 level 3 ERN is EUR 1,798.45 (renewal p. 37): eight hours out of 176 retain EUR 81.75.
 
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Signed 2022 PDF p. 215, 2026-12-29T03:55:42+01:00: pre_1989_worker_tranches
+
+    - Annex F ends its operative worker accrual tranches on 31 December 1988. The 2025 fund is the employer-certified prior service balance; illustrative EUR 513.95 is paid with January 2026 accrual, not recomputed in 1988.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Signed 2022 PDF p. 171, 2026-12-29T03:55:42+01:00: cotton_spinning_assistants_1982
+
+    - The cotton assistant first four service years from June 1982 take 11.10/30 (EUR 685.67 per illustrative year); subsequent tranches follow Annex F until 1988. The employer states historical accrual in the fund.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Signed 2022 PDF p. 172, 2026-12-29T03:55:42+01:00: silk_finishing_superspecialists
+
+    - Silk 18/30 for the first 18 years (EUR 1,111.90 illustrative year) conflicts with Annex F p. 215, 30/30 for all operai from January 1989. Worker-favourable 30/30 thereafter is EUR 741.27 more on EUR 1,853.17; prior tranches belong in the opening fund.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Signed 2022 PDF p. 88, 2026-12-29T03:55:42+01:00: death_five_year_min
+
+    - Art. 79 p. 88 grants deemed five-year TFR and notice exclusively to spouse or dependent cohabiting minor children of a permanent worker past probation dying before five years. Four missing years at illustrative monthly EUR 1,853.17 with 13 payments imply EUR 1,853.17 x 13 / 13.5 x 4 = EUR 7,138.14 gross before the statutory deduction, EUR 594.84 per month of twelve; this and five-year notice are not computed without survivor eligibility and deemed service.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** RSU paid hours, PDF pp. 208-212, 16-120 and 121-200 headcount pools. Checked at 04:04:17+01:00.
+
+    - The 55/45 split allocates contractual hours among representatives and organisations; it is not an hourly pay percentage. Monthly-paid authorised hours leave the level 3 gross EUR 1,853.17 whole, eight hours preserve EUR 85.70.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Home-worker designated representative, PDF p. 201. Checked at 04:04:17+01:00.
+
+    - Sixteen hours per year are paid conventionally on the national pay element and the qualified-worker piece-rate minimum; national ERN portion for level 3 is EUR 171.39 but the local minimum is not stated, so this row stays absent.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Elected assembly delegate, PDF p. 219. Checked at 04:04:17+01:00. Renewal PDF p. 26 restates this day.
+
+    - One paid day for an ordinary or extraordinary meeting during the elected mandate; level 3 keeps EUR 71.28 (1,853.17 / 26) of ordinary pay for the day.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Cotton weaving machine classification, signed 2022 PDF pp. 135 and 137. Checked at 04:13:29+01:00.
+
+    - Level 2 for the first 18 months, level 3 after 18 complete months at level 2. Renewal PDF p. 37 level 2 EUR 1,760.02 and level 3 EUR 1,853.17 in 2026: EUR 93.15 monthly increase.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 51 signed PDF p. 70: retention after return from six months of replacing a worker with job protection. Checked at 04:16:34+01:00.
+
+    - Half of the difference between level 4 and 3 ERN in 2026 is (EUR 1,938.95 - EUR 1,853.17) / 2 = EUR 42.89 per month. Collective company elements, if applicable, also belong in the difference and require employer facts.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** hunting_12_month classification, signed 2022 PDF p. 144 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - Hunting first hire: level 2 after 12 months; the contract points to a table note for entry wage, but no amount is printed. EUR 290.34/month level 1-to-2 spread.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** photogravure_cad_2_years classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - CAD-qualified operators stay at level 2 for two years; no destination level is named. The 2022 special ERN table p. 175 ends 31 March 2024; renewal p. 37 prints only general ERN.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** photogravure_first_hire_12_month classification, signed 2022 PDF p. 166 and ERN p. 175, renewal p. 37. Checked at 04:18:01+01:00.
+
+    - First-hire simple-work operators belong at level 1 no longer than 12 months; no automatic destination is identified. Special ERN table p. 175 ended March 2024; renewal p. 37 gives general ERN.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Active higher-duty replacement pay prerequisite for retained difference, signed art. 51 pp. 69-70. Checked at 04:22:15+01:00.
+
+    - During the replacement pay the higher-level difference; six-month replacements of a protected absent worker do not promote before the absent worker loses job protection. The experimental five-month passage ended with the old contract, so the ordinary three-month passage applies to nonreplacement duties.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 62 A p. 78, medical check during sickness; checked at 2026-12-29T04:30:22.967717+01:00
+
+    - Absent without documented reason at the medical visit: contractual sick pay ends from the day the physician could not examine the worker until the end of absence. The INPS indemnity is not itself removed by this CCNL rule.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 40 B p. 61, vertical part-time comporto and lookback; checked at 2026-12-29T04:32:59.893440+01:00
+
+    - For vertical part time the 13-month period of job protection and the 30-month lookback are both reduced proportionally to agreed hours; 394 and 909 calendar days at half hours become 197 and 454 whole days.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Annex G pp. 216-217: operaio sickness with reduced-hours wage guarantee; checked at 2026-12-29T04:33:56.019494+01:00
+
+    - Planned hours keep their normal sickness treatment; only planned reduced hours are limited to CIG cover. SicknessEpisode.wage_guarantee_net states the combined net target: ordinary treatment of planned work hours plus the amount of CIG coverage for the reduced hours, net of INPS sickness indemnity. The waiting days have no INPS sickness indemnity.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 91 p. 95: operaio holiday during CIG suspension, including 25 April and 1 May; checked at 2026-12-29T04:34:20.082517+01:00
+
+    - The firm owes the difference between INPS and 100% of normal net holiday pay in the first two weeks of CIG suspension; for holidays numbered 4 and 5 (25 April and 1 May) it also owes that difference beyond two weeks. Existing Sunday holiday rules cannot represent a wage-guarantee suspension and the INPS holiday amount as an offset; no payable CIG holiday event is available. The row stays absent.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Arts. 102 and 112, notes 2, PDF pp. 103-104, 108-109; renewal PDF p. 34; checked 2026-12-29T04:44:19+01:00
+
+    - In the signed 2022 text each worker already in force on 1 July 1995 is owed 27% of monthly pay in month six, separate from the first five months of net top-up. At level 3 EUR 1,853.17 x 27% = EUR 500.36. The 2024 OCR rewrites the maternity article without repeating note 2; whether the cohort right survives the renewal needs resolution. No hire-date and category-gated sixth-month payment exists.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Arts. 99 and 108, PDF pp. 102 and 107; checked 2026-12-29T04:44:19+01:00
+
+    - Both clauses allow technical/production-driven unused days above four weeks to be converted to paid permits or compensated at the pay in force when liquidated. EUR 1,853.17 x 8/173 = EUR 85.70 for one day in 2026. A termination settlement is not a mid-service choice and cannot settle these clauses.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 33 1.1, PDF p. 50; checked 2026-12-29T04:44:19+01:00
+
+    - The 15 August coincidence and 4 November payments of 1/26 are shifted to the use of ROL; the listed apparel and other subsectors shift only 4 November, with special continuous-cycle and substituted holiday cases. EUR 1,853.17/26 = EUR 71.28. A fixed August/November holiday item would double pay or pay at the wrong time.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 44 B 2.2, PDF p. 66; checked 2026-12-29T04:44:19+01:00
+
+    - Scheduled team/night premiums remain due during the enumerated paid absences, including study leave and sickness. Eight scheduled night hours in the row represent EUR 38.89; an average of a cycle cannot substitute for the actual planned absent shift. There is no absence-linked schedule of shifts in the request.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Annex B art. 7, PDF p. 205; checked 2026-12-29T04:44:19+01:00
+
+    - Each university exam grants one paid day; a university diploma or degree exam grants four. A VP1 March 2027 worker retains 2,156.91 x 32/173 = EUR 398.97 of the salary. One event per exam, maximum eight or 32 scheduled hours, sales_rep role required; no extra pay above monthly salary.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** 2022 signed CCNL PDF page 171-172, checked 2026-12-29T04:51:09+01:00
+
+    - Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** 2022 signed CCNL PDF page 172, checked 2026-12-29T04:51:09+01:00
+
+    - Non-CIG employer-ordered interruption retains EUR 1,853.17 monthly at level 3, with no deduction for eight hours.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** 2022 signed CCNL PDF page 176, checked 2026-12-29T04:51:09+01:00
+
+    - Level 2 EUR 863.88 annually: 20% EUR 14.40, 40% EUR 28.80, 60% EUR 43.19, 100% EUR 71.99 monthly. Months 19-24 are unprinted; continue 40% (EUR 28.80), rather than no award (EUR 0).
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Pre-1993 home worker fund contribution: 2022 PDF p. 201 and renewal PDF pp. 25-26, 2026-12-29T04:57:04+01:00
+
+    - Home workers first insured before 28 April 1993 pay 1.50% of ERN-only tariff and the employer pays an equal 1.50% plus the renewal insurance of 0.20%, rising to 0.24% on 1 April 2025. The employer transfers 2% of ERN-only tariff in lieu of TFR. On EUR 1,000 full tariff with EUR 800 ERN, in March 2026 worker EUR 12.00, employer EUR 13.92, fund TFR EUR 16.00.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 33 p. 50 and art. 91 p. 95, 2026-12-29T05:09:54+01:00
+
+    - November 4 is absorbed in all sectors; August 15 is absorbed except in the named subsectors. Unstated subsector retains the quota. EUR 71.28 at level 3 in August and November 2026 was wrongly paid for the ordinary sector.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 44 B p. 66, art. 39 p. 59 and art. 45 p. 67, 2026-12-29T05:09:54+01:00
+
+    - Eight already-programmed night hours on a paid absence day receive only the 44% premium: EUR 1,853.17 / 173 x 8 x 44% = EUR 37.71; the EUR 38.89 hint conflicts with the signed rate and divisor.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Correction to holiday-transfer review after November 2026 run, 2026-12-29T05:11:35+01:00
+
+    - Correction: the earlier holiday-transfer review mistakenly called the November 2026 EUR 71.28 an error. It pays 1 November 2026 (All Saints on Sunday), not 4 November; art. 91 p. 95 owes that quota. November 4 adds EUR 0. August 15 adds EUR 0 for a stated non-exception subsector and EUR 71.28 for the exception or an unstated subsector.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Four-row final classification and home-worker leave: photo-cad, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 166 level 2 CAD qualification lasts two years; next photogravure grade is 3. Renewal p. 37 general 2026 ERN: 1760.02 to 1853.17, gain EUR 93.15.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Four-row final classification and home-worker leave: photo-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 166 level 1 first hires on simple duties limited to 12 months, next grade 2. Renewal p. 37 2026 ERN EUR 1469.68 to 1760.02, gain EUR 290.34.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Four-row final classification and home-worker leave: hunting-first-hire, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 144 level 2 first hires reference an unprinted salary note; in the absence of that amount use full level 2 from day one, EUR 1760.02 rather than EUR 1469.68 in 2026. This is a declared worker-favourable reading, not a reconstruction of the missing note.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Four-row final classification and home-worker leave: home-union, signed pages checked at 2026-12-29T05:22:11.773862+01:00
+
+    - 2022 p. 201 grants 16 hours per designated home worker, pooling allowed, at qualified-worker ERN and minimum piecework. Art. 88(b) p. 93 says 4.13%; level 3 is the assumed qualified-worker grade for the general scale (the photogravure-specific qualified CAD role appears at level 2 on p. 166). With level 3 2026 ERN EUR 1853.17, 16 * 1853.17 / 173 * 1.0413 = EUR 178.47. Supply 960 tariff_minutes and 0.0413 piecework_share; the existing 22% substitute then adds EUR 39.26. The level is a declared reading, not an explicit general-grade assignment in this clause.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Five-row settlement group extra-leave; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Arts. 99 and 108, 2022 pp. 102 and 107: only leave beyond four weeks not taken for production reasons may be converted into paid permits or paid in cash at remuneration in force. EUR 85.70 for one eight-hour day at level 3, 1853.17/173*8. Art. 77 concerns documents, art. 78 has no closed TFR exclusions. Employer states cash settlement as ordinary gross one-off with TFR inclusion. Renewal p. 33 preserves minimum leave prohibition but does not expressly restate extra-days cash option; continued eligibility is a declared reading.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Five-row settlement group cohort-maternity; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Arts. 102 and 112 note 2, 2022 pp. 103-104 and 109: workers in force by 1 July 1995 receive 27% of the sixth-month remuneration unless intervening sickness treatment is more favourable. EUR 500.36 = 1853.17 * .27 on minimum-only illustrative monthly pay; actual cohort pay may include additional elements and must be stated by employer. Renewal p. 34 reproduces note 1 but not note 2; omission is not an express repeal, so continuation is declared. Ordinary one-off is contributable, ordinarily taxable, TFR-relevant.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Five-row settlement group cig-holiday; signed clauses compared at 2026-12-29T05:31:37.824001+01:00
+
+    - Art. 91, 2022 p. 95: first two weeks of CIG suspension, employer covers difference between INPS payment and normal holiday treatment at 100% of net normal pay. Holidays 25 April and 1 May remain eligible beyond week two. Employer knows actual net INPS payment and states gross equivalent; sample EUR 71.28 net target less EUR 20 net INPS means EUR 51.28 net difference, with illustrative employer-stated gross EUR 51.28, not an automatic gross-up.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Art. 79 death indemnities, signed 2022 PDF p. 88, compared at 2026-12-29T05:42:00+01:00
+
+    - An indefinite worker past probation dying before five calendar years has TFR and notice computed at five conventional years, only for the surviving spouse or minor children already living with and dependent on the worker. Level 3 at EUR 1853.17 with 13 monthly payments adds EUR 7138.14 for four deemed years before any statutory deduction. Other recipients keep ordinary entitlement.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Points 9-11: photogravure award (T 176), silk finishing sickness and injury (T 77, 172; R 20), cotton sickness (T 171; R 20).
+
+    - T 176: level 3 EUR 917.37 / 12 = EUR 76.45 (was 84.72), level 4 EUR 1016.69 / 12 = EUR 84.72 (was 110.77), level 5 EUR 1164.72 / 12 = EUR 97.06 and level 6 EUR 1329.29 / 12 = EUR 110.77. New hires without the previous award take the 20/40/60/100% tiers; already awarded hires receive the full level amount from hiring plus employer-stated destination-company collective superminimi, if present.
+    - T 172/R 20: specialist sick days after 180 retain 50% general pay, eight March days pay EUR 285.11 rather than EUR 0. T 77: art. 61 targets 100% net to clinical recovery; in March's test INAIL covers the remaining days and no employer difference is due. Both readings favour the worker.
+    - T 171/R 20: each cotton role gets EUR 213.83 instead of EUR 142.55 on the first short illness; second short illness pays EUR 142.55, and the second long illness's waiting days EUR 213.82 in the two-event March run. Declared reading: better of the two rules.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Points 1-3 and 11: temporary duties, retained difference, permanent passage reading, transitional coverage note.
+
+    - T 69-70: level 3 to 4 adds EUR 85.78 (EUR 42.89 at half time) over four seniority steps; formerly EUR 54.78 (EUR 27.39).
+    - T 70: six months' qualifying replacement retains EUR 42.89; an equal or higher promotion retains zero. Three months remains the permanent passage; five months expired with the 2022 contract (declared reading).
+    - R 21, 26, 34: the January 2025 effective dates are not modeled for November and December 2024; coverage explicitly warns against using the new rules for those two months.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** a2 and a4: renewal p. 27 first-day interruption and pp. 12, 18, 33-34 parental leave accrual (maintainer-declared struck words).
+
+    - Declared reading R 27: 80%, warning condition and point 3 struck; eight hours at level 3 retain EUR 84.24 rather than EUR 67.39, including when warned.
+    - Declared reading R 12, 18, 33-34: TFR-only exclusion struck; parental month accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual leave.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** a1, renewal p. 26 repeal and common replacement of 2022 chapters II-IV; checked census citations, discontinued art. 85 and maternity notes, common interruption, cash handling and extra leave.
+
+    - Renewal p. 26 ends arts. 81-116 on 1 January 2025; renewal pp. 27-36 supply the common successor articles.
+    - Art. 85 and maternity note 2 have no successors; p. 34 extends cash handling to every worker; p. 33 bars cash for four weeks only (declared reading for extra leave).
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** a3 and a5: renewal art. 37 p. 12 and art. 62 B pp. 18-19, declared reading of the struck text on page images.
+
+    - The first 40 hours, not the struck 32, enter the bank, including supplementary hours of a part-time worker.
+    - The 456-day comporto applies to the certified serious illness as well as disability under L. 68/1999.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** a6-a7: renewal pp. 32-33 and 2022 p. 50; maintainer-confirmed page-image reading.
+
+    - Renewal p. 32 extends post-fortnight CIG holiday top-up to 2 June as well as 25 April and 1 May; the net insurer amount remains caller-declared.
+    - Renewal p. 33 adds 1/26 for a holiday during ferie without prolonging it; 2022 p. 50 transfers 15 August into reduction hours where applicable.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** a8 fishing-net incumbent ferie and b5 50-night rotating-rest ROL; 2022 pp. 163-177 chapter boundaries and p. 51, renewal pp. 32-33.
+
+    - 2022 p. 177 is under fishing nets, not photogravure; only intermediates and employees count service from 21 May 2010. The preceding photogravure ELBA and production-award provisions stay under photogravure.
+    - 2022 p. 51 gives 64 + 8 = 72 annual hours after at least 50 actual nights on rotating-rest squads.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** b4 renewal p. 38 welfare years and exclusions; b6 signed 2022 pp. 70, 173-176 economic subdivisions and employer-stated superminimi.
+
+    - Annual EUR 200 is due in 2024, 2025 and 2026, never in the TFR; employer confirms the unpaid-leave fact.
+    - Economic subdivisions 2S and 3S receive respectively the 2 and 3 awards and finishing supplement; employer states company superminimi.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** b7-b10: marriage leave, CIG sickness, employer-stated exclusions and annex citations, 2022 pp. 17, 69, 77-78, 191, 199-206, 216-220; renewal pp. 4, 13, 39.
+
+    - Old cohort retains 15 working days of marriage leave; only whole-unit zero-hour CIG eliminates the sick-pay top-up.
+    - Employer declares prior medical notice, crisis agreements, flexible scheduling requests, work-time exemptions and full TFR eligibility. One-off EUR 6 EBM is not a recurring 2026 charge.
+    - Home workers are Annex A, sales representatives Annex B, and the optional PdR model Protocollo 8.
+
+??? note "Controllo 2026-12-29: claude-sonnet-5-6"
+    **Ambito:** Rules, coverage notes and 228 census rows compared with the 2022 text (CNEL 187819) and the renewal of 11 November 2024, as they stood before the corrections of the same day. The list is of the names of the statements, fixed before the reading. The corrections made after it were not read again by this model.
+
+    - Of 342 statements, 230 were found supported, 57 incomplete, 20 contradicted, 30 a choice of reading, 3 about the program and 2 not on the pages.
+    - Contradicted and then corrected: the photogravure award of levels 3 to 6, the staggered shift premium and the sixth month of maternity (repealed from 1 January 2025), the 40 hours of the bank, the first day of interruption at 100%, parental leave that accrues, the 456 days for serious illness, the leave by seniority of the fishing net clerks and intermediates.
+    - The points of the first reading that changed the pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 and the ones on the photogravure award, the higher duties and the interruption name them. The other incomplete statements were not settled one by one.
+    - Still a declared reading: the amount of the photogravure award in months 19 to 24, which the text leaves out.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -1164,6 +1461,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | https://www.kitech.it/tabelle-retributive-tessile-abbigliamento | tabella_retributiva | — | [↗](https://www.kitech.it/tabelle-retributive-tessile-abbigliamento) |
 
 ??? note "Note di copertura"
+    Renewal pp. 21, 26, 34: sickness pay, notice and the replacement of chapters II-IV start on 1 January 2025, although this ruleset starts on 11 November 2024. November and December 2024 are not computed with the old articles; do not use their sickness, notice or chapter II-IV calculations as pre-2025 pay.
+    
     DECEMBER 2024 TRANCHE (renewal of 11 November 2024, Tabella E.R.N. p. 37): the ERN of each level from December 2024 is read off the table (level 1 1.379,36, not the 1401.94 the parameters gave).
     
     Level 8 function allowance: the total ERN published on lexplain.it (2,316.33) includes the function allowance (EUR 51.65). base_salary = ERN - 51.65 = 2,264.68 (pre-Dec 2024) and 2,457.72 (Jan 2026). Source kitech.it reports minimum and total separately for Level 8. Verification: combined increase (Dec2024+Jan2026) at Level 8 = EUR 193.04, expected proportional = 126.74% × 152.24 = EUR 193.12 (delta < 0.1 EUR). Interpretation confirmed.
@@ -1188,17 +1487,19 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Art. 57, signed 2022 PDF p. 75: "Le ore perdute per cause indipendenti dalla volontà delle parti possono essere recuperate, ove l’azienda ne ravvisi la necessità, a regime normale, previa definizione congiunta"; "Il recupero potrà essere effettuato entro i 60 giorni utili successivi". Transformation: with caller-attested agreement and eligible time window, pay one recovered hour at ordinary hourly rate (multiplier 1), level 3 March 2026 EUR 1,853.17 / 173 = EUR 10.71; do not claim a recovery outside the window. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     
-    Art. 106, signed 2022 PDF p. 105: "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro disposte dall’azienda, la retribuzione mensile non subirà riduzioni." Transformation: an impiegato kept from working by the employer without CIG retains EUR 1,853.17 monthly ERN at level 3 in March 2026; no unpaid absence event. Art. 97, p. 100 repeats this for intermedi, but the engine has no intermediate category and that row stays open. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
+    2022 art. 106 p. 105 and art. 97 p. 100 guaranteed full monthly pay on employer-ordered non-CIG stoppage through 2024. Renewal pp. 26-27 replace both with the common interruption article from 2025: first day retains 100% (EUR 84.24 of 8/176 hours at level 3); the old unconditional full-month guarantee does not survive.
     
     Art. 84, signed 2022 PDF p. 91: "Agli addetti a lavori discontinui o di semplice attesa o custodia non fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%." Transformation: use the existing 38% ordinary Sunday band for eight hours of a caller-identified discontinuous worker without lodging with weekday rest: EUR 32.56 at level 3 (March 2026). This does not model the 50/72-hour ordinary week. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     
     Art. 12 (Viaggiatori e Piazzisti), signed 2022 PDF p. 206: "Le spese di riparazione automezzo per danni provocati - senza dolo - da Viaggiatori o Piazzisti durante lo svolgimento delle prestazioni lavorative, saranno sostenute dalle aziende nella misura dell’80% e comunque con un massimale di Euro 1.549,37 per sinistro anche con forme assicurative o altre equivalenti convenzionalmente pattuite fra le parti interessate, fermo il diritto di controllo sull’effettività del danno e della rispondenza della fattura." Transformation: 80% of an authorized repair invoice, at most EUR 1,549.37, is a third-party repair cost or insurance claim, not earnings or a regular payroll reimbursement. No worker wage is generated; payment belongs to the invoice settlement. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     
-    Photogravure transitional ferie, signed 2022 PDF p. 177: employees and intermediates in force on 21 May 2010 count service for arts. 99 and 108 from that day. State Employment.roles photogravure_in_force_2010 only for that cohort; 20 days through 21 May 2020, 21 through 21 May 2028, 25 thereafter. Non-cohort service is unchanged.
+    Fishing nets transitional ferie, signed 2022 PDF p. 177: intermediates and employees in force on 21 May 2010 count service for arts. 99 and 108 from that day. State the fishing_net_in_force_2010 role for employees, or fishing_net_intermedio_in_force_2010 for intermediates; employees reach 21 days on 22 May 2020 and 25 on 22 May 2028, intermediates on 22 May 2022 and 22 May 2030. Operai have no seniority tiers.
     
     Allegato G, pp. 217-218: reduced-hours CIG retains ordinary sick pay in planned working periods, capped at CIG coverage in CIG periods; SicknessEpisode.wage_guarantee_net is the caller-provided net ceiling. For a hospitalised worker without dependants, the employer pays the difference after INPS reduces its benefit to 2/5, up to that CIG ceiling. No employer top-up when INPS instead pays full-suspension CIG.
     
     Renewal p. 38: the OCR entitlement snapshot reads only "in forza alla data di mes:". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave.
+    
+    Art. 33 p. 50: if subsector is unstated, the August 15 quota is retained (EUR 71.28 at level 3 in August 2026); state the employer subsector to suppress it when the paid ROL hours absorb it. A continuous-cycle company arrangement or an employer-chosen substitute holiday requires an employer fact.
     
 
 ## Dati

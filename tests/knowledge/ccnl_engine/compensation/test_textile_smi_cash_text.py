@@ -1,8 +1,4 @@
-"""SMI art. 110, signed 2022 PDF p. 108: cash liability pays 6% of ERN.
-
-Level 3 in March 2026 has ERN EUR 1,853.17; 6% is EUR 111.19.
-The allowance is only for a clerk normally handling cash with error liability.
-"""
+"""Renewal p. 34: cash liability pays every worker 6% of ERN from 2025."""
 
 from __future__ import annotations
 
@@ -26,14 +22,15 @@ from tests.knowledge.ccnl_engine.support import regular_period
 pytestmark = pytest.mark.census("tessile-smi")
 
 
-def test_cash_handling_is_six_percent_of_ern() -> None:
-    """The role alone adds EUR 111.19, not 6% of ERN plus other allowances."""
+@pytest.mark.parametrize("category", list(WorkerCategory), ids=lambda c: c.value)
+def test_cash_allowance_applies_to_every_category(category: WorkerCategory) -> None:
+    """a1: 1853.17 x .06 = 111.19 for each category, not just clerks."""
 
     def run(roles: frozenset[str]) -> Decimal:
         worker = Employment(
             ccnl_id="tessile-smi",
             level_code="3",
-            category=WorkerCategory.IMPIEGATO,
+            category=category,
             seniority=SeniorityFact.since(
                 date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
             ),
@@ -47,3 +44,8 @@ def test_cash_handling_is_six_percent_of_ern() -> None:
         return regular_period(employment=worker, year=2026, month=3).period_gross
 
     assert run(frozenset({"maneggio_denaro"})) - run(frozenset()) == Decimal("111.19")
+
+
+def test_cash_handling_is_six_percent_of_ern() -> None:
+    """a1: renewal p. 34: 1853.17 x .06 = 111.19 for a clerk as before."""
+    test_cash_allowance_applies_to_every_category(WorkerCategory.IMPIEGATO)

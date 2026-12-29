@@ -2,7 +2,7 @@
 
 Signed 2022 PDF pp. 50-52, 96; renewal PDF p. 12. Ordinary
 five-day workers earn 56 ROL and 4 x 8 = 32 former-holiday hours.
-The 5x8 rolling rest earns 64 ROL; the six-day 6x6 earns 24 ROL
+The 5x8 rolling rest earns 64 ROL, or 72 after 50 nights; 6x6 earns 24 ROL
 and 5 x 6 = 30 former-holiday hours. Ordinary squads earn 52 ROL,
 or 60 if they worked at least 50 nights in the preceding year.
 """
@@ -60,9 +60,18 @@ def test_abolished_holidays_accrue_by_working_week() -> None:
 
 
 def test_rolling_five_day_week_has_eight_extra_rol_hours() -> None:
-    """Art. 33.2.1: 64 instead of the ordinary 56 annual hours."""
+    """T p. 51: 56 ordinary, 64 rotating, 64 + 8 = 72 after 50 nights.
+
+    At level 3 each hour = 1853.17 / 173 = EUR 10.71 (rounded):
+    56 x 1853.17 / 173 = EUR 599.87, 64 x = EUR 685.57,
+    72 x = EUR 771.26; eight extra hours = EUR 85.70 (round at end).
+    The caller declares whether the prior year reached 50 actual nights.
+    """
     assert _hours()[LeaveBucket.ROL] == Decimal(56)
     assert _hours(roles=frozenset({"rolling_5x8"}))[LeaveBucket.ROL] == Decimal(64)
+    assert _hours(roles=frozenset({"rolling_5x8_50_notti"}))[
+        LeaveBucket.ROL
+    ] == Decimal(72)
 
 
 @pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])

@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_decimal
+from ccnl_engine.validators import require_bool, require_date, require_decimal
 
 if TYPE_CHECKING:
     from datetime import date
@@ -46,6 +46,9 @@ class TerminationTFREvent:
             it.  Must be >= 0.
         separate_tax_rate: Applicable tassazione separata rate, ``None``
             for the engine to compute it.  Must be in [0, 1].
+        eligible_death_survivor: Whether the recipient is the surviving spouse
+            or a minor child already cohabiting with and dependent on the worker.
+            None means the recipient's eligibility is not stated.
         official_rate: Yearly rate that replaced the tasso ufficiale di
             sconto (D.Lgs. 213/1998 art. 2 c. 1), for the interest a CCNL
             owes on a TFR paid past its term for causes not of the worker
@@ -63,6 +66,7 @@ class TerminationTFREvent:
     amount: Decimal | None = None
     separate_tax_rate: Decimal | None = None
     official_rate: Decimal | None = None
+    eligible_death_survivor: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -91,6 +95,12 @@ class TerminationTFREvent:
             maximum=_ONE,
             optional=True,
         )
+        if self.eligible_death_survivor is not None:
+            require_bool(
+                self.eligible_death_survivor,
+                "TerminationTFREvent.eligible_death_survivor",
+                feature=_FEATURE,
+            )
         if self.amount is not None and self.separate_tax_rate is None:
             msg = (
                 "TerminationTFREvent.amount needs its separate_tax_rate: the "

@@ -82,6 +82,8 @@ def kept_share(
         checked is not None and day <= checked
     ):
         return _ONE
+    if owed is not None and owed.missed_check_until_end:
+        return _ZERO if day >= episode.missed_check_on else _ONE
     if owed is None or owed.missed_check_days is None:
         msg = "the CCNL states no loss of the sick pay for a missed medical check"
         raise MissingRuleError(msg, as_of=day, feature="sickness")

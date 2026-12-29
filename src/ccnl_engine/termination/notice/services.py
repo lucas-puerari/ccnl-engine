@@ -23,6 +23,7 @@ from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import TerminationCause
+from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.absences import notice_absences, open_absences
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
@@ -135,6 +136,7 @@ class NoticeTerms:
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
     closure_covered: bool = False
+    eligible_death_survivor: bool | None = None
 
     @property
     def monthly_with_ratei(self) -> Decimal:
@@ -275,6 +277,15 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         rules=rules if resigned is None else resigned,
         level=_notice_level(ctx, rules),
         seniority=request.seniority,
+        eligible_death_survivor=next(
+            (
+                event.eligible_death_survivor
+                for event in request.events
+                if isinstance(event, TerminationTFREvent)
+                and (period is None or event.event_date == period.ended_on)
+            ),
+            None,
+        ),
         permanent=isinstance(request.contract_type, Permanent)
         or resigned is not None
         or (

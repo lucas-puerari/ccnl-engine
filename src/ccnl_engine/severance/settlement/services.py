@@ -42,11 +42,9 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationIssue,
-)
+from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
 from ccnl_engine.severance.advance.rules import advances_before, total
+from ccnl_engine.severance.settlement.death.rules import death_supplement
 from ccnl_engine.severance.settlement.decision.services import (
     _issues,
     _payout_decision,
@@ -75,6 +73,7 @@ from ccnl_engine.severance.settlement.tax.rules import (
     separate_tax,
     with_advances,
 )
+from ccnl_engine.termination.death.rules import survivor_unknown
 from ccnl_engine.termination.inputs import TerminationTFREvent
 
 if TYPE_CHECKING:
@@ -182,9 +181,6 @@ def tfr_settlement(
     revaluation = _revaluation(ctx, fund)
     of_year = (*advances_before(ctx), *paid)
     advances = total(of_year)
-    payout = fund.amount + quotas - advances + (revaluation or _ZERO)
-    if payout < _ZERO:
-        return TfrSettlement(None, _ADVANCES_ABOVE_TFR)
     rules = _rules_of(ctx, year)
     months = (
         None
@@ -195,6 +191,13 @@ def tfr_settlement(
             rules.service_period.month_minimum_days,
         )
     )
+    supplement, short, minimum = death_supplement(ctx, event, months)
+    quotas += supplement
+    payout = fund.amount + quotas - advances + (revaluation or _ZERO)
+    if payout < _ZERO:
+        return TfrSettlement(None, _ADVANCES_ABOVE_TFR)
+    if supplement and minimum is not None:
+        months = minimum * _MONTHS
     inputs: dict[str, Decimal | str] = {
         "fund": fund.amount,
         "fund_year": str(year - 1),
@@ -210,6 +213,9 @@ def tfr_settlement(
     }
     if advances:
         inputs["advances_of_year"] = advances
+    if short:
+        inputs["eligible_death_survivor"] = str(event.eligible_death_survivor).lower()
+        inputs["conventional_tfr"] = supplement
     settlement = TfrSettlement(payout, None, revaluation is None, inputs=inputs)
     return _with_tax(settlement, (ctx, rules, of_year), fund, quotas, months, event)
 
@@ -290,7 +296,13 @@ def settle_terminations(
                 _payout_decision(ctx, settlement),
                 _tax_decision(ctx, settlement),
             ),
-            effect.issues + _issues(settlement),
+            effect.issues
+            + _issues(settlement)
+            + (
+                (survivor_unknown(CAPABILITY),)
+                if settlement.inputs.get("eligible_death_survivor") == "none"
+                else ()
+            ),
             effect.rate if effect.rate is not None else _applied_rate(settlement),
         )
     return effect

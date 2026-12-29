@@ -1,10 +1,11 @@
-"""Art. 62 D, renewal p. 21: sickness when wage guarantee interrupts work.
+"""Annex G pp. 216-217 and renewed art. 62 D p. 21: sickness in CIG.
 
-The 2026 level 3 earns EUR 1,853.17 monthly; three sick days cost
-3 * 1,853.17 / 26 = EUR 213.83 without the CIG cap. When the insurer
-pays wage guarantee instead of sickness indemnity, its employer top-up is
-zero. On reduced hours, EUR 100 net is EUR 100 / (1 - 0.0949) =
-EUR 110.49 of gross employer pay (worker contribution rate 9.49%).
+Level 3 monthly EUR 1,853.17 gives three ordinary sick waiting days of
+3 * 1,853.17 / 26 = EUR 213.83. Only when the worker's entire unit or
+group is suspended at zero hours and INPS pays CIG is the top-up EUR 0.
+In all other cases ordinary sickness continues: planned work stays whole,
+while planned CIG hours are capped at stated net CIG coverage. EUR 100 net
+is EUR 100 / (1 - 0.0949) = EUR 110.49 gross (9.49% worker contributions).
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ pytestmark = pytest.mark.census("tessile-smi")
 def test_sick_pay_cannot_exceed_wage_guarantee(
     category: WorkerCategory, net: str, waiting: str
 ) -> None:
-    """The signed net CIG ceiling is caller-stated, not inferred from hours."""
+    """Zero means whole-unit zero-hour CIG; other coverage is caller-stated."""
     result = commercio_run(
         SicknessEpisode(
             "s",

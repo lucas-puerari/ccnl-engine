@@ -257,7 +257,7 @@ def _rule_ctx(
         proration=SimpleNamespace(hourly=hourly),
         contract=SimpleNamespace(ccnl=SimpleNamespace(work_rules=rules)),
         worker_category=category,
-        request=SimpleNamespace(roles=None),
+        request=SimpleNamespace(roles=None, employer=SimpleNamespace(subsector=None)),
     )
 
 
@@ -265,6 +265,7 @@ def test_without_a_daily_quota_there_is_no_divisor() -> None:
     """No rules, no absence rule, an hourly rule, or a worker paid by the hour."""
     clause = SimpleNamespace(by_category={}, legacy_section=None, divisor=Decimal(25))
     clause.for_roles = lambda _roles: clause
+    clause.for_subsector = lambda _subsector: clause
     daily = AbsenceRules(daily_divisor_method=DailyDivisorMethod.BY_30)
     hourly = AbsenceRules(daily_divisor_method=DailyDivisorMethod.BY_HOURLY)
 

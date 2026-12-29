@@ -172,18 +172,23 @@ def _in_sickness(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
     return [(code, day) for day, code in found.items()]
 
 
-def _crossed(ctx: RunContext, event: LeaveTakenEvent) -> Iterator[dt.date]:
+def _crossed(
+    ctx: RunContext, event: LeaveTakenEvent, *, holidays_consume_days: bool
+) -> Iterator[dt.date]:
     """Yield the days a leave goes through, holidays and rests included.
 
     Yields:
-        Each day from the first, until the days of leave are used up: only a
-        day the worker would have worked uses one.
+        Each day from the first until the days of leave are used up. Only
+        scheduled days use a unit; holidays do too when the clause says they
+        do not lengthen the leave.
     """
     calendar = ctx.repo.load_national_holidays()
     day, left = event.event_date, event.quantity
     while left > 0:
         yield day
-        if _worked_weekday(ctx, day) and not calendar.is_holiday(day):
+        if _worked_weekday(ctx, day) and (
+            holidays_consume_days or not calendar.is_holiday(day)
+        ):
             left -= 1
         day += _DAY
 
@@ -207,7 +212,9 @@ def _in_ferie(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
         day
         for event in ctx.request.events
         if isinstance(event, LeaveTakenEvent) and event.bucket is LeaveBucket.FERIE
-        for day in _crossed(ctx, event)
+        for day in _crossed(
+            ctx, event, holidays_consume_days=clause.ferie_holidays_consume_days
+        )
     }
     return [
         (listed[day], day)

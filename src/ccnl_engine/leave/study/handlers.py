@@ -43,6 +43,14 @@ def _allowance(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> StudyPermitAll
             f"{event.kind} allowance in the engine"
         )
         raise InvalidInputError(msg, field="StudyPermitEvent.kind", feature=LEAVE)
+    if allowance.required_role is not None and allowance.required_role not in (
+        ctx.hourly.roles or ()
+    ):
+        msg = (
+            f"StudyPermitEvent: {event.kind} requires "
+            f"the {allowance.required_role} role"
+        )
+        raise InvalidInputError(msg, field="StudyPermitEvent.kind", feature=LEAVE)
     return allowance
 
 
@@ -59,7 +67,22 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
     allowance = _allowance(event, ctx)
     ratio = None if ctx.leave is None else ctx.leave.part_time_ratio
     granted = allowance.hours_for(ratio)
-    left = max(granted - event.hours_taken_before, Decimal(0))
+    left = max(
+        granted
+        - (
+            Decimal(0)
+            if allowance.per_event_hours is not None
+            else event.hours_taken_before
+        ),
+        Decimal(0),
+    )
+    if allowance.per_event_hours is not None and event.hours_taken_before:
+        msg = "per-exam permits do not take a prior annual hours total"
+        raise InvalidInputError(
+            msg,
+            field="StudyPermitEvent.hours_taken_before",
+            feature=LEAVE,
+        )
     if event.hours > left:
         msg = (
             f"StudyPermitEvent of {event.event_date}: {event.hours} hours of "
