@@ -72,7 +72,13 @@ def test_marked_silk_jobs_advance_only_after_level_tenure(
 def test_new_silk_hire_annual_award_progresses_by_service(
     hired: date, expected: list[Decimal]
 ) -> None:
-    """Level 2 earns EUR 778.82 annually, after twelve empty months."""
+    """Only hires without prior receipt take the silk-award tiers.
+
+    2022 pp. 174-175: hires without prior receipt get 0% in months
+    1-12, then 20% in 13-18, 40% in 19-24, 60% in 25-30,
+    80% in 31-36 and 100% from month 37. Prior recipients get the
+    full 778.82 / 12 = 64.90 from hire; month 13 here pays 12.98.
+    """
     result = regular_period(
         employment=_worker("2", "silk_award_new_hire", hired), year=2026, month=3
     )

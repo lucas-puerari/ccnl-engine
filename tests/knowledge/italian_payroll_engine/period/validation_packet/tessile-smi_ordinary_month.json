@@ -1,0 +1,184 @@
+{
+  "_description": "tessile-smi level 3, 2026: ordinary month, office staff, synthetic worker; typed current ERN, compared with PagheOpen.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/tessile-smi/3-2026-03",
+    "kind": "provider_output",
+    "sha256": "6b33d3a022e2759afb4f5638603cf9285049b8e858a166872beee4e23ed9d5b1"
+  },
+  "provenance": {
+    "source": "March 2026 payslip from PagheOpen 02.80.34 computed locally without outbound access, after January and February on the same fictitious worker; JSON export of CEDOLINO and CEDOLINO_ELEMENTO.",
+    "obtained_on": "2026-12-30",
+    "independence": "Independent software for INPS, tax and TFR, not derived from italian-payroll-engine. Its D014 contract detail 6, level 3 table ends at January 2017 (1575.31), so it cannot establish March 2026 pay. We entered 277.86 to bring it to the 1853.17 ERN of the signed renewal, PDF p. 37. Thus base salary, gross and employer cost are pending, not independent. Chosen by content: industry, firm with more than 15 and up to 50 workers, office staff: program INPS row 1007, worker 9.49%, employer 29.06%, dated 2019; no contribution rate was entered or changed. Its payslip does not contain the compulsory Sanimoda 18.00 and LTC 2.00 employer shares; no personal bonus or elective pension fund.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "tessile-smi",
+    "level_code": "3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "sanimoda",
+      "sanimoda_ltc"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1853.17",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The D014 contract detail 6, level 3 pay table ends at January 2017 with 1575.31. We entered 277.86 = 1853.17 - 1575.31 to reproduce the March 2026 ERN of the signed renewal (PDF p. 37). This does not independently prove base pay."
+    },
+    {
+      "output": "gross",
+      "value": "1853.17",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1853.17 = 1575.31 from the obsolete table + 277.86 entered by us, with no other earnings. The equal gross is not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "175.85",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Both 175.85: INPS rounds 1853 to whole euros, then 1853 x 9.49% = 175.8497, rounded to 175.85. The program uses its unmodified 2019 industry office-staff row 1007."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "538.48",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Both 538.48: INPS base 1853 x 29.06% = 538.4818, rounded to 538.48, on the unmodified 2019 industry office-staff row 1007. Neither INAIL nor the two contractual employer fund shares belong to this INPS total."
+    },
+    {
+      "output": "tax",
+      "value": "90.47",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Both 90.47 withheld for March after January and February on the same annual opening state; no surtax is withheld in March. Difference 90.47 - 90.47 = 0.00; neither a personal bonus nor an elective fund was configured."
+    },
+    {
+      "output": "net",
+      "value": "1586.85",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Both 1586.85 = 1853.17 gross - 175.85 worker INPS - 90.47 tax; difference 0.00. The mandatory Sanimoda and LTC shares are employer-only."
+    },
+    {
+      "output": "tfr",
+      "value": "128.00",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 128.01: 1853.17 / 13.5 - 0.5% x 1853 = 128.00685, rounded once at the end. Engine 128.00: 1853.17 / 13.5 = 137.27 rounded, 0.5% x 1853 = 9.27 rounded, 137.27 - 9.27 = 128.00. Difference -0.01 due solely to intermediate rounding (art. 2120 c.c.; L. 297/1982 art. 3). Not labelled an exact match."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2539.65",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The program has no employer cost total and its gross was entered by us. Its components add to 2519.66 = 1853.17 + 538.48 + 128.01, omitting compulsory Sanimoda and LTC. Engine 2539.65 = 1853.17 + 538.48 + 128.00 + 18.00 + 2.00. Difference 19.99 = 20.00 fund shares - 0.01 TFR, but cost is pending."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-30",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1853.17",
+      "employee_contributions": "175.85",
+      "employer_contributions": "538.48",
+      "tax": "90.47",
+      "net": "1586.85",
+      "tfr": "128.01"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "Pay entered by us: base salary, gross and employer cost are not independent",
+      "Program has no employer cost total or Sanimoda and LTC employer shares; INAIL not included"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-30",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Employee and employer INPS, March tax and net agree to the cent. TFR differs by 0.01 solely because of intermediate rounding. Base salary, gross and employer cost are pending; the 2017 table cannot prove March 2026 pay.",
+    "artifact_sha256": "6b33d3a022e2759afb4f5638603cf9285049b8e858a166872beee4e23ed9d5b1",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

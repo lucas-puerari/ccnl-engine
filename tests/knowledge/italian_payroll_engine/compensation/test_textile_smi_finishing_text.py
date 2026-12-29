@@ -102,7 +102,12 @@ def test_incumbent_frozen_finishing_award() -> None:
     [(date(2025, 4, 1), "0"), (date(2025, 3, 1), "12.98"), (date(2024, 9, 1), "25.96")],
 )
 def test_finishing_award_tenure(hired: date, expected: str) -> None:
-    """Pp. 173-174: level 2 earns EUR 778.82/year after twelve months."""
+    """Only hires without prior receipt take the tiers.
+
+    2022 pp. 173-174: months 1-12 0%, 13-18 20%, 19-24 40%, 25-30 60%, 31-36 80%,
+    month 37 onward 100%. Prior recipients get 778.82 / 12 = 64.90
+    immediately; month 13 pays 778.82 / 12 x 20% = 12.98.
+    """
     pay = _pay("2", "silk_finishing_award_new_hire", hired=hired)
     assert _amount(pay, "SILK_FINISH_SILK_AWARD") == Decimal(expected)
     previous = _pay("2", "silk_finishing_award_previous_hire")

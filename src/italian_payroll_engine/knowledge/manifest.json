@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "8bf923b34104b1a6220e55139b7aa252e6d2277b631170cbe941332574cbba0e",
+      "source_hash": "74bf8404131b7de01de6d33268be2cba0d295f98a3f9fc92676af8b37570603b",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -4918,7 +4918,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2a337cc0fccc2bf11152b7d1a90f44bb1f56ffbae9661bb244a9a1ffa0dfae0f",
+      "source_hash": "b72ca5dcc7289903d75f84e7e87672a34f349a147ccb2b9d7e1ee5894d48aa9a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/tessile-smi.json.gz",

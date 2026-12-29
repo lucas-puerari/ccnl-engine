@@ -524,7 +524,7 @@
           "section": "Art. 12 F - Elemento di garanzia retributiva",
           "quote": "Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026."
         },
-        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4).",
+        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4). Declared reading: the January 2026 EUR 350 payment assesses 2025 service; if instead 2026 is the reference year, EUR 350 would move by one year for a full-year eligible worker. The text does not expressly settle the reference year.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -603,7 +603,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2024-11-11",
+                "valid_from": "2023-01-01",
                 "valid_until": null,
                 "value": "2.00"
               }
@@ -620,21 +620,22 @@
               "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
               "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
             },
-            "page": "25",
+            "page": "25; 2022 p. 197",
             "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
             "quote": "Tale assicurazione sarà è finanziata con un contributo a carico delle aziende pari a 2,00 euro mensili\nper addetto, per 12 mensilità, che sarà è corrisposto a Sanimoda unitamente e nei medesimi tempi e\nmodalità del contributo sanitario di cui all’art.80."
           },
-          "transformation": "The renewed and prior words both specify EUR 2 monthly for twelve months, paid by the employer with the same eligibility as the Sanimoda health fund. No worker contribution or separate opt-in is stated.",
+          "transformation": "2022 Protocol 12 p. 197 starts EUR 2 monthly for twelve months from 1 January 2023 for workers eligible under art. 80; renewal p. 25 confirms the existing cover. Employer pays it alongside the Sanimoda contribution, without a separate opt-in or worker contribution.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
             "extraction_timestamp": "2026-12-28T16:20:15+01:00",
-            "effective_from": "2024-11-11",
+            "effective_from": "2023-01-01",
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-28T16:20:15+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-28-ai-tessile-art80-funds"
-          }
+          },
+          "note": "2022 PDF p. 197: \"con decorrenza dal 1° gennaio 2023, tramite Sanimoda sarà attivata ... una assicurazione contro la non autosufficienza (cd. LTC)\"; \"pari a 2,00 euro mensili per addetto, per 12 mensilità\"."
         }
       },
       {
@@ -797,7 +798,7 @@
           "section": "Capitolo VI C - Strumenti di welfare",
           "quote": "200 euro entro il 31 dicembre 2024; 200 euro entro il 31 dicembre 2025; 200 euro entro il 31 dicembre 2026. Non hanno diritto a tali importi i lavoratori in aspettativa non retribuita. Valori omnicomprensivi ed esclusi dalla base di calcolo del TFR."
         },
-        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image.",
+        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image. Alternative payslip reading would add EUR 200 gross for a full-time eligible worker (EUR 100 half time) instead of EUR 0 cash; the clause grants welfare instruments, not a stated cash payment.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -985,12 +986,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -1015,12 +1073,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -1783,9 +1841,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2678,12 +2736,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -2708,12 +2823,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -3476,9 +3591,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4048,12 +4163,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -4078,12 +4250,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -4857,9 +5029,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5231,12 +5403,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -5261,12 +5490,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -6139,9 +6368,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6559,12 +6788,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -6589,12 +6875,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -7368,9 +7654,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7728,12 +8014,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -7758,12 +8101,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -8526,9 +8869,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 4 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -8855,12 +9198,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -8885,12 +9285,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -9653,9 +10053,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 5 annual EUR 1164.72; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9892,12 +10292,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -9922,12 +10379,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -10690,9 +11147,9 @@
               },
               "page": "176",
               "section": "Capitolo VIII, Premio di produzione",
-              "quote": "Level 6 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tali premi nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
             },
-            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "transformation": "New hire who already received the award in prior employment gets the full annual amount from hire, divided into twelve monthly instalments (declared reading). Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -10897,12 +11354,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -10927,12 +11441,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -11749,12 +12263,69 @@
           }
         },
         {
+          "code": "CASH_OLD",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "value": "0"
+              },
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "34",
+              "section": "Indennità di cassa",
+              "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "2022 PDF p. 108 art. 110: clerks handling cash with financial error liability receive 6% of ERN until the common rule starts on 11 November 2024; sales representatives have a separate rule on p. 204.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        },
+        {
           "code": "CASH",
           "description": "Cash handling with financial error liability, 6% of ERN",
           "monthly": {
             "periods": [
               {
                 "valid_from": "2022-01-31",
+                "valid_until": "2024-11-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-11-11",
                 "valid_until": null,
                 "value": "0"
               }
@@ -11779,12 +12350,12 @@
               "section": "Indennità di cassa",
               "quote": "Il lavoratore, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
             },
-            "transformation": "From 1 January 2025 every worker normally handling cash with error liability gets 6% of ERN (level 3 EUR 1853.17 x 0.06 = EUR 111.19). Before then art. 110 of 2022 p. 108 restricted the entitlement to impiegati.",
+            "transformation": "From 11 November 2024 every worker normally handling cash with error liability gets 6% of ERN (level 3 January 2025: EUR 1798.45 x 0.06 = EUR 107.91). Before then 2022 art. 110 p. 108 covered clerks; the separate sales representative rule on p. 204 already paid 6% of the January ERN.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T16:42:54+01:00",
-              "effective_from": "2025-01-01",
+              "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
@@ -13333,7 +13904,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "8bf923b34104b1a6220e55139b7aa252e6d2277b631170cbe941332574cbba0e",
+    "source_hash": "74bf8404131b7de01de6d33268be2cba0d295f98a3f9fc92676af8b37570603b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

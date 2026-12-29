@@ -46,11 +46,14 @@ def test_intermedio_extra_ferie_paid_after_employer_approves_cash() -> None:
 
 
 def test_repealed_sixth_month_is_not_automatic() -> None:
-    """a1: arts. 102/112 note 2 paid 1853.17 * .27 = 500.36 before 2025.
+    """The old cohort bonus is no longer automatic.
 
-    R 26 abrogates both and R 34 has no note 2. In 2026 no event is generated:
-    the 500.36 one-off is not owed: April gross is 1853.17 + 71.28 for
-    Saturday 25 April = 1924.45, with zero sixth-month addition.
+    2022 p. 109: only workers already in force on 1 July 1995 got
+    27% in the sixth month of maternity absence. At 2025 level-3 ERN
+    the old example would be 1798.45 x .27 = 485.58, not 500.36
+    (which uses 2026 ERN). Renewal p. 26 abrogates the old note and
+    p. 34 has no such bonus. In 2026 no event is generated: April gross
+    is 1853.17 + 71.28 for Saturday 25 April = 1924.45.
     """
     assert _run().period_gross == Decimal("1924.45")
     assert not [item for item in _run().pay_items if "cohort" in item.item_id]

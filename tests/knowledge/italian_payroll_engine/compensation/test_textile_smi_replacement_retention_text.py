@@ -80,7 +80,13 @@ def _base(duties: HigherDuties) -> Decimal:
 
 
 def test_retained_half_after_six_month_replacement() -> None:
-    """January 1 through June 30 completes six months; half survives return."""
+    """The returning replacement keeps half the higher pay difference.
+
+    2022 p. 70: return to earlier duties after six months replacing an
+    absent worker with diritto alla conservazione del posto retains half
+    the ERN and collective company pay gap. With no company elements,
+    1853.17 + (1938.95 - 1853.17) / 2 = 1896.06.
+    """
     assert _base(
         HigherDuties("4", date(2025, 1, 1), date(2025, 6, 30), True)
     ) == Decimal("1896.06")

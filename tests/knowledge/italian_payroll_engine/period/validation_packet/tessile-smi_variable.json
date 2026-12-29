@@ -1,0 +1,141 @@
+{
+  "_description": "tessile-smi level 3, 2026: variable, office staff, synthetic worker; engine-only provisional scenario, awaiting provider output.",
+  "artifact": {
+    "id": "engine-provisional/tessile-smi/variable",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Input packet written for an independent payroll provider; the values are computed by italian-payroll-engine while no provider output exists.",
+    "obtained_on": "2026-12-30",
+    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "variable",
+    "ccnl_id": "tessile-smi",
+    "level_code": "3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "events": [
+      {
+        "type": "HolidayWorkEvent",
+        "event_date": "2026-03-08",
+        "hours": "6",
+        "in_periodic_shift": false
+      }
+    ],
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "sanimoda",
+      "sanimoda_ltc"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1853.17",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Signed renewal PDF p. 37: 1853.17, with 40 weekly hours."
+    },
+    {
+      "output": "gross",
+      "value": "1941.86",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1853.17 + 64.27 for 6 Sunday hours (1853.17 / 173 x 6) + 24.42 Sunday supplement (64.27 x 38%, signed 2022 text, art. 39) = 1941.86. Not a personal bonus."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "184.30",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1942 rounded x 9.49% = 184.2958, rounded 184.30."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "564.34",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1942 x 29.06% = 564.3452; engine 564.34 after component rounding, a one-cent difference from rounding the aggregate."
+    },
+    {
+      "output": "tax",
+      "value": "109.56",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "109.56 March tax on 1941.86 gross less 184.30 INPS, with January-to-March balances and work deduction; no provider output."
+    },
+    {
+      "output": "net",
+      "value": "1648.00",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1941.86 - 184.30 - 109.56 = 1648.00."
+    },
+    {
+      "output": "tfr",
+      "value": "127.56",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Occasional Sunday earnings are not in the TFR base: 1853.17 / 13.5 = 137.27 rounded; adjustment on rounded 1942 INPS base x 0.5% = 9.71; 137.27 - 9.71 = 127.56."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2653.76",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1941.86 + 564.34 + 127.56 + 18.00 Sanimoda + 2.00 LTC = 2653.76."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-30",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled"
+  }
+}

@@ -642,7 +642,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_cash_text.py::test_cash_allowance_applies_to_every_category[operaio]"
       ],
-      "remediation": "Renewal p. 34 says “Il lavoratore”: any worker with normal cash liability earns 6% of ERN, EUR 111.19 monthly at level 3. The old impiegati-only art. 110 ended in 2024."
+      "remediation": "2022 p. 108 restricts the old 6% ERN rule to clerks; p. 204 already covers sales representatives separately. Renewal p. 34 extends it to every worker from 11 November 2024 (art. 8 p. 2). Level 3 January 2025: 1798.45 x 6% = EUR 107.91; January 2026: 1853.17 x 6% = EUR 111.19."
     },
     {
       "id": "cash_handling_sales_reps_six_percent",
@@ -931,7 +931,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_textile_smi_last_five_text.py::test_repealed_sixth_month_is_not_automatic"
       ],
-      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3."
+      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3. 2022 p. 109 restricts the old 27% to workers already employed on 1 July 1995 in their sixth month of maternity absence. A 2025 level-3 illustration would be 1798.45 x 27% = EUR 485.58, not EUR 500.36 (the latter uses 2026 ERN); both become EUR 0 after abrogation."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
@@ -1161,7 +1161,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_bank_text.py::test_annual_bank_limit",
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_bank_text.py::test_part_time_supplementary_hours_pay_premium_and_bank_base"
       ],
-      "remediation": "Declared reading: the first 40 overtime hours per year (also supplementary part-time hours) enter the bank; a 41st banked hour is rejected. At level 3, six banked weekday hours pay EUR 24.64 of premiums now (4 × EUR 1,853.17 / 173 × 35% = EUR 15.00, plus 2 × EUR 1,853.17 / 173 × 45% = EUR 9.64); the base hours are saved. Four part-time supplementary hours pay EUR 10.28 now and save four ordinary hours."
+      "remediation": "Declared reading: the first 40 overtime hours per year (also supplementary part-time hours) enter the bank; a 41st banked hour is rejected. At level 3, six banked weekday hours pay EUR 24.64 of premiums now (4 × EUR 1,853.17 / 173 × 35% = EUR 15.00, plus 2 × EUR 1,853.17 / 173 × 45% = EUR 9.64); the base hours are saved. Four part-time supplementary hours pay EUR 10.28 now and save four ordinary hours. Renewal p. 12 requires the worker’s written bank election; 2022 p. 56 has five weekly overtime hours at 35% and later ones at 45%. The EUR 24.64 example assumes one prior overtime hour in the same week: four at 35% then two at 45%; with no prior hour the six banked hours would instead pay EUR 23.57 (five at 35%, one at 45%)."
     },
     {
       "id": "overtime_time_bank_settlement",
@@ -1178,7 +1178,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_bank_settlement_text.py::test_two_unrested_hours_are_paid_in_the_following_december"
       ],
-      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest."
+      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest. Declared reading: the unspent 2026 hours cash out in December 2027 at the then-current 1899.25 ERN, two hours x 1899.25 / 173 = EUR 21.96. An early November 2027 payment would shift EUR 21.96 one month; valuing at 2026 ERN would pay EUR 21.42 instead, EUR 0.54 less. The text fixes neither payment month nor valuation rate."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -1284,7 +1284,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_accrues_all_institutes",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_accrual_changes_at_renewal"
       ],
-      "remediation": "Declared reading of the struck art. 56 exclusion: March 2026 level 3 parental absence accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual ferie and reduction hours, not TFR alone. The older TFR-only rule ends at 2025."
+      "remediation": "Declared reading: renewal p. 18 omits the 2022 p. 75 TFR-only exclusion; renewal pp. 33-34 expressly count parental leave for ferie and thirteenth. Art. 8 p. 2 starts modified institutions on 11 November 2024 unless separately dated (the old category chapters are abrogated from January 2025, p. 26). March 2026 level 3 accrues EUR 137.27 TFR and EUR 154.43 thirteenth; retaining the old TFR-only reading would lose EUR 154.43 of thirteenth plus ferie accrual. One twelfth of ROL is an implementation choice, since p. 12 mentions twelfths on hiring and termination only."
     },
     {
       "id": "part_time_elastic_extra_24",
@@ -1567,7 +1567,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "T 173-174 and 70: the 2S full award is EUR 778.82 / 12 = EUR 64.90 and the 3S award EUR 848.02 / 12 = EUR 70.67, also for prior recipients on hiring. Employer states destination-company collective superminimi; monthly instalments are a declared reading."
+      "remediation": "T 173-174 and 70: the 2S full award is EUR 778.82 / 12 = EUR 64.90 and the 3S award EUR 848.02 / 12 = EUR 70.67, also for prior recipients on hiring. Employer states destination-company collective superminimi; monthly instalments are a declared reading. 2022 pp. 173-174: full award at hire requires prior receipt; without prior receipt, months 1-12 pay 0%, 13-18 20%, 19-24 40%, 25-30 60%, 31-36 80%, and 37 onward 100%."
     },
     {
       "id": "production_bonus_silk_legacy",
@@ -1604,7 +1604,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "T 174-175 and 70: 2S receives level 2 EUR 778.82 / 12 = EUR 64.90 at full award, 3S receives level 3 EUR 848.02 / 12 = EUR 70.67; new hires take tenure tiers. Destination-company collective superminimi are employer-stated; monthly instalments are a declared reading."
+      "remediation": "T 174-175 and 70: 2S receives level 2 EUR 778.82 / 12 = EUR 64.90 at full award, 3S receives level 3 EUR 848.02 / 12 = EUR 70.67; new hires take tenure tiers. Destination-company collective superminimi are employer-stated; monthly instalments are a declared reading. 2022 pp. 174-175: prior recipients receive the full award from hiring; only workers without prior receipt follow the tiers: months 1-12 0%, 13-18 20%, 19-24 40%, 25-30 60%, 31-36 80%, 37 onward 100%."
     },
     {
       "id": "sales_commission_sales_reps_closed_deals",
@@ -1902,7 +1902,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_finishing_printer]"
       ],
-      "remediation": "T 171-172/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171-172/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_cotton_machine_printers",
@@ -1920,7 +1920,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_machine_printer]"
       ],
-      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_cotton_spinning_assistants",
@@ -1938,7 +1938,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_spinning_assistant]"
       ],
-      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading. The engine allocates rounded daily shares across both episodes: the first waiting period receives EUR 213.83 and the second long episode EUR 213.82 (EUR 427.65 combined); rounding each three-day period independently would give EUR 213.83 twice."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -2133,7 +2133,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_waiting_days",
         "tests/knowledge/italian_payroll_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_continues_after_day_180"
       ],
-      "remediation": "T 172 and R 20: pay 100% net on days 1-180 and general operai 50% thereafter to the end of job protection; eight days in March give EUR 285.11 rather than EUR 0. Declared reading in favour of the worker."
+      "remediation": "T 172 and R 20: pay 100% net on days 1-180 and general operai 50% thereafter to the end of job protection; eight days in March give EUR 285.11 rather than EUR 0. Declared reading in favour of the worker. The engine rounds each daily share before summing, so EUR 285.11 rather than EUR 285.10 from rounding the eight-day product only at the end."
     },
     {
       "id": "sickness_unattended_medical_check",
@@ -2277,7 +2277,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[abbigliamento-71.28]",
         "tests/knowledge/italian_payroll_engine/leave/test_textile_smi_holiday_in_ferie_text.py::test_august_holiday_in_leave_follows_reduction_hours[retail_distribution-0]"
       ],
-      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid."
+      "remediation": "Art. 33 p. 50 and art. 91 p. 95: the 1/26 of 15 August (on a Saturday, a Sunday or in the leave) is inside the pay of the hours of working-time reduction and is not paid apart; abbigliamento, magliecalze, cappello, berretto, cappello di paglia, copertoni and tende keep it in August: EUR 71.28 at level 3. The same holds for 4 November in every sector. Sub-sector not stated: 15 August is paid. Declared default for an unstated sector: transfer the 15 August quota into reduction hours rather than pay EUR 71.28 separately in August; for the named special sectors the opposite reading pays EUR 71.28 in August. The 4 November quota remains transferred in either case."
     },
     {
       "id": "sunday_holiday_home_worker",
@@ -3023,7 +3023,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2024]"
       ],
-      "remediation": "R 38: EUR 200 non-cash in 2024, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+      "remediation": "R 38: EUR 200 non-cash in 2024, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading). Declared implementation choice: non-cash welfare stays off the payslip; treating the full-year value as cash instead would add EUR 200 gross (EUR 100 at half time). The text does not direct payslip treatment."
     },
     {
       "id": "welfare_benefit_annual_2025",
@@ -3040,7 +3040,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2025]"
       ],
-      "remediation": "R 38: EUR 200 non-cash in 2025, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+      "remediation": "R 38: EUR 200 non-cash in 2025, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading). Declared implementation choice: non-cash welfare stays off the payslip; treating the full-year value as cash instead would add EUR 200 gross (EUR 100 at half time). The text does not direct payslip treatment."
     },
     {
       "id": "welfare_benefit_annual_2026",
@@ -3287,7 +3287,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[None-85.78]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[hours1-42.89]"
       ],
-      "remediation": "T pp. 69-70: temporary duties add the minimum gap, EUR 85.78 monthly at level 3 doing level 4, over the whole own pay. Declared reading: the permanent passage is after three months; the five-month experiment ended on 31 March 2024. The employer must state the promotion."
+      "remediation": "T pp. 69-70: temporary duties add the minimum gap, EUR 85.78 monthly at level 3 doing level 4, over the whole own pay. Declared reading: the permanent passage is after three months; the five-month experiment ended on 31 March 2024. The employer must state the promotion. 2022 p. 69 requires comprovate esigenze di ordine tecnico and measures the pay gap on ERN plus collective company elements; the EUR 85.78 example assumes no company elements. The text awards the higher level after the applicable tenure without requiring an employer statement."
     },
     {
       "id": "worker_category_hunting_12_month",
@@ -3654,7 +3654,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_rule_only_when_a_positive_line_is_due",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_second_completed_replacement_takes_the_latest_difference"
       ],
-      "remediation": "T p. 70: after six months replacing an absent worker the run keeps half the positive ERN gap, EUR 42.89 monthly for level 3 returning from level 4, but zero after promotion. The employer must state any collective company elements separately."
+      "remediation": "T p. 70: after six months replacing an absent worker the run keeps half the positive ERN gap, EUR 42.89 monthly for level 3 returning from level 4, but zero after promotion. The employer must state any collective company elements separately. 2022 p. 70 requires replacement of an absent worker with the right to retain the job and return to the previous duties; the 50% difference also includes collective company elements, if any."
     },
     {
       "id": "worker_category_retail_store_roles",
@@ -3861,7 +3861,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_keeps_full_pay[no-warning-impiegato]",
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_rule_does_not_extend_to_two_days"
       ],
-      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee."
+      "remediation": "The old full-month guarantee ended with arts. 97/106 in 2024; the common point 2 now pays the first interrupted day in full. At level 3 eight of 176 March hours retain EUR 84.24 with EUR 0.00 deducted; a second day does not inherit that guarantee. Declared reading of the OCR replacement on renewal p. 27: 100% of a March 2026 eight-hour day is EUR 84.24; if the visible old 80% applied, it would be EUR 67.39, EUR 16.85 less."
     },
     {
       "id": "working_time_intermedi_interruption_full",

@@ -29,6 +29,9 @@ _MISSING, _NOT_APPLICABLE = SalaryGapKind.MISSING, SalaryGapKind.NOT_APPLICABLE
 _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # VP1 and VP2 cash-handling allowance before the January 2025 snapshot.
     ("tessile-smi", _MISSING, date(2025, 1, 1)): 2,
+    # Renewal of 2024, PDF pp. 2 and 34: the cash allowance of every worker
+    # from 11 November 2024; clerks and sales staff had it before (10 levels).
+    ("tessile-smi", _NOT_APPLICABLE, date(2024, 11, 11)): 10,
     # EDR of the 2025 renewal: not in force before 1 July 2027 (15 levels).
     ("chimica-farmaceutica-federchimica", _NOT_APPLICABLE, date(2027, 7, 1)): 15,
     # Apprentice scatto amount before the October 2024 table not recovered.
