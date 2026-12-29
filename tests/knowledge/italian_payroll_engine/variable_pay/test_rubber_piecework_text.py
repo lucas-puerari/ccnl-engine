@@ -1,8 +1,12 @@
 """Gomma plastica, signed base Art. 22 (PDF pp. 47-49), piecework.
 
-At level I in 2026 the minimum is 1,614.73. Art. 22 adds 0.52 monthly
-on top of its 8%: 129.6984, rounded to 129.70. Forty hours of a
-173-hour month earn 129.6984 x 40 / 173 = 29.99.
+Art. 17 p. 44: I was 1,419.80 - 25.57 = 1,394.23 before 2021,
+then 1,444.57 in 2022. Art. 22 c. 2 p. 47 starts from 8% plus
+EUR 0.52 monthly; Norma transitoria 1 p. 50 preserves the profit at
+both pay steps: 0.08 x 1394.23 / 1444.57 = 0.077212180787.
+In 2026 the I minimum is 1,614.73: its full-month floor is
+(1614.73 + 6.50) x 0.077212180787 = 125.18; 40/173 gives 28.94.
+The existing negative 6.50 deduction scales the original 0.52 too.
 """
 
 from __future__ import annotations
@@ -32,22 +36,22 @@ _DAY = date(2026, 9, 30)
 
 
 def test_the_monthly_minimum_with_the_fixed_addition() -> None:
-    """The tariff fails to pay the worker without fault: add EUR 129.70."""
+    """The tariff fails without worker fault: add EUR 125.18."""
     result = run(PieceworkEvent(_DAY, Decimal(173), Decimal(0)))
 
-    assert paid(result, "_piecework_minimum") == Decimal("129.70")
+    assert paid(result, "_piecework_minimum") == Decimal("125.18")
 
 
 def test_a_short_month_scales_the_addition() -> None:
-    """The 0.52 is divided by 173 with the 8% of the minimo."""
+    """The re-proportioned monthly profit scales by 40/173 to 28.94."""
     result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
 
-    assert paid(result, "_piecework_minimum") == Decimal("29.99")
+    assert paid(result, "_piecework_minimum") == Decimal("28.94")
 
 
-@pytest.mark.parametrize(("average", "least"), [("1.00", "36.00"), ("0.50", "29.99")])
+@pytest.mark.parametrize(("average", "least"), [("1.00", "36.00"), ("0.50", "28.94")])
 def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
-    """Art. 22 c. 17: 40 hours x 90% x 1.00 = 36; never under 29.99."""
+    """Art. 22 c. 17: 40 x 90% x 1.00 = 36; never below 28.94."""
     event = PieceworkEvent(
         _DAY, Decimal(40), Decimal(0), "settling", average_profit=Decimal(average)
     )
@@ -63,10 +67,23 @@ def test_worker_paced_by_pieceworkers_receives_the_minimum() -> None:
     """
     # The worker is paid by time, has no own tariff, and declares 40 paced hours.
     result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
-    assert paid(result, "_piecework_minimum") == Decimal("29.99")
-    # Art. 22 c. 2 p. 47: '8% del minimo ... con l'aggiunta ... € 0,52 mensili'.
-    minimum = (Decimal("1614.73") * Decimal("0.08") + Decimal("0.52")) * 40 / 173
-    assert round(minimum, 2) == Decimal("29.99")
+    assert paid(result, "_piecework_minimum") == Decimal("28.94")
+    # Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50, via Art. 17 p. 44.
+    share = Decimal("0.08") * Decimal("1394.23") / Decimal("1444.57")
+    minimum = (Decimal("1614.73") + Decimal("6.50")) * share * 40 / 173
+    assert round(minimum, 2) == Decimal("28.94")
+
+
+def test_middle_level_keeps_the_reproportioned_share_in_2026() -> None:
+    """F: Art. 17 p. 44 gives 1777.12 - 32 = 1745.12 and 1808.12.
+
+    Art. 22 pp. 47, 50: 8% x 1745.12 / 1808.12 = 0.077212574387.
+    The 2025 minima table p. 1 gives 2026 F = 2021.12: the full-month
+    floor is (2021.12 + 6.50) x that share = EUR 156.56.
+    """
+    middle = partial(run, level="F")
+    result = middle(PieceworkEvent(_DAY, Decimal(173), Decimal(0)))
+    assert paid(result, "_piecework_minimum") == Decimal("156.56")
 
 
 def test_eighty_percent_of_the_lost_profit_is_retained() -> None:

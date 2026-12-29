@@ -264,6 +264,10 @@
       {
         "kind": "info",
         "text": "Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5."
+      },
+      {
+        "kind": "info",
+        "text": "PIECEWORK: signed base Art. 17 PDF p. 44 prints 2021 and 2022 minima and 2021 increases. Art. 22 c. 2 PDF p. 47 starts from 8% of the level minimum plus EUR 0.52 monthly; Norma transitoria 1 PDF p. 50 re-proportions the minimum profit at both January 2021 and January 2022 increases without cost or gain. Each final share is 0.08 times the pre-2021 minimum divided by the 2022 minimum, held constant thereafter; neither renewal repeats this instruction. The existing negative EUR 6.50 base deduction scales the EUR 0.52 along with the share: I in 2026 is 0.077212180787 x (1614.73 + 6.50) = EUR 125.18, not EUR 129.70."
       }
     ]
   },
@@ -8341,7 +8345,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "6087624e07e1d3014aa9143b91253411da9e6ca75cc3995c50a44d04112fc2e8",
+    "source_hash": "86bfe01772467ef63fcd41ba66090699095861e6f4bfc4f0f32eea7183d98ec1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12397,15 +12401,6 @@
       }
     },
     "piecework": {
-      "minimum": {
-        "periods": [
-          {
-            "valid_from": "2020-09-16",
-            "valid_until": null,
-            "value": "0.08"
-          }
-        ]
-      },
       "base_deduction": {
         "I": "-6.50",
         "H": "-6.50",
@@ -12428,11 +12423,11 @@
             "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
             "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "page": "47, 49-50, 87",
-          "section": "Art. 22 cc. 2-4, 17, 22-24, Norme transitorie c. 2; Art. 57",
-          "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l'aggiunta dell'importo di € 0,52 mensili. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione. Ai lavoratori che abbiano lavorato a cottimo per oltre 15 anni, qualora vengano definitivamente spostati a lavori ad economia, sarà riconosciuto, \"ad personam\", un importo pari all’80% dell’eventuale conseguente perdita di guadagno, calcolata in base al rendimento medio realizzato negli ultimi 3 anni precedenti la decorrenza dell’\"ad personam\". [...] — cottimo o \"ad personam\" di cui al comma 22 dell’art. 22; Il compenso sostitutivo del cottimo e di altri incentivi di cui all'art. 25 del CCNL 30 marzo 1996, viene definitivamente consolidato negli importi in atto precedentemente alla stipula del CCNL 15.4.2000 e continuerà ad essere erogato \"ad personam\" ai soli lavoratori in forza alla data del 30 aprile 2000, Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell'indennità sostitutiva del premio di risultato"
+          "page": "44, 47, 49-50, 87",
+          "section": "Art. 17 minima and increments; Art. 22 cc. 2-4, 17, 22-24, Norma transitoria 1-2; Art. 57",
+          "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l'aggiunta dell'importo di € 0,52 mensili. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione. Ai lavoratori che abbiano lavorato a cottimo per oltre 15 anni, qualora vengano definitivamente spostati a lavori ad economia, sarà riconosciuto, \"ad personam\", un importo pari all’80% dell’eventuale conseguente perdita di guadagno, calcolata in base al rendimento medio realizzato negli ultimi 3 anni precedenti la decorrenza dell’\"ad personam\". [...] — cottimo o \"ad personam\" di cui al comma 22 dell’art. 22; Il compenso sostitutivo del cottimo e di altri incentivi di cui all'art. 25 del CCNL 30 marzo 1996, viene definitivamente consolidato negli importi in atto precedentemente alla stipula del CCNL 15.4.2000 e continuerà ad essere erogato \"ad personam\" ai soli lavoratori in forza alla data del 30 aprile 2000, Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell'indennità sostitutiva del premio di risultato Norma transitoria 1: l’utile minimo di cottimo di cui al comma 2, alle decorrenze del 1° gennaio 2021 e del 1° gennaio 2022, sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente."
         },
-        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: the printed 8% continues on the present minimum. Art. 22 Norme transitorie c. 1 says \"sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente\" at 1 January 2021 and 2022; an alternative freezes the impact of those increases, 8% of EUR 25.57 plus EUR 24.77 = EUR 4.03 monthly at I, giving EUR 125.67 instead of EUR 129.70 in 2026. Later renewals do not repeat this clause. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
+        "transformation": "The signed base Art. 22 c. 2 (p. 47) starts at 8% plus EUR 0.52 monthly. Art. 22 Norma transitoria 1 (p. 50) re-proportions the minimum piecework profit without cost or gain at the 2021 and 2022 minimum increases. For each level store 0.08 x (2021 printed minimum minus 2021 printed increase) / 2022 printed minimum, unchanged by later renewals. Keep the existing negative EUR 6.50 base deduction: the whole minimum, including the addition, is re-proportioned, so the 2026 I addition is EUR 0.501879, not the original EUR 0.52. In 2026 I: 0.077212180787 x (1,614.73 + 6.50) = EUR 125.18; 40 / 173 yields EUR 28.94. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 125.18 for a full month at I. During settlement, the floor is the greater of the re-proportioned level minimum hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's re-proportioned monthly addition (EUR 28.94 for 40 paced hours at I), rather than percentage alone (EUR 28.82); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -12447,6 +12442,198 @@
       "guarantees": {
         "settling": {
           "share": "0.90"
+        }
+      },
+      "minimum_by_level": {
+        "I": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559233695"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212180787"
+            }
+          ]
+        },
+        "H": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559334376"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212382221"
+            }
+          ]
+        },
+        "G": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559472483"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212498887"
+            }
+          ]
+        },
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559467003"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212574387"
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559479044"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212740281"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559548044"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212740987"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559363411"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212636050"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559411955"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212554789"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559332279"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212547529"
+            }
+          ]
+        },
+        "Q": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": "2021-01-01",
+              "value": "0.08"
+            },
+            {
+              "valid_from": "2021-01-01",
+              "valid_until": "2022-01-01",
+              "value": "0.078559375669"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "0.077212541059"
+            }
+          ]
         }
       }
     },
