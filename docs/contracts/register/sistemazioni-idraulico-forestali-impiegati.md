@@ -182,19 +182,19 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "sistemazioni-idraulico-forestali-impiegati/ind_funzione_transition_date · base_salary · impact unknown · resolved"
+!!! note "sistemazioni-idraulico-forestali-impiegati/ind_funzione_transition_date · base_salary · effetto sugli importi: unknown · resolved"
     IND_FUNZIONE quadri (art. 36 point 2, renewal of 4 December 2025, PDF p. 17): 103.00 EUR/month, 120.00 from 1 August 2026.
 
-    **Applies when:** `base_salary` applies; level in I6Q.
+    **Quando:** si applica `base_salary`; livello: I6Q.
 
-    **Remediation:** Resolved: art. 36 of the 2025 renewal dates the 120.00 from 1 August 2026, read on 2026-11-15.
+    **Come si risolve:** Resolved: art. 36 of the 2025 renewal dates the 120.00 from 1 August 2026, read on 2026-11-15.
 
-!!! note "sistemazioni-idraulico-forestali-impiegati/structural_rules_from_2021_text · base_salary · impact unknown · resolved"
+!!! note "sistemazioni-idraulico-forestali-impiegati/structural_rules_from_2021_text · base_salary · effetto sugli importi: unknown · resolved"
     Structural rules (Art. 7, 35, 41) from the 2021-2024 CCNL text: the renewal of 4 December 2025 (OCR read, PDF pp. 17-18) reproduces art. 39 (divisors 26 and 169, minimum increases) and does not amend arts. 7, 35 and 41.
 
-    **Applies when:** `base_salary` applies.
+    **Quando:** si applica `base_salary`.
 
-    **Remediation:** Resolved: renewal of 4 December 2025 read on 2026-11-15; arts. 7, 35 and 41 unchanged.
+    **Come si risolve:** Resolved: renewal of 4 December 2025 read on 2026-11-15; arts. 7, 35 and 41 unchanged.
 
 ### Senza effetto sugli importi
 

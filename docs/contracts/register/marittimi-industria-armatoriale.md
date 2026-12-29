@@ -192,12 +192,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! warning "marittimi-industria-armatoriale/una_tantum_2024_2025 · una_tantum · impact yes · open"
+!!! warning "marittimi-industria-armatoriale/una_tantum_2024_2025 · una_tantum · effetto sugli importi: yes · open"
     UNA TANTUM: backpay EUR 200 paid in July 2024 and EUR 180 in January 2025, uniform for all levels. Not encoded as a una tantum of the agreement: the runs of those months are outside the years the bundle computes (contribution tables from 2026), so the limitation applies to them only.
 
-    **Applies when:** `una_tantum` applies; from 2024-07-01; before 2025-02-01.
+    **Quando:** si applica `una_tantum`; dal 2024-07-01; prima del 2025-02-01.
 
-    **Remediation:** Encode the una tantum (EUR 200 in July 2024, EUR 180 in January 2025) when the bundle computes those years.
+    **Come si risolve:** Encode the una tantum (EUR 200 in July 2024, EUR 180 in January 2025) when the bundle computes those years.
 
 ### Senza effetto sugli importi
 

@@ -1,48 +1,29 @@
-# Knowledge base
+# Base dei dati { #knowledge-base }
 
-The versioned dataset bundle consumed by the loaders. Every file here is pure
-JSON data plus version metadata — the knowledge base carries no Python logic,
-but ships in the same package as the engine. Supply a custom `KnowledgeRepository` to substitute data without replacing the package.
+Consulta il bundle dei dati quando devi verificare le fonti caricate dal motore o sostituirle. Contiene JSON e metadati di versione, senza logica Python, nello stesso pacchetto del motore. Per usare altri dati senza sostituire il pacchetto, passa un `KnowledgeRepository` personalizzato.
 
-`ccnl_engine.bundle_version` identifies the bundled data set: its release
-series and a digest of the manifest (e.g. `"2026.3+5d69b5708cfb"`). The
-manifest records the content hash of every resource, so two bundles that
-differ in any file never share a version. It is independent of the library
-version in `pyproject.toml`.
+`ccnl_engine.bundle_version` identifica i dati inclusi con la serie di rilascio e un digest del manifesto, per esempio `"2026.3+5d69b5708cfb"`. Il manifesto registra l'hash di ogni risorsa: due bundle con un file diverso hanno versioni diverse. La versione del bundle è indipendente da quella della libreria in `pyproject.toml`.
 
-## Layout
+## Struttura { #layout }
 
-The resources are ordered as `domain/dataset/year/scope.json` under
-`src/ccnl_engine/knowledge/`, and `knowledge/manifest.json` indexes each one
-once: identity (`dataset_id`), path, dataset, year and scope, model, schema
-version, validity (or the reason it has none), ruleset id, version and hash,
-owner and the name of its compressed copy in the wheel.
-Every resource has a content hash. Engine-maintained registries that have no
-enclosing ruleset identity, and legacy resource formats that have no explicit
-schema version, carry an explanatory note in place of the absent metadata.
+Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/ccnl_engine/knowledge/`. `knowledge/manifest.json` indicizza ciascuna risorsa una sola volta: identità (`dataset_id`), percorso, dataset, anno, ambito, modello, versione dello schema, validità o motivo della sua assenza, identificativo e versione dell'insieme di regole, hash, responsabile e nome della copia compressa nel wheel. Ogni risorsa ha un hash del contenuto. I registri gestiti dal motore privi di un insieme di regole e i formati precedenti privi di versione esplicita dello schema riportano una nota al posto del metadato mancante.
 
-| Dataset | Contents |
+| Dataset | Contenuto |
 |---|---|
-| `agreement/<slug>.json` | One file per CCNL (e.g. `metalmeccanico-federmeccanica.json`) |
-| `sector/<year>/<sector>.json` | IRPEF brackets, work-income deductions, TFR, trattamento integrativo |
-| `family/<year>.json`, `tax_credit/somma_esente/<year>.json`, `variable_pay/<year>.json`, `severance/revaluation/<year>.json` | Family deductions, somma esente, variable pay, TFR revaluation |
-| `contribution/<year>/<sector>.json` | INPS rates and apprenticeship, or the domestic flat rates |
-| `sickness/indemnity/rates.json` | INPS sick-pay indemnity |
-| `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | Addizionale regionale e comunale |
-| `capability/registry/<year>.json`, `limitation/engine.json`, `pay_item/italy.json` | Capability catalog, engine limitations, policy ruleset |
+| `agreement/<slug>.json` | Un file per CCNL, per esempio `metalmeccanico-federmeccanica.json` |
+| `sector/<year>/<sector>.json` | Scaglioni IRPEF, detrazioni da lavoro, TFR, trattamento integrativo |
+| `family/<year>.json`, `tax_credit/somma_esente/<year>.json`, `variable_pay/<year>.json`, `severance/revaluation/<year>.json` | Detrazioni familiari, somma esente, retribuzione variabile, rivalutazione TFR |
+| `contribution/<year>/<sector>.json` | Aliquote INPS e apprendistato, oppure contributi fissi domestici |
+| `sickness/indemnity/rates.json` | Indennità INPS di malattia |
+| `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | Addizionali regionali e comunali |
+| `capability/registry/<year>.json`, `limitation/engine.json`, `pay_item/italy.json` | Catalogo delle funzioni, limiti del motore, insieme di regole per le voci retributive |
 
-Run `uv run python scripts/knowledge/manifest/build.py` after editing bundle data. Run it with `--check` to verify the manifest without changing it;
-`--check` fails in CI when it drifts.
+Dopo aver modificato i dati, esegui `uv run python scripts/knowledge/manifest/build.py`. Usa `--check` per controllare il manifesto senza modificarlo: il controllo fallisce in CI se il manifesto non è aggiornato.
 
-## Version
+## Versione { #version }
 
 ::: ccnl_engine.bundle_version
 
-## Reading data
+## Lettura dei dati { #reading-data }
 
-The loaders of each concept and the readers of `ccnl_engine.bundle` read
-these resources through the manifest (`ccnl_engine.bundle.loaders`): a path the manifest does not list
-is never read.  A wheel carries each resource compressed under the same path
-with `.gz`.  The loaders validate the JSON against the engine's pydantic
-schemas.
-Neither the engine nor the loaders recompute or store data themselves.
+I loader e i lettori di `ccnl_engine.bundle` passano dal manifesto tramite `ccnl_engine.bundle.loaders`: non leggono percorsi assenti dal manifesto. Il wheel contiene ogni risorsa compressa sotto lo stesso percorso con estensione `.gz`. I loader validano il JSON con gli schemi pydantic del motore. Né il motore né i loader ricalcolano o memorizzano i dati da soli.

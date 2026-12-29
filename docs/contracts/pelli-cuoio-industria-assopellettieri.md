@@ -127,7 +127,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Scatti e premi di anzianità: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Annex XII, 1979 Art. 36 | non ancora calcolata |
+    | Scatti di anzianità | Allegato XII, 1979 Art. 36 | non ancora calcolata |
     | Scatti di anzianità | Art. 45 | non ancora calcolata |
     | Scatti di anzianità | Art. 48 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 72 | non ancora calcolata |
@@ -163,7 +163,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario (4 clausole) | Art. 38 | calcolata, lettura da confermare |
     | Straordinario | Art. 76 | calcolata |
     | Straordinario | Art. 76 | non ancora calcolata |
-    | Straordinario | Arts. 38, 43 and 44, PDF pp. 71 and 76 | calcolata |
+    | Straordinario | Arts. 38, 43 e 44, PDF pp. 71 e 76 | calcolata |
 
 ??? note "Domeniche e festività: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -251,7 +251,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Trattenute, sindacato e sanzioni: 11 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Permessi sindacali retribuiti | Annex XV, part 1 §3 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato XV, part 1 §3 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 15 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 17 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 18 | non ancora calcolata |
@@ -266,7 +266,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Liquidazione agli eredi | Art. 70 | non ancora calcolata |
-    | Preavviso | Annex VIII, Articolo 55 | calcolata |
+    | Preavviso | Allegato VIII, Articolo 55 | calcolata |
     | Preavviso | Art. 31 | calcolata |
     | Preavviso | Art. 31, 6 | calcolata |
     | Preavviso | Art. 32 | calcolata |

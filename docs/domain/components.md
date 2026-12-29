@@ -1,269 +1,158 @@
-# CCNL Components
+# Componenti del CCNL
 
-Every CCNL is built from a standard set of components. Understanding them is
-essential for interpreting the library's input types and output fields.
+Questa pagina descrive le voci di un CCNL che il motore usa per calcolare la busta paga. Leggila quando devi interpretare i dati di un contratto o i risultati di un'esecuzione.
 
-## 1. Job levels (*livelli di inquadramento*)
+## 1. Livelli di inquadramento { #1-job-levels-livelli-di-inquadramento }
 
-Workers are classified into a hierarchy of levels (*livelli*), each corresponding to
-a skill and responsibility band. Levels are typically grouped into categories:
+Alla assunzione assegni un livello in base a competenze e responsabilità. Può cambiare con una progressione verticale. Il minimo cresce sempre salendo di livello.
 
-| Category | Description |
+| Categoria | Chi comprende |
 |---|---|
-| Operaio | Blue-collar worker |
-| Impiegato | White-collar employee |
-| Quadro | Middle management (not quite *dirigente*) |
-| Dirigente | Senior executive |
+| Operaio | Lavoratori manuali |
+| Impiegato | Lavoratori d'ufficio |
+| Quadro | Ruoli direttivi, diversi dai dirigenti |
+| Dirigente | Alta dirigenza |
 
-Classification is determined at hire and may change through vertical progression.
-Minimum salaries are non-decreasing across levels: a higher level always carries
-a higher minimum than the one below it.
+## 2. Minimo tabellare { #2-base-salary-minimo-tabellare }
 
-## 2. Base salary (*minimo tabellare*)
+Il CCNL fissa il minimo per livello: il contratto individuale non può ridurlo. I rinnovi lo aggiornano a date stabilite. In `PeriodInput` indichi l'esecuzione e la data di pagamento; il motore sceglie il minimo valido alla data di competenza.
 
-The base salary is the **statutory floor** for each level. It is set by the CCNL
-and cannot be reduced by individual contract.
+Esempio, livello Metalmeccanico C3, importi mensili lordi:
 
-Because CCNLs are renewed in tranches, the minimum changes at scheduled dates.
-The library models these as a time series: a `PeriodInput` states the payroll run and its payment date. The engine selects the salary period applicable to the run's competence date.
-
-*Example — Metalmeccanico C3 level (monthly, gross):*
-
-| Effective date | Base salary (EUR/month) |
+| Decorrenza | Minimo (EUR/mese) |
 |---|---:|
 | 2024-06-01 | 2,130.56 |
 | 2025-06-01 | 2,158.26 |
 | 2026-06-01 | 2,211.43 |
 
-## 3. Historical allowances (*indennità storiche*)
+## 3. Indennità storiche { #3-historical-allowances-indennità-storiche }
 
-Three frozen elements appear in many CCNLs:
-
-| Allowance | Description | Value |
+| Voce | Cosa indica | Importo |
 |---|---|---|
-| Contingenza | Cost-of-living supplement, frozen Nov 1993 (L. 438/1992) | Level-specific |
-| EDR | *Elemento Distinto della Retribuzione*, added in 1993 | €10.33/month |
-| Terzo elemento | Sector-specific third element | Varies |
+| Contingenza | Adeguamento al costo della vita, bloccato a novembre 1993 (L. 438/1992) | Dipende dal livello |
+| EDR | Elemento Distinto della Retribuzione, introdotto nel 1993 | 10,33 €/mese |
+| Terzo elemento | Voce propria del settore | Variabile |
 
-**Conglobamento vs. separated:** Many modern CCNLs *conglobate* (merge) contingenza
-and EDR into the base salary figure, so the published minimum already includes them
-and no separate rows appear. Others keep them as distinct allowance rows. The library
-handles both: when allowances are listed separately, the engine sums them; when
-conglobated, the base salary column already reflects the merged value.
+Se il CCNL ha conglobato contingenza ed EDR, il minimo pubblicato le comprende e non compaiono righe separate. Altrimenti il motore somma le voci distinte.
 
-## 4. Seniority increments (*scatti di anzianità*)
+## 4. Scatti di anzianità { #4-seniority-increments-scatti-di-anzianità }
 
-Workers accumulate a pay increment — *scatto di anzianità* — at regular intervals
-of service. Key parameters:
+Gli scatti aumentano la retribuzione a intervalli di servizio presso l'azienda, non in base all'età. Non sono una promozione di livello.
 
-- **Cadence**: how many months between increments (e.g. 24 months for Metalmeccanico,
-  36 months for Commercio).
-- **Amount**: a fixed EUR amount per level, defined in the CCNL.
-- **Maximum**: the number of increments that can be accumulated (e.g. 5 for most).
+| Parametro | Cosa indica |
+|---|---|
+| Cadenza | Mesi tra scatti: per esempio 24 nel Metalmeccanico e 36 nel Commercio |
+| Importo | Somma fissa per livello stabilita dal CCNL |
+| Massimo | Numero di scatti accumulabili, spesso 5 |
 
-Seniority is based on **company tenure**, not age. It is distinct from career
-progression, which involves a change of level.
+Alcuni CCNL cambiano cadenza: per esempio, i primi 4 scatti ogni 24 mesi, poi ogni 36 mesi.
 
-Some CCNLs use a tiered model: the cadence changes after a certain number of
-increments (e.g. the first 4 increments every 24 months, then every 36 months).
+## 5. Mensilità aggiuntive e divisore orario { #5-additional-months-and-hourly-divisor }
 
-## 5. Additional months and hourly divisor
+### Mensilità aggiuntive { #additional-months }
 
-### Additional months
+Leggi `parameters.additional_months` nel contratto: misura le mensilità equivalenti di retribuzione, non il numero di cedolini. La tredicesima vale di norma una mensilità; alcuni contratti prevedono anche la quattordicesima, intera o parziale. Per Cooperative Sociali il valore è 13.5: tredicesima intera e metà quattordicesima.
 
-The engine reads additional-month entitlements from each contract's `parameters.additional_months`. A thirteenth month usually adds one month's pay. Some contracts add a fourteenth month or a fraction of one. The entitlement is an amount of pay, not the number of payslips.
-
-`additional_months` is an entitlement in equivalent months of pay, not a count
-of payslips. Cooperative Sociali grants 13.5: a full tredicesima and half a
-quattordicesima. The engine keeps three values apart:
-
-| Concept | Type | Cooperative Sociali |
+| Cosa indica | Tipo | Cooperative Sociali |
 |---|---|---|
-| Equivalent months of pay | `ExtraMonthEntitlement` | 13.5 |
-| Payslips in the year | `PayrollRunCount` | 14 |
-| IRPEF withholding slots | `WithholdingSchedule` | 14, the June quattordicesima carrying 0.5 |
+| Mensilità equivalenti | `ExtraMonthEntitlement` | 13.5 |
+| Cedolini nell'anno | `PayrollRunCount` | 14 |
+| Scadenze delle trattenute IRPEF | `WithholdingSchedule` | 14, con quattordicesima di giugno pari a 0.5 |
 
-The IRPEF projection and the year-end conguaglio run on the withholding
-schedule. Each upcoming slot is projected at the pay its run kind carries
-(a regular month, or the extra-month pay scaled by its fraction), and the last
-slot settles the tax on the final taxable income. A value strictly between 12
-and 13 (a partial tredicesima) is rejected.
+Il motore proietta l'IRPEF sulle scadenze di `WithholdingSchedule`: per ciascuna usa la retribuzione prevista per il tipo di esecuzione, ordinaria o aggiuntiva nella sua frazione. L'ultima fa il conguaglio sull'imponibile definitivo. Un valore strettamente tra 12 e 13, cioè una tredicesima parziale, non è ammesso.
 
-These counts are for a full year. With an employment period, only the runs of
-months the employment overlaps exist, and an extra month has a run only when
-its payment month is one of them. The withholding schedule follows the
-payments actually made in the tax year. Each extra month pays one twelfth per qualifying month of its
-window (at least 15 accruing days), and the ratei of an extra month not paid
-before the termination are paid on the last regular run.
+Questi numeri valgono per l'anno intero. Se il rapporto dura meno, esistono solo le esecuzioni dei mesi interessati; la mensilità aggiuntiva ha una propria esecuzione solo se il rapporto comprende il mese di pagamento. Le trattenute seguono i pagamenti effettivi dell'anno fiscale. Ogni mensilità aggiuntiva paga un dodicesimo per ogni mese utile della sua finestra di maturazione, con almeno 15 giorni utili. Alla cessazione, il motore paga i ratei non ancora corrisposti nell'ultima esecuzione ordinaria.
 
-### Hourly divisor (*divisore orario*)
+### Divisore orario { #hourly-divisor-divisore-orario }
 
-The hourly divisor converts a monthly salary into an hourly rate. It is derived from
-the standard weekly hours defined in the CCNL (see `parameters.hourly_divisor` in the
-contract's JSON file). Each CCNL defines its own value; never copy one contract's
-divisor into another.
+Il divisore trasforma la retribuzione mensile in paga oraria. Deriva dall'orario settimanale normale del CCNL: leggi `parameters.hourly_divisor` nel JSON del contratto. Non usare il valore di un altro CCNL.
 
-## 6. Apprenticeship (*apprendistato professionalizzante*)
+## 6. Apprendistato professionalizzante { #6-apprenticeship-apprendistato-professionalizzante }
 
-An apprenticeship track can scale pay by a percentage or assign a lower level for a period. The [employment types guide](employment-types.md#apprenticeship-apprendistato) explains both models and shows a runnable example. Each [contract page](../contracts/index.md) lists its actual phases, months and percentages.
+Il contratto può applicare una percentuale alla paga oppure assegnare per un periodo un livello inferiore. La [guida ai tipi di rapporto](employment-types.md#apprenticeship-apprendistato) descrive i due modelli con un esempio eseguibile; le [pagine dei contratti](../contracts/index.md) riportano fasi, mesi e percentuali effettivi.
 
-## 7. Part-time
+## 7. Part-time { #7-part-time }
 
-Part-time contracts scale base pay, seniority, and most allowances proportionally
-to the agreed ratio of full-time hours. Individual frozen elements (*ad personam*
-amounts agreed outside the CCNL table) are not scaled.
+Il part-time riduce in proporzione alle ore concordate minimo, scatti e gran parte delle indennità. Gli importi individuali fissi *ad personam*, pattuiti fuori dalle tabelle del CCNL, non si riducono.
 
-## 8. Fixed-term (*tempo determinato*)
+## 8. Tempo determinato { #8-fixed-term-tempo-determinato }
 
-A fixed-term contract may change employer contributions. See [Employment types](employment-types.md#fixed-term-tempo-determinato) for the applicable surcharge, exclusions and example.
+Il tempo determinato può modificare i contributi del datore di lavoro. Leggi nella [guida ai tipi di rapporto](employment-types.md#fixed-term-tempo-determinato) maggiorazione, esclusioni ed esempio.
 
-## 9. Social contributions (INPS)
+## 9. Contributi previdenziali (INPS) { #9-social-contributions-inps }
 
-### Percentage-based (all sectors except domestic work)
+### Contributi percentuali, escluso il lavoro domestico { #percentage-based-all-sectors-except-domestic-work }
 
-Both employee and employer contribute a percentage of gross salary, up to an annual
-ceiling (*massimale IVS*). Rates vary by sector, employer size, and contract type.
-The `sector/` files bundled with the library carry the precise rates for each year
-and sector.
+Lavoratore e datore di lavoro versano percentuali della retribuzione lorda fino al massimale IVS annuo. Le aliquote variano per settore, dimensione del datore e tipo di contratto. I file `sector/` del bundle danno le aliquote per anno e settore.
 
-Public employees contribute to the fund of INPS Gestione Dipendenti Pubblici their
-CCNL names (`meta.public_pension_fund`): CTPS for the State (8.80% employee, 24.20%
-employer), CPDEL for the enti locali and the health service, CPS for its doctors and
-veterinarians (8.85% and 23.80%).
+Per i dipendenti pubblici, `meta.public_pension_fund` indica il fondo della Gestione Dipendenti Pubblici: CTPS per lo Stato (8.80% lavoratore, 24.20% datore), CPDEL per enti locali e sanità, CPS per medici e veterinari della sanità (8.85% e 23.80%).
 
-They also finance the end-of-service fund of the Gestione on 80% of the pay: ENPAS
-for the State (the tredicesima left out), INADEL for the others (the tredicesima
-included). State the regime in `Employment.public_end_of_service`:
+Il fondo di fine servizio usa l'80% della retribuzione: ENPAS per lo Stato, senza tredicesima, INADEL negli altri casi, con tredicesima. Imposta `Employment.public_end_of_service`:
 
-- `tfs`: the worker pays 2.50%, the administration 7.10% (ENPAS) or 3.60% (INADEL);
-  no TFR accrues;
-- `tfr_inps`: the administration pays 9.60% or 6.10% and the gross is reduced by the
-  2.50% the worker no longer pays, a negative earning `public_tfr_reduction` outside
-  the INPS and TFR bases (DPCM 20 dicembre 1999 art. 1 c. 3), so net, taxable and the
-  cost of the administration equal those of the TFS; INPS accrues the TFR
-  notionally, the run posts none. A fixed term or a member of Perseo Sirio or Espero
-  is on the TFR: `tfs` raises `InvalidInputError`;
-- `tfr_employer`: enti pubblici non economici and enti di ricerca accrue the TFR
-  themselves and pay the Gestione nothing.
+| Valore | Cosa succede |
+|---|---|
+| `tfs` | Il lavoratore versa 2.50%; l'amministrazione 7.10% (ENPAS) o 3.60% (INADEL). Non matura TFR. |
+| `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. L'INPS matura il TFR figurativamente, l'esecuzione non lo registra. |
+| `tfr_employer` | Enti pubblici non economici ed enti di ricerca maturano il TFR direttamente e non versano nulla alla Gestione. |
 
-Left `None`, the run leaves these contributions out with the issue
-`public_end_of_service_unknown`.
+Con tempo determinato o iscrizione a Perseo Sirio o Espero si applica il TFR: `tfs` produce `InvalidInputError`. Se lasci `None`, i contributi di fine servizio restano fuori e compare `public_end_of_service_unknown`.
 
-Every public employee also pays the credit contribution of the Gestione: 0.35% of the
-pension base (L. 662/1996 art. 1 c. 242), the component `credit_employee`. The
-employees of an ente di diritto pubblico other than the State, the Province and the
-Comuni also pay the Assicurazione Sociale Vita, ex ENPDEP (INPS circ. 104/2014):
-0.027% of the worker and 0.093% of the employer on the pension base. State it in
-`EmployerProfile.public_life_insurance`; the CCNL of the State school and of the
-forze di polizia fix it as not owed, the others leave the run incomplete with the
-issue `public_life_insurance_unknown` until it is stated. The permanent teachers of
-the scuola dell'infanzia and primaria (`CCNLParameters.enam_levels`) pay the ENAM:
-1% of 80% of the stipendio (L. 93/1957 art. 3), the component `enam_employee`; the
-stipendio leaves out the IIS conglobata, which the bundle does not give apart, so the
-run has the open limitation `enam_base`.
+Ogni dipendente pubblico versa inoltre lo 0.35% dell'imponibile pensionistico alla Gestione credito (L. 662/1996 art. 1 c. 242), voce `credit_employee`. Negli enti di diritto pubblico diversi da Stato, Province e Comuni si versa anche l'Assicurazione Sociale Vita, ex ENPDEP (INPS circ. 104/2014): 0.027% a carico del lavoratore e 0.093% del datore sull'imponibile pensionistico. Indicala in `EmployerProfile.public_life_insurance`. Nei CCNL della scuola statale e delle forze di polizia non è dovuta; negli altri, finché non la indichi, l'esecuzione è incompleta con `public_life_insurance_unknown`.
 
-### Flat hourly rate (domestic work)
+I docenti a tempo indeterminato dell'infanzia e della primaria (`CCNLParameters.enam_levels`) versano ENAM: 1% dell'80% dello stipendio (L. 93/1957 art. 3), voce `enam_employee`. Lo stipendio esclude la IIS conglobata, che il bundle non distingue: resta il limite `enam_base`.
 
-Domestic workers (*lavoro domestico*) use a different system: INPS publishes tables
-of fixed per-hour contributions by wage bracket. No percentage of gross applies.
+### Contributi orari fissi, lavoro domestico { #flat-hourly-rate-domestic-work }
 
-### Contribution base
+Per il lavoro domestico l'INPS pubblica contributi fissi per ora, per fascia retributiva: non si applica una percentuale al lordo.
 
-The INPS base is the gross pay of the run with the events that enter it; a fixed
-allowance is never taken out of it, so the contract data rejects
-`contribution_relevant = false`. The TFR base leaves out the allowances flagged
-`tfr_relevant = false` (art. 2120 c. 2 c.c.: "salvo diversa previsione dei contratti
-collettivi"), and so do the bases built on it: the pension funds on the TFR base and
-the end-of-service base of a public employee.
+### Imponibile contributivo { #contribution-base }
 
-## 10. IRPEF and surcharges
+L'imponibile INPS comprende il lordo dell'esecuzione e gli eventi soggetti a contributi. Non puoi escludere un'indennità fissa: i dati del contratto rifiutano `contribution_relevant = false`. Dall'imponibile TFR restano fuori le indennità con `tfr_relevant = false` (art. 2120 c. 2 c.c., «salvo diversa previsione dei contratti collettivi»). Le escludono anche gli imponibili che derivano dal TFR: fondi pensione e fine servizio pubblico.
 
-### IRPEF
+## 10. IRPEF e addizionali { #10-irpef-and-surcharges }
 
-Italian personal income tax is progressive, computed on *reddito imponibile* (taxable
-income = gross − INPS employee contributions). Rates and brackets are set by law
-annually; values for each year are in the bundled `sector/` files.
+### IRPEF { #irpef }
 
-Workers earning from employment receive a **work income deduction** (*detrazione da
-lavoro dipendente*, Art. 13 TUIR): a credit that decreases as income rises and
-reaches zero around €50,000.
+L'IRPEF è progressiva sull'imponibile, cioè lordo meno contributi INPS del lavoratore. Aliquote e scaglioni cambiano per legge ogni anno e sono nei file `sector/`. La detrazione per lavoro dipendente (art. 13 TUIR) diminuisce al crescere del reddito e si azzera intorno a 50.000 €.
 
-Workers with taxable income between €8,500 and €28,000 receive the **trattamento
-integrativo** (Art. 1 D.L. 3/2020): €1,200/year, paid on the payslip by the
-employer as withholding agent (art. 1 c. 3) and offset against the taxes it pays
-over.
+Con imponibile fra 8.500 € e 28.000 €, spetta il trattamento integrativo (art. 1 D.L. 3/2020): 1.200 €/anno. Il datore, come sostituto d'imposta, lo paga nel cedolino (art. 1 c. 3) e lo compensa con le imposte da versare.
 
-### Addizionale regionale
+### Addizionale regionale { #addizionale-regionale }
 
-A regional surcharge on taxable income, with rates set by each region. Rates are
-in the bundled `surtax/regional/` files.
+La Regione fissa l'aliquota sull'imponibile. Leggi i file `surtax/regional/` del bundle.
 
-### Addizionale comunale
+### Addizionale comunale { #addizionale-comunale }
 
-A municipal surcharge on taxable income, identified by the municipality's *codice
-catastale*. Rates are in the bundled `surtax/municipal/` files.
+Il Comune, identificato dal codice catastale, fissa l'aliquota sull'imponibile. Leggi `surtax/municipal/`.
 
-### Domestic work exception
+### Eccezione per il lavoro domestico { #domestic-work-exception }
 
-A household employer is not a *sostituto d'imposta*: it is not among the
-withholding agents of art. 23 c. 1 DPR 600/1973 (art. 33 c. 1 D.Lgs. 33/2025
-from 2027). Its payslips withhold no IRPEF and no surcharges, and pay no
-trattamento integrativo, somma esente or ulteriore detrazione, since those are
-recognized by the withholding agent (D.L. 3/2020 art. 1 c. 3; L. 207/2024
-art. 1 c. 7). The worker declares the income and pays the tax directly. See
-[Engine: Domestic work](../engine/domestic-work.md).
+Il datore domestico non è sostituto d'imposta ai sensi dell'art. 23 c. 1 DPR 600/1973 (art. 33 c. 1 D.Lgs. 33/2025 dal 2027). Il cedolino non trattiene IRPEF né addizionali e non paga trattamento integrativo, somma esente o ulteriore detrazione: li riconosce solo il sostituto (D.L. 3/2020 art. 1 c. 3; L. 207/2024 art. 1 c. 7). Il lavoratore dichiara il reddito e paga direttamente. Leggi [Motore: lavoro domestico](../engine/domestic-work.md).
 
-## 11. TFR (*Trattamento di Fine Rapporto*)
+## 11. Trattamento di fine rapporto (TFR) { #11-tfr-trattamento-di-fine-rapporto }
 
-The severance fund accrues annually at 1/13.5 of the TFR-relevant remuneration
-(Art. 2120 c.c.). The TFR base is gross pay minus elements flagged
-`tfr_relevant = false` in the contract data.
+Ogni anno il TFR matura per 1/13.5 della retribuzione rilevante (art. 2120 c.c.). L'imponibile TFR è il lordo senza gli elementi marcati `tfr_relevant = false`.
 
-L. 297/1982 art. 3 cc. 15-16 raised the employer IVS rate by 0.50% of the
-INPS taxable pay and has the employer deduct that contribution from the TFR
-quota of the same period, or from the TFR paid to a pension fund. The 0.50%
-is already inside the employer IVS rate (23.81% in industria), so
-the employer cost counts it once: the INPS contributions include it and the
-TFR accrued is net of it. The deduction is charged on the IVS base of the
-run, events outside the TFR base included, and never exceeds the quota.
-The bundle applies the deduction in industria, terziario, artigianato,
-credito, edilizia and agricoltura (INPS circ. 208/1982, B: the rise "trova
-applicazione anche nei confronti dei lavoratori agricoli dipendenti"). It does
-not apply it, and the quota accrues whole, in public administration (not
-insured with the FPLD) and in domestic work (named by c. 15, but paid by flat
-hourly contributions with no percentage IVS base). A TFR rate a contract
-fixes above the quota of the law (8.63% of the fixed-term operai agricoli)
-stays whole too; one that rounds it (7.40%, ortofrutticoli) does not.
-For apprentices the 0.50% is not due (INPS circ. 70/2007, note 5): the
-quota accrues whole.
+La L. 297/1982 art. 3 cc. 15-16 aumenta l'aliquota IVS del datore dello 0.50% dell'imponibile INPS e sottrae tale contributo dal TFR del periodo, anche se destinato a un fondo pensione. Lo 0.50% è già nell'aliquota IVS del datore (23.81% nell'industria): il costo lo conta una volta sola. Il motore sottrae dall'accantonamento fino a capienza, usando l'imponibile IVS dell'esecuzione, inclusi gli eventi esclusi dall'imponibile TFR.
 
-The TFR not destined to a pension fund goes to the Fondo Tesoreria INPS
-(L. 296/2006 art. 1 cc. 755-756) when the employer is obliged: at least 50
-employees on the yearly average of 2006, or of the year the activity
-started (DM 30 gennaio 2007 art. 1 c. 6); from 2026 also an employer that
-reaches the threshold later, on the average of the year before, with at
-least 60 employees in 2026 and 2027 (c. 756 as in force from 12 August
-2026). Some workers are excluded (DM art. 1 c. 8), and so are domestic
-employers and the public administrations. The Fondo takes the quota net of
-the 0.50%. The headcount of the run is not the test: the caller states the
-outcome as `Employment.tfr_treasury_fund`.
+| Caso | Trattamento della quota |
+|---|---|
+| Industria, terziario, artigianato, credito, edilizia, agricoltura | Si sottrae lo 0.50% (INPS circ. 208/1982, B, anche per gli agricoli). |
+| Pubblica amministrazione senza FPLD; lavoro domestico con contributi orari e senza imponibile IVS percentuale | La quota resta intera, benché il lavoro domestico sia citato dal c. 15. |
+| Apprendisti | La quota resta intera: lo 0.50% non è dovuto (INPS circ. 70/2007, nota 5). |
+| Aliquota TFR contrattuale superiore alla quota di legge, come 8.63% per operai agricoli a termine | La quota resta intera. Se è solo arrotondata, come 7.40% negli ortofrutticoli, si applica la sottrazione. |
 
-The fund, excluding the quota accrued in the year, is revalued at 31
-December by 1.5% plus 75% of the yearly increase of the ISTAT FOI index
-without tobacco (art. 2120 c. 4 c.c.; L. 81/1992 art. 4 c. 1); the
-revaluation bears a 17% substitute tax charged to the fund (D.Lgs.
-47/2000 art. 11 cc. 3-4, paid by the employer: acconto by 16 December,
-saldo by 16 February). See [Pay components: TFR](../engine/pay-components.md#tfr).
+Il TFR non destinato a un fondo pensione va al Fondo Tesoreria INPS se il datore è obbligato (L. 296/2006 art. 1 cc. 755-756). La soglia è di almeno 50 dipendenti medi nel 2006 o nell'anno di inizio attività (DM 30 gennaio 2007 art. 1 c. 6). Dal 2026 vale anche per chi raggiunge la soglia più tardi, sulla media dell'anno precedente, con almeno 60 dipendenti nel 2026 e 2027 (c. 756 in vigore dal 12 agosto 2026). Esistono lavoratori esclusi (DM art. 1 c. 8); sono esclusi anche datori domestici e pubbliche amministrazioni. Il Fondo riceve la quota al netto dello 0.50%. Il numero di dipendenti nella singola esecuzione non decide l'obbligo: chi chiama ne indica l'esito con `Employment.tfr_treasury_fund`.
 
-## 12. Second-level bargaining (*contrattazione di secondo livello*)
+Il fondo, esclusa la quota dell'anno, si rivaluta il 31 dicembre dell'1.5% più il 75% dell'aumento annuo dell'indice ISTAT FOI senza tabacchi (art. 2120 c. 4 c.c.; L. 81/1992 art. 4 c. 1). Sulla rivalutazione grava un'imposta sostitutiva del 17% a carico del fondo (D.Lgs. 47/2000 art. 11 cc. 3-4). Il datore versa l'acconto entro il 16 dicembre e il saldo entro il 16 febbraio. Leggi [Voci retributive: TFR](../engine/pay-components.md#tfr).
 
-Company or territorial agreements may supplement the national CCNL with additional
-allowances: productivity bonuses, shift premiums, welfare. Each supplementary element
-can be independently configured for INPS, TFR, and apprenticeship scaling.
+## 12. Contrattazione di secondo livello { #12-second-level-bargaining-contrattazione-di-secondo-livello }
 
-The engine computes the applicable substitute-tax regime for a `BonusEvent` of kind `productivity_bonus`. The caller supplies the bonus and the facts required for eligibility. See [Substitute-tax regimes](../engine/substitute-tax-regimes.md).
+Accordi aziendali o territoriali aggiungono al CCNL premi di produttività, maggiorazioni per turni e welfare. Per ogni voce puoi configurare separatamente il trattamento INPS e TFR e la riduzione per apprendistato.
+
+Per un `BonusEvent` di tipo `productivity_bonus`, il motore calcola il regime di imposta sostitutiva applicabile. Chi chiama passa il premio e i dati necessari a verificarne i requisiti. Leggi [Regimi di imposta sostitutiva](../engine/substitute-tax-regimes.md).
 
 ---
 
-→ [Guide: How to use the library](../domain/employment-types.md)  
-→ [Contracts: all bundled contract configurations](../contracts/index.md)
+→ [Guida all'uso della libreria](../domain/employment-types.md)  
+→ [Configurazioni dei contratti disponibili](../contracts/index.md)

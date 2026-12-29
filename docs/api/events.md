@@ -1,8 +1,6 @@
 # `ccnl_engine.events`
 
-The work events of a run: pass them in `PeriodFacts.events`. Each changes
-gross, net and employer cost according to its treatment; see
-[Work rules](../engine/work-rules.md) for the rules and the CCNL bands.
+Passa gli eventi di lavoro in `PeriodFacts.events` quando calcoli una busta paga. Ogni evento modifica lordo, netto e costo del datore di lavoro secondo il proprio trattamento. Per le regole e le fasce CCNL, leggi [Regole di lavoro](../engine/work-rules.md).
 
 ::: ccnl_engine.events.AbsenceEvent
 
@@ -99,12 +97,7 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.SeriousIllnessKind
 
-A sickness episode's `serious_illness_kind` records a documented condition, not
-an agreement-specific eligibility flag. The agreement selects eligible kinds
-through `SicknessCumulation.qualifying_kinds`; with an empty set, the existing
-`serious_illness` flag determines extended limits. For Art. 41 II, use a current
-specialist certificate for a listed grave pathology, certified L. 68/99 civil
-disability, or certified life-saving therapy related to either condition.
+In un episodio di malattia, `serious_illness_kind` registra una condizione documentata, non l'idoneità prevista dal contratto. Il contratto seleziona le condizioni ammesse con `SicknessCumulation.qualifying_kinds`. Se l'insieme è vuoto, il flag `serious_illness` determina i limiti estesi. Per l'art. 41 II servono un certificato specialistico attuale per una grave patologia elencata, l'invalidità civile certificata ai sensi della L. 68/99 oppure una terapia salvavita certificata collegata a una delle due condizioni.
 
 ::: ccnl_engine.events.InpsSicknessBase
 

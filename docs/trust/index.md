@@ -1,17 +1,12 @@
-# Trust
+# Fiducia { #trust }
 
-For a posted amount, see [Decisions and versioning](decisions.md). For the sources behind a rule, see [Provenance](provenance.md). The [model completeness report](completeness.md) and [review plan](review-plan.md) hold the evidence records.
+Qui trovi come valutare un risultato prima di usare un totale. Verifica a parte le prove del ruleset.
 
-A payroll result reports what the engine computed and what still prevents payment.
-Read the result signals before relying on any total, and check the evidence
-behind the ruleset separately.
+- [Leggere un risultato](reading-a-result.md): `is_payable`, blocchi, decisioni, assi di garanzia, modalità simulazione e operativa.
+- [Decisioni e versioni](decisions.md): importi contabilizzati; [provenienza](provenance.md): fonti delle regole.
+- [Cosa è verificato](what-is-verified.md): software, fonti, casi, stato di verifica del ruleset, provenienza e confronti indipendenti.
+- [Matrice di validazione](validation-matrix.md): prove per CCNL; [pacchetti di validazione](validation-packet.md): confronti indipendenti.
+- [Completezza](completeness.md) e [piano di revisione](review-plan.md): registri delle prove.
+- [Matrice delle capacità](../contracts/capability-matrix.md): funzioni e lacune per contratto.
 
-- [Reading a result](reading-a-result.md) explains `is_payable`, blockers,
-  decisions, assurance axes and the simulation and operational modes.
-- [What is verified](what-is-verified.md) explains software, source and case
-  correctness, ruleset readiness, provenance and independent comparisons.
-- [Validation matrix](validation-matrix.md) lists the evidence for each CCNL.
-- [Validation packets](validation-packet.md) describe independent comparisons.
-
-The [capability matrix](../contracts/capability-matrix.md) lists modelled
-features and gaps for each contract.
+Il risultato indica il calcolo e ciò che impedisce il pagamento.

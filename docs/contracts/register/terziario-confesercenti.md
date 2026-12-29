@@ -574,33 +574,33 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "terziario-confesercenti/cashier_allowance · base_salary · impact yes · resolved"
+!!! note "terziario-confesercenti/cashier_allowance · base_salary · effetto sugli importi: yes · resolved"
     Art. 222: the indennità di cassa e maneggio denaro of 5%.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: every level carries IND_CASSA, 5% of its paga base nazionale conglobata, for the role cassiere of Employment.roles.
+    **Come si risolve:** Resolved: every level carries IND_CASSA, 5% of its paga base nazionale conglobata, for the role cassiere of Employment.roles.
 
-!!! note "terziario-confesercenti/long_week_divisors · base_salary · impact yes · resolved"
+!!! note "terziario-confesercenti/long_week_divisors · base_salary · effetto sugli importi: yes · resolved"
     Art. 215: the hourly divisors 182 and 195 of the 42 and 45 hour weeks.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: work_rules.time_supplements.week_divisors holds 182 and 195, read for an employment whose full_time_weekly_hours is 42 or 45.
+    **Come si risolve:** Resolved: work_rules.time_supplements.week_divisors holds 182 and 195, read for an employment whose full_time_weekly_hours is 42 or 45.
 
-!!! note "terziario-confesercenti/permit_deadline_payout · leave · impact yes · resolved"
+!!! note "terziario-confesercenti/permit_deadline_payout · leave · effetto sugli importi: yes · resolved"
     LEAVE, DEADLINE (Art. 161): the permits not taken within the year of accrual are paid with the December pay, or carried and paid with the June pay of the next year for what is left, as the employer states in EmployerProfile.permit_carryover.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: leave_rules.permit_deadline with the employer fact permit_carryover, read on 2026-11-06.
+    **Come si risolve:** Resolved: leave_rules.permit_deadline with the employer fact permit_carryover, read on 2026-11-06.
 
-!!! warning "terziario-confesercenti/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
+!!! warning "terziario-confesercenti/vacancy_allowance_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the economic part of the CCNL expires on 31 March 2027 (art. 261), and the contract renews itself 'se non disdetto' six months before. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.
 
-    **Applies when:** `base_salary` applies; from 2027-10-01.
+    **Quando:** si applica `base_salary`; dal 2027-10-01.
 
-    **Remediation:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
+    **Come si risolve:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
 
 ### Senza effetto sugli importi
 

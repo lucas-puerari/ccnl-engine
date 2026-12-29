@@ -1,327 +1,119 @@
-# Employer funds and contribution options
+# Fondi del datore di lavoro e scelte contributive
 
-Use this guide to declare employer contribution choices. For example, state an empty `contractual_funds` set when no optional fund is paid.
+Usa questa pagina per dichiarare le scelte contributive del datore di lavoro e l'adesione del lavoratore alla previdenza complementare. Se non versi fondi facoltativi, passa un insieme vuoto in `contractual_funds`.
 
-## Contribution exemptions
+## Esoneri contributivi { #contribution-exemptions }
 
-`Employment.contribution_exemption` states the exemption of the employer
-contributions INPS admitted the hire to; whether a hire qualifies is the
-employer's to know. The engine owns the caps, durations and exclusions:
+Indica in `Employment.contribution_exemption` l'esonero INPS applicabile all'assunzione. Il datore di lavoro verifica i requisiti; il motore applica massimali, durate ed esclusioni.
 
-| `measure` | Law | Share | Monthly cap | Months | UniEmens |
+| `measure` | Norma e assunzioni | Quota | Massimale mensile | Mesi | UniEmens |
 |---|---|---|---|---|---|
-| `young` | DL 60/2024 art. 22, hires to 30 April 2026 | 0.7, or 1 with a net headcount growth (`share`) | 500; 650 with `territorial` | 24 | `EG35`, `ES35` |
-| `women` | DL 60/2024 art. 23, hires to 31 December 2026 | 1 | 650 | 24 | `ED25`, `EDZE` with `territorial` |
-| `zes` | DL 60/2024 art. 24, hires to 30 April 2026 | 0.7 or 1 | 650 | 24 | `EZES` |
-| `mothers` | L. 199/2025 art. 1 cc. 210-213, hires in 2026 | 1 | 666.66 | 12 fixed term, 18 with `made_permanent`, 24 | `ELM3` |
+| `young` | art. 22 DL 60/2024, entro il 30 aprile 2026 | 0.7, oppure 1 con crescita netta dell'organico (`share`) | 500; 650 con `territorial` | 24 | `EG35`, `ES35` |
+| `women` | art. 23 DL 60/2024, entro il 31 dicembre 2026 | 1 | 650 | 24 | `ED25`, `EDZE` con `territorial` |
+| `zes` | art. 24 DL 60/2024, entro il 30 aprile 2026 | 0.7 oppure 1 | 650 | 24 | `EZES` |
+| `mothers` | art. 1 cc. 210-213 L. 199/2025, assunzioni nel 2026 | 1 | 666.66 | 12 a termine, 18 con `made_permanent`, 24 | `ELM3` |
 
-The exemption cuts the employer contributions of the run less what no
-exemption cuts (INPS circ. 82/2026 p. 5): the 0.30% of continuing training
-and the FIS or solidarity fund share, read from the tier as
-`relief_excluded`, and a solidarity fund on top of the sector rates. It
-applies after the compensations of the TFR conferred (circ. 90/2025 and
-91/2025), up to the cap of the month: 1/31 of it a day, cut to the cent
-(500/31 = 16.12), for the days covered when the employment or the
-exemption starts or ends in the month, and in proportion for a part-time
-worker. It posts the negative employer component `contribution_exemption`
-and the decision `contribution_exemption` with the code. An apprentice, a
-domestic or public employment, a dirigente of `young` or `zes` and a hire
-after the last day are rejected. A category whose rate the tables do not
-break down (the dirigenti of industria, artigianato and terziario, the
-staff of agricoltura) takes no exemption, with the issue
-`contribution_exemption_exclusion_unknown`; a separate extra-month or
-adjustment run leaves the cap to the regular run of its month, with the
-issue `contribution_exemption_other_run`.
+Il motore sottrae dai contributi del datore quelli non esonerabili: lo 0.30% per la formazione continua, la quota FIS o del fondo di solidarietà del livello contributivo (`relief_excluded`) e l'eventuale fondo di solidarietà aggiunto alle aliquote di settore (circ. INPS 82/2026 p. 5). Applica l'esonero dopo le compensazioni sul TFR conferito (circ. 90/2025 e 91/2025). Rispetta il massimale del mese: per inizio o fine del rapporto o dell'esonero nel mese, conta i giorni coperti a 1/31 del massimale, troncato al centesimo (500/31 = 16.12); per il tempo parziale lo proporziona. Registra la voce negativa del datore e la decisione `contribution_exemption`, con il codice.
 
-Not sourced: whether the cap a month leaves unused carries over, and
-whether the NASpI addizionale of a fixed-term mother is in the base. Not
-modelled: the partial exemption of L. 199/2025 cc. 153-154 and the parents'
-reduced hours of cc. 214-218 (their decrees are not published).
+Non sono ammessi apprendisti, lavoro domestico o pubblico, dirigenti per `young` e `zes`, né assunzioni oltre la scadenza. Se le tabelle non separano l'aliquota della categoria, non applica l'esonero e segnala `contribution_exemption_exclusion_unknown`: vale per dirigenti di industria, artigianato e terziario e personale agricolo. Una mensilità aggiuntiva separata o un conguaglio lascia il massimale alla mensilità ordinaria e segnala `contribution_exemption_other_run`.
 
-`Employment.mothers_exemption` states that the worker is a mother of three
-or more children, with the birth day of the youngest (L. 213/2023 art. 1 c.
-180, INPS circ. 27/2024). On a permanent contract, to the pay period of
-December 2026 and the month the youngest turns eighteen, her IVS share
-(`ivs_employee`) is exempted up to 250.00 a month, 8.06 a day when the
-employment starts or ends in the month, not cut for part time: the
-negative employee component `mothers_ivs_exemption` lowers the employee
-contributions, so the taxable income rises; the decision carries the code
-`ELA3`. A fixed-term contract or domestic work is rejected. The additional
-1% IVS is left out: the circular does not name it.
+Le fonti non chiariscono se il massimale inutilizzato si riporti al mese seguente né se l'addizionale NASpI della madre a termine entri nella base. Il motore non gestisce l'esonero parziale dei cc. 153-154 L. 199/2025 né l'orario ridotto dei genitori dei cc. 214-218: mancano i decreti.
 
-## Residual leave at the termination
+Per l'esonero IVS della lavoratrice, indica in `Employment.mothers_exemption` almeno tre figli e la data di nascita del più giovane (art. 1 c. 180 L. 213/2023, circ. INPS 27/2024). Per un contratto a tempo indeterminato, fino alla paga di dicembre 2026 e al mese in cui il più giovane compie diciotto anni, il motore esonera la quota IVS della lavoratrice (`ivs_employee`) fino a 250.00 al mese. All'inizio o alla fine del rapporto nel mese usa 8.06 al giorno; non riduce il limite per il tempo parziale. La voce negativa `mothers_ivs_exemption` riduce i contributi e aumenta l'imponibile fiscale; la decisione riporta `ELA3`. Esclude i contratti a termine e il lavoro domestico. Non include l'IVS aggiuntiva dell'1%, non citata dalla circolare.
 
-The ferie and permits left when the employment ends are paid on the run
-that closes it as `leave_settlement_item` earnings (policy
-`it/leave/settlement`: ordinary IRPEF, INPS and TFR base), one per bucket,
-each rounded once: residual days times the monthly pay over the CCNL
-divisor (Commercio: 26), residual hours times the full-time monthly pay
-over the hourly divisor. The monthly pay is the CCNL pay chain of the level;
-an individual superminimo is not an input. Only the CCNLs whose basis is
-sourced pay it; see [Work rules](work-rules.md#paid-leave-ferie-rol-and-ex-festivita).
+## Ferie residue alla cessazione { #residual-leave-at-the-termination }
 
-## Employer options
+Alla cessazione, il motore paga ferie e permessi residui nel cedolino finale. Registra una voce `leave_settlement_item` per ciascun saldo, arrotondata una volta, secondo `it/leave/settlement`: imponibile IRPEF e INPS ordinario e base TFR. Moltiplica i giorni residui per la paga mensile divisa per il divisore CCNL (Commercio: 26); per le ore usa la paga mensile a tempo pieno divisa per il divisore orario. La paga segue la catena retributiva del livello CCNL; il superminimo individuale non è un input. Paga solo nei CCNL con base documentata: vedi [regole del lavoro](work-rules.md#paid-leave-ferie-rol-and-ex-festivita).
 
-A CCNL may leave the employer a choice between two treatments of the same
-institute. The CCNL declares each option in `parameters.employer_options`,
-with its choices and, when the text or a maintainer decision fixes one, its
-default; the employer states its choice in `EmployerProfile.options`, by
-option code. The engine reads an option only on the CCNL that declares it,
-so the caller states only the options of its own CCNL, and only to depart
-from the default.
+## Scelte del datore di lavoro { #employer-options }
 
-| Employer fact | Effect on the run |
+Se il CCNL offre alternative per lo stesso istituto, leggi `parameters.employer_options`. Passa la scelta per codice in `EmployerProfile.options` solo per il tuo CCNL e solo se vuoi discostarti dal default. Il CCNL elenca le scelte e, se fissato dal testo o da una decisione del manutentore, il default.
+
+| Caso | Esito |
 |---|---|
-| the option is not named, the CCNL fixes a default | the default applies: it is the fact, no blocker |
-| the option is not named, no default | `missing_fact options` blocker on the runs that read it |
-| a code the CCNL does not declare, a choice it does not offer, or an alternative of the section in force stated by a firm of the legacy section (`legacy_section_applicable`) | `InvalidInputError` on `EmployerProfile.options` |
+| Scelta omessa, default presente | Si applica il default senza blocco |
+| Scelta omessa, nessun default | Blocco `missing_fact options` nei calcoli che la usano |
+| Codice o scelta non previsti, oppure alternativa della sezione vigente indicata da impresa della sezione precedente (`legacy_section_applicable`) | `InvalidInputError` su `EmployerProfile.options` |
 
-| Option | CCNL | Choices | Effect |
-|---|---|---|---|
-| `patron_permits` | Logistica Confetra, personale viaggiante, Sezione prima only (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
-| `fund_association_share` | Logistica Confetra, staff, art. 66 | `due` (default), `not_due` | `not_due`, a member of the FAI: the firm pays the FASC 2.5% and not 3.1%. Not named: 3.1% and the provisional notice `contractual_fund_association_share_unstated`, no blocker |
+| Opzione | CCNL e scelte | Effetto |
+|---|---|---|
+| `patron_permits` | Logistica Confetra, personale viaggiante, sola Sezione prima, art. 60 c. 7: `holiday` (default), `permits` | Con `permits` il patrono è lavorativo e non dà la quota per coincidenza dell'art. 60 c. 2. Le 10 ore sostitutive non maturano ancora: nel mese del patrono il calcolo segnala `patron_permit_accrual` e non è liquidabile |
+| `fund_association_share` | Logistica Confetra, personale, art. 66: `due` (default), `not_due` | Con `not_due`, se l'impresa è iscritta alla FAI, il datore versa al FASC il 2.5% invece del 3.1%. Se non indichi la scelta, versa il 3.1% e segnala `contractual_fund_association_share_unstated`, senza bloccare |
 
-## Bilateral funds (*fondi bilaterali*)
+## Fondi bilaterali { #bilateral-funds-fondi-bilaterali }
 
-Check the selected CCNL's `parameters.health_funds`. State the funds the
-employer pays in `EmployerProfile.contractual_funds`; use an empty set for
-none. A fund without an alternative is owed regardless of this choice.
+Controlla `parameters.health_funds` del CCNL scelto. Indica in `EmployerProfile.contractual_funds` i fondi versati, oppure un insieme vuoto. Un fondo senza alternativa è dovuto comunque.
 
-| Question | What to check |
+| Verifica | Regola |
 |---|---|
-| Does the CCNL declare a fund? | Check `parameters.health_funds` for the selected contract. |
-| Is it mandatory or an alternative to an allowance? | Mandatory funds post regardless of the choice; alternatives pay an elemento distinto when not enrolled. |
-| What does `EmployerProfile.contractual_funds` state? | `None` blocks when a choice is required; a named fund posts its shares; an omitted alternative pays the allowance. |
+| Fondo previsto dal CCNL | Consulta `parameters.health_funds` |
+| Fondo obbligatorio o alternativo | L'obbligatorio si versa sempre; senza adesione all'alternativo si paga un elemento distinto |
+| Valore di `EmployerProfile.contractual_funds` | `None` blocca se serve una scelta; un fondo indicato genera le sue quote; l'omissione di un fondo alternativo genera l'indennità |
 
-See the [bilateral fund reference](pay-components-fund-reference.md) for
-enrolment fees, annual charging, regional examples, solidarity, tax bases,
-and exceptional absences. These rules and their legal sources remain there.
+Per quote d'iscrizione, addebiti annuali, casi regionali, solidarietà, imponibili, assenze particolari e fonti, vedi il [riferimento sui fondi bilaterali](pay-components-fund-reference.md).
 
-## Pension funds (*previdenza complementare*)
+## Previdenza complementare { #pension-funds-previdenza-complementare }
 
-Enrolment in a complementary pension fund is voluntary (D.Lgs. 252/2005
-art. 1 c. 2), so the engine never assumes it. Declare it on the employment
-as `Employment.pension_fund`, a `PensionFundEnrolment`:
+L'adesione è volontaria (art. 1 c. 2 D.Lgs. 252/2005): il motore non la presume. Indicala in `Employment.pension_fund` con un `PensionFundEnrolment`.
 
-- `fund_code`: a fund of the CCNL, e.g. `"ALIFOND"` for Tabacco,
-  `"FONCHIM"` for Vetro meccanizzato or `"FONTE"` for Commercio. A code the CCNL does not declare
-  raises `InvalidInputError`.
-- `employee_rate`: the contribution the worker chose. It cannot be below
-  the CCNL minimum when the bundle records one (ALIFOND: 1%, Fon.Te.:
-  0.55%).
-- `tfr_to_fund`: whether the TFR accrued is paid to the fund. Required,
-  with no default.
+| Campo | Cosa indica | Quando serve |
+|---|---|---|
+| `fund_code` | Fondo previsto dal CCNL, per esempio `"ALIFOND"` per Tabacco, `"FONCHIM"` per Vetro meccanizzato o `"FONTE"` per Commercio | Un codice non previsto causa `InvalidInputError` |
+| `employee_rate` | Aliquota scelta dal lavoratore | Non può scendere sotto il minimo registrato nel bundle: ALIFOND 1%, Fon.Te. 0.55% |
+| `tfr_to_fund` | Se conferire il TFR maturando | Obbligatorio, senza default |
 
-`pension_fund=NoPensionFund()` states that the worker is not enrolled: no
-fund line is posted. On a CCNL that has a fund, the
-`pension_fund_contribution` decision records the reason `not_enrolled` and
-the capability is not applicable. `pension_fund=None`, the default, means
-not known: on every CCNL but domestic work, whether or not the bundle holds
-its negotiated fund, the decision is `incomplete` with the reason
-`required_fact_missing`, no fund line is posted and the run has a
-`missing_fact` blocker for `pension_fund`. See the [contract coverage catalog](../contracts/index.md) for current
-fund support. Enrolment in a fund not declared by the selected CCNL raises
-`InvalidInputError`, since its rates are not in the bundle. Whether the TFR of a worker who
-expressed no choice goes to the fund (silent consent, D.Lgs. 252/2005 art.
-8 c. 7) is for the caller to establish: the engine does not infer it.
+Con `pension_fund=NoPensionFund()` non compare alcuna voce: se il CCNL prevede un fondo, la decisione `pension_fund_contribution` indica `not_enrolled` e la funzionalità non è applicabile. Il default `pension_fund=None` significa informazione ignota: salvo il lavoro domestico, anche se il bundle non contiene il fondo negoziale, la decisione è `incomplete` con `required_fact_missing`, non genera voci e blocca il calcolo con `missing_fact` per `pension_fund`. Un fondo non previsto dal CCNL causa `InvalidInputError`, perché le aliquote mancano nel bundle. Vedi il [catalogo dei contratti](../contracts/index.md). Devi stabilire tu se il silenzio del lavoratore comporta il conferimento del TFR (art. 8 c. 7 D.Lgs. 252/2005): il motore non lo deduce.
 
-When enrolled, each run posts:
+Se il lavoratore aderisce, ogni calcolo registra:
 
-| Line | Account | Amount | Effect |
+| Voce | Conto | Importo | Effetto |
 |---|---|---|---|
-| Employer contribution | `pension_fund_employer` | CCNL rate x fund base of the run | employer cost |
-| Solidarity contribution | `employer_contributions` | 10% of the employer contribution | employer cost |
-| Employee contribution | `pension_fund_employee` | chosen rate x fund base | withheld from net |
-| TFR to the fund | `pension_fund_tfr` instead of `tfr_accrual` or `tfr_treasury_fund` | TFR of the run, net of the 0.50% additional IVS (L. 297/1982 art. 3 c. 16) | none: the cost does not change |
+| Quota datore | `pension_fund_employer` | Aliquota CCNL per base del fondo | Costo del datore |
+| Solidarietà | `employer_contributions` | 10% della quota datore | Costo del datore |
+| Quota lavoratore | `pension_fund_employee` | Aliquota scelta per base del fondo | Trattenuta sul netto |
+| TFR conferito | `pension_fund_tfr` anziché `tfr_accrual` o `tfr_treasury_fund` | TFR del calcolo, al netto dello 0.50% IVS aggiuntivo (art. 3 c. 16 L. 297/1982) | Nessuna variazione del costo |
 
-The rules behind it:
+**Base e aliquote.** Ogni fondo in `CCNL.parameters.employer_funds` definisce `contribution_base`: `inps_base` (default) comprende gli eventi; `tfr_base` comprende paga mensile, beni in natura ed eventi utili al TFR ed è la base dei fondi del bundle (Fon.Te., Alifond, Fondapi per alimentari PMI, Fonchim). Straordinari e premi entrano nella base INPS, non in quella TFR. L'aliquota Fonchim del datore include lo 0.25% per assicurazione premorienza e invalidità. `apprentice_rate` cambia l'aliquota del datore se `contract_type` è `Apprentice`. Fon.Te. applica le aliquote dell'Allegato 1 alla nota informativa: datore 1.55% nel Commercio (1.05% per apprendisti), 0.55% in Turismo, Pubblici esercizi e Agenzie di viaggio; lavoratore almeno 0.55% in tutti.
 
-- **Base.** Each fund of `CCNL.parameters.employer_funds` names the base
-  its rates apply to in `contribution_base`: `inps_base`, the default, is
-  the INPS contribution base of the run, events included; `tfr_base` is
-  the pay that enters the TFR of the run (the monthly pay, the benefits in
-  kind and the events the TFR includes), the base of every fund in the
-  bundle (Fon.Te., Alifond, Fondapi on the food PMI, Fonchim).
-  Fonchim's employer rate includes the 0.25% the employer pays to the
-  fund for the insurance of premorienza and invalidity.
-  Overtime and bonuses enter the INPS base and not the TFR base.
-- **Rates by contract.** A fund can charge apprentices another employer
-  rate (`apprentice_rate`, used when `contract_type` is an `Apprentice`).
-  Fon.Te. takes the rates of each CCNL from Allegato 1 of its nota
-  informativa: 1.55% employer on Commercio (1.05% for apprentices), 0.55%
-  on Turismo, Pubblici esercizi and Agenzie di viaggio; the worker pays at
-  least 0.55% everywhere.
-- **Deduction.** Employee and employer contributions are deductible from
-  the taxable income up to 5 300.00 EUR a year from tax year 2026
-  (D.Lgs. 252/2005 art. 8 c. 4 as amended by L. 199/2025; TUIR art. 10
-  c. 1 lett. e-bis and art. 51 c. 2 lett. h). Within the cap the taxable
-  falls by the employee part; beyond it the employer part is taxable
-  income. The TFR paid to the fund does not count. The amount already
-  deducted is tracked in `closing_state.cash.earnings.pension_deducted`
-  (`OpeningBalances.pension_deducted` when importing a year in progress).
-- **Solidarity.** The employer contributions, the TFR excluded, stay
-  outside the INPS base and bear the 10% solidarity contribution to INPS
-  (D.Lgs. 252/2005 art. 16 c. 1; art. 9-bis D.L. 103/1991, conv. L.
-  166/1991). It is posted to `employer_contributions` in the ledger but
-  is not a component of `contribution_breakdown`, which holds the INPS
-  contributions on the pay only.
+**Deduzione.** Dal periodo d'imposta 2026 i contributi del datore e del lavoratore sono deducibili fino a 5.300,00 € annui (`5 300.00 EUR` nelle fonti; art. 8 c. 4 D.Lgs. 252/2005, modificato dalla L. 199/2025; art. 10 c. 1 lett. e-bis e art. 51 c. 2 lett. h TUIR). Entro il limite la quota del lavoratore riduce l'imponibile; oltre il limite la quota del datore diventa imponibile. Il TFR conferito non conta. Il già dedotto è in `closing_state.cash.earnings.pension_deducted`, oppure in `OpeningBalances.pension_deducted` se importi l'anno in corso.
 
-A CCNL can also owe its fund a fixed contribution a month for every
-worker, enrolled or not (`CCNL.parameters.contractual_fund_contribution`,
-an amount per level). The Materiali da costruzione CCNL (lapidei) owes
-Fondapi 5 EUR "riparametrati su base 100": 6.80 EUR for level 5. It is an
-employer contribution to the fund: posted to `pension_fund_employer` with
-its 10% solidarity, within the deduction cap, on every run that pays the
-month and on no extra-month run. A worker not enrolled has the decision
-reason `contractual_only`; an enrolled one has it in the `contractual`
-input, on top of the ordinary rates. The sources give no rule for a partial
-month or part time: the run pays the full amount and has the open
-limitation `contractual_fund_partial`.
+**Solidarietà.** Sui contributi del datore, escluso il TFR, il motore versa il 10% all'INPS; questi contributi restano fuori dalla base INPS (art. 16 c. 1 D.Lgs. 252/2005; art. 9-bis D.L. 103/1991, conv. L. 166/1991). La voce va in `employer_contributions`, non in `contribution_breakdown`, che raccoglie solo i contributi INPS sulla paga.
 
-The clause can carry the rules of its fund. Prevedi, on Edilizia industria
-and artigianato, pays the impiegati and quadri 10 to 20.50 EUR a month by
-level (apprentices 10), only for a month of at least 15 calendar days worked
-(sickness and days without pay left out), in proportion to part time, on
-the tredicesima and quattordicesima in proportion to their ratei, and not
-for a fixed term of three months or less unless the worker pays voluntary
-contributions (CNCE vademecum; accordo of 4 July 2025). The operai pay the
-hourly amount of their level (0.0685 to 0.1027 EUR, apprentices 0.0700)
-times `PeriodFacts.ordinary_hours_worked`, the ordinary hours actually
-worked in the month, rounded to the euro, and nothing on an extra month:
-an operaio qualificato of the industria with 160 hours owes 0.0801 x 160 =
-12.82, 13 EUR. Without the hours the run has the issue
-`contractual_fund_hours_unknown`; a level the table has no row for,
-`contractual_fund_not_computed`; a level that leaves the category open,
-`contractual_fund_category_unknown`, or `pay_category_unknown` where the CCNL
-sets the pay itself by category.
+**Quota contrattuale fissa.** `CCNL.parameters.contractual_fund_contribution` può fissare un importo mensile per livello anche senza adesione. Nel CCNL Materiali da costruzione (lapidei), Fondapi riceve 5 € «riparametrati su base 100», pari a 6,80 € al livello 5. Il motore lo registra in `pension_fund_employer`, con solidarietà del 10% e entro il limite di deduzione, su ogni calcolo che paga il mese, non sulle mensilità aggiuntive separate. Senza adesione la decisione indica `contractual_only`; con adesione l'importo si aggiunge alle aliquote nell'input `contractual`. Per mese parziale o tempo parziale le fonti non danno una regola: il motore paga l'intero importo e segnala `contractual_fund_partial`.
 
-A worker enrolled in a compulsory scheme before 29 April 1993 may pay the
-fund only part of the TFR maturando (D.Lgs. 252/2005 art. 8 c. 7 lett. c),
-c. 9-bis): state the share in `PensionFundEnrolment.tfr_share` (default 1,
-all of it). The run posts the fund share to `pension_fund_tfr` and the rest
-on a second line, `tfr_kept`, to `tfr_accrual` or, with
-`Employment.tfr_treasury_fund`, to `tfr_treasury_fund`; the art. 10
-compensations scale by the share that leaves the company, and a termination
-settles the kept part.
+**Prevedi, edilizia industria e artigianato.** Il datore versa al fondo per impiegati e quadri fra 10 e 20.50 € mensili secondo il livello, per apprendisti 10. Servono almeno 15 giorni di calendario lavorati nel mese, esclusi malattia e giorni non retribuiti. L'importo segue il tempo parziale e i ratei di tredicesima e quattordicesima; non spetta ai contratti a termine fino a tre mesi, salvo contributi volontari del lavoratore (vademecum CNCE; accordo del 4 luglio 2025). Per gli operai il motore moltiplica l'importo orario del livello, da 0.0685 a 0.1027 € (apprendisti 0.0700), per `PeriodFacts.ordinary_hours_worked`, le ore ordinarie lavorate nel mese, e arrotonda all'euro. Non paga nelle mensilità aggiuntive: per un operaio qualificato industria, 0.0801 x 160 = 12.82, quindi 13 €. Se mancano le ore segnala `contractual_fund_hours_unknown`; se manca la riga del livello, `contractual_fund_not_computed`; se la categoria del livello è incerta, `contractual_fund_category_unknown`, oppure `pay_category_unknown` se il CCNL distingue la paga per categoria.
 
-Declared residual `pension_extra_deduction_first_employed`: the extra
-deduction of workers first employed from 2007 (art. 8 c. 6, the room left
-by the first five years, up to half the annual cap from 1 July 2026) is left
-to the worker's tax return: the sources searched set no rule for the
-withholding agent, so the run deducts within the ordinary cap alone. The
-membership conditions a CCNL sets on its fund are CCNL data, recorded per
-CCNL until encoded (e.g. `multiservizi_pension_membership_eligibility`). Fondapi on tessile PMI and metalmeccanico PMI computes on the contractual
-minimum too; its base also counts the EDR (and, for the metalmeccanico, the
-indennita di funzione of the quadri and the elemento of the 8th and 9th
-categories), which the bundle pay lacks: an enrolled run has the open
-limitation `fondapi_base_elements` and is not payable.
+**TFR parziale e limiti.** Chi era iscritto alla previdenza obbligatoria prima del 29 aprile 1993 può conferire parte del TFR maturando (art. 8 c. 7 lett. c e c. 9-bis D.Lgs. 252/2005). Passa la quota in `PensionFundEnrolment.tfr_share`, default 1. Il motore registra la parte conferita in `pension_fund_tfr` e il resto come `tfr_kept` in `tfr_accrual` o, con `Employment.tfr_treasury_fund`, in `tfr_treasury_fund`. Le compensazioni dell'art. 10 seguono la quota uscita dall'impresa; alla cessazione si liquida la parte rimasta. La maggiore deduzione per primi occupati dal 2007, art. 8 c. 6, relativa allo spazio dei primi cinque anni fino a metà del limite annuo dal 1 luglio 2026, resta alla dichiarazione del lavoratore: le fonti non indicano la regola per il sostituto d'imposta. Il motore usa solo il limite ordinario e dichiara `pension_extra_deduction_first_employed`. I requisiti di adesione del CCNL restano dati del singolo contratto finché non sono codificati, per esempio `multiservizi_pension_membership_eligibility`. Fondapi per tessile PMI e metalmeccanico PMI usa anche il minimo contrattuale e l'EDR; nel metalmeccanico anche l'indennità di funzione dei quadri e l'elemento dell'8ª e 9ª categoria. L'EDR e queste altre voci mancano dalla paga del bundle: l'adesione segnala `fondapi_base_elements` e blocca la liquidazione.
 
-A fund can raise the employer rate with the rate the worker chooses
-(`EmployerFund.employer_rate_tiers`): Fondapi on the chemical PMI pays
-1.66% on the TFR base, 2.00% once the worker contributes at least 1.60%
-(minimum 1.06%).
+**Aliquote variabili e iscrizione.** `EmployerFund.employer_rate_tiers` collega l'aliquota del datore a quella scelta dal lavoratore: Fondapi chimica PMI versa l'1.66% sulla base TFR, oppure il 2.00% se il lavoratore versa almeno l'1.60% (minimo 1.06%). `EmployerFund.enrolment_fee` contiene le quote d'iscrizione una tantum del datore e del lavoratore, addebitate con il primo contributo. Il motore calcola contributi per ogni periodo che indica l'adesione: ometti `pension_fund` prima del primo versamento richiesto dal fondo (Fonchim dal mese successivo all'iscrizione, Cometa secondo la finestra sotto). Passa la data d'iscrizione in `PensionFundEnrolment.enrolled_on`; chi era già iscritto prima dell'assunzione non paga la quota. Se lasci `None` per chi si iscrive all'assunzione, il periodo in cui sarebbe dovuta la quota segnala `pension_fund_enrolled_on_unknown`.
 
-A fund can charge a fee once at the enrolment (`EmployerFund.enrolment_fee`,
-an employer and a worker share), with the first contribution. The engine posts
-the contributions of every run that states the enrolment: leave
-`pension_fund` out of the runs before the first contribution the fund
-collects (Fonchim the month after the joining, Cometa the window below).
-State the day
-the worker joined in `PensionFundEnrolment.enrolled_on`; a member who joined
-before the hiring owes none. Left `None`, the run that would carry the fee of
-a worker who joined at the hiring has the issue
-`pension_fund_enrolled_on_unknown`.
-
-| Fund | Employer | Worker | Month of the pay |
+| Fondo | Datore | Lavoratore | Quando si paga |
 |---|---|---|---|
-| Fon.Te. | 11.88 | 3.62 | the month of joining |
-| Fon.Te. (farmacie private) | 8.00 | 2.00 | the month of joining, not before the seventh month of service |
-| Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | the month of joining |
-| Previmoda (occhialeria) | none | 2.58 | the month of joining |
-| Cometa (orafi) | 5.16 | 5.16 | as Cometa below |
-| Previmoda (lavanderie industriali) | none | 2.58 | the month after |
-| Priamo | 5.16 | 5.16 | the month of joining |
-| Previambiente (multiservizi) | 5.16 | 5.16 | the month after |
-| Fondo Gomma Plastica | none | 3.62 | the month after |
-| Arco | none | 10.33 | the month of joining; none for a worker who confers the TFR alone |
-| Fonchim | 12.00 | 4.00 | the month after |
-| Cometa | 5.16 | 5.16 | the month after for a worker who joins in the month of the hiring; else April, July, October or January, at least two months later |
+| Fon.Te. | 11.88 | 3.62 | Mese d'iscrizione |
+| Fon.Te. (farmacie private) | 8.00 | 2.00 | Mese d'iscrizione, non prima del settimo mese di servizio |
+| Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | Mese d'iscrizione |
+| Previmoda (occhialeria) | Nessuna | 2.58 | Mese d'iscrizione |
+| Cometa (orafi) | 5.16 | 5.16 | Secondo la finestra Cometa |
+| Previmoda (lavanderie industriali) | Nessuna | 2.58 | Mese successivo |
+| Priamo | 5.16 | 5.16 | Mese d'iscrizione |
+| Previambiente (multiservizi) | 5.16 | 5.16 | Mese successivo |
+| Fondo Gomma Plastica | Nessuna | 3.62 | Mese successivo |
+| Arco | Nessuna | 10.33 | Mese d'iscrizione; nulla per chi conferisce solo il TFR |
+| Fonchim | 12.00 | 4.00 | Mese successivo |
+| Cometa | 5.16 | 5.16 | Mese successivo se l'iscrizione coincide con l'assunzione; altrimenti aprile, luglio, ottobre o gennaio, almeno due mesi dopo |
 
-A fund can owe its contributions after months of continuous service with the
-employer (`EmployerFund.minimum_service_months`): Fon.Te. on the farmacie
-private after six (art. 81). Before them the run confers the TFR alone; the
-month in which they are completed is owed whole, with the fee of a worker who
-had already joined. The service starts at
-`EmploymentPeriod.uninterrupted_service_started_on`, else at the hiring; an
-employment that states neither has the issue `pension_fund_service_unknown`.
+`EmployerFund.minimum_service_months` indica l'anzianità continuativa necessaria: per Fon.Te. nelle farmacie private sono sei mesi (art. 81). Prima si conferisce solo il TFR; nel mese in cui maturano si paga l'intero contributo e la quota d'iscrizione, se già iscritto. L'anzianità parte da `EmploymentPeriod.uninterrupted_service_started_on`, altrimenti dall'assunzione; se manca anche questa, segnala `pension_fund_service_unknown`. Se `EmployerFund.extra_months` è false, le mensilità aggiuntive separate hanno base zero. Byblos negli Esercizi cinematografici (art. 43) versa 1% datore e 1% lavoratore solo per 12 mensilità annue.
 
-A fund due on the twelve monthly payments alone has
-`EmployerFund.extra_months` false: an extra-month run of an enrolled worker
-has a zero base. Byblos on the CCNL Esercizi cinematografici (art. 43: 1%
-employer and 1% employee "per 12 mensilità annue") is one.
+**Byblos grafici editoriali.** Il datore versa l'1.9% della base TFR (retribuzione contrattuale annua), oppure l'1.4% per titolari dell'Elemento di Raccordo Contrattuale, con `EmployerFund.erc_holder_rate`; il rinnovo del 19 gennaio 2021 non ha aumentato questa aliquota. Passa l'ERC annuo in `Employment.erc_amount`, zero se assente; chi ha iniziato dopo dicembre 2020 non lo ha. Altrimenti, con `None`, il calcolo per un iscritto usa l'1.9% e segnala `pension_fund_erc_unknown`. Lo stesso importo si versa sulla tredicesima (vedi le mensilità aggiuntive nella panoramica del motore).
 
-Byblos on the CCNL grafici editoriali pays the employer 1.9% of the TFR base
-(the retribuzione contrattuale annua), 1.4% for a holder of the Elemento di
-Raccordo Contrattuale (`EmployerFund.erc_holder_rate`), whose employer rate
-the renewal of 19 January 2021 did not raise. State the annual ERC in
-`Employment.erc_amount`, zero when the worker has none; an employment
-started after December 2020 has none. Left `None` otherwise, an enrolled run
-uses 1.9% and has the issue `pension_fund_erc_unknown`. The
-same amount is paid with the tredicesima (see the extra months in the
-engine overview).
+**Previambiente, Servizi Ambientali.** L'art. 65 lett. A prevede 2.033% a carico del datore e almeno 1.30% a carico del lavoratore su base convenzionale (`contribution_base` `conventional`): paga base del livello al 1 gennaio 1997, contingenza e uno scatto. Le tabelle CCNL coprono solo i livelli anteriori alla classificazione del 1 febbraio 2026. Passa la base in `PensionFundEnrolment.conventional_base`; se è `None`, il motore omette le quote e segnala `pension_fund_conventional_base_unknown`. L'aliquota del lavoratore sopra il minimo si applica alla base TFR. Per l'iscritto il datore versa al fondo anche 22 € mensili (30,50 € da gennaio 2027, `EmployerFund.enrolled_monthly`). Per ogni iscritto sono dovuti 5 € per l'assicurazione; per un non iscritto con contratto a tempo indeterminato o apprendistato sono dovuti altri 10 € al fondo (`ContractualFundContribution.not_enrolled_monthly`, `permanent_only`), su 12 mensilità. Un mese senza paga non deve nulla per il c. 5 (`paid_month_only`); se la paga copre solo parte del mese segnala `fund_paid_month`. Un nuovo assunto può convertire gli scatti in contributi (lett. A bis, `PensionFundEnrolment.seniority_to_fund`): gli scatti non entrano nella paga e il datore versa l'importo degli scatti maturati, fino a 10 scatti (`EmployerFund.seniority_conversion`: scatto x 1.10 x 14 / 12, 50.27 € per un quadro), su 12 mensilità. Chi è già in servizio indica la richiesta in `PensionFundEnrolment.seniority_converted_on`: gli scatti maturati fino ad allora restano fermi in paga, solo i successivi vanno al fondo (c. 6).
 
-Previambiente, on the CCNL Servizi Ambientali (art. 65 lett. A), computes
-2.033% employer and at least 1.30% employee on a conventional base
-(`contribution_base` `conventional`): the base pay of the level at 1
-January 1997, its contingenza and one scatto. The CCNL tables give it for
-the levels before the classification of 1 February 2026 only, so the
-enrolment states it in `PensionFundEnrolment.conventional_base`; left
-`None`, the rates are left out with the issue
-`pension_fund_conventional_base_unknown`. A higher employee rate goes on the
-TFR base. An enrolled worker adds 22 EUR a month (30.50 EUR from January
-2027, `EmployerFund.enrolled_monthly`); every member owes the 5 EUR
-insurance, and a worker not enrolled on a permanent contract or an
-apprenticeship 10 EUR more (`ContractualFundContribution.not_enrolled_monthly`,
-`permanent_only`), on 12 monthly payments. A month without pay owes nothing
-of c. 5 (`paid_month_only`); a month paid in part has the open limitation
-`fund_paid_month`. A new hire may convert the seniority increments into
-contributions (lett. A) bis, `PensionFundEnrolment.seniority_to_fund`): the
-pay holds no increment, and the employer pays the fund the amount of each
-increment matured, at most 10 (`EmployerFund.seniority_conversion`: the
-increment x 1.10 x 14 / 12, 50.27 EUR for a quadro), on 12 monthly
-payments. A worker already in service states the date of the request in
-`PensionFundEnrolment.seniority_converted_on`: the increments matured by
-then stay in the pay, frozen, and only the later ones are converted (c. 6).
+**Solo TFR e impiego pubblico.** Per conferire solo il TFR, indica `employee_rate` zero e `tfr_to_fund`: né datore né lavoratore versano la quota ordinaria, ma resta la quota contrattuale prevista per chi non aderisce volontariamente (Previambiente art. 65 c. 12: 15 €). Questa scelta è ammessa solo ai dipendenti privati per Perseo Sirio ed Espero. Perseo Sirio nei CCNL delle amministrazioni pubbliche versa l'1% del datore e almeno l'1% del lavoratore sulla base TFR. Per il dipendente pubblico con `Employment.public_end_of_service` `tfr_inps`, la Gestione Dipendenti Pubblici INPS accantona virtualmente il TFR e lo paga alla cessazione: il calcolo non registra TFR, la decisione riporta `tfr_to_fund` come `notional`. Anche l'1.5% dell'optante è virtuale e non calcolato. Fondo Scuola Espero nei CCNL scuola e per i dirigenti scolastici segue la stessa regola (1% + 1%, 1.2% virtuale dell'optante). La dirigenza Istruzione e Ricerca prevede entrambi: indica il fondo scelto.
 
-A worker who confers the TFR alone states `employee_rate` zero (with
-`tfr_to_fund`): neither side contributes, the TFR goes to the fund, and a
-contractual contribution owed to a worker not enrolled voluntarily is owed
-(Previambiente art. 65 c. 12: 15 EUR). A public employee cannot: Perseo
-Sirio and Espero allow it to the private employees alone.
-
-Perseo Sirio, on the CCNLs of the public administrations, pays 1% employer
-and at least 1% employee of the TFR base. The TFR a public employee confers
-is not paid to the fund: INPS Gestione Dipendenti Pubblici accrues it
-notionally and pays it at the termination: with
-`Employment.public_end_of_service` `tfr_inps` the run posts no TFR, and the
-pension decision records `tfr_to_fund` as `notional`. The 1.5%
-of an optant is notional too and not computed. Fondo Scuola Espero, on the
-school CCNL and for the dirigenti scolastici, works the same way (1% + 1%,
-the 1.2% of an optant notional); the dirigenza Istruzione e Ricerca holds
-both funds and the enrolment names one.
-
-Cometa computes on the contractual minimum of the level
-(`contribution_base` `contractual_minimum`, the base salary of the pay
-chain): employer 2%, employee at least 1.2%. A higher employee rate goes on
-the TFR base (`employee_base_above_minimum`). A member enrolled after 5
-February 2021 (orafi: after 31 December 2021) before turning 35 has an employer rate of 2.2%: state it in
-`PensionFundEnrolment.young_member`. Left `None`, the run uses 2% and has
-the issue `pension_fund_young_member_unknown`. The 40% TFR quota of a worker
-employed before 28 April 1993 is `tfr_share` 0.4.
+**Cometa.** `contribution_base` `contractual_minimum` usa la paga base della catena retributiva del livello: datore 2%, lavoratore almeno 1.2%. L'aliquota del lavoratore sopra il minimo usa la base TFR (`employee_base_above_minimum`). Per chi si iscrive dopo il 5 febbraio 2021 (orafi: dopo il 31 dicembre 2021) prima dei 35 anni, il datore versa il 2.2%: indica la condizione con `PensionFundEnrolment.young_member`. Con `None` usa il 2% e segnala `pension_fund_young_member_unknown`. Per il lavoratore assunto prima del 28 aprile 1993, il conferimento del 40% del TFR è `tfr_share` 0.4.
 
 ```python
 --8<-- "docs/examples/pension_fund/example.py"
 ```
 
-**API reference:** [`Employment`](../api/ccnl_engine.md),
-[`WorkerCategory`](../api/inputs.md)
+**Riferimenti API:** [`Employment`](../api/ccnl_engine.md), [`WorkerCategory`](../api/inputs.md)

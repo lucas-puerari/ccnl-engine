@@ -1,114 +1,70 @@
-# Architecture rules
+# Regole di architettura { #architecture-rules }
 
-Use these rules to check imports and public exports. For example, work events are exported from `ccnl_engine.events`.
+Usa questa pagina per controllare import ed esportazioni pubbliche. Per esempio, gli eventi di lavoro si importano da `ccnl_engine.events`. Il [contratto di architettura](architecture-contract.md) fissa una radice per concetto, directory per dominio e file per ruolo.
 
-The [Architecture contract](architecture-contract.md) fixes the layout: one
-root per concept, directories named after domains, files named after roles.
+La facciata è in `api.py`; alla radice trovi `errors`, `types` e `validators`. Il ruolo del file determina il livello:
 
-The facade sits in `api.py`, the shared `errors`, `types` and `validators`
-modules at the root. Each file is named by its role, and the role places it
-on a layer:
-
-| Layer | Roles |
+| Livello | Ruoli e compiti |
 |---|---|
-| application | `services`, `handlers`: use cases and orchestration |
+| application | `services`, `handlers`: casi d'uso e coordinamento |
 | service | `ports`, `repositories`, `loaders`, `serializers` |
 | domain | `models`, `types`, `inputs`, `requests`, `results`, `policies`, `rules`, `validators`, `facade` |
 
-Imports under `if TYPE_CHECKING:` do not count: they never run.
+Gli import sotto `if TYPE_CHECKING:` non contano: non vengono eseguiti.
 
-## Import direction
+## Direzione degli import { #import-direction }
 
 ```text
 api -> application -> service -> domain
        application -> domain
 ```
 
-- `domain` imports only `domain`; `service` never imports `application`.
-- `api` imports `application`, plus metadata such as the bundle version; it
-  never reaches a loader directly.
-- Only the package root `ccnl_engine/__init__.py` and the public namespaces
-  import `api`.
-- A concept imports only concepts of its own tier or of a lower one
-  (orchestration, computation, norms: see
-  [Dependency tiers](architecture-contract.md#dependency-tiers)); cycles
-  inside a tier are allowed. `scripts/architecture/check.py` enforces
-  the tiers, with the upward imports the contract lists by module, and the
-  500-line limit of a module against a shrink-only baseline; `make check`
-  and CI run it.
-- `ccnl_engine.version`, which holds the engine and bundle versions, and
-  the bundle series in `bundle/facade.py` are metadata: any layer except `domain` may import them. A package
-  `__init__.py` holds a docstring only, except the package root and
-  `ccnl_engine.catalog`, which hold the public namespaces.
+- `domain` importa solo `domain`; `service` non importa `application`.
+- `api` importa `application` e metadati come la versione del bundle, mai direttamente un loader.
+- Solo `ccnl_engine/__init__.py` e i namespace pubblici importano `api`.
+- Un concetto importa concetti dello stesso livello o di uno inferiore: orchestrazione, calcolo, norme. Vedi [livelli delle dipendenze](architecture-contract.md#dependency-tiers). Sono ammessi cicli nello stesso livello. `scripts/architecture/check.py` controlla livelli, eccezioni agli import verso l'alto elencate per modulo nel contratto e limite di 500 righe per modulo rispetto a una baseline che può solo ridursi. Lo eseguono `make check` e CI.
+- `ccnl_engine.version` contiene le versioni del motore e del bundle. La serie del bundle sta in `bundle/facade.py`. Ogni livello tranne `domain` può importare questi metadati. Gli `__init__.py` contengono solo una docstring, salvo la radice e `ccnl_engine.catalog`, che espongono i namespace pubblici.
 
-## Public API
+## API pubblica { #public-api }
 
-The public API is the package root `ccnl_engine` and five namespace modules
-next to it. They only re-export names defined in the concepts.
+L'API pubblica comprende `ccnl_engine` e cinque moduli namespace. Riesportano soltanto nomi definiti nei concetti.
 
-| Module | Rule |
+| Modulo | Cosa espone |
 |---|---|
-| `ccnl_engine` | The common path: `PayrollEngine`; the types a caller builds for `calculate_period` and the year plans on the common path (`PeriodInput`, `PeriodFacts`, `PayrollRun`, `Employment`, `EmployerProfile`, `Headcount`, `CompetenceYearPlan`, `TaxYearPlan`); what those calls return (`PeriodResult`, `CompetenceYearResult`, `TaxYearResult`); every `CcnlEngineError` subclass, since a caller catches them; `engine_version` |
-| `ccnl_engine.inputs` | Every other fact a caller passes in: optional fields of the root inputs, tax facts, calendar, engine mode, opening state and imported balances |
-| `ccnl_engine.events` | Work events of `PeriodFacts.events` and the types an event needs |
-| `ccnl_engine.results` | Types read from a result: assurance, blockers, decisions, limitations, capability gaps, ledger accounts, remittance |
-| `ccnl_engine.catalog` | What the engine covers before any run: bundled contracts, ruleset identity and readiness, capability catalog |
-| `ccnl_engine.repository` | Repository interfaces and adapters for loading rulesets |
+| `ccnl_engine` | Percorso comune: `PayrollEngine`; input per `calculate_period` e piani annuali (`PeriodInput`, `PeriodFacts`, `PayrollRun`, `Employment`, `EmployerProfile`, `Headcount`, `CompetenceYearPlan`, `TaxYearPlan`); risultati (`PeriodResult`, `CompetenceYearResult`, `TaxYearResult`); ogni sottoclasse di `CcnlEngineError`, che chi chiama può intercettare; `engine_version` |
+| `ccnl_engine.inputs` | Altri dati da passare: campi opzionali degli input principali, dati fiscali, calendario, modalità del motore, stato iniziale e saldi importati |
+| `ccnl_engine.events` | Eventi di lavoro di `PeriodFacts.events` e tipi necessari agli eventi |
+| `ccnl_engine.results` | Tipi da leggere nel risultato: garanzie, blocchi, decisioni, limiti, funzioni mancanti, conti del registro e versamenti |
+| `ccnl_engine.catalog` | Contratti inclusi, identità e stato di verifica dell'insieme di regole, catalogo delle funzioni, prima dell'esecuzione |
+| `ccnl_engine.repository` | Interfacce e adattatori del repository per caricare insiemi di regole |
 
-- A name lives in exactly one of the six modules: no alias, no second
-  import path. A new public name goes to a namespace unless it is needed by
-  the one-request example of the root docstring or is an error.
-- A type reachable from a public type that a caller never builds, matches on
-  or catches (state internals, pay item variants) stays internal.
-- `tests/integration/ccnl_engine/api/test_public_exports.py` pins each
-  `__all__`, keeps the modules disjoint and keeps README, `docs/examples` and
-  the wheel smoke test on these six modules.
-- `tests/integration/ccnl_engine/api/test_reference.py` keeps `docs/api/`
-  on the same names: one directive per public name, none on an internal
-  module.
+Ogni nome ha un solo percorso tra i sei moduli: niente alias. Aggiungi un nome al namespace pertinente, salvo che serva all'esempio con una richiesta nella docstring della radice o sia un errore. Restano interni i tipi raggiungibili dai tipi pubblici che chi chiama non costruisce, non usa nel pattern matching né intercetta, come stato interno e varianti delle voci paga.
 
-## Domain purity
+`tests/integration/ccnl_engine/api/test_public_exports.py` fissa ogni `__all__`, verifica che i moduli non si sovrappongano e vincola README, `docs/examples` e test smoke del wheel ai sei moduli. `tests/integration/ccnl_engine/api/test_reference.py` allinea `docs/api/`: una direttiva per nome pubblico, nessuna per moduli interni.
 
-Domain modules perform no I/O: no `importlib.resources`, no `pathlib`, no
-`open()`, no `json.load()` and no `.read_text()`, `.read_bytes()` or
-`.open()` calls. Reading bundled data is a `service` concern.
+## Purezza del dominio { #domain-purity }
 
-## Source layout
+I moduli `domain` non fanno I/O: niente `importlib.resources`, `pathlib`, `open()`, `json.load()`, `.read_text()`, `.read_bytes()` o `.open()`. I dati inclusi si leggono nel livello `service`.
 
-- A directory is a plain domain name from the "Directory names" section of
-  the [glossary](../domain/glossary.md); right below the package root only a
-  concept. A file is exactly a technical role, or a root module (`api`,
-  `inputs`, `events`, `results`, `errors`, `version`). Depth is not limited.
-  `scripts/architecture/check.py` enforces the file names: the modules
-  named otherwise before the gate are listed in `scripts/architecture/names.json`,
-  a list that can only shrink (rename one to its role, then run
-  `--update-baseline`).
-- `knowledge/` holds data only: the JSON resources and their manifest.
-- Every directory holding Python sources has an `__init__.py`.
+## Struttura dei sorgenti { #source-layout }
 
-## Size limits
+- Una directory ha un nome di dominio della sezione "Directory names" del [glossario](../domain/glossary.md). Subito sotto la radice del pacchetto c'è solo un concetto. Un file ha il nome esatto del ruolo tecnico, oppure è un modulo di radice (`api`, `inputs`, `events`, `results`, `errors`, `version`). La profondità non ha limite. `scripts/architecture/check.py` verifica i nomi; `scripts/architecture/names.json` registra i nomi fuori regola nella baseline, che può solo ridursi. Per rinominarne uno secondo il ruolo, esegui `--update-baseline`.
+- `knowledge/` contiene solo risorse JSON e manifest.
+- Ogni directory con sorgenti Python ha un `__init__.py`.
 
-| Rule | Limit | Checked by |
+## Limiti di dimensione { #size-limits }
+
+| Regola | Limite | Controllo |
 |---|---:|---|
-| Lines of a module under `src/ccnl_engine` | 300 | review |
-| Lines of a test module | 500 | review |
-| Statements per function | 40 | Ruff `PLR0915` |
-| Public methods per class | 15 | Ruff `PLR0904` |
-| Cognitive complexity per function | 15 | complexipy (`make complexity`) |
-| Lines of a hand-written Markdown page | 600 | review |
+| Righe di un modulo in `src/ccnl_engine` | 300 | revisione |
+| Righe di un modulo di test | 500 | revisione |
+| Istruzioni per funzione | 40 | Ruff `PLR0915` |
+| Metodi pubblici per classe | 15 | Ruff `PLR0904` |
+| Complessità cognitiva per funzione | 15 | complexipy (`make complexity`) |
+| Righe di una pagina Markdown scritta a mano | 600 | revisione |
 
-A module that outgrows its limit moves part of its content into a subdomain
-directory with the same role file.
+Se un modulo supera il limite, sposta parte del contenuto in una directory di sottodominio con un file dello stesso ruolo.
 
-## Test layout
+## Struttura dei test { #test-layout }
 
-The suite has four categories: `knowledge` (normative oracles, legal
-scenarios, reference and observed payslips), `unit` (one unit, no I/O),
-`integration` (public API, loaders, wiring, scripts, demo) and `mutation`
-(the tests mutmut runs against the money path). Paths mirror the
-module under test and a test file is named after its role:
-`src/ccnl_engine/contribution/naspi/services.py` and
-`tests/mutation/ccnl_engine/contribution/naspi/test_services.py`; see
-[Test tree](architecture-contract-layout.md#test-tree). `tests/README.md`
-holds the rule, the ownership of each level and the role of each data
-folder; `scripts/quality/test_tree/check.py` enforces the mirror.
+La suite distingue `knowledge` (riferimenti normativi, casi legali, cedolini di riferimento e osservati), `unit` (una unità, senza I/O), `integration` (API pubblica, loader, collegamenti, script, demo) e `mutation` (test eseguiti da mutmut sul percorso monetario). I percorsi rispecchiano il modulo e il file prende il nome dal ruolo: `src/ccnl_engine/contribution/naspi/services.py` corrisponde a `tests/mutation/ccnl_engine/contribution/naspi/test_services.py`. Vedi [albero dei test](architecture-contract-layout.md#test-tree). `tests/README.md` definisce regole, responsabilità dei livelli e cartelle dati; `scripts/quality/test_tree/check.py` verifica la corrispondenza.

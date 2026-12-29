@@ -210,12 +210,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · impact yes · resolved"
+!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · effetto sugli importi: yes · resolved"
     SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95, text 2008 pp. 48, 53, 57): 100% for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several episodes, the count starting again after five months of work; modelled with SicknessCumulation (review of 2026-12-04).
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).
+    **Come si risolve:** Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).
 
 ### Senza effetto sugli importi
 

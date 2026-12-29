@@ -106,6 +106,8 @@ def test_provenance_table_splits_ccnl_rules_from_fiscal_blocks() -> None:
     """Every rule of a CCNL file counts under the CCNL column, none under fiscal."""
     rules = inventory()
     table = bundle_counts()["provenance-table"]
+    assert "| Stato | Regole dei CCNL | Blocchi fiscali | Totale |" in table
+    assert bundle_counts()["extra-months-assumed"] == "0 su 137"
     ccnl = sum(1 for r in rules if r.file.startswith("agreement/") and r.status)
     fiscal = sum(1 for r in rules if not r.file.startswith("agreement/") and r.status)
     lines = [line for line in table.splitlines() if line.startswith("| `")]

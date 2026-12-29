@@ -90,7 +90,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 21 c. 14 | calcolata, lettura da confermare |
     | Straordinario | Art. 25 c. 3 f | calcolata, lettura da confermare |
     | Straordinario | Art. 27 c. 3 | calcolata, lettura da confermare |
-    | Straordinario | Table B4, PDF p. 24 | calcolata |
+    | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 24 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

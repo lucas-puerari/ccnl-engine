@@ -1,644 +1,177 @@
-# Absence and termination events
+# Assenze e cessazione
 
-Use these event rules to price leave and termination. For example, a maternity episode is passed to each regular run it touches.
+Usa questi eventi per calcolare assenze e cessazione. Per esempio, passa un episodio di maternità a ogni esecuzione ordinaria il cui mese è interessato.
 
-## Other events
+## Altri eventi { #other-events }
 
-### Maternity and paternity leave
+### Congedo di maternità e paternità { #maternity-and-paternity-leave }
 
-A `MaternityLeaveEvent` or a `WorkInjuryEvent` is one absence over its
-days, like a sickness episode: pass the same event to every regular run
-whose month it touches. The run deducts the days at the CCNL daily quota
-(a whole calendar month deducts the whole monthly pay) and posts:
+Passa lo stesso `MaternityLeaveEvent` o `WorkInjuryEvent` a ogni esecuzione ordinaria il cui mese è interessato, come per una malattia. Il motore trattiene i giorni alla quota giornaliera del CCNL; per un mese intero trattiene tutta la paga.
 
-- maternity (D.Lgs. 151/2001 artt. 22-23): the INPS indemnity, 80% of the
-  pay of the month before the leave over thirty plus the daily rateo of the
-  extra months (art. 23 cc. 2 and 4), for every calendar day
-  (`maternity_item`, advanced by the employer, outside the INPS and TFR
-  bases), and the CCNL top-up of the days within its limit
-  (`absence_integration_item`). `MaternityLeaveEvent.maternity_base_pay`
-  (`InpsSicknessBase`) states the pay of the month before; without it the
-  run uses its own monthly pay and has a `missing_fact` blocker on
-  `maternity_base_pay`. The base of an operaia (art. 23 c. 5) and of a month not
-  worked in full is not computed yet: the run uses its own monthly pay
-  under the open engine limitation `maternity_daily_base`. A leave passed in
-  two events, around the birth or for an extension, states in the later one
-  `first_day_of_leave`: the CCNL top-up is counted from there;
-- compulsory paternity leave (D.Lgs. 151/2001 artt. 27-bis and 29): the
-  father's days, ten or twenty for a multiple birth, are deducted one by
-  one and the INPS indemnity, 100% of the same daily base of art. 23, is
-  paid for each of them (`maternity_item`); there is no CCNL top-up.
-  `PaternityLeaveEvent.paternity_base_pay` states the pay of the month
-  before, with the `missing_fact` blocker on `paternity_base_pay` without
-  it; the base of an operaio and of a month not worked in full falls under
-  the open engine limitation `paternity_daily_base`;
-#### Parental leave
-
-Pass the leave span and child birth date; hourly leave also needs the hours
-taken. The run deducts the absence and pays the applicable INPS share.
-
-- parental leave (D.Lgs. 151/2001 artt. 32 and 34): each day of the span,
-  Saturdays, Sundays and holidays included (also those between two pieces
-  with no work resumed in between, which belong to a piece), is deducted
-  as an unpaid
-  absence (`absence_deduction`: out of the INPS and TFR bases, since art.
-  2120 c. 3 c.c. does not list it) and paid back by INPS on the base of
-  art. 23 (`maternity_item`): 80% for the months of the couple the cohort
-  gives (one for leave from 2023 when the last maternity or paternity leave
-  ended, or the child was born, from 2023; two from 2024; three from 2025)
-  within the parent's three months not transferable and while the child is
-  under six, 30% for the rest of those months and the three further months
-  of the couple (nine months for a sole parent). `ParentalLeaveTaken` states
-  the INPS counters before the event, in days, thirty to a month; a calendar
-  month of the span counts as one month. The days beyond the indemnified
-  months are paid 30% when `individual_income` is below 2.5 times the
-  yearly trattamento minimo (art. 34 c. 3), with a `missing_fact` when it is
-  not stated and the limitation `parental_income_condition` in a year whose
-  minimum is not published. `prolonged=True` marks an event that is the
-  prolongation for a child with a serious disability (art. 33, up to three
-  years with the ordinary leave, not checked): every day is paid 30% at any
-  income, outside the counters and outside a CCNL top-up of the ordinary
-  months. Art. 34 c. 2 D.Lgs. 151/2001, in force since 1 January 2026
-  (Normattiva, read on 23 December 2026): "Per tutto il periodo di
-  prolungamento del congedo di cui all'articolo 33 è dovuta alle lavoratrici e
-  ai lavoratori un'indennità pari al 30 per cento della retribuzione". The
-  income limit is only in c. 3, for the further months of art. 32. It starts when the longest parental leave of the parent
-  ends, so it is an event of its own; when it is not stated and the income
-  leaves days unpaid, `parental_prolongation_unstated` names it without
-  blocking. A counter ending inside a calendar month not
-  of thirty days falls under `parental_month_split`, and the base of an
-  operaio or of a month not worked in full under `parental_daily_base`. An
-  unstated `protection_ended_on` that could give more months at 80% is a
-  `missing_fact`. The leave keeps the 13th and the leave accrual (art. 34
-  c. 5), the 13th in full at the employer's charge under the open engine
-  limitation `parental_extra_month_share` (the INPS base already holds its
-  daily rateo); a month on leave takes no INPS minimum base, its days
-  covered by figurative contributions (art. 35 cc. 1-2). The bundle holds no CCNL treatment of the leave: the run is
-  `provisional` with `insured_absence_ccnl_not_modelled`.
-  Adoption is not modelled.
-
-#### Hourly parental leave
-
-Pass `HourlyParentalLeaveEvent` with `hours`, `child_born_on`, `taken`
-and `average_daily_hours`. The run deducts the hours and pays their share
-of the indemnity.
-
-Leave by the hour
-(art. 32 c. 1-ter, `HourlyParentalLeaveEvent`) takes half the average
-daily hours the event states on each day, two such days a day of leave
-(INPS circ. 152/2015 par. 2.2): the hours are deducted at the CCNL hourly
-base as an unpaid absence and each day is paid half the daily indemnity
-at its rate. A national CCNL rule on the hours of a day of leave
-prevails (art. 32 c. 1-bis): `work_rules.parental_hourly` records it, or
-records that the CCNL sets none (the criterion applies, INPS circ.
-152/2015: it applies without a bargaining that regulates the leave
-"compiutamente"). Hours of its own (`day_hours`, from `effective_from`,
-scaled by the part-time ratio when `part_time_scaled`) make each day the
-share its hours are of a day of leave (ARAN: 6 hours); the shares must
-make whole days, and a day that falls in two days of leave takes each
-one's rate for its part. A CCNL that regulates the ways of the leave
-by the hour without setting its hours (`regulated`, e.g. Federmeccanica:
-blocks of 2 or 4 hours) is outside art. 32 c. 1-ter, which applies "In
-caso di mancata regolamentazione [...] delle modalità di fruizione": a
-day of leave is the average daily hours (INPS circ. 152/2015 par. 2.2),
-with no half-day rule and no ban on cumulation. The run records the open
-limitation `parental_hourly_ccnl_rule` while the CCNL has no record. A company or territorial agreement is a fact of the employer
-(`local_hourly_agreement`): unstated, the run is incomplete with the
-missing fact; stated true, it is incomplete with
-`parental_hourly_agreement_unmodelled`, the agreement's rules not being
-held. Under the criterion (recorded CCNL that neither regulates the
-leave nor sets its hours, no local agreement) a day of leave by the hour that is also a day of nursing
-rest (artt. 39-40) is rejected; the hours of artt. 33 c. 2 and 42 c. 1
-have no event of their own.
-
-#### Statutory permits
-
-Pass the permit days or hours and its kind. The result separates the
-absence deduction from the indemnity.
-
-- permits to assist a disabled person (L. 104/1992 art. 33 c. 3, three
-  days a month for each person assisted): the days are deducted at the
-  CCNL daily quota and paid back in full as the INPS indemnity (D.Lgs.
-  151/2001 art. 43: 'pari all'intero ammontare della retribuzione',
-  `maternity_item`), out of the INPS base since figurative contributions
-  cover them (art. 44 c. 2); the 13th and the leave accrual are kept (art.
-  43 c. 2). The TFR base keeps the days, as payroll practice holds, under
-  the open engine limitation `disability_permit_tfr`. Days split into hours
-  (`DisabilityPermitEvent.hours`, at most the three days as hours: weekly
-  hours over the working days of the week, times three, INPS msg.
-  16866/2007, which the engine does not check) are deducted and paid back
-  at the CCNL hourly base of their day, the one an overtime hour without
-  the caller's rate is paid with; where the engine cannot derive it the
-  hours post nothing, with the `incomplete` issue
-  `disability_permit_hours_underived`. The two daily hours of art. 33 cc. 2
-  and 6 (and art. 42 c. 1 D.Lgs. 151/2001), to which art. 33 c. 4 applies
-  the same artt. 43 and 44, are passed as `DisabilityPermitEvent.hours`;
-- the ten hours a year of L. 106/2025 art. 2 (`InsuredPermitKind.MEDICAL`), one event for each person
-  ill, one hour a day at least: INPS pays, for whole hours only, 66.66% of the average hour of the month
-  before, `permit_base_pay` (circ. 152/2025); the CCNL rule `medical_permit` tops it up. The illness and
-  the ten hours over the year are not checked;
-- marriage leave (`InsuredPermitKind.MARRIAGE`, every day in `days`, passed to each run it touches):
-  with the CCNL rule `marriage_leave` INPS owes an operaio seven days (msg. 2951/2023), offset in the
-  run of the first day, and the employer the rest; an impiegato is paid whole by the employer. With
-  `net_basis` the allowance, free of contributions, stands for a higher gross pay. An employer without
-  the family-allowance contribution (CUAF) states no event;
-- daily rests of the first year of a child (D.Lgs. 151/2001 artt. 39-41:
-  two rests of an hour a day, one under six hours of work, half an hour
-  with a nursery of the employer, doubled for a multiple birth; the event
-  states the hours, the engine does not check those limits): the hours
-  are deducted at the CCNL hourly base and paid back in full as the INPS
-  indemnity (art. 43 c. 1, `maternity_item`), out of the INPS base since
-  figurative contributions cover them (art. 44 c. 1); the TFR base keeps
-  them, art. 39 c. 2 counting them as hours worked for the pay. Where the
-  engine cannot derive the hourly base the hours post nothing, with the
-  `incomplete` issue `nursing_rest_hours_underived`;
-- extraordinary leave (D.Lgs. 151/2001 art. 42 c. 5): each day of the
-  span is deducted as an unpaid absence (`absence_deduction`, out of the
-  INPS and TFR bases) and paid back as the INPS indemnity (`maternity_item`):
-  the last monthly pay of fixed and continuous items
-  (`ExtraordinaryLeaveEvent.last_fixed_pay`, a `missing_fact` without it)
-  with the rateo of the extra months, over 365, at most the daily maximum of
-  the year (2026: 119.14; a year the bundle does not list is paid uncapped
-  with `extraordinary_leave_ceiling_unknown`). The divisor falls under the
-  open engine limitation `extraordinary_leave_daily_base`. The span accrues
-  no leave and no 13th (c. 5-quinquies), and a month on leave takes no INPS
-  minimum base (figurative contributions, c. 5-ter);
-#### Weather stops
-
-Pass the stopped days and hours. The run prices the wage guarantee and
-any employer share separately.
-
-- weather stops of a building site (`WeatherStopEvent`, one event a run; CCNL rule
-  `weather_stop`, Edilizia ANCE Artt. 8-9), for a worker paid by the hour, whose
-  hours of stop are not among those worked. The employer advances the wage
-  guarantee (D.Lgs. 148/2015): an hour is the lower of 80% of its pay and the
-  monthly maximum of building over the full-time hours of the month (INPS circ.
-  4/2026, msg. 17610/2012), less 5.84%, up to the hours of the CCNL (150, less
-  `pending_hours`), as a `maternity_item`. On a day past the hours of the CCNL (two)
-  it also pays, for the hours `on_site`, the rest of the pay as an
-  `absence_integration_item`, in the INPS base; unstated, a `missing_fact`
-  `weather_stop_on_site_unknown`. The TFR base takes the pay of all the hours. A year
-  without a published maximum posts nothing (`weather_stop_maximum_unknown`), nor
-  does a CCNL without the rule (`weather_stop_not_modelled`). The recovery of an
-  advance INPS refuses is not modelled;
-#### Work injuries
-
-Pass the injury date and end date. The result separates the waiting period,
-INAIL indemnity and CCNL top-up.
-
-- work injury (D.P.R. 1124/1965 artt. 68, 73, 116-117): the injury day is
-  paid in full and never deducted, the three days after it at the CCNL
-  waiting-period rate (60% by law), from the fourth day the INAIL
-  indemnity, 60% of the daily base to the ninetieth day and 75% after it
-  (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up. A CCNL can have a share of the indemnity advanced
-  (`advanced_shares`): the decision states what INAIL pays the worker
-  (`indemnity_paid_by_insurer`). An apprentice can be owed the net of the
-  INPS contributions of a qualified worker of the level the training leads to
-  (`apprentice_as_qualified`, Chimica affini PMI): the employer adds what INAIL
-  and the pay of the training lack to it. The daily base is the monthly pay over the
-  hourly divisor, times a sixth of the full-time week: the one stated, else that
-  of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
-  in Elettrico, whose 168.60 holds for any week), else 40 hours. It holds a twelfth
-  for each extra month of the CCNL, as the INAIL claim asks, or the amount stated
-  (`WorkInjuryEvent.inail_extra_months_pay`): where the CCNL is silent, the whole
-  indemnity is set against the top-up. The top-up can
-  differ by worker category, also within a
-  sub-sector (`injury_rules_by_category`), and a day from which the text
-  leaves it open is told by the run (`injury_top_up_open`). A CCNL can keep the job of an
-  occupational disease for a time (`disease_days_before`, then no treatment). Where the CCNL
-  withholds the part of the indemnity for the 13th
-  and 14th when it pays them (`extra_months_withheld`), that part
-  stays out of the comparison, and the caller states the daily pay of the ferie
-  in the INAIL base (`inail_ferie_pay`): the run pays those parts and records
-  them. The first is withheld with the extra months, the second as the ferie
-  are taken, each day an equal share of the days left, and at the end of the
-  employment (`LeaveAccount.insurer_ferie`). The engine never derives the
-  ferie: without them the run has a `missing_fact` notice and withholds nothing.
-  Where the employer keeps those parts at once and the worker has the whole
-  indemnity only on the days it is above the treatment (`whole_indemnity_kept`,
-  Logistica art. 63 B cc. 8-9), the run pays them on those days alone.
-
-With a part time agreed on some days of the week (`Employment.work_pattern`) a
-waiting day without work due, paid less than whole, is neither taken off nor paid:
-D.P.R. 1124/1965 art. 73 owes the 60% on such days too, and the monthly pay already
-holds them at more than that. It is a declared reading. A holiday in those days keeps
-its own rule. A limit: from the fourth day a day off is still taken off and paid by
-INAIL.
-
-A top-up on the net pay grosses the insurer share up by the worker's INPS
-rate. A month whose employed days are all indemnified (after the injury
-day) has no INPS minimum base: the days are credited with figurative
-contributions. A month partly indemnified has an undetermined minimum when
-its base is below the bound, as for any other absence.
-
-A CCNL states how long the maternity top-up lasts in one of three ways:
-`integration_days`, `integration_months` (months of the calendar from the first day
-of the leave) or `integration_whole_leave`, when the clause covers the compulsory
-leave with no length of its own. With the last one the top-up follows the dates of
-the event, so a late birth is topped up to its end. The run cannot tell why a leave
-is longer: an extension ordered under D.Lgs. 151/2001 art. 17 is topped up too when
-the event includes it. A following period at another rate has its own length,
-`next_integration_days` or `next_integration_months` (Logistica art. 64: half the
-pay for the sixth month, 28 to 31 days).
-
-With `extra_months_withheld` (Tessile art. 95, nota a verbale n. 1) the part of
-the INPS indemnity for the 13th stays out of what is set against the top-up; the
-run records it, for the days with a top-up, and the run of the 13th withholds it
-as `insurer_ratei_<run>`, as for an illness.
-
-The bundle holds the CCNL treatment of turismo Federalberghi (art. 179:
-100% of the net pay for five months; art. 172: INAIL advanced to permanent
-workers only) and chimica Federchimica (art. 41: 100% of the gross pay for
-five months; art. 40 C: waiting period in full, INAIL advanced and topped
-up to the net pay). Elsewhere the run pays the statutory amounts and is
-`provisional` with the issue `insured_absence_ccnl_not_modelled`; without a
-CCNL daily quota it posts nothing and is `incomplete`
-(`insured_absence_without_daily_quota`). The pay of the month before is the
-monthly pay of the run: its variable pay is not known.
-
-A public administration pays these leaves itself:
-[leaves of a public employee](work-rules-public-leaves.md).
-
-### Notice of termination
-
-Art. 2118 c.c. leaves the notice of an open-ended employment to the
-collective agreement. A CCNL states it in `work_rules.notice`: bands by
-level, cause (`dismissal`, `resignation`) and the longest service in months
-each covers, with the months and days of notice and the indemnity owed in
-its place, in monthly pays. The notice runs from the day after the act is
-received (or, where the CCNL says so, from the next 1st or 16th of a month,
-`starts: first_or_sixteenth`, or the next 1st or 15th, `first_or_fifteenth`; with `first_or_sixteenth_with_gap` it runs from the day after the act and the days up to the next 1st or 16th add to the band, and to the indemnity, as ANIEM art. 71 says; with `fifteenth_or_month_end_with_gap` the band runs from the 15th or the month's last day on or after the start, the days before it added, as Energia e petrolio art. 50 says of a dismissal) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
-the last month corresponding to the day of receipt (one month on an act of
-28 February ends on 28 March; of 31 January, on 28 February), then the
-days of the band. A start a renewal introduced applies from `starts_from`:
-an act received earlier starts the day after (RSA AIOP art. 66, from 11
-December 2026).
-
-The service is measured to the day on the day the act is received: a
-service of five years and ten days is beyond a band "up to 5 years"
-("oltre i cinque anni"). A band with `completed_months` counts completed
-months only, a part of a month dropped, for the ladders that grow by
-completed years (BCC art. 84, ANIA art. 69, the two ARAN dirigenza sanitaria
-texts).
-
-A band in working days (`working_days`, Acconciatura art. 38: "20 giorni
-lavorativi") ends on the day that completes them, Sundays and national
-holidays excluded (Saturdays too on a five-day week). Its indemnity is the
-working days over those of a month, 26 on a six-day week and 22 on a
-five-day one: the same act pays the same amount whatever the weekday it
-arrives on. A notice partly worked pays the working days left over the
-working days of the notice, in the same unit: on ten working days of a
-five-day week from 11 March 2026, leaving on Friday 13 or on Sunday 15 leaves
-the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
-absence that suspends the notice moves its end by the working days it takes.
-
-The absences that suspend a notice are the CCNL's `suspended_by`: `sickness`
-(the documented sickness episodes), `injury` (the work injuries), `ferie`
-(the ferie taken) and `unpaid` (the `AbsenceEvent`s of the run: Confimi art.
-68, "le giornate di mancata prestazione"), for the
-causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
-sickness alone, so a work injury does not move its notice; a clause "nel caso
-di licenziamento" leaves a resignation notice alone.
-
-A CCNL may lengthen a resignation notice after the training the employer gave
-(`training_extensions`; CED art. 194: by level, the hours of training in the 36
-months before the resignation, up to 16 or beyond, and the service). The hours are
-`EmploymentPeriod.training_hours` (0 for none, or when the employer waives the
-longer notice); without them a resignation at a level the training lengthens raises
-`notice_training_unknown`. An extension may name the categories it is for (Tessile
-PMI art. 12: at the second level the impiegati alone).
-
-A band may be for some contractual weekly hours (`weekly_hours_from`,
-`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25 weekly hours,
-8 and 15 below them): it applies to the worker whose `Employment.weekly_hours` fall
-within them, and without the hours the run raises `notice_weekly_hours_unknown`.
-
-A band may be for the acts received within some days (`acts_from`,
-`acts_until`, both inclusive; Pulizia artigianato art. 50: the operai days
-of the 2025 renewal apply to acts from 1 February 2026, the earlier ones
-before): a renewal that changes the notice from a date keeps both ladders.
-
-A clause may count the Saturday of a short week as a working day
-(`saturday_counts` on the band; Cineaudiovisivo art. 2: "il sabato [...] non
-lavorati saranno considerati giorni lavorativi"): the days run Monday to
-Saturday and are paid in twenty-sixths on every week. A band may state on its
-own whether its indemnity is in the TFR base (`tfr_base` on the band, before
-the one of the CCNL; Metalmeccanico artigianato art. 67: the impiegati alone).
-
-At the end of an apprenticeship the notice starts from the day after the
-training: with `apprentice_end_days` where the CCNL names the days, or with
-the band of the level where it sends to the ordinary terms
-(`apprentice_end_by_level`; ANCE annex on the apprenticeship). A worker on a
-fixed term who may resign early (`fixed_term_resignation`) owes no day past
-the agreed term where the clause says so (`within_term`; Alimentari PMI art.
-58): without `FixedTerm.term_ends_on` the run raises `notice_term_unknown`.
-
-| CCNL | Bands | Source |
+| Caso | Indennità e integrazione | Dati e limiti |
 |---|---|---|
-| Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 months; C2, C3, B1: 1 month 15 days, 2 months, 2 months 15 days; D1, D2, C1: 10 days, 20 days, 1 month; up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 5 February 2021, Sez. Quarta, Tit. VIII, Art. 1 |
-| Terziario Confcommercio | dismissal (art. 247) Q and I: 60, 90, 120 days; II and III: 30, 45, 60; IV and V: 20, 30, 45; VI and VII: 15, 20, 20; resignation (art. 254) Q and I: 45, 60, 90; II and III: 20, 30, 45; IV and V: 15, 20, 30; VI and VII: 10, 15, 15; calendar days from the next 1st or 16th; the indemnity is the pay of those days with the ratei of the 13th and 14th (art. 248), out of the TFR base (art. 249) | CCNL Terziario 30 July 2019, artt. 247-249, 254 |
-| Metalmeccanico Confapi | 9, 8, 7: 2, 3, 4 months; 6, 5, 4: 1 month 15 days, 2 months, 2 months 15 days; 3, 2: 10, 20, 30 days; 1: 7, 15, 20 days; the indemnity in the monthly pays of its table (0.33, 0.67, 1; 0.24, 0.5, 0.67 for the days); up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 3 July 2017, Art. 75 |
-| Terziario Confesercenti | the tables, start and indemnity of Terziario Confcommercio on the levels Q, I to VII | CCNL Terziario Confesercenti 12 December 2019, artt. 247-249, 254 |
-| Cooperative sociali | A1, A2, B, C1: 15, 30 days; C2: 30, 45; C3, D1 to E1: 45, 60; E2, F1, F2 and their quadri: 90, 120; up to 3, over 3 years of service; the same for dismissal and resignation | CCNL Cooperative sociali 2023-2025, Art. 33 |
-| Turismo Federalberghi | A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; up to 5, 10, over 10 years of service; the same for dismissal and resignation; the indemnity is the normal pay of the notice (art. 188) | CCNL Turismo 20 February 2010, Art. 187 |
-| Pubblici esercizi FIPE | the table of Turismo, A and B on the quadri Qa and Qb; the indemnity is the normal pay of the notice (art. 209) | CCNL Pubblici esercizi 8 February 2018, Art. 208 |
+| Maternità, D.Lgs. 151/2001 artt. 22-23 | INPS: 80% della paga del mese precedente divisa per trenta, più il rateo giornaliero delle mensilità aggiuntive, art. 23 cc. 2 e 4. Spetta per ogni giorno di calendario come `maternity_item`, anticipato dal datore di lavoro e fuori dagli imponibili INPS e TFR. Il CCNL integra i giorni entro il proprio limite con `absence_integration_item`. | Passa la paga precedente in `MaternityLeaveEvent.maternity_base_pay` (`InpsSicknessBase`). Se manca, il motore usa la paga del mese e segnala il blocco `missing_fact` su `maternity_base_pay`. Non calcola ancora la base dell'operaia, art. 23 c. 5, né quella di un mese lavorato solo in parte: usa la paga corrente e segnala `maternity_daily_base`. Se dividi il congedo in due eventi, per nascita o proroga, indica `first_day_of_leave` nel secondo: da lì decorre il limite dell'integrazione. |
+| Paternità obbligatoria, D.Lgs. 151/2001 artt. 27-bis e 29 | Trattiene separatamente i dieci giorni, venti per parto plurimo. INPS paga il 100% della base giornaliera dell'art. 23 come `maternity_item`. Nessuna integrazione CCNL. | Indica la paga precedente con `PaternityLeaveEvent.paternity_base_pay`, altrimenti `missing_fact` su `paternity_base_pay`. Per un operaio o un mese incompleto resta il limite `paternity_daily_base`. |
 
-The table shows examples, not the list: 125 CCNLs state a notice, each on
-its contract page. A CCNL that states none raises the `incomplete` rule
-issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
+Il CCNL definisce la durata dell'integrazione di maternità con `integration_days`, `integration_months` (mesi di calendario dal primo giorno) oppure `integration_whole_leave` (tutto il congedo obbligatorio). Nell'ultimo caso il motore segue le date dell'evento, anche se il parto è tardivo o l'evento include una proroga disposta dall'art. 17 D.Lgs. 151/2001: non conosce il motivo della durata. Un periodo successivo con aliquota diversa usa `next_integration_days` o `next_integration_months` (Logistica art. 64: metà paga nel sesto mese, da 28 a 31 giorni).
 
-#### When to send the event
+Con `extra_months_withheld` (Tessile art. 95, nota a verbale n. 1), la quota INPS relativa alla tredicesima non riduce l'integrazione. Il motore la registra nei giorni integrati e la trattiene nel cedolino della tredicesima come `insurer_ratei_<run>`, come nella malattia.
 
-Send `NoticeIndemnityEvent(received_on=...)` on the last employment month's run.
-Set `EmploymentPeriod.ended_by` and, where needed, `just_cause` to tell the
-engine who owes notice. The CCNL selects the band by level and length of service.
+Il bundle contiene il trattamento di Turismo Federalberghi (art. 179: 100% della paga netta per cinque mesi; art. 172: anticipo INAIL solo ai dipendenti a tempo indeterminato) e Chimica Federchimica (art. 41: 100% della paga lorda per cinque mesi; art. 40 C: carenza interamente pagata, INAIL anticipata e integrazione fino al netto). Altrove il motore paga gli importi di legge e segnala `provisional` con `insured_absence_ccnl_not_modelled`. Senza quota giornaliera CCNL non registra importi e segnala `incomplete` con `insured_absence_without_daily_quota`. Usa come paga precedente quella mensile del cedolino: la parte variabile non è nota.
 
-#### Who owes notice
+Per la pubblica amministrazione, che paga direttamente questi congedi, vedi [congedi dei dipendenti pubblici](work-rules-public-leaves.md).
 
-The event pays the indemnity of the notice not worked when the employer owes it,
-by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause`; a
-`missing_fact` when not stated): a dismissal without just cause or a death (art. 2118
-c.c.; a band of its own where the CCNL has one, FISM art. 90), a resignation for just
-cause (art. 2119 c. 1). A dismissal for just cause and a mutual agreement owe none; a
-resignation without just cause makes the worker owe the unworked days at the measure of
-the indemnity, or at the monthly pay without the ratei of the extra months where the
-clause names that pay alone (`worker_debt_without_ratei`; Farmacie private art. 75): the
-employer states whether it withholds them (`NoticeIndemnityEvent.withheld_from_worker`,
-else `notice_owed_by_worker` names the fact), and the run then takes them off the net
-pay left after every other line, the TFR settled included, without moving the INPS base,
-the IRPEF taxable income or the TFR accrued (provisional: no INPS or Agenzia delle
-Entrate text rules on it); what the net does not cover is `notice_worker_debt_residual`;
-when the employer ended the notice of the resignation early by its own choice
-(`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the employer
-owes the days left where the CCNL says so (`early_end_indemnity: true`; Commercio art.
-256) and nothing where it says that (`false`; FISM art. 88), else the run raises
-`notice_early_end_rule_missing`; who resigns without notice soon after the firm changed
-owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing and is paid a part of
-the indemnity of a dismissal where the CCNL says so (`ownership_change`; Unionchimica
-art. 49: a third to the quadri, within 90 days), taxed apart and out of the INPS and TFR
-bases, while a dismissal then doubles the notice (`ownership_doubling`; Portieri art.
-143); a resignation's resignation band needs the same facts as a dismissal (a CCNL
-notice, the service, the role when a band of the level is for roles), else the issue of
-the missing fact and no debt stated. The notice of an intermittent worker may be a share
-of the hours of the last year (`notice.intermittent`; FISM annex 4), which
-`NoticeIndemnityEvent.hours_worked_last_year` states.
-Where the CCNL makes the worker who leaves a fixed-term contract early, or is dismissed
-for his own fault, owe the pay left to the term (`fixed_term_end.worker_owes`; Turismo
-arts. 211 and 262 cc. 2-3), the same statement decides whether the run withholds it; a
-dismissal for just cause makes that debt only with
-`EmploymentPeriod.disciplinary_dismissal=True`. A level whose every band is for some
-categories (Tabacco art. 39: level 3B holds impiegati and operai), those of a role the
-worker does not hold left out (Vetro art. 73: the qualifica speciale), needs the
-category (`Employment.category`); without it the run raises `notice_category_unknown`. A
-band in working days on an unstated week (`Employment.full_time_week_days`) counts six
-days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included.
+#### Congedo parentale { #parental-leave }
 
-#### How the amount is measured
+Passa l'intervallo e la data di nascita del figlio. Il motore trattiene l'assenza e paga la quota INPS spettante.
 
-The
-band is that of the service on the day of the act; the indemnity is its monthly pays on
-the monthly pay of art. 2121 c.c., times the share of the notice not worked, counted in
-the unit of the band (calendar days, or working days for a band in working days), with
-the decision `notice_indemnity_due` (inputs `notice_days`, `unworked_days`,
-`indemnity_months`, `monthly_pay`); a notice worked to its end gives `notice_worked` and
-no item. It is in the INPS base (art. 12 c. 4 lett. b L. 153/1969: "fatta salva
-l'imponibilità dell'indennità sostitutiva del preavviso") and out of the TFR base unless
-the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non rientra nella
-base di computo del T.f.r." (Cass. 19 January 2023 n. 1581, after Cass. 21216/2009 and
-17248/2015). The monthly pay counts the ratei of the extra months, as art. 2121 c.c.
-includes every continuing element: each element of the monthly pay times the payments a
-year that pay it, over twelve. An allowance paid twelve times a year adds no rateo, an
-EDR paid in the 13th and not in the 14th adds one, and the seniority none for an extra
-month it does not enter.
+* D.Lgs. 151/2001 artt. 32 e 34: contano tutti i giorni, inclusi sabati, domeniche e festivi. Anche i giorni tra due periodi senza ripresa del lavoro appartengono a un periodo. La trattenuta `absence_deduction` resta fuori dagli imponibili INPS e TFR (art. 2120 c. 3 c.c. non include il congedo); l'indennità sulla base dell'art. 23 è `maternity_item`.
+* L'80% spetta nei mesi della coppia previsti dalla coorte: uno per congedi dal 2023 se l'ultimo congedo di maternità o paternità è terminato, o il figlio è nato, dal 2023; due dal 2024; tre dal 2025. Vale entro i tre mesi non trasferibili del genitore e prima dei sei anni del figlio. Il resto di quei mesi e gli altri tre mesi della coppia sono al 30%; per il genitore solo sono nove mesi.
+* In `ParentalLeaveTaken` indica i contatori INPS prima dell'evento in giorni: trenta fanno un mese; un mese di calendario interamente coperto conta come un mese. Oltre i mesi indennizzati spetta il 30% se `individual_income` è sotto 2,5 volte il trattamento minimo annuo (art. 34 c. 3). Se il reddito manca compare `missing_fact`; se il minimo dell'anno non è pubblicato, `parental_income_condition`.
+* Con `prolonged=True` indichi il prolungamento per figlio con disabilità grave, art. 33. Tutti i giorni sono al 30% indipendentemente dal reddito, fuori dai contatori e dall'integrazione CCNL dei mesi ordinari. Può durare fino a tre anni insieme al congedo ordinario, limite non verificato. L'art. 34 c. 2 D.Lgs. 151/2001, in vigore dal 1 gennaio 2026 (Normattiva consultata il 23 dicembre 2026), prevede il 30% per tutto il prolungamento; il limite di reddito del c. 3 vale solo per i mesi ulteriori dell'art. 32. Il prolungamento comincia alla fine del congedo parentale più lungo del genitore: passa un evento distinto. Se non lo indichi e il reddito lascia giorni non pagati, `parental_prolongation_unstated` non blocca.
+* Un contatore che finisce in un mese di calendario diverso da trenta giorni rientra nel limite `parental_month_split`. La base dell'operaio o di un mese incompleto genera `parental_daily_base`. Se `protection_ended_on` non è indicato e potrebbe dare altri mesi all'80%, compare `missing_fact`.
+* Restano i ratei di tredicesima e ferie, art. 34 c. 5. Il datore sostiene tutta la tredicesima con il limite `parental_extra_month_share`, benché la base INPS contenga già il rateo giornaliero. Nel mese interamente in congedo non si applica il minimale INPS; i contributi sono figurativi, art. 35 cc. 1-2. Il bundle non descrive il trattamento CCNL: esito `provisional`, `insured_absence_ccnl_not_modelled`. L'adozione non è modellata.
 
-#### Tax and contributions
+#### Congedo parentale a ore { #hourly-parental-leave }
 
-It is taxed apart (art. 17 c. 1 lett. a TUIR), net of its
-employee INPS, at the rate of the TFR settlement of the run (art. 19 c. 2); its INPS is
-no deduction of the ordinary taxable. That INPS is the share of the employee INPS of the
-run in proportion to the indemnity, not a second computation: an indemnity that is all
-the pay of the run takes the whole of it, and the ordinary taxable is zero. Without a
-TFR settlement taxed in the run, nothing is withheld on it and the run raises
-`notice_indemnity_tax_rate_unknown`. An employer that is not a withholding agent (a
-household, for the domestic CCNLs) withholds nothing on it: the decision is
-`not_withholding_agent` and no rate is asked.
+Passa `HourlyParentalLeaveEvent` con `hours`, `child_born_on`, `taken` e `average_daily_hours`. Il motore trattiene le ore alla base oraria CCNL e indennizza la loro quota.
 
-A CCNL may count, for a dismissal notice alone, the months of the worker's titles
-(Commercio, Allegato 6: at most 36; `NoticeIndemnityEvent.conventional_seniority_months`).
+Quando il CCNL non disciplina il congedo a ore né ne fissa le ore, e manca un accordo locale, art. 32 c. 1-ter e INPS circ. 152/2015 par. 2.2, ogni giornata di congedo corrisponde a metà delle ore medie giornaliere indicate: due mezze giornate fanno un giorno. A ogni giornata spetta metà dell'indennità giornaliera alla sua aliquota. Prevale una regola nazionale CCNL sulle ore della giornata (art. 32 c. 1-bis): `work_rules.parental_hourly` la indica oppure dichiara che manca. Se il CCNL indica `day_hours` da `effective_from`, il motore le rapporta al part time con `part_time_scaled` e calcola la quota di giornata. Le quote devono formare giorni interi; se una giornata cade in due giorni di congedo, ogni parte usa la propria aliquota (ARAN: 6 ore).
 
-An interest on a TFR paid past a term (`WorkRules.late_tfr_interest`; Commercio
-art. 255: 45 days, official rate plus two points) is posted at
-`TerminationTFREvent.official_rate`, by the day, taxed at the rate of the TFR;
-without it, the notice `tfr_late_interest_rate_unstated` does not block.
+Se il CCNL disciplina le modalità ma non le ore (`regulated`, per esempio Federmeccanica: blocchi di 2 o 4 ore), non vale il criterio dell'art. 32 c. 1-ter, riservato alla mancata regolamentazione delle modalità: un giorno di congedo equivale alle ore medie giornaliere (INPS circ. 152/2015 par. 2.2), senza regola della mezza giornata né divieto di cumulo. Senza scheda CCNL compare `parental_hourly_ccnl_rule`. L'accordo aziendale o territoriale è un dato del datore (`local_hourly_agreement`): se manca l'esito è incompleto con `missing_fact`; se è presente l'accordo, è incompleto con `parental_hourly_agreement_unmodelled`, perché mancano le sue regole. Con criterio delle mezze giornate e senza accordo locale, non puoi usare nello stesso giorno riposi per allattamento (artt. 39-40); le ore degli artt. 33 c. 2 e 42 c. 1 non hanno un evento proprio.
 
-### NASpI contribution on the end of the employment
+#### Permessi di legge { #statutory-permits }
 
-The run that closes an open-ended employment or an apprenticeship (the
-regular run of the month of `EmploymentPeriod.ended_on`, or a termination
-run) posts the contribution of L. 92/2012 art. 2 cc. 31-32 as an employer
-contribution (`naspi_dismissal`): 41% of the monthly NASpI maximum of the
-year of the last day (1584.70 EUR in 2026, INPS circ. 4/2026) for each
-twelve months of service in the last three years. A month of at least 15
-calendar days counts whole, and the yearly amount is divided by 12 and
-multiplied by the months, the cent cut off (INPS circ. 44/2013 par. 2 and
-note 6): 1949.19 EUR for 36 months in 2026. It is owed on a dismissal and
-on a resignation for just cause; a resignation without just cause, a mutual
-agreement, a death and the end of a fixed-term contract owe none (circ.
-44/2013 par. 1). A domestic employment never owes it (INPS circ. 25/2013 p.
-3: "non sia applicabile al rapporto di lavoro domestico"); the household
-funds the NASpI within its hourly contributions. An unstated `ended_by`, or `just_cause` of a resignation,
-is a `missing_fact`; a year without a maximum in the bundle raises
-`naspi_dismissal_rule_missing`. A run of the same employment that closed it
-before keeps the contribution. The cases the request cannot state (the
-maternity protection, the conciliation, the collective dismissal of c. 35,
-the exclusions of c. 34) are the limitation `naspi_dismissal_exceptions`,
-on the employer cost only.
+Passa giorni o ore e tipo di permesso. Il risultato separa la trattenuta dall'indennità.
 
-### INAIL premium
+* L. 104/1992 art. 33 c. 3: tre giorni al mese per ogni persona assistita. Trattenuta alla quota giornaliera CCNL, indennità INPS piena (D.Lgs. 151/2001 art. 43, `maternity_item`), fuori dall'imponibile INPS perché coperta da contributi figurativi (art. 44 c. 2). Restano ratei di tredicesima e ferie (art. 43 c. 2). Il TFR include i giorni secondo la prassi, con limite `disability_permit_tfr`. Per ore (`DisabilityPermitEvent.hours`) valgono al massimo tre giorni convertiti in ore: ore settimanali divise per i giorni lavorativi della settimana, per tre (INPS msg. 16866/2007), limite non verificato. La trattenuta e l'indennità usano la base oraria CCNL del giorno, quella dello straordinario senza aliquota passata dal chiamante. Se non è ricavabile, nessun importo e `incomplete` con `disability_permit_hours_underived`. Usa le ore anche per i due riposi giornalieri dell'art. 33 cc. 2 e 6 e dell'art. 42 c. 1 D.Lgs. 151/2001, cui l'art. 33 c. 4 applica gli artt. 43 e 44.
+* L. 106/2025 art. 2: `InsuredPermitKind.MEDICAL` concede dieci ore annue, un evento per ogni malato, almeno un'ora al giorno. INPS paga solo ore intere al 66,66% della media oraria del mese precedente indicata in `permit_base_pay` (circ. 152/2025); `medical_permit` integra secondo il CCNL. Il motore non controlla malattia né tetto annuo.
+* Matrimonio: passa `InsuredPermitKind.MARRIAGE` con tutti i `days` a ogni mese interessato. Con `marriage_leave`, INPS paga sette giorni all'operaio (msg. 2951/2023), compensati nel cedolino del primo giorno; il datore paga il resto. Per l'impiegato paga tutto il datore. Con `net_basis` l'assegno esente da contributi sostituisce una paga lorda maggiore. Se il datore non versa il contributo CUAF, non passare l'evento.
+* Riposi nel primo anno del figlio, D.Lgs. 151/2001 artt. 39-41: due riposi di un'ora al giorno, uno se il lavoro dura meno di sei ore, mezz'ora con asilo del datore, raddoppiati nel parto plurimo. Passa le ore: il motore non verifica i limiti. Trattiene alla base oraria CCNL e paga tutto come INPS (`maternity_item`, art. 43 c. 1), fuori dall'imponibile INPS per contributi figurativi (art. 44 c. 1); restano nel TFR perché l'art. 39 c. 2 le considera lavorate per la paga. Senza base oraria ricavabile, nessun importo e `incomplete` con `nursing_rest_hours_underived`.
+* Congedo straordinario, D.Lgs. 151/2001 art. 42 c. 5: ogni giorno è `absence_deduction` fuori da INPS e TFR, compensato dall'INPS con `maternity_item`. Passa l'ultima paga mensile fissa e continuativa in `ExtraordinaryLeaveEvent.last_fixed_pay`, altrimenti `missing_fact`. Il motore aggiunge i ratei delle mensilità aggiuntive, divide per 365 e applica il massimo giornaliero dell'anno (2026: 119,14 €). Se il bundle non ha il massimo paga senza tetto con `extraordinary_leave_ceiling_unknown`; il divisore è il limite `extraordinary_leave_daily_base`. Non maturano ferie né tredicesima (c. 5-quinquies); nel mese intero non vale il minimale INPS grazie ai contributi figurativi (c. 5-ter).
 
-A run whose employer states `EmployerProfile.inail_rate`, the rate INAIL
-applies to its position per mille (art. 29 DPR 1124/1965, the INAIL basi di
-calcolo of the year), accrues the premium on the INPS contribution base of
-the run, the same base for both (art. 12 L. 153/1969 as D.Lgs. 314/1997
-art. 6 rewrote it): `base × rate / 1000`, to the cent, an employer
-contribution (`inail`). The yearly self-assessment settles the premium on
-the pay of the year, the sum of the months. Where the sector sets one rate
-by law for a category (the operai agricoli), that rate applies when the
-employer states none. The three cases:
+#### Sospensioni per maltempo { #weather-stops }
 
-| `EmployerProfile.inail_rate` | Premium | Assurance |
+Passa giorni e ore fermati. Il motore separa integrazione salariale e quota del datore.
+
+`WeatherStopEvent` è un evento per cedolino per un lavoratore edile pagato a ore, le ore fermate non sono lavorate (Edilizia ANCE artt. 8-9, `weather_stop`). Il datore anticipa la cassa integrazione, D.Lgs. 148/2015: per ora il minore tra l'80% della paga e il massimo mensile edile diviso per le ore mensili a tempo pieno (INPS circ. 4/2026, msg. 17610/2012), meno il 5,84%. Vale fino alle ore CCNL (150 meno `pending_hours`) come `maternity_item`. In un giorno con più delle due ore di sospensione previste dal CCNL, per le ore `on_site` paga anche la differenza fino alla paga come `absence_integration_item` nell'imponibile INPS; se il dato manca compare `missing_fact` `weather_stop_on_site_unknown`. Il TFR comprende tutte le ore. Senza massimo annuale non registra nulla (`weather_stop_maximum_unknown`); lo stesso vale senza regola CCNL (`weather_stop_not_modelled`). Il recupero di un anticipo rifiutato dall'INPS non è modellato.
+
+#### Infortuni sul lavoro { #work-injuries }
+
+Passa data iniziale e finale dell'infortunio. Il risultato separa carenza, indennità INAIL e integrazione CCNL.
+
+D.P.R. 1124/1965 artt. 68, 73, 116-117: il giorno dell'infortunio resta pagato per intero e non viene trattenuto. I tre giorni seguenti sono pagati alla percentuale CCNL della carenza (60% per legge). Dal quarto al novantesimo giorno l'INAIL paga il 60% della base giornaliera, poi il 75%, come `work_injury_item` se il CCNL prevede l'anticipo del datore. Il CCNL può anticipare solo alcune quote (`advanced_shares`): `indemnity_paid_by_insurer` indica quanto paga direttamente l'INAIL. Il datore aggiunge l'integrazione prevista.
+
+Per un apprendista `apprentice_as_qualified` (Chimica affini PMI), può essere dovuto il netto di un qualificato del livello finale, tenendo conto dei suoi contributi INPS: il datore integra quanto manca tra INAIL e paga dell'apprendistato. La base giornaliera è paga mensile divisa per divisore orario, moltiplicata per un sesto della settimana a tempo pieno: usa la settimana indicata, altrimenti quella del divisore CCNL (Calzaturiero: 169 per 39 ore) o `normal_week` (38 in Elettrico, il cui divisore 168,60 vale per ogni settimana), infine 40 ore. Aggiunge un dodicesimo per ogni mensilità aggiuntiva CCNL, come richiesto dalla denuncia INAIL, oppure l'importo `WorkInjuryEvent.inail_extra_months_pay`. Se il CCNL tace, tutta l'indennità riduce l'integrazione.
+
+L'integrazione può cambiare per categoria anche nella stessa sezione (`injury_rules_by_category`); una durata aperta è segnalata con `injury_top_up_open`. Un CCNL può conservare il posto per malattia professionale fino a `disease_days_before`, poi senza trattamento. Con `extra_months_withheld`, la parte dell'indennità destinata a tredicesima e quattordicesima non riduce l'integrazione quando il datore le paga. Passa anche la paga giornaliera delle ferie compresa nella base INAIL (`inail_ferie_pay`): il motore registra queste quote. Trattiene la prima con le mensilità aggiuntive; paga la seconda quando usi ferie, dividendo ogni volta per i giorni residui, e alla cessazione (`LeaveAccount.insurer_ferie`). Non ricava le ferie da solo: senza dato segnala `missing_fact` e non trattiene nulla. Con `whole_indemnity_kept` (Logistica art. 63 B cc. 8-9) il datore tiene subito quelle quote e il lavoratore riceve l'indennità intera solo quando supera il trattamento: il motore paga le quote solo in tali giorni.
+
+Con part time su alcuni giorni (`Employment.work_pattern`), un giorno di carenza non lavorativo pagato meno dell'intero non viene né trattenuto né pagato: l'art. 73 D.P.R. 1124/1965 riconosce il 60% anche allora, ma la paga mensile già lo copre oltre tale misura. È un'interpretazione dichiarata. Un festivo conserva la propria regola; dal quarto giorno il giorno libero viene comunque trattenuto e indennizzato dall'INAIL. Nell'integrazione al netto il motore aumenta la quota INAIL considerando l'aliquota INPS del lavoratore. Un mese di lavoro in cui tutti i giorni sono indennizzati, dopo il giorno dell'infortunio, non usa il minimale INPS, perché coperto da contributi figurativi. Se solo parte del mese è indennizzata e l'imponibile è sotto il limite, il minimale resta indeterminato, come per altre assenze.
+
+### Preavviso di cessazione { #notice-of-termination }
+
+Passa `NoticeIndemnityEvent(received_on=...)` nell'ultimo cedolino. Imposta `EmploymentPeriod.ended_by` e, se serve, `just_cause`: il motore sceglie fascia per livello e anzianità e determina chi deve il preavviso.
+
+L'art. 2118 c.c. rinvia al CCNL per il tempo indeterminato. `work_rules.notice` contiene fasce per livello, causa (`dismissal`, `resignation`), massimo di anzianità in mesi, durata e indennità in mensilità. Parte il giorno dopo la ricezione dell'atto, o dal successivo 1 o 16 (`starts: first_or_sixteenth`), o 1 o 15 (`first_or_fifteenth`). `first_or_sixteenth_with_gap` parte il giorno dopo la ricezione e somma i giorni fino al prossimo 1 o 16 alla fascia e all'indennità (ANIEM art. 71). `fifteenth_or_month_end_with_gap` parte dal 15 o dall'ultimo giorno del mese non precedente l'inizio e somma i giorni anteriori (Energia e petrolio art. 50, licenziamento). Secondo gli artt. 1187 e 2963 c.c. un mese finisce nel giorno corrispondente alla ricezione dell'atto (28 febbraio: 28 marzo; 31 gennaio: 28 febbraio), poi si sommano i giorni. `starts_from` attiva una nuova decorrenza; gli atti anteriori partono il giorno dopo (RSA AIOP art. 66, 11 dicembre 2026).
+
+Misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese (BCC art. 84, ANIA art. 69, due testi ARAN dirigenza sanitaria). `working_days` (Acconciatura art. 38: 20 giorni lavorativi) esclude domeniche, festivi nazionali e, sulla settimana corta, sabati. L'indennità usa 26 giorni mensili su sei giorni, 22 su cinque, senza dipendere dal giorno dell'atto. Nel preavviso parziale conta i giorni lavorativi residui: dieci dal 11 marzo 2026, uscita venerdì 13 o domenica 15, lasciano sette dal 16 al 24 marzo, pari a 7/10. Le assenze documentate sospensive spostano la scadenza dei giorni lavorativi corrispondenti.
+
+`suspended_by` elenca `sickness` (episodi documentati), `injury`, `ferie`, `unpaid` (`AbsenceEvent`, Confimi art. 68). `suspended_on` limita le cause; default: entrambe. AGIDAE art. 87 c. 2 sospende solo per malattia. Una clausola sul licenziamento non sospende le dimissioni.
+
+Altre condizioni della fascia:
+
+| Campo | Cosa indica e quando serve |
+|---|---|
+| `training_extensions` | Prolunga le dimissioni dopo la formazione del datore (CED art. 194): livello, ore negli ultimi 36 mesi, fino a 16 o oltre, e anzianità. Passa `EmploymentPeriod.training_hours`, anche 0 se nessuna formazione o rinuncia del datore; senza dato compare `notice_training_unknown`. Può valere solo per categorie specifiche (Tessile PMI art. 12: al secondo livello solo impiegati). |
+| `weekly_hours_from`, `weekly_hours_below` | Fasce per `Employment.weekly_hours`: Lavoro domestico art. 40 prevede 15 e 30 giorni da 25 ore settimanali, 8 e 15 sotto. Senza ore: `notice_weekly_hours_unknown`. |
+| `acts_from`, `acts_until` | Estremi inclusi della data di ricezione; consentono due tabelle in un rinnovo (Pulizia artigianato art. 50: per operai nuove durate dal 1 febbraio 2026). |
+| `saturday_counts` | Conta il sabato anche non lavorato come giorno lavorativo, dal lunedì al sabato e in ventiseiesimi (Cineaudiovisivo art. 2). |
+| `tfr_base` | Determina se l'indennità entra nel TFR, prevalendo sul valore CCNL (Metalmeccanico artigianato art. 67: solo impiegati). |
+| `apprentice_end_days`, `apprentice_end_by_level` | Alla fine dell'apprendistato il preavviso inizia il giorno dopo la formazione: durata espressa dal CCNL oppure fascia ordinaria del livello (allegato ANCE). |
+| `fixed_term_resignation`, `within_term` | Per dimissioni anticipate da un tempo determinato, limita il debito alla scadenza (Alimentari PMI art. 58); senza `FixedTerm.term_ends_on` compare `notice_term_unknown`. |
+
+Sono esempi: 125 CCNL hanno regole nelle rispettive pagine. Senza regola, `NoticeIndemnityEvent` genera `incomplete` con `notice_rule_missing`.
+
+| CCNL | Fasce | Fonte |
 |---|---|---|
-| A rate per mille, or `None` with a sector rate for the category | `base × rate / 1000`, in the employer cost | `inail_premium_accrued` decision |
-| `InailCoverage.NOT_APPLICABLE`: no premium is owed on the worker (outside the compulsory insurance, or settled outside the payroll); it prevails over a sector rate | None | `inail_not_applicable` decision; the employer cost is complete |
-| `None` without a sector rate | None | `inail_rate_unknown` issue and a `missing_fact` `inail_rate` blocker on the employer cost only: `is_employer_cost_complete` and `is_payable` are false, `is_net_pay_payable` is not affected |
+| Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 mesi; C2, C3, B1: 1 mese e 15 giorni, 2 mesi, 2 mesi e 15 giorni; D1, D2, C1: 10, 20 giorni, 1 mese. Anzianità fino a 5, fino a 10, oltre 10 anni; uguale per licenziamento e dimissioni. | CCNL 5 febbraio 2021, Sez. Quarta, Tit. VIII, art. 1 |
+| Terziario Confcommercio | Licenziamento (art. 247): Q e I 60, 90, 120 giorni; II e III 30, 45, 60; IV e V 20, 30, 45; VI e VII 15, 20, 20. Dimissioni (art. 254): Q e I 45, 60, 90; II e III 20, 30, 45; IV e V 15, 20, 30; VI e VII 10, 15, 15. Giorni di calendario dal prossimo 1 o 16; indennità con ratei di tredicesima e quattordicesima (art. 248), fuori dal TFR (art. 249). | CCNL Terziario 30 luglio 2019, artt. 247-249, 254 |
+| Metalmeccanico Confapi | 9, 8, 7: 2, 3, 4 mesi; 6, 5, 4: 1 mese e 15 giorni, 2 mesi, 2 mesi e 15 giorni; 3, 2: 10, 20, 30 giorni; 1: 7, 15, 20 giorni. Fino a 5, 10, oltre 10 anni; uguale per entrambe le cause. Indennità in mensilità della tabella: 0,33, 0,67, 1; per i giorni 0,24, 0,5, 0,67. | CCNL 3 luglio 2017, art. 75 |
+| Terziario Confesercenti | Tabelle, decorrenza e indennità di Terziario Confcommercio, livelli Q e da I a VII. | CCNL Terziario Confesercenti 12 dicembre 2019, artt. 247-249, 254 |
+| Cooperative sociali | A1, A2, B, C1: 15, 30 giorni; C2: 30, 45; C3, da D1 a E1: 45, 60; E2, F1, F2 e quadri: 90, 120. Fino a 3 e oltre 3 anni; entrambe le cause. | CCNL Cooperative sociali 2023-2025, art. 33 |
+| Turismo Federalberghi | A e B: 4, 5, 6 mesi; 1: 2, 3, 4 mesi; 2 e 3: 1 mese, 45 giorni, 2 mesi; 4 e 5: 20, 30, 45 giorni; 6S, 6 e 7: 15, 20, 20 giorni. Fino a 5, 10, oltre 10 anni; entrambe le cause. Indennità sulla paga normale del periodo (art. 188). | CCNL Turismo 20 febbraio 2010, art. 187 |
+| Pubblici esercizi FIPE | Tabella Turismo, A e B per quadri Qa e Qb; indennità sulla paga normale (art. 209). | CCNL Pubblici esercizi 8 febbraio 2018, art. 208 |
 
-The INAIL minimum daily pay, the special premiums and the employer's
-own reductions (OT23) are not modelled: they are in the applied rate or
-outside the ordinary position.
+#### Quando passare l'evento { #when-to-send-the-event }
 
-### Unpaid absences and the pay of the month
+Passa l'evento nell'ultimo cedolino, con causa della cessazione e giusta causa quando serve.
 
-A daily quota divides the month by a fixed number (22, 25, 26, 30, or
-hours), and the calendar rarely agrees with it. The engine reads all the
-unpaid absences of the run together, those without `hourly_rate`:
+#### Chi deve il preavviso { #who-owes-notice }
 
-- **No work and no pay in the whole month.** Absences with
-  `no_pay_due=True` that together cover every payable day of the employed
-  month deduct the whole pay of the month: no divisor is needed, so the rule
-  also holds for a part-time worker and for a CCNL without a verified daily
-  quota.
-  For a worker hired or leaving in the month it is the pay of the days
-  employed. It includes the elements no daily quota counts
-  (`absence_relevant` false, the Logistica EDR of 2021), which one day worked
-  keeps whole; so does a holiday of the month paid by itself, on a Sunday or
-  a day off. An element a clause owes all the same (`owed_without_pay`, the
-  Assaeroporti EDR) stays. A territorial element that has lost its days by
-  its own divisor loses only the rest. An absence the employer
-  pays in part (`AbsenceRules.reasons`) never counts. The decision is
-  `whole_month_without_pay`. The payable days are those the divisor counts:
-  an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which
-  nothing is due, and is a whole month. A Saturday counts with 26 and with a
-  stated week of six days (`Employment.full_time_week_days`), every calendar
-  day with 30, and a holiday on a weekday always. Without a verified divisor
-  the days are the Mondays to Saturdays, so an absence of August 2026 starts on
-  Saturday 1 also when that Saturday is not worked. Work on a day left out, or the pay of
-  a holiday on a Sunday or a free Saturday, is paid by itself. The board and
-  lodging in kind of a domestic worker leaves the TFR base whole.
-- **In a month almost empty the days worked are paid their quota.** An
-  absence up to half of the payable days deducts one quota a day. Past half
-  the absences deduct at most the pay less one quota for each payable day not
-  covered, and never less than half of the month deducts. Logistica, 3rd
-  Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
-  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour
-  keeps one hourly quota for each hour worked, counted from the hours the
-  absences state. Terme, level 3, July 2026, 184 hours against 173.33: 176
-  hours of absence deduct 1,640.82, not 1,720.22, and leave the 8 hours worked.
-  The clauses price the hours lost and do not leave work unpaid; their letter
-  alone, the other reading, leaves nothing for that day.
-  [Hours of absence](work-rules-absence-hours.md) under a daily divisor leave one
-  quota to each payable day no absence touches: 176 hours from 1 to
-  30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
-  each date of the absence do not tell the days: the pay is their only limit.
-- **A clause of one quota for each day of absence comes first**
-  (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
-  hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo
-  Confesercenti). A month with a day worked, or one the employer owes (the day
-  of an injury), keeps one quota: the clause prices a day of absence and leaves
-  no work unpaid. Commercio, July 2026, 27 Mondays to Saturdays, 1,843.66 a
-  month: 17 days of absence deduct 17/26, 1,205.47, and
-  26 days 1,772.75, one quota of 70.91 being left. The other reading deducts
-  26/26 and pays nothing for the day worked.
-- **`working_days` are the days the divisor counts.** With 26 they are the
-  Mondays to Saturdays, a holiday on a weekday included: a whole week is six
-  days also for a worker on five. A week stated as five days is deducted as
-  stated, with the non-blocking notice `absence_week_of_five_twenty_sixths`,
-  once per run, which gives both amounts and their difference. Five is right
-  when the Saturday was worked or paid; otherwise end the absence on the
-  Saturday and state six. A payroll that withholds the hours states their rate
-  (`hourly_rate`).
-- **The day of a part-timer is a quota of the pay at his hours.** D.Lgs. 81/2015
-  art. 7 c. 2 proportions the pay; Commercio art. 88 prints the 26th of it, most
-  texts do not name the day of a part-timer and there it is the reading of the
-  engine. It holds for a horizontal part time: `Employment.work_pattern` with
-  hours on every day of the full-time week. Without a pattern the run computes
-  and adds the notice `part_time_day_taken_as_horizontal`; with months, or hours
-  on fewer days, the day is refused, as each is worth more. On uneven hours a
-  long day and a short one deduct the same quota, as for a full-timer: with 6,
-  6, 4, 2 and 2 hours, Pubblici esercizi 4th level, 31.78 each; by the hours of
-  the day they would be 57.65 and 19.22.
-- **A CCNL that deducts by the hour leaves a day worked its hours**, those of
-  `WorkPattern.weekday_hours`. Termali, 20 hours of 40, April 2026: 84 hours
-  absent of 88 leave the four worked at the hourly quota. When a part-timer does
-  not state them, each day has the same hours and absences above half of the pay
-  add the notice `part_time_day_hours_taken_as_even`.
-- **The divisor can depend on the section of the employer.** In the CCNL
-  Logistica a day is 1/22 of the month (art. 61 c. 3) and 1/26 for the firms of
-  Sezione seconda (art. 73 c. 5). When the run needs it and
-  `EmployerProfile.legacy_section_applicable` is not stated, the run divides by
-  22 and is `incomplete` with the missing fact. A month without pay in both
-  sections does not ask it.
+L'indennità copre il preavviso non lavorato. `EmploymentPeriod.ended_by` e `just_cause` sono obbligatori quando pertinenti, altrimenti `missing_fact`. Il datore paga per licenziamento senza giusta causa o morte (art. 2118 c.c.; fascia propria possibile, FISM art. 90), oppure per dimissioni per giusta causa (art. 2119 c. 1). Licenziamento per giusta causa e accordo consensuale non generano indennità. Per dimissioni senza giusta causa deve il lavoratore: importo della fascia oppure sola paga mensile senza ratei aggiuntivi con `worker_debt_without_ratei` (Farmacie private art. 75). Indica se il datore lo trattiene in `NoticeIndemnityEvent.withheld_from_worker`, altrimenti compare `notice_owed_by_worker`. La trattenuta prende il netto residuo dopo tutte le voci, compreso il TFR liquidato, senza cambiare imponibili INPS e IRPEF né TFR maturato: trattamento provvisorio senza istruzioni INPS o Agenzia delle Entrate. L'eccedenza è `notice_worker_debt_residual`.
 
-The second rule is the reading of the engine, modelled on one signed text
-(Attività minerarie operai art. 9 c. 5, the days of presence paid when they do
-not reach half of the month). Turismo art. 150 c. 2 states the opposite: the
-twenty-sixth holds "ivi compresi i casi di trattenuta per assenze non
-retribuite". So does Commercio: art. 214 applies the divisor "in tutti i casi",
-with "l'equivalenza di trattamento sia per le trattenute sia per il pagamento",
-and art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
-assenza" for the unjustified ones, extended here to the others. The week of six
-days is stated by Commercio art. 162 and FIPE art. 134 for the ferie: on
-absences the texts are silent, so the engine only gives the notice.
+Se il datore abbrevia di propria iniziativa il preavviso dopo le dimissioni (`NoticeIndemnityEvent.ended_by_employer`), il lavoratore non deve nulla. Il datore paga i giorni residui con `early_end_indemnity: true` (Commercio art. 256), non li paga con `false` (FISM art. 88); senza regola compare `notice_early_end_rule_missing`. Se la proprietà è cambiata da poco (`NoticeIndemnityEvent.ownership_changed_on`), alcuni CCNL esentano chi si dimette subito senza preavviso e gli pagano parte dell'indennità di licenziamento (`ownership_change`; Unionchimica art. 49: un terzo ai quadri entro 90 giorni). Tale somma è a tassazione separata e fuori da INPS e TFR. Altri raddoppiano il preavviso per licenziamento (`ownership_doubling`; Portieri art. 143). Anche per il debito da dimissioni occorrono CCNL, anzianità e ruolo se la fascia lo richiede: altrimenti compare il dato mancante e nessun debito.
 
-Limits:
+Per lavoro intermittente `notice.intermittent` (allegato 4 FISM) può rapportare il preavviso alle ore dell'ultimo anno, indicate con `NoticeIndemnityEvent.hours_worked_last_year`. Se `fixed_term_end.worker_owes` (Turismo artt. 211 e 262 cc. 2-3) impone la paga fino alla scadenza per dimissioni anticipate del lavoratore o licenziamento per sua colpa, lo stesso dato decide la trattenuta; il licenziamento per giusta causa genera il debito solo con `EmploymentPeriod.disciplinary_dismissal=True`. Se tutte le fasce di un livello dipendono dalla categoria (Tabacco art. 39, livello 3B per impiegati e operai) o escludono un ruolo (Vetro art. 73, qualifica speciale), passa `Employment.category`, altrimenti `notice_category_unknown`. Senza `Employment.full_time_week_days` una fascia lavorativa presume sei giorni e segnala `notice_week_days_assumed` anche con `notice_worked`.
 
-- in a month with fewer payable days than the divisor the days worked are
-  paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
-  days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- beside a sickness or a leave, a CCNL that deducts by the day counts the days
-  of a vertical part time as those of the full-time week;
-- with a week of six days at 1/22 (Logistica, travelling staff), in a month of
-  24 payable days or more and between half and about two thirds of it, the
-  days worked are paid a little less than one quota each: in July 2026 14 days
-  of absence of 27 leave nine quotas for 13 days worked. They are never paid
-  less than the quotas alone would leave (eight);
-- the pay of a holiday on a Sunday or a free Saturday stays in a month without
-  pay: Logistica, 3rd Super, August 2026, 96.56 for Saturday 15 (art. 60),
-  beside the 10.00 of the EDR of 2021. It is left out only in
-  an absence whose `AbsenceEvent.reason` the CCNL names in the holiday rule
-  (`unpaid_reasons`): with no reason stated the holiday is paid, with the
-  notice `holiday_absence_reason_unstated`;
-- a former general warehouse of Logistica (Sezione seconda, art. 78 c. 2) has
-  to state `reason="personal_or_family_leave"` for the unpaid leave it grants
-  for personal or family needs. The holiday on a Sunday is then not paid, and
-  the days leave the ratei of the thirteenth and the fourteenth, the ferie and
-  the TFR; when the leave ends inside the month the notice `leave_in_seniority`
-  asks for the seniority without it. The other firms of the CCNL have no such
-  clause: there the reason changes nothing;
-- the allowances no daily quota counts (the Logistica EDR of 2021, 10.00) stay
-  in a month shared with a sickness or another suspension, as in a month wholly
-  in one parental leave: only absences without pay on every day lose them;
-- a sickness and the suspensions the employer pays (maternity, paternity,
-  injury, recall) keep their own quotas, because their top-up is of the same
-  quota: when those alone deduct more than the pay, the run is refused.
+#### Calcolo dell'importo { #how-the-amount-is-measured }
 
-The same rules hold beside a sickness or another suspension. Its days deduct
-first, at their quota; the leaves the employer does not pay (parental and
-extraordinary) come next, the unpaid absences last, whatever the order of the
-events. Together they never deduct more than the pay less one quota for each
-day paid, and when the leaves cover every payable day, those without employer
-pay take the rest: the pay of the month ends at 0, the INPS and employer
-amounts of the suspension apart. Commercio, July 2026, 1,843.66 a month: a
-parental leave from 1 to 15 deducts 13/26, 921.83, and an absence from 16 to 31
-the other 921.83, not 14/26. Logistica, the 31st worked: the leave deducts
-11/22, 1,062.16, the absence 965.60, and one quota of 96.56 is left. In February 2026, 24 working days, two such leaves
-deduct 850.93 and 992.73. The decision of the absence that takes the rest is
-`rest_of_month_without_pay`. A strike does not take the rest: beside a
-sickness the pay left in a month nobody worked is the issue
-`sickness_month_quota_mismatch`. A day held by one of these leaves and by another
-absence is refused, the hours and the day of an injury apart.
+La fascia dipende dall'anzianità alla ricezione. Il motore usa la paga mensile dell'art. 2121 c.c., le mensilità della fascia e la quota di preavviso non lavorato nella sua unità, giorni di calendario o lavorativi. `notice_indemnity_due` espone `notice_days`, `unworked_days`, `indemnity_months`, `monthly_pay`; se tutto è lavorato restituisce `notice_worked` senza voce. L'indennità entra nell'imponibile INPS (art. 12 c. 4 lett. b L. 153/1969), non nel TFR salvo `tfr_base`: Cass. 19 gennaio 2023 n. 1581, dopo Cass. 21216/2009 e 17248/2015. La paga dell'art. 2121 comprende ogni voce continuativa e i suoi ratei: voce mensile per numero di erogazioni annue diviso dodici. Una voce pagata dodici volte non aggiunge ratei; l'EDR incluso nella tredicesima ma non nella quattordicesima aggiunge un rateo; gli scatti non aggiungono il rateo di una mensilità in cui non entrano.
 
-### Absences are bounded by the pay of the run
+#### Imposte e contributi { #tax-and-contributions }
 
-See [Hours of absence](work-rules-absence-hours.md) for daily and hourly
-bounds. Unpaid absences above monthly pay raise `InvalidInputError`.
-The sick days of `SicknessEpisode` are capped at monthly pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
-an episode raises `InvalidInputError`; on another day of the month one with
-the caller's rate, or in a CCNL that divides the month of a sickness by a quota
-of its own, does not count the days as the sickness does, with
-the `provisional` issue `sickness_with_unpaid_absence`, and when the two
-exceed the pay the run raises `OutOfScopeError` with reason
-`sickness_with_unpaid_absence`. Absences below the pay can still leave less than the IRPEF and
-surtax due on the run (the withholding follows the projected annual income).
-The taxes are then withheld up to the pay left and the rest is carried to
-the next runs of the tax year
-([Fiscal](fiscal.md#pay-that-does-not-cover-the-tax)). A run whose other
-deductions (INPS, substitute tax, recovery installments) exceed the pay
-left still raises `OutOfScopeError` with reason `withholding_shortfall`.
+Tassazione separata, art. 17 c. 1 lett. a TUIR: il motore sottrae i contributi INPS del lavoratore e usa l'aliquota della liquidazione TFR del cedolino, art. 19 c. 2. Questi contributi non riducono l'imponibile ordinario. La loro quota è proporzionale a quella dell'indennità nell'imponibile del mese, non viene ricalcolata: se l'indennità è tutta la paga, assorbe tutti i contributi e l'imponibile ordinario è zero. Senza liquidazione TFR tassata nello stesso cedolino non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`. Un datore non sostituto d'imposta, come una famiglia per lavoro domestico, non trattiene: decisione `not_withholding_agent`, senza richiesta di aliquota.
 
-## Reading the result
+Per il solo licenziamento il CCNL può aggiungere anzianità convenzionale per titoli (Commercio allegato 6: massimo 36 mesi; `NoticeIndemnityEvent.conventional_seniority_months`). L'interesse sul TFR pagato in ritardo (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti) usa `TerminationTFREvent.official_rate`, matura per giorno ed è tassato all'aliquota TFR. Se manca il tasso compare `tfr_late_interest_rate_unstated`, non bloccante.
 
-Each event produces pay items and ledger entries on the period result. A
-condition that lowers the reliability of the result (for example an unknown
-prior-year income) is reported in `result.issues` and blocks
-`result.is_payable`. See [Assurance and payability](../api/results.md#assurance-and-payability).
+### Contributo NASpI alla cessazione { #naspi-contribution-on-the-end-of-the-employment }
+
+Il cedolino di chiusura del tempo indeterminato o apprendistato, mensile di `EmploymentPeriod.ended_on` oppure di cessazione, registra `naspi_dismissal` a carico del datore (L. 92/2012 art. 2 cc. 31-32). L'importo è il 41% del massimale mensile NASpI dell'anno finale (2026: 1.584,70 €, INPS circ. 4/2026) per ogni dodici mesi di anzianità negli ultimi tre anni. Un mese con almeno 15 giorni di calendario conta intero: importo annuo diviso 12, per i mesi, troncando i centesimi (INPS circ. 44/2013 par. 2 e nota 6). Per 36 mesi nel 2026: 1.949,19 €.
+
+È dovuto per licenziamento e dimissioni per giusta causa, non per dimissioni ordinarie, accordo, morte o fine di un tempo determinato (circ. 44/2013 par. 1). Il lavoro domestico è escluso (INPS circ. 25/2013 p. 3): la famiglia finanzia la NASpI nei contributi orari. Se mancano `ended_by` o `just_cause` nelle dimissioni compare `missing_fact`; senza massimale annuo nel bundle, `naspi_dismissal_rule_missing`. Un cedolino dello stesso rapporto che l'ha già registrato evita duplicati. Tutele di maternità, conciliazione, licenziamento collettivo del c. 35 ed esclusioni del c. 34 non sono rappresentabili: `naspi_dismissal_exceptions` limita solo il costo del datore.
+
+### Premio INAIL { #inail-premium }
+
+Passa `EmployerProfile.inail_rate`, aliquota per mille della posizione INAIL (art. 29 D.P.R. 1124/1965, basi di calcolo annue). Il motore usa l'imponibile contributivo INPS, comune a INPS e INAIL (art. 12 L. 153/1969 modificato dall'art. 6 D.Lgs. 314/1997): `base × rate / 1000`, arrotondato al centesimo, contributo del datore `inail`. L'autoliquidazione annua usa la somma delle paghe mensili. Se la legge fissa l'aliquota per categoria, per esempio gli operai agricoli, vale anche senza aliquota indicata dal datore.
+
+| `EmployerProfile.inail_rate` | Premio e risultato |
+|---|---|
+| Aliquota per mille, o `None` con aliquota di settore | `base × rate / 1000` nel costo del datore; decisione `inail_premium_accrued`. |
+| `InailCoverage.NOT_APPLICABLE` | Nessun premio per lavoratore fuori dall'assicurazione obbligatoria o con versamento fuori busta paga. Prevale sull'aliquota di settore; decisione `inail_not_applicable`, costo completo. |
+| `None` senza aliquota di settore | Nessun premio; `inail_rate_unknown` e blocco `missing_fact` `inail_rate` solo sul costo del datore. `is_employer_cost_complete` e `is_payable` sono falsi, `is_net_pay_payable` non cambia. |
+
+Non sono modellati il minimale INAIL giornaliero, premi speciali e riduzioni proprie del datore (OT23): rientrano nell'aliquota applicata o fuori dalla posizione ordinaria.
+
+### Assenze non retribuite e paga del mese { #unpaid-absences-and-the-pay-of-the-month }
+
+Passa tutte le assenze del mese. Il motore le considera insieme se non hanno `hourly_rate`. Il divisore giornaliero può essere 22, 25, 26, 30 o in ore: i giorni del calendario spesso non coincidono.
+
+* **Mese senza lavoro né paga.** Con `no_pay_due=True`, se le assenze coprono tutti i giorni pagabili del periodo lavorato, il motore trattiene l'intera paga, anche per part time o CCNL senza quota verificata (`whole_month_without_pay`). Per assunzione o uscita nel mese, solo la paga dei giorni di rapporto. Include le voci non soggette alla quota (`absence_relevant` falso, EDR Logistica 2021), che un solo giorno lavorato conserva per intero. Le conserva anche un festivo pagato a parte di domenica o giorno libero. Una voce sempre dovuta (`owed_without_pay`, EDR Assaeroporti) rimane; una voce territoriale già ridotta dal proprio divisore perde solo il resto. Assenze parzialmente pagate dal datore (`AbsenceRules.reasons`) non contano.
+* **Giorni pagabili.** Sono quelli del divisore: dal lunedì 2 al 28 febbraio 2026 si copre l'intero mese se resta fuori solo la domenica. Il sabato conta con 26 e settimana dichiarata di sei giorni (`Employment.full_time_week_days`), con 30 conta ogni giorno di calendario, il festivo infrasettimanale conta sempre. Senza divisore verificato valgono lunedì e sabato inclusi: ad agosto 2026 l'assenza inizia anche sabato 1 se non lavorato. Un lavoro in giorno escluso, o un festivo pagato separatamente di domenica o sabato libero, resta pagato. Per lavoro domestico vitto e alloggio in natura lasciano intero l'imponibile TFR.
+* **Pochi giorni lavorati.** Fino a metà dei giorni pagabili, ogni assenza trattiene una quota. Oltre metà, la trattenuta arriva al massimo alla paga meno una quota per ogni giorno pagabile scoperto, e non scende sotto metà paga. Logistica, 3rd Super, luglio 2026: 23 giorni da lunedì a venerdì, paga 2.124,32 € a 1/22; 22 giorni assenti trattengono 2.027,76 €, non 2.124,32 €. Se il CCNL usa le ore, resta una quota oraria per ciascuna ora lavorata ricavata dalle assenze: Terme livello 3, luglio 2026, 184 ore contro 173,33, 176 ore assenti trattengono 1.640,82 €, non 1.720,22 €, lasciando otto ore pagate. Le clausole valutano il lavoro perso, non cancellano quello svolto. [Ore di assenza](work-rules-absence-hours.md) con divisore giornaliero lasciano una quota ai giorni non toccati: 176 ore dal 1 al 30 luglio trattengono ancora 2.027,76 € e il 31 resta pagato. Oltre 12 ore per data non consentono di ricavare i giorni: limita solo la paga.
+* **Quota per giorno assente.** `quota_per_absent_day` prevale (Commercio, Turismo Federalberghi e piccoli alberghi, Pubblici esercizi, Ristorazione collettiva, Terziario e Turismo Confesercenti). Un giorno lavorato o pagato dal datore, come quello dell'infortunio, conserva una quota. Commercio, luglio 2026: 27 giorni da lunedì a sabato e paga 1.843,66 €; 17 assenze trattengono 17/26, ossia 1.205,47 €, e 26 assenze 1.772,75 €, conservando 70,91 €. La lettura letterale di 26/26 toglierebbe la paga del giorno lavorato.
+* **Giorni del divisore.** `working_days` con 26 comprende lunedì a sabato e festivi infrasettimanali: sei anche se si lavora su cinque. Se indichi cinque giorni, compare una volta nel mese l'avviso non bloccante `absence_week_of_five_twenty_sixths`, con i due importi e la differenza. Cinque è corretto se sabato è lavorato o pagato; altrimenti estendi l'assenza a sabato e indica sei. Se tratti ore, passa `hourly_rate`.
+* **Part time giornaliero.** La quota si calcola sulla paga proporzionata alle ore (D.Lgs. 81/2015 art. 7 c. 2; Commercio art. 88 indica un ventiseiesimo). Dove il CCNL tace, è la lettura del motore. Vale per part time orizzontale, `Employment.work_pattern` con ore ogni giorno della settimana a tempo pieno. Senza schema lo presume e segnala `part_time_day_taken_as_horizontal`; per mesi o giorni lavorati meno frequenti rifiuta la quota. Anche ore diseguali danno quota uguale: su 6, 6, 4, 2, 2 ore, Pubblici esercizi livello 4, 31,78 € per giorno, non 57,65 € e 19,22 € secondo le ore.
+* **CCNL a ore.** Un giorno lavorato conserva le ore di `WorkPattern.weekday_hours`: Termali, 20 ore su 40, aprile 2026, 84 ore assenti su 88 conservano le quattro lavorate. Senza schema part time il motore presume ore uguali per giorno e, se l'assenza supera metà paga, segnala `part_time_day_hours_taken_as_even`.
+* **Sezione del datore.** Logistica usa 1/22 (art. 61 c. 3) oppure 1/26 per Sezione seconda (art. 73 c. 5). Se manca `EmployerProfile.legacy_section_applicable` quando serve, il motore usa 22 e segnala `incomplete` con dato mancante. Per mese interamente senza paga non lo chiede.
+
+La regola dei pochi giorni lavorati è una lettura del motore basata su Attività minerarie operai art. 9 c. 5, che paga i giorni di presenza se meno di metà mese. Turismo art. 150 c. 2 applica invece il ventiseiesimo anche alle assenze non retribuite; Commercio art. 214 applica sempre il divisore a paga e trattenute, e l'art. 239 impone una quota per giorno di assenza ingiustificata, qui estesa alle altre. Commercio art. 162 e FIPE art. 134 prescrivono sei giorni per le ferie; sulle assenze tacciono, quindi il motore dà solo l'avviso.
+
+Limiti e casi particolari:
+
+* Se i giorni pagabili sono meno del divisore, il giorno lavorato può rendere più di una quota: febbraio 2026 ha 24 giorni da lunedì a sabato; 23 assenze lasciano 3/26, 24 non lasciano nulla.
+* Accanto a malattia o congedo, un CCNL giornaliero conta per part time verticale i giorni della settimana a tempo pieno. Con settimana di sei giorni e 1/22 (Logistica personale viaggiante), tra metà e circa due terzi di un mese da almeno 24 giorni pagabili, i giorni lavorati possono rendere poco meno di una quota ciascuno: luglio 2026, 14 assenze su 27 lasciano nove quote per 13 giorni lavorati, mai meno delle otto quote che resterebbero contando solo le assenze.
+* Festivo di domenica o sabato libero pagato a parte rimane anche senza paga mensile: Logistica, 3rd Super, agosto 2026, 96,56 € per sabato 15 (art. 60) oltre ai 10,00 € di EDR 2021. Scompare solo se `AbsenceEvent.reason` è tra gli `unpaid_reasons` della regola festivi; senza causale resta pagato e compare `holiday_absence_reason_unstated`.
+* Per ex magazzino generale Logistica (Sezione seconda, art. 78 c. 2) usa `reason="personal_or_family_leave"` per permesso non retribuito personale o familiare. Il festivo domenicale non è pagato; non maturano ratei di tredicesima, quattordicesima, ferie e TFR. Se finisce nel mese `leave_in_seniority` richiede anzianità al netto del permesso. Nelle altre aziende del CCNL la causale non cambia nulla.
+* Le voci fuori quota giornaliera, come EDR Logistica 2021 da 10,00 €, restano con malattia o altra sospensione, anche con mese intero in un solo congedo parentale. Si perdono solo con assenze senza paga ogni giorno.
+* Malattia e sospensioni integrate dal datore, maternità, paternità, infortunio, richiamo, mantengono le proprie quote perché l'integrazione ha la stessa quota. Se da sole trattengono oltre la paga, il cedolino è rifiutato.
+
+Con più eventi il motore trattiene prima le sospensioni, poi i congedi senza paga del datore (parentale e straordinario), infine le assenze non retribuite, indipendentemente dall'ordine di invio. La somma non supera la paga meno una quota per ogni giorno pagato. Se i congedi coprono tutti i giorni pagabili, quelli non pagati dal datore prendono il residuo: paga mensile zero, oltre agli importi INPS e del datore. Commercio luglio 2026, paga 1.843,66 €: congedo parentale dal 1 al 15 trattiene 13/26, 921,83 €; assenza dal 16 al 31 trattiene altri 921,83 €, non 14/26. Logistica con il 31 lavorato: congedo 11/22, 1.062,16 €, assenza 965,60 €, resta quota 96,56 €. A febbraio 2026, 24 giorni lavorativi, due congedi analoghi trattengono 850,93 € e 992,73 €. Il residuo è `rest_of_month_without_pay`. Lo sciopero non prende il residuo: con malattia in un mese non lavorato segnala `sickness_month_quota_mismatch`. Un giorno sovrapposto tra congedo e altra assenza è rifiutato, salvo ore e giorno dell'infortunio.
+
+### Limite delle assenze alla paga { #absences-are-bounded-by-the-pay-of-the-run }
+
+Vedi [ore di assenza](work-rules-absence-hours.md) per limiti giornalieri e orari. Assenze non pagate oltre la paga mensile generano `InvalidInputError`. `SicknessEpisode` limita già i giorni alla paga ([malattia](work-rules.md#sickness)). Un `AbsenceEvent` nel giorno di un episodio genera `InvalidInputError`. In altri giorni, con aliquota indicata dal chiamante o con divisore speciale del CCNL per il mese di malattia, le due assenze non condividono il conteggio: esito `provisional` `sickness_with_unpaid_absence`; se superano la paga, `OutOfScopeError` con causa `sickness_with_unpaid_absence`. Anche sotto la paga, le trattenute IRPEF e addizionali sul reddito annuo stimato possono eccedere il residuo: il motore trattiene fino al disponibile e rinvia il resto ai cedolini dell'anno fiscale ([fisco](fiscal.md#pay-that-does-not-cover-the-tax)). Se invece superano il residuo altre trattenute, INPS, imposta sostitutiva o rate di recupero, genera `OutOfScopeError` con `withholding_shortfall`.
+
+## Leggere il risultato { #reading-the-result }
+
+Ogni evento crea voci paga e registrazioni nel risultato del periodo. Le condizioni che riducono l'affidabilità, per esempio un reddito dell'anno precedente ignoto, sono in `result.issues` e bloccano `result.is_payable`. Vedi [affidabilità e pagabilità](../api/results.md#assurance-and-payability).

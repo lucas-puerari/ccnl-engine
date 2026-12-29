@@ -80,7 +80,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Interessi per ritardo della retribuzione | Art. 20 c. 2 | non cambia la busta paga |
     | Minimo tabellare | Art. 11 c. 5 | calcolata |
     | Minimo tabellare | Art. 17 c. 3 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf) | calcolata |
-    | Minimo tabellare | Art. 17 c. 3 and minimum table p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
+    | Minimo tabellare | Art. 17 c. 3 e minimum tabella p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
     | Minimo tabellare | Art. 17 c. 3, PDF p. 15 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf) | calcolata |
     | Minimo tabellare | Art. 17 minimi per livello dal 1 gennaio 2026 e 1 aprile 2027 | calcolata |
     | Minimo tabellare | Art. 18 | calcolata |

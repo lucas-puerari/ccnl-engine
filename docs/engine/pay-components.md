@@ -1,30 +1,12 @@
-# Pay components
+# Componenti della retribuzione { #pay-components }
 
-Use these inputs to adjust contractual pay. For example, a 20-hour week against a 40-hour full-time week halves a monthly minimum.
+Qui trovi i dati che modificano la retribuzione lorda oltre il minimo del CCNL: orario, anzianità, categoria, elementi individuali e TFR. Per fondi bilaterali e opzioni contributive leggi [Fondi del datore di lavoro](pay-components-funds.md); per il quadro giuridico, [Dominio: componenti](../domain/components.md).
 
-This page covers the employment facts that adjust gross pay beyond the CCNL
-table minimum: part-time scaling, seniority and worker category. It also
-covers individual elements and TFR. Bilateral funds and contribution options
-are covered in [Employer funds](pay-components-funds.md).
+## Part time { #part-time }
 
-See [Domain: Components](../domain/components.md) for the legal background.
+Passa `weekly_hours` e `full_time_weekly_hours` in `Employment`. Sono `WeeklyHours`: un `Decimal` maggiore di zero, non oltre 168, con al massimo due decimali (`Decimal("37.5")` significa 37 ore e 30 minuti; un `int` viene rifiutato). `weekly_hours` non può superare `full_time_weekly_hours`. Il motore ricava il rapporto tra i due e riduce la retribuzione contrattuale: 20 ore su 40 dimezzano il minimo mensile.
 
-## Part-time
-
-Pass the contracted `weekly_hours` together with the CCNL
-`full_time_weekly_hours` on `Employment`, as `WeeklyHours`: a `Decimal` above
-zero, at most 168, with up to two decimal places (`Decimal("37.5")` for 37
-hours 30 minutes; an `int` is rejected). The engine derives the
-part-time fraction from the two and scales the contractual pay by it.
-`weekly_hours` must not exceed `full_time_weekly_hours`. For most monthly-paid contracts, pass both `weekly_hours` and
-`full_time_weekly_hours` to establish the part-time ratio. Domestic work
-has contract-specific exceptions: non-live-in defaults to 40 full-time hours,
-and reduced-hours live-in pays a flat amount up to 30 hours. See
-[Domestic work](domestic-work.md#convivente-vs-non-convivente).
-The bracket of up to 24 weekly hours is chosen on the paga oraria effettiva
-(INPS circ. 9/2026): the monthly pay with board and lodging, spread over
-`weekly_hours` x 52 / 12 hours and raised by the tredicesima. The
-tredicesima run charges no INPS hours of its own.
+Per gran parte dei contratti mensilizzati servono entrambi i valori. Nel lavoro domestico, il non convivente ha 40 ore a tempo pieno come default; il convivente a orario ridotto riceve un importo fisso fino a 30 ore. Leggi [Lavoro domestico](domestic-work.md#convivente-vs-non-convivente). La fascia fino a 24 ore settimanali dipende dalla paga oraria effettiva (circ. INPS 9/2026): retribuzione mensile comprensiva di vitto e alloggio, distribuita su `weekly_hours` x 52 / 12 ore, più la tredicesima. Il cedolino della tredicesima non addebita ore INPS proprie.
 
 ```python
 from datetime import date
@@ -66,105 +48,38 @@ print("Full time:", gross())
 print("Half time:", gross(WeeklyHours(Decimal(20))))
 ```
 
-### Hours of each day, vertical and mixed part time
+### Distribuzione delle ore, part time verticale e misto { #hours-of-each-day-vertical-and-mixed-part-time }
 
-`Employment.work_pattern` states how the hours are spread, as a
-`WorkPattern`. Hours on every day of the full-time week (five, unless
-`full_time_week_days` states six) are a horizontal part time; hours on fewer
-days, or `months`, are a vertical or mixed one:
+Imposta `Employment.work_pattern` con un `WorkPattern`. Se le ore sono distribuite su ogni giorno della settimana a tempo pieno (cinque, oppure sei se lo indica `full_time_week_days`), il part time è orizzontale. Con meno giorni o solo alcuni `months` è verticale o misto.
 
-- `weekday_hours`: the hours of the seven days of the week, Monday first,
-  e.g. 8 hours Monday to Wednesday. They must sum to `weekly_hours`, which
-  stays the single source of the part-time ratio: 24 hours on three days
-  pay the same month as 24 hours on five. `weekly_hours` left `None` is
-  their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
-  hours.
-- `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
-  vertical part time from January to June. `weekly_hours` is then the week of
-  the months worked (40 for a full week), never the average of the year: the
-  average with the months cuts the pay and the leave twice.
+| Campo | Cosa indica | Quando serve |
+|---|---|---|
+| `weekday_hours` | Ore dei sette giorni, da lunedì. Devono sommare `weekly_hours`. | Per esempio 8 ore da lunedì a mercoledì. Se `weekly_hours=None`, la somma diventa l'orario: (4, 4, 4, 4, 4, 0, 0) dà 20 ore. |
+| `months` | Mesi di calendario lavorati, per esempio `frozenset(range(1, 7))` da gennaio a giugno. Da soli non indicano ore. | `weekly_hours` descrive la settimana nei mesi lavorati (40 per una settimana piena), non la media annua: altrimenti dimezzi due volte retribuzione e ferie. |
 
-In a month outside `months` the regular or termination run posts no
-monthly pay: its `base_salary` decision has the reason
-`vertical_part_time_month_not_worked` and the input `month_worked=false`,
-the INPS minimum reason is `month_not_worked`, no contractual fund amount
-of the month is owed (a health fund still is: see
-[Employer funds](pay-components-funds.md)), and the engine computes no sick
-pay on the month (an
-amount the caller states on a `SickLeaveEvent` is still paid). The months not worked accrue no
-extra-month rateo: a worker of January to June is paid half a tredicesima,
-on the pay of the payment month. The withholding projection of the
-upcoming runs counts those months at zero.
+Il rapporto del part time dipende sempre da `weekly_hours`: 24 ore su tre giorni pagano quanto 24 su cinque. In un mese fuori da `months`, il cedolino ordinario o di cessazione non paga il mese. La decisione `base_salary` indica `vertical_part_time_month_not_worked`, con `month_worked=false`; il minimo INPS indica `month_not_worked`. Non è dovuto il fondo contrattuale del mese, ma resta dovuto quello sanitario ([Fondi del datore di lavoro](pay-components-funds.md)). Il motore non calcola la malattia, ma paga l'importo passato in `SickLeaveEvent`. I mesi non lavorati non maturano ratei delle mensilità aggiuntive: da gennaio a giugno maturi metà tredicesima, calcolata sulla paga del mese di pagamento. La proiezione delle trattenute considera zero i mesi futuri non lavorati.
 
-A change of hours stated in a plan (`EmploymentChange`, also inside a
-month and with months not worked) pays each rateo at the hours of the
-month it accrued in, the ratei settled at a termination included; a month
-not worked owes a health fund its amount without withholding the
-worker's share (`contractual_fund_share_not_withheld`).
+Se cambi orario con `EmploymentChange`, anche durante il mese, ciascun rateo usa le ore del proprio mese di maturazione, compresi quelli liquidati alla cessazione. Nei mesi non lavorati il fondo sanitario resta dovuto senza trattenere la quota del lavoratore (`contractual_fund_share_not_withheld`).
 
-Not modelled: a partial month (hire, termination, unpaid absence) is
-prorated on the CCNL daily quotas of the calendar, not on the days of
-`weekday_hours`; hours that vary from month to month without a stated
-change (an elastic clause); the art. 13 TUIR
-deduction days of the months not worked (the calendar days of the
-relationship are counted); the contractual fund amount on the extra-month
-ratei settled by a termination run that falls in a month not worked (it is
-left out); the INPS weekly contribution minimum for pension credit, which
-the engine does not model for any worker; any CCNL clause that pays a
-vertical part time otherwise (e.g. an extra-month rateo on the hours of the
-year).
+Il motore non ripartisce i mesi parziali per assunzione, cessazione o assenza non retribuita secondo `weekday_hours`: usa le quote giornaliere CCNL del calendario. Non gestisce ore variabili senza una modifica dichiarata (clausola elastica), né i giorni di detrazione dell'art. 13 TUIR nei mesi non lavorati: conta i giorni di calendario del rapporto. Non calcola il fondo contrattuale sui ratei delle mensilità aggiuntive liquidati in un mese non lavorato, il minimo contributivo settimanale INPS per l'accredito pensionistico (per nessun lavoratore), né clausole CCNL che pagano diversamente il part time verticale, per esempio ratei calcolati sulle ore dell'anno.
 
-## Role allowances
+## Indennità legate al ruolo { #role-allowances }
 
-Some allowances of a level are paid only to a worker holding a role, e.g.
-`IND_FUNZIONE_QUADRO` of Alimentari 1S for the role `quadro`. State the roles
-on `Employment.roles`, a `frozenset` of role codes; `frozenset()` states that
-the worker holds none. `roles=None`, the default, means not known: on a level
-with an allowance restricted to a role in force, the run leaves the
-allowance out and has a `missing_fact` blocker for `roles`.
+Dichiara i ruoli con `Employment.roles`, un `frozenset` di codici. `frozenset()` significa nessun ruolo; `roles=None`, il default, significa dato sconosciuto. Se un'indennità del livello richiede un ruolo, per esempio `IND_FUNZIONE_QUADRO` per Alimentari 1S e `quadro`, senza dato il motore la esclude e segnala `missing_fact` per `roles`.
 
-The category `QUADRO` stated on `Employment.category` holds the role `quadro`
-by itself: it is the same fact (L. 190/1985), stated once. The allowance is
-paid with `roles=None` and with an empty set too, and the blocker stays only
-when the level also asks for other roles. Two limits:
+La categoria `QUADRO` in `Employment.category` vale già come ruolo `quadro` (L. 190/1985): paga l'indennità anche con `roles=None` o vuoto. Se servono anche altri ruoli, resta il blocco per quelli sconosciuti. Conta solo la categoria dichiarata, non quella fissata dal livello; un livello riservato ai quadri non basta. Dichiarare `quadro` come ruolo con un'altra categoria genera `InvalidInputError`. Nessun'altra categoria abilita indennità di ruolo.
 
-- the category a level fixes does not count, only the one stated: a level
-  reserved to the quadri may hold a worker without the allowance;
-- the role `quadro` with another stated category is a contradiction and raises
-  `InvalidInputError`.
+Il ruolo seleziona anche fasce di maggiorazione riservate, come `qualifica_notturna` nel Turismo e `impianto_carburante_autostradale` nel Terziario. Se `roles=None`, il motore non ricava la maggiorazione.
 
-No other category unlocks a role allowance.
+## Paga oraria di base { #hourly-base }
 
-A role also selects a CCNL supplement band reserved to it (Turismo
-`qualifica_notturna`; Terziario `impianto_carburante_autostradale`): with
-such a band and `roles=None`, the supplement is not derived.
+Se non passi la tariffa di un evento, il motore divide gli elementi mensili a tempo pieno indicati in `work_rules.time_supplements.hourly_base_method` per `parameters.hourly_divisor`. Per un part time usa la tariffa a tempo pieno, non la paga ridotta divisa per il divisore pieno. Per un apprendista applica la percentuale di apprendistato. La ricava solo per i CCNL con `hourly_base_provenance` verificata (gli 8 pilota). Gli elementi individuali, come i superminimi, non vi entrano automaticamente. Leggi [Regole di lavoro](work-rules.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl).
 
-## Hourly base
+## Elementi individuali (*superminimo*, *assegno ad personam*) { #individual-elements-superminimo-assegno-ad-personam }
 
-The hourly rate a work event is paid with, when the caller does not state
-it, is the CCNL hourly base: the full-time monthly pay elements named by
-`work_rules.time_supplements.hourly_base_method` divided by
-`parameters.hourly_divisor`. A part-time worker's hourly base is the
-full-time one (the part-time chain over the full-time divisor would
-understate it); an apprentice's is reduced by the apprenticeship
-percentage. Only CCNLs whose `hourly_base_provenance` is verified are
-derived (the 8 pilots); individual elements such as superminimi are never
-in it. See [Work rules](work-rules.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl).
+Inserisci gli importi concordati sopra le tabelle in `Employment.individual_elements`: un `IndividualElement` con codice distinto per ciascuno. Il motore li paga come indennità fisse del livello. Riduce l'importo per part time e mese parziale e calcola i ratei delle mensilità aggiuntive come per il minimo; all'apprendista lo paga intero. `extra_months` decide se entra nelle mensilità aggiuntive e `tfr_relevant` se entra nel TFR (entrambi default true). Resta escluso dal TFR dove lo impone `supplement_tfr.individual`, come nelle concerie di Chimica affini PMI.
 
-## Individual elements (*superminimo*, *assegno ad personam*)
-
-Amounts agreed with the worker above the CCNL tables go in
-`Employment.individual_elements`, one `IndividualElement` each with its own
-code. The engine pays each as a fixed allowance of the level: part time, a
-partial month and the ratei of an extra month scale it like the minimo, an
-apprentice gets it whole, and its flags decide whether it is paid on the extra
-months (`extra_months`, default true) and enters the TFR base (`tfr_relevant`, default
-true; never where `supplement_tfr.individual` keeps it out: the tanneries of Chimica
-affini PMI). An absorbable element (`absorbable=True`) needs the day its amount is
-stated (`as_of`): the increases of the minimo tabellare of the level from that day to
-the run reduce it, never below zero, and a cut of the minimo does not raise it. Each
-run records a `base_salary` decision per element, `individual_element_paid` or
-`individual_element_absorbed`, with the full-time monthly amount paid.
+Per un elemento assorbibile (`absorbable=True`) passa `as_of`, la data dell'importo: gli aumenti del minimo tabellare del livello da allora riducono l'elemento fino a zero. Una diminuzione del minimo non lo aumenta. Ogni cedolino registra una decisione `base_salary` per elemento, `individual_element_paid` oppure `individual_element_absorbed`, con l'importo mensile a tempo pieno pagato.
 
 ```python
 from datetime import date
@@ -177,16 +92,11 @@ superminimo = IndividualElement(
 )
 ```
 
-The elements enter the CCNL hourly base of overtime, supplements and
-absences as the CCNL says ([Hourly base](#hourly-base)): included in the
-hour and its maggiorazioni, excluded, or in the hour only.
+Nella base oraria di straordinari, maggiorazioni e assenze gli elementi entrano secondo il CCNL: nell'ora e nelle maggiorazioni, solo nell'ora, oppure mai. Leggi [Paga oraria di base](#hourly-base).
 
-## Tasks entrusted to a porter (Proprietari di fabbricati)
+## Mansioni affidate al portiere (Proprietari di fabbricati) { #tasks-entrusted-to-a-porter-proprietari-di-fabbricati }
 
-Arts. 115 and 118 pay a porter for what the building has beyond the salary:
-lifts, stairs, rooms, courtyards, boilers, mail, keys, waste.
-`Employment.assigned_tasks` states the units of each task in the month, by the
-codes of `parameters.task_allowances`; the CCNL gives the amount of the level:
+Gli artt. 115 e 118 remunerano ascensori, scale, vani, cortili, caldaie, posta, chiavi e rifiuti oltre alla paga. Passa le unità mensili in `Employment.assigned_tasks`, usando i codici di `parameters.task_allowances`: il CCNL stabilisce l'importo per livello.
 
 ```python
 from decimal import Decimal
@@ -198,236 +108,105 @@ assigned_tasks = {
 }
 ```
 
-- A stated mapping is complete: a task it does not name is not entrusted.
-  `None` pays none and gives the notice `assigned_tasks_unstated`.
-- The on-call duty (art. 46) is part of the full-time contract: a full-time A2,
-  A4, A7 or A9 is paid `on_call` (€12.52) with the notice
-  `assigned_task_by_default`, unless the mapping states it as 0.
-- A task the CCNL does not pay at the level, an unknown code, or two tasks that
-  exclude each other raise `InvalidInputError`.
-- Remove from `Employment.individual_elements` an allowance stated here, or it
-  is paid twice. A run that pays both gives a notice.
-- `yard_square_metres` and `green_square_metres` take the whole area: above 300
-  and 100 square metres all of it is paid.
-- The boilers are paid in the season only: state them run by run. 2 units are
-  two boilers in the same room (+50%); on two in different rooms the text is
-  silent.
+* La mappa dichiarata è completa: le mansioni assenti non sono affidate. `None` non paga nulla e segnala `assigned_tasks_unstated`.
+* La reperibilità dell'art. 46 è parte del contratto a tempo pieno: A2, A4, A7 e A9 ricevono `on_call` (12,52 €) e `assigned_task_by_default`, salvo che la mappa indichi 0.
+* Una mansione non pagata al livello, un codice sconosciuto o due mansioni incompatibili generano `InvalidInputError`.
+* Togli da `Employment.individual_elements` le indennità già indicate qui, altrimenti vengono pagate due volte e il cedolino lo segnala.
+* `yard_square_metres` e `green_square_metres` indicano l'intera area: oltre 300 e 100 metri quadrati si paga tutta.
+* Dichiara le caldaie a ogni cedolino, solo nella stagione. 2 unità indicano due caldaie nello stesso locale (+50%); il testo non disciplina due locali diversi.
 
-## Seniority increments (*scatti di anzianità*)
+## Scatti di anzianità { #seniority-increments-scatti-di-anzianità }
 
-Pass the recognised seniority as `Employment.seniority`, a `SeniorityFact`:
-the completed months of service on a date (`as_of`) and where they were read
-from (`SenioritySource`). `SeniorityFact.since(date, source)` states the date
-the recognised service starts instead. The engine ages the fact to each run:
-a run counts the months completed by the first day of its competence month,
-so an increment matured during a month is paid from the next one; service
-that starts within the month (a hire on the 15th recognised from that day)
-counts zero months, and a run of a month before the recognised service
-raises `InvalidInputError`. It derives
-the number of matured increments from the CCNL cadence and adds the amount
-the level earns.
+Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti alla data `as_of` e origine `SenioritySource`. In alternativa, `SeniorityFact.since(date, source)` indica l'inizio dell'anzianità riconosciuta. Al primo giorno del mese di competenza il motore aggiorna i mesi: uno scatto maturato nel mese si paga dal successivo. Se il servizio comincia nel mese, per esempio il 15, conta zero mesi. Un cedolino anteriore all'inizio dichiarato genera `InvalidInputError`. Cadenza e importo dipendono dal CCNL e dal livello.
 
-The table of the run prices every increment, so a promotion reprices them
-(Federmeccanica art. 6: "ragguagliato agli importi previsti per la categoria
-di arrivo"). Increments whose amount stays as matured (the norme transitorie
-of that article, or increments kept on a transfer from another CCNL) go in
-`SeniorityFact.earned`, an `EarnedIncrements(count, monthly)` as the payslip
-of `as_of` prints them: the runs pay that amount and add only the increments
-matured after `as_of`, priced by the table, up to the maximum count.
+Di norma la tabella del cedolino rivaluta tutti gli scatti dopo una promozione (Federmeccanica art. 6, «ragguagliato agli importi previsti per la categoria di arrivo»). Se conservano l'importo maturato, per le norme transitorie dello stesso articolo o un passaggio da altro CCNL, usa `SeniorityFact.earned`: `EarnedIncrements(count, monthly)` riprende gli scatti del cedolino di `as_of`. Il motore aggiunge solo quelli maturati dopo, al prezzo della tabella, fino al massimo.
 
-Some CCNLs reprice the increments matured before a promotion only when the
-next one matures (`seniority_increments.on_promotion.at_next_increment`):
-Turismo art. 158 c. 6, FIPE art. 182 c. 5, Commercio and Terziario art. 205.
-Until then the runs pay them at the amount of the level before the
-promotion; from the next increment every increment takes the amount of the
-new level. The promotion is `SeniorityFact.promotion`, a
-`SeniorityPromotion(effective_on, from_level)`: a `CompetenceYearPlan`
-records it from an `EmploymentChange` of level; state it for a promotion
-before the plan. Two promotions with no increment between them keep the amount
-of the first level: the plan records the chain, and `SeniorityPromotion.earlier`
-states it. Multiservizi art. 22 keeps each increment at the level and at the pay
-table of the month it matured in. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
-reprice at once, as a CCNL without the clause does.
+Alcuni CCNL rivalutano gli scatti precedenti solo al prossimo scatto (`seniority_increments.on_promotion.at_next_increment`): Turismo art. 158 c. 6, FIPE art. 182 c. 5, Commercio e Terziario art. 205. Prima resta l'importo del vecchio livello; al nuovo scatto tutti prendono quello nuovo. Indica `SeniorityFact.promotion` con `SeniorityPromotion(effective_on, from_level)` per una promozione precedente al piano; `CompetenceYearPlan` registra le modifiche di livello da `EmploymentChange`. Per due promozioni senza scatti intermedi resta l'importo del primo livello: il piano registra la sequenza, oppure passa `SeniorityPromotion.earlier`. Multiservizi art. 22 conserva per ogni scatto livello e tabella del mese di maturazione. Federmeccanica art. 6, Confapi art. 41, Studi art. 134 e i CCNL senza quella clausola rivalutano subito.
 
-A worker put on the duties of a higher level for some days goes back to the
-level of the contract. The change that returns to a level the worker held
-before takes the promotion away: the increments are again those of that level,
-at its amounts, and one that matures in the meantime or after matures on its
-date. During the stretch the rule of the CCNL on a promotion applies. A
-promotion for good followed, in the same plan, by a return for good to the old
-level is read the same way: state the amount kept, if any, in
-`SeniorityFact.earned`.
-A plan holds one year: when the worker is at the higher level on 1 January, state
-the first day of those duties as `SeniorityFact.promotion`, or the return in the
-new year keeps the amounts of the higher level. The non-blocking
-`seniority_kept_from_higher_level` notice names it whenever a worker with
-increments is paid at the amounts of a higher level left.
+Se il lavoratore torna a un livello già ricoperto dopo mansioni superiori temporanee, gli scatti tornano agli importi di quel livello; gli scatti intermedi o successivi maturano alla propria data. Durante le mansioni superiori vale la regola CCNL sulla promozione. Vale anche per una promozione e un ritorno definitivi nello stesso piano: registra eventuali importi conservati in `SeniorityFact.earned`. Il piano copre un anno. Se il livello superiore è già in vigore il 1 gennaio, indica in `SeniorityFact.promotion` il primo giorno delle mansioni, altrimenti il rientro nell'anno nuovo conserverebbe gli importi superiori. L'avviso non bloccante `seniority_kept_from_higher_level` segnala scatti pagati all'importo del livello superiore lasciato.
 
-Every run records a `seniority` decision with one of four reasons:
-
-| Reason | When | Amount |
+| Motivo della decisione `seniority` | Condizione | Importo |
 |---|---|---|
-| `not_applicable_by_contract` | The level pays no increment to the worker: no amount for the level, a zero maximum or an excluded category (e.g. operai edili, paid through the Cassa Edile) | `0` |
-| `zero_confirmed` | The seniority is known and no increment has matured | `0` |
-| `increments_applied` | The seniority is known and increments are paid | the increments |
-| `required_fact_missing` | `seniority=None` on a level that pays increments, or an allowance gated by months of service | `None` |
+| `not_applicable_by_contract` | Nessuno scatto previsto: importo assente, massimo zero o categoria esclusa, per esempio operai edili tramite Cassa Edile | `0` |
+| `zero_confirmed` | Anzianità nota, nessuno scatto maturato | `0` |
+| `increments_applied` | Anzianità nota, scatti dovuti | Scatti |
+| `required_fact_missing` | `seniority=None` con scatti previsti o indennità condizionata ai mesi | `None` |
 
-The fact is required only when the level pays increments to the worker's
-category (an unknown category counts when any category is paid) or holds an
-allowance gated by months of service for the worker's roles. Without it the
-decision is `provisional`, the `seniority_unknown` issue names the fact, the
-result has a `missing_fact` blocker for `seniority` and is not payable. The
-amounts of such a run leave the increments and the gated allowances out:
-they are what a worker without seniority would earn, not the answer.
+L'anzianità serve solo se il livello paga scatti alla categoria (se sconosciuta, basta che li paghi a una categoria), oppure un'indennità condizionata ai mesi per i ruoli del lavoratore. Senza dato, la decisione è `provisional`, l'errore `seniority_unknown` identifica il dato, e il blocco `missing_fact` su `seniority` rende il risultato non pagabile. Gli importi provvisori escludono scatti e indennità condizionate: non sono la retribuzione definitiva.
 
 ```python
 --8<-- "docs/examples/seniority/example.py"
 ```
 
-### Worker category
+### Categoria del lavoratore { #worker-category }
 
-Some CCNLs price seniority by legal category (art. 2095 c.c.): in Servizi
-Postali in Appalto FISE an *operaio* and an *impiegato* on the same level earn
-different increments. Pass the category as `Employment.category`, a
-`WorkerCategory` (`operaio`, `impiegato`, `quadro`, `dirigente`). The same
-value selects category-specific INPS employer rates (e.g. *impiegati* in
-artigianato).
+Passa `Employment.category` come `WorkerCategory` (`operaio`, `impiegato`, `quadro`, `dirigente`) quando gli scatti dipendono dalla categoria legale (art. 2095 c.c.): in Servizi Postali in Appalto FISE operaio e impiegato dello stesso livello hanno importi diversi. La categoria seleziona anche le aliquote INPS del datore di lavoro, per esempio gli impiegati nell'artigianato.
 
-- A level reserved to one category (e.g. a `quadro` level) supplies it when
-  you omit it; declaring a different category raises `InvalidInputError`.
-- When increments for the level exist only per category and you pass
-  `seniority` without a category, the increments that *operai* and
-  *impiegati* share are paid (none is due yet, for example). When they
-  differ they are left out and the run is `incomplete` with issue
-  `seniority_category_unknown`, which names `Employment.category`.
+* Se il livello è riservato a una categoria, per esempio `quadro`, il motore la ricava quando la ometti; una categoria diversa genera `InvalidInputError`.
+* Se passi `seniority` ma non la categoria e gli scatti sono definiti solo per categoria, il motore paga quelli identici per operai e impiegati (anche zero). Se divergono li esclude: il risultato è `incomplete`, con `seniority_category_unknown` che chiede `Employment.category`.
 
-## TFR
+## TFR { #tfr }
 
-Each run accrues the TFR quota of art. 2120 c.c. (the TFR base over 13.5),
-less the 0.50% additional IVS of L. 297/1982 art. 3 c. 16 where the sector
-deducts it (an apprentice owes none: INPS circ. 70/2007, note 5). Two facts
-of `Employment` decide where it goes and how the fund grows.
+Ogni cedolino matura la quota dell'art. 2120 c.c.: imponibile TFR diviso 13.5, meno lo 0.50% IVS aggiuntivo della L. 297/1982 art. 3 c. 16 nei settori che lo detraggono. L'apprendista non lo deve (circ. INPS 70/2007, nota 5). Due dati di `Employment` stabiliscono destinazione e rivalutazione.
 
-### Variable pay of the days away
+### Retribuzione variabile nei giorni di assenza { #variable-pay-of-the-days-away }
 
-In a sickness, an injury, a maternity or a compulsory paternity leave the base holds
-"l'equivalente della retribuzione a cui il lavoratore avrebbe avuto diritto in caso di
-normale svolgimento del rapporto di lavoro" (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art.
-29 for the paternity). The fixed pay of the days stays in it, and the run adds their
-share of the average commissions (`CommissionFacts.twelve_month_average`), of the
-average shift premiums (`PeriodFacts.shift_premium_average`) and of the part of an
-agreed diaria that is pay (`PeriodFacts.agreed_diaria_average`), by the units deducted
-over the divisor of the CCNL, and the [average
-piecework](work-rules-sickness.md#piecework-of-the-days-away).
+Per malattia, infortunio, maternità e paternità obbligatoria la base conserva la retribuzione che sarebbe spettata lavorando (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art. 29). Alla paga fissa dei giorni aggiunge le quote delle provvigioni medie (`CommissionFacts.twelve_month_average`), maggiorazioni di turno medie (`PeriodFacts.shift_premium_average`), parte retributiva della diaria concordata (`PeriodFacts.agreed_diaria_average`) e [cottimo medio](work-rules-sickness.md#piecework-of-the-days-away). Usa le unità detratte e il divisore CCNL.
 
-| Absence | Average in the TFR base | Why |
-| --- | --- | --- |
-| Sickness, waiting days included, paid or not | yes | art. 2110 c.c. |
-| Sickness past the comporto, the employment going on | yes | the cause is still the illness, and c. 3 sets no end; the other reading, that the protection of art. 2110 ends with the comporto, would take out the fixed pay too |
-| Injury, maternity | yes | art. 2110 c.c. |
-| Compulsory paternity leave | yes | "Il trattamento economico e normativo è determinato ai sensi dell'articolo 22, commi da 2 a 7, e dell'articolo 23" (D.Lgs. 151/2001 art. 29 c. 1) |
-| Gender-violence leave | yes | its own law (D.Lgs. 80/2015 art. 24 c. 4) |
-| Parental leave, unpaid absence, unpaid leave asked after the comporto (Commercio art. 196) | no | no cause of art. 2110 c.c., or an "aspettativa non retribuita"; the fixed pay is out too |
-| Permits of L. 104/1992, recall to arms | no | no cause of art. 2110 c.c.: the permits keep the fixed pay in, the recall is of the "normale retribuzione" (Commercio art. 182) |
-
-The monthly minimum of a worker paid by commission (`work_rules.commission_guarantee`)
-counts the average commissions of the days away as paid, but not on a day whose pay
-holds none: a waiting day or a day past the comporto nobody pays, a day the insurer
-alone pays on the fixed pay of the run (no `inps_base`, `maternity_base_pay` or
-`paternity_base_pay`). A day paid at 75% or 60% counts whole. The TFR base holds the
-average of every day of a suspension, so there all of them reduce the minimum: the part
-paid for the days left out is the allowance `commission_guarantee_absence`, outside the
-TFR.
-
-### Fondo Tesoreria
-
-`tfr_treasury_fund` says whether the TFR not paid to a pension fund goes to
-the Fondo Tesoreria INPS (L. 296/2006 art. 1 cc. 755-756). The obligation
-does not follow the headcount of the run: it is the yearly average of 2006,
-or of the year the activity started (DM 30 gennaio 2007 art. 1 c. 6), and
-from 2026 also the average of the year before for an employer that grows
-past 50, with at least 60 employees in 2026 and 2027 (c. 756 as in force
-from 12 August 2026). Some workers are excluded whatever the size (DM art. 1
-c. 8: fixed-term contracts under three months, home workers, agricultural
-white collars insured with ENPAIA). State the outcome:
-
-| `tfr_treasury_fund` | Account of the TFR | Blocker |
+| Assenza | Media nella base TFR | Motivo |
 |---|---|---|
-| `True` | `tfr_treasury_fund` | none |
-| `False` | `tfr_accrual` | none |
-| `None` | `tfr_accrual` | `missing_fact` `tfr_treasury_fund` on a run with a non-zero TFR outside a pension fund |
+| Malattia, anche carenza non pagata | Sì | art. 2110 c.c. |
+| Malattia oltre il comporto, rapporto ancora attivo | Sì | Resta malattia; il c. 3 non pone un termine. L'altra interpretazione, che limita la tutela al comporto, escluderebbe anche la paga fissa. |
+| Infortunio e maternità | Sì | art. 2110 c.c. |
+| Paternità obbligatoria | Sì | D.Lgs. 151/2001 art. 29 c. 1 rinvia agli artt. 22 cc. 2 a 7 e 23. |
+| Congedo per violenza di genere | Sì | D.Lgs. 80/2015 art. 24 c. 4. |
+| Congedo parentale, assenza non retribuita, aspettativa dopo il comporto (Commercio art. 196) | No | Non rientrano nell'art. 2110 c.c. o sono aspettativa non retribuita; esclusa anche la paga fissa. |
+| Permessi L. 104/1992, richiamo alle armi | No | Non sono cause dell'art. 2110 c.c.; i permessi conservano la paga fissa, il richiamo la «normale retribuzione» (Commercio art. 182). |
 
-The amount is the same on both accounts. Domestic employers and public
-administrations are outside the Fondo: `None` and `False` keep the TFR in
-the company, `True` raises `InvalidInputError`. The TFR a worker pays to a
-pension fund goes to `pension_fund_tfr` whatever the fact says.
+Per chi è pagato a provvigione (`work_rules.commission_guarantee`), il minimo mensile considera pagata la media delle assenze, ma non per giornate in cui la paga non comprende provvigioni: carenza, oltre il comporto senza pagamento, o giornate pagate solo dall'assicuratore sulla paga fissa del cedolino (senza `inps_base`, `maternity_base_pay` o `paternity_base_pay`). Una giornata pagata al 75% o al 60% conta intera. Nel TFR entra invece la media di tutti i giorni di sospensione: tutti riducono il minimo; la quota per i giorni esclusi diventa `commission_guarantee_absence`, fuori dal TFR.
 
-### Compensations of the TFR conferred
+### Fondo Tesoreria { #fondo-tesoreria }
 
-When the TFR of a run goes to a pension fund or to the Fondo Tesoreria, the
-employer contributions of the run fall by two exemptions on the INPS base,
-in the same percentage as the TFR conferred (`TfrAccrual.conferred_share`):
+Imposta `tfr_treasury_fund` per indicare se il TFR non destinato a previdenza complementare va al Fondo Tesoreria INPS (L. 296/2006 art. 1 cc. 755-756). Non basta il numero di dipendenti del cedolino: conta la media annua del 2006 o dell'anno di inizio attività (DM 30 gennaio 2007 art. 1 c. 6). Dal 2026 conta anche la media dell'anno precedente per chi supera 50 addetti, con almeno 60 nel 2026 e 2027 (c. 756 in vigore dal 12 agosto 2026). Sono esclusi a ogni dimensione i contratti a termine sotto tre mesi, i lavoratori a domicilio e gli impiegati agricoli assicurati ENPAIA (DM art. 1 c. 8).
 
-| Component | Rate | Source |
+| `tfr_treasury_fund` | Conto | Blocco |
 |---|---|---|
-| `tfr_guarantee_fund_exemption` | 0.20%, 0.40% for a dirigente of industria or edilizia | D.Lgs. 252/2005 art. 10 c. 2; INPS circ. 70/2007 par. 6 |
-| `tfr_relief_exemption` | 0.28 points | D.L. 203/2005 art. 8 and Tabella A; INPS circ. 4/2008 |
+| `True` | `tfr_treasury_fund` | Nessuno |
+| `False` | `tfr_accrual` | Nessuno |
+| `None` | `tfr_accrual` | `missing_fact` `tfr_treasury_fund` se il TFR fuori dal fondo pensione è diverso da zero |
 
-Both are negative employer components of the contribution breakdown and
-never take the employer contributions below zero. They apply in industria,
-terziario, artigianato, credito and edilizia; domestic work and public
-administrations are outside the Fondo di garanzia, and agricoltura, whose
-rates by contract are not modelled, takes none. While the Fondo Tesoreria
-destination is unknown (`None`) no exemption applies. An apprentice takes
-the 0.28 points only: whether the apprentice rate holds a Fondo di garanzia
-share to exempt is not sourced, and the run records the open limitation
-`tfr_compensation_apprentice_guarantee_fund`.
+L'importo non cambia. Per datori domestici e pubbliche amministrazioni `None` e `False` mantengono il TFR in azienda; `True` genera `InvalidInputError`. Il TFR conferito dal lavoratore al fondo pensione va sempre a `pension_fund_tfr`.
 
-### Revaluation at 31 December
+### Sgravi sul TFR conferito { #compensations-of-the-tfr-conferred }
 
-`tfr_fund` is a `TfrFundBalance(year, amount)`: the TFR the worker has with
-the employer at 31 December of `year`, after that day's revaluation and
-substitute tax and less the advances paid, including the part at the Fondo
-Tesoreria and excluding the part at a pension fund. The December regular
-run revalues it (art. 2120 c. 4 c.c.): the quota accrued in the year is
-excluded, the rate is 1.5% plus 75% of the increase of the ISTAT FOI index
-without tobacco from December to December (L. 81/1992 art. 4 c. 1; across a
-change of index base the ratio is multiplied by ISTAT's link coefficient,
-1.214 from base 2015 to base 2025). The revaluation bears a 17% substitute
-tax charged to the fund (D.Lgs. 47/2000 art. 11 cc. 3-4).
+Se il TFR va al fondo pensione o al Fondo Tesoreria, due esoneri riducono i contributi del datore sull'imponibile INPS in proporzione al TFR conferito (`TfrAccrual.conferred_share`):
 
-The run records a `tfr_revaluation` decision:
-
-| Reason | When | Amount |
+| Componente | Aliquota | Fonte |
 |---|---|---|
-| `revalued` | Fund of the year before stated, December index bundled (at a termination, the index of the last month counted) | Revaluation; `substitute_tax` and `net_revaluation` in the inputs, `worker_substitute_tax` for a household |
-| `no_opening_fund` | A zero fund, or `tfr_fund=None` on an employment that starts in the year | `0` |
-| `required_fact_missing` | `tfr_fund=None` on an employment that started before the year or is not tracked | `None`, `missing_fact` `tfr_fund` |
-| `fund_of_another_year` | `tfr_fund.year` is not the year before the run | `None`, `missing_fact` `tfr_fund` |
-| `price_index_not_published` | The bundle has no December index of the year, or at a termination no index of the last month counted, or none of the month of an advance | `None` |
-| `termination_not_computed` | A termination run of an employment without its last day | `None` |
-| `negative_rate` | The index fell enough to make the rate negative: no source says how it applies | `None` |
+| `tfr_guarantee_fund_exemption` | 0.20%, oppure 0.40% per dirigenti di industria o edilizia | D.Lgs. 252/2005 art. 10 c. 2; circ. INPS 70/2007 par. 6 |
+| `tfr_relief_exemption` | 0.28 punti | D.L. 203/2005 art. 8 e Tabella A; circ. INPS 4/2008 |
 
-Every reason but the first two leaves the decision `incomplete` and the run
-not payable. ISTAT publishes the December 2026 index in mid-January 2027:
-until the bundle carries it, every December 2026 run with a fund to revalue
-is blocked. The decision is not posted to the ledger: the revaluation
-changes the fund, not the pay, the net or the employer cost of the run.
+Sono componenti negativi del dettaglio contributivo, senza portare i contributi sotto zero. Si applicano a industria, terziario, artigianato, credito ed edilizia. Lavoro domestico e pubbliche amministrazioni sono fuori dal Fondo di garanzia; agricoltura non riceve esoneri perché le aliquote per contratto non sono modellate. Con destinazione al Fondo Tesoreria sconosciuta (`None`) non si applicano esoneri. L'apprendista riceve solo lo sgravio di 0.28 punti: non è documentata una quota Fondo di garanzia da esonerare nella sua aliquota. Il limite compare come `tfr_compensation_apprentice_guarantee_fund`.
 
-An employment that starts in the year is taken to have no fund. When it
-carries a TFR over (a transfer of undertaking under art. 2112 c.c., or a
-rehire whose TFR moved with the worker), state `tfr_fund` anyway.
+### Rivalutazione al 31 dicembre { #revaluation-at-31-december }
 
-The engine never outputs the fund. Carry it to the next year yourself:
-`tfr_fund` of the next year = `tfr_fund` + `net_revaluation` + the
-`tfr_accrual` and `tfr_treasury_fund` postings of the year - the advances
-paid.
+Passa `tfr_fund` come `TfrFundBalance(year, amount)`: saldo presso il datore al 31 dicembre di `year`, già rivalutato e al netto dell'imposta sostitutiva e delle anticipazioni pagate. Include il Fondo Tesoreria, non il fondo pensione. Il cedolino ordinario di dicembre rivaluta il saldo, esclusa la quota maturata nell'anno (art. 2120 c. 4 c.c.). Aliquota: 1.5% più il 75% della crescita dell'indice ISTAT FOI senza tabacchi tra due dicembre (L. 81/1992 art. 4 c. 1). Se cambia la base, moltiplica il rapporto per il coefficiente di raccordo ISTAT: 1.214 dalla base 2015 alla base 2025. L'imposta sostitutiva del 17% riduce il fondo (D.Lgs. 47/2000 art. 11 cc. 3-4).
 
-Not computed: the revaluation for a fraction of the year at termination
-(the TFR settlement leaves it out, see below), the acconto of the substitute tax (90% by 16 December) and its saldo (16
-February), the share of the revaluation the Fondo Tesoreria bears and the
-employer recovers, and the TFR of public employees, which INPS manages:
-`tfr_fund` is still required on their December runs.
+| Motivo `tfr_revaluation` | Caso | Importo |
+|---|---|---|
+| `revalued` | Saldo dell'anno precedente e indice di dicembre nel bundle, oppure indice dell'ultimo mese conteggiato alla cessazione | Rivalutazione; input `substitute_tax`, `net_revaluation`; per un datore domestico `worker_substitute_tax` |
+| `no_opening_fund` | Saldo zero oppure `tfr_fund=None` per rapporto iniziato nell'anno | `0` |
+| `required_fact_missing` | `tfr_fund=None` per rapporto preesistente o senza data d'inizio | `None`, `missing_fact` `tfr_fund` |
+| `fund_of_another_year` | `tfr_fund.year` diverso dall'anno precedente | `None`, `missing_fact` `tfr_fund` |
+| `price_index_not_published` | Manca nel bundle l'indice di dicembre, dell'ultimo mese alla cessazione o del mese di un acconto | `None` |
+| `termination_not_computed` | Cessazione senza ultimo giorno del rapporto | `None` |
+| `negative_rate` | Indice sceso tanto da rendere negativa l'aliquota; manca una fonte per applicarla | `None` |
+
+Tranne i primi due motivi, la decisione è `incomplete` e il cedolino non è pagabile. L'indice di dicembre 2026 esce a metà gennaio 2027: fino al suo ingresso nel bundle, i cedolini di dicembre 2026 con saldo da rivalutare sono bloccati. La rivalutazione non entra nel libro paga: modifica il fondo, non la paga, il netto o il costo del cedolino.
+
+Per un rapporto iniziato nell'anno il motore presume saldo zero. Se il TFR è stato trasferito con il lavoratore, per esempio ai sensi dell'art. 2112 c.c. o alla riassunzione, passa comunque `tfr_fund`. Il motore non restituisce il saldo: per l'anno seguente calcola `tfr_fund` + `net_revaluation` + le registrazioni annue `tfr_accrual` e `tfr_treasury_fund`, meno le anticipazioni pagate.
+
+Non calcola qui la rivalutazione infrannuale alla cessazione (la liquidazione la tratta sotto), né l'acconto dell'imposta sostitutiva (90% entro il 16 dicembre), il saldo (16 febbraio), la quota di rivalutazione del Fondo Tesoreria recuperabile dal datore, o il TFR dei dipendenti pubblici gestito dall'INPS. Per questi ultimi `tfr_fund` resta richiesto a dicembre.
 
 ```python
 from datetime import date
@@ -463,113 +242,37 @@ result = engine.calculate_period(
 print(revaluation.reason_code)  # price_index_not_published until January 2027
 ```
 
-### Settlement at the termination
+### Liquidazione alla cessazione { #settlement-at-the-termination }
 
-A `TerminationTFREvent(event_date)` on the run that ends the employment
-asks the engine for the TFR it pays and its separate tax (artt. 17 c. 1
-lett. a and 19 c. 1 TUIR, text in force until 31 December 2026). A run
-states it once, dated on `EmploymentPeriod.ended_on` even when it is paid
-later; a second copy, a date other than the end or an open employment are
-refused, so the same TFR is never paid twice. Overtime, absences and the
-other events of a day of work dated outside the employment are refused
-too:
+Inserisci `TerminationTFREvent(event_date)` nel cedolino che chiude il rapporto: il motore liquida il TFR e l'imposta separata (artt. 17 c. 1 lett. a e 19 c. 1 TUIR, testo in vigore fino al 31 dicembre 2026). La data deve essere `EmploymentPeriod.ended_on`, anche se paghi dopo. Un evento duplicato, una data diversa o un rapporto aperto vengono rifiutati. Anche straordinari, assenze e altri eventi di lavoro fuori dal rapporto sono rifiutati.
 
-- **TFR due** = `tfr_fund` of the year before + the quotas the runs of the
-  termination year accrued with the employer (counted per competence year
-  in `PeriodState.accrual.tfr_quotas`, the run's own quota included) + the
-  revaluation of the year net of its 17% tax. An employment that starts in
-  the year has no fund.
-- **Taxable** = TFR due - `tfr_fund.revaluations` (the revaluations of the
-  past years, already taxed at the substitute rate) - the revaluation of the
-  year.
-- **Reference income** = taxable x 12 / (months of service / 12), the
-  months counted from the employment period, a fraction of at least 15 days
-  being a whole month (art. 2120 c. 1 c.c.).
-- **Average rate** = gross IRPEF on the reference income at the brackets of
-  the termination year / reference income, not rounded. **Tax** = taxable x
-  rate, posted on `separate_tax` with the severance remittance code. The
-  offices reliquidate it later on the average rate of the five years
-  before: that is not a payroll amount.
-- **Advances** (art. 19 c. 4 TUIR): the rate is the one of the whole TFR,
-  "l'importo accantonato, aumentato delle anticipazioni": the taxable of
-  the advances (`tfr_fund.advances_taxable`, their amount less the
-  revaluations they held) joins the taxable for the reference income and
-  the tax, and the tax already withheld on them (`tfr_fund.advances_tax`)
-  is taken back: tax = (taxable + advances taxable) x rate - deduction -
-  tax withheld. The inputs add `advances_taxable` and `advances_tax`.
+1. **TFR dovuto:** `tfr_fund` dell'anno precedente, più quote maturate presso il datore nell'anno di cessazione (`PeriodState.accrual.tfr_quotas`, compresa la quota del cedolino), più rivalutazione dell'anno al netto del 17%. Un rapporto iniziato nell'anno non ha saldo iniziale.
+2. **Imponibile:** TFR dovuto meno `tfr_fund.revaluations` già tassate negli anni precedenti e rivalutazione dell'anno.
+3. **Reddito di riferimento:** imponibile x 12 / (mesi di servizio / 12). Conta i mesi del rapporto e le frazioni di almeno 15 giorni come mesi interi (art. 2120 c. 1 c.c.).
+4. **Aliquota media:** IRPEF lorda sul reddito di riferimento con gli scaglioni dell'anno di cessazione, divisa per quel reddito, senza arrotondare. L'imposta è imponibile x aliquota, sul conto `separate_tax` con codice di versamento della liquidazione. Gli uffici la riliquidano sulla media dei cinque anni precedenti: non è un importo del cedolino.
+5. **Anticipazioni (art. 19 c. 4 TUIR):** per l'aliquota considera l'intero TFR, comprese le anticipazioni. `tfr_fund.advances_taxable` è l'imponibile delle anticipazioni al netto delle loro rivalutazioni; aggiungilo all'imponibile per il reddito di riferimento e l'imposta. Sottrai la detrazione e le trattenute precedenti `tfr_fund.advances_tax`: imposta = (imponibile + acconti imponibili) x aliquota meno detrazione e imposta già trattenuta. Passa `advances_taxable` e `advances_tax`.
 
-The run records two `termination_tfr` decisions, the payout (`tfr_due`)
-and the tax (`average_rate`), with the inputs above (`fund`,
-`quotas_before_run`, `run_quota`, `revaluation`, `months_of_service`,
-`years_of_service`, `taxable`, `reference_income`, `average_rate`,
-`brackets_year`). A
-termination before 31 December revalues the fund for the fraction of the
-year (art. 2120 c. 5): 1.5% times the months of service of the year over
-12 (a fraction of 15 days or more is a whole month) plus 75% of the
-increase of the FOI index of the last month counted over December of the
-year before, the coefficient ISTAT publishes for a termination from the
-15th of that month to the 14th of the next; the inputs add `months`,
-`ended_on` and `month_index`. Until ISTAT publishes the index of that
-month (mid of the next month) the payout leaves the revaluation out: the
-decision is `revaluation_pending` and incomplete, with a
-`tfr_settlement_revaluation_pending` issue. The tax does not depend on it
-and stays final.
+Il cedolino registra due decisioni `termination_tfr`: pagamento (`tfr_due`) e imposta (`average_rate`). Gli input includono `fund`, `quotas_before_run`, `run_quota`, `revaluation`, `months_of_service`, `years_of_service`, `taxable`, `reference_income`, `average_rate` e `brackets_year`. Prima del 31 dicembre rivaluta il saldo per la frazione d'anno (art. 2120 c. 5): 1.5% x mesi dell'anno / 12 (frazioni di almeno 15 giorni intere), più 75% dell'aumento FOI dall'ultimo dicembre all'ultimo mese contato. ISTAT pubblica il coefficiente per cessazioni dal 15 del mese al 14 del seguente. Gli input includono `months`, `ended_on`, `month_index`. Se l'indice manca fino a metà del mese successivo, la decisione sul pagamento è `revaluation_pending`, `incomplete`, segnala `tfr_settlement_revaluation_pending` e non include la rivalutazione. L'imposta resta definitiva.
 
-| Gap | Payout | Tax |
+| Dato o caso | Pagamento | Imposta |
 |---|---|---|
-| Public TFS or TFR at INPS (`tfr_at_inps`), pension fund TFR (`pension_fund_tfr`) | not computed | not computed |
-| No `employment_period`, no `tfr_fund` of the year before (an employment of the year without one has an empty fund), unknown quotas of the year (balances of that year imported without `tfr_quotas`, or a regular month of the year not closed) | not computed, `missing_fact` | not computed |
-| `tfr_fund.revaluations` not stated on a non-empty fund | posted | `missing_fact` `revaluations` |
-| `tfr_fund.advances` not stated, or advances paid without `advances_taxable` and `advances_tax` | posted | `missing_fact` `advances` or `advances_taxable` |
-| Advances of the year whose `taxable` or `tax` is not known (`advances_of_year_untaxed`) | posted | not computed |
-| Tax withheld on the advances above the tax of the whole TFR | posted | a negative `separate_tax`: the conguaglio of art. 19 c. 4 TUIR refunds it |
-| Employment started before 1 January 2001: the TFR accrued up to 2000 keeps the earlier rules (D.Lgs. 47/2000 art. 11 c. 1, `tfr_before_2001_not_modelled`) | posted | not computed |
-| A year without settlement rules (from 2027, D.Lgs. 117/2026), or a run paid in another tax year than the termination's (`rule_not_in_bundle`) | posted | not computed |
+| TFS o TFR pubblico presso INPS (`tfr_at_inps`), TFR nel fondo pensione (`pension_fund_tfr`) | Non calcolato | Non calcolata |
+| Mancano `employment_period`, `tfr_fund` dell'anno prima (salvo rapporti iniziati nell'anno, con saldo vuoto) o quote annue (`tfr_quotas` assenti nei saldi importati o mese ordinario ancora aperto) | `missing_fact`, non calcolato | Non calcolata |
+| `tfr_fund.revaluations` assente su saldo non vuoto | Registrato | `missing_fact` `revaluations` |
+| `tfr_fund.advances` assente, oppure anticipazioni senza `advances_taxable` e `advances_tax` | Registrato | `missing_fact` `advances` o `advances_taxable` |
+| Anticipazioni nell'anno senza imponibile o imposta (`advances_of_year_untaxed`) | Registrato | Non calcolata |
+| Imposta sulle anticipazioni maggiore di quella totale | Registrato | `separate_tax` negativo: il conguaglio dell'art. 19 c. 4 TUIR la rimborsa |
+| Rapporto iniziato prima del 1 gennaio 2001: TFR fino al 2000 soggetto alle regole precedenti (D.Lgs. 47/2000 art. 11 c. 1, `tfr_before_2001_not_modelled`) | Registrato | Non calcolata |
+| Regole di liquidazione assenti dal 2027 (D.Lgs. 117/2026), o pagamento in anno fiscale diverso dalla cessazione (`rule_not_in_bundle`) | Registrato | Non calcolata |
 
-Each gap leaves its decision `incomplete` and the run not payable.
+Ogni lacuna rende la decisione `incomplete` e il cedolino non pagabile. Un datore che non è sostituto d'imposta (per esempio un datore domestico) non trattiene imposta separata né il 17% sulla rivalutazione. La seconda decisione è `not_withholding_agent`, importo zero e nessun dato fiscale richiesto. Per l'art. 11 c. 4 D.Lgs. 47/2000 il lavoratore liquida l'imposta sostitutiva nella dichiarazione dei redditi. `tfr_revaluation` espone il 17% come `worker_substitute_tax`, solo informativo; non calcola quello degli anni precedenti.
 
-An employer that is not a withholding agent (a household) withholds no
-separate tax: the second decision is `not_withholding_agent` with a nil
-amount and asks for no fact of the tax. It charges no 17% to the
-revaluations either. Art. 11 c. 4 D.Lgs. 47/2000: "Se il trattamento di fine
-rapporto è corrisposto da soggetti diversi da quelli indicati nei predetti
-articoli, l'imposta sostitutiva di cui al comma 3 è complessivamente
-liquidata dal soggetto percettore nella dichiarazione dei redditi del periodo
-d'imposta in cui viene corrisposto". The `tfr_revaluation` decision gives the
-17% of its revaluation as `worker_substitute_tax`, as information. The worker
-also owes that of the earlier years, which the run does not compute.
+Un contratto a termine di durata effettiva non oltre due anni riduce l'imposta di 61,97 € l'anno (120.000 lire, art. 19 c. 1-ter TUIR), pro rata mensile e in proporzione alle ore part time, non sotto zero. La decisione la chiama `fixed_term_deduction`. Ogni liquidazione applica anche la detrazione del D.M. 20 marzo 2008 (L. 244/2007 art. 2 c. 514, in vigore nel 2026): 70 € fino a 7.500 € di reddito di riferimento, 50 € a 28.000 €, zero a 30.000 €; le quote hanno quattro decimali. È `cessation_deduction`. Spetta per una sola cessazione nell'anno fiscale: il motore non sa se un altro datore l'ha già concessa.
 
-The tax of a fixed term of no more than two years of effective duration
-is lowered by 61.97 EUR a year, by the month (lire 120,000, art. 19 c. 1-ter
-TUIR), in proportion to the hours of a part time, down to zero at most; the
-tax decision records it as `fixed_term_deduction`.
+L'aliquota media non si arrotonda: nessuna fonte consultata impone l'arrotondamento. Il campo 896 della Certificazione Unica 2026 (specifiche p. 11, formato «PC») accetta al massimo tre decimali della percentuale, ma disciplina il dato trasmesso, non la trattenuta. Le istruzioni CU, 730 e Redditi 2026 non danno una regola.
 
-Every settlement then takes the deduction of D.M. 20 March 2008 (L. 244/2007
-art. 2 c. 514, still in force in 2026): 70 EUR up to a reference income of
-7,500, falling to 50 at 28,000 and to zero at 30,000, the shares taken to
-four decimals, recorded as `cessation_deduction`. The decree grants it for
-one cessation a tax year: a worker with a second cessation in the year has
-it from one employer only, a fact the run does not know.
+Il TFR al Fondo Tesoreria non è una lacuna: il datore liquida anche la quota del Fondo (circ. INPS 70/2007 par. 7.1, PDF sha256 7def4bc121c204925ac5e8a20b640afc9e157243b6e6903c7c1942aab275d49a), poi la recupera nel conguaglio mensile, prima sui contributi dovuti al Fondo. La liquidazione segue le stesse regole del TFR presso il datore, qualunque sia `tfr_treasury_fund`.
 
-The average rate is applied unrounded. No source read prescribes rounding
-it: the Certificazione Unica 2026 field of the rate (punto 896, technical
-specifications p. 11, format "PC") holds at most three decimals of a
-percentage, a format of the data sent, not a rule of the withholding; the
-CU, 730 and Redditi 2026 instructions state none.
+Puoi passare solo `separate_tax_rate` per sostituire l'aliquota media sull'imponibile calcolato (`caller_rate`). Con `amount` e `separate_tax_rate` registri il pagamento indicato e `amount x separate_tax_rate`; `amount` senza aliquota è rifiutato perché il motore non può dividerlo in quote e rivalutazioni. Ogni valore passato produce una decisione `caller_override`.
 
-A TFR at the Fondo Tesoreria INPS is no gap: "La liquidazione delle
-prestazioni viene effettuata integralmente dal datore di lavoro, anche per
-la quota parte di competenza del Fondo" (INPS circ. 70/2007 par. 7.1, PDF
-sha256 7def4bc121c204925ac5e8a20b640afc9e157243b6e6903c7c1942aab275d49a),
-which the employer then recovers in the conguaglio of the monthly return,
-on the contributions due to the Fondo first: the settlement is the one of a
-TFR the employer holds, whether `tfr_treasury_fund` is set or not.
-
-`separate_tax_rate` alone overrides the average rate on the taxable the
-engine computes (reason `caller_rate`). `amount` with `separate_tax_rate`
-posts the caller's payout and `amount x separate_tax_rate`, as before; an
-`amount` without its rate is rejected, since the engine cannot split a
-payout it did not compute into quotas and revaluations. Every value the
-caller gives is a `caller_override` decision.
-
-See [employer funds and contribution options](pay-components-funds.md) for the remaining tasks.
+Per gli altri obblighi leggi [Fondi del datore di lavoro e opzioni contributive](pay-components-funds.md).

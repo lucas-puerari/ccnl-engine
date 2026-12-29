@@ -1,3 +1,5 @@
-# Limitation reconciliation
+# Verifica dei limiti { #limitation-reconciliation }
 
-For current limitations, inspect the result and the [contract page](../contracts/index.md). A monetary open limitation blocks a run. CCNL-specific coverage notes and engine-wide limitations are distinct. See [Reading a result](reading-a-result.md#model-limitations) for the applicable signals. Review records and remediation are held in the limitation registry.
+Per trovare i limiti applicabili a un'esecuzione, controlla il risultato e la [pagina del contratto](../contracts/index.md): un limite aperto con impatto monetario blocca la pagabilità dell'esecuzione.
+
+Le note sulla copertura del CCNL sono distinte dai limiti generali del motore. Per i segnali leggi [come leggere un risultato](reading-a-result.md#model-limitations); per revisioni e rimedi consulta il registro dei limiti.

@@ -311,61 +311,61 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/hourly_inps_bracket_unvalidated · inps_employer · impact unknown · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/hourly_inps_bracket_unvalidated · inps_employer · effetto sugli importi: unknown · resolved"
     INPS BAND: the engine chooses the band of up to 24 weekly hours on the paga oraria effettiva of INPS (circ. 9/2026; INPS page Contributi e agevolazioni fiscali per chi assume un lavoratore domestico): the monthly pay with board and lodging over the hours of the employment (weekly hours x 52 / 12), raised by the tredicesima (x 13 / 12). The caller must still state the actual monthly pay and contributable hours.
 
-    **Applies when:** `inps_employer` applies.
+    **Quando:** si applica `inps_employer`.
 
-    **Remediation:** Resolved: the effective hourly pay and rate selection match the published 2026 worked quarters of CCNL signatory DOMINA.
+    **Come si risolve:** Resolved: the effective hourly pay and rate selection match the published 2026 worked quarters of CCNL signatory DOMINA.
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/board_lodging_substitute · base_salary · impact unknown · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/board_lodging_substitute · base_salary · effetto sugli importi: unknown · resolved"
     The cash indennità sostitutiva of board and lodging is owed for the days on which the convivente does not take them: ferie (Art. 17 c. 7), sospensioni extraferiali (Art. 18 c. 1), congedo matrimoniale (Art. 24 c. 2), malattia and infortunio outside hospital (Art. 27 c. 9, Art. 29 c. 7). The request states those days with BoardLodgingEvent, and the engine pays the value in kind over 30 for each of them.
 
-    **Applies when:** `base_salary` applies; run kind in regular, termination.
+    **Quando:** si applica `base_salary`; tipo di calcolo: regular, termination.
 
-    **Remediation:** Resolved: BoardLodgingEvent states the days without board and lodging of the month; the engine pays the value in kind over 30 times the days (Art. 36 c. 3).
+    **Come si risolve:** Resolved: BoardLodgingEvent states the days without board and lodging of the month; the engine pays the value in kind over 30 times the days (Art. 36 c. 3).
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/extra_month_hours · assistance_contribution · impact unknown · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/extra_month_hours · assistance_contribution · effetto sugli importi: unknown · resolved"
     The INPS and Cas.Sa.Colf contributions of the tredicesima are paid on the hours of the year: INPS bands them on the paga oraria effettiva, which spreads the tredicesima over the hours (INPS, scheda "Contributi e agevolazioni fiscali per chi assume un lavoratore domestico", sha256 c24c2b4d...: "la tredicesima mensilità (gratifica natalizia), ripartita per ore"), and Cas.Sa.Colf charges the hours of the same quarterly INPS bollettino (Cas.Sa.Colf, "Versamento contributi", text sha256 56f318e6...: "La quota dei contributi si calcola moltiplicando il numero di ore retribuite nel trimestre per 0,06€"; Regolamento Lavoratori art. 5, text sha256 b8612cf6...: "codice F2 (FONDO COLF) all’interno del bollettino trimestrale dell’INPS"). A tredicesima run charges neither.
 
-    **Applies when:** `assistance_contribution` applies; run kind in thirteenth.
+    **Quando:** si applica `assistance_contribution`; tipo di calcolo: thirteenth.
 
-    **Remediation:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
+    **Come si risolve:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/oncological_comporto · sickness · impact unknown · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/oncological_comporto · sickness · effetto sugli importi: unknown · resolved"
     Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: the bands carry the comporto of an oncological illness (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%), applied when the episode states SicknessEpisode.serious_illness; 45 x 1.5 = 67.5 is read as 68, the 68th day being still in part within the period.
+    **Come si risolve:** Resolved: the bands carry the comporto of an oncological illness (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%), applied when the episode states SicknessEpisode.serious_illness; 45 x 1.5 = 67.5 is read as 68, the 68th day being still in part within the period.
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/sick_board_lodging · sickness · impact unknown · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/sick_board_lodging · sickness · effetto sugli importi: unknown · resolved"
     Art. 27 c. 9: the conventional value of board and lodging is added to the sick pay only when the worker is not in hospital or in the employer's home. The sick pay is thirtieths of the cash monthly pay, without the value in kind; the sick days spent elsewhere are stated with BoardLodgingEvent, which pays that value in cash. BoardLodgingEvent pays the whole daily value, 6.66, on the days at 50% too: 66.60 for ten days. The other reading halves it on the first three days, 56.61.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: the sick pay leaves the value in kind out, and BoardLodgingEvent pays it for the sick days outside hospital and the employer's home.
+    **Come si risolve:** Resolved: the sick pay leaves the value in kind out, and BoardLodgingEvent pays it for the sick days outside hospital and the employer's home.
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/hours_within_arrangement · overtime · impact yes · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/hours_within_arrangement · overtime · effetto sugli importi: yes · resolved"
     Art. 14 c. 2: hours beyond the agreed ones within the adopted time arrangement are paid at the plain hourly retribuzione globale di fatto (OvertimeEvent.kind=supplementare); hours outside it are classified by time of day / holiday for the supplements of Art. 15. The caller must verify the written arrangement and split hours crossing its boundary into separate events.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved for caller-classified hours: use kind=supplementare for extra hours within the written arrangement and weekday/night/holiday for hours outside it; split hours at the arrangement boundary.
+    **Come si risolve:** Resolved for caller-classified hours: use kind=supplementare for extra hours within the written arrangement and weekday/night/holiday for hours outside it; split hours at the arrangement boundary.
 
-!!! warning "lavoro-domestico-convivente-orario-ridotto/annual_minimi_not_updated · base_salary · impact yes · awaiting_publication"
+!!! warning "lavoro-domestico-convivente-orario-ridotto/annual_minimi_not_updated · base_salary · effetto sugli importi: yes · awaiting_publication"
     ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. The text asks the new amounts from 1 January 2027: until the table of 2027 is published and added, a run of 2027 shows those of 2026 and is not payable.
 
-    **Applies when:** `base_salary` applies; from 2027-01-01.
+    **Quando:** si applica `base_salary`; dal 2027-01-01.
 
-    **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.
+    **Come si risolve:** Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.
 
-!!! note "lavoro-domestico-convivente-orario-ridotto/art34_role_conditions · base_salary · impact yes · resolved"
+!!! note "lavoro-domestico-convivente-orario-ridotto/art34_role_conditions · base_salary · effetto sugli importi: yes · resolved"
     Art. 34 cc. 3 and 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age or certification validity, written notice and delivery of its copy. When the caller states the individual elements (an absorbable superminimo, or the better treatment received overall), the engine offsets the allowances against them as art. 34 allows (cc. 3-4 against an absorbable individual superminimo, c. 7 against any individual element); it does not infer a better treatment the caller does not state. The c. 4 allowance is restricted to C super and D super, outside this reduced-hours file. The baby-sitter allowance is paid once, EUR 97.06 a month, whatever the number of children: c. 3 speaks of 'ciascun bambino assistito', and the other reading pays it twice for two children under six.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: the allowances of art. 34 are paid while the caller states the role (Employment.roles: baby_sitter_under_6 until the child is six, assistenza_piu_non_autosufficienti, certificazione_uni_11766 while valid and communicated in writing), facts of the employment the engine cannot see; the individual elements of the worker absorb them: the absorbable superminimi for cc. 3-4 ("assorbibile da eventuali superminimi individuali di miglior favore", c. 5 keeping whole the treatment "ad personam non assorbibile"), every better treatment for c. 7 ("assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti") (review of 2026-11-16).
+    **Come si risolve:** Resolved: the allowances of art. 34 are paid while the caller states the role (Employment.roles: baby_sitter_under_6 until the child is six, assistenza_piu_non_autosufficienti, certificazione_uni_11766 while valid and communicated in writing), facts of the employment the engine cannot see; the individual elements of the worker absorb them: the absorbable superminimi for cc. 3-4 ("assorbibile da eventuali superminimi individuali di miglior favore", c. 5 keeping whole the treatment "ad personam non assorbibile"), every better treatment for c. 7 ("assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti") (review of 2026-11-16).
 
 ### Di tutto il motore
 

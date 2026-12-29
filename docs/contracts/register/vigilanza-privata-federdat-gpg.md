@@ -186,12 +186,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "vigilanza-privata-federdat-gpg/leave_days_by_rota · leave · impact yes · resolved"
+!!! note "vigilanza-privata-federdat-gpg/leave_days_by_rota · leave · effetto sugli importi: yes · resolved"
     LEAVE (Art. 89, 2026 text): 25 days with the 5+1 rota, 23 with 6+1+1, 22 with 5+2, read by Employment.rota; without it the 25 days of the 5+1 rota.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Remediation:** Resolved: leave_rules.rota_annual_days with Employment.rota, read on 2026-11-06.
+    **Come si risolve:** Resolved: leave_rules.rota_annual_days with Employment.rota, read on 2026-11-06.
 
 ### Senza effetto sugli importi
 

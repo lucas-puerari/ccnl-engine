@@ -123,7 +123,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione per interruzione del lavoro | Art. 82 | non ancora calcolata |
     | Straordinario (2 clausole) | Art. 17 | calcolata |
     | Straordinario | Art. 17 | non ancora calcolata |
-    | Straordinario | Art. 17 rows 3 and 7, PDF pp. 25-26 | calcolata |
+    | Straordinario | Art. 17 rows 3 e 7, PDF pp. 25-26 | calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

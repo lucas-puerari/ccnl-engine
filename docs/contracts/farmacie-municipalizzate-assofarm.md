@@ -120,7 +120,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Malattia e infortunio: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 cc. 6, 7 and 9 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata |
+    | Infortunio sul lavoro | Art. 32 cc. 6, 7 e 9 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata |
     | Malattia | Art. 32 c. 17 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
     | Malattia | Art. 32 cc. 1, 2, 7 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
 

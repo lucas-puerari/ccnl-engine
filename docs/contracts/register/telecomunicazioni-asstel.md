@@ -191,12 +191,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "telecomunicazioni-asstel/seniority_adjacent_level_amounts · seniority · impact unknown · resolved"
+!!! note "telecomunicazioni-asstel/seniority_adjacent_level_amounts · seniority · effetto sugli importi: unknown · resolved"
     SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1) has no row: its workers pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio, so the A1 amount (21.54, as A2) is not paid at that level.
 
-    **Applies when:** `seniority` applies; level in A1, C2, D1.
+    **Quando:** si applica `seniority`; livello: A1, C2, D1.
 
-    **Remediation:** Resolved: art. 41 and capitolo D of the testo coordinato 2025 read on 2026-11-14.
+    **Come si risolve:** Resolved: art. 41 and capitolo D of the testo coordinato 2025 read on 2026-11-14.
 
 ### Senza effetto sugli importi
 

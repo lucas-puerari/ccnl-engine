@@ -86,7 +86,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 140 [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | calcolata |
     | Minimo tabellare | Art. 141 bis c. 1 [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | calcolata |
     | Minimo tabellare (2 clausole) | Art. 141 ter [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | non cambia la busta paga |
-    | Minimo tabellare | Art. 28 and Annex B [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | calcolata |
+    | Minimo tabellare | Art. 28 e Allegato B [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | calcolata |
     | Minimo tabellare (2 clausole) | Art. 3 bis [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) | calcolata |
     | Minimo tabellare | Articoli 130 e 137 | calcolata |
     | Minimo tabellare | Articoli 44-45 | calcolata |

@@ -106,7 +106,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Inquadramento e apprendistato: 13 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | Annex 2 Art. 9 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 2 Art. 9 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 25 | non ancora calcolata |
     | Categoria di inquadramento (7 clausole) | Art. 26 | non ancora calcolata |
     | Categoria di inquadramento | Art. 44 | non ancora calcolata |

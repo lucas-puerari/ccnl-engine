@@ -198,7 +198,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro (3 clausole) | Art. 38 | non ancora calcolata |
     | Orario flessibile (2 clausole) | Art. 39 | non ancora calcolata |
     | Ore di lavoro retribuite | Cotone operai livello 4 | non ancora calcolata |
-    | Straordinario | Allegato 5 note tabella 2.2 | calcolata, lettura da confermare |
+    | Straordinario | Allegato 5 nota tabella 2.2 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 40 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 40 | non ancora calcolata |
     | Straordinario | Art. 41 | non ancora calcolata |

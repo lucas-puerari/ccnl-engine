@@ -112,7 +112,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Domeniche e festività (2 clausole) | Art. 19 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 20 | non ancora calcolata |
-    | Domeniche e festività | Art. 21 and nota a verbale [↗](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf) | calcolata |
+    | Domeniche e festività | Art. 21 e nota a verbale [↗](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf) | calcolata |
     | Lavoro domenicale | Art. 19, PDF p. 82; art. 21, PDF p. 86 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 24 clausole, 0 calcolate"

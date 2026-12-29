@@ -1,495 +1,190 @@
-# Quality and review
+# Qualità e revisione
 
-Maintain verification evidence before promoting a ruleset.
+Usa questa pagina quando verifichi un insieme di regole o prepari la sua promozione. Prima raccogli le prove, poi controlla i criteri e i blocchi della CI.
 
-## Software correctness evidence
+## Prove di correttezza del software { #software-correctness-evidence }
 
-**The engine applies its modelled rules consistently.**
+I test dimostrano che il motore applica con coerenza una regola data. Non dimostrano che la regola sia giusta.
 
-This is the layer the test suite proves. It means: given rule R and input I,
-the engine always returns the output the rule specifies. It says nothing about
-whether R is the right rule.
+- La suite copre il 100% dei rami di `src/ccnl_engine`; `mypy --strict` controlla i tipi. La CI richiede il 93% di mutazioni per modulo che muove denaro, salvo eccezioni in `scripts/quality/mutation/baseline.json`; punteggi e minimi sono in `scripts/quality/mutation/record.json`.
+- La [matrice di validazione](../trust/validation-matrix.md), generata in CI, incrocia per ogni CCNL fonte, indipendenza, ciclo, rapporto, variabili, soglie, risultati, esito e attualità delle prove. Distingue totali, componenti e aliquote. Solo il confronto di un totale conta per lo stato di verifica: un'indennità fissa non prova il lordo, né un'aliquota INPS prova i contributi.
+- I casi in `tests/knowledge/ccnl_engine/period/reference_case/` fanno eseguire un periodo ordinario a `PayrollEngine`. Verificano al centesimo minimo tabellare, indennità fisse e lordo del periodo riportati dalla tabella citata, non netto, contributi, imposte o costo del datore di lavoro. Leggi i [conteggi attuali](../trust/what-is-verified.md#what-is-not-verified).
+- `.github/workflows/quality-gates.yml` contiene tutti i controlli di `main`: lint, tipi, complessità, documenti generati, suite completa con copertura al 100%, API e test di conoscenza su Python 3.13 e 3.14, build della documentazione, sicurezza, provenienza, esempi pubblici, wheel e sdist provati su Python 3.12, 3.13 e 3.14. Pull request e rilascio usano lo stesso workflow, con esecuzioni parallele definite in `scripts/quality/test_shard/groups.py`. Il rilascio pubblica solo la distribuzione già provata, dopo i test di mutazione sul commit etichettato tramite `.github/workflows/mutation.yml`.
+- Ogni rilascio allega `dossier.json` e `dossier.md` da `scripts/distribution/dossier/generate.py`: commit, versione, hash di `uv.lock` e manifest del bundle, esito dei controlli, mutazioni dello stesso commit e perimetro (respinte se misurate su commit o perimetro diversi), copertura per risultato e indipendenza, baseline ed eccezioni aperte, scadenze e stato di aggiornamento dei prossimi 60 giorni, differenze accettate con responsabile e data, casi e pacchetti con fornitore, approvazioni dei CCNL. `scripts/provenance/check.py --deadlines` li blocca se scadono `review_due` o `review_by` o una divergenza non ha responsabile.
+- `.github/workflows/freshness.yml` gira ogni settimana. `--deadlines --within 60` fallisce per le scadenze dei prossimi 60 giorni. Nel riepilogo pubblica lo stato di ciascun insieme di regole tramite `scripts/provenance/staleness/report.py`: revisioni dovute, tranche in partenza, tabelle in scadenza, insiemi scaduti o provvisori, dati annuali mancanti per l'anno successivo, file dell'addizionale comunale più vecchio di un mese. `scripts/provenance/source/check.py` legge ogni URL una volta e confronta lo SHA-256 registrato senza scrivere nulla.
 
-Evidence:
+Gli oracoli settoriali in `tests/knowledge/ccnl_engine/period/sector/` coprono un anno e una cessazione il 30 giugno per ciascun settore contributivo dei CCNL verificati e per altri CCNL verificati:
 
-- 100% branch coverage: every branch of `src/ccnl_engine` runs in the test suite
-- `mypy --strict`: the type system rules out entire classes of logic error
-- Mutation testing measures the money-moving modules. CI enforces 93% per module, with exceptions in `scripts/quality/mutation/baseline.json`. The current score and per-module minimum are in `scripts/quality/mutation/record.json`.
-- Validation matrix: [Validation matrix](../trust/validation-matrix.md), generated
-  in CI from the reference cases, the observed payslip replay, the sector
-  oracles and the review log, crosses for each CCNL the source,
-  independence, cycle, relationship, variables, thresholds, outputs,
-  outcome and freshness of its evidence. Outputs are split into complete
-  totals, components of a total and rates: only a compared total counts
-  for readiness, so fixed allowances never stand for the gross and an
-  INPS rate never for the amount of the contributions.
-- Reference table cases: cases in `tests/knowledge/ccnl_engine/period/reference_case/`
-  run one regular period through `PayrollEngine` and assert, to the cent,
-  the base salary, fixed allowances and period gross stated by the cited
-  table. They do not check net pay, contributions, taxes or employer cost.
-  See [current case counts](../trust/what-is-verified.md#what-is-not-verified).
-- Release parity: `.github/workflows/quality-gates.yml` holds every gate
-  of `main` (lint, types, complexity, the generated-document drift checks,
-  the full suite with 100% coverage, the API and knowledge tests on Python
-  3.13 and 3.14, docs build, security scan, provenance gates, public
-  snippets, and the build of the wheel and sdist smoke-tested on Python
-  3.12, 3.13 and 3.14). Pull requests and the release call the same
-  workflow, in parallel jobs (`scripts/quality/test_shard/groups.py`);
-  the release publishes the distribution it built and tested,
-  and only after the full mutation campaign passes on the tagged commit
-  (`.github/workflows/mutation.yml`, called by the release).
-- Validation dossier: each GitHub release attaches `dossier.json` and
-  `dossier.md` (`scripts/distribution/dossier/generate.py`), so the
-  evidence outlives the CI artifacts: commit, version and the hashes of
-  `uv.lock` and of the bundle manifest; the outcome of the gates; the
-  mutation campaign of the same commit (refused when it measured another
-  commit or perimeter); the output-by-independence coverage of each
-  verified CCNL; the baselines and exceptions still open; the
-  deadlines and staleness of the next 60 days; the accepted variances with
-  owner and review date; the verified reference cases and the validation
-  packets with their provider; and who signed the CCNLs off.
-  Both are blocked while `scripts/provenance/check.py --deadlines` finds a
-  CCNL past its `review_due`, an accepted variance past its `review_by`
-  or a divergence without an owner.
-- Freshness: `.github/workflows/freshness.yml` runs every week. It fails
-  on the deadlines of the next 60 days (`--deadlines --within 60`), so the
-  work opens before the date, and publishes two reports in the job
-  summary: the staleness of each ruleset
-  (`scripts/provenance/staleness/report.py`: reviews due, pay tranches
-  starting, pay tables running out, rulesets ending or provisional, yearly
-  data missing for the coming year, a municipal surtax file older than a
-  month) and the state of each source
-  (`scripts/provenance/source/check.py`: each URL fetched once, its
-  SHA-256 compared with the one on record, nothing written back).
-- Sector oracles: a year and a termination on 30 June of each contribution
-  sector of the verified CCNLs (industria: Metalmeccanico C3 with a
-  weekday overtime; terziario: Terziario Confesercenti IV, fourteen
-  payments; edilizia: ANCE operaio of the 1st level with the 4.95%, the
-  Cassa Edile accrual and Prevedi), and of further verified CCNLs (Studi
-  Professionali 4th level, 10 employees, with the solidarity fund of the
-  attività professionali; Turismo Federalberghi 4th level, 10 employees,
-  with the tranche of May; Chimica Farmaceutica D1, 50 employees, with the
-  tranche of July; Industria Alimentare 3rd level, 50 employees, with the
-  EDR outside the quattordicesima; Distribuzione Moderna Organizzata IV, 50
-  employees, with the tranche of November; Pubblici Esercizi and
-  Ristorazione Collettiva 4th level, 10 employees, with the tranches of June
-  and September and the 0.77% sickness supplement; Metalmeccanico Confapi
-  5th level, 50 employees, with the tranche of June; ANCE impiegato of the
-  3rd level, 30 employees, with the EDR outside the TFR and the Prevedi
-  contributo contrattuale on the ratei; and the Metalmeccanico C3 on 20 of
-  40 weekly hours, for part time, and as a professionalizzante apprentice at
-  85%, and on a fixed term of the year with the 1.40% NASpI addition, and
-  with nine days of sickness in March, and hired on 10 March and leaving on
-  20 October, with the partial months at 1/26 a day), in
-  `tests/knowledge/ccnl_engine/period/sector/`. Every payment (gross, worker
-  INPS, employer contributions with the solidarity contribution on the
-  pension fund, TFR accrued net of the 0.50%, employer cost) and the year
-  (taxable, IRPEF, credits, surtax withheld at the termination, net cash,
-  TFR, employer cost) are compared to the cent with hand oracles written
-  from the cited tables and statutes, and so is the assurance: the amounts
-  each CCNL owes and the engine does not compute leave the employer cost
-  short, and the net pay too where they reach the worker. These oracles read
-  the same primary sources as the bundle: they check the pipeline, not the
-  sources, and are no independent output.
-- Observed payslip replay: each of the 74 records (70 transcribed payslips, two worked examples of a
-  Cassa Edile and two example payslips of a payroll package) in
-  `tests/knowledge/ccnl_engine/period/observed_payslip/` states in `replay`
-  whether it is `full`, `partial` or `not_replayable`, and why. A
-  replayable record builds its request from the observed facts alone,
-  only through the fields of the public API that
-  `scripts/provenance/replay/check.py` lists (no generic override can force
-  an output), and pins each value it compares with the field it was read
-  from, a tolerance and, for the employer cost and the TFR, the perimeter
-  of the total. A `partial` record names each fact the request cannot state
-  in `unknown_inputs`, with the totals, components and rates that fact
-  `affects`, and compares none of them; a `full` record has no unknown fact
-  and compares every complete output, or states why one is outside its
-  perimeter. The schema gate applies those rules, and the validation
-  matrix credits only the records that pass them.
-  `test_observed_replay.py` runs each through `PayrollEngine` and fails on
-  any difference that `known_differences` does not list with its reason,
-  owner and `accepted_until` date. Eleven payslips of 2026 replay in part:
-  four of commercio and two of metalmeccanico (the base salary, the
-  contingenza and, where the payslip prints its composition and the
-  headcount is stated, the worker's INPS rate), one of industria turistica
-  (the pay table), the two worked examples of an operaio edile the Cassa
-  Edile di Vicenza published for January and March 2026 (the worker's INPS
-  rate), and two May 2026 payslips of a Funzioni Locali employer printed
-  by a payroll package (the tabellare: the individual elements and the
-  TFS or TFR regime are unknown, so the indennità di comparto and the
-  INPS rate are not compared). Six payslips of 2026 are `not_replayable`
-  because their part-time, partial month or termination moves every
-  printed value; for five of them the headcount was also inferred from the
-  rate compared.
-  None of these observed records currently replays in full. For each one, see its `unknown_inputs` for facts the observation does not supply or the engine cannot represent. Do not generalize from old records to all current input types.
-- Legal scenario tests: selected rules (IRPEF, regional and municipal
-  surtaxes, substitute-tax regimes, apprenticeship scaling, the withholding
-  schedule and others) checked against hand-derived values, in the
-  knowledge tests under `tests/knowledge/ccnl_engine/`.
-
-Full-payslip oracles are kept apart from the reference table cases and from
-the rule oracles, as `oracles_payslip_*.py` in
-`tests/knowledge/ccnl_engine/period/`, and run in
-`test_full_payslip_concia.py` there. The first oracle
-covers the first verified group: CCNL Concia UNIC, level
-D2, a whole 2026 competence year with the industria tax and INPS rulesets,
-the family deduction rules (no dependant) and the Sardegna and Alghero
-surtaxes. Every expected figure is computed by
-hand in plain Python from a cited source (the signed renewal and its salary
-table, the TUIR, L. 207/2024, L. 199/2025, the INPS rates, the MEF surtax
-tables), never from engine output: salary items, employee INPS and TFR
-base of each payment, gross, INPS, taxable, IRPEF and net of the year, the
-closing state, and the surtax balance and acconto left for the next year. Employer
-contributions are not covered: the bundle holds them as one aggregate rate,
-not as primary-sourced components. Some inputs of this oracle (the EDR, the
-number of additional months, the employee IVS rate) are not read from a
-fetched primary text; the fixture says which. The oracle is hand-computed,
-not `verified`: no payslip issued by a payroll provider was compared.
-
-Metamorphic tests in `tests/knowledge/ccnl_engine/period/services/test_metamorphic_concia.py`
-check relations that need no expected amount: an unknown fact is not a known
-zero, a bonus moves only its axes, the order of independent events and the
-split of a year at an exported state change nothing, and the public totals
-are the sums of the postings. A relation the engine does not meet yet is a
-strict `xfail` that names the rule; none is left today.
-
-A wrong rule shared by the engine and a hand calculation that follows the
-same reading still goes undetected.
-
-Software correctness is a necessary condition for the other layers, not a
-sufficient one. A perfectly correct engine can still return a wrong number if the
-rule it follows is wrong or incomplete.
-
----
-
-## Promotion criteria
-
-### From `draft` to `ai_verified`
-
-A review apart from the extraction, by an AI model or a person, checks the
-file on the signed text. All of these must hold:
-
-1. The CCNL is complete in the [completeness report](../trust/completeness.md):
-   its census read from the text, every requirement row closed, no weak
-   payable rule and no open limitation, declared residuals aside.
-   `scripts/completeness/report.py --check` fails a verified CCNL that is not.
-2. The primary source is open (its URL is in `meta.sources`), and every base
-   salary, the seniority table, the additional months, the hourly divisor and
-   the fixed allowances match it.
-3. The [review log](#review-log) has an entry for the review, and each checked
-   value is `verified` with the `review_id` of that entry.
-4. Every `assumed` or `missing` payable rule of the file is sourced: each is
-   `derived` or `verified` (see
-   [Provenance](../trust/provenance.md#a-label-never-outruns-its-evidence)).
-5. All L2 values (INPS sector, apprenticeship rules, TFR) must be verified
-   against primary sources.
-6. At least one reference case must exist in `tests/knowledge/ccnl_engine/period/reference_case/`
-   sourced from a real payslip (anonymised) or an official regulatory example,
-   not a synthetic scenario (for a CCNL with neither, a
-   [payslip generated by another program](#a-payslip-generated-by-another-program),
-   weaker evidence): a `verified` case (see
-   [Reference case verification status](quality-and-review.md#reference-case-verification-status)).
-   The schema gate of `scripts/provenance/check.py` enforces it: a
-   verified CCNL without a valid reference case fails, and so does one
-   without a `verified` case. No CCNL is exempt.
-   `python scripts/provenance/check.py --index` prints the cases of each CCNL
-   with its readiness, status and axes.
-7. Its evidence must cover every complete output of the definition of done
-   for operational use (base salary, gross, employee contributions,
-   employer contributions, tax, net pay, TFR, employer cost) in the
-   `Totals` column of the [Validation matrix](../trust/validation-matrix.md).
-   Contributions are two outputs, not one: their bases and roundings can
-   diverge on the two sides. A component (fixed allowances, a taxable
-   base, a tax credit) or a rate (an INPS rate, the hourly percentages)
-   is listed in its own column and never covers the total it belongs to.
-   The schema gate reads explicit `(CCNL, output, independence)` pairs at
-   two levels: any evidence, and a `provider output`, the only evidence
-   independent of the sources the bundle was read from (a hand oracle
-   recomputes the same sources). It fails a verified CCNL that misses
-   an output, at either level, that
-   `scripts/provenance/readiness/baseline.json` does not list for it. The
-   list holds what each verified CCNL still misses and only shrinks:
-   `scripts/quality/baseline/check.py` fails a pull request that adds an
-   entry unless its body justifies it with an `allow-growth:` line. The
-   only reason for an entry is a CCNL whose pay table no independent
-   program holds, with no payslip and no official example: see
-   [A pay entered by us](#a-pay-entered-by-us).
-8. `verification.owner` names who keeps the file current, within what window
-   after a renewal, and `verification.review_due` the day of the next review,
-   after the last entry of the review log (see the
-   [Review plan](../trust/review-plan.md)).
-9. `verification.readiness` is `"ai_verified"` in the CCNL JSON.
-
-### From `ai_verified` to `human_verified`
-
-A person opens the signed text and checks again every value the other entries
-of the review log list. The new entry has `reviewer_kind` and `independence`
-`human`, names the entries in `rechecks` and lists the values in `checked`. It
-records the role, never the name. The schema gate fails a `human_verified` CCNL
-with a value no person checked. Then `verification.readiness` becomes
-`"human_verified"`.
-
-## Review log
-
-`verification.reviews` lists the reviews of a CCNL file, oldest first. An
-entry is appended for each review and never rewritten, so the file keeps its
-whole history. A person and an AI model record a review with the same
-fields:
-
-| Field | Content |
+| Settore o CCNL | Caso |
 |---|---|
-| `id` | Identifier of the entry, unique in the file |
-| `date` | Day of the review |
-| `reviewer` | Role of the person (`maintainer`), or identifier of the model |
-| `reviewer_kind` | `human` or `ai` |
-| `scope` | What the review checked: the whole file, or which rules |
-| `independence` | `same_process` (the run that extracted the values), `separate_session`, `separate_model` or `human` |
-| `checked` | The fields or values compared with the sources, e.g. `levels[C3].base_salary 2026-06-01` |
-| `rechecks` | Ids of earlier entries whose checked values this one compared with the sources again (optional) |
-| `outcome` | `confirmed`, `corrected`, `flagged` (values left to re-check) or `demoted` |
-| `sources` | URL and sha256 of each document the review read |
-| `findings` | The differences the review found, or notes on its scope |
-| `divergences` | Each difference from an independent output (a payslip, an official cost table), closed by a decision |
+| industria | Metalmeccanico C3, straordinario feriale |
+| terziario | Terziario Confesercenti IV, quattordici mensilità |
+| edilizia | ANCE operaio 1° livello, 4,95%, rateo Cassa Edile e Prevedi |
+| Studi Professionali | 4° livello, 10 dipendenti, fondo di solidarietà delle attività professionali |
+| Turismo Federalberghi | 4° livello, 10 dipendenti, tranche di maggio |
+| Chimica Farmaceutica | D1, 50 dipendenti, tranche di luglio |
+| Industria Alimentare | 3° livello, 50 dipendenti, EDR fuori dalla quattordicesima |
+| Distribuzione Moderna Organizzata | IV, 50 dipendenti, tranche di novembre |
+| Pubblici Esercizi e Ristorazione Collettiva | 4° livello, 10 dipendenti, tranche di giugno e settembre, integrazione malattia dello 0,77% |
+| Metalmeccanico Confapi | 5° livello, 50 dipendenti, tranche di giugno |
+| ANCE impiegato | 3° livello, 30 dipendenti, EDR fuori dal TFR e contributo contrattuale Prevedi sui ratei |
+| Metalmeccanico C3 | 20 ore su 40 settimanali, apprendista professionalizzante all'85%, tempo determinato per l'anno con maggiorazione NASpI dell'1,40%, nove giorni di malattia in marzo, assunzione il 10 marzo e uscita il 20 ottobre con mesi parziali a 1/26 al giorno |
 
-`checked` is written from the questions and the answers of the reading, never
-from the lists of earlier entries. One exception to the append-only rule: on 26
-December 2026 the `checked` and `rechecks` lists that had been copied from
-earlier entries were cut to what was read, and names the file no longer has
-were replaced with the present ones. Each entry says so in a dated finding.
+Gli oracoli manuali confrontano al centesimo ogni mensilità (lordo, INPS dipendente, contributi del datore di lavoro compresa la solidarietà sul fondo pensione, TFR maturato al netto dello 0,50%, costo del datore di lavoro) e l'anno (imponibile, IRPEF, crediti, addizionale trattenuta alla cessazione, netto erogato, TFR, costo del datore di lavoro). Confrontano anche le garanzie: importi dovuti dal CCNL ma non calcolati dal motore riducono il costo risultante e, se spettano al lavoratore, il netto. Usano le stesse fonti primarie del bundle: provano la catena di calcolo, non le fonti, e non sono risultati indipendenti.
 
-A divergence never stays open. Its `decision` is one of:
+`tests/knowledge/ccnl_engine/period/observed_payslip/` contiene 74 schede: 70 cedolini trascritti, due esempi Cassa Edile e due di un programma paghe. `replay` indica `full`, `partial` o `not_replayable` e il motivo. I casi ripetibili usano solo fatti osservati e campi pubblici elencati in `scripts/provenance/replay/check.py`, mai override dell'uscita. Ogni confronto cita origine, tolleranza e perimetro di costo del datore di lavoro e TFR. `partial` elenca in `unknown_inputs` i fatti ignoti e i totali, componenti e aliquote che `affects`, esclusi dal confronto. `full` non ha fatti ignoti e confronta tutti i risultati completi, salvo quelli dichiarati fuori perimetro. Il controllo dello schema accredita solo schede valide. `test_observed_replay.py` esegue `PayrollEngine` e respinge differenze assenti da `known_differences` con motivo, responsabile e `accepted_until`.
 
-| Decision | Meaning | Required |
+Undici cedolini del 2026 si ripetono in parte: quattro del commercio e due del metalmeccanico (minimo, contingenza e, se sono indicati composizione e organico, aliquota INPS dipendente); uno dell'industria turistica (tabella); due esempi dell'operaio edile pubblicati dalla Cassa Edile di Vicenza per gennaio e marzo 2026 (aliquota INPS dipendente); due cedolini di maggio 2026 di un datore di lavoro delle Funzioni Locali prodotti da un programma paghe (tabellare; elementi individuali e regime TFS o TFR ignoti impediscono il confronto dell'indennità di comparto e dell'aliquota INPS). Sei cedolini del 2026 sono `not_replayable`: part time, mese parziale o cessazione cambiano ogni cifra stampata; per cinque l'organico era anche dedotto dall'aliquota confrontata. Nessuna scheda osservata è oggi ripetibile per intero. Consulta `unknown_inputs` per ogni caso: non estendere i risultati di vecchie schede a tutti gli input attuali.
+
+I test di scenari normativi in `tests/knowledge/ccnl_engine/` confrontano valori manuali per IRPEF, addizionali regionali e comunali, imposte sostitutive, progressione dell'apprendistato, calendario delle trattenute e altre regole.
+
+Gli oracoli del cedolino completo stanno separati dai casi tabellari e dagli oracoli di regola: `oracles_payslip_*.py` in `tests/knowledge/ccnl_engine/period/`, eseguiti da `test_full_payslip_concia.py`. Il primo riguarda Concia UNIC D2 per tutto il 2026: regole fiscali e INPS dell'industria, detrazioni familiari senza familiari a carico, addizionali Sardegna e Alghero. Calcola a mano in Python, senza risultati del motore, da rinnovo firmato, tabella retributiva, TUIR, L. 207/2024, L. 199/2025, aliquote INPS e tabelle MEF: voci, INPS dipendente e base TFR di ogni pagamento, lordo, INPS, imponibile, IRPEF e netto annui, stato finale, saldo e acconto dell'addizionale per l'anno dopo. Non copre i contributi del datore di lavoro: il bundle ne contiene un'aliquota aggregata, non componenti da fonti primarie. La fixture indica gli input senza testo primario acquisito: EDR, numero di mensilità aggiuntive, aliquota IVS dipendente. È un oracolo manuale, non `verified`: nessun cedolino di un fornitore è stato confrontato.
+
+`tests/knowledge/ccnl_engine/period/services/test_metamorphic_concia.py` verifica senza cifre attese che un dato ignoto non sia uno zero noto, che un premio tocchi solo le proprie grandezze, che ordine di eventi indipendenti e suddivisione dell'anno a un cambio di stato esportato non alterino il risultato, e che i totali pubblici sommino le registrazioni. Una relazione ancora non rispettata diventa uno `xfail` rigoroso che cita la regola; oggi non ce ne sono.
+
+Una regola letta male allo stesso modo dal motore e dal calcolo manuale può sfuggire. La correttezza del software è necessaria, ma non basta se la regola è errata o incompleta.
+
+## Criteri di promozione { #promotion-criteria }
+
+### Da `draft` a `ai_verified` { #from-draft-to-ai_verified }
+
+Fai controllare il file sul testo firmato da una persona o un modello AI, separatamente dall'estrazione. Servono tutti questi requisiti:
+
+1. Il CCNL è completo secondo il [rapporto di completezza](../trust/completeness.md): censimento dal testo, ogni requisito chiuso, nessuna regola pagabile debole né limite aperto, salvo residui dichiarati. `scripts/completeness/report.py --check` blocca un CCNL verificato incompleto.
+2. La fonte primaria è accessibile tramite `meta.sources`. Minimi, tabella scatti, mensilità aggiuntive, divisore orario e indennità fisse coincidono.
+3. Il [registro revisioni](#review-log) contiene la revisione; ogni valore controllato è `verified` e porta il suo `review_id`.
+4. Ogni regola pagabile `assumed` o `missing` del file ha una fonte ed è `derived` o `verified` (vedi [Provenienza](../trust/provenance.md#a-label-never-outruns-its-evidence)).
+5. Ogni valore L2 (settore INPS, apprendistato, TFR) è verificato su fonti primarie.
+6. Esiste in `tests/knowledge/ccnl_engine/period/reference_case/` un caso `verified` da cedolino reale anonimizzato o esempio normativo ufficiale, non sintetico. In assenza di entrambi, vale la [busta paga di un altro programma](#a-payslip-generated-by-another-program), prova più debole. Il controllo di `scripts/provenance/check.py` non concede esenzioni e respinge un CCNL verificato senza caso valido e `verified`. `python scripts/provenance/check.py --index` mostra casi, stato di verifica, status e grandezze per CCNL. Vedi [stato dei casi](quality-and-review.md#reference-case-verification-status).
+7. La colonna `Totals` della [matrice di validazione](../trust/validation-matrix.md) copre minimo, lordo, contributi dipendente e datore di lavoro, imposta, netto, TFR e costo del datore di lavoro. Le due contribuzioni sono risultati distinti: imponibili e arrotondamenti possono differire. Componenti e aliquote non sostituiscono il totale. Il controllo valuta coppie `(CCNL, output, independence)` a due livelli: qualsiasi prova e `provider output`, unica uscita indipendente dalle fonti del bundle. Respinge risultati mancanti non elencati in `scripts/provenance/readiness/baseline.json`. Questa lista può solo ridursi: `scripts/quality/baseline/check.py` richiede nella pull request una riga `allow-growth:` per motivare aggiunte. Vi entra solo un CCNL senza cedolino, esempio ufficiale né tabella in un programma indipendente: vedi [retribuzione inserita da noi](#a-pay-entered-by-us).
+8. `verification.owner` indica responsabile e tempo per aggiornare dopo un rinnovo. `verification.review_due` è la prossima data, successiva all'ultima revisione; vedi [piano revisioni](../trust/review-plan.md).
+9. Imposta `verification.readiness` a `"ai_verified"` nel JSON CCNL.
+
+### Da `ai_verified` a `human_verified` { #from-ai_verified-to-human_verified }
+
+Una persona ricontrolla sul testo firmato tutti i valori delle altre revisioni. La nuova voce ha `reviewer_kind` e `independence` pari a `human`, cita le voci in `rechecks`, elenca i valori in `checked` e registra il ruolo, mai il nome. Il controllo respinge valori mai controllati da una persona. Poi imposta `verification.readiness` a `"human_verified"`.
+
+## Registro revisioni { #review-log }
+
+`verification.reviews` contiene le revisioni dalla più vecchia. Aggiungi una voce senza riscrivere le precedenti. Persone e modelli AI usano gli stessi campi:
+
+| Nome | Cosa indica | Quando serve |
 |---|---|---|
-| `engine_bug` | The engine was wrong and is fixed | `evidence` names the regression test |
-| `source_context_missing` | The output omits a fact the comparison needs | `limitation` names a limitation of the file that blocks the runs concerned |
-| `accepted_external_variance` | The difference is explained and kept | `review_by`, the date it is looked at again |
-| `external_artifact_error` | The output is incoherent for the case compared (another year, another scope) and is no evidence | `evidence` names the document read |
+| `id` | Identificatore unico nel file | Per citare la revisione |
+| `date` | Data della revisione | Per ordinare le voci |
+| `reviewer` | Ruolo (`maintainer`) o identificatore del modello | Per attribuire il controllo |
+| `reviewer_kind` | `human` o `ai` | Per distinguere chi controlla |
+| `scope` | File intero o regole esaminate | Per delimitare il controllo |
+| `independence` | `same_process`, `separate_session`, `separate_model` o `human` | Per valutare l'indipendenza |
+| `checked` | Campi e valori confrontati, per esempio `levels[C3].base_salary 2026-06-01` | Per sapere cosa è stato letto |
+| `rechecks` | `id` delle voci ricontrollate, facoltativo | Per collegare i ricontrolli |
+| `outcome` | `confirmed`, `corrected`, `flagged` (da ricontrollare) o `demoted` | Per registrare l'esito |
+| `sources` | URL e sha256 dei documenti letti | Per ritrovare le fonti |
+| `findings` | Differenze e note sul perimetro | Per spiegare i rilievi |
+| `divergences` | Differenze rispetto a cedolino o tabella ufficiale dei costi, chiuse con decisione | Per gestire il confronto indipendente |
 
-Each divergence also states its `subject` (both values) and `cause`. The
-owner of the ruleset answers for it. A file whose divergence names a
-limitation it does not declare does not load. An unexplained difference is
-never evidence of correctness: until it is closed it is a finding of a
-`flagged` review, not a match.
+Compila `checked` dalle domande e risposte della lettura, non copiando elenchi passati. Unica eccezione alla regola di non riscrivere le voci: il 26 dicembre 2026 gli elenchi `checked` e `rechecks` copiati da voci precedenti sono stati ridotti a quanto effettivamente letto e i nomi di file non più presenti sono stati sostituiti con quelli attuali. Ogni voce lo segnala in un rilievo datato.
 
-Each value the review checked is `verified` and points to the entry with
-`extraction.review_id`. An AI review is cleared by the owner when the pull
-request that records it is merged; the log does not repeat it. Each
-[contract page](../contracts/index.md) renders its log as a review history.
+Chiudi ogni divergenza con `subject` (entrambi i valori), `cause` e una `decision`:
 
-Verify INPS rates against a sector table for the year when one exists.
-Where none exists, use a sibling sector's table and the statutes of the
-components that differ, and record the derivation in provenance. For example, the INPS rates of the industria in genere for
-2026 are built from the 2026 table of the industria edile (Assimpredil ANCE)
-and the CIGO and CIGS of D.Lgs. 148/2015 arts. 13 and 23.
-The INPS rates of the artigianato for 2026 are built the same way from the
-same table and the exemptions of L. 388/2000 art. 120 and L. 266/2005 art.
-1 c. 361, but stay `derived`: the CUAF of the artigianato and the maternità
-and malattia of a non-construction craft firm have no primary source of the
-year.
-The INPS rates of the industria edile for 2026 are verified on the same
-Assimpredil ANCE table. For terziario, the bundle cites the annex of INPS circ. 117/2022 for its
-components, with FIS and CIGS under D.Lgs. 148/2015 arts. 29 and 23.
+| Decisione | Significato | Dato richiesto |
+|---|---|---|
+| `engine_bug` | Errore del motore corretto | `evidence` cita il test di regressione |
+| `source_context_missing` | Nell'uscita manca un fatto necessario al confronto | `limitation` cita il limite del file che blocca le esecuzioni interessate |
+| `accepted_external_variance` | Differenza spiegata e mantenuta | `review_by` fissa il nuovo esame |
+| `external_artifact_error` | Documento incoerente con anno o perimetro del caso, quindi non è prova | `evidence` cita il documento letto |
 
-The schema gate (`scripts/provenance/check.py --schema`) rejects a
-verified ruleset with an `assumed` or `missing` payable rule in its file or
-without the fields above. These errors have no baseline.
+Il responsabile dell'insieme di regole risponde della divergenza. Un file che cita un limite non dichiarato non si carica. Una differenza inspiegata resta un rilievo `flagged`, non una corrispondenza. Ogni valore controllato è `verified` e punta alla voce tramite `extraction.review_id`. Il responsabile approva la revisione AI quando viene integrata la pull request; il registro non lo ripete. Ogni [pagina del contratto](../contracts/index.md) mostra la cronologia.
 
-## What a review records
+Controlla le aliquote INPS sulla tabella settoriale dell'anno, se disponibile. Altrimenti usa quella di un settore vicino e le leggi sulle componenti diverse; registra la derivazione. Nel 2026 l'industria in genere usa la tabella industria edile Assimpredil ANCE 2026 e CIGO e CIGS del D.Lgs. 148/2015 artt. 13 e 23. L'artigianato usa la stessa tabella e le esenzioni della L. 388/2000 art. 120 e L. 266/2005 art. 1 c. 361, ma resta `derived`: CUAF artigianato, maternità e malattia di imprese artigiane non edili non hanno fonte primaria dell'anno. L'industria edile è verificata sulla tabella Assimpredil ANCE. Per il terziario, il bundle cita l'allegato della circ. INPS 117/2022; FIS e CIGS seguono il D.Lgs. 148/2015 artt. 29 e 23.
 
-`verified` means checked by the review process of the project, not
-necessarily by a person. See [What is verified](../trust/what-is-verified.md#completeness-and-readiness)
-for the readiness levels. The review log records `reviewer_kind` and the
-ruleset owner. When the run that extracted a value also
-reviews it, an interpretation error shared by both survives the review;
-only an output the engine did not produce (a `verified` reference case,
-see the [validation matrix](../trust/validation-matrix.md)) breaks that dependency.
+`scripts/provenance/check.py --schema` respinge un insieme verificato con regole pagabili `assumed` o `missing` nel proprio file o senza i campi richiesti. Non esiste baseline per questi errori.
 
-So that the log says how far each review stands from the extraction, every
-verified CCNL review entry must record its `sources`, the fields or values it `checked` and its
-`independence`; the independence cannot be
-`same_process`, unless a later entry rechecked it: a `separate_model` or
-`human` review, dated on or after it, that names it in `rechecks` and
-lists in its `checked` every value the earlier entry checked. The log
-keeps both entries. Older entries predate the fields and do not state them:
-read their `scope` and `findings` instead.
+## Cosa registra una revisione { #what-a-review-records }
 
-## Enforcement
+`verified` significa controllato dal processo del progetto, non necessariamente da una persona. Leggi [cosa è verificato](../trust/what-is-verified.md#completeness-and-readiness). Il registro indica `reviewer_kind` e responsabile. Se chi estrae controlla anche il valore, può mantenere lo stesso errore interpretativo; solo un risultato non prodotto dal motore, come un caso `verified` nella [matrice di validazione](../trust/validation-matrix.md), rompe tale dipendenza.
 
-- **Load time.** A schema-0.6 CCNL without a record on a level, salary
-  period, allowance, seniority block or additional-months period does not
-  load. No CCNL, tax, INPS or surtax file loads with a label that outruns
-  its evidence (see [provenance](../trust/provenance.md#a-label-never-outruns-its-evidence)): the
-  loader raises `DataIntegrityError`.
-- **CI, schema gate.** `scripts/provenance/check.py --schema` fails when
-  any payable rule of the bundle has no record or an unknown status, and
-  lists every `missing` record. It also fails when a record lacks the
-  evidence its status or readiness claims (see below), when a label
-  outruns its evidence, when a verified CCNL has an
-  `assumed` or `missing` payable rule in its own file, or when a CCNL ruleset id is not `ccnl/<ccnl_id>`.
-  These errors have no baseline: the gate rejects every one.
-  `tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` runs the same inventory.
-- **CI, evidence gate.** `scripts/provenance/check.py --evidence`
-  compares the bundle with the shrink-only baseline
-  `scripts/provenance/baseline.json`, which lists every `assumed` or
-  `missing` payable rule and every open model limitation. It judges each
-  rule, never the weakest status of a capability, and fails on a rule or a
-  limitation the baseline does not list, on a rule
-  weaker than its baseline status, and on a baseline entry that no longer
-  holds. The counts per capability and per CCNL therefore never grow; the
-  gate prints them, and the [capability matrix](../contracts/capability-matrix.md)
-  shows them for each capability and each CCNL.
-- **Run time.** A capability that executed and read a `missing` rule adds a
-  `rule_source_missing` issue naming the rule, and the result is
-  `incomplete`. `result.capability_report.rule_sources` holds, for each
-  executed capability, the weakest status among the rules it read; an
-  `assumed` or `missing` one is a `rule_source_weak` blocker and the result
-  is not payable. See [Assurance](../trust/reading-a-result.md).
+Per ogni revisione di un CCNL verificato registra `sources`, `checked` e `independence`. `same_process` vale solo se una voce successiva, `separate_model` o `human`, datata non prima della prima, la cita in `rechecks` e ricontrolla in `checked` tutti i suoi valori. Conserva entrambe le voci. Le voci più vecchie precedono questi campi e non li riportano: leggi invece `scope` e `findings`.
 
-## Evidence for promotion
+## Controlli { #enforcement }
 
-Promoting evidence requires a recorded review by a person or AI model. No script promotes a status automatically. The schema gate requires:
+- **Caricamento.** Un CCNL schema-0.6 senza scheda per livello, periodo retributivo, indennità, blocco scatti o periodo delle mensilità aggiuntive non si carica. Nessun file CCNL, fiscale, INPS o delle addizionali si carica se l'etichetta supera le sue prove (vedi [provenienza](../trust/provenance.md#a-label-never-outruns-its-evidence)): il loader solleva `DataIntegrityError`.
+- **CI, schema.** `scripts/provenance/check.py --schema` respinge regole pagabili del bundle senza scheda o con stato ignoto, elenca ogni `missing` e respinge prove insufficienti, stato di verifica non giustificato, etichette eccessive, regole `assumed` o `missing` nel file di un CCNL verificato e id diversi da `ccnl/<ccnl_id>`. Nessuna baseline ammette questi errori. `tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` verifica lo stesso inventario.
+- **CI, prove.** `scripts/provenance/check.py --evidence` confronta il bundle con `scripts/provenance/baseline.json`, elenco di regole pagabili `assumed` o `missing` e limiti aperti. Valuta ogni regola, non lo stato peggiore della funzione. Respinge nuove voci, stati peggiori della baseline e voci ormai non più valide. I conteggi per funzione e CCNL non aumentano; compaiono anche nella [matrice delle funzioni](../contracts/capability-matrix.md).
+- **Durante l'esecuzione.** Una funzione che legge una regola `missing` aggiunge `rule_source_missing` con il nome della regola e rende il risultato `incomplete`. `result.capability_report.rule_sources` indica per ogni funzione eseguita lo stato peggiore delle regole lette. `assumed` o `missing` crea un blocco `rule_source_weak`: il risultato non è pagabile. Vedi [garanzie](../trust/reading-a-result.md).
 
-| Claim | Fields |
+## Prove per la promozione { #evidence-for-promotion }
+
+La promozione richiede una revisione registrata da persona o modello AI; nessuno script promuove automaticamente.
+
+| Dichiarazione | Campi richiesti |
 |---|---|
-| Rule `verified` | A citation, `extraction.verified_by`, `extraction.verified_at`, an exact location (`location.page` or `location.section`), and `location.source_document.sha256`, the sha256 of the document file the value was read from; in a CCNL file, an `extraction.review_id` that names an entry of `verification.reviews` |
-| CCNL readiness `ai_verified` | An entry in `verification.reviews`, no `assumed` or `missing` payable rule in the CCNL file, `verification.owner` and `verification.review_due` after the last review |
-| CCNL readiness `human_verified` | The `ai_verified` evidence, and an entry by a person (`independence` `human`) that rechecks every other one |
+| Regola `verified` | Citazione, `extraction.verified_by`, `extraction.verified_at`, posizione esatta (`location.page` o `location.section`), `location.source_document.sha256` del file letto; nel CCNL anche `extraction.review_id` che cita `verification.reviews` |
+| Stato CCNL `ai_verified` | Voce in `verification.reviews`, nessuna regola pagabile `assumed` o `missing` nel file, `verification.owner` e `verification.review_due` dopo l'ultima revisione |
+| Stato CCNL `human_verified` | Prove di `ai_verified` e voce di una persona con `independence` `human` che ricontrolla tutte le altre |
 
-## Updating the evidence baseline
+## Aggiornare la baseline delle prove { #updating-the-evidence-baseline }
 
-After sourcing a rule or resolving a limitation, shrink the baseline and commit it with the data change:
+Dopo aver documentato una regola o risolto un limite, riduci la baseline e includila nella modifica dei dati:
 
 ```bash
 python scripts/provenance/check.py --update-baseline
 ```
 
-The command refuses to add an entry. A new `assumed` or `missing` rule (for
-example a new CCNL without `parameters.accrual_rule`, which is listed as
-`missing`) is accepted only with an explicit flag, and the pull request
-must justify the baseline diff:
+Il comando non aggiunge voci. Una nuova regola `assumed` o `missing`, per esempio un CCNL senza `parameters.accrual_rule` registrato come `missing`, richiede un'opzione esplicita e una giustificazione nella pull request:
 
 ```bash
 python scripts/provenance/check.py --update-baseline --allow-growth
 ```
 
-## Reference case verification status
+## Stato di verifica dei casi di riferimento { #reference-case-verification-status }
 
-This is a hard rule:
+Ogni nuova funzione deve includere una voce `provenance` sulla regola JSON interessata e test con attesi indipendenti dal motore: tabella firmata, esempio ufficiale o calcolo manuale formulato diversamente. Valori copiati dal motore scoprono solo regressioni. I casi in `tests/knowledge/ccnl_engine/period/reference_case/` sono eseguiti da `tests/integration/ccnl_engine/api/test_reference_cases.py` con `PayrollEngine`. Tranne i casi da [cedolino generato](#a-payslip-generated-by-another-program), verificano solo minimo, indennità fisse e lordo presenti nella tabella, al centesimo, non netto, contributi, imposte o costo del datore di lavoro. Gli oracoli manuali del cedolino intero sono fixture separate: vedi [prove di correttezza](#software-correctness-evidence).
 
-> Every new feature must ship with a `provenance` entry on the relevant JSON
-> rule and tests whose expected values come from a source independent of the
-> engine: a signed table, an official worked example or a hand calculation
-> formulated differently.
+Ogni caso dichiara `verification`:
 
-Expected values copied from engine output detect regressions only, never a
-systematic error, so they are not accepted as proof of correctness.
-Reference cases live in `tests/knowledge/ccnl_engine/period/reference_case/` and
-`tests/integration/ccnl_engine/api/test_reference_cases.py` runs each one through
-`PayrollEngine`. But for those on a
-[generated payslip](#a-payslip-generated-by-another-program), they are reference table cases, not full payslips: a case
-asserts only the values its source states (base salary, fixed allowances and
-period gross from the cited table), to the cent, and never net pay,
-contributions, taxes or employer cost. Full-payslip oracles, computed by hand from primary
-sources for the whole payslip, are separate fixtures; see
-[Software correctness evidence](#software-correctness-evidence).
-
-
-Reference cases declare how far their expected values can be trusted with a
-top-level `verification` field:
-
-| Value | Meaning | `source` |
+| Valore | Significato | `source` |
 |---|---|---|
-| `verified` | Expected values checked against an independent source (a real payslip, an official worked example or, for a CCNL with neither, a [generated payslip](#a-payslip-generated-by-another-program)) | Required, with `kind`, an immutable reference, `verified_by`, `verified_at` and `independence` |
-| `source_linked` | The case cites the primary source it models; expected values are not checked against a payslip | Required |
+| `verified` | Attesi confrontati con cedolino reale, esempio ufficiale o, se non disponibili, [cedolino generato](#a-payslip-generated-by-another-program) | Obbligatorio: `kind`, riferimento immutabile, `verified_by`, `verified_at`, `independence` |
+| `source_linked` | Caso collegato alla fonte primaria, senza confronto con un cedolino | Obbligatorio |
 
-Every case lists in `axes` the complete outputs it validates
-(`base_salary`, `gross`, `employee_contributions`, `employer_contributions`,
-`tax`, `net`, `tfr`, `employer_cost`) and in `elements` the components of a
-total (`fixed_allowances`, `contribution_base`, `taxable_income`,
-`gross_irpef`, `tax_deductions`, `tax_credits`, `tax_surcharges`) or the
-rates (`hourly_percentages`, `employee_inps_rate`, `employer_inps_rate`) it
-pins. Each expected value belongs to a declared axis or element, and each
-declared one is backed by an expected value: fixed allowances alone never
-claim the `gross` axis, an INPS rate never the contributions. A `verified` case names in `source` the
-`kind` of output (`observed_payslip`, `official_worked_example` or
-`provider_output`), an
-immutable reference to it (the `sha256` of the document or the `path` of a
-file versioned in the repository), who checked it and when (`verified_by`,
-`verified_at`), how its expected values were produced without the engine
-(`independence`), and the `tolerance` its amounts are compared with. A case
-read from the signed table the bundle models is `source_linked`, never
-`verified`: it checks the transcription, not the engine.
+In `axes` indica i risultati completi (`base_salary`, `gross`, `employee_contributions`, `employer_contributions`, `tax`, `net`, `tfr`, `employer_cost`). In `elements` indica componenti (`fixed_allowances`, `contribution_base`, `taxable_income`, `gross_irpef`, `tax_deductions`, `tax_credits`, `tax_surcharges`) e aliquote (`hourly_percentages`, `employee_inps_rate`, `employer_inps_rate`). Ogni atteso corrisponde a un elemento o risultato dichiarato e ogni dichiarazione ha un atteso. Indennità fisse non provano `gross`; aliquota INPS non prova i contributi. Per un caso `verified`, `source` registra `kind` (`observed_payslip`, `official_worked_example`, `provider_output`), riferimento immutabile (`sha256` o `path` versionato), `verified_by`, `verified_at`, `independence` e `tolerance`. Un caso dalla stessa tabella firmata modellata dal bundle è `source_linked`, non `verified`: controlla la trascrizione, non il motore.
 
-`tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` rejects a missing or unknown
-value, a case without a `source` object, and a case whose inputs or expected
-values differ from what the runner executes. In CI,
-`scripts/provenance/check.py` validates every case, prints the count per
-status, and rejects a modified case that drops its `source`; the same script
-fails when a payable rule of the bundle has no provenance record. Expected values
-are never regenerated from the engine by a script: changing one is a reviewed
-edit to the JSON file.
+`tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` respinge valori assenti o ignoti, casi senza oggetto `source` e input o attesi diversi da quelli eseguiti. In CI `scripts/provenance/check.py` valida i casi, conta gli stati, respinge la rimozione di `source` e regole pagabili prive di provenienza. Non rigenerare gli attesi dal motore: modificarli richiede una revisione del JSON.
 
-#### A payslip generated by another program
+#### Cedolino prodotto da un altro programma { #a-payslip-generated-by-another-program }
 
-A CCNL with no real payslip and no official example may be compared with a
-payslip that another payroll program computed on fictitious data: a
-`verified` case whose `source.kind` is `provider_output`. It is weaker
-evidence than a real payslip: nobody was paid with it, the program may share
-our reading of a rule, and what we typed into it proves nothing. So it is
-counted apart (`verification.generated_cases`, the axis `program_compared`)
-and never called an observed payslip.
+Se mancano cedolini reali ed esempi ufficiali, usa un cedolino calcolato da un altro programma su dati fittizi: caso `verified` con `source.kind` pari a `provider_output`. È prova più debole: nessuno ha ricevuto quella paga, il programma può leggere la regola come noi e i dati inseriti da noi non provano nulla. Si conta separatamente in `verification.generated_cases`, con grandezza `program_compared`, mai come cedolino osservato.
 
-The comparison is recorded once, in a
-[validation packet](../trust/validation-packet.md) that `source.path` names:
-program and version, with the ISO date of its tables, in `versions.provider`,
-the `sha256` of the payslip, the inputs, the amounts of the engine and the
-result of each total. A total that follows from values we typed (pay table,
-rates) is `pending` there, with the reason, and covers nothing. The case adds
-the amounts of the payslip (`expected`) and the causes of each difference.
-`scripts/provenance/reference_case/generated.py` requires:
+Registra il confronto una volta nel [pacchetto di validazione](../trust/validation-packet.md) indicato da `source.path`: programma e versione, data ISO delle tabelle in `versions.provider`, `sha256` del cedolino, input, importi del motore ed esito per totale. Un totale derivato dai dati inseriti da noi (tabella o aliquote) resta `pending` con motivo e non copre nulla. Il caso contiene gli importi `expected` del cedolino e le cause delle differenze. `scripts/provenance/reference_case/generated.py` richiede:
 
-- gross, employee contributions, tax, net and TFR, with a `tolerance` of at
-  most 0.05; tax, net and TFR worked out by the program, so never `pending`;
-- for each total the packet explains, `differences`: a list of causes by
-  total, each with `amount` (engine less payslip), `document`, `page` and
-  `quote`, which add up to the whole difference. The engine must keep giving
-  the amount of the packet, to the cent.
+- lordo, contributi dipendente, imposta, netto e TFR, con `tolerance` non oltre 0,05; imposta, netto e TFR calcolati dal programma non possono essere `pending`;
+- per ogni totale spiegato, `differences` con cause distinte, ciascuna con `amount` (motore meno cedolino), `document`, `page` e `quote`; la somma spiega l'intera differenza. Il motore deve restituire l'importo del pacchetto al centesimo.
 
-A CCNL with a real payslip or an official example keeps that one: the gate
-refuses a generated payslip beside it.
+Se esiste un cedolino reale o un esempio ufficiale, mantieni quello: il controllo rifiuta il cedolino generato aggiuntivo.
 
-#### A pay entered by us
+#### Retribuzione inserita da noi { #a-pay-entered-by-us }
 
-A CCNL with no independent payslip, official example or program table may
-be `ai_verified` when:
+Se non ci sono cedolino indipendente, esempio ufficiale né tabella di un programma, un CCNL può essere `ai_verified` solo se:
 
-- a `separate_model` review has read the whole pay table on the signed text;
-- the program computed contributions, tax, net and TFR on the pay entered by us,
-  every difference explained to the cent, and a `source_linked` case holds the pay;
-- base salary, gross and employer cost stay `pending` in the packet and listed in
-  `scripts/provenance/readiness/baseline.json`, and a note of the file says that no
-  independent source confirms the pay.
+- una revisione `separate_model` legge tutta la tabella retributiva sul testo firmato;
+- il programma calcola contributi, imposta, netto e TFR sulla retribuzione inserita da noi, spiega ogni differenza al centesimo e un caso `source_linked` conserva la paga;
+- minimo, lordo e costo del datore di lavoro restano `pending` nel pacchetto e in `scripts/provenance/readiness/baseline.json`; una nota nel file dice che nessuna fonte indipendente conferma la paga.
 
-## Quality gates
+## Controlli di qualità { #quality-gates }
 
-Every change to the codebase, including JSON data files, must pass these
-gates; the `CI` workflow runs all of them on every pull request:
+Ogni modifica, anche ai JSON in `knowledge/` elencati in `knowledge/manifest.json`, cambia potenzialmente il comportamento del motore e passa gli stessi controlli del codice Python. Il workflow `CI` li esegue per ogni pull request:
 
-| Gate | Command | Standard |
+| Controllo | Comando | Requisito |
 |---|---|---|
-| Tests | `uv run pytest` | 100% branch coverage of `src/ccnl_engine` |
-| Lint | `uv run ruff check src/ tests/ scripts/` | Zero errors |
-| Format | `uv run ruff format --check src/ tests/ scripts/` | No changes |
-| Types | `uv run mypy src/ tests/` and `uv run mypy scripts/ --explicit-package-bases` | Zero errors, strict mode |
-| Provenance schema | `python scripts/provenance/check.py --schema` | Every payable rule has a record with the evidence its status claims |
-| Provenance evidence | `python scripts/provenance/check.py --evidence` | No new `assumed` or `missing` rule, open limitation or readiness claim; the baseline only shrinks |
-| Reference cases | `python scripts/provenance/check.py tests/knowledge/ccnl_engine/period/reference_case/*.json` | Every reference case has a verification status and a source |
-| Contract pages | `uv run python scripts/documentation/contract_page/generate.py --check` | Every page matches its CCNL data |
-| Trust counts | `uv run python scripts/documentation/trust_count/generate.py --check` | Every count in `docs/trust/` matches the bundle |
+| Test | `uv run pytest` | Copertura del 100% dei rami di `src/ccnl_engine` |
+| Lint | `uv run ruff check src/ tests/ scripts/` | Zero errori |
+| Formato | `uv run ruff format --check src/ tests/ scripts/` | Nessuna modifica |
+| Tipi | `uv run mypy src/ tests/` e `uv run mypy scripts/ --explicit-package-bases` | Zero errori, modalità rigorosa |
+| Schema provenienza | `python scripts/provenance/check.py --schema` | Ogni regola pagabile ha prove adeguate allo stato |
+| Prove provenienza | `python scripts/provenance/check.py --evidence` | Nessuna nuova regola `assumed` o `missing`, limite aperto o dichiarazione di verifica; baseline solo in riduzione |
+| Casi di riferimento | `python scripts/provenance/check.py tests/knowledge/ccnl_engine/period/reference_case/*.json` | Stato e fonte per ogni caso |
+| Pagine contratti | `uv run python scripts/documentation/contract_page/generate.py --check` | Pagine coerenti con i dati CCNL |
+| Conteggi | `uv run python scripts/documentation/trust_count/generate.py --check` | Conteggi in `docs/trust/` coerenti col bundle |
 
-Other workflows check the capability matrix, the contracts index, the
-contract examples and the cognitive complexity of `src/`.
-
-JSON changes in `knowledge/` (listed in `knowledge/manifest.json`) are treated as code-level changes: they
-alter engine behaviour and carry the same gates as Python source.
+Altri workflow controllano matrice delle funzioni, indice dei contratti, esempi dei contratti e complessità cognitiva di `src/`.

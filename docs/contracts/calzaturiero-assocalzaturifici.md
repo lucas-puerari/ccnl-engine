@@ -130,7 +130,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Recupero delle ore perse | Art. 38 | non ancora calcolata |
     | Straordinario | Art. 34 | calcolata |
     | Straordinario | Art. 34 | calcolata, lettura da confermare |
-    | Straordinario | Arts. 34, 41 and 42, PDF pp. 87-88 and 94 | calcolata |
+    | Straordinario | Arts. 34, 41 e 42, PDF pp. 87-88 e 94 | calcolata |
     | Telelavoro | Art. 36 § 6 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"

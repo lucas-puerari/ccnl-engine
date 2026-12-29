@@ -142,7 +142,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art.8 E | calcolata |
     | Minimo tabellare | Art.8 N | calcolata |
     | Minimo tabellare | Settori Lubrificanti e GPL artt. 9-12, p. 259 | calcolata |
-    | Minimo tabellare | TEM table p.48 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf) | calcolata |
+    | Minimo tabellare | TEM tabella p.48 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf) | calcolata |
 
 ??? note "Scatti e premi di anzianità: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -189,7 +189,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Abrasivi Art.9(A) | calcolata |
     | Straordinario | Abrasivi Art.9(B) | calcolata |
     | Straordinario | Art. 9 A(9), A(10), PDF p. 49 | calcolata |
-    | Straordinario | Art. 9 points 7 and 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
+    | Straordinario | Art. 9 points 7 e 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
     | Straordinario | Art.21(9) | calcolata |
     | Straordinario | Art.22 B | calcolata |
     | Straordinario | Art.22, settori Lubrificanti/GPL | calcolata |
@@ -211,7 +211,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art.9 A(3),(6) | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 262 | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 263 | calcolata |
-    | Lavoro domenicale | Art. 9 points 3 and 6, PDF p. 49 | calcolata |
+    | Lavoro domenicale | Art. 9 points 3 e 6, PDF p. 49 | calcolata |
     | Maggiorazione per festività | Abrasivi Gratifica feriale | calcolata |
 
 ??? note "Ferie, permessi e congedi: 34 clausole, 18 calcolate"
@@ -282,7 +282,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità fissa contrattuale | Art.15(B)(3) [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf) | calcolata |
     | Indennità fissa contrattuale | Art.25 B(5) | non cambia la busta paga |
     | Indennità fissa contrattuale | Art.5(4) | calcolata |
-    | Indennità fissa contrattuale | EDR table p.49 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf) | calcolata |
+    | Indennità fissa contrattuale | EDR tabella p.49 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf) | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 268 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 269 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 9-12, p. 260 | calcolata |

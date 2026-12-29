@@ -92,7 +92,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a domicilio | Art. 15, p. 31 | non cambia la busta paga |
     | Minimo tabellare (3 clausole) | Art. 30 | calcolata |
     | Minimo tabellare | Art. 31 | calcolata |
-    | Minimo tabellare | CCNL 2006, annex 16 (agreement of 11 December 2001), p. 220 | calcolata |
+    | Minimo tabellare | CCNL 2006, Allegato 16 (agreement dell'11 dicembre 2001), p. 220 | calcolata |
     | Minimo tabellare | Verbale 14 aprile 2025, p. 12 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350) | calcolata |
 
 ??? note "Scatti e premi di anzianità: 5 clausole, 4 calcolate"
@@ -100,7 +100,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Scatti di anzianità | Art. 26 | non cambia la busta paga |
     | Scatti di anzianità | Art. 30 | calcolata |
-    | Scatti di anzianità | CCNL 2006, annex 16 (agreement of 11 December 2001), pp. 220-221 | calcolata |
+    | Scatti di anzianità | CCNL 2006, Allegato 16 (agreement dell'11 dicembre 2001), pp. 220-221 | calcolata |
     | Scatti di anzianità | CCNL 2006, art. 36, p. 82 | calcolata |
     | Scatti di anzianità | CCNL 2006, art. 36, pp. 81-82 | calcolata |
 
@@ -114,7 +114,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Tredicesima (2 clausole) | Art. 64 | calcolata |
     | Tredicesima | Art. 72 | calcolata |
-    | Tredicesima | Artt. 64 and 72, pp. 78 and 81 | calcolata |
+    | Tredicesima | Artt. 64 e 72, pp. 78 e 81 | calcolata |
     | Una tantum | Una tantum, p. 9 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350) | non cambia la busta paga |
 
 ??? note "Orario, straordinari e turni: 17 clausole, 13 calcolate"
@@ -147,15 +147,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Ferie, permessi e congedi: 13 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Artt. 48 and 52, pp. 95 and 98 | non cambia la busta paga |
-    | Assenze dal lavoro | Artt. 77 and 113 | calcolata |
+    | Aspettativa non retribuita | Artt. 48 e 52, pp. 95 e 98 | non cambia la busta paga |
+    | Assenze dal lavoro | Artt. 77 e 113 | calcolata |
     | Ferie (2 clausole) | Art. 35 | calcolata |
     | Ferie (2 clausole) | Art. 69 | calcolata |
-    | Permessi retribuiti | Artt. 69 and 78 | non cambia la busta paga |
+    | Permessi retribuiti | Artt. 69 e 78 | non cambia la busta paga |
     | Permessi retribuiti | CCNL 2006, art. 40, p. 125 | calcolata |
     | Permessi retribuiti | CCNL 2006, art. 41, p. 126 | calcolata |
     | Permessi retribuiti | CCNL 2006, art. 58, p. 101 | calcolata |
-    | Permessi retribuiti | CCNL 2006, artt. 13 and 17, pp. 17 and 20 | calcolata |
+    | Permessi retribuiti | CCNL 2006, artt. 13 e 17, pp. 17 e 20 | calcolata |
     | Permessi retribuiti | Conciliazione dei tempi di vita e di lavoro | non cambia la busta paga |
     | Richiamo alle armi | Art. 55, p. 102 | non cambia la busta paga |
 

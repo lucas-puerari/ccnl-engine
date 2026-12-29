@@ -241,7 +241,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Ferie, permessi e congedi: 18 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 133 comma 5; arts. 174-175; arts. 221 and 272 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 133 comma 5; arts. 174-175; arts. 221 e 272 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Congedo per vittime di violenza | Art. 177 bis comma 7 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Congedo per vittime di violenza | Art. 177 bis commi 2-6 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Ferie | Art. 129 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
@@ -267,9 +267,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio degli impiegati d'albergo | Art. 229 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
     | Infortunio sul lavoro (2 clausole) | Art. 170 comma 3 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Infortunio sul lavoro | Art. 172 commi 3-4 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
-    | Malattia (2 clausole) | Art. 228 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
+    | Malattia (3 clausole) | Art. 228 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Malattia | Art. 228 comma 1 lettera a [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
-    | Malattia | Art. 228 comma 4, second sentence; art. 278 comma 4 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Malattia | Art. 228 commi 4-5; art. 278 commi 4-5 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Malattia | Art. 278 commi 1-3 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
 
@@ -315,7 +314,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Assistenza sanitaria integrativa | Art. 144 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
     | Assistenza sanitaria integrativa | Art. 144 comma 2 (2024) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
-    | Assistenza sanitaria integrativa | Art. 144 commi 3 and 5 (2024) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
+    | Assistenza sanitaria integrativa | Art. 144 commi 3 e 5 (2024) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Art. 163 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Art. 163 comma 10 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Arts. 163–165 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read  # the coverage report of the last green check of main
   contents: read
   pages: write
   id-token: write
@@ -56,7 +57,7 @@ jobs:
         run: |
           cat > docs/_build/index.html << 'EOF'
           <!DOCTYPE html>
-          <html lang="en">
+          <html lang="it">
           <head>
             <meta charset="UTF-8" />
             <meta http-equiv="refresh" content="0; url=demo/" />
@@ -71,23 +72,26 @@ jobs:
             <h1>ccnl-engine</h1>
             <p>
               <a href="demo/">Demo</a> ·
-              <a href="docs/">Documentation</a>
+              <a href="docs/">Documentazione</a>
             </p>
           </body>
           </html>
           EOF
 
       # ── Coverage badge ────────────────────────────────────────────────────
-      # The tests import the dev tools (mutmut, the scripts): run them in the
-      # locked environment the CI uses, not in a hand-picked install.
-      - name: "Badge: install the locked test environment"
-        run: uv sync --locked
-
-      - name: "Badge: run tests and collect coverage"
+      # ci.yml measures the coverage at every check and keeps the report of the
+      # last green check of main: draw that one instead of testing again.
+      - name: "Badge: download the coverage of the last green check of main"
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
-          uv run pytest --cov=ccnl_engine --cov-report=xml:coverage.xml -q \
-            --no-header 2>&1 | tail -5
+          id=$(gh api \
+            "repos/$GITHUB_REPOSITORY/actions/artifacts?name=latest-main&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not) | .id] | max // empty')
+          [ -n "$id" ]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > latest-main.zip
+          unzip -p latest-main.zip coverage-xml/coverage.xml > coverage.xml
+          rm latest-main.zip
 
       - name: "Badge: generate SVG"
         run: >-

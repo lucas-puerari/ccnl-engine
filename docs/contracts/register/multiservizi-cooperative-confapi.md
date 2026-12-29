@@ -225,12 +225,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! warning "multiservizi-cooperative-confapi/ipca_after_2028 · base_salary · impact yes · awaiting_publication"
+!!! warning "multiservizi-cooperative-confapi/ipca_after_2028 · base_salary · effetto sugli importi: yes · awaiting_publication"
     AFTER 2028 (CNEL 234754 arts. 72, 73, 73-bis, 73-ter, pp. 12-14): the contract ends on 31 December 2028 and goes on year by year unless denounced. In June 2029 the parties set, on the ISTAT forecast of the IPCA net of imported energy, 'il valore dell'incremento del minimo contrattuale decorrente dal 1° luglio 2029', on tabellare plus contingenza, and settle the period 2025-2028 by the clause of 2021, on which the agreement of 6 August 2025 prints the scatti of March 2029 as 'Valore provvisorio'. Every printed tranche to March 2029 is modelled; no index of those years exists yet.
 
-    **Applies when:** `base_salary` applies; from 2029-03-01.
+    **Quando:** si applica `base_salary`; dal 2029-03-01.
 
-    **Remediation:** Add to the minimi from 1 July 2029 the rise the parties set in June 2029 on the ISTAT forecast of 2029, and correct those of March 2029 by the check of 2025-2028, with their source.
+    **Come si risolve:** Add to the minimi from 1 July 2029 the rise the parties set in June 2029 on the ISTAT forecast of 2029, and correct those of March 2029 by the check of 2025-2028, with their source.
 
 ### Di tutto il motore
 

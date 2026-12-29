@@ -1,80 +1,52 @@
-# Substitute-tax regimes
+# Regimi di imposta sostitutiva
 
-Use regime decisions to check whether a supplement receives substitute tax. For example, a night supplement can use part of the annual cap.
+Usa le decisioni sui regimi per verificare se una voce, per esempio una maggiorazione notturna, paga l'imposta sostitutiva e consuma il limite annuo.
 
-A preferential regime replaces ordinary IRPEF and the regional and municipal
-surtaxes with a flat substitute tax (*imposta sostitutiva*) on the pay items it
-covers. The engine models each regime as data (`PreferentialTaxRegime`, read
-from `knowledge/variable_pay/2026.json`) and checks every covered pay
-item against the worker facts declared on the input before applying it.
+L'imposta sostitutiva applica un'aliquota fissa al posto di IRPEF e addizionali regionale e comunale sulle voci ammesse. Il motore legge i dati del regime (`PreferentialTaxRegime`) da `knowledge/variable_pay/2026.json` per l'anno fiscale del pagamento. Controlla ogni voce sui dati dichiarati del lavoratore prima di applicarlo.
 
-## The regime model
+## Dati del regime { #the-regime-model }
 
-A regime record defines who qualifies, which kinds of pay it covers, its
-tax rate, and any annual cap. The engine reads the record for the payment's
-tax year. The following fields explain each part of that record.
-
-| Field | Meaning |
-|---|---|
-| `regime_id` | Stable identifier, e.g. `rinnovo` |
-| `eligible_kinds` | Pay item kinds the regime covers |
-| `valid_from_year`, `valid_until_year` | Tax years the regime is in force (tax year of the payment) |
-| `flat_tax_rate` | Substitute rate |
-| `annual_cap` | Largest amount per tax year at the substitute rate, `null` when uncapped; the excess is ordinary income |
-| `income_ceiling`, `income_reference_year` | Largest employment income of the reference year that keeps the worker eligible (the ceiling itself is eligible) |
-| `required_sector` | `private` or `public`, `null` when every sector qualifies |
-| `waivable` | Whether the worker may renounce the regime in writing |
-| `excluded_activities` | Employer activities the regime does not apply to; when not empty the employer activity is a required fact |
-| `agreements_signed_from`, `agreements_signed_until` | Signing window of the agreements whose increments qualify, `null` when the regime has none |
-| `source` | Normative source: document, section and verbatim quote |
-
-## Eligibility decision
-
-Each covered pay item gets one of three outcomes, recorded as a
-`CalculationDecision` in `result.decisions` with a stable `reason_code`:
-
-| Outcome | Reason codes | Taxation | Result status |
-|---|---|---|---|
-| `eligible` | `requirements_met` | substitute rate on the eligible amount, ordinary on any excess over the cap | final |
-| `ineligible` | `regime_not_in_force`, `waived_by_worker`, `sector_not_eligible`, `employer_activity_excluded`, `agreement_signed_outside_window`, `prior_income_above_ceiling` | ordinary | final |
-| `unknown` | `sector_unknown`, `activity_unknown`, `agreement_signing_date_unknown`, `prior_income_unknown` | ordinary | provisional |
-
-A definite ineligibility wins over a missing fact: a public-sector worker is
-ineligible whatever the prior-year income. Reason codes are checked in the
-order of the table. An `unknown` outcome also adds a
-`CalculationIssue` coded `<regime_id>_eligibility_unknown` whose `fact` is
-the public field to set: `sector` (`Employment.sector`), `activity`
-(`EmployerProfile.activity`), `agreement_signed_on`
-(`BonusEvent.agreement_signed_on`) or `employment_income`
-(`PriorYearTaxFacts.employment_income`), so the result
-status becomes `provisional`: the substitute rate is never applied to a worker
-who may turn out ineligible, and the amounts change once the missing fact is
-provided.
-
-The decision `inputs` hold the normalized facts it was taken from:
-`eligibility`, `tax_year`, `prior_income` and `sector` (`unknown` when
-missing), `waived`, `eligible_amount` and `ordinary_amount`; a regime with
-excluded activities adds `employer_activity`, a regime with a signing window
-adds `agreement_signed_on` (both `unknown` when missing). Its `amount` is the
-substitute tax posted.
-
-## Worker facts
-
-Every regime reads the same facts, declared once on the input and never
-inferred from the CCNL:
-
-| Fact | Input | `None` means |
+| Nome | Cosa indica | Quando serve |
 |---|---|---|
-| Prior-year employment income (*reddito di lavoro dipendente*) | `PriorYearTaxFacts.employment_income` | unknown: every regime with an income ceiling is `unknown`, the PdR is not applied |
-| Written renunciation | `PriorYearTaxFacts.waived_regimes`, a set of `SubstituteTaxRegime` | no waiver |
-| Private or public sector | `Employment.sector` (`EmploymentSector`) | unknown: a regime restricted to one sector is `unknown` |
-| Employer activity | `EmployerProfile.activity` (`EmployerActivity`) | unknown: the night, holiday and shift regime is `unknown` |
-| Signing date of the renewal | `BonusEvent.agreement_signed_on` | unknown: the renewal regime is `unknown` |
+| `regime_id` | Identificatore stabile, per esempio `rinnovo`. | Per identificare il regime. |
+| `eligible_kinds` | Tipi di voci coperti. | Per scegliere le voci. |
+| `valid_from_year`, `valid_until_year` | Anni fiscali in cui vale, riferiti al pagamento. | Per verificare la validità. |
+| `flat_tax_rate` | Aliquota sostitutiva. | Per calcolare l'imposta. |
+| `annual_cap` | Massimo annuo tassato con l'aliquota sostitutiva; `null` se non c'è limite. L'eccedenza è reddito ordinario. | Per dividere la voce. |
+| `income_ceiling`, `income_reference_year` | Massimo reddito da lavoro dipendente nell'anno di riferimento; la soglia è inclusa. | Per verificare il lavoratore. |
+| `required_sector` | `private` o `public`; `null` per tutti i settori. | Per verificare il settore. |
+| `waivable` | Possibilità di rinuncia scritta. | Per rispettare la scelta del lavoratore. |
+| `excluded_activities` | Attività escluse; se non è vuoto, devi indicare l'attività del datore. | Per verificare l'esclusione. |
+| `agreements_signed_from`, `agreements_signed_until` | Date ammesse per la firma degli accordi; `null` se non previste. | Per gli incrementi da rinnovo. |
+| `source` | Fonte normativa, sezione e citazione testuale. | Per verificare la regola. |
 
-The sector is not derived from the CCNL: a public employer may apply a
-private CCNL, and it is then a public-sector employment for these regimes.
-For a 2026 payment the prior year is 2025, the reference year of both
-L. 199/2025 regimes.
+## Decisione di ammissibilità { #eligibility-decision }
+
+Ogni voce coperta genera una `CalculationDecision` in `result.decisions`, con `reason_code` stabile:
+
+| Esito | Codici | Tassazione | Stato |
+|---|---|---|---|
+| `eligible` | `requirements_met` | Sostitutiva sulla quota ammessa, ordinaria oltre il limite | `final` |
+| `ineligible` | `regime_not_in_force`, `waived_by_worker`, `sector_not_eligible`, `employer_activity_excluded`, `agreement_signed_outside_window`, `prior_income_above_ceiling` | Ordinaria | `final` |
+| `unknown` | `sector_unknown`, `activity_unknown`, `agreement_signing_date_unknown`, `prior_income_unknown` | Ordinaria | `provisional` |
+
+Un'esclusione certa prevale sui dati mancanti: un dipendente pubblico resta escluso anche se non conosci il reddito precedente. Il motore controlla i codici nell'ordine della tabella. Se l'esito è `unknown`, aggiunge una `CalculationIssue` `<regime_id>_eligibility_unknown`, con `fact` che indica cosa passare: `sector` (`Employment.sector`), `activity` (`EmployerProfile.activity`), `agreement_signed_on` (`BonusEvent.agreement_signed_on`) o `employment_income` (`PriorYearTaxFacts.employment_income`). Il risultato è `provisional`; non applica mai l'aliquota sostitutiva se il lavoratore potrebbe non averne diritto. Gli importi cambiano quando fornisci il dato.
+
+La decisione conserva in `inputs` i dati normalizzati: `eligibility`, `tax_year`, `prior_income`, `sector` (`unknown` se manca), `waived`, `eligible_amount`, `ordinary_amount`. Aggiunge `employer_activity` per attività escluse e `agreement_signed_on` per accordi con finestra di firma, entrambi `unknown` se mancanti. `amount` è l'imposta sostitutiva registrata.
+
+## Dati del lavoratore { #worker-facts }
+
+Dichiara questi dati nell'input una volta sola. Il motore non li deduce dal CCNL:
+
+| Dato | Input | Significato di `None` |
+|---|---|---|
+| Reddito da lavoro dipendente dell'anno prima | `PriorYearTaxFacts.employment_income` | Sconosciuto: i regimi con soglia sono `unknown`; il PdR non si applica. |
+| Rinuncia scritta | `PriorYearTaxFacts.waived_regimes`, insieme di `SubstituteTaxRegime` | Nessuna rinuncia. |
+| Settore privato o pubblico | `Employment.sector` (`EmploymentSector`) | Sconosciuto: i regimi riservati a un settore sono `unknown`. |
+| Attività del datore | `EmployerProfile.activity` (`EmployerActivity`) | Sconosciuta: il regime per lavoro notturno, festivo e a turni è `unknown`. |
+| Data di firma del rinnovo | `BonusEvent.agreement_signed_on` | Sconosciuta: il regime per rinnovi è `unknown`. |
+
+Un datore pubblico può applicare un CCNL privato, ma per questi regimi il rapporto resta pubblico. Per i pagamenti 2026 l'anno precedente è il 2025, anno di riferimento di entrambi i regimi della L. 199/2025.
 
 ```python
 from decimal import Decimal
@@ -102,18 +74,11 @@ waived = PriorYearTaxFacts(
 )
 ```
 
-## Contract renewal increments (rinnovo)
+## Incrementi da rinnovo contrattuale { #contract-renewal-increments-rinnovo }
 
-L. 199/2025 art. 1 c. 7: salary increments paid in 2026 under CCNL renewals
-signed from 1 January 2024 to 31 December 2026 are taxed at 5% instead of
-IRPEF and surtaxes. The regime applies only to private-sector employees whose
-2025 employment income (*reddito di lavoro dipendente*) does not exceed
-33,000 EUR, unless the worker renounces it in writing. There is no annual cap.
+L'art. 1 c. 7 L. 199/2025 tassa al 5%, anziché con IRPEF e addizionali, gli incrementi pagati nel 2026 per rinnovi CCNL firmati dal 1° gennaio 2024 al 31 dicembre 2026. Si applica ai dipendenti privati con reddito da lavoro dipendente 2025 non superiore a 33.000 €, salvo rinuncia scritta. Non c'è limite annuo.
 
-The renewal is a `BonusEvent` with `kind="contract_renewal"` and the signing
-date of the renewal in `agreement_signed_on`. The date is checked against the
-window the data record as `agreements_signed_from` and
-`agreements_signed_until`, bounds included:
+Passa il rinnovo come `BonusEvent`, con `kind="contract_renewal"` e data di firma in `agreement_signed_on`. Il motore verifica le date incluse tra `agreements_signed_from` e `agreements_signed_until`:
 
 ```python
 from datetime import date
@@ -134,155 +99,67 @@ renewal = BonusEvent(
 # Signed on 2023-12-31: agreement_signed_outside_window, ordinary IRPEF.
 ```
 
-`agreement_signed_on` is accepted only on a contract renewal.
+`agreement_signed_on` è ammesso solo per un rinnovo contrattuale.
 
-### Increments paid inside the minimo
+### Incrementi nel minimo { #increments-paid-inside-the-minimo }
 
-A renewal usually raises the minimo tabellare, so its increments are paid in
-the base salary of every month, not as a separate event. The 5% is posted on
-the minimo of a CCNL that lists the renewal and the table before it; for the
-others the engine decides what the worker facts alone decide.
+Di solito il rinnovo aumenta il minimo tabellare mensile, non una voce separata. Il motore tassa al 5% l'incremento del minimo se il CCNL indica rinnovo e tabella precedente. Negli altri casi decide solo ciò che i dati del lavoratore permettono.
 
-A run of tax year 2026 by a withholding agent assesses the regime on its
-minimo when the level has a table dated within the signing window, on or
-before the competence date. A CCNL that lists its renewals
-(`parameters.renewals`: signing date, first day of the first tranche, quoted
-source) is assessed only once a renewal signed within the window has
-started: its earlier tables in the window (e.g. the IPCA adjustments of
-Metalmeccanico in June 2024 and 2025) are not renewals. The run records a
-`rinnovo_substitute_tax` decision with `paid_in="minimum"` and the date of
-the first table in the window in `table_from`.
+Nelle esecuzioni 2026 di un sostituto d'imposta valuta il minimo se il livello ha una tabella con data nella finestra di firma, non successiva alla competenza. Se il CCNL elenca i rinnovi in `parameters.renewals` (data di firma, prima tranche, fonte citata), aspetta l'avvio di un rinnovo firmato nella finestra. Le tabelle precedenti, anche se datate nella finestra, non bastano: gli adeguamenti IPCA di Metalmeccanico di giugno 2024 e 2025 non sono rinnovi. La decisione `rinnovo_substitute_tax` indica `paid_in="minimum"` e in `table_from` la prima data tabellare nella finestra.
 
-Agenzia delle Entrate circ. 2/E of 24 February 2026 (par. 1) measures the
-increment on the table before the renewal: every tranche of a renewal signed
-in 2024-2026 and paid in 2026 is taxed, the ones started in 2024 and 2025
-too, on the direct pay (twelve months, 13th, 14th) and never on the
-seniority increments. The engine takes the increment of the full-time table
-(the minimo of the run's date less the minimo in force the day before the
-first tranche of the earliest qualifying renewal) and scales it like the
-minimo of the run (part time, proration, extra month). Like a renewal
-increment paid as an event, it is taxed at its gross. The circular does not
-name the holidays taken: the engine reads them as ordinary pay, so their share
-of the increment bears the 5% too.
+La circolare Agenzia delle Entrate 2/E del 24 febbraio 2026, par. 1, misura l'incremento rispetto alla tabella precedente al rinnovo. Comprende ogni tranche pagata nel 2026 di rinnovi firmati nel 2024-2026, anche tranche iniziate nel 2024 o 2025: paga diretta per dodici mesi, 13ª e 14ª, ma non scatti di anzianità. Il motore sottrae al minimo a tempo pieno della data dell'esecuzione quello in vigore il giorno prima della prima tranche del primo rinnovo ammesso. Riproporziona come il minimo (tempo parziale, frazioni di periodo, mensilità aggiuntive). Come per l'evento, tassa l'incremento lordo. La circolare non cita le ferie godute: il motore le considera paga ordinaria, con incremento tassato al 5%.
 
-In a month with absences only the part inside the pay the employer bears is
-taxed at 5%. The circular counts "le assenze, per la sola parte integrata dal
-datore di lavoro, che danno diritto alla conservazione del posto di lavoro
-(malattia, maternità/paternità, infortunio)". So:
+Con assenze, tassa al 5% solo la quota di paga a carico del datore. La circolare include «le assenze, per la sola parte integrata dal datore di lavoro, che danno diritto alla conservazione del posto di lavoro (malattia, maternità/paternità, infortunio)»:
 
-- unpaid days take their share of the increment away, and a month without
-  pay has none;
-- the indemnity of INPS or INAIL gives no share back, advanced or not;
-- the top-up and the waiting days the employer pays give back their share,
-  and days it pays whole (ferie, permits, holidays) never lose it;
-- the part of a 13th or 14th that INPS or INAIL already paid is left out;
-- the result is never above the taxable pay of the run.
+- i giorni non pagati riducono l'incremento; senza paga non ce n'è;
+- l'indennità INPS o INAIL non restituisce alcuna quota, anche se anticipata;
+- l'integrazione e la carenza pagate dal datore restituiscono la quota corrispondente; ferie, permessi e festività interamente pagati non la perdono;
+- dalla tredicesima o quattordicesima esclude la parte già pagata da INPS o INAIL;
+- la quota non supera mai l'imponibile dell'esecuzione.
 
-No text says which euros of a top-up hold the increment. The engine spreads
-it evenly: a top-up of a tenth of the pay of a day carries a tenth of its
-increment. The other reading puts the whole increment in the top-up, because
-the insurer pays on the wage before it. On a month of maternity of
-Metalmeccanico C3 (July 2026) the engine taxes 5.55 of the 53.17 and that
-reading all of it, 8.93 more net in the month; on two weeks of sickness of
-Turismo level 4 it taxes 104.64 of the 145.00, 5.65 less net. The decision
-keeps the increment of the whole month in `increment` and what the run taxes
-in `eligible_amount`.
+Nessuna fonte assegna a specifici euro dell'integrazione l'incremento. Il motore lo distribuisce proporzionalmente: un'integrazione pari a un decimo della paga giornaliera contiene un decimo dell'incremento. Un'altra lettura include tutto l'incremento nell'integrazione, perché l'ente paga sulla retribuzione precedente. Con maternità Metalmeccanico C3 a luglio 2026 il motore tassa 5,55 € dei 53,17 €; l'altra lettura li tassa tutti, con 8,93 € netti in più nel mese. Con due settimane di malattia Turismo livello 4 tassa 104,64 € dei 145,00 €, con 5,65 € netti in meno. La decisione conserva l'incremento mensile in `increment` e la quota tassata in `eligible_amount`.
 
-A worker paid by the hour has no day deducted, so the top-up of the employer
-adds its increment to the one of the hours worked, in the proportion of the
-monthly pay it is computed on. A month without an hour worked and with a
-top-up is assessed too.
+Per chi è pagato a ore non si sottraggono giorni: l'integrazione del datore aggiunge la propria quota di incremento a quella delle ore lavorate, in proporzione alla paga mensile di riferimento. Il motore valuta anche un mese senza ore lavorate ma con integrazione.
 
-| Worker facts | Decision | Effect on the run |
+| Dati e situazione | Decisione | Effetto |
 |---|---|---|
-| A known fact excludes the worker: public sector, 2025 income above 33,000, written waiver | `final`, the reason (e.g. `prior_income_above_ceiling`) | none |
-| Sector or 2025 income unknown | `provisional`, e.g. `prior_income_unknown` | one `rinnovo_eligibility_unknown` issue per missing fact: a `missing_fact` blocker naming `sector` or `employment_income` |
-| Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `eligible_amount`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
-| Every requirement met, the CCNL lists no renewal or lacks the table before it | `provisional`, `renewal_increment_in_minimum_unquantified` | issue `rinnovo_minimum_increment_unquantified`: a `calculation_issue` blocker, since the ordinary IRPEF on the whole minimo may be too high |
+| Esclusione certa: settore pubblico, reddito 2025 sopra 33.000 €, rinuncia scritta | `final`, per esempio `prior_income_above_ceiling` | Nessuno. |
+| Settore o reddito 2025 ignoto | `provisional`, per esempio `prior_income_unknown` | Una segnalazione `rinnovo_eligibility_unknown` per dato mancante; blocco `missing_fact` per `sector` o `employment_income`. |
+| Requisiti rispettati; rinnovo e tabella precedente nel bundle | `final`, `renewal_increment_in_minimum_taxed`, imposta sostitutiva; `increment`, `eligible_amount`, `pre_renewal_minimum`; fonte circolare 2/E | Esclude l'incremento dall'imponibile IRPEF ordinario e registra il 5% come `substitute_tax` (codice tributo del regime). |
+| Requisiti rispettati; CCNL senza rinnovo elencato o senza tabella precedente | `provisional`, `renewal_increment_in_minimum_unquantified` | Segnalazione `rinnovo_minimum_increment_unquantified` e blocco `calculation_issue`: l'IRPEF ordinaria sull'intero minimo potrebbe essere troppo alta. |
 
-The increment leaves the reddito complessivo, but still counts in the test of
-the trattamento integrativo (see
-[Pay under a substitute tax](tax-credits.md#pay-under-a-substitute-tax)). A
-worker who owes little or no IRPEF pays more with the 5% than without it: the
-law leaves the written waiver to the worker, and the engine applies the 5% until
-`waived_regimes` states it.
+L'incremento esce dal reddito complessivo ma conta ancora per il trattamento integrativo: vedi [Paga a imposta sostitutiva](tax-credits.md#pay-under-a-substitute-tax). Chi deve poca o nessuna IRPEF può pagare di più con il 5%: il motore lo applica fino alla rinuncia in `waived_regimes`.
 
-The renewals are listed in the agreement file of the CCNL (`parameters.renewals`:
-signing date, first tranche, quote of the table). A renewal signed before the
-window, listed too, takes neither the tax nor the notice. Where the first tranche
-of a renewal is dated before it was signed, or also pays a tranche of the one
-before, the file lists the minimo before the renewal (`minimum_before`, and
-`minimum_before_by_subsector` where a sub-sector has its own table).
+Il file accordi del CCNL elenca i rinnovi in `parameters.renewals` con firma, prima tranche e citazione della tabella. Un rinnovo firmato prima della finestra non ottiene né imposta né segnalazione. Se la prima tranche precede la firma, o paga anche una tranche del rinnovo precedente, il file indica il minimo anteriore in `minimum_before` o, per sottosettori con tabella propria, `minimum_before_by_subsector`.
 
-A renewal can also raise the pay outside the minimo. It names those elements in
-`allowances`, each with its clause and the reading of circ. 2/E/2026 it rests on:
+Il rinnovo può aumentare voci fuori dal minimo, elencate in `allowances` con clausola e interpretazione della circolare 2/E/2026:
 
-- one the renewal **created** (`created`, the EPA of Logistica) is an increment
-  whole;
-- one **measured on the minimo** (the cash indemnity, 5% of it in Commercio)
-  holds the share its own base holds: level 4 from November 2026, 64.62, of
-  which 8.50. The circular does not name this case; the other reading keeps the
-  8.50 under the ordinary IRPEF.
+- una voce **creata** dal rinnovo (`created`, l'EPA di Logistica) è tutta incremento;
+- una voce **calcolata sul minimo** contiene la quota di incremento della sua base. Per l'indennità di cassa di Commercio, pari al 5% del minimo, al livello 4 da novembre 2026 la voce è 64,62 €, di cui 8,50 € incremento. La circolare non tratta questo caso; un'altra lettura tassa gli 8,50 € con IRPEF ordinaria.
 
-The increment follows the payments of the element: the cash indemnity of
-Autoscuole, out of the extra months, gives none to the tredicesima. What the
-circular leaves out is not named: seniority increments, sums for extra work, una
-tantum. The decision states the part outside the minimo in `allowance_increment`.
+La quota segue le mensilità della voce: l'indennità di cassa Autoscuole non è pagata nelle mensilità aggiuntive, quindi non incrementa la tredicesima. Restano fuori gli scatti, la paga per lavoro extra e le una tantum. La decisione indica la quota fuori dal minimo in `allowance_increment`. Se nessuna tabella del minimo cade nella finestra, per esempio Farmacie private con ultima tabella 2021, l'esecuzione non decide sul minimo.
 
-A run
-whose minimo has no table dated within the window (e.g. Farmacie private,
-last table of 2021) takes no decision on it.
+### Paga separata con poca altra retribuzione { #pay-taxed-apart-in-a-month-with-little-other-pay }
 
-### Pay taxed apart in a month with little other pay
+Incrementi al 5% e maggiorazioni al 15% escono lordi dall'imponibile ordinario, ma i contributi INPS del lavoratore su quelle voci restano deducibili dall'imponibile ordinario. Se l'altra paga mensile non copre quei contributi, la quota tassata a parte si ferma all'imponibile disponibile senza sottrarla: l'imponibile ordinario non diventa negativo. Con 100 € di notturno e nessun'altra paga, il 15% si applica a 90,24 €.
 
-The increments (5%) and the supplements (15%) leave the ordinary taxable at
-their gross, and the INPS of the worker on them stays on it. When the other
-pay of the month does not cover that INPS, the pay taxed apart stops at the
-taxable the run has with none of it taken out, so the ordinary taxable is
-never below zero: 100 euro of nights in a month without pay are taxed at 15%
-on 90.24.
+Se più voci condividono il limite, il motore dà precedenza all'aliquota minore: incrementi da evento, poi nel minimo, poi maggiorazioni nell'ordine degli eventi. Nessuna fonte stabilisce l'ordine: questa scelta favorisce il lavoratore. La parte esclusa dal 15% non consuma il limite annuo. Invertendo la precedenza, con 100 € di notturno e 100 € di rinnovo senza altra paga le imposte sostitutive sarebbero 19,02 € invece di 17,07 €. Per gli eventi la decisione registra il limite in `taxable_left`.
 
-When several share that bound the lower rate is served first: the increments
-paid as an event, the one inside the minimo, then the supplements in the order
-of the events. No text sets an order; this one favours the worker, and what is
-left out of the 15% does not use its yearly cap. The other reading serves the
-supplements first: with 100 euro of nights and 100 of a renewal increment in a
-month without pay the substitute taxes are 19.02 instead of 17.07. The
-decision on an event records the bound in `taxable_left`.
+## Maggiorazioni per notturno, festivi e turni { #night-holiday-and-shift-supplements }
 
-## Night, holiday and shift supplements
+L'art. 1 cc. 10-11 L. 199/2025 prevede per il 2026 il 15% al posto di IRPEF e addizionali sulle maggiorazioni per lavoro notturno, festivi, riposo settimanale e turni, fino a 1.500 € annui. Vale per datori privati («sostituti d'imposta del settore privato») e lavoratori con reddito dipendente 2025 non oltre 40.000 €, salvo rinuncia scritta. L'eccedenza è reddito ordinario.
 
-L. 199/2025 art. 1 cc. 10-11: for tax year 2026 the supplements paid for
-night work, for work on public holidays and weekly rest days, and for shift
-work are taxed at 15% instead of IRPEF and surtaxes, within 1,500 EUR a year.
-The regime applies only to private-sector employers ("sostituti d'imposta del
-settore privato") and to workers whose 2025 employment income does not exceed
-40,000 EUR, unless the worker renounces it in writing. The part above the
-annual cap is ordinary income.
-
-| Letter of c. 10 | Pay | Event |
+| Lettera del c. 10 | Paga | Evento |
 |---|---|---|
-| a) | maggiorazioni and indennita for night work (D.Lgs. 66/2003 art. 1 c. 2, CCNL) | `NightShiftEvent` |
-| b) | maggiorazioni and indennita for work on public holidays and weekly rest days (CCNL) | `HolidayWorkEvent` |
-| c) | indennita di turno and other shift-work pay (CCNL) | `ShiftWorkEvent` |
+| a) | Maggiorazioni e indennità di lavoro notturno (art. 1 c. 2 D.Lgs. 66/2003, CCNL). | `NightShiftEvent` |
+| b) | Maggiorazioni e indennità per festivi e riposi settimanali (CCNL). | `HolidayWorkEvent` |
+| c) | Indennità di turno e altre voci per turni (CCNL). | `ShiftWorkEvent` |
 
-The three events post the pay item kind `night_holiday_shift_earning`, which
-is the one kind the regime covers. The worker facts are those of the input:
-2025 income and waivers in `PriorYearTaxFacts`, the sector on `Employment`,
-the activity on `EmployerProfile`.
+I tre eventi generano `night_holiday_shift_earning`, unico tipo coperto. Legge reddito 2025 e rinunce da `PriorYearTaxFacts`, settore da `Employment`, attività da `EmployerProfile`.
 
-c. 11 excludes the activities of c. 18, whose workers receive the
-*trattamento integrativo speciale* instead: "esercizi di somministrazione di
-alimenti e bevande, di cui all'articolo 5 della legge 25 agosto 1991, n. 287"
-and "comparto del turismo, ivi inclusi gli stabilimenti termali". An employer
-declared as `FOOD_AND_BEVERAGE_SERVICE`, `TOURISM` or `THERMAL_ESTABLISHMENT`
-is `ineligible` (`employer_activity_excluded`); `OTHER` passes the check; an
-activity left `None` is `unknown` (`activity_unknown`), because the law makes
-the exclusion depend on it.
+Il c. 11 esclude le attività del c. 18, i cui lavoratori ricevono invece il *trattamento integrativo speciale*: «esercizi di somministrazione di alimenti e bevande, di cui all'articolo 5 della legge 25 agosto 1991, n. 287» e «comparto del turismo, ivi inclusi gli stabilimenti termali». `FOOD_AND_BEVERAGE_SERVICE`, `TOURISM` e `THERMAL_ESTABLISHMENT` danno `ineligible` (`employer_activity_excluded`); `OTHER` supera il controllo. Con attività `None`, l'esito è `unknown` (`activity_unknown`).
 
-These are event constructor snippets, not a payroll calculation. Pass them in
-`PeriodFacts.events` with `PeriodInput.employment`, `employer` and
-`prior_year`, then inspect `result.decisions` for eligibility.
+Questi esempi costruiscono eventi, non calcolano un cedolino. Passali in `PeriodFacts.events` con `PeriodInput.employment`, `employer` e `prior_year`; leggi l'ammissibilità in `result.decisions`.
 
 ```python
 from datetime import date
@@ -300,53 +177,18 @@ holiday = HolidayWorkEvent(event_date=date(2026, 3, 1), supplement_amount=Decima
 # run or a later run of 2026: the cap is used up and the 500 is ordinary.
 ```
 
-### Annual cap account
+### Conto del limite annuo { #annual-cap-account }
 
-The used part of the cap is a year-to-date account of the tax year state,
-`PeriodState.cash.work_time_regime` (`RegimeCapAccount.used`). It restarts
-at zero when `close_tax_year()` opens the next tax year. Each supplement
-gets the substitute rate only on `min(amount, cap - used)`; the rest is
-ordinary. The account grows by the eligible amount after every supplement,
-within a run and across runs through the closing state, so the cap is shared
-by all night, holiday and shift supplements of the tax year. Ineligible and
-unknown supplements do not consume the cap. Premi di risultato do not count
-toward it (c. 11), since they are a separate pay item kind.
+Il limite usato si trova nello stato fiscale progressivo `PeriodState.cash.work_time_regime` (`RegimeCapAccount.used`). `close_tax_year()` lo azzera all'apertura dell'anno dopo. Ogni maggiorazione usa l'aliquota sostitutiva su `min(amount, cap - used)`; il resto è ordinario. Dopo ogni voce il conto aumenta della quota ammessa, nella stessa esecuzione e tra esecuzioni tramite lo stato finale: notturno, festivi e turni condividono il limite. Le voci `ineligible` o `unknown` non lo consumano. I premi di risultato (PdR) hanno un tipo di voce distinto e non lo consumano (c. 11).
 
-The account rejects a negative used amount. Each decision of a capped regime
-records `annual_cap` and `cap_available` (the part of the cap left before
-that supplement) among its inputs. The reconciliation invariant
-`substitute_tax_plafond` checks that the closing account equals the opening
-one plus the eligible amounts of the run and never exceeds the annual cap,
-that each decision sees the cap the earlier ones left and takes no more than
-it, and that the PdR eligible YTD advances by the `bonus_pdr` decision and
-stays within the PdR annual limit. The invariant `substitute_tax_eligibility`
-checks that the `SUBSTITUTE_TAX` posted equals the substitute tax of the
-decisions, and that a decision that is not `eligible` taxes nothing at the
-substitute rate.
+Il conto rifiuta importi usati negativi. Ogni decisione con limite include `annual_cap` e `cap_available` (residuo prima della voce). Il controllo `substitute_tax_plafond` verifica che il conto finale sia quello iniziale più le quote ammesse, non superi il limite, e che ogni decisione rispetti il residuo lasciato dalle precedenti. Verifica anche che il progressivo PdR cresca secondo `bonus_pdr` e resti nel suo limite annuo. `substitute_tax_eligibility` verifica che `SUBSTITUTE_TAX` corrisponda alle imposte delle decisioni e che una voce non `eligible` non paghi imposta sostitutiva.
 
-### Not modelled
+### Cosa non è gestito { #not-modelled }
 
-- Pay that, although called a supplement, replaces ordinary salary is excluded
-  by c. 11; declaring it as a night, holiday or shift event is the caller's
-  responsibility.
-- The written statement of 2025 income owed when another employer issued the
-  2025 certificazione unica is a caller obligation; the engine reads the
-  declared `PriorYearTaxFacts.employment_income`.
-- The trattamento integrativo speciale of c. 18 itself.
+- Il c. 11 esclude le maggiorazioni che sostituiscono la paga ordinaria: spetta a chi chiama non dichiararle come eventi notturni, festivi o di turno.
+- Se la CU 2025 proviene da un altro datore, chi chiama deve procurare la dichiarazione scritta del reddito 2025. Il motore legge `PriorYearTaxFacts.employment_income`.
+- Il trattamento integrativo speciale del c. 18 non è calcolato.
 
-## Other regimes
+## Altri regimi { #other-regimes }
 
-The PdR regime (productivity bonus) still uses its dedicated rules
-(`PdRRules`) and reads the same `PriorYearTaxFacts.employment_income`; it
-fails closed to ordinary IRPEF when the income is not provided. Its cap
-and its 1% tax take the premium net of the employee INPS ("al lordo della
-ritenuta fiscale [...] e al netto delle trattenute previdenziali
-obbligatorie", AdE circ. 28/E/2016 par. 1.4): 1,000 EUR at a 9.757%
-employee rate leaves 902.43 EUR at the substitute rate (9.02 EUR), and that
-INPS is no deduction of the ordinary taxable. It is the share of the employee
-INPS of the run in proportion to the premium: the additional 1%, the IVS
-ceiling and an exemption of the worker's share (working mothers, social
-cooperatives) are divided in the same way. The renewal and the night,
-holiday and shift regimes tax the gross amount: AdE circ. 2/E and 3/E of
-2026 do not say whether their base and the 1,500 EUR cap are net of the
-employee INPS.
+Il premio di risultato (PdR) usa regole dedicate (`PdRRules`) e lo stesso `PriorYearTaxFacts.employment_income`. Se manca il reddito, applica l'IRPEF ordinaria. Il limite e l'imposta dell'1% si applicano al premio al netto dei contributi INPS del lavoratore («al lordo della ritenuta fiscale [...] e al netto delle trattenute previdenziali obbligatorie», circolare AdE 28/E/2016 par. 1.4). Con 1.000 € e aliquota contributiva 9,757%, restano 902,43 € tassati con imposta sostitutiva di 9,02 €; quei contributi non si deducono dall'imponibile ordinario. Il motore assegna al premio i contributi del lavoratore dell'esecuzione in proporzione: ripartisce allo stesso modo l'1% aggiuntivo, il massimale IVS e le esenzioni contributive per madri lavoratrici o cooperative sociali. Rinnovi e maggiorazioni per notturno, festivi e turni usano invece il lordo: le circolari AdE 2/E e 3/E del 2026 non specificano se la loro base e il limite di 1.500 € siano al netto dei contributi INPS del lavoratore.

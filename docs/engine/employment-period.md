@@ -1,250 +1,78 @@
-# Employment period
+# Periodo di lavoro { #employment-period }
 
-Use employment dates to compute only the runs the worker served. For example, a worker hired in July and leaving in September has three regular runs.
+Usa le date del rapporto per calcolare solo i cedolini dei mesi in cui il lavoratore è stato in servizio. Per iniziare, vedi [Calcolo delle buste paga](index.md).
 
-How the dates of the employment select the runs of a year and pay a month
-covered in part. The entry point is [Computing payroll](index.md).
+`Employment.employment_period` seleziona un cedolino ordinario per ogni mese con almeno un giorno di rapporto di lavoro. Se il mese di pagamento di tredicesima o quattordicesima non rientra nel rapporto, non crea il relativo cedolino. Da luglio a settembre, per esempio, ci sono tre cedolini ordinari e nessuno aggiuntivo. Ogni cedolino selezionato ha una posizione per la trattenuta IRPEF: il conguaglio avviene nell'ultimo. Se il rapporto non copre alcun giorno dell'anno, il motore solleva `InvalidInputError`.
 
-`Employment.employment_period` selects the runs of the year:
+## Mese lavorato in parte { #partial-month }
 
-- a regular run for every month with at least one employed day;
-- an extra-month run only when its payment month is such a month, so a
-  worker employed from July to September has no tredicesima or
-  quattordicesima run;
-- one IRPEF withholding slot per selected run, so the conguaglio settles on
-  the last run of the employment;
-- an employment with no day in the year raises `InvalidInputError`.
+Se assumi il 15 o il rapporto termina prima della fine del mese, `calculate_period` e il piano annuale pagano le quote dei giorni nel rapporto. Usa il divisore del CCNL per le assenze non retribuite, `work_rules.absence_rules.daily_divisor_method`, e ne registra la provenienza.
 
-A month the employment covers only in part (hire on the 15th, end before the
-last day) keeps its run and pays the daily quotas of its employed days, in
-`calculate_period` and in the year plans alike. The quota is the one the CCNL
-sets for unpaid absences, `work_rules.absence_rules.daily_divisor_method`,
-with its provenance:
+| Metodo | Quota pagata |
+|---|---|
+| `by_22` | Un ventiduesimo per ogni lunedì fino a venerdì nel rapporto. |
+| `by_26` | Un ventiseiesimo per ogni lunedì fino a sabato. Domenica non si paga, una festività feriale sì. |
+| `by_30` | Un trentesimo per giorno del mese commerciale: a fine mese si arriva al giorno 30; il 31 vale come il 30. |
+| `by_hourly` | `daily_hours / hourly_divisor` per ogni lunedì fino a venerdì. Con `absence_rules.part_month_less_hours`, si parte dal mese intero e si sottrae la quota per ogni giorno feriale fuori dal rapporto. Quando oltre metà mese è fuori dal rapporto, non si scende sotto le ore lavorate (Chimica art. 16 punto 1 b). |
+| `by_month_hours` | Una quota per ogni lunedì fino a venerdì nel rapporto rispetto ai feriali del mese, festività incluse. Vale per i CCNL che sottraggono le ore non lavorate in proporzione alle ore mensili. Lo stesso divisore vale per la malattia. |
 
-- `by_22`: one twenty-second per employed Monday to Friday (a five-day
-  week);
-- `by_26`: one twenty-sixth per employed Monday to Saturday (Sundays are not
-  paid days, a public holiday on a weekday is);
-- `by_30`: one thirtieth per day of a 30-day commercial month (a span to the
-  month end runs to day 30, day 31 counts as day 30);
-- `by_hourly`: `daily_hours / hourly_divisor` per employed Monday to Friday;
-  with `absence_rules.part_month_less_hours` the whole month less the same
-  quota for each Monday to Friday out of the employment, never below the hours
-  worked once half of the month is out (Chimica art. 16 point 1 b);
-- `by_month_hours`: one share per employed Monday to Friday out of the
-  Mondays to Fridays of the month (weekday holidays included), for a CCNL
-  that deducts unworked hours in proportion to the working hours of the
-  month. Sick days use the same divisor.
+Di norma la settimana termina con la domenica di riposo. Se `Employment.weekly_rest_day` indica un altro giorno, termina con quel giorno. Se è lunedì, lunedì fino a sabato diventa martedì fino a domenica; lunedì fino a venerdì diventa martedì fino a sabato. Nessun testo CCNL indica il secondo giorno libero: il motore sceglie quello prima del riposo. Gli stessi giorni valgono per assunzione, cessazione, passaggio di livello, malattia, infortunio e permessi pagati da un ente.
 
-These weeks end with a Sunday of rest. When `Employment.weekly_rest_day` is
-another day the week ends with that day: with the rest on Monday, Monday to
-Saturday becomes Tuesday to Sunday, and Monday to Friday becomes Tuesday to
-Saturday. No CCNL text names the second free day of such a week; the engine
-takes the day before the rest. The same days count in a hire, a termination, a
-promotion inside the month, a sickness, an injury and the leaves an insurer
-pays.
+Il motore applica prima la quota part time, poi riproporziona e arrotonda ogni voce separatamente. Non supera una mensilità: il 2 marzo 2026, lunedì dopo domenica 1, paga tutto marzo. La decisione `base_salary` ha motivo `pay_chain_prorated` e registra `employed_from`, `employed_until`, `divisor_method`, `payable_days`, `divisor`. Le sue regole comprendono la regola di assenza e, per `by_hourly`, il divisore orario.
 
-Each pay component is prorated and rounded on its own, after the part-time
-ratio, and never above one monthly pay (2 March 2026, a Monday after a
-Sunday 1st, pays the whole of March). The `base_salary` decision has reason
-`pay_chain_prorated` and records `employed_from`, `employed_until`,
-`divisor_method`, `payable_days` and `divisor`; the absence rule and, for
-`by_hourly`, the hourly divisor join the rules of `base_salary`.
+## Cedolini e variazioni { #runs-and-changes }
 
-The monthly pay of a competence month is posted once, by the run that
-closes the month first. The regular run posts it. A termination run posts
-it, prorated the same way, only when the regular run of its month is not
-closed in the opening state (a termination closes the competence year, so
-no regular run of the month can follow it); after the regular run it posts
-no monthly pay, only its own items (events, TFR, the second conguaglio). An
-adjustment run corrects a run already closed and never posts the monthly
-pay. A run that posts none has a `base_salary` decision with reason
-`monthly_pay_posted_by_another_run`, amount 0.00 and input
-`monthly_pay_posted_by` (the regular run id, or `corrected_run`).
-A regular or termination run of a month outside the months of a vertical
-part time (`Employment.work_pattern`) posts no monthly pay either: reason
-`vertical_part_time_month_not_worked`, amount 0.00 and input
-`month_worked=false`.
-Extra-month runs follow the accrual rule below.
+La retribuzione del mese di competenza compare una sola volta, nel primo cedolino che lo chiude. Di norma è quello ordinario. La cessazione la paga, con lo stesso riproporzionamento, solo se il cedolino ordinario non è già chiuso nello stato iniziale; dopo la cessazione non può seguirne uno ordinario nello stesso anno. Se è già chiuso, la cessazione paga soltanto eventi, TFR e secondo conguaglio. Un cedolino di rettifica corregge un cedolino chiuso e non ripaga il mese.
 
-A month whose hours or level change on a day other than the first pays each
-stretch for its payable days. What is due at the end of the employment (the
-leave left, the notice) takes the pay of the last stretch, and a holiday on a
-Sunday the pay in force on its day, never the mean of the month. Two
-exceptions for the ferie: those left after a lower pay keep the mean, unless
-the CCNL values them at the hours they matured at (Logistica art. 56; for the
-part-time workers Commercio, DMO, Confesercenti, Studi professionali, CED and
-FIAIP), and those taken beyond the accrual are withheld at the lowest pay of the month.
+Se non paga la mensilità, la decisione `base_salary` ha motivo `monthly_pay_posted_by_another_run`, importo 0.00 e input `monthly_pay_posted_by`: l'id del cedolino ordinario oppure `corrected_run`. Per un mese escluso dal part time verticale `Employment.work_pattern`, il cedolino ordinario o di cessazione ha invece `vertical_part_time_month_not_worked`, 0.00 e `month_worked=false`. I cedolini aggiuntivi seguono i ratei descritti sotto.
 
-A sickness, a work injury and a leave are deducted and paid at the pay of
-their days: the two sides of one that crosses the change are paid apart, like
-one that crosses two months, and the items of the later side name its first
-day (`_from_16`). Overtime, night work, an unpaid absence, a day of electoral
-duty and a trip take the pay of their day. The bound on what the leaves without
-employer pay take off counts each day left at the pay of its side. A month
-without a day worked keeps the mean, so that nothing of it is left, with the
-notice `month_of_a_change_at_mean_pay`.
+Se ore o livello cambiano durante il mese, il motore paga ogni tratto in base ai suoi giorni. Ferie residue e preavviso alla cessazione usano l'ultima retribuzione; una festività domenicale usa quella del giorno. Non usano la media mensile. Eccezioni per le ferie: il residuo maturato con paga più bassa conserva la media, salvo i CCNL che lo valorizzano alle ore di maturazione (Logistica art. 56; per il part time Commercio, DMO, Confesercenti, Studi professionali, CED e FIAIP). Le ferie godute oltre il maturato si trattengono alla paga più bassa del mese.
 
-A CCNL whose data define no daily quota (no `absence_rules`, or `by_hourly`
-without `daily_hours` or an hourly divisor in force) never pays the month in
-full: the run posts no pay, the `base_salary` decision is `provisional` with
-reason `partial_month_rule_missing` and no amount, and the
-`partial_month_rule_missing` issue (`incomplete`) makes it not payable.
+Malattia, infortunio e permessi sono detratti e pagati alla retribuzione dei rispettivi giorni. Se attraversano il cambio, il motore separa le due parti come tra mesi diversi; le voci della seconda indicano il primo giorno (`_from_16`). Straordinario, lavoro notturno, assenza non retribuita, servizio elettorale e trasferta usano la paga del giorno. Il limite della trattenuta per i permessi senza retribuzione del datore conta i giorni rimasti alla paga del relativo tratto. Se nessun giorno è lavorato, il mese mantiene la media, così la trattenuta lo azzera; compare `month_of_a_change_at_mean_pay`.
 
-Extra months accrue per qualifying month of their window, counted from the
-employment dates and never from the runs already closed:
+Se manca la quota giornaliera del CCNL (`absence_rules` assenti, oppure `by_hourly` senza `daily_hours` o divisore orario vigente), il motore non paga il mese intero. Non registra retribuzione: la decisione `base_salary` è `provisional`, motivo `partial_month_rule_missing`, senza importo. L'anomalia `partial_month_rule_missing` è `incomplete` e impedisce il pagamento.
 
-- the 12-month window ends in the payment month and starts at the hire date
-  when the worker was hired inside it (hire on 15 March: the June
-  quattordicesima accrues March to June, 4/12);
-- A month qualifies under `parameters.accrual_rule`. For threshold rules,
-  compare its accruing days with `min_days`: `more_than` means strictly
-  more than the threshold; `at_least` includes it. Other methods count
-  partial months in days, working days or cumulated fractions.
+## Maturazione delle mensilità aggiuntive { #extra-month-accrual }
 
-### Accrual methods
+Conta i mesi utili nella finestra di 12 mesi che termina nel mese del pagamento, dalle date del rapporto e non dai cedolini chiusi. Se l'assunzione cade nella finestra, questa parte dall'assunzione: dal 15 marzo, la quattordicesima di giugno matura da marzo a giugno, 4/12. `parameters.accrual_rule` stabilisce se il mese vale: con `min_days`, `more_than` richiede più giorni della soglia, `at_least` la include. Altri metodi usano giorni, giorni lavorativi o frazioni cumulate.
 
-| Method | Partial month | Contract example |
+### Metodi di maturazione { #accrual-methods }
+
+| Metodo | Mese parziale | Esempio contrattuale |
 |---|---|---|
-| `more_than` | More than 15 calendar days | Metalmeccanico Federmeccanica, sez. quarta, titolo IV, art. 7: "la frazione di mese superiore a 15 giorni va considerata come mese intero". |
-| `at_least` | 15 calendar days or more | Terziario Confcommercio art. 204: "superiori o uguali a 15 giorni". |
-| `working_days_26` | Monday to Saturday, in twenty-sixths of a rateo | Turismo 2024 art. 160 c. 2; fixed terms only in Terme art. 37 III (`parameters.accrual_rule_fixed_term`). |
-| `days_365`, `days_360` | A twelfth per full month, then a 365th or 360th of a year for each partial day | Sanità 2022-2024 art. 60 c. 4; Area I dirigenza 2006 art. 63 c. 4. |
-| `service_days_365` | A 365th of a year for every day served | Funzioni Locali 2022 art. 75 c. 3. |
-| `cumulated_fractions` | Sum partial-month days, one rateo per 30 days and one for a remainder of 15 or more | Pubblici Esercizi art. 183 c. 2. |
-| `weekdays_share` | Partial-month Monday to Friday days over those of the month, by hours of a five-day week | Calzaturiero 2024 art. 83: "proporzionale alle ore di effettiva prestazione". |
+| `more_than` | Più di 15 giorni di calendario | Metalmeccanico Federmeccanica, sez. quarta, titolo IV, art. 7: «la frazione di mese superiore a 15 giorni va considerata come mese intero». |
+| `at_least` | Almeno 15 giorni di calendario | Terziario Confcommercio art. 204: «superiori o uguali a 15 giorni». |
+| `working_days_26` | Da lunedì a sabato, in ventiseiesimi di rateo | Turismo 2024 art. 160 c. 2; solo contratti a termine in Terme art. 37 III (`parameters.accrual_rule_fixed_term`). |
+| `days_365`, `days_360` | Un dodicesimo per mese intero, poi un trecentosessantacinquesimo o trecentosessantesimo annuo per giorno parziale | Sanità 2022-2024 art. 60 c. 4; Area I dirigenza 2006 art. 63 c. 4. |
+| `service_days_365` | Un trecentosessantacinquesimo annuo per giorno di servizio | Funzioni Locali 2022 art. 75 c. 3. |
+| `cumulated_fractions` | Somma i giorni dei mesi parziali: un rateo ogni 30 giorni e uno per un resto di almeno 15 | Pubblici Esercizi art. 183 c. 2. |
+| `weekdays_share` | Feriali da lunedì a venerdì del periodo rispetto a quelli del mese, secondo le ore della settimana di cinque giorni | Calzaturiero 2024 art. 83: «proporzionale alle ore di effettiva prestazione». |
 
-### Other accrual conditions
+### Altre condizioni di maturazione { #other-accrual-conditions }
 
-A clause a renewal changed carries its
-`valid_from` and the `previous` clause: each month of the window is counted
-with the clause in force on its first day (Turismo: cumulated fractions until
-30 June 2024, twenty-sixths from 1 July). The decision then
-records the `day_units` accrued beyond the whole months. A threshold
-can count working days instead of calendar days (`working_days`: Monday to
-Saturday, Cooperative sociali art. 79, "superiore ai 15 giorni
-lavorativi"). `unpaid_periods_deducted` marks a clause that takes the
-periods without pay off the extra months (Turismo art. 160 c. 3: "saranno
-detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"):
-the days of an `AbsenceEvent` absent whole accrue nothing, whatever its
-`suspends_accrual`, an absence of some hours leaves the day served (one worth a
-day or more that does not fill the days it covers is still asked), and under
-`working_days_26` each day absent takes a twenty-sixth off the month, in
-February as in July. The rule is stored only for
-the 66 CCNLs whose signed text was read, with the article and the quote
-(status `assumed` until a named reviewer checks it). The other CCNLs use
-the engine default, at least 15 days, recorded as a `missing` rule: a run
-whose window has a partly accrued month then adds `rule_source_missing`
-and is `incomplete`; a window of whole months does not read the rule.
+Una clausola rinnovata conserva `valid_from` e `previous`: ogni mese usa la clausola vigente al primo giorno. Nel Turismo, frazioni cumulate fino al 30 giugno 2024, ventiseiesimi dal 1 luglio. La decisione registra i `day_units` oltre i mesi interi. `working_days` può usare i giorni da lunedì a sabato invece dei giorni di calendario (Cooperative sociali art. 79, «superiore ai 15 giorni lavorativi»).
 
+`unpaid_periods_deducted` indica che i periodi non retribuiti non maturano ratei (Turismo art. 160 c. 3: «saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti»). Un giorno intero di `AbsenceEvent` non matura, qualunque sia `suspends_accrual`. L'assenza di alcune ore lascia maturare il giorno; se vale almeno un giorno ma non copre interamente i giorni interessati, il motore chiede comunque il dato. Con `working_days_26`, ogni giorno assente sottrae un ventiseiesimo anche a febbraio o luglio.
 
-### Inputs recorded on the rateo decision
+Questa regola è registrata solo per 66 CCNL di cui è stato letto il testo firmato, con articolo e citazione (stato `assumed` finché un revisore identificato non la verifica). Gli altri usano il default del motore, almeno 15 giorni, come regola `missing`. Se la finestra include un mese parziale, compare `rule_source_missing` e il risultato è `incomplete`; con soli mesi interi la regola non viene letta.
 
-Each rateo paid records a `base_salary` decision `extra_month_ratei_counted`
-with the months, the partly accrued months, the threshold, the comparison
-and whether the rule is the CCNL clause (`ccnl`) or the default
-(`engine_default`); a `PeriodInput` does not carry a rule of its own
-(`request` is the origin of a rule an internal request carries); and what
-scaled it: `scale` (the factor of hours and maternity share the ratei are
-paid at), `hours_ratio` of the run and the window of the state it opened
-with (`state_through`, `state_matured`, `state_liquidated`,
-`state_weighted`, `state_days_known`; `"none"` without a window).
+### Dati nella decisione del rateo { #inputs-recorded-on-the-rateo-decision }
 
-### Exceptions that change entitlement
+Ogni rateo pagato ha una decisione `base_salary` con motivo `extra_month_ratei_counted`. Registra mesi, mesi parziali, soglia, confronto e fonte (`ccnl` o `engine_default`). `PeriodInput` non porta una regola propria; `request` è la fonte di una regola in una richiesta interna. Registra anche `scale` (fattore di ore e quota maternità), `hours_ratio` del cedolino e finestra dello stato iniziale: `state_through`, `state_matured`, `state_liquidated`, `state_weighted`, `state_days_known`; senza finestra, `"none"`.
 
-- An `AbsenceEvent` with `suspends_accrual=True` (for example aspettativa non
-  retribuita) removes its calendar days from every window. The caller says
-  which absences suspend accrual: `False` for an ordinary unpaid absence,
-  which reduces pay, not the ratei. Left `None`, the days count as accruing
-  and a rateo they could change is `provisional`, with a `missing_fact`
-  blocker for `suspends_accrual`. What a single `calculate_period()` call
-  on an extra-month run knows of the months before it depends on its
-  opening state:
-  - a state the engine closed (a `closing_state`, stored and read back or
-    not) records, for each window, the ratei matured, the days that accrue
-    nothing or are unknown, and the ratei weighted by their hours and
-    maternity share: the run counts them as the year plan does;
-  - a state imported with `OpeningBalances.extra_month_windows`
-    (`ImportedRatei`) states the ratei matured up to a day, not the days
-    behind them: they replace the months the rule counts up to that day,
-    and the months after it count from their own days;
-  - with no history (the zero state, or a state without windows) the run
-    counts from the employment dates only: the absences and hours of the
-    earlier months are not known;
-- the days of a sickness past the months the post is kept for accrue no extra
-  month where the CCNL says so (`SicknessCumulation.extra_months_within_comporto`;
-  Commercio, operatori di vendita, protocol art. 17);
-- past the comporto a CCNL can stop a part of the leave too
-  (`SicknessCumulation.leave_past_comporto`; Informatica Unimatica, art. 58): the
-  ferie of the categories it names go on at the four weeks of the law alone, 20
-  days a year on a five-day week, and in the days a certified disability adds the
-  permits stop as well. Chimica affini PMI, art. 45: for every category, the permits
-  on every day past the comporto, and 20 days on a six-day week too, because a day
-  of ferie there is a fifth of the week (`ferie_in_fifths`);
-- where the normal pay holds the premiums of the regular shifts
-  (`WorkRules.regular_shift_premiums`; Informatica Unimatica, arts. 114 and 115;
-  Chimica affini PMI, art. 34, where they stay out of the TFR as every premium does),
-  the caller states their monthly average in `PeriodFacts.shift_premium_average`:
-  it is in the tredicesima and its ratei, in the sickness, injury and maternity and
-  the TFR of those days and of a paternity leave, in the notice, in a holiday on a Sunday and in the leave
-  left at the end. Unstated for a worker on shifts, a run that pays one of these
-  reports a `missing_fact` blocker `shift_premium_average_unknown`;
+### Eccezioni al diritto { #exceptions-that-change-entitlement }
 
-For ASSIV art. 108, the GPG night and risk daily allowances enter only the
-thirteenth, including termination twelfths. State the year's monthly average in
-`PeriodFacts.thirteenth_presence_average` (zero for none); an unstated average
-blocks a thirteenth run, while an unstated worker role is reported rather than
-assumed to be GPG. Administrative presence does not qualify.
-- when the employment ends before an extra month's payment month, the ratei
-  accrued up to the termination are paid on the last regular run as
-  `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A
-  quattordicesima whose June run was already paid restarts in July, so an
-  end in September liquidates 3/12 of the next one;
-- on a CCNL with a `raccordo_element` (the ERC of the CCNL grafici
-  editoriali), the run that pays or liquidates the tredicesima also pays
-  `Employment.erc_amount` x its months / 12 as a `raccordo_element_earning`
-  (ordinary IRPEF and INPS, outside the TFR base). An unstated ERC leaves it
-  out with a `missing_fact` blocker `erc_unknown`;
-- on a CCNL with an `hourly_pay` (the operai of the CCNL edilizia
-  industria), the run that posts the monthly pay of a worker of one of its
-  `categories` pays the pay chain over the hourly divisor times
-  `PeriodFacts.ordinary_hours_worked` (a part-time worker the full hourly
-  rate on the hours worked), and each of its `percentages` of the base
-  salary and the named allowances as an `hourly_percentage_earning`
-  (ordinary IRPEF, INPS and TFR base): settlement `cash` is paid with the
-  pay (riposi annui 4.95%), settlement `cassa_edile` is accrued with the
-  Cassa Edile net of the withholdings (18.5%, Allegato D), so its `net_rate`
-  of the base (14.2%) is withheld from the net pay as an
-  `employee_withholding_item` on `bilateral_fund_employee`. Ferie and permit
-  hours are not paid as days, sick days deduct nothing, an `AbsenceEvent`
-  is rejected with `InvalidInputError` (its hours are already left out of
-  the hours worked), the hours on the duties of a higher level
-  (`ContributableHours.at_levels`) are paid at that level where the CCNL has
-  the clause (`higher_duties`, Edilizia ANCE Art. 3) and refused elsewhere, the
-  IRPEF
-  projection adds the percentages of a full month to each regular payment
-  to come, and the
-  `base_salary` decision has reason `pay_chain_paid_by_the_hour`. Unstated
-  hours pay nothing, with a `missing_fact` blocker `hourly_pay_hours_unknown`.
-- an `hourly_pay` with a `month` (the levels B, D2 and D4 of the porters)
-  counts the hours when they are not stated: the week of the worker
-  (`weekly_hours`, `work_pattern`, `full_time_week_days`,
-  `weekly_rest_day`; five days when none is stated) on the days of the month,
-  less the holidays and the time the absences of the run take, permits paid
-  by INPS included. The notice `hourly_pay_hours_counted`, which does not
-  block, states the hours and the week. A stated `ordinary_hours_worked` takes
-  their place: it holds the hours of the ferie and of the paid permits, and
-  not those of the holidays. A holiday is a sixth of the week. The absences
-  deduct nothing, since their hours are not there, and the TFR keeps the pay
-  of a sickness, an injury or a maternity (art. 2120 c. 3 c.c.). A change of
-  level or of hours inside the month is refused.
+* Con `AbsenceEvent.suspends_accrual=True`, per esempio aspettativa non retribuita, i giorni non maturano in nessuna finestra. Passa `False` per un'assenza ordinaria non retribuita: riduce la paga, non i ratei. Se lasci `None`, i giorni maturano; un rateo potenzialmente modificato è `provisional`, con blocco `missing_fact` per `suspends_accrual`.
+* In una chiamata isolata a `calculate_period()` per una mensilità aggiuntiva, i mesi precedenti dipendono dallo stato iniziale. Un `closing_state` del motore, anche salvato e riletto, registra per finestra ratei maturati, giorni senza maturazione o ignoti e ratei ponderati per ore e maternità: il calcolo coincide con il piano annuale. `OpeningBalances.extra_month_windows` con `ImportedRatei` registra i ratei fino a un giorno, non i giorni sottostanti: sostituisce i mesi fino a quel giorno, poi conta quelli successivi. Lo stato zero o senza finestre conosce solo le date del rapporto, non assenze e ore precedenti.
+* Oltre i mesi per cui è conservato il posto, la malattia non matura mensilità aggiuntive se il CCNL lo prevede (`SicknessCumulation.extra_months_within_comporto`; Commercio, operatori di vendita, protocollo art. 17). `SicknessCumulation.leave_past_comporto` può fermare anche parte delle ferie e dei permessi (Informatica Unimatica, art. 58): le ferie delle categorie indicate proseguono solo per le quattro settimane di legge, 20 giorni annui su cinque giorni; si fermano anche i permessi aggiunti dalla disabilità certificata. Per Chimica affini PMI, art. 45, i permessi si fermano per tutte le categorie dopo il comporto; valgono 20 giorni anche su sei giorni, perché un giorno di ferie è un quinto della settimana (`ferie_in_fifths`).
+* Se la paga normale include premi dei turni regolari (`WorkRules.regular_shift_premiums`; Informatica Unimatica, artt. 114 e 115; Chimica affini PMI, art. 34, che esclude i premi dal TFR), passa la media mensile in `PeriodFacts.shift_premium_average`. Entra in tredicesima e ratei, malattia, infortunio, maternità, TFR di questi giorni e del congedo di paternità, preavviso, festività domenicale e ferie residue. Se il lavoratore è turnista e manca la media, una voce interessata genera il blocco `missing_fact` `shift_premium_average_unknown`.
+* Per ASSIV art. 108, le indennità giornaliere di notte e rischio GPG entrano solo nella tredicesima, anche nei dodicesimi alla cessazione. Passa la media mensile annua in `PeriodFacts.thirteenth_presence_average`, zero se assenti. Se manca, il cedolino della tredicesima è bloccato; se manca il ruolo, il motore lo segnala senza presumere GPG. La presenza amministrativa non dà diritto.
+* Se il rapporto finisce prima del pagamento della mensilità aggiuntiva, l'ultimo cedolino ordinario liquida i ratei come `extra_month_earning`, soggetti a IRPEF ordinaria, INPS e TFR. Dopo una quattordicesima pagata a giugno, la maturazione riparte a luglio: cessare a settembre liquida 3/12 della successiva.
+* Con `raccordo_element` (ERC dei grafici editoriali), il cedolino di tredicesima o liquidazione paga `Employment.erc_amount` per mesi / 12 come `raccordo_element_earning`. È soggetto a IRPEF ordinaria e INPS, escluso dal TFR. Se l'ERC manca, la voce è omessa e compare il blocco `missing_fact` `erc_unknown`.
+* Con `hourly_pay` (operai edilizia industria), per le `categories` previste il cedolino che paga il mese moltiplica la catena retributiva divisa per il divisore orario per `PeriodFacts.ordinary_hours_worked`. Anche il part time riceve la tariffa oraria intera sulle ore lavorate. Le `percentages` di base e indennità nominate formano `hourly_percentage_earning`, soggetto a IRPEF ordinaria, INPS e TFR. La quota `cash` si paga con la retribuzione (riposi annui 4.95%); `cassa_edile` matura presso Cassa Edile al netto delle trattenute (18.5%, Allegato D). Il `net_rate` sulla base (14.2%) è trattenuto dal netto con `employee_withholding_item` su `bilateral_fund_employee`. Ferie e permessi a ore non sono pagati a giorni; la malattia non detrae giorni. `AbsenceEvent` causa `InvalidInputError`, perché le sue ore sono già escluse dalle ore lavorate. Le mansioni superiori in `ContributableHours.at_levels` sono pagate al livello superiore se esiste `higher_duties` (Edilizia ANCE Art. 3), altrimenti rifiutate. La proiezione IRPEF aggiunge le percentuali di un mese intero a ogni futuro cedolino ordinario. La decisione `base_salary` usa `pay_chain_paid_by_the_hour`. Senza ore non paga nulla e blocca con `missing_fact` `hourly_pay_hours_unknown`.
+* Con `hourly_pay` e `month` (portieri di livello B, D2 e D4), se mancano le ore il motore le conta dai giorni del mese e dalla settimana (`weekly_hours`, `work_pattern`, `full_time_week_days`, `weekly_rest_day`; cinque giorni se non specificati). Sottrae festività e ore delle assenze del cedolino, inclusi permessi pagati da INPS. L'avviso non bloccante `hourly_pay_hours_counted` indica ore e settimana. Se passi `ordinary_hours_worked`, prevale: include ferie e permessi retribuiti, non festività. Una festività vale un sesto della settimana. Le assenze non riducono la paga, perché le ore non sono conteggiate; il TFR conserva la paga per malattia, infortunio o maternità (art. 2120 c. 3 c.c.). Un cambio di livello o ore nel mese è rifiutato.
 
-The work deduction (art. 13 TUIR), the ulteriore detrazione (L. 207/2024
-art. 1 c. 6) and the trattamento integrativo are proportioned to the days of
-employment in the tax year, at most 365.
-
-CCNL and level validity does not drop runs: a month the salary table does not
-cover fails in the salary lookup.
+La detrazione per lavoro (art. 13 TUIR), l'ulteriore detrazione (L. 207/2024 art. 1 c. 6) e il trattamento integrativo si riproporzionano ai giorni di rapporto nell'anno fiscale, massimo 365. La validità del CCNL o del livello non elimina cedolini: un mese senza tabella salariale valida fallisce nella ricerca della paga.
 
 ```python
 from datetime import date
@@ -271,11 +99,7 @@ print(len(short.period_results))  # 3: July, August, September
 print(short.annual_gross)  # 6243.15: three months plus 3/12 of each extra month
 ```
 
-Many clauses accrue the quattordicesima from 1 July to 30 June and pay it at
-the beginning of July. Its run is the one of June, whatever the day of the
-payment: a run of July would count one month too many, and is refused. To pay
-it with the July salary, move the day. This example uses `date`,
-`CompetenceYearPlan`, `Employment`, `Permanent` and `employer` above:
+Molti CCNL maturano la quattordicesima dal 1 luglio al 30 giugno e la pagano a inizio luglio. Il cedolino è quello di giugno, indipendentemente dal giorno di pagamento: quello di luglio conterebbe un mese in più ed è rifiutato. Per pagarla con lo stipendio di luglio, sposta la data. Questo esempio riusa `date`, `CompetenceYearPlan`, `Employment`, `Permanent` ed `employer`:
 
 ```python
 july = CompetenceYearPlan(
@@ -290,40 +114,12 @@ july = CompetenceYearPlan(
 )
 ```
 
-It is computed on the pay of June, that of the clause ("in atto al 30 giugno").
-Eight clauses name no day of that pay (Multiservizi, Autorimesse, Noleggio
-autobus, Recapito, Vigilanza): paid from 1 July, their quattordicesima is
-computed on the pay in force in July, so on a rise of that day.
+La base è la retribuzione di giugno («in atto al 30 giugno»). Otto clausole non indicano il giorno della paga (Multiservizi, Autorimesse, Noleggio autobus, Recapito, Vigilanza): se pagano dal 1 luglio, usano la retribuzione vigente a luglio, compreso un aumento quel giorno. Il rifiuto dipende solo da cedolino e calendario; se passi `extra_month_accrual`, decidi tu i mesi di maturazione. Dove il CCNL non indica il periodo, `CalendarOverride` con motivo `PAYMENT_MONTH` può spostare il cedolino e i suoi dodici mesi.
 
-The refusal reads the run and the calendar alone: a caller who states
-`extra_month_accrual` decides the months of the extra month.
+## Media del premio di turno { #average-shift-premium }
 
-Where the CCNL names no accrual period, a `CalendarOverride` with the reason
-`PAYMENT_MONTH` can move the run itself, and the twelve months with it.
+L'evento paga il premio del turno. Alcuni CCNL includono anche la media del ciclo nei giorni non lavorati (`work_rules.shift_averages`; Chimica art. 10). Usa il ruolo in `Employment.roles`: per `turno_3x7` la media è il 18% della paga mensile. Entra nella tredicesima, nei giorni di ferie godute, nelle festività da lunedì a venerdì senza `HolidayWorkEvent`, nelle festività domenicali, in malattia, infortunio, maternità, ferie residue e indennità di preavviso alla cessazione. Per D1 a 2.420,26 €, sono 435,65 € di tredicesima e 19,92 € per giorno di ferie. Non entra nei permessi a ore; entra nel TFR di malattia, infortunio e maternità.
 
-## Average shift premium
+Il ciclo ruota regolarmente. Se il lavoratore è turnista solo per parte dell'anno, passa `PeriodFacts.thirteenth_shift_months`; altrimenti contano tutti i mesi maturati, con l'avviso non bloccante `thirteenth_shift_months_unknown`. Senza `HolidayWorkEvent`, il motore tratta la festività come non lavorata, non sa se era riposo del ciclo. La media vale per le festività da lunedì a venerdì: non per un sabato festivo anche se il ciclo prevede sabati.
 
-The premium of a shift is paid by its event. A CCNL may also put the average
-of the cycle in the pay of the days not worked (`work_rules.shift_averages`;
-Chimica art. 10): the monthly pay at the rate of the role in
-`Employment.roles`, 18% for `turno_3x7`, enters the tredicesima, each day of
-ferie taken, each holiday of Monday to Friday without a `HolidayWorkEvent`, the
-holidays on a Sunday, the sickness, the injury, the maternity, the ferie left at
-the end and the notice indemnity of a worker on shifts when the employment ends.
-D1 at 2,420.26 has 435.65 in the tredicesima and 19.92 a day of ferie. The
-permits by the hour do not hold it; the TFR of a sickness, an injury or a
-maternity does. The cycle rotates evenly. A worker on shifts for part of the year
-states `PeriodFacts.thirteenth_shift_months`; without it every matured month counts, with a `thirteenth_shift_months_unknown` notice
-that does not block. No event says that a holiday was a rest day of the cycle:
-without a `HolidayWorkEvent` it is paid as a holiday not worked. The average is
-paid for the holidays from Monday to Friday: a worker whose cycle holds Saturdays
-has none for a holiday on a Saturday.
-
-A clause may state one part alone: `rates` for the days not worked,
-`thirteenth_rates` for the tredicesima. A CCNL that pays the shifts by the
-month (Chimica, Lubrificanti e GPL artt. 9/10: 18.5, 11.5, 10.5 or 4.5% by role)
-has an allowance on the level; `monthly_allowances` lists it, and its part of the
-13th and 14th is a twelfth for each month on shifts, `thirteenth_shift_months`
-and `fourteenth_shift_months`. In that sector only the months wholly on shifts
-count ("dodicesimi interi"); in the chemical one a fraction above 15 days is a
-month.
+Una clausola può prevedere solo `rates` per i giorni non lavorati oppure `thirteenth_rates` per la tredicesima. Se il CCNL paga i turni mensilmente (Chimica, Lubrificanti e GPL artt. 9/10: 18.5, 11.5, 10.5 o 4.5% secondo il ruolo), `monthly_allowances` elenca l'indennità del livello. La quota della 13ª e della 14ª mensilità è un dodicesimo per mese in turno: `thirteenth_shift_months` e `fourteenth_shift_months`. Nel settore Lubrificanti e GPL contano solo i mesi interi («dodicesimi interi»); nella Chimica una frazione oltre 15 giorni vale un mese.

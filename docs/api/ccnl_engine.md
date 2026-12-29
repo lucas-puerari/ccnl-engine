@@ -1,37 +1,30 @@
 # `ccnl_engine`
 
-The package root holds the common path: the facade, the request and plan
-types, the results the facade returns, the errors and the versions. Every
-other public name lives in one of the four namespaces: see
-[API reference](index.md).
+Usa la radice del pacchetto per facciata, richieste, piani, risultati, errori e versioni del percorso comune. Gli altri nomi pubblici sono nei quattro namespace del [riferimento API](index.md).
 
-## Entry point
+## Punto di ingresso { #entry-point }
 
 ::: ccnl_engine.PayrollEngine
     options:
       inherited_members: true
 
-## Modes
+## Modalità { #modes }
 
-`PayrollEngine.bundled(mode=...)` selects `simulation` or `operational`; see
-[reading a result](../trust/reading-a-result.md#simulation-and-operational-modes).
+Passa `mode=...` a `PayrollEngine.bundled(mode=...)` per scegliere `simulation` o `operational`. Vedi [come leggere il risultato](../trust/reading-a-result.md#simulation-and-operational-modes).
 
-## Requests and plans
+## Richieste e piani { #requests-and-plans }
 
-Start with `calculate_period(PeriodInput(...))` for one run. For a competence year use `calculate_competence_year(CompetenceYearPlan(...))`; for payments in one tax year use `calculate_tax_year(TaxYearPlan(...))`. Import balances from a previous payroll provider with `import_opening_balances(OpeningBalances(...))`. Follow [Get started](../getting-started/index.md) for a complete period and a complete year.
+Per un cedolino chiama `calculate_period(PeriodInput(...))`. Per l'anno di competenza usa `calculate_competence_year(CompetenceYearPlan(...))`; per i pagamenti di un anno fiscale `calculate_tax_year(TaxYearPlan(...))`. Importa i saldi di un precedente fornitore con `import_opening_balances(OpeningBalances(...))`. La [guida iniziale](../getting-started/index.md) mostra un periodo e un anno completi.
 
-The request models group facts by owner:
-
-| Model | Holds |
+| Modello | Cosa indica e quando serve |
 |---|---|
-| `Employment` | CCNL slug, level, contract type, category, `EmploymentPeriod`, weekly and full-time `WeeklyHours` (Decimal, e.g. `37.5`), `WorkPattern` (vertical or mixed part time), `SeniorityFact`, roles, `ContributionHistory` (IVS massimale eligibility), sector (`None` means unknown), `PensionFundEnrolment` or `NoPensionFund` (`None` means unknown) |
-| `EmployerProfile` | `Headcount` (required, no size is assumed) and activity (`None` means unknown) |
-| `PriorYearTaxFacts` | prior-year employment income and the regimes waived in writing, read by every substitute-tax regime and the PdR |
-| `CurrentYearTaxFacts` | income of the tax year beyond this employment, the main dwelling excluded, with its date and `IncomeEstimateQuality`; the Art. 12 family deductions add it to the employment income (`None` means unknown, a blocker when a dependent is entitled) |
-| `PeriodFacts` | events, contributable hours, region and Belfiore code, family composition, dependent children of one run |
+| `Employment` | Slug CCNL, livello, tipo di contratto, categoria, `EmploymentPeriod`, ore settimanali e a tempo pieno `WeeklyHours` (Decimal, per esempio `37.5`), `WorkPattern` (part time verticale o misto), `SeniorityFact`, mansioni, `ContributionHistory` (accesso al massimale IVS), settore (`None` se ignoto), `PensionFundEnrolment` o `NoPensionFund` (`None` se ignoto) |
+| `EmployerProfile` | `Headcount` obbligatorio (nessuna dimensione presunta) e attività (`None` se ignota) |
+| `PriorYearTaxFacts` | Reddito da lavoro dell'anno precedente e regimi rinunciati per iscritto, usati da ogni imposta sostitutiva e dal PdR |
+| `CurrentYearTaxFacts` | Reddito dell'anno fiscale oltre a questo lavoro, esclusa l'abitazione principale, con data e `IncomeEstimateQuality`. Le detrazioni familiari dell'art. 12 lo sommano al reddito di lavoro. `None` significa ignoto e blocca il calcolo se un familiare ha diritto alla detrazione |
+| `PeriodFacts` | Eventi, ore soggette a contribuzione, regione e codice Belfiore, composizione familiare e figli a carico dell'esecuzione |
 
-The other facts these types take are in [`ccnl_engine.inputs`](inputs.md),
-the work events in [`ccnl_engine.events`](events.md).
+Gli altri dati sono in [`ccnl_engine.inputs`](inputs.md), gli eventi in [`ccnl_engine.events`](events.md).
 
 ::: ccnl_engine.PeriodInput
 
@@ -49,29 +42,17 @@ the work events in [`ccnl_engine.events`](events.md).
 
 ::: ccnl_engine.TaxYearPlan
 
-A `TaxYearPlan.current_year` declaration supplies the cash-year tax facts.
-For a late payment, the INPS base still comes from the declaration on the
-competence-year plan (or its opening state); a cash-year declaration does not
-replace a different competence year's base. A same-year declaration supplies
-both axes. January payments use the payment month for surtax installments.
+`TaxYearPlan.current_year` dichiara i dati fiscali dell'anno di cassa. Per un pagamento tardivo, l'imponibile INPS deriva invece dalla dichiarazione del piano dell'anno di competenza, o dal suo stato iniziale. La dichiarazione dell'anno di cassa non sostituisce l'imponibile di un altro anno di competenza. Se gli anni coincidono, la dichiarazione vale per entrambi. Per le rate delle addizionali di gennaio si usa il mese di pagamento.
 
-Both annual APIs require competence-month order across payment dates,
-including payments from different tax years and runs already closed in the
-opening state. Equal dates use run order. An inverted plan raises
-`InvalidInputError` before the first payslip is calculated; see
-[Annual payment order](../engine/integration.md#annual-payment-order).
+Le due API annuali richiedono l'ordine dei mesi di competenza tra le date di pagamento, anche per pagamenti di anni fiscali diversi e per esecuzioni già chiuse nello stato iniziale. A parità di data conta l'ordine delle esecuzioni. Un piano invertito genera `InvalidInputError` prima del primo cedolino. Vedi [ordine dei pagamenti annuali](../engine/integration.md#annual-payment-order).
 
-## Year calendar
+## Calendario annuale { #year-calendar }
 
-`CompetenceYearPlan` derives the calendar from the CCNL when `calendar_override` is
-omitted. A different calendar is accepted only as a validated
-`CalendarOverride`.
+`CompetenceYearPlan` ricava il calendario dal CCNL se ometti `calendar_override`. Per un calendario diverso passa un `CalendarOverride` convalidato.
 
-## Results
+## Risultati { #results }
 
-What a result says about its own reliability (assurance, blockers,
-decisions, the capability report) is described in
-[`ccnl_engine.results`](results.md).
+Per garanzie, blocchi, decisioni e report delle funzioni leggi [`ccnl_engine.results`](results.md).
 
 ::: ccnl_engine.PeriodResult
 
@@ -79,47 +60,19 @@ decisions, the capability report) is described in
 
 ::: ccnl_engine.TaxYearResult
 
-The assurance of a competence or tax year is incremental: `assurance`,
-`is_payable`, `blockers` and `rulesets` assess the payments computed by the
-call, listed in `coverage.assessed`. A payment the opening state already
-closed (a resumed or retried plan, a late December carried in from the
-previous competence year) is vouched for by the result of the call that
-computed it. A call that computed no payment assessed nothing: it is not
-payable, with `missing` evidence and a `rule_source_weak` blocker (and in
-`operational` mode a `ruleset_not_production` blocker).
+Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`. Un pagamento già chiuso nello stato iniziale, per un piano ripreso o ritentato o per dicembre dell'anno precedente pagato tardi, è garantito dal risultato della chiamata che lo ha calcolato. Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_production`.
 
-The totals (`annual_gross`, `annual_net`, `annual_employer_cost`) sum the
-payments in `coverage.assessed` only, never the progressives of the
-opening state. `coverage.closed` lists the payments the opening state had
-already closed, `coverage.uncovered` the runs the bundle does not cover,
-and `coverage.is_partial` is `True` when either is not empty or nothing was
-computed: a plan resumed after May sums June onwards.
+`annual_gross`, `annual_net` e `annual_employer_cost` sommano solo `coverage.assessed`, mai i progressivi dello stato iniziale. `coverage.closed` elenca pagamenti già chiusi, `coverage.uncovered` esecuzioni non coperte dal bundle. `coverage.is_partial` è `True` se uno dei due non è vuoto o non è stato calcolato nulla: riprendendo un piano dopo maggio i totali partono da giugno.
 
-A competence or tax year does not compute a run whose effective level has
-no base salary in the bundle on its competence date. Coverage reads the
-same level and seniority terms as the payslip, including both levels of a
-promotion inside a month. The run is listed in
-`uncovered_runs` as an `UncoveredRun` (its `payment`, the fields of the
-`MissingRuleError` it would raise, and that error as `error`) and adds a `run_not_computed` blocker
-whose `detail` is the run id; the other runs are computed on a withholding
-schedule without it, so the year is partial and not payable. The runs after
-it and the conguaglio of the year have a `missing_fact opening_state`
-blocker, and their closing states keep it in `PeriodState.uncomputed_runs`
-(see [Opening state](../engine/opening-state.md)). A year in
-which no run has a base salary raises the `MissingRuleError` of its first
-run.
+Se per il livello effettivo alla data di competenza manca la paga base nel bundle, l'anno non calcola quell'esecuzione. La copertura usa livello e anzianità del cedolino, inclusi entrambi i livelli di una promozione nel mese. L'esecuzione va in `uncovered_runs` come `UncoveredRun`: contiene `payment`, i campi del `MissingRuleError` che si avrebbe e l'eccezione in `error`. Si aggiunge il blocco `run_not_computed`, con id dell'esecuzione in `detail`. Le altre esecuzioni usano un calendario delle trattenute senza quella mancante: l'anno è parziale e non pagabile. Le esecuzioni successive e il conguaglio hanno il blocco `missing_fact opening_state`; i loro stati finali conservano l'esecuzione non calcolata in `PeriodState.uncomputed_runs`. Vedi [stato iniziale](../engine/opening-state.md). Se manca la paga base per tutte le esecuzioni dell'anno, viene sollevato il `MissingRuleError` della prima.
 
-A key of `CompetenceYearPlan.periods` or `payment_dates` that names a run
-the year does not compute (an adjustment or an extra month its calendar
-lacks, a month outside the employment) raises `InvalidInputError` with
-the field before any run is computed: its facts would count toward the
-ratei of the year without any payslip applying their pay items.
+Se una chiave di `CompetenceYearPlan.periods` o `payment_dates` indica un'esecuzione non calcolata dall'anno (rettifica o mensilità aggiuntiva assente dal calendario, mese fuori dal rapporto), viene sollevato `InvalidInputError` con il campo, prima del calcolo. Altrimenti quei dati entrerebbero nei ratei senza che alcun cedolino applichi le relative voci paga.
 
-## Errors
+## Errori { #errors }
 
-Every error is exported at the root: see [Errors](errors.md).
+Ogni errore è esportato dalla radice: vedi [Errori](errors.md).
 
-## Versions
+## Versioni { #versions }
 
 ::: ccnl_engine.engine_version
 

@@ -1,16 +1,10 @@
 # `ccnl_engine.catalog`
 
-What the engine covers before any run: the bundled contracts and their
-discovery, ruleset identity and readiness, the capability catalog. See
-[Find a CCNL and its level](../examples.md#find-a-ccnl-and-its-levels).
+Consulta il catalogo prima di eseguire un calcolo. Trovi i contratti nel bundle, i loro livelli e stato di verifica, l'identità degli insiemi di regole e il catalogo delle funzioni. Vedi [Trova un CCNL e i suoi livelli](../examples.md#find-a-ccnl-and-its-levels).
 
-## Contracts and rulesets
+## Contratti e insiemi di regole { #contracts-and-rulesets }
 
-Before any run, `engine.list_contracts()` returns one `ContractSummary`
-(`ccnl_id`, `name`, `cnel_code`, `family`, `readiness`, `validity`) per CCNL of
-the repository and
-`engine.inspect_ruleset(ccnl_id)` returns the `RulesetAssurance` of one CCNL,
-by slug or CNEL code: the same value the run reports in `result.rulesets`.
+Chiama `engine.list_contracts()` per avere un `ContractSummary` per ogni CCNL del repository: `ccnl_id`, `name`, `cnel_code`, `family`, `readiness`, `validity`. Con `engine.inspect_ruleset(ccnl_id)` ottieni il `RulesetAssurance` di un CCNL, cercato per slug o codice CNEL. È lo stesso valore che trovi in `result.rulesets`.
 
 ```python
 from ccnl_engine import PayrollEngine
@@ -21,26 +15,19 @@ if not ruleset.is_verified:
     print(ruleset.readiness)  # the run of this CCNL is blocked
 ```
 
-| `RulesetAssurance` field | Meaning |
+| Campo di `RulesetAssurance` | Cosa indica |
 |---|---|
-| `identity` | `RulesetIdentity`: id, version, validity, source and `source_hash` |
-| `kind` | `RulesetKind`: `ccnl`, `tax`, `inps` or `surtax`, set by the loader |
-| `readiness` | `RulesetReadiness` for a CCNL; `None` when the kind tracks no level |
-| `is_verified` | `True` when an AI model or a person checked the values (`ai_verified`, `human_verified`) |
-| `review_due` | Day the next review of a CCNL is due (`verification.review_due`); `None` for the other kinds |
-| `review_overdue(day)` | `True` when `review_due` is before `day`; an `operational` run paid after it is blocked |
-| `axes` | `AssuranceAxes` of a CCNL (`externally_compared`, `program_compared`); `None` for the other kinds |
+| `identity` | `RulesetIdentity`: identificativo, versione, validità, fonte e `source_hash` |
+| `kind` | `RulesetKind`: `ccnl`, `tax`, `inps` o `surtax`, assegnato dal loader |
+| `readiness` | `RulesetReadiness` del CCNL; `None` se il tipo non ha un livello |
+| `is_verified` | `True` se un modello di IA o una persona ha verificato i valori (`ai_verified`, `human_verified`) |
+| `review_due` | Data della prossima revisione del CCNL (`verification.review_due`); `None` per gli altri tipi |
+| `review_overdue(day)` | `True` se `review_due` precede `day`; blocca l'esecuzione `operational` pagata dopo tale data |
+| `axes` | `AssuranceAxes` del CCNL (`externally_compared`, `program_compared`); `None` per gli altri tipi |
 
-`ContractSummary.validity` is the `ValidityWindow` (`first_day`,
-`last_day`, both included, `last_day` `None` when open-ended) on which every
-rule of the CCNL has a value in the bundle: pay tables, parameters and work
-rules. A run whose month it covers never raises `MissingRuleError`; a run
-outside it raises that error when it reads a rule not in force on its date.
-Four CCNLs have 2026 pay tables that start after January (`anas` on 1 March,
-`igiene-ambientale-utilitalia` on 1 February,
-`lavanderie-industriali-assosistema` on 1 May, `metalmeccanico-confimi-pmi`
-on 1 June): a competence or tax year of theirs from January is partial (see
-[Results](ccnl_engine.md#results)).
+`ContractSummary.validity` è la `ValidityWindow` in cui ogni regola del CCNL nel bundle ha un valore: tabelle retributive, parametri e regole di lavoro. Include `first_day` e `last_day`, entrambi inclusi; `last_day` vale `None` se non c'è una scadenza. Un mese compreso non genera `MissingRuleError`. Fuori dalla finestra, l'errore compare quando il calcolo legge una regola non valida alla data richiesta.
+
+Quattro CCNL hanno tabelle retributive del 2026 che partono dopo gennaio: `anas` dal 1 marzo, `igiene-ambientale-utilitalia` dal 1 febbraio, `lavanderie-industriali-assosistema` dal 1 maggio e `metalmeccanico-confimi-pmi` dal 1 giugno. Per loro, un anno di competenza o fiscale che parte da gennaio è parziale. Vedi [Risultati](ccnl_engine.md#results).
 
 ```python
 from ccnl_engine import PayrollEngine
@@ -50,18 +37,11 @@ engine = PayrollEngine.bundled()
 anas.validity.first_day  # → datetime.date(2026, 3, 1)
 ```
 
-## Contract families
+## Famiglie contrattuali { #contract-families }
 
-Every CCNL names its contract family in `meta.family`, an id of the central
-catalog that `list_families()` returns (`ContractFamily`: `id`, `name`,
-`description` and `criteria`). The
-family groups the CCNLs of one productive sector across employer size,
-legal form and signatories (`metalmeccanica` holds the industrial, small
-industry, cooperative and craft metalworking CCNLs); it selects no rule and
-is independent of `tax_sector` and of the CNEL code.
-`engine.list_contracts(family=...)` and `search_ccnls(query, family=...)`
-keep the CCNLs of one family, in the bundle and in a custom repository
-alike; an id the catalog does not hold raises `InvalidInputError`.
+Ogni CCNL indica in `meta.family` l'identificativo di una famiglia nel catalogo centrale. `list_families()` restituisce `ContractFamily` con `id`, `name`, `description` e `criteria`. La famiglia raggruppa contratti di un settore produttivo anche se cambiano dimensione, forma giuridica o firmatari del datore di lavoro: `metalmeccanica` include industria, piccola industria, cooperative e artigianato. Non seleziona regole e non dipende da `tax_sector` né dal codice CNEL.
+
+Filtra con `engine.list_contracts(family=...)` o `search_ccnls(query, family=...)`, sia nel bundle sia in un repository personalizzato. Un identificativo assente dal catalogo genera `InvalidInputError`.
 
 ```python
 from ccnl_engine import PayrollEngine
@@ -109,19 +89,17 @@ engine.list_contracts(family="edilizia")  # the five construction CCNLs
 
 ::: ccnl_engine.catalog.supported_tax_years
 
-## Places and sources
+## Luoghi e fonti { #places-and-sources }
 
-`regions(year)` and `municipalities(year)` list the codes a run states in
-`PeriodFacts.regione` and `PeriodFacts.comune_belfiore`, with their names;
-`ContractSummary.sources` lists the documents a CCNL file cites and
-`ContractSummary.withholding_agent` whether its employer withholds IRPEF;
-`LevelSummary.apprenticeship_tracks` names the tracks that lead to a level;
-`LevelSummary.named_tracks` the ones a run follows only when
-`Apprentice.track` names them, even when one is the only track of the
-level,
-and `LevelSummary.valid_until` the first day a run no longer accepts it;
-`list_levels(ccnl_id, period=...)` lists the levels a run of that competence
-period accepts.
+| Campo o funzione | Cosa indica | Quando serve |
+|---|---|---|
+| `regions(year)`, `municipalities(year)` | Codici e nomi dei luoghi | Per compilare `PeriodFacts.regione` e `PeriodFacts.comune_belfiore` |
+| `ContractSummary.sources` | Documenti citati dal file del CCNL | Per risalire alle fonti |
+| `ContractSummary.withholding_agent` | Se il datore di lavoro trattiene l'IRPEF | Per conoscere il ruolo del datore |
+| `LevelSummary.apprenticeship_tracks` | Percorsi di apprendistato che portano al livello | Per scegliere il percorso |
+| `LevelSummary.named_tracks` | Percorsi seguiti solo se `Apprentice.track` li indica, anche quando il livello ne ha uno solo | Per specificare il percorso |
+| `LevelSummary.valid_until` | Primo giorno in cui il livello non è più accettato | Per verificare la scadenza |
+| `list_levels(ccnl_id, period=...)` | Livelli ammessi nel periodo di competenza | Per scegliere il livello |
 
 ::: ccnl_engine.catalog.regions
 
@@ -130,4 +108,3 @@ period accepts.
 ::: ccnl_engine.catalog.Jurisdiction
 
 ::: ccnl_engine.catalog.SourceDocument
-

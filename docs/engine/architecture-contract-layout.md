@@ -1,17 +1,10 @@
-# Repository layout
+# Struttura del repository { #repository-layout }
 
-Use these trees to find repository resources outside the production package. For example, contract data belongs under `src/ccnl_engine/knowledge/`.
+Usa questi alberi per trovare dati, demo, script e test fuori dal pacchetto di produzione. I dati contrattuali, per esempio, stanno in `src/ccnl_engine/knowledge/`. Le regole sono nel [contratto di architettura](architecture-contract.md).
 
-These trees describe the data, demo, scripts and tests. The
-[Architecture contract](architecture-contract.md) gives the rules.
+## Albero dei dati { #data-tree }
 
-## Data tree
-
-The knowledge bundle stays one tree. Its datasets take the name of the
-concept that reads them; inside a dataset the path is
-`dataset/year/scope.json`, and a dimension that does not exist gets no
-directory. A JSON name is the identity of the resource and never repeats
-the path. The content of a file does not change with its path.
+Il bundle dei dati resta in un solo albero. Dai a ogni dataset il nome del concetto che lo legge; usa `dataset/year/scope.json` e ometti le directory delle dimensioni assenti. Il nome JSON identifica la risorsa, senza ripetere il percorso. Spostare un file non ne modifica il contenuto.
 
 ```text
 src/ccnl_engine/knowledge/
@@ -30,12 +23,9 @@ src/ccnl_engine/knowledge/
 └── pay_item/italy.json                        from policy/
 ```
 
-`sector/<year>/<sector>.json` still holds the rules of several concepts
-(IRPEF brackets, the NASpI surcharge, TFR, complementary pension) for one
-tax sector; splitting it changes the data and is outside the layout
-migration.
+`sector/<year>/<sector>.json` contiene ancora regole di più concetti, tra cui scaglioni IRPEF, contributo aggiuntivo NASpI, TFR e previdenza complementare, per un settore fiscale. Dividerlo cambierebbe i dati e non rientra in questa struttura.
 
-## Demo, scripts and examples trees
+## Alberi di demo, script ed esempi { #demo-scripts-and-examples-trees }
 
 ```text
 demo/
@@ -71,11 +61,9 @@ docs/examples/
 └── agreement/<slug>/example.py                generated, one per CCNL
 ```
 
-A script is named after its action (`check`, `build`, `generate`,
-`update`, `diff`, `assign`, `report`, `test`) or after a role.
-The reading order of the examples lives in the documentation index.
+Dai agli script il nome dell'azione (`check`, `build`, `generate`, `update`, `diff`, `assign`, `report`, `test`) oppure del ruolo. L'indice della documentazione indica l'ordine degli esempi.
 
-## Test tree
+## Albero dei test { #test-tree }
 
 ```text
 tests/
@@ -92,20 +80,8 @@ tests/
     └── ccnl_engine/   the tests mutmut runs: those of the [tool.mutmut] source_paths
 ```
 
-- A category holds at most the mirror roots `ccnl_engine`, `demo` and
-  `scripts`; an absent one is not created.
-- A directory under a mirror root is a directory of the code tree it
-  mirrors, or the directory of one of its modules; the knowledge
-  directories that group tests by theme are the exceptions
-  `scripts/quality/test_tree/check.py` lists.
-- A test module is `test_<role>.py` after the module it tests: the tests
-  of `contribution/naspi/services.py` sit in
-  `tests/<category>/ccnl_engine/contribution/naspi/test_services.py`.
-  Tests at a mirror root test a root module (`test_api.py`). Several test
-  files of one module merge; a test file above the limit splits by going
-  one subdomain deeper, never with a suffix.
-- Besides tests, a test directory holds `conftest.py`, `builders.py`,
-  `oracles.py` and `support.py`.
-- A directory of non-Python resources (`synthetic_contract`,
-  `observed_payslip`, `reference_case`) may sit under the mirror directory
-  of the module it exercises; it holds data only.
+- Ogni categoria contiene al massimo le radici specchio `ccnl_engine`, `demo` e `scripts`. Non creare quelle assenti.
+- Sotto una radice specchio, una directory rispecchia una directory o un modulo del codice. Fanno eccezione le directory dei test `knowledge` raggruppati per tema elencate in `scripts/quality/test_tree/check.py`.
+- Il test di un modulo si chiama `test_<role>.py`: per `contribution/naspi/services.py` usa `tests/<category>/ccnl_engine/contribution/naspi/test_services.py`. I test alla radice specchio verificano moduli di radice (`test_api.py`). Riunisci più test dello stesso modulo; se il file supera il limite, scendi di un sottodominio senza aggiungere suffissi.
+- Oltre ai test, una directory di test contiene `conftest.py`, `builders.py`, `oracles.py` e `support.py`.
+- Le risorse non Python (`synthetic_contract`, `observed_payslip`, `reference_case`) possono stare sotto la directory specchio del modulo verificato. Contengono solo dati.

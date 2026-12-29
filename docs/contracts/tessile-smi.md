@@ -127,7 +127,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Capitolo VIII; art. 52 p. 70 p. 173 | calcolata |
     | Retribuzione a cottimo (3 clausole) | Allegato A, pp. 199-201 | calcolata |
     | Retribuzione a cottimo | Art. 38 | calcolata |
-    | Retribuzione a cottimo (3 clausole) | p. 29, common replacement of 2022 art. 88 (renewal p. 26) | calcolata |
+    | Retribuzione a cottimo (3 clausole) | p. 29, common replacement of 2022 art. 88 (rinnovo p. 26) | calcolata |
     | Retribuzione durante la sospensione (2 clausole) | Capitolo VIII | calcolata |
     | Superminimo aziendale | Capitolo VIII | calcolata |
 
@@ -135,7 +135,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Allegati F–L | calcolata |
-    | Scatti di anzianità (2 clausole) | Annex B, art. 4 | calcolata |
+    | Scatti di anzianità (2 clausole) | Allegato B, art. 4 | calcolata |
     | Scatti di anzianità | Art. 31 B | calcolata |
     | Scatti di anzianità | Art. 46 | calcolata |
 
@@ -177,7 +177,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Categoria di inquadramento | Capitolo VII Seta L3/L2 | calcolata |
     | Categoria di inquadramento | Protocollo 5 / 7 | non cambia la busta paga |
     | Categoria di inquadramento | p. 26, abrogation of art. 90; pp. 27-36, no replacement of jolly clause | non cambia la busta paga |
-    | Categoria di inquadramento | p. 27, common replacement of 2022 art. 105 (renewal p. 26) | calcolata |
+    | Categoria di inquadramento | p. 27, common replacement of 2022 art. 105 (rinnovo p. 26) | calcolata |
     | Formazione retribuita | Art. 65 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 14 clausole, 11 calcolate"
@@ -190,10 +190,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 12 C | non cambia la busta paga |
     | Premio di risultato (2 clausole) | Protocollo 8, model agreement, p. 191 | non cambia la busta paga |
     | Provvigioni sulle vendite | Allegato B, p. 206 | calcolata |
-    | Tredicesima | Annex B, art. 11 | calcolata |
-    | Tredicesima | p. 34, common replacement of 2022 art. 100 (renewal p. 26) | calcolata |
-    | Tredicesima | p. 34, common replacement of 2022 art. 109 (renewal p. 26) | calcolata |
-    | Tredicesima | p. 34, common replacement of 2022 art. 93 (renewal p. 26) | calcolata |
+    | Tredicesima | Allegato B, art. 11 | calcolata |
+    | Tredicesima | p. 34, common replacement of 2022 art. 100 (rinnovo p. 26) | calcolata |
+    | Tredicesima | p. 34, common replacement of 2022 art. 109 (rinnovo p. 26) | calcolata |
+    | Tredicesima | p. 34, common replacement of 2022 art. 93 (rinnovo p. 26) | calcolata |
 
 ??? note "Orario, straordinari e turni: 30 clausole, 29 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -214,24 +214,24 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Protocollo 5 / 7 | calcolata |
     | Orario di lavoro (2 clausole) | p. 26, abrogation; p. 27, Interruzione del lavoro, point 2 | calcolata |
     | Orario di lavoro | p. 27, Interruzione del lavoro | calcolata |
-    | Orario di lavoro (2 clausole) | p. 28, common replacement of 2022 art. 84 (renewal p. 26) | calcolata |
+    | Orario di lavoro (2 clausole) | p. 28, common replacement of 2022 art. 84 (rinnovo p. 26) | calcolata |
     | Straordinario (3 clausole) | Art. 36 | calcolata |
     | Straordinario | Art. 36 chiarimento | calcolata |
     | Straordinario | Art. 37 | calcolata |
     | Straordinario | Art. 37 p. 12 | calcolata |
     | Straordinario | Art. 42 6 | calcolata |
-    | Straordinario | Arts. 36 and 39, PDF pp. 56 and 58 | calcolata |
-    | Straordinario | p. 29, common replacement of 2022 art. 87 (renewal p. 26) | calcolata |
+    | Straordinario | Arts. 36 e 39, PDF pp. 56 e 58 | calcolata |
+    | Straordinario | p. 29, common replacement of 2022 art. 87 (rinnovo p. 26) | calcolata |
 
 ??? note "Domeniche e festività: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Allegato A, pp. 200-201 | calcolata |
     | Domeniche e festività (2 clausole) | Art. 39 | calcolata |
-    | Domeniche e festività | p. 28, common replacement of 2022 art. 84 (renewal p. 26) | calcolata |
-    | Domeniche e festività | p. 31, common replacement of 2022 art. 107 (renewal p. 26) | calcolata |
-    | Domeniche e festività | p. 31, common replacement of 2022 art. 91 (renewal p. 26) | calcolata |
-    | Domeniche e festività | p. 31, common replacement of 2022 art. 98 (renewal p. 26) | calcolata |
+    | Domeniche e festività | p. 28, common replacement of 2022 art. 84 (rinnovo p. 26) | calcolata |
+    | Domeniche e festività | p. 31, common replacement of 2022 art. 107 (rinnovo p. 26) | calcolata |
+    | Domeniche e festività | p. 31, common replacement of 2022 art. 91 (rinnovo p. 26) | calcolata |
+    | Domeniche e festività | p. 31, common replacement of 2022 art. 98 (rinnovo p. 26) | calcolata |
     | Domeniche e festività | p. 32, holidays during CIG | calcolata |
     | Domeniche e festività | p. 33, holiday during ferie | calcolata |
     | Domeniche e festività | p. 50, Art. 33 | calcolata |
@@ -240,7 +240,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze dal lavoro | Art. 55 | calcolata |
-    | Assenze dal lavoro | p. 27, common replacement of 2022 art. 81 (renewal p. 26) | calcolata |
+    | Assenze dal lavoro | p. 27, common replacement of 2022 art. 81 (rinnovo p. 26) | calcolata |
     | Ferie (2 clausole) | Allegato B, p. 203 | calcolata |
     | Ferie | Allegato B, p. 206 | calcolata |
     | Ferie (3 clausole) | Art. 33 | calcolata |
@@ -249,15 +249,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 33 4 | non cambia la busta paga |
     | Ferie | Capitolo VIII | calcolata |
     | Ferie | Protocollo 5 / 7 | non cambia la busta paga |
-    | Ferie | p. 177, Industria dei retifici da pesca; renewal pp. 32-33 | calcolata |
-    | Ferie | p. 31, common replacement of 2022 art. 91 (renewal p. 26) | calcolata |
+    | Ferie | p. 177, Industria dei retifici da pesca; rinnovo pp. 32-33 | calcolata |
+    | Ferie | p. 31, common replacement of 2022 art. 91 (rinnovo p. 26) | calcolata |
     | Ferie (2 clausole) | p. 33, Ferie; p. 26, abrogation | calcolata |
-    | Ferie | p. 33, common replacement of 2022 art. 108 (renewal p. 26) | calcolata |
-    | Ferie (3 clausole) | p. 33, common replacement of 2022 art. 92 (renewal p. 26) | calcolata |
-    | Ferie | p. 33, common replacement of 2022 art. 99 (renewal p. 26) | calcolata |
+    | Ferie | p. 33, common replacement of 2022 art. 108 (rinnovo p. 26) | calcolata |
+    | Ferie (3 clausole) | p. 33, common replacement of 2022 art. 92 (rinnovo p. 26) | calcolata |
+    | Ferie | p. 33, common replacement of 2022 art. 99 (rinnovo p. 26) | calcolata |
     | Ferie | p. 51, Art. 33 2.1 | calcolata |
     | Permessi e congedi (3 clausole) | Art. 55 | calcolata |
-    | Permessi per studio | Annex B, art. 7 | calcolata |
+    | Permessi per studio | Allegato B, art. 7 | calcolata |
     | Permessi sindacali retribuiti | Allegati F–L | calcolata |
     | Permessi sindacali retribuiti | Allegato A, pp. 200-201 | calcolata |
     | Permessi sindacali retribuiti (2 clausole) | Allegato C, pp. 208-212 | calcolata |
@@ -280,17 +280,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia (2 clausole) | Art. 62 B | calcolata |
     | Malattia | Art. 62 B p. 18-19 | calcolata |
     | Malattia (5 clausole) | Art. 62 D | calcolata |
-    | Malattia | Capitolo VIII p. 171-172; renewal art. 62 D p. 20 | calcolata |
-    | Malattia (2 clausole) | Capitolo VIII p. 171; renewal art. 62 D p. 20 | calcolata |
-    | Malattia | Capitolo VIII p. 172; renewal art. 62 D p. 20 | calcolata |
+    | Malattia | Capitolo VIII p. 171-172; rinnovo art. 62 D p. 20 | calcolata |
+    | Malattia (2 clausole) | Capitolo VIII p. 171; rinnovo art. 62 D p. 20 | calcolata |
+    | Malattia | Capitolo VIII p. 172; rinnovo art. 62 D p. 20 | calcolata |
     | Malattia | Protocollo 5 / 7 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità (2 clausole) | p. 26, abrogation; p. 34, common maternity article | non cambia la busta paga |
-    | Congedo di maternità | p. 34, common replacement of 2022 art. 112 (renewal p. 26) | calcolata |
-    | Congedo di maternità | p. 34, common replacement of 2022 art. 95 (renewal p. 26) | calcolata |
+    | Congedo di maternità | p. 34, common replacement of 2022 art. 112 (rinnovo p. 26) | calcolata |
+    | Congedo di maternità | p. 34, common replacement of 2022 art. 95 (rinnovo p. 26) | calcolata |
     | Congedo matrimoniale | Art. 60, p. 77 | calcolata |
     | Congedo parentale | Art. 56 | calcolata |
     | Congedo parentale | pp. 12, 18, 33-34 | calcolata |
@@ -300,7 +300,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Indennità di cassa | Allegato B, p. 204 | calcolata |
     | Indennità di cassa | p. 34, Indennità di cassa; p. 26, abrogation | calcolata |
-    | Indennità di trasferta | Annex B, art. 6 | calcolata |
+    | Indennità di trasferta | Allegato B, art. 6 | calcolata |
     | Indennità speciale di mansione | Capitolo VII Abbigliamento L3/L2 | calcolata |
     | Retribuzione delle ore di viaggio | Art. 48, p. 69 | calcolata |
     | Retribuzione in caso di trasferimento (2 clausole) | Art. 49 | calcolata |
@@ -342,7 +342,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Fine del rapporto e TFR: 14 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Annex B, art. 16 | calcolata |
+    | Preavviso | Allegato B, art. 16 | calcolata |
     | Preavviso | Art. 29 | calcolata |
     | Preavviso | Art. 30, PDF p. 44 | calcolata |
     | Preavviso | Art. 31 B | calcolata |

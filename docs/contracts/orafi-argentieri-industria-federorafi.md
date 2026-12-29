@@ -66,8 +66,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Elemento perequativo | Art. 47 Elemento perequativo | non ancora calcolata |
     | Minimo tabellare | Art. 4 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 47 | non ancora calcolata |
-    | Minimo tabellare (4 clausole) | Art. 47 table | calcolata |
-    | Minimo tabellare | Art. 47, table | calcolata, lettura da confermare |
+    | Minimo tabellare (4 clausole) | Art. 47 tabella | calcolata |
+    | Minimo tabellare | Art. 47, tabella | calcolata, lettura da confermare |
     | Minimo tabellare | Parte I art. 3 | calcolata, lettura da confermare |
     | Retribuzione a cottimo (2 clausole) | Parte I art. 2 | non ancora calcolata |
     | Superminimo aziendale | Art. 10 | non ancora calcolata |

@@ -176,12 +176,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "sistemazioni-idraulico-forestali-operai/structural_rules_from_2021_text · base_salary · impact unknown · resolved"
+!!! note "sistemazioni-idraulico-forestali-operai/structural_rules_from_2021_text · base_salary · effetto sugli importi: unknown · resolved"
     Structural rules: arts. 49 and 52 as reproduced by the renewal of 4 December 2025 (OCR read, PDF pp. 20-22: levels 1-5, divisors 26 and 169); art. 7 from the 2021-2024 text, which the renewal does not amend.
 
-    **Applies when:** `base_salary` applies.
+    **Quando:** si applica `base_salary`.
 
-    **Remediation:** Resolved: renewal of 4 December 2025 read on 2026-11-15.
+    **Come si risolve:** Resolved: renewal of 4 December 2025 read on 2026-11-15.
 
 ### Senza effetto sugli importi
 

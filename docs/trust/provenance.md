@@ -1,67 +1,41 @@
-# Provenance
+# Provenienza
 
-Every payable rule in the knowledge base carries a provenance record: where
-the value comes from and how far that source backs it. The record is
-machine-readable, so callers can inspect which article or table produced a
-figure, and the engine can refuse to present an amount as reliable when no
-source backs it.
+Consulta la provenienza per sapere da quale fonte arriva un importo e quanto quella fonte lo sostiene. Ogni regola pagabile nel bundle ha un record leggibile dal programma; senza una fonte il motore non presenta l'importo come affidabile.
 
-### Payable rules
+### Regole pagabili { #payable-rules }
 
-A payable rule is a bundled value that the payroll run reads to compute a
-posted amount.
+Una regola pagabile è un valore del bundle letto durante l'esecuzione per calcolare un importo registrato.
 
-| Rule | Where it lives | Record |
+| Regola | Dove si trova | Record |
 |---|---|---|
-| Salary table | `agreement/*.json`: `levels[].base_salary.periods[]` | Per period, or inherited from the level |
-| Fixed allowance | `agreement/*.json`: `levels[].fixed_allowances[]` | Per allowance, or inherited from the level |
-| Seniority increments | `agreement/*.json`: `parameters.seniority_increments` | Per block |
-| Extra-month entitlement | `agreement/*.json`: `parameters.additional_months.periods[]` | Per period |
-| Extra-month accrual threshold | `agreement/*.json`: `parameters.accrual_rule` | Per rule; a CCNL without the field is listed as `missing` (the engine default applies) |
-| First-tier overtime bands | `agreement/*.json`: `work_rules.time_supplements.overtime_bands[]` with code `OT_*`, kind `percentage`, no hour threshold and no context condition | Per band |
-| Absence rule (daily quota of partial months and sick days) | `agreement/*.json`: `work_rules.absence_rules` | Per rule |
-| Sickness rule | `agreement/*.json`: `work_rules.sickness_rules` | Per rule |
-| INPS sick-pay indemnity bands | `sickness/indemnity/rates.json`: `bands`, `regimes[<id>]` | Sibling `bands_provenance`; one `provenance` per regime |
-| IRPEF brackets | `sector/<year>/<sector>.json`: `irpef_brackets` | Sibling `irpef_brackets_provenance` |
-| Art. 13 work deduction, its minimum | `sector/<year>/<sector>.json`: `work_deduction`, `work_deduction.minimum` | Per block |
-| Trattamento integrativo, ulteriore detrazione | `sector/<year>/<sector>.json` | Per block |
-| Somma esente | `tax_credit/somma_esente/<year>.json`: `somma_esente` | Per block |
-| TFR divisor, additional IVS deduction | `sector/<year>/<sector>.json`: `tfr`, `tfr.additional_ivs` | Per block |
-| Fixed-term addizionale NASpI | `sector/<year>/<sector>.json`: `fixed_term_additional_rate`, `fixed_term_renewal_increment`, `fixed_term_exempt_categories` | One sibling `fixed_term_additional_rate_provenance` for the three |
-| INPS rates, 1% additional IVS | `contribution/<year>/<sector>.json`: `inps`, `inps.employee_additional`, `apprentice`, `domestic_contributions` | Per block |
-| Regional and municipal surtax | `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | Per table (file-level `provenance`); an entry may override it |
-| Art. 12 family deductions | `family/<year>.json`: `spouse`, `children`, `other_dependents` | Per block |
-| Fringe-benefit thresholds, PdR limits | `variable_pay/2026.json`: `fringe_benefit`, `pdr` | Per block |
-| Substitute-tax regimes | `variable_pay/2026.json`: `rinnovo`, `notte_festivi_turni` | Their `source` location with `source_status` |
+| Paga base | `agreement/*.json`: `levels[].base_salary.periods[]` | Per periodo o ereditato dal livello |
+| Indennità fissa | `agreement/*.json`: `levels[].fixed_allowances[]` | Per indennità o ereditato dal livello |
+| Scatti | `agreement/*.json`: `parameters.seniority_increments` | Per blocco |
+| Mensilità aggiuntive | `agreement/*.json`: `parameters.additional_months.periods[]` | Per periodo |
+| Soglia dei ratei | `agreement/*.json`: `parameters.accrual_rule` | Per regola; senza campo il CCNL è `missing` e vale il default del motore |
+| Prime fasce di straordinario | `agreement/*.json`: `work_rules.time_supplements.overtime_bands[]`, codice `OT_*`, tipo `percentage`, senza soglia oraria né condizione di contesto | Per fascia |
+| Assenze, quota giornaliera di mesi parziali e giorni di malattia | `agreement/*.json`: `work_rules.absence_rules` | Per regola |
+| Malattia | `agreement/*.json`: `work_rules.sickness_rules` | Per regola |
+| Fasce indennità INPS di malattia | `sickness/indemnity/rates.json`: `bands`, `regimes[<id>]` | `bands_provenance` accanto alle fasce; un `provenance` per regime |
+| Aliquote IRPEF | `sector/<year>/<sector>.json`: `irpef_brackets` | `irpef_brackets_provenance` accanto al blocco |
+| Detrazione lavoro art. 13 e minimo | `sector/<year>/<sector>.json`: `work_deduction`, `work_deduction.minimum` | Per blocco |
+| Trattamento integrativo e ulteriore detrazione | `sector/<year>/<sector>.json` | Per blocco |
+| Somma esente | `tax_credit/somma_esente/<year>.json`: `somma_esente` | Per blocco |
+| Divisore TFR e IVS aggiuntiva | `sector/<year>/<sector>.json`: `tfr`, `tfr.additional_ivs` | Per blocco |
+| Addizionale NASpI sui contratti a termine | `sector/<year>/<sector>.json`: `fixed_term_additional_rate`, `fixed_term_renewal_increment`, `fixed_term_exempt_categories` | Un `fixed_term_additional_rate_provenance` per tutti e tre |
+| Aliquote INPS, IVS aggiuntiva dell'1% | `contribution/<year>/<sector>.json`: `inps`, `inps.employee_additional`, `apprentice`, `domestic_contributions` | Per blocco |
+| Addizionali regionali e comunali | `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | `provenance` per tabella; una riga può sostituirlo |
+| Detrazioni familiari art. 12 | `family/<year>.json`: `spouse`, `children`, `other_dependents` | Per blocco |
+| Soglie fringe benefit e limiti PdR | `variable_pay/2026.json`: `fringe_benefit`, `pdr` | Per blocco |
+| Regimi d'imposta sostitutiva | `variable_pay/2026.json`: `rinnovo`, `notte_festivi_turni` | Posizione `source` e `source_status` |
 
-CCNL rules carry one record per rule, because each salary tranche and
-allowance is read from its own row of a table. Fiscal values are statutory
-parameters stated once per block (the brackets of one comma, the constants
-of one article), so their record is per block: a record per bracket would
-repeat the same citation, and a record per file would mix blocks with
-different backing (for example the public administration fixed-term
-exemption, cited from commentary, sits next to the IRPEF brackets of the
-law). The surtax
-tables come from one MEF publication each, so they carry one record per
-table instead of one per municipality.
+Ogni tranche e indennità CCNL ha una propria riga e un proprio record. I parametri fiscali di uno stesso comma o articolo condividono la citazione per blocco: un record per aliquota la ripeterebbe, uno per file mescolerebbe fonti diverse, come l'esenzione sul tempo determinato nella PA tratta da un commento accanto alle aliquote IRPEF di legge. Una pubblicazione MEF sostiene ciascuna tabella di addizionali, quindi basta un record per tabella.
 
-A sub-block of a fiscal block that carries its own record (the Art. 13
-minimum, the TFR additional IVS, the 1% employee IVS) is a payable rule of
-its own, with the capabilities of its block: the inventory walks every
-nested record of a block, not a fixed list of keys. The per-row records of
-the surtax tables are the exception: the inventory keeps one rule per
-table, while a run reports the record of the row it read.
+Un sottoblocco fiscale con record proprio, come minimo art. 13, IVS aggiuntiva TFR o IVS del lavoratore dell'1%, è una regola pagabile con le funzioni del blocco. L'inventario visita tutti i record annidati, non una lista fissa. Eccezione: per le addizionali conta una regola per tabella, mentre l'esecuzione mostra il record della riga letta.
 
-Bundled values the run does not read are not payable: the other CCNL work
-rules (overtime bands beyond an hour threshold, conditional or paid per hour
-or per shift, leave), apprenticeship tracks, the Art. 15 deductions and the
-`sterilizzazione_detrazioni` block. That block holds the 440 EUR reduction of
-art. 16-ter c. 5-bis TUIR (L. 199/2025 art. 1 c. 4), which lowers only the
-19% oneri, party donations and catastrophe premiums: the payroll computes
-none of them, so the reduction never touches the Art. 12 and Art. 13
-deductions or the ulteriore detrazione.
+Non sono pagabili i valori non letti dall'esecuzione: altre regole CCNL sul lavoro (straordinario oltre una soglia di ore, condizionale o pagato per ora o turno, congedi e permessi), percorsi di apprendistato, detrazioni art. 15 e blocco `sterilizzazione_detrazioni`. Quest'ultimo contiene la riduzione di 440 € dell'art. 16-ter c. 5-bis TUIR (art. 1 c. 4 L. 199/2025). Riduce solo gli oneri al 19%, le donazioni ai partiti e i premi per calamità. Il motore non li calcola: non riduce quindi le detrazioni degli artt. 12 e 13 né l'ulteriore detrazione.
 
-### The provenance record
+### Il record di provenienza { #the-provenance-record }
 
 ```json
 {
@@ -94,86 +68,51 @@ deductions or the ulteriore detrazione.
 }
 ```
 
-| Field | Description |
-|---|---|
-| `status` | `verified`, `derived`, `assumed` or `missing` (see below) |
-| `location.source_document` | The document: `document_id`, `title`, `kind`, `url`, `published_on`. The `document_id` with `published_on` identifies the version |
-| `location.section` / `page` / `quote` | Article, comma or table; page; verbatim excerpt |
-| `extraction` | Method, validity (`effective_from` / `effective_until`) and reviewer (`verified_by` / `verified_at`). Optional: when absent, the validity is the one of the period or ruleset that holds the rule |
-| `transformation` | How the source text became the stored value, when not verbatim |
-| `note` | Free-form context, such as a known simplification |
-
-Document kinds: `gazzetta`, `cnel`, `inps_circolare`, `legge`, `dpr`, `dl`,
-`dlgs` and `amministrazione` (MEF, Agenzia delle Entrate) are official;
-`associazione`, `tabella_retributiva`, `rivista` and `altro` are secondary.
-Authority is a separate axis from the status: a `derived` value may come
-from a secondary document.
-
-### Provenance status
-
-| Status | Meaning | Record requirements |
+| Campo | Cosa indica | Quando serve |
 |---|---|---|
-| `verified` | A named reviewer, a person or an AI model, checked the value against the cited location on a recorded date | A citation (below), `extraction.verified_by` and `extraction.verified_at`; in a CCNL file, `extraction.review_id` |
-| `derived` | Taken or computed from a cited document location, without a recorded check | A citation (below) |
-| `assumed` | Adopted without a located citation: an unchecked AI extraction, a reconstruction or estimate, or a value whose clause was never located | `location` optional |
-| `missing` | No source backs the value | no `location` |
+| `status` | `verified`, `derived`, `assumed` o `missing` | Per valutare la prova |
+| `location.source_document` | `document_id`, `title`, `kind`, `url`, `published_on`; ID e data identificano la versione | Per ritrovare il documento |
+| `location.section` / `page` / `quote` | Articolo, comma o tabella; pagina; citazione letterale | Per trovare il valore |
+| `extraction` | Metodo, validità (`effective_from` / `effective_until`) e revisore (`verified_by` / `verified_at`) | Se manca, vale la validità del periodo o dell'insieme di regole |
+| `transformation` | Passaggio dal testo al valore, se non letterale | Per ricontrollare il calcolo |
+| `note` | Contesto libero, per esempio una semplificazione nota | Per conoscere i limiti |
 
-The model rejects a record whose status disagrees with what it records.
+Sono fonti ufficiali `gazzetta`, `cnel`, `inps_circolare`, `legge`, `dpr`, `dl`, `dlgs`, `amministrazione` (MEF, Agenzia delle Entrate). Sono secondarie `associazione`, `tabella_retributiva`, `rivista`, `altro`. L'autorevolezza è distinta dallo stato: anche `derived` può provenire da una fonte secondaria.
 
-### A label never outruns its evidence
+### Stati della provenienza { #provenance-status }
 
-A `derived` or `verified` record claims a located source, so the loaders
-and the schema gate reject it when:
+| Stato | Significato | Requisiti |
+|---|---|---|
+| `verified` | Una persona o un modello AI identificato ha controllato il valore nella fonte in una data registrata | Citazione, `extraction.verified_by`, `extraction.verified_at`; nei CCNL anche `extraction.review_id` |
+| `derived` | Valore letto o calcolato dalla fonte citata, senza controllo registrato | Citazione |
+| `assumed` | Stima, ricostruzione, estrazione AI non controllata o clausola non trovata | `location` facoltativa |
+| `missing` | Nessuna fonte sostiene il valore | Nessuna `location` |
 
-- it has no **citation**: an http(s) `location.source_document.url` and a
-  `location.section` or `location.page` (the article and comma, or the
-  page of the table). A title without a URL, or a URL without a clause, is
-  not a citation;
-- the ruleset of its file declares `source_type: "estimated"`: the file
-  says its values are approximated without a primary source, so no rule in
-  it can be read from one;
-- its `note` or `transformation` records an estimate.
+Il modello respinge record incoerenti con lo stato dichiarato.
 
-`extraction.verification_status: "unverified"` is not a reason: it is what
-`derived` means, a value read from a cited location without a recorded
-check. A record that fails is `assumed`, keeping its location, quote and
-transformation, and its note says why.
-A record raised back to `derived` after its source is located must drop that
-note, which the gate reads as an estimate.
-Nothing becomes `verified` without a named reviewer and a date. The
-reviewer is a person, named by role (`maintainer`), or an AI model, named by
-its identifier (e.g. `claude-opus-5-5`) in `verified_by`. In a CCNL file the
-record also names the entry of the
-[review log](../contributing/quality-and-review.md#review-log) that records the review
-(`extraction.review_id`). The legacy `extraction.verification_status:
-"verified"` alone, or an entry of the review log, does not say which value
-was checked by whom, so such records are `derived`.
+### Lo stato non supera la prova { #a-label-never-outruns-its-evidence }
 
-A statutory block that is the same for every sector lives in a year file
-of its own, with an `official_primary` ruleset, rather than in the
-`estimated` sector files: the somma esente of L. 207/2024 art. 1 cc. 4-5
-(`tax_credit/somma_esente/<year>.json`, ruleset `tax/<year>/somma-esente`)
-is `derived`, its record quoting the Gazzetta Ufficiale text of the two
-commi and saying in `transformation` how the bands store them. The loader
-merges it into the rules of every sector, and a sector file that carries
-its own copy does not load. The IRPEF brackets, the Art. 13 deduction and
-the other credits stay in the sector files, `assumed`, until their text
-is quoted the same way.
+Loader e controllo dello schema rifiutano `derived` o `verified` se:
 
-`scripts/provenance/assign.py` assigns the status of existing
-records from what they record and fills the fiscal blocks from the citations
-in each file's notes and ruleset source (or, where the data records none,
-the rule model docstrings; the record then says so in `transformation`).
-The script is idempotent and rehashes the files it changes.
+- manca una citazione: `location.source_document.url` http(s) e `location.section` oppure `location.page` con articolo, comma o pagina della tabella. Solo titolo o solo URL non bastano;
+- l'insieme di regole del file dichiara `source_type: "estimated"`, cioè valori approssimati senza fonte primaria;
+- `note` o `transformation` indica una stima.
 
-### Current counts
+`extraction.verification_status: "unverified"` non impedisce `derived`: significa valore letto da una fonte citata senza controllo registrato. Se il record non supera i requisiti diventa `assumed`, conserva posizione, citazione e trasformazione, e la nota spiega perché. Per riportarlo a `derived` dopo aver trovato la fonte, elimina la nota di stima: il controllo la legge ancora come tale.
 
-Generated from the bundle by `scripts/documentation/trust_count/generate.py`; CI fails
-when they drift.
+Per `verified` occorrono nome e data del revisore. In `verified_by` una persona è indicata per ruolo (`maintainer`), un modello AI per identificatore (`claude-opus-5-5`). Nei CCNL `extraction.review_id` collega anche la voce del [registro di revisione](../contributing/quality-and-review.md#review-log). Il solo `extraction.verification_status: "verified"` o una voce del registro non identifica chi ha controllato quale valore: quei record restano `derived`.
+
+Un blocco di legge comune ai settori sta in un file annuale separato con insieme di regole `official_primary`, non nei file settoriali `estimated`. La somma esente dell'art. 1 cc. 4-5 L. 207/2024 (`tax_credit/somma_esente/<year>.json`, insieme `tax/<year>/somma-esente`) è `derived`: il record cita i due commi della Gazzetta Ufficiale e `transformation` spiega le fasce. Il loader la unisce alle regole di ogni settore; una copia nel file settoriale impedisce il caricamento. Aliquote IRPEF, detrazione art. 13 e altri crediti restano `assumed` nei file settoriali finché non viene citato il testo nello stesso modo.
+
+`scripts/provenance/assign.py` assegna gli stati in base ai record esistenti e riempie i blocchi fiscali dalle citazioni nelle note e nella fonte dell'insieme di regole. Se mancano, usa i docstring del modello di regola e lo dichiara in `transformation`. Puoi rieseguirlo senza cambiare il risultato; ricalcola gli hash dei file modificati.
+
+### Conteggi attuali { #current-counts }
+
+Generati dal bundle con `scripts/documentation/trust_count/generate.py`; la CI fallisce se non coincidono.
 
 <!-- trust:provenance-table -->
 
-| Status | CCNL rules | Fiscal blocks | Total |
+| Stato | Regole dei CCNL | Blocchi fiscali | Totale |
 |---|---:|---:|---:|
 | `verified` | 10 680 | 486 | 11 166 |
 | `derived` | 2 609 | 56 | 2 665 |
@@ -182,21 +121,9 @@ when they drift.
 
 <!-- /trust:provenance-table -->
 
-Of the <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing`
-rules, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> are
-extra-month accrual thresholds of CCNLs whose signed clause is not in the
-bundle. `assumed` covers every rule of a ruleset that declares
-`source_type: "estimated"` (the 2026 sector tax and INPS files and a few
-CCNLs), the
-AI-extracted CCNL values (including
-<!-- trust:accrual-assumed -->0<!-- /trust:accrual-assumed --> accrual
-thresholds read from signed texts, each with its article and quote),
-extra-month counts with no located clause, the
-edilizia INPS proxy, the PA apprentice placeholder, the PA
-fixed-term exemption and the regional surtax table.
-`python scripts/provenance/check.py --rules` prints the same counts.
+Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing`, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> riguardano soglie dei ratei delle mensilità aggiuntive la cui clausola firmata non è nel bundle. `assumed` include tutte le regole degli insiemi `source_type: "estimated"` (file settoriali 2026 per imposte e INPS e alcuni CCNL), valori CCNL estratti dall'AI (incluse <!-- trust:accrual-assumed -->0<!-- /trust:accrual-assumed --> soglie di ratei lette da testi firmati, con articolo e citazione), mensilità aggiuntive senza clausola individuata, proxy INPS dell'edilizia, valore provvisorio per apprendisti PA, esenzione PA sul tempo determinato e tabella delle addizionali regionali. `python scripts/provenance/check.py --rules` stampa gli stessi conteggi.
 
-### Reading provenance
+### Leggere la provenienza { #reading-provenance }
 
 ```python
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -214,9 +141,4 @@ for level in ccnl.levels:
         print(f"  status:  {record.status}")
 ```
 
-A `PeriodResult` links back to its sources through `result.bundle_version`,
-the rulesets in `result.rulesets`, the `rule` and `rule_version` of each
-decision in `result.decisions`, and the per-capability statuses in
-`result.capability_report.rule_sources`. The full
-JSON of each contract, provenance included, is shown on its page under
-[Contracts](../contracts/index.md).
+Da `PeriodResult` risali alle fonti tramite `result.bundle_version`, gli insiemi in `result.rulesets`, `rule` e `rule_version` di ogni voce di `result.decisions`, e gli stati per funzione in `result.capability_report.rule_sources`. Il JSON completo del contratto, con provenienza, è nella sua pagina in [Contratti](../contracts/index.md).

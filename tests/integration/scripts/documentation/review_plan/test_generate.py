@@ -36,7 +36,7 @@ def test_the_bundled_plan_has_every_ccnl_and_every_anchor() -> None:
     assert len(items) == 137
     assert len({a.sector for a in items}) == 10
     assert {a.slug for a in items} >= FIRST_ROUND
-    assert page.count("(anchor)") == len(FIRST_ROUND)
+    assert page.count("(riferimento)") == len(FIRST_ROUND)
 
 
 def test_the_committed_page_is_up_to_date() -> None:

@@ -101,7 +101,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Categoria di inquadramento | Art. 47 | non ancora calcolata |
     | Categoria di inquadramento | Art. 62 | calcolata, lettura da confermare |
-    | Categoria di inquadramento (81 clausole) | Art. 7 annex | non ancora calcolata |
+    | Categoria di inquadramento (81 clausole) | Art. 7 Allegato | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 7 §8 | calcolata, lettura da confermare |
     | Categoria di inquadramento (7 clausole) | Capitolo VII Allegato apprendistato | non ancora calcolata |
     | Categoria di inquadramento (8 clausole) | Capitolo VII Art. 62 | calcolata, lettura da confermare |

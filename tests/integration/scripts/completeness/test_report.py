@@ -85,15 +85,15 @@ def test_a_ccnl_with_nothing_open_is_complete() -> None:
 @pytest.mark.parametrize(
     ("change", "gap"),
     [
-        ({"census_rows": None}, "census missing"),
-        ({"open_rows": ("a", "b")}, "2 open requirements"),
-        ({"census_errors": ("a: no rule r",)}, "1 census error"),
-        ({"weak_rules": 1}, "1 weak rule"),
-        ({"shared_weak_rules": 3}, "3 shared weak rules"),
-        ({"limitations": ("x/a",)}, "1 monetary limitation"),
-        ({"outside_input": ("x/a", "x/b")}, "2 outside_input limitations"),
-        ({"capabilities": ("inail",)}, "1 non-native capability"),
-        ({"capabilities": ("inail", "una_tantum")}, "2 non-native capabilities"),
+        ({"census_rows": None}, "censimento mancante"),
+        ({"open_rows": ("a", "b")}, "2 requisiti aperti"),
+        ({"census_errors": ("a: no rule r",)}, "1 errore del censimento"),
+        ({"weak_rules": 1}, "1 regola debole"),
+        ({"shared_weak_rules": 3}, "3 regole condivise deboli"),
+        ({"limitations": ("x/a",)}, "1 limite economico"),
+        ({"outside_input": ("x/a", "x/b")}, "2 limiti `outside_input`"),
+        ({"capabilities": ("inail",)}, "1 funzione non nativa"),
+        ({"capabilities": ("inail", "una_tantum")}, "2 funzioni non native"),
     ],
 )
 def test_each_open_item_is_a_gap(change: dict[str, object], gap: str) -> None:
@@ -529,8 +529,8 @@ def test_the_page_names_every_ccnl_and_the_totals(built: report.Report) -> None:
     """One table row per CCNL, the totals above it."""
     page = report.render(built)
 
-    assert f"**Complete: 37/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 2." in page
+    assert f"**Completi: 37/{len(built.rows)} CCNL**" in page
+    assert "completi salvo residui dichiarati: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -598,13 +598,13 @@ def test_the_window_spans_the_supported_years() -> None:
 @pytest.mark.parametrize(
     ("data", "gaps"),
     [
-        (None, ("no pay tables",)),
+        (None, ("tabelle retributive mancanti",)),
         (ValidityWindow(date(2025, 1, 1)), ()),
         (ValidityWindow(date(2026, 1, 1), date(2027, 12, 31)), ()),
-        (ValidityWindow(date(2026, 3, 1)), ("tables from 2026-03-01",)),
+        (ValidityWindow(date(2026, 3, 1)), ("tabelle dal 2026-03-01",)),
         (
             ValidityWindow(date(2026, 3, 1), date(2027, 6, 30)),
-            ("tables from 2026-03-01", "tables until 2027-06-30"),
+            ("tabelle dal 2026-03-01", "tabelle fino al 2027-06-30"),
         ),
     ],
 )
@@ -654,7 +654,7 @@ def test_a_ccnl_with_only_residuals_left_is_not_complete() -> None:
     assert not row.complete
     assert row.complete_except_residuals
     assert row.gaps == ()
-    assert row.status == "complete except 1 declared residual"
+    assert row.status == "completo salvo 1 residuo dichiarato"
 
 
 def test_residuals_are_shown_next_to_the_gaps() -> None:
@@ -662,7 +662,7 @@ def test_residuals_are_shown_next_to_the_gaps() -> None:
     row = replace(_COMPLETE, weak_rules=1, residuals=("x/a", "y"))
 
     assert not row.complete_except_residuals
-    assert row.status == "1 weak rule; 2 declared residuals"
+    assert row.status == "1 regola debole; 2 residui dichiarati"
 
 
 def test_an_unsourced_limitation_is_a_residual_not_a_gap() -> None:
@@ -712,9 +712,9 @@ def test_the_provisional_limitations_are_not_gaps() -> None:
 
 def test_a_window_gap_makes_a_ccnl_incomplete() -> None:
     """The gap names the first day of the tables."""
-    row = replace(_COMPLETE, window_gaps=("tables from 2026-03-01",))
+    row = replace(_COMPLETE, window_gaps=("tabelle dal 2026-03-01",))
 
-    assert row.gaps == ("tables from 2026-03-01",)
+    assert row.gaps == ("tabelle dal 2026-03-01",)
 
 
 def test_an_awaited_publication_past_its_date_is_open_work_again() -> None:
@@ -737,9 +737,9 @@ def test_an_awaited_publication_past_its_date_is_open_work_again() -> None:
 def test_the_page_lists_the_awaited_publications() -> None:
     """Each awaiting limitation with what is due and by when."""
     page = report.render(report.build_report(_TODAY))
-    assert "awaiting publication" in page
+    assert "in attesa di pubblicazione" in page
     assert "`provisional_inps_ruleset`:" in page
-    assert "by 2027-02-28" in page
+    assert "entro il 2027-02-28" in page
 
 
 def test_a_residual_covers_only_as_unsourced() -> None:
