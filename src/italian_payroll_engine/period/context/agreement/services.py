@@ -53,6 +53,7 @@ from italian_payroll_engine.period.context.agreement.week.services import (
 )
 from italian_payroll_engine.period.context.agreement.worker.rules import with_worker_pay
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant import rules as sickness_variant
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
 
@@ -63,6 +64,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.ports import KnowledgeRepository
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.run.types import PeriodId
     from italian_payroll_engine.sector.models import YearRules
     from italian_payroll_engine.territorial.rules import TerritorialGap
 
@@ -127,6 +129,28 @@ def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory |
     return None if level is None else level.category
 
 
+def _with_entry_comporto(
+    ccnl: CCNL, request: PeriodCalculationRequest, period_id: PeriodId
+) -> CCNL:
+    """Apply the entry comporto only when the run contains sickness.
+
+    Returns:
+        The unchanged agreement for a healthy month, or the selected clause.
+    """
+    ccnl = with_term_comporto(
+        with_cohorts(ccnl, request, period_id), request.contract_type
+    )
+    if any(isinstance(event, SicknessEpisode) for event in request.events):
+        ccnl = with_permanent_comporto(
+            ccnl,
+            request.contract_type,
+            request.employment_period.started_on if request.employment_period else None,
+            date(period_id.year, period_id.month, 1),
+            request.level_code,
+        )
+    return ccnl
+
+
 def load_contract(
     request: PeriodCalculationRequest, repo: KnowledgeRepository
 ) -> RunContract:
@@ -164,15 +188,7 @@ def load_contract(
         request.roles,
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
-    ccnl = with_permanent_comporto(
-        with_term_comporto(
-            with_cohorts(ccnl, request, period_id), request.contract_type
-        ),
-        request.contract_type,
-        request.employment_period.started_on if request.employment_period else None,
-        date(period_id.year, period_id.month, 1),
-        request.level_code,
-    )
+    ccnl = _with_entry_comporto(ccnl, request, period_id)
     ccnl = with_role_transitions(
         with_worker_pay(ccnl, request, _category(ccnl, request)),
         request,
