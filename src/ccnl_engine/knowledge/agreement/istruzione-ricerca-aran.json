@@ -13383,7 +13383,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "f48ca9c1b162755f00ee10bd27264051a8fb59e31c698cf3057cf16f1aba6337",
+    "source_hash": "3f8fb95d3701e21690ccadf2ab41546b089e2281c7ac9c10f22b9d03f267b97a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14376,7 +14376,29 @@
           "transformation": "Credit a twelfth for more than fifteen service days in the month; a full month qualifies."
         }
       },
-      "vertical_week_prorated": true
+      "vertical_week_prorated": true,
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "requires_cashout_eligibility": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "59",
+            "section": "Art. 38 c. 1 and Joint Declaration 2",
+            "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro ... l’impossibilità di fruire delle ferie non è imputabile o riconducibile al dipendente"
+          },
+          "transformation": "Eligibility is caller-declared at termination (service needs, non-attributable impossibility, probation or short fixed term); otherwise no cashout. No signed school text states the pay of a day of leave as 1/30: use the existing school absence day, work_rules.absence_rules.daily_divisor_method by_30, as a derived reading, not a school contractual daily-pay rule."
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

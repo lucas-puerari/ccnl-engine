@@ -131,9 +131,10 @@
       "discriminant": "fixed_term",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 35 c. 2 pp. 54-55: up to EUR 1514.59/month at stake; leave accrues proportionally, but fixed-term year-end cashout is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+      ]
     },
     {
       "id": "annual_leave_overseas_48_days",
@@ -180,9 +181,10 @@
       "discriminant": "school_ata_probation_exit",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 45 c. 7 p. 49: up to EUR 1514.59/month at stake; leave accrues, but probationary exit cashout and signed daily basis are absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+      ]
     },
     {
       "id": "annual_leave_school_prorated",
@@ -244,9 +246,10 @@
       "discriminant": "termination_payout",
       "rule": "ccnl/istruzione-ricerca-aran:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 38 p. 59: up to EUR 1514.59/month at stake; leave accrues, but settlement lacks a service-needs eligibility gate and a signed daily basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py"
+      ]
     },
     {
       "id": "ata_allowance_functionaries_98",

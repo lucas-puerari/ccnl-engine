@@ -30,7 +30,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import in_tfr
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
 from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
 from ccnl_engine.leave.settlement.rules import basis_of, faults_of, quota_of
@@ -221,6 +221,31 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
+    basis = None if rules is None else rules.termination
+    if (
+        terms.deadline is None
+        and basis is not None
+        and basis.requires_cashout_eligibility
+        and terms.leave_cashout_eligible is not True
+    ):
+        notice = CalculationIssue(
+            code="leave_cashout_eligibility_not_declared",
+            capability="termination_residual_leave",
+            message=(
+                "Art. 38 and Joint Declaration 2 (school 2019-2021, p. 59): "
+                "unspent leave is payable only when service needs or an "
+                "impossibility not attributable to the worker prevented its use; "
+                "declare EmploymentPeriod.leave_cashout_eligible to pay it"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            source=None if basis.provenance is None else basis.provenance.location,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+        nil = _decision(
+            terms, CalculationStatus.PROVISIONAL, "leave_cashout_ineligible", inputs, _ZERO
+        )
+        return LeaveSettlement(account=account, decision=nil, issues=(notice,))
     if _paid_with_hours(terms, residuals):
         code = "leave_paid_with_hours"
         nil = _decision(terms, CalculationStatus.FINAL, code, inputs, _ZERO)
