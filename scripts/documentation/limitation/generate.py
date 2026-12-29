@@ -19,8 +19,8 @@ if TYPE_CHECKING:
     from ccnl_engine.limitation.scope.models import LimitationScope
 
 _INTRO = (
-    "Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il"
-    " pagamento di ogni risultato a cui si applica (`open_limitation`); il"
+    "Ogni voce è un limite noto del modello. Un limite aperto che può cambiare"
+    " gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il"
     " risultato elenca quelli che lo riguardano in `assurance.limitations`."
 )
 
