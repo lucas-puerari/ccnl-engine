@@ -68,7 +68,9 @@ PENSION_FUND_DEFAULTS: Mapping[str, FieldDefault] = {
     "PensionFundEnrolment.seniority_to_fund": absence_is_fact(
         "the conversion of the seniority increments into fund contributions "
         "is an option of the worker (Previambiente art. 65 lett. A) bis): "
-        "not exercised unless stated"
+        "not exercised unless stated; where the fund makes it the rule for "
+        "the hirings from a day (Elettrici art. 39 c. 5: 2020), the worker did "
+        "not opt for the increments"
     ),
     "PensionFundEnrolment.seniority_converted_on": absence_is_fact(
         "a new hire converts the seniority increments from the hire "

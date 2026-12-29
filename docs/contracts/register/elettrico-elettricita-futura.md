@@ -10,7 +10,7 @@
 | **Lavoratori** | 60.735 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 5 su 246 |
+| **Clausole con risposta** | 11 su 246 |
 
 [← Scheda del contratto](../elettrico-elettricita-futura.md)
 
@@ -47,7 +47,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 85 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 123 verified / 1 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -55,7 +55,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-02-11 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2027-10-01 |
 
 ## Storia dei controlli
@@ -77,6 +77,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -167,6 +168,12 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The working week and the hourly divisor, PDF pages 85 and 87 (testo integrale of 2025), on the page images.
 
     - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
+
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** Supplementary pension and increments of the workers hired from 2020: arts. 15, 39 and 46 and the protocol on pay (PDF pp. 39-42, 98-100, 109-111), the agreement of 28 September 2026, the note informative of Fopen and Pegaso.
+
+    - The file held no pension fund: a member of Fopen or Pegaso had neither the employer share nor the withholding.
+    - A member hired from 2020 was paid the two-yearly increments, which art. 39 c. 5 replaces with yearly amounts to the fund unless the worker opts for the increments.
 
 ## Minimi con descrizione
 
