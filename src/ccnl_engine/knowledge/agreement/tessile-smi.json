@@ -337,7 +337,7 @@
           },
           "page": "33-34",
           "section": "Tredicesima mensilità",
-          "quote": "nella misura annua di una mensilità della retribuzione."
+          "quote": "La frazione di mese non inferiore a due settimane verrà considerata come mese intero."
         },
         "transformation": "A month counts whole with at least two weeks (14 days); the renewal of 2024 repeats it. Renewal pp. 33-34 replace 2022 art. 93 for all workers from 2025 (renewal p. 26).",
         "extraction": {
@@ -13332,7 +13332,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "eee6b129d16ea759a19b671ee0c0162889fd9a7b522a30ae880d5bf800280db1",
+    "source_hash": "7d6adaadc7d9fd3700dd2fe6b594dd32612b5330560ea793a588c324e11e5b2c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24492,7 +24492,7 @@
         "findings": [
           "Of 342 statements, 230 were found supported, 57 incomplete, 20 contradicted, 30 a choice of reading, 3 about the program and 2 not on the pages.",
           "Contradicted and then corrected: the photogravure award of levels 3 to 6, the staggered shift premium and the sixth month of maternity (repealed from 1 January 2025), the 40 hours of the bank, the first day of interruption at 100%, parental leave that accrues, the 456 days for serious illness, the leave by seniority of the fishing net clerks and intermediates.",
-          "The incomplete statements with an effect on pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 name them.",
+          "The points of the first reading that changed the pay were corrected on the same day by gpt-6-sol: the entries that end in a1 to b10 and the ones on the photogravure award, the higher duties and the interruption name them. The other incomplete statements were not settled one by one.",
           "Still a declared reading: the amount of the photogravure award in months 19 to 24, which the text leaves out."
         ]
       }
