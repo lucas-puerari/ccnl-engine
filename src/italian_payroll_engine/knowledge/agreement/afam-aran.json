@@ -4539,6 +4539,25 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-afam-2002-2005",
+            "title": "CCNL AFAM 16 febbraio 2005",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+            "published_on": "2005-02-16"
+          },
+          "page": "54",
+          "section": "Art. 67 c. 6",
+          "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa proporzione della riduzione del trattamento economico."
+        },
+        "note": "Reading in favour of the worker: each reduced-pay day scales only its own share of the monthly rateo; days paid in full remain whole."
+      }
+    },
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
@@ -6149,7 +6168,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "c808e46d2c102a7c0de06fabfe2b7800e3e9e4ea8956e9cb2764710fd6ed3040",
+    "source_hash": "c8dc3d4ec6d498ba6059f82898c0031120679832ade7a2abe6f3504207ad4056",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

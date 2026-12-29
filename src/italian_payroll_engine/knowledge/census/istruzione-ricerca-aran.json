@@ -2772,9 +2772,12 @@
       "discriminant": "reduced_pay",
       "rule": "ccnl/istruzione-ricerca-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 80 c. 6 p. 73: EUR 71.55/month at stake for half pay on a 2027 assistant; proportional reduced-pay rateo is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_reduced_thirteenth_text.py::test_school_half_prior_rateo",
+        "tests/knowledge/italian_payroll_engine/compensation/test_reduced_thirteenth_text.py::test_criminal_event_shares"
+      ],
+      "remediation": "Art. 80 c. 6 p. 73: EUR 71.55/month at stake for half pay on a 2027 assistant. Known dated absences reduce the rateo proportionally; state the lost ratei of earlier unseen months separately."
     },
     {
       "id": "thirteenth_month_school_accrual",

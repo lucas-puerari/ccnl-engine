@@ -518,6 +518,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "reduced_pay",
+      "clause": "Art. 67",
+      "text": 3,
+      "page": 54,
+      "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa proporzione della riduzione del trattamento economico.",
+      "requirement_ids": [
+        "thirteenth_month_reduced_pay"
+      ]
+    },
+    {
       "id": "travel_allowance",
       "variant": "historic_domestic_daily_and_meals",
       "clause": "Art. 14",

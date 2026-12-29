@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 66 su 70 |
+| **Clausole con risposta** | 67 su 71 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -54,12 +54,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 101(8) | calcolata |
     | Scatti di anzianità | Art. 157 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 3 clausole, 3 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio contrattuale | Art. 149 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Tredicesima | Art. 167 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Tredicesima | Art. 67 | calcolata |
+    | Tredicesima (2 clausole) | Art. 67 | calcolata |
 
 ??? note "Orario, straordinari e turni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

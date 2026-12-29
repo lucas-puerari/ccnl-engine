@@ -7339,6 +7339,26 @@
     "enam_levels": [
       "DOCENTE_INFANZIA_PRIMARIA"
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "kind": "associazione",
+            "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
+            "published_on": "2007-11-29",
+            "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+          },
+          "page": "73",
+          "section": "Art. 80 c. 6",
+          "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa proporzione della riduzione del trattamento economico."
+        },
+        "note": "Reading in favour of the worker: each reduced-pay day scales only its own share of the monthly rateo; days paid in full remain whole."
+      }
+    },
     "accrual_rule": {
       "min_days": 15,
       "comparison": "more_than",
@@ -13400,7 +13420,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "bc7550268f0806ec7e9363cb7c74c3ccc1912515ed864fbcb0d7a1b8a513b2c6",
+    "source_hash": "415b1f58f6ff9c619b710a02c9ac722ec6aafcd187e4c59eeb51f655c1028cec",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

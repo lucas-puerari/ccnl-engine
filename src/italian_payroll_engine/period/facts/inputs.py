@@ -118,6 +118,9 @@ class PeriodFacts:
             the piecework tariffs (Comunicazione art. 54, role
             ``lavorante_a_domicilio``): it takes the place of the monthly pay.
             ``None`` is unknown: the run then has a ``missing_fact`` blocker.
+        thirteenth_reduced_ratei: Lost twelfths in earlier months whose reduced-pay
+            absences an isolated thirteenth run cannot see. Zero confirms none;
+            ``None`` leaves them unknown and triggers a nonblocking notice.
         thirteenth_shift_months: Months the worker was on shifts, of those the
             tredicesima of the run pays, a fraction above 15 days counted
             whole, for a CCNL that puts the average shift premium in it
@@ -207,6 +210,7 @@ class PeriodFacts:
     home_work: HomeWorkFacts | None = None
     solidarity_lost_tfr_pay: Decimal | None = None
     thirteenth_shift_months: int | None = None
+    thirteenth_reduced_ratei: Decimal | None = None
     fourteenth_shift_months: int | None = None
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
@@ -273,6 +277,14 @@ class PeriodFacts:
                 minimum=Decimal(0),
                 optional=True,
             )
+        require_decimal(
+            self.thirteenth_reduced_ratei,
+            "PeriodFacts.thirteenth_reduced_ratei",
+            feature=feature,
+            minimum=Decimal(0),
+            maximum=Decimal(12),
+            optional=True,
+        )
         require_decimal(
             self.hourly_pay_elements,
             "PeriodFacts.hourly_pay_elements",

@@ -75,6 +75,27 @@ def _days_share(
     return min(Decimal(count), Decimal(30)) / Decimal(30), count
 
 
+def _accrual_reading(terms: HourlyTerms) -> str:
+    """Describe the thirteenth rateo at the agreement's stated share.
+
+    Returns:
+        The nonblocking reading of the suspended employment period.
+    """
+    clause = (
+        None if terms.ccnl is None else terms.ccnl.parameters.thirteenth_reduced_pay
+    )
+    opening = (
+        "The thirteenth rateo is reduced in proportion to pay; "
+        if clause is not None and clause.enabled
+        else "The pay clause does not settle thirteenth: its ratei continue; "
+    )
+    return (
+        opening + "leave continues while employment remains in force; TFR counts "
+        "actual remuneration, not notional full salary "
+        "(art. 2120 cc. 1 and 3 c.c.)."
+    )
+
+
 def price(
     event: AbsenceEvent, terms: HourlyTerms
 ) -> tuple[AbsenceEvent, tuple[CalculationDecision, ...], tuple[CalculationIssue, ...]]:
@@ -133,14 +154,7 @@ def price(
         amount=-amount,
     )
     issues = [
-        _notice(
-            "criminal_suspension_accrual_reading",
-            "The pay clause does not settle thirteenth, leave or TFR: "
-            "ratei and leave continue while employment remains in force; "
-            "TFR counts actual remuneration, not notional full salary "
-            "(art. 2120 cc. 1 and 3 c.c.).",
-            work,
-        )
+        _notice("criminal_suspension_accrual_reading", _accrual_reading(terms), work)
     ]
     if event.ria_monthly is None:
         issues.append(

@@ -133,6 +133,26 @@ class DefaultCase:
     engine: PayrollEngine | None = None
 
 
+def _reduced_thirteenth(lost: Decimal | None) -> PeriodInput:
+    """School extra month with or without the earlier reduced-pay fact.
+
+    Returns:
+        The December thirteenth request of the same employee.
+    """
+    worker = replace(
+        CONCIA_D2,
+        ccnl_id="istruzione-ricerca-aran",
+        level_code="ASSISTENTE",
+        category=WorkerCategory.IMPIEGATO,
+    )
+    return replace(
+        regular_run(
+            12, employment=worker, facts=replace(FACTS, thirteenth_reduced_ratei=lost)
+        ),
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+
+
 def _january(
     employment: Employment = CONCIA_D2,
     *,
@@ -898,6 +918,9 @@ def _third_event_of(months: int | None) -> PeriodInput:
 
 
 DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
+    "PeriodFacts.thirteenth_reduced_ratei": (
+        DefaultCase(_reduced_thirteenth(Decimal(0)), _reduced_thirteenth(None)),
+    ),
     "Employment.prior_extra_month_amount": (
         DefaultCase(
             _studi_fourteenth(Decimal(400)),

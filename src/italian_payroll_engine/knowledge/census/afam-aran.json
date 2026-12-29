@@ -1117,6 +1117,23 @@
       "remediation": "Art. 67(4), p. 54: “un dodicesimo per ogni mese ... o frazione di mese superiore a 15 giorni”; December pays the earned twelfths."
     },
     {
+      "id": "thirteenth_month_reduced_pay",
+      "institute": "thirteenth_month",
+      "variant": "reduced_pay",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 67"
+      },
+      "discriminant": "reduced_pay",
+      "rule": "ccnl/afam-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_reduced_thirteenth_text.py::test_afam_half_rateo"
+      ],
+      "remediation": "Art. 67 c. 6 p. 54: EUR 1,523.83 monthly base in 2026 loses EUR 63.49 of its thirteenth for one month paid at 50%; earlier unknown months require the caller's lost ratei."
+    },
+    {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
       "institute": "travel_allowance",
       "variant": "historic_domestic_daily_and_meals",
