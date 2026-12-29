@@ -56,8 +56,11 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # Art. 53 CCNL 10.12.2026: the position allowance at 10 and 20 years in
     # the level from 11 December 2026 (9 levels, 2 steps).
     ("rsa-aiop", _NOT_APPLICABLE, date(2026, 12, 11)): 18,
-    # Art. 159 c. 6 CCNL 18.1.2024: the AFAM position pay from 1 May 2024.
-    ("afam-aran", _NOT_APPLICABLE, date(2024, 5, 1)): 1,
+    # Art. 159 c. 6 CCNL 18.1.2024: the AFAM position pay and the two
+    # professional assignments of the new areas, from 1 May 2024.
+    ("afam-aran", _NOT_APPLICABLE, date(2024, 5, 1)): 3,
+    # Art. 59 CCNL 18.1.2024: the ATA positions of the new areas, from 1 May 2024.
+    ("istruzione-ricerca-aran", _NOT_APPLICABLE, date(2024, 5, 1)): 4,
     (
         "dirigenza-sanitaria-medico-veterinaria-aran",
         _NOT_APPLICABLE,

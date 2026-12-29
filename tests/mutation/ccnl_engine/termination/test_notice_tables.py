@@ -146,12 +146,23 @@ def test_two_three_or_four_months_on_a_dismissal(
     assert rules.starts.value == "first_or_sixteenth"
 
 
-@pytest.mark.parametrize(
-    ("ccnl_id", "level"), [("anas", "B1"), ("universita-aran", "COLLABORATORE")]
-)
-def test_the_resignation_is_left_to_the_caller(ccnl_id: str, level: str) -> None:
+def test_the_resignation_is_left_to_the_caller() -> None:
     """No resignation band: the caller states the notice the worker gave."""
-    assert _notice(ccnl_id).band(level, _R, 61) is None
+    assert _notice("anas").band("B1", _R, 61) is None
+
+
+@pytest.mark.parametrize(
+    ("service", "months", "days"),
+    [(1, 1, 0), (60, 1, 0), (61, 1, 15), (120, 1, 15), (121, 2, 0)],
+)
+def test_the_university_halves_the_notice_of_a_resignation(
+    service: int, months: int, days: int
+) -> None:
+    """CCNL 16 October 2008 p. 32: half of two, three and four months."""
+    band = _notice("universita-aran").band("COLLABORATORE", _R, service)
+
+    assert band is not None
+    assert (band.months, band.days) == (months, days)
 
 
 @pytest.mark.census("poste-italiane-k700")
