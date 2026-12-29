@@ -1423,7 +1423,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 69 c. 6 p. 85: up to EUR 97.80/month ATA CIA at stake; missing first-ten-day accessory-pay cut for daily medical leave."
+      "remediation": "Art. 69 c. 6 p. 85: up to EUR 97.80/month CIA at stake; daily medical leave lacks first-ten-day accessory-pay deduction."
     },
     {
       "id": "medical_leave_ata_hourly",
@@ -1537,9 +1537,11 @@
       "discriminant": "dsga_cap_100",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 89 PDF p. 80: up to EUR 2,695 for 100 hours at 26.95/hour; no annual DSGA overtime counter/cap in payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_fund_authorized_dsga_hours_up_to_annual_limit"
+      ],
+      "remediation": "Art. 89 p. 80: \"massimo di 100 ore annue\" from the school fund; authorized DSGA hours pay the E1.7 functionary rate, EUR 20.35/hour."
     },
     {
       "id": "overtime_overseas_teaching",
@@ -1810,9 +1812,11 @@
       "discriminant": "overseas_bereavement_site_full",
       "rule": "ccnl/istruzione-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2007 Art. 124 p. 104: \"per intero\"; up to EUR assigned personal allowance/month at stake. Overseas allowance and bereavement linkage are absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_bereavement_keeps_assigned_personal_allowance"
+      ],
+      "remediation": "Art. 124 p. 104: \"per intero\"; the assigned monthly personal allowance remains in pay on bereavement leave."
     },
     {
       "id": "paid_leave_overseas_personal_site_half",
@@ -1825,9 +1829,11 @@
       "discriminant": "overseas_personal_site_half",
       "rule": "ccnl/istruzione-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2007 Art. 124 p. 104: \"misura del 50%\"; up to EUR half assigned personal allowance/month at stake. Overseas allowance leave proration is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_overseas_personal_leave_pays_half_the_assigned_allowance"
+      ],
+      "remediation": "Art. 124 p. 104: \"misura del 50%\"; the assigning body states the half allowance payable as an event."
     },
     {
       "id": "paid_leave_school_abroad_site_allowance",
@@ -2365,9 +2371,11 @@
       "discriminant": "disciplinary_delay",
       "rule": "ccnl/istruzione-ricerca-aran:seniority_progression",
       "calculation": "seniority_progression",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 79 p. 72 (2007): suspension delays a step one or two years. EUR 168.09/month at the 2027 assistant ninth-year step; suspension-based delay is absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_eight_clauses_text.py::test_school_delayed_step_uses_credited_seniority"
+      ],
+      "remediation": "Art. 79 p. 72: \"un anno di ritardo\"; the employer records credited seniority after the discretionary suspension deferral, retaining the lower step."
     },
     {
       "id": "seniority_progression_school_union_secondment",
@@ -2755,7 +2763,7 @@
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 80 c. 6 p. 73 (2007): half-pay should halve the rateo; EUR 71.55/month for a 2027 assistant. General reduced-pay-period share is absent."
+      "remediation": "Art. 80 c. 6 p. 73: EUR 71.55/month at stake for half pay on a 2027 assistant; proportional reduced-pay rateo is absent."
     },
     {
       "id": "thirteenth_month_school_accrual",
@@ -2836,9 +2844,11 @@
       "discriminant": "school_ata_35_hours",
       "rule": "ccnl/istruzione-ricerca-aran:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for working_time_school_ata_35_hours established in the school-only bundle/engine. Implement Art. 55 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_selected_ata_35_hours_keeps_full_monthly_pay"
+      ],
+      "remediation": "Art. 55 cc. 1-2 p. 57: \"35 ore settimanali\"; school-selected ATA at 35 full-time hours retains the entire monthly salary."
     },
     {
       "id": "workplace_injury_school",
@@ -2851,9 +2861,11 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.insured_absence.injury encodes 100% integration for school injury; engine reads this field. Verify every applicable cell against Art. 20, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for workplace_injury_school; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_35_hours_injury_text.py::test_school_injury_continues_entire_fixed_pay"
+      ],
+      "remediation": "Art. 20 cc. 1, 3 p. 32: \"intera retribuzione\"; the injury event retains all fixed pay through recovery, including waiting days."
     }
   ]
 }
