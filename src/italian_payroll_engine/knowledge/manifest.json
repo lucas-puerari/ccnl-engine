@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f589bfa59a22453e30d70677a515b85ae4e947eec7f8590f806229976ce54fdb",
+      "source_hash": "e4148fca57ab17b84cd62bb17afcc37c08d286ec34aed3fe99f32dd6322f0eff",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-aran.json.gz"

@@ -177,6 +177,7 @@ from italian_payroll_engine.seniority.inputs import (
 )
 from italian_payroll_engine.severance.advance.inputs import TfrAdvanceEvent
 from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
 from italian_payroll_engine.tax_credit.foreign.inputs import (
@@ -281,6 +282,7 @@ _EVENTS: dict[type, WorkEvent] = {
         ),
         MonthlyRateiEvent(_DAY),
         DisciplinaryFineEvent(_DAY, Decimal("12.50"), unjustified_absence=True),
+        MedicalVisitEvent(_DAY, hours=Decimal(2), used_hours=Decimal(4)),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),
