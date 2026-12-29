@@ -50,7 +50,7 @@ demo/
 
 scripts/
 ├── architecture/  check.py  baseline.json
-├── provenance/    check.py  assign.py  demote.py  rules.py  baseline.json
+├── provenance/    check.py  assign.py  rules.py  baseline.json
 │   ├── evidence/  check.py
 │   ├── fiscal/    rules.py
 │   └── label/     check.py
@@ -72,7 +72,7 @@ docs/examples/
 ```
 
 A script is named after its action (`check`, `build`, `generate`,
-`update`, `diff`, `assign`, `demote`, `report`, `test`) or after a role.
+`update`, `diff`, `assign`, `report`, `test`) or after a role.
 The reading order of the examples lives in the documentation index.
 
 ## Test tree

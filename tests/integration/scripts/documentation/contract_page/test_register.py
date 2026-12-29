@@ -1,38 +1,18 @@
-"""Unit tests for the documentation generator helpers.
+"""The helpers of the technical register read the latest period of a value.
 
-Targets field-name bugs since corrected: ``_latest_value`` and
-``_latest_date`` previously sorted and read by ``"from"`` instead of
-``"valid_from"``; apprenticeship periods must all be shown in order.
+``_latest_value`` and ``_latest_date`` sort by ``valid_from``: an earlier
+version read ``"from"`` and picked the wrong period.
 """
 
 from __future__ import annotations
 
-import importlib.util
-import sys
-from pathlib import Path
 from typing import Any
 
-# ---------------------------------------------------------------------------
-# Import gen_contract_pages via importlib to avoid sys.path manipulation that
-# would cause mypy to see the file under two different module names.
-# ---------------------------------------------------------------------------
-_MOD_PATH = (
-    Path(__file__).parents[6]
-    / "scripts"
-    / "documentation"
-    / "contract_page"
-    / "generate.py"
+from scripts.documentation.contract_page.register import (
+    _latest_date,
+    _latest_value,
+    _render_sources,
 )
-_spec = importlib.util.spec_from_file_location("gen_contract_pages", _MOD_PATH)
-assert _spec is not None
-assert _spec.loader is not None
-_gen = importlib.util.module_from_spec(_spec)
-sys.modules.setdefault("gen_contract_pages", _gen)
-_spec.loader.exec_module(_gen)
-_latest_value = _gen._latest_value
-_latest_date = _gen._latest_date
-_render_one_track = _gen._render_one_track
-_render_sources = _gen._render_sources
 
 
 def _period(valid_from: str, amount: str) -> dict[str, Any]:
@@ -95,27 +75,6 @@ class TestLatestDate:
 
 
 # ---------------------------------------------------------------------------
-# Apprenticeship phases
-# ---------------------------------------------------------------------------
-
-
-def test_track_shows_every_period() -> None:
-    """Every phase has month bounds and remuneration."""
-    result = _render_one_track({
-        "name": "Track",
-        "type": "percentage",
-        "destination_levels": ["3"],
-        "periods": [
-            {"months_from": 0, "months_until": 9, "percentage": "0.85"},
-            {"months_from": 9, "months_until": None, "percentage": "1.00"},
-        ],
-    })
-    assert "| 0 | 9 | 0.85 |" in result
-    assert "| 9 | end of track | 1.00 |" in result
-    assert "Destination levels: `3`" in result
-
-
-# ---------------------------------------------------------------------------
 # _render_sources
 # ---------------------------------------------------------------------------
 
@@ -136,4 +95,4 @@ class TestRenderSources:
             {"title": "C"},
         ])
         assert "](" not in table
-        assert table.count("not available") == 3
+        assert table.count("non disponibile") == 3

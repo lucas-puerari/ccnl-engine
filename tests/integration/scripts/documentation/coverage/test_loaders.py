@@ -9,6 +9,7 @@ from __future__ import annotations
 from ccnl_engine.capability.loaders import (
     load_capability_catalog,
 )
+from scripts.documentation.coverage.listing import render_contracts_index
 from scripts.documentation.coverage.loaders import (
     SCOPES,
     build_coverage_report,
@@ -16,7 +17,7 @@ from scripts.documentation.coverage.loaders import (
     capability_scope,
     coverage_cells,
     latest_catalog_year,
-    render_contracts_index,
+    render_register_index,
 )
 
 
@@ -27,9 +28,8 @@ def test_index_rows_are_the_derived_cells() -> None:
     report = build_coverage_report(year)
     cells = {c.meta.ccnl_id: coverage_cells(catalog, c) for c in bundled_ccnls()}
     assert {row.ccnl_id: row.cells for row in report.ccnl_rows} == cells
-    page = render_contracts_index(report, year)
-    assert "Coverage %" not in page
-    assert "| Core | Limits | Sources (v / d / a / m) | Clauses | Readiness |" in page
+    page = render_register_index(report, year)
+    assert "| Base | Limiti | Fonti (v / d / p / m) | Clausole | Verifica |" in page
 
 
 def test_ccnl_limits_and_sources() -> None:
@@ -61,7 +61,7 @@ def test_every_capability_has_one_scope_listed_once() -> None:
     """The page lists each registry capability under exactly one scope."""
     year = latest_catalog_year()
     catalog = load_capability_catalog(year)
-    page = render_contracts_index(build_coverage_report(year), year)
+    page = render_register_index(build_coverage_report(year), year)
 
     for entry in catalog.capabilities:
         assert capability_scope(entry) in SCOPES
@@ -92,11 +92,20 @@ def test_index_leads_with_the_readiness_split() -> None:
     """The page states the tier counts before the total, from the data."""
     year = latest_catalog_year()
     report = build_coverage_report(year)
-    page = render_contracts_index(report, year)
+    page = render_contracts_index(report)
     human = sum(row.readiness == "human_verified" for row in report.ccnl_rows)
     ai = sum(row.readiness == "ai_verified" for row in report.ccnl_rows)
     draft = sum(row.readiness == "draft" for row in report.ccnl_rows)
     split = page.index(
-        f"**{human} verified by a person, {ai} verified by AI, {draft} drafts.**"
+        f"{len(report.ccnl_rows)} contratti: {human} verificati da una persona,"
+        f" {ai} verificati da AI, {draft} in bozza."
     )
-    assert split < page.index("bundled contract configurations in all")
+    assert split < page.index("| Contratto |")
+
+
+def test_the_largest_contract_comes_first_with_its_card() -> None:
+    """A reader finds the contracts with most workers at the top."""
+    page = render_contracts_index(build_coverage_report(latest_catalog_year()))
+    rows = [line for line in page.splitlines() if line.startswith("| [")]
+    assert "](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 |" in rows[0]
+    assert "](metalmeccanico-federmeccanica.md) | 1.584.560 |" in rows[1]

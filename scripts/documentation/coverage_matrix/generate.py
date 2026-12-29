@@ -1,4 +1,7 @@
-"""Regenerate docs/contracts/index.md from the knowledge-base JSON files.
+"""Regenerate the two lists of contracts from the knowledge-base JSON files.
+
+``docs/contracts/index.md`` is for readers, ``register/index.md`` for
+whoever maintains the data.
 
 Run with::
 
@@ -19,10 +22,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from scripts.documentation.coverage.listing import render_contracts_index
 from scripts.documentation.coverage.loaders import (
     build_coverage_report,
     latest_catalog_year,
-    render_contracts_index,
+    render_register_index,
 )
 
 _DATE_LINE_RE = re.compile(r"<!-- generated: \d{4}-\d{2}-\d{2} -->\n?")
@@ -35,21 +39,31 @@ def _strip_date(text: str) -> str:
 check_mode = "--check" in sys.argv
 year = latest_catalog_year()
 report = build_coverage_report(year)
-root = Path(__file__).resolve().parents[3]
-contracts_index = root / "docs" / "contracts" / "index.md"
-generated = render_contracts_index(report, year)
+contracts = Path(__file__).resolve().parents[3] / "docs" / "contracts"
+pages = {
+    contracts / "index.md": render_contracts_index(report),
+    contracts / "register" / "index.md": render_register_index(report, year),
+}
 
 if check_mode:
-    committed = contracts_index.read_text(encoding="utf-8")
-    if _strip_date(generated) != _strip_date(committed):
-        print("docs/contracts/index.md is out of date.", file=sys.stderr)
+    stale = [
+        path
+        for path, text in pages.items()
+        if not path.exists()
+        or _strip_date(text) != _strip_date(path.read_text(encoding="utf-8"))
+    ]
+    if stale:
+        for path in stale:
+            print(f"{path} is out of date.", file=sys.stderr)
         print(
             "Run: uv run python scripts/documentation/coverage_matrix/generate.py",
             file=sys.stderr,
         )
         print("and commit the result.", file=sys.stderr)
         sys.exit(1)
-    print(f"OK — docs/contracts/index.md is up to date ({len(report.ccnl_rows)} CCNL).")
+    print(f"OK: both contract lists are up to date ({len(report.ccnl_rows)} CCNL).")
 else:
-    contracts_index.write_text(generated, encoding="utf-8")
-    print(f"Written {contracts_index} ({len(report.ccnl_rows)} CCNL)")
+    for path, text in pages.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        print(f"Written {path} ({len(report.ccnl_rows)} CCNL)")

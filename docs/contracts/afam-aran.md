@@ -1,169 +1,128 @@
 # CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 1.254.737 |
 |---|---|
-| **CNEL code** | `S305` |
-| **Sector** | Pubblica Amministrazione |
-| **Family** | `pubblico-impiego` |
-| **Tax sector** | `pubblica-amministrazione` |
-| **Last renewal** | 2026-07-01 |
-| **Workers** | 1,254,737 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 13 of 47 |
+| **Codice CNEL** | S305 |
+| **Ultimo rinnovo** | 1° luglio 2026 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 13 su 47 |
+| **Ultimo controllo** | 24 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - ARAN
-    - CISL FSUR
-    - FLC CGIL
-    - UIL SCUOLA RUA
-    - SNALS CONFSAL
-    - GILDA UNAMS
-    - ANIEF
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
 
-## Coverage
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **DOCENTE PRIMA FASCIA** | 2.523,41 € | 2.569,53 € | +46,12 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=DOCENTE_PRIMA_FASCIA&shown=2523.41+from+2026-01-01%3B+2569.53+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ELEVATA QUALIFICAZIONE** | 2.221,27 € | 2.261,86 € | +40,59 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ELEVATA_QUALIFICAZIONE&shown=2221.27+from+2026-01-01%3B+2261.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **RICERCATORE** | 2.020,14 € | 2.055,65 € | +35,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=RICERCATORE&shown=2020.14+from+2026-01-01%3B+2055.65+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **FUNZIONARIO** | 1.959,58 € | 1.995,39 € | +35,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=FUNZIONARIO&shown=1959.58+from+2026-01-01%3B+1995.39+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTE** | 1.698,52 € | 1.729,56 € | +31,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ASSISTENTE&shown=1698.52+from+2026-01-01%3B+1729.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORE** | 1.523,83 € | 1.551,68 € | +27,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=OPERATORE&shown=1523.83+from+2026-01-01%3B+1551.68+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 33.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Cosa prevede il contratto
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-## Assurance
+??? note "Paga base: 6 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assegno ad personam | Art. 176(2) | non ancora calcolata |
+    | Indennità per sospensione cautelare | Art. 27(7)-(9) | non ancora calcolata |
+    | Minimo tabellare | Art. 16, Tabella D2 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 175, Tabella E3.3 | non cambia la busta paga |
+    | Minimo tabellare | Art. 176, Tabella E3.1 | non cambia la busta paga |
+    | Minimo tabellare | Art. 31, Tabella D2 | calcolata, lettura da confermare |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 26 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+??? note "Scatti e premi di anzianità: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 101(8) | non ancora calcolata |
+    | Scatti di anzianità | Art. 157 | calcolata, lettura da confermare |
 
-## Freshness
+??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Tredicesima | Art. 67 | calcolata, lettura da confermare |
 
-| | |
-|---|---|
-| **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-01-01 |
+??? note "Orario, straordinari e turni: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Straordinario | Art. 37 | calcolata, lettura da confermare |
 
-## Review history
+??? note "Ferie, permessi e congedi: 11 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Anno sabbatico retribuito | Art. 29 | non ancora calcolata |
+    | Congedo per vittime di violenza | Art. 17(1),(3)-(5),(9) | calcolata |
+    | Ferie | Art. 9 | calcolata, lettura da confermare |
+    | Ferie | Art. 9(2)-(5) | calcolata, lettura da confermare |
+    | Ferie | Art. 9(5) | non ancora calcolata |
+    | Ferie | Art. 9(6) | non ancora calcolata |
+    | Permessi per matrimonio e lutto | Art. 10 | non ancora calcolata |
+    | Permessi per visite mediche | Art. 104(1)-(7) | non ancora calcolata |
+    | Permessi per visite mediche | Art. 170 | non ancora calcolata |
+    | Permessi personali e familiari | Art. 102(1),(3)-(4) | non ancora calcolata |
+    | Permessi personali e familiari | Art. 168 | non ancora calcolata |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-12 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-12 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+??? note "Malattia e infortunio: 4 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 15 | non ancora calcolata |
+    | Malattia | Art. 11 | calcolata, lettura da confermare |
+    | Malattia | Art. 11(9) | non ancora calcolata |
+    | Malattia | Art. 13 | non ancora calcolata |
 
-??? note "Review 2026-10-12: claude-opus-5-5"
-    **Scope:** Tabellare and seniority bands of the AFAM staff, 2024-2027.
+??? note "Maternità, paternità e famiglia: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 150(2) | calcolata |
+    | Congedo parentale | Art. 150(3) | calcolata |
+    | Congedo per malattia del figlio | Art. 150(4) | calcolata |
+    | Permessi legge 104 | Art. 169 | calcolata |
 
-    - New file for the AFAM staff of the comparto Istruzione e Ricerca: Tabella D2 of the CCNL 2022-2024 and 2025-2027, read on the ARAN texts.
+??? note "Indennità, trasferte e rimborsi: 14 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di posizione | Art. 159(6) | non ancora calcolata |
+    | Indennità di posizione | Art. 18, Tabelle D3-D6 | calcolata, lettura da confermare |
+    | Indennità di responsabilità | Art. 161 | non ancora calcolata |
+    | Indennità di trasferta | Art. 14 | non cambia la busta paga |
+    | Indennità individuale | Art. 174, Tabella E3.7 | non cambia la busta paga |
+    | Indennità individuale | Art. 18, Tabelle D3-D6 | calcolata, lettura da confermare |
+    | Indennità individuale | Art. 69 | calcolata, lettura da confermare |
+    | Indennità individuale | Tabella D6 | calcolata |
+    | Indennità professionale | Art. 174, Tabella E3.5 | non cambia la busta paga |
+    | Indennità professionale | Art. 175, Tabella E3.4 | non cambia la busta paga |
+    | Indennità professionale | Art. 177, Tabella E3.2 | non ancora calcolata |
+    | Indennità professionale (2 clausole) | Art. 18, Tabelle D3-D6 | calcolata, lettura da confermare |
+    | Indennità professionale | Tabella D3 | calcolata |
 
-??? note "Review 2026-10-12: claude-opus-5-5"
-    **Scope:** AFAM allowances, Tabelle D3-D6 of the CCNL 2022-2024 and 2025-2027.
+??? note "Part-time e contratti a termine: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 42 | calcolata, lettura da confermare |
 
-    - The AFAM allowances were a limitation (afam_allowances_missing): RPD, RPR, CIA and the retribuzione di posizione are now paid, the 2024 amounts derived from the increments of the CCNL 2022-2024.
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 101(3) | non ancora calcolata |
 
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The notice clause (Art. 16 CCNL 16 febbraio 2005, Termini di preavviso (raccolta ARAN 2017), p. 27).
+??? note "Fine del rapporto e TFR: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 16 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 17(2) | calcolata, lettura da confermare |
 
-    - Notice bands by level, category and service checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice.
+## Per saperne di più
 
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Fondo Espero scheda 'I destinatari e i contributi' (PDF p. 1 and 3), read on the page image.
-
-    - Added Fondo Espero for the AFAM staff, 1% + 1%.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 16 of the CCNL of 16 February 2005 (PDF p. 27): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
-
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause is not reproduced with a clause on the pay of the indemnity: the rateo rests on the civil code. The amount does not change.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - Not verifiable: the only text at hand, the ARAN collection of 2017, gives the terms (art. 16) and names the indemnity (art. 11 c. 4) but no pay for it, no debt of the worker and no TFR rule.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Leaves the administration pays itself: CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 2 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 3 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 150 c. 4 (congedi dei genitori); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 169 c. 1 (permessi previsti da particolari disposizioni di legge).
-
-    - The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL AFAM 2002-2005, 16 febbraio 2005, Art. 10 cc. 3 and 5 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.
-
-    - Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `DOCENTE_PRIMA_FASCIA` | Docente di prima fascia | € 2,569.53 | 2027-01-01 |
-| `ELEVATA_QUALIFICAZIONE` | Area delle Elevate Qualificazioni | € 2,261.86 | 2027-01-01 |
-| `RICERCATORE` | Ricercatore | € 2,055.65 | 2027-01-01 |
-| `FUNZIONARIO` | Area dei Funzionari | € 1,995.39 | 2027-01-01 |
-| `ASSISTENTE` | Area degli Assistenti | € 1,729.56 | 2027-01-01 |
-| `OPERATORE` | Area degli Operatori | € 1,551.68 | 2027-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 36 months
-
-**Maximum:** 6 increments
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| CCNL 2025-2027 sui principali aspetti del trattamento economico, signed definitively on 1 July 2026 by ARAN and every union of the comparto. Tabella A2 (pp. 18-19): tabellare from 1.1.2025, 1.1.2026, 1.1.2027. | altro | 2026-07-01 | [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) |
-| CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
-| CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
-| CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
-
-??? note "Coverage notes"
-    SCOPE: staff of the AFAM institutions (accademie, conservatori, ISIA): Aree Operatori, Assistenti, Funzionari, Elevate Qualificazioni (new classification of art. 165 CCNL 18/1/2024 from 1.5.2024, allegato J), docenti di prima fascia and ricercatori, with seven bands of anzianità di servizio (Tabella D2 of the CCNL 2022-2024 and 2025-2027) as seniority steps, from 1.1.2024.
-    
-    SHARED RULES, verified for the AFAM staff (review of 2026-11-15): the AFAM section of the CCNL 18/1/2024 keeps the earlier AFAM CCNLs where not replaced (art. 1 c. 16). Ferie: 32 working days on 6 days (28 on 5), 30 (26) in the first 3 years of service (CCNL AFAM 16/2/2005 art. 9 cc. 2-5, as replaced by art. 6 CCNL 4/8/2010; sha256 32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59, p. 8): as leave_rules. Sickness: 18 months of comporto over the triennio, 9 months at 100%, 3 at 90%, 6 at 50% (art. 11 cc. 1-2, 8, p. 10): as sickness_rules. The 4 days of rest of the festività soppresse (art. 9) and the 18 hours of permits for personal reasons (art. 4 c. 2 CCNL 2010; art. 168 CCNL 2024) are leave taken, with no pay effect: not modelled. Overtime of the technical-administrative staff is paid as set by the local integrative bargaining (art. 34 c. 4, p. 25): no national rate.
-    
-    PENSION FUND: the AFAM staff join the Fondo Scuola Espero ('compresi i dipendenti dell'AFAM'), 1% + 1% for public employees (employer_funds ESPERO), per the fund's scheda of 28/10/2026.
-    
-    ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/afam-aran.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/afam-aran.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/afam-aran/example.py"
-```
+- [Registro tecnico](register/afam-aran.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

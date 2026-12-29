@@ -1,0 +1,601 @@
+# Registro tecnico: CCNL Edilizia e Affini Artigianato
+
+| | |
+|---|---|
+| **Codice CNEL** | `F015` |
+| **Settore** | edilizia |
+| **Famiglia** | `edilizia` |
+| **Settore fiscale** | `artigianato` |
+| **Ultimo rinnovo** | 2025-05-20 |
+| **Lavoratori** | 178.173 |
+| **Versione delle regole** | `2026.2` |
+| **Verifica** | 🤖 Verificato da AI |
+| **Clausole con risposta** | 208 su 208 |
+
+[← Scheda del contratto](../edilizia-artigianato-cna.md)
+
+??? note "Firmatari"
+    - CNA Costruzioni
+    - ANAEPA-Confartigianato
+    - FIAE-Casartigiani
+    - Feneal-UIL
+    - Filca-CISL
+    - Fillea-CGIL
+
+## Copertura
+
+Dal registro delle capacità del motore. Le funzioni che dipendono da un evento e quelle fuori dai dati di ingresso sono uguali per tutti i contratti: vedi la [matrice](../capability-matrix.md).
+
+| | Calcolo di base di un contratto |
+|---|---|
+| ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
+| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+
+| | |
+|---|---|
+| **Calcolo di base** | ⚠️ |
+| **Limiti di questo contratto** | base_salary |
+
+Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+
+## Affidabilità
+
+| Aspetto | Valore | Cosa dice |
+|---|---|---|
+| **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
+| **Provenienza delle regole** | 117 verified / 17 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Verifica** | 🤖 Verificato da AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+
+## Aggiornamento
+
+| | |
+|---|---|
+| **Ultimo rinnovo** | 2025-05-20 |
+| **Ultimo controllo** | 2026-12-27 |
+| **Ultimo aumento noto** | 2028-01-01 |
+
+## Storia dei controlli
+
+| Data | Chi ha controllato | Esito |
+|---|---|---|
+| 2026-09-18 | maintainer (human) | confirmed |
+| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-08 | gpt-6-sol (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | gpt-6-sol (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-06 | claude-opus-5-5 (ai) | confirmed |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | confirmed |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+
+??? note "Controllo 2026-09-18: maintainer"
+    **Ambito:** Whole file. The values checked were not recorded.
+
+    - The review recorded no list of the documents it read.
+
+??? note "Controllo 2026-11-07: claude-opus-5-5"
+    **Ambito:** The monthly values of the levels against the primary tables (text layer).
+
+    - 28 values found verbatim on the cited pages and marked verified; 1 left as they were (derived or not on a text page).
+
+??? note "Controllo 2026-11-08: gpt-6-sol"
+    **Ambito:** Data fixes proposed by one session from the signed text and confirmed by a second independent session.
+
+    - Closed contractual_fund_uncovered.
+
+??? note "Controllo 2026-11-08: claude-opus-5-5"
+    **Ambito:** FSBA ordinary contribution, art. 3 of the 2024 regulation, read on the text layer (analysis by a separate model session).
+
+    - Added parameters.solidarity_fund FSBA: 0.45%+0.15% up to 15 employees, 0.75%+0.25% above, on the INPS base, fixed terms included.
+
+??? note "Controllo 2026-11-08: claude-opus-5-5"
+    **Ambito:** Art. 65 loyalty premium on cached consolidated PDF page 93.
+
+    - Annual anniversary award for clerical employees after twenty years; termination pro rata remains unmodelled.
+
+??? note "Controllo 2026-11-08: gpt-6-sol"
+    **Ambito:** Art. 65, the elements of the monthly pay and the TFR article, against the loyalty premium encoding, by a separate model session.
+
+    - Confirmed the 20 years, the anniversary and the one monthly pay.
+    - Corrected: the TFR article is art. 70; the excluded conventional seniority and the 29 February anniversary are recorded as limitation loyalty_service_count.
+
+??? note "Controllo 2026-11-09: claude-opus-5-5"
+    **Ambito:** INPS circular 76/2022 p. 7 CIGO activity rates and apprentices.
+
+    - Artisan construction operai owe 4.70% CIGO and office staff owe the 1.70%/2.00% headcount rate.
+
+??? note "Controllo 2026-11-09: claude-opus-5-5"
+    **Ambito:** Art. 65 uninterrupted actual service and hire anniversary against the cached PDF page 93.
+
+    - A separate actual uninterrupted service start can exclude conventional military seniority without moving the hire anniversary; the common-year leap-day anniversary remains unspecified.
+
+??? note "Controllo 2026-11-10: claude-opus-5-5"
+    **Ambito:** Art. 65 whole-month loyalty twelfths on non-disciplinary dismissal, checked against the cached PDF text layer, page 93.
+
+    - After the preceding earned award, the clause pays whole-month twelfths on dismissal not for disciplinary reasons.
+
+??? note "Controllo 2026-11-14: claude-opus-5-5"
+    **Ambito:** INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session.
+
+    - The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed.
+
+??? note "Controllo 2026-11-15: claude-opus-5-5"
+    **Ambito:** Comporto of several illnesses of the operai, against the research of a separate model session; quote checked on the source text.
+
+    - Added the operai comporto windows (9 months in 20, 12 in 24 above three and a half years).
+
+??? note "Controllo 2026-11-15: claude-opus-5-5"
+    **Ambito:** Comporto of several illnesses of the impiegati of art. 66, OCR of the scanned source, against the research of a separate model session.
+
+    - Added the impiegato and quadro windows of several illnesses; the comporto of one illness and the reduced pay months stay a limitation.
+
+??? note "Controllo 2026-11-15: claude-opus-5-5"
+    **Ambito:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: bands[0:holiday], bands[1:night], bands[2:day_shift], bands[3:night_shift], bands[6:night_holiday], bands[7:sunday], bands[8:rest_day], bands[9:saturday_sixth_day], bands[10:holiday], bands[11:night], bands[12:night_shift], bands[13:night_holiday].
+    - Left out: bands[4:night]: quote skipped; bands[5:night]: quote skipped; travel: kind share applied by hand.
+
+??? note "Controllo 2026-11-16: claude-opus-5-5"
+    **Ambito:** Apprentice pay (regolamento apprendistato, art. 7, PDF p. 168): the elements the percentage applies to, read in the cited file by sha256.
+
+    - apprenticeship_pct_relevant CONTINGENZA = true: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.
+    - apprenticeship_pct_relevant EDR = false: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.
+    - apprenticeship_pct_relevant IND_FUN = false: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.
+    - Clause: La retribuzione dell’apprendista è determinata mediante l’applicazione delle per-
+centuali sottoindicate sul minimo di paga, indennità di contingenza, indennità
+territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore
+
+??? note "Controllo 2026-11-28: claude-opus-5-5"
+    **Ambito:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base.
+    - Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand.
+
+??? note "Controllo 2026-12-04: claude-opus-5-5"
+    **Ambito:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base.
+    - Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand.
+
+??? note "Controllo 2026-12-05: claude-opus-5-5"
+    **Ambito:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
+
+    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+
+??? note "Controllo 2026-12-05: claude-opus-5-5"
+    **Ambito:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base.
+    - Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand.
+
+??? note "Controllo 2026-12-05: claude-opus-5-5"
+    **Ambito:** Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.
+
+    - 10 bands had no hours_paid_apart.
+
+??? note "Controllo 2026-12-06: claude-opus-5-5"
+    **Ambito:** The INPS rates of the artigianato employees item by item against the statutes, the INPS tables of 2007 and the INPS circulars 140/2012, 70/2023 and 3/2006.
+
+    - INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, INPS circ. 76/2022) is added through meta.cigo_activities. Resting only on the derivation: the IVS split, the gross CUAF 0.43, the maternità 0.46 and the malattia 2.22.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** Whether the FSBA applies to an artisan construction employer, which pays the CIGO of the edili.
+
+    - An employer of the construction activity paid both the CIGO of the edili (4.70% operai, 1.70% impiegati) and the FSBA (0.60%, 1.00% above 15). Art. 10 c. 1 lett. m puts 'imprese industriali e artigiane dell'edilizia e affini' under the CIGO; art. 26 c. 1 sets up the funds 'per i settori che non rientrano nell'ambito di applicazione del Titolo I' and art. 27 is its alternative for the artigianato: the run now drops the fund for an activity of meta.cigo_activities.
+    - Above 15 employees such an employer, covered by no fund, owes the CIGS (art. 20 c. 3-bis: 'datori di lavoro non coperti dai fondi di cui agli articoli 26, 27 e 40 e che [...] abbiano occupato mediamente più di quindici dipendenti'), 0.90% with 0.30% on the worker (art. 23 c. 1-bis), absent from the artigianato tables: now added. Apprentices keep the CIGO only.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** Operai and impiegati of the artisan construction text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base and the overtime bands by category, against the signed text of 20 May 2025.
+
+    - additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 63 tredicesima, Art. 64 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 21.
+    - The operai were paid by the month without the 4.95% riposi annui (Art. 7) and the 18.5% Cassa Edile accrual (Art. 21, net 14.20% of Allegato B): now paid by the hour like edilizia-ance.
+    - The overtime bands (25% day, 50% night, 50% holiday, from a web page) were wrong: Art. 22 pays the operai 35%, 40% at night, 55% on holidays and 70% at night on holidays, Art. 57 the impiegati 35%, 47%, 55% and 70%.
+    - The hourly base of the supplements took the scatti and the EDR: Art. 57 lists Art. 48 items 1-4, 7 and 8, without the scatti (item 6), and neither article lists the EDR.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The anniversary of a hire on 29 February for the premio fedeltà of Art. 65.
+
+    - The CCNL is silent; art. 2963 c.c., to which art. 1187 c.c. sends the terms of the obligations, ends a term on the last day of a month that lacks the day: 28 February, the earlier payment, as the engine already does (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The holidays falling on a Sunday and 4 November, impiegati and operai.
+
+    - The file had no clause for the holidays on a Sunday: Art. 61 pays the impiegati 1/25 of the monthly pay for each holiday of lett. b) and c) on a Sunday, Art. 47 lett. B 1/25 in November for 4 November.
+    - The operai paid by the hour are paid each holiday as hours (Art. 20: 8 hours 'a norma di legge', on a Sunday too in the worker-favourable reading; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)): the engine no longer adds the Sunday quota of the monthly pay on top of the hours of the holiday treatment.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The sickness of the operai (Art. 27) and of the impiegati (Art. 66) against the signed text.
+
+    - The operai took a full employer integration for 180 days from a web page: Art. 27 pays the hourly coefficients of the edili on top of the INPS indemnity, as edilizia-ance.
+    - The impiegati kept 180 days in full for every seniority: Art. 66 keeps 6, 9 or 12 months with 50% and 75% steps; point 2) is 9 months, the single comporto under the 12 months of several illnesses less the three extra months.
+    - The pay of the three extra months of several illnesses is not modelled (limitation impiegati_sickness_extra_months).
+    - The absences were counted by 26 days from a web page: Art. 48 and Art. 14 set the hourly quota at 1/173, the day at 8 hours.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The trasferta of the operai (Art. 24 A) and of the impiegati (Art. 58).
+
+    - The file had no travel allowance: Art. 24 A pays the operai 10% of the hourly elements, none with an overnight stay; Art. 58 pays the impiegati 15% of the documented board and lodging, or of the meals of a whole day away.
+    - The 10% of the operai is read per hour worked (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 21, Art. 27, Art. 28, Allegato B) against the FENEAL text of 22 December 2025.
+
+    - The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato B rates on the normal hours of the day.
+    - A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The daily injury treatment of the operai (Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale) against the text (text layer).
+
+    - An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 1 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer.
+
+??? note "Controllo 2026-12-07: claude-opus-5-5"
+    **Ambito:** The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the FENEAL text of 22 December 2025.
+
+    - The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. The first month is 31 days (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
+    - The single comporto from two to six years of seniority is 9 months, as the text reads (maintainer decision of 2026-12-07).
+
+??? note "Controllo 2026-12-08: claude-opus-5-5"
+    **Ambito:** The INPS treatment of the sums paid to the Cassa Edile Artigiana (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (FENEAL text of 22 December 2025, Art. 43 (PDF p. 76), text layer).
+
+    - The INPS base of an operaio was missing 15% of the Cassa Edile Artigiana contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).
+    - An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base.
+
+??? note "Controllo 2026-12-08: claude-opus-5-5"
+    **Ambito:** The 15% of the Cassa Edile sums on the quote di adesione contrattuale the caller states with a BilateralFundEvent, against the Cassa documents that leave them out (Alessandria note alla tabella operai of March 2026, p. 1; Brescia contributi of January 2026, p. 2; text layer, sha256 checked).
+
+    - Every event of an operaio took the 15%, quote di adesione contrattuale included; now an event stated with in_cassa_edile_share false takes no share, so the quote keep their withholding and stay out of the INPS base (user decision of 2026-12-08).
+
+??? note "Controllo 2026-12-10: claude-opus-5-5"
+    **Ambito:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
+
+    - Two texts called the 4.95% on short-illness waiting days and the Cassa Edile accrual on sick days unmodelled (limitation cassa_edile_sickness_accrual, removed); they are the absence rules of RIPOSI_ANNUI and CASSA_EDILE.
+
+??? note "Controllo 2026-12-10: claude-opus-5-5"
+    **Ambito:** The worker's share of the sums paid to the Cassa Edile in the INPS base (L. 153/1969 art. 12 c. 6, Normattiva HTML in force from 1 January 1998, sha256 checked, both sentences of c. 6 and c. 4 lett. f located verbatim), against the worked payslip of the Cassa Edile di Vicenza of March 2026 (PDF pp. 1-2, sha256 checked, text extracted with pdftotext).
+
+    - The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.
+    - c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.
+    - The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%.
+
+??? note "Controllo 2026-12-16: claude-opus-5-5"
+    **Ambito:** The notice of arts. 33 and 72 of the CCNL text of 20 May 2025.
+
+    - Arts. 33 and 72: the notice was not encoded; levels 1 to 5 hold operai and impiegati, the impiegati of level 6 have the terms of 1ª super.
+
+??? note "Controllo 2026-12-22: claude-opus-5-6"
+    **Ambito:** Art. 66 of the CCNL of 2025 (PDF pp. 93-94): the seniority of the three points.
+
+    - Corrected: 'fino a due anni compiuti', 'fino a sei anni compiuti' and 'superiore a sei anni compiuti': 25 and 73 to 24 and 72 months.
+    - The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N.
+
+??? note "Controllo 2026-12-22: claude-opus-5-6"
+    **Ambito:** Art. 77 of the testo integrale of 20 May 2025 (PDF pp. 102-109), the table of the levels and their declaratorie.
+
+    - Art. 77 lists impiegati and operai at each level from 1 to 5; the file reserved them to operai, so an impiegato was refused although the note on the notice told him to state the category.
+    - Art. 77 says the levels are common 'esclusivamente per i minimi di retribuzione contrattuale': the rest goes by category.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** 4 October in the list of the holidays, print of December 2025, PDF p. 41.
+
+    - 4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days.
+
+??? note "Controllo 2026-12-23: claude-opus-5-6"
+    **Ambito:** The maternity top-up: Art. 81 - Diritti, Tutela della maternità e paternità, PDF p. 122 (page image).
+
+    - The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025.
+
+    - The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.
+    - A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** Sanedil: rate, base, minimum hours and start for operai and impiegati.
+
+    - The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.
+
+    - The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid.
+    - The 22 days of ferie after five years came from a website: art. 18 and art. 62 give four weeks to all.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** The renewal of 20 May 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 156.
+
+    - The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.
+    - DERIVED: the minimo before is the new minimo of 1 May 2025 less the increase of the same day, both printed in Allegato A (level 4: 1,485.23 - 104.25 = 1,380.98). The table of the earlier agreement was not read.
+    - The renewal does not touch the 140.00 of the quadri, in force since 2008.
+    - DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** The elements the sick pay of the impiegati and quadri is made of, read on the page images.
+
+    - Art. 66 measures it on nn. 1 to 8 of art. 48: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.
+    - DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.
+    - OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** Injury of the impiegati (art. 67), sickness in the probation (art. 66) and after a missed medical check (art. 87), read on the page images.
+
+    - The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 67 gives the pay of the sickness.
+    - A sickness in the probation was paid: art. 66 leaves it out.
+    - A missed medical check stopped the run: art. 87 says what is lost.
+    - OPEN, not encoded: art. 87 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run.
+
+??? note "Controllo 2026-12-24: claude-opus-5-6"
+    **Ambito:** The pay an unpaid absence divides, apart from the base of the overtime premiums.
+
+    - Art. 48 (pp. 84-85, page images) lists the seniority increments among the elements it divides by 173 (n. 6); the overtime premiums of art. 57 leave them out. The quota of an absence took the base of the premiums: the increments are now in. The EDR stays out, being in no number of the list.
+    - Level 5 with increments, one day in March 2026: 100.30 before, 103.20 now.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The professional apprentices: groups, months, percentages and the level they apply to, Allegato D read in the FENEAL print and compared word by word with the FILCA one.
+
+    - Two standard tracks mixed the groups with the levels: the 4th group (36 months) was paid towards level 4, and the percentages applied to the level reached. Allegato D applies them to level 3 for the groups 1 and 2 and to level 2 for the others. Level 3 is reached in 51 months by the operai and in 48 by the impiegati, levels 4 and 5 in 60 and 51, 6 and 7 (without a track before) in 60, level 2 (without a track before) in 36 or 48.
+    - First semester in 2026, minimo and contingenza, the track named (without a name levels 3 to 5 were refused): level 5 operaio and impiegato 1,605.03 before, 1,438.98 now; level 4 1,519.96 before, 1,438.98 now; level 3 operaio 1,438.98, unchanged; level 3 impiegato 1,438.98 before, 1,328.61 now.
+    - DECLARED READING: the impiegati take the level of the groups 1 and 2, because Art. 6 gives them their 'progressione retributiva' and Art. 7 defines it on level 3. The other reading, the level reached, would pay an apprentice to level 7 598.42 more a month in the first semester, one to level 5 166.05 more.
+    - DECLARED READING: the 3 Sp of Art. 9 is on level 3, better for the worker than the level 2 of the 3rd group (116.34 less a month).
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The fixed elements of the pay: ex contingenza, EDR, indennità di funzione, hourly divisor.
+
+    - The ex contingenza came from a commercial site: level 5 was 522.92 and level 6 529.12. The signed table of 30 January 2020 and the text of 2004 print 522.91 and 529.11.
+    - The superminimo now takes off up to half of the indennità di funzione of a quadro (Art. 78): with 100.00 of superminimo 70.00 less a month.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The contributions of the Cassa Edile the national text fixes, for the firm and for the operaio.
+
+    - The run paid none of them. An operaio of level 3 with 173 hours in 2026 (base 1,944.57) has 7.29 of Cassa Edile and 4.32 of quota nazionale withheld from the net; the firm pays 36.46 + 4.32 + 19.45 + 3.89 + 3.89 + 1.95 + 2.00.
+    - DECLARED READING: the quota nazionale is 0.18% from each side.
+    - DECLARED READING: formazione e sicurezza and qualificazione del settore on the elements of Art. 25 point 3.
+    - OPEN, not encoded: the A.P.E. rate of each region, not in this text.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The 4 November of the operai, Art. 20 and Art. 25.
+
+    - The run paid the 4 November to the impiegati alone. Eight hours in 2026: level 1 74.44, level 2 83.03, level 3 89.93, level 4 94.98, level 5 100.30.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** Overtime, night, holiday and part-time premiums, the TFR base and the sickness and injury bases, on Arts. 8, 22, 27, 28, 38, 47, 57, 70, 87 and 97.
+
+    - The premiums printed were right; the part-time bands, the night guard, the continuous night, the Saturday of the impiegati and the quadri in the impiegati rows were missing.
+    - The indennità territoriale di settore was out of the hour and of the sickness and injury bases.
+    - DECLARED GAP: the scatti are not in the supplementary hour of an impiegato, 0.44 an hour at most at level 5.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** Rarer pay of the operai: caposquadra, rail sites, higher duties, hardship, piecework, marriage leave, weather stops, courses, study.
+
+    - None of these clauses was computed. Most are word for word the ones of the industry text.
+    - DECLARED READING: the hardship shares add up, no clause saying that one absorbs the other.
+    - The figures of nn. 6 and 8 of Art. 23 are blank in the print of 2025: taken from the text of 2004.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** Allowances and rules of the impiegati: Arts. 46, 51, 53, 54, 57, 63, 64, 76 and 77.
+
+    - The 8% of the cash, the 25% of the direttivi, the 7.75 of the tunnels, the 5% of the graduates and the 8% of the diplomati were missing.
+    - DECLARED READING: the 8% of the diplomati is due at levels 3 and 4.
+    - OPEN: Art. 53 a gives the impiegati the caisson rates of the operai, which Art. 23 of this text does not print.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The accord of 8 October 2025 (Allegato 49 of the coordinated text of the industry, PDF pp. 330-336), signed by the four crafts associations too: the regional rates of the APE and the FIO.
+
+    - The APE contribution of the firm was stated by the caller alone: 107 provinces have now the rate of their region, 59.11 a month at level 3 in Veneto and 47.25 in Lazio.
+    - The 0.10% of the FIO was charged in 2026: points 10 of the accord suspends it from 1 January 2026 to 31 December 2027.
+    - DECLARED READING: the APE rate the firm pays to its Cassa Edile is the one the Cassa pays to the fund; no table of a crafts Cassa was read.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The clauses with no census row or an open one, article by article on the print of 20 May 2025: Arts. 5 to 26, 32, 40 to 42, 48 to 62, 65, 77, 78, 80 to 91, Allegati F, G (pp. 167-172), L (pp. 182-185), M, N, O, P, Q (pp. 202-206), R (pp. 209-214), S (pp. 215-218) and the annexes of 2025; the contribution for the union representatives in the text of 15 June 2000 (CNEL archive 4845).
+
+    - The EVR and the allowances of the place entered the 4.95% and the 18.5% of an operaio: 20.28 on an EVR of 86.50.
+    - A fine was cut to the four hours of the law, not to the three of Art. 88, nor to the three of the retribuzione base of Art. 87.
+    - Note 9 named the FSBA as the fund of the sector: a building firm pays the CIGO.
+    - OPEN: the minimi of the lettera b) of the table are in no signed text after 2004.
+    - OPEN: the contribution for the union representatives of the territory (Art. 91) has no amount in force: 9,000 lire a year (4.65 euro) in the accord of 21 July 1988.
+    - OPEN: the job retention of nine months of an occupational disease (Art. 28) is not counted.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The minimi of the lettera b), the nine months of an occupational disease, the activity of the employer for the CIGO, the contribution for the union representatives (Art. 91) and the paid hours of the operai among the clauses with no amount.
+
+    - A custodian was paid the level 1 as if it were his minimo: the run of these roles is now not payable.
+    - The treatment of an occupational disease went on after the nine months of Art. 28.
+    - A firm that stated no activity was charged the FSBA and stopped: it is now a building firm, 102.63 a month more at level 3 (661.23 to 763.86, up to 15 employees).
+    - OPEN: Art. 91 B now rests on the accord of 23 November 2016 (Allegato G), which has no amount; the 7,500 and 1,500 lire a year are in point 5 of the accord of 21 July 1988, attached to the CCNL of 15 June 2000 and to that of 2004.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The numbers of the elements of Art. 48 in the signed text and in the print, for the clauses that recall them (Arts. 47, 57 and 97), and the contribution for the union representatives (Art. 91).
+
+    - The overtime, night, shift and holiday premiums of the impiegati and quadri left the scatti out, read as n. 6 in the print. The signed text (CNEL 224212, PDF p. 68, page image) numbers them 7, and Art. 57 names 7: they are in. Level 5 with three scatti, ten hours of overtime by day: 169.25 before, 172.19 now.
+    - The 8% of the Saturday of an impiegato left out the indennità speciale of Art. 51, n. 6 of the signed text, which Art. 47 names: 8.02 before, 10.03 now for eight hours at level 5.
+    - DECLARED READING: Art. 97 (part time) names the numbers 1 to 6, 8 and 9. The numbers of the print pay the scatti and the cassa too and are kept; those of the signed text would leave them out.
+    - DECLARED READING: the elements 1 to 12 of Arts. 62 to 65 keep any other allowance, n. 12 of the print and n. 13 of the signed text.
+    - The contribution for the union representatives has no amount in the text in force: the firm that owes it states it.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The rows a second reading of 26 December 2026 did not find supported, each settled on its page: the hardship table of Art. 23 on the scan of the signed text, the probation of the operai, the study hours of a part time, and the notes and provenance of the rules named below. Written at 2026-12-26T18:23:09Z and completed at 2026-12-26T18:37:25Z.
+
+    - Art. 23 A n. 14, water or mud above 12 cm: 17% and 35% before, 16% and 28% now, as in the signed text (CNEL 224212, PDF p. 35, page image). Eight hours at level 3: 15.29 before and 14.39 now; 31.47 before and 25.18 now in the ten provinces of the extra column. Every other figure of the table is the same on the images of pp. 34-36, nn. 6 and 8 included, which the print leaves blank.
+    - Arts. 27 and 28: an operaio in the probation got the coefficients of the sickness and of the injury, which are of who is 'non in prova'. Ill from 2 to 11 March 2026 at level 3: 294.16 of the firm before, nothing now, nor the 18.5% and the 4.95% of those days; injured from 9 to 29 March: 326.03 before, nothing now, the percentage of Art. 21 kept (p. 58).
+    - Arts. 86 and 97: the 150 hours of study of a part time are in proportion: 75 on half the week.
+    - Art. 46: the probation of an impiegato was right already; the sickness and the injury get no pay of the CCNL, and the 60% of the waiting days is of the law.
+    - The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked.
+    - Allegato C-2025: for the first three periods of a transfer the A.P.E. of the home Cassa is stated with a BilateralFundEvent of fund ape; the province stays that of the works, which gives the extra column of Art. 23 (25.18 and not 14.39 at Ravenna for eight hours in water).
+    - Art. 28: in the probation the 4.95% and the 2.97% of the first four days of an injury stay, a reading declared with its size (12.46 for the case above); readings of the notice, of the end of the probation, of the maternity, of the ferie paid at the end and of the funds have their size too.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** Two rows of the last reading by another model, settled on their pages: the category of level 6 (Art. 77, PDF p. 103) and what the INPS table of 2007 prints (note 9). Written at 20:04.
+
+    - Art. 77: 'Appartengono a questo livello gli impiegati sia tecnici che amministrativi con funzioni direttive': level 6 was open to an operaio too, who is now refused.
+    - The table of 2007 has the CUAF and the maternità at zero and, for the building firms, 5.20 of CIG besides the 0.80 of DS speciale: words of the note, no rate changes.
+
+??? note "Controllo 2026-12-26: claude-opus-5-6"
+    **Ambito:** The 4.95% of the waiting days of a short illness in the probation (Art. 27, PDF p. 56), after the reading of the same clause of Edilizia ANCE by another model. Written at 20:14.
+
+    - The clause gives the 4.95% 'all’operaio', without 'non in prova': it is paid in the probation too, 13.35 for three days at level 3, nothing before.
+
+??? note "Controllo 2026-12-27: claude-opus-5-6"
+    **Ambito:** The EDR and the function allowance of the quadri in the base of the TFR (Arts. 38 and 70, PDF pp. 63 and 96).
+
+    - Art. 70 names the EDR for the impiegati, Art. 38 does not for the operai: out of their TFR, 0.77 a month less of quota.
+    - The allowance of the quadri is not on the list of Art. 70 either: kept in, a declared reading.
+
+??? note "Controllo 2026-12-27: claude-opus-5-6"
+    **Ambito:** The rows a second model found wrong or incomplete in the notes and in the allowances of the levels (print of 20 May 2025, pp. 53-56, 86-88, 102, 111-112, 134, 136-137 and 242).
+
+    - Art. 77 puts impiegati at level 1 too: the 8% of who handles money and the 7.75 of who works in a gallery were missing there.
+    - Which Cassa receives two contributions, the 2.70 of the impiegati in the table of 2007, the pages of the railway works, the words of Art. 91 B: wording, no amount moves.
+
+??? note "Controllo 2026-12-27: claude-opus-5-6"
+    **Ambito:** Sentences completed after the final reading of the rules and notes.
+
+    - The final reading by a second model found these sentences incomplete or wrong: they now say what the pages say; no amount of a payslip moves.
+    - The hours away of the operai in sickness, injury, maternity, paternity and gender-violence leave are in the TFR base at the pay of an hour worked (art. 2120 c. 3 c.c.): before, only the 18.5% of the days was.
+
+??? note "Controllo 2026-12-27: claude-sonnet-5-6"
+    **Ambito:** What another model compared with the texts on 26 and 27 December 2026, with our values in view as statements to be tried: the CCNL of 20 May 2025 in the print of the parties and in the text signed on 15 October 2025 (CNEL 224212), the renewals from 2000 to 2022, the accords on Prevedi and on the national funds, and tables of two Casse Edili. The list is of the names of the statements, fixed before each reading. Entry written at 08:25.
+
+    - No amount of the pay tables was contradicted.
+    - CORRECTED on its reading: allowances of the first level, the base of some percentages, the notice, level 6 of the impiegati alone, the days from the 181st that the INPS does not pay, the conditions of the study hours, the EDR out of a closed TFR list, several notes.
+    - CHOICE it holds against the words, or leaning the other way, kept and declared for the worker: the 8% of a diploma at level 4 too (122.71 a month), the 15% of a railway site taxed whole, the fine on the minimo alone, the part-time base on the numbers of the print, the 18.5% of an injury in the probation, the 4.95% on the union hours (4.45 on eight hours), the 14% beyond the armamento. The comporto of nine months from two to six years is not printed: the other three building texts print it.
+    - HELD INCOMPLETE and left so, the rest being in the notes or in the census: the levels do not list the hardship of Art. 23 (parameters.hourly_pay.hardship), nor the quadro the 10% of a caposquadra; a permit is counted by the month and not every twenty hours (declared).
+    - NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources. Many pages of the print were searched by word and not read in full.
+    - HELD INCOMPLETE on the divisor: 173 is of the operai of production; the custodians of the lettera b) of the minimi, at 208, cannot be paid by the run (note on them).
+    - Written after its last reading, on its own words and not read again: the count of the three pay periods of a trasferta from the first operaio, and the Saturday and extra part-time hours beside the overtime under the allowance of the quadri.
+
+## Minimi con descrizione
+
+Ultimo minimo noto di ogni livello, lordo e mensile.
+
+| Livello | Descrizione | Minimo al mese | Dal |
+|---|---|---:|:---:|
+| `7Q` | Quadro — manager with statutory Quadro status (Art. 2095 c.c., L. 190/1985) | € 2,358.36 | 2028-01-01 |
+| `7` | Senior executive employee / site manager — site manager / senior technical staff | € 2,358.36 | 2028-01-01 |
+| `6` | Technical employee / worker with supervisory duties — technical staff or team leader | € 2,097.48 | 2028-01-01 |
+| `5` | Highly specialised worker — highly specialized worker | € 1,748.04 | 2028-01-01 |
+| `4` | Specialised worker — specialized construction worker | € 1,628.40 | 2028-01-01 |
+| `3` | First-category worker — skilled worker | € 1,515.12 | 2028-01-01 |
+| `2` | Second-category worker — semi-skilled worker | € 1,358.35 | 2028-01-01 |
+| `1` | Common worker — unskilled construction worker | € 1,165.30 | 2028-01-01 |
+
+## Semplificazioni note
+
+### Di questo contratto
+
+Ogni voce è un limite noto del modello, scritto in inglese come nei dati. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+
+!!! warning "edilizia-artigianato-cna/minimi_letter_b_custodians · base_salary · impact unknown · unsourced"
+    CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% of the minimo, with the ex contingenza over 208 hours, both without the EDR) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.
+
+    **Applies when:** `base_salary` applies; category in operaio.
+
+    **Remediation:** Find the minimi of the lettera b) in force in a signed text (allegato A of the CCNL, or a Cassa Edile table that cites it) and pay them to these roles.
+
+### Di tutto il motore
+
+I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a-result.md#model-limitations).
+
+## Fonti
+
+| Documento | Tipo | Data | Collegamento |
+|---|---|---|---|
+| CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL) | associazione | 2025-05-20 | [↗](https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf) |
+| CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325) | associazione | 2020-01-30 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325) |
+
+??? note "Note di copertura"
+    PAY: the minimi of Allegato A (testo integrale 20 maggio 2025, PDF p. 156; May 2025, January 2026, 2027 and 2028), the ex contingenza and the EDR of the table of the renewal of 30 January 2020 (CNEL archive 117325, pp. 6 and 10), frozen since 1992: the later texts print the minimi alone.
+    
+    Level 7Q is the quadro of Art. 78 (PDF p. 121): the pay of level 7 and an indennità di funzione of 140.00 a month, which absorbs the individual superminimo up to half of it. No table prints a row of the quadro: that he is of level 7 is written in the CCNL of 15 June 2000 ('Quadro inquadrato al 7° livello', CNEL 4845), and the text in force sends him to the rules of the impiegati for the rest.
+    
+    SENIORITY (Art. 56, testo integrale 20 maggio 2025, pp. 87-88): one scatto per biennio, at most five, for the impiegato only: level 7 16.73, 6 15.42, 5 12.55, 4 11.54, 3 10.78, 2 9.86 (7Q takes level 7). The increment starts from the first of the month after the two years; the service in firms of the same group counts, and the caller states the date it starts from. After a passage to a higher category the increments accrued keep their amount: he states them as an individual element, and the part of a biennium already run counts in the new category. A rise of merit does not absorb the increments. The operai accrue the Anzianità professionale edile of Art. 31 (p. 59) through the Fondo Unico APE, out of a territorial employer contribution: the engine pays them no scatti (excluded_categories operaio); a run that does not state the category is paid the scatti of the level.
+    
+    CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements (with the 10% of a caposquadra, point 4, and the profit of piecework) of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3 (10 for the discontinui on 48 hours). Both percentages are also on the production premiums and the cottimi impropri, which are stated as individual elements. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). For a trasferta to a site opened after 1 October 2025 (Allegato C-2025, pp. 240-242) the A.P.E. is that of the home Cassa for the first three pay periods, counted from the first operaio sent there, and that of the place of the works from the fourth: work_province stays the place of the works, which sets the premiums of Art. 23 too; for the first three periods the caller states the A.P.E. of the home Cassa with a BilateralFundEvent whose fund is ape, which takes the place of the one of the region, and the RLST of the same Cassa. The 0.75% of the running of the Cassa follows the A.P.E. from the fourth period, and 0.60% of the 1% of training and safety goes to the Cassa of the works from the first: the rates are the same, only who receives them changes. An employer that names its funds in EmployerProfile.contractual_funds pays those alone, and the A.P.E. besides. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund.
+    
+    APPRENTICES (Allegato D, PDF pp. 167-170): each group has its months, its percentages and the level they apply to, 3 for the groups 1 and 2 and 2 for the others, whatever the level reached. The groups of Art. 9 have their own percentages and no level named: level 3 for the three of them is our reading, for 3 Sp too (on level 2 it would have 116.34 a month less at 78% in 2026). For an impiegato that ends at level 2 or 3 the text gives the duration of group 3 alone; its percentages are our reading. The EDR, the mensa, the trasporto and the indennità di funzione, which the list of Art. 7 does not name, are paid whole: a reading too, 10.33 x 22% = 2.27 a month for the EDR at 78%. After the last semester the pay is that of the level reached; in the notice at the end the rules of the apprentice go on (Art. 16): the caller keeps the apprentice contract. An apprentice that comes from another firm starts from the semester he had reached (Art. 5): the caller states the months passed. Employment.category tells apart the operai and the impiegati of a level. Paid only when Apprentice.track names them: the 3rd group of the operai, which ends at level 2 like the 4th, and the three specialist groups of Art. 9. A prolongation for suspensions of 60 days (Art. 17) is a choice of the employer: he states the months that pass, the suspensions counting for the progression of the pay. The contracts signed before 1 October 2023 keep their old groups and months; only the percentage is brought to the new one, from the semester after the one that was running on 1 January 2024 (Art. 18): the caller states the months, and an old group that is longer than the new one is not modelled.
+    
+    INPS contribution rates from 2026-artigianato.json (artigianato sector). The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the contributions a province adds to the national ones are stated by the employer.
+    
+    Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements). SHIFTS OF AN OPERAIO (signed text, p. 33): the premiums nn. 1, 2, 3, 4, 9 and 11 hold in the shifts too and absorb the 14% of n. 6: for overtime, a holiday or a night out of his turn the caller states that event alone, not the night shift one with it. The 12% of n. 5 is not named among the absorbed and n. 10 (50%) is not named among those of the shifts. DECLARED READING: the 12% adds to them, 10.79 for eight hours at level 3; the 28% of n. 4 is for the nights out of the turn, as otherwise the 14% would never be paid (12.59 more for eight hours). A rest day moved without notice has the 45% beside the 8% of the Sunday worked ('anche', Art. 10): two events; the operai Cassa Edile accrual is parameters.hourly_pay.
+    
+    APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged also when EmployerProfile.activity is not stated, with the notice cigo_activity_unknown (meta.cigo_activity_default); an employer that states another activity is charged the FSBA of the other crafts (paid outside INPS, F24, code EBNA). A crafts firm of the 'indotto' (more than 15 employees, INPS code 3X) that had the CIGS is under the FSBA too: it states its own activity.
+    
+    PREMIO FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 93) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
+    
+    SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495 for the first three days of an illness over six days, 1.0495 for them over twelve, then 0.3795, 0.1565 and, from day 181, 0.5495 on the days the INPS does not pay, on one sixth of the weekly hours, six days a week without the holidays), less 1/173 for each hour of unjustified absence of the month before (1/208 for the discontinui), which the caller states, nothing in the probation, the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). The 4.95% on the waiting days of an illness of at most 6 days and the Cassa Edile accrual on the sick days are the absence rules of RIPOSI_ANNUI and CASSA_EDILE (parameters.hourly_pay.percentages). A regional agreement may set other coefficients for the first three days: the run pays the national ones.
+    
+    CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full. DECLARED READINGS: with the impiegati in the 15%, the 2.00 of the FAQS would add 0.30 to their INPS base; with the share of the operaio left in it whole, his INPS would be about 0.53 a month more at level 3.
+    
+    TERMINATION NOTICE: art. 33 (operai, 7 or 10 working days) and art. 72 (impiegati by level and service, from the middle or the end of the month with the days before it added, halved on resignation; the years worked as an operaio count for the notice of who has become an impiegato, Art. 89, p. 134). Levels 1 to 5 hold operai and impiegati: Employment.category states the worker's (art. 77, PDF p. 102). Without it the run is priced as an impiegato, as in the other two CCNLs of the construction sector, and it is not payable: an issue asks for the category, and the notice is not computed. A greater notice ad personam kept from earlier contracts, and the receiving party's right to cut the notice short, are not modelled.
+    
+    STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked. DECLARED READING: they so take the 4.95% too, while Art. 91 names the elements of Art. 25 point 3 and the 18.5% alone: 0.56 an hour, 4.45 on eight hours at level 3, for the worker; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato, unless the parties agree otherwise or the employment ends) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks out of the wage guarantee (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The contribution for the union representatives: Art. 91 B (pp. 135-137) and the accord of 23 November 2016 it recalls (Allegato G, pp. 180-185) set no amount, so the engine posts none; a firm that owes one states it with a BilateralFundEvent. 4.65 a year for each employee (7,500 and 1,500 lire) is the last amount found, point 5 of the accord of 21 July 1988 printed in the CCNL of 15 June 2000 (CNEL 4845) and still in that of 1 October 2004 (CNEL 656); Art. 91 B still orders the payment of 'gli importi di cui al punto 5) dell'Accordo medesimo' (p. 137), words left from the text of 2004, where they followed the accord of 1988; the accord now named before them has no such amounts. A holiday of the Church is not paid when the site has been suspended for more than two weeks, and the patron saint is paid once a year (Art. 20, pp. 41-42): the caller leaves it out of PeriodFacts.paid_holiday_days. The engine checks none of these limits.
+    
+    THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: readings chosen for the worker with scatti or a cassa allowance; a part-time worker with a continuous premium (n. 7 of the print, n. 8 of the signed text) has less under the print, by his hourly share of that premium. The scatti weigh at most 62.75 over 173, 0.36 an hour at level 5 before the percentage.
+    
+    APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading (without them an apprentice of level 5 would have 12.55 a month less for each): the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount).
+    
+    INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, 2.00 above 50 employees, INPS circ. 76/2022) is added through meta.cigo_activities. The table of 2007 prints all these items, the IVS 33.00 with 9.19 of the worker and the malattia 2.22 among them, and the CUAF and the maternità already at zero ('CUAF = 0,43 - 0,43 = 0', 'MATERNITA' = 0,46 - 0,46 = 0'); that they hold in 2026 rests on the derivation. The table of the crafts building firms had 6.00 more for the operai, 2.70 for the impiegati: the CIG of the time, 5.20 and 1.90, today the CIGO above, and 0.80 of DS speciale, the old special building unemployment contribution. INPS circ. 140/2012 says that the ASpI takes the place of that indemnity from 2013, not in so many words that the contribution ended: we leave it out because the table of the building firms of January 2026 (Assimpredil ANCE) no longer prints it and an independent payroll program has 9.19 and 26.41 for the clerks of these firms, the same as ours (24.71 and 1.70 of CIGO). With it the firm would pay 0.80 more on each 100.00 of pay.
+    
+
+## Dati
+
+Il file da cui nasce questa pagina: [`agreement/edilizia-artigianato-cna.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json).
+
+## Esempio in Python
+
+```python
+--8<-- "docs/examples/agreement/edilizia-artigianato-cna/example.py"
+```

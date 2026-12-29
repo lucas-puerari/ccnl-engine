@@ -54,24 +54,24 @@ IMPLEMENTATION_SYMBOL: dict[CapabilityImplementation, str] = {
 }
 
 IMPLEMENTATION_LEGEND = """\
-| | Core payroll path of a contract |
+| | Calcolo di base di un contratto |
 |---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+| ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
+| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
 """
 
 #: Scope of a capability on the pages, in display order.
 SCOPES = ("core", "scenario", "outside_input")
 
 _SCOPE_TITLE = {
-    "core": "Core payroll path: computed on every run of every contract",
+    "core": "Calcolo di base: a ogni calcolo, per ogni contratto",
     "scenario": (
-        "Scenario features: computed when the request declares the event,"
-        " the fact or the termination"
+        "Funzioni su richiesta: si calcolano se la richiesta dichiara l'evento,"
+        " il fatto o la fine del rapporto"
     ),
     "outside_input": (
-        "Outside the input: the request has no field for the fact,"
-        " so the engine does not compute them"
+        "Fuori dai dati di ingresso: la richiesta non ha un campo per il fatto,"
+        " quindi il motore non le calcola"
     ),
 }
 
@@ -205,7 +205,7 @@ class CCNLCoverageRow:
     name: str
     sector: str
     workers_estimate: str
-    agreement_year: str
+    renewed: str | None
     """4-digit renewal year, e.g. '2024'. Empty string when not recorded."""
     cells: CoverageCells
     sources: str
@@ -228,14 +228,14 @@ def clauses_modelled(ccnl_id: str) -> str:
     """Return how many clauses of the signed text the model holds.
 
     Returns:
-        ``116 of 233``, the census rows closed and all of them; ``not
-        surveyed`` when the text was not read clause by clause yet.
+        ``116 su 233``, the census rows closed and all of them; ``da
+        leggere`` when the text was not read clause by clause yet.
     """
     census = load_census(ccnl_id)
     if census is None or load_survey(ccnl_id) is None:
-        return "not surveyed"
+        return "da leggere"
     rows = census.requirements
-    return f"{sum(not row.open for row in rows)} of {len(rows)}"
+    return f"{sum(not row.open for row in rows)} su {len(rows)}"
 
 
 def _sources_by_file() -> dict[str, str]:
@@ -263,7 +263,7 @@ def build_coverage_report(year: int) -> CoverageReport:
             name=ccnl.meta.name,
             sector=ccnl.meta.sector,
             workers_estimate=ccnl.meta.workers_estimate,
-            agreement_year=(ccnl.meta.agreement_date or "")[:4],
+            renewed=ccnl.meta.agreement_date,
             cells=coverage_cells(catalog, ccnl),
             sources=sources.get(f"agreement/{ccnl.meta.ccnl_id}.json", "—"),
             readiness=ccnl.verification.readiness,
@@ -278,102 +278,105 @@ def build_coverage_report(year: int) -> CoverageReport:
     )
 
 
-_CONTRACTS_PREAMBLE_TEMPLATE = """\
-# CCNL Coverage
+#: Where the number of workers of each contract comes from, for both lists.
+WORKERS_NOTE = """
+[^1]: Dipendenti indicati dal CNEL per il codice del contratto nel 18° rapporto \
+sui CCNL vigenti (31 dicembre 2023): media 2022 delle denunce INPS, Conto annuale \
+2021 per il settore pubblico. Lavoro domestico: INPS, 2025. I contratti con lo \
+stesso codice CNEL ripetono lo stesso totale. Igiene ambientale somma i due \
+contratti del rapporto che ha sostituito. "Circa" indica una stima, dove il CNEL \
+non pubblica un numero; un trattino indica che il numero manca.
+"""
 
-**{human} verified by a person, {ai} verified by AI, {draft} drafts.**
-A draft is for simulation only: `operational` mode does not pay it (see
-[the modes](../trust/reading-a-result.md#simulation-and-operational-modes)).
+_REGISTER_PAGE = """\
+# Registro tecnico
 
-{count} bundled contract configurations in all, private and public sector,
-including ARAN public-sector agreements and one Presidential Decree
-(DPR 53/2025[^2]). The table is generated from the data: search it, or use
-`search_ccnls()` from Python.
+Per chi sviluppa o controlla i dati. Se cerchi il tuo contratto, parti da \
+[Elenco dei contratti](../index.md).
 
-→ [Domain: What is a CCNL](../domain/index.md) ·
-[Capability matrix](capability-matrix.md)
+**{count} file: {human} verificati da una persona, {ai} verificati da AI, \
+{draft} in bozza.** Comprendono i contratti pubblici ARAN e un decreto del \
+Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per \
+simulare: la modalità \
+`operational` non la paga (vedi \
+[le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). \
+Da Python li cerchi con `search_ccnls()`.
 
-## Four separate axes
+## Quattro aspetti separati
 
-No percentage blends them: a contract can be fully covered and still be a
-draft whose values nobody checked again.
+Nessuna percentuale li mescola: un contratto può essere coperto del tutto e \
+restare una bozza che nessuno ha ricontrollato.
 
-- **Coverage:** what the engine computes, from the capability registry of
-  {year}. **Core** means evaluated or ruled out on every run. A core capability
-  need not post an amount: it may decide that no payment is due. **Limits** names the
-  capabilities this contract's data leave partial (a `missing` note, or a
-  model limitation with a monetary impact). The scenario features and the
-  ones outside the input are the same for every contract and are listed
-  below.
-- **Sources:** payable rules of the contract file by provenance status,
-  verified / derived / assumed / missing.
-- **Clauses:** clauses of the signed text the model holds, out of those read:
-  how complete the contract is.
-- **Readiness:** who checked the values of the contract: nobody yet (draft),
-  an AI model, or a person (see
-  [the levels](../trust/what-is-verified.md#the-three-levels)).
+- **Copertura:** cosa calcola il motore, dal registro delle funzioni del {year}. \
+**Base** vuol dire valutato o escluso a ogni calcolo; può anche decidere che non c'è \
+niente da pagare. **Limiti** nomina le funzioni che i dati di questo contratto \
+lasciano a metà (una nota `missing`, o un limite del modello con effetto sugli \
+importi).
+- **Fonti:** regole che muovono importi, per tipo di prova: verificate / derivate / \
+presunte / mancanti.
+- **Clausole:** clausole del testo firmato con una risposta, su quelle lette.
+- **Verifica:** chi ha controllato gli importi: ancora nessuno (bozza), un modello di \
+AI, o una persona (vedi \
+[i livelli](../../trust/what-is-verified.md#the-three-levels)).
+
+## Tabella
+
+{legend}
+{table}
+
+## Funzioni uguali per tutti i contratti
 
 {scopes}
-{legend}
-| | Readiness |
-|---|---|
-| 📝 | Draft: the values were not checked again, or the model is incomplete |
-| 🤖 | Verified by AI: complete, values checked again by a separate AI review |
-| 🧑 | Verified by a person: a person checked the same values again |
-
-## Matrix
-"""
-
-_CONTRACTS_FOOTER = """
-[^2]: DPR 53/2025 -- Compensation for Forze di Polizia ad ordinamento civile is \
-set by Presidential Decree, not a CNEL-registered agreement. \
-D.P.R. 24 marzo 2025, n. 53 (GU n. 91, 18 April 2025, SO).
-[^3]: Employees the CNEL prints for the code of the contract in its 18th report \
-on the CCNLs in force (31 December 2023): average of 2022 in the INPS returns, \
-Conto annuale 2021 for the public sector. Domestic work: INPS, 2025. Files with \
-the same CNEL code repeat its total. Igiene ambientale adds the two contracts of \
-that report it replaced. `~` marks an estimate, where the CNEL prints no number.
+{notes}
+[^2]: DPR 24 marzo 2025, n. 53 (GU n. 91 del 18 aprile 2025, SO): la paga delle \
+Forze di polizia a ordinamento civile è fissata per decreto, non da un accordo \
+depositato al CNEL.
 """
 
 
-def render_contracts_index(report: CoverageReport, year: int) -> str:
-    """Render the contracts/index.md page with per-CCNL data and links.
+def auto_header(report: CoverageReport) -> str:
+    """Return the comment that marks a generated list.
 
     Returns:
-        Markdown string for docs/contracts/index.md.
+        The command that writes the page and the day it ran.
     """
-    auto_header = (
+    return (
         "<!-- auto-generated"
         " -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->\n"
         f"<!-- generated: {report.generated_at} -->\n"
     )
+
+
+def render_register_index(report: CoverageReport, year: int) -> str:
+    """Return the technical list of every contract.
+
+    Returns:
+        Markdown of ``docs/contracts/register/index.md``.
+    """
     tiers = Counter(row.readiness for row in report.ccnl_rows)
-    preamble = _CONTRACTS_PREAMBLE_TEMPLATE.format(
+    table = [
+        (
+            "| # | CNEL | CCNL | Settore | Lavoratori[^1] | Rinnovo"
+            " | Base | Limiti | Fonti (v / d / p / m) | Clausole | Verifica |"
+        ),
+        "|---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|",
+        *(
+            f"| {i} | {row.cnel_code} | [{row.name}]({row.ccnl_id}.md) | {row.sector}"
+            f" | {workers_text(row.workers_estimate)} | {(row.renewed or '-')[:4]}"
+            f" | {row.cells.core} | {row.cells.limits} | {row.sources}"
+            f" | {row.clauses} | {_READINESS_SYMBOL[row.readiness]} |"
+            for i, row in enumerate(report.ccnl_rows, 1)
+        ),
+    ]
+    page = _REGISTER_PAGE.format(
         count=len(report.ccnl_rows),
         human=tiers[RulesetReadiness.HUMAN_VERIFIED],
         ai=tiers[RulesetReadiness.AI_VERIFIED],
         draft=tiers[RulesetReadiness.DRAFT],
         year=year,
-        scopes="\n".join(report.registry),
         legend=IMPLEMENTATION_LEGEND,
+        table="\n".join(table),
+        scopes="\n".join(report.registry),
+        notes=WORKERS_NOTE,
     )
-    lines: list[str] = [
-        auto_header,
-        preamble,
-        (
-            "| # | CNEL | CCNL | Sector | Workers[^3] | Renewal"
-            " | Core | Limits | Sources (v / d / a / m)"
-            " | Clauses | Readiness |"
-        ),
-        "|---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|",
-    ]
-    for i, row in enumerate(report.ccnl_rows, 1):
-        link = f"[{row.name}]({row.ccnl_id}.md)"
-        lines.append(
-            f"| {i} | {row.cnel_code} | {link} | {row.sector}"
-            f" | {workers_text(row.workers_estimate)} | {row.agreement_year or '—'}"
-            f" | {row.cells.core} | {row.cells.limits} | {row.sources}"
-            f" | {row.clauses} | {_READINESS_SYMBOL[row.readiness]} |"
-        )
-    lines.append(_CONTRACTS_FOOTER)
-    return "\n".join(lines)
+    return f"{auto_header(report)}\n{page}"

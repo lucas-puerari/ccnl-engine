@@ -1,216 +1,144 @@
 # CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | circa 4.000 |
 |---|---|
-| **CNEL code** | `A051` |
-| **Sector** | Agricoltura |
-| **Family** | `agricoltura` |
-| **Tax sector** | `agricoltura` |
-| **Last renewal** | 2024-06-18 |
-| **Workers** | ~4,000 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 6 of 59 |
+| **Codice CNEL** | A051 |
+| **Ultimo rinnovo** | 18 giugno 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 6 su 59 |
+| **Ultimo controllo** | 24 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - CAI Agromec
-    - FAI-CISL
-    - FLAI-CGIL
-    - UILA-UIL
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
 
-## Coverage
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **1** | 2.342,66 € | 2.392,95 € | +50,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=1&shown=2342.66+from+2026-06-01%3B+2392.95+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.196,06 € | 2.241,77 € | +45,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=2&shown=2196.06+from+2026-06-01%3B+2241.77+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 2.014,03 € | 2.054,03 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=3&shown=2014.03+from+2026-06-01%3B+2054.03+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.827,82 € | 1.862,11 € | +34,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=4&shown=1827.82+from+2026-06-01%3B+1862.11+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.720,14 € | 1.751,00 € | +30,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=5&shown=1720.14+from+2026-06-01%3B+1751.00+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.466,56 € | 1.489,42 € | +22,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=6&shown=1466.56+from+2026-06-01%3B+1489.42+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [contoterzismo-caiagromec: ccnl-2024-2027.pdf](https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf), p. 49.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Cosa prevede il contratto
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-## Assurance
+??? note "Paga base: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1 | non ancora calcolata |
+    | Minimo tabellare | Art. 19 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 2 | non ancora calcolata |
+    | Terzo elemento | Art. 19 | non ancora calcolata |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 34 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 20 bis | calcolata, lettura da confermare |
 
-## Freshness
+??? note "Inquadramento e apprendistato: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Art. 8 | non ancora calcolata |
+    | Mansioni superiori | Art. 9 | non ancora calcolata |
+    | Retribuzione degli apprendisti (2 clausole) | Art. 40 | non ancora calcolata |
 
-| | |
-|---|---|
-| **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-06-01 |
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Quattordicesima | Art. 20 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 20 | calcolata, lettura da confermare |
 
-## Review history
+??? note "Orario, straordinari e turni: 7 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno (2 clausole) | Art. 11 | calcolata, lettura da confermare |
+    | Pause al videoterminale | Allegato 2 | non ancora calcolata |
+    | Pause per lavori nocivi | Art. 22 | non ancora calcolata |
+    | Straordinario | Art. 10 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 11 | calcolata |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | gpt-6-sol (ai) | confirmed |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+??? note "Domeniche e festività: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 11 | calcolata, lettura da confermare |
+    | Retribuzione delle festività | Art. 13 | calcolata, lettura da confermare |
+    | Retribuzione delle festività | Art. 13 | non ancora calcolata |
 
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+??? note "Ferie, permessi e congedi: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 33 | non ancora calcolata |
+    | Ferie | Art. 14 | calcolata, lettura da confermare |
+    | Permessi RLS | Allegato 2 | non ancora calcolata |
+    | Permessi per formazione | Art. 10 | non ancora calcolata |
+    | Permessi per formazione | Art. 29 | non ancora calcolata |
+    | Permessi per lutto | Art. 15 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 5 | non ancora calcolata |
 
-    - Art. 20 - Mensilità aggiuntive (13ª e 14ª) (p. 22): "dette mensilità aggiuntive sono frazionabili in dodicesimi nell'ipotesi di inizio o di cessazione del rapporto nel corso dell'anno. [...] La frazione di mese superiore a 15 giorni è considerata come un mese intero.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro (2 clausole) | Art. 27 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 27 | calcolata, lettura da confermare |
 
-??? note "Review 2026-11-07: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
+??? note "Maternità, paternità e famiglia: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 32 | calcolata |
+    | Congedo di paternità | Art. 15 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 16 | non ancora calcolata |
+    | Congedo parentale | Art. 32 | non ancora calcolata |
+    | Permessi per assistenza familiare | Art. 15 bis | non ancora calcolata |
 
-    - 37 values read identically by both readings and equal to the file.
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di disagio | Art. 23 | non ancora calcolata |
+    | Indennità di trasferta | Art. 25 | calcolata |
+    | Rimborso chilometrico auto propria | Art. 24 | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 25 | non ancora calcolata |
+    | Tempo di viaggio | Art. 25 | non ancora calcolata |
 
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Values a primary-text verification found different from the printed tables (text layer).
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Clausole elastiche part-time | Art. 41 | non ancora calcolata |
+    | Maggiorazione del lavoro supplementare | Art. 41 | non ancora calcolata |
 
-    - 5 values corrected to the amounts printed on the cited pages.
+??? note "Fondi, previdenza e welfare: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Integrazione CISOA | Art. 10bis | non ancora calcolata |
+    | Previdenza complementare | Art. 21 | non ancora calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributo di assistenza contrattuale | Art. 42 | non ancora calcolata |
+    | Permessi per assemblea sindacale | Art. 5 | non ancora calcolata |
+    | Trattenute sindacali | Art. 5 | non ancora calcolata |
 
-    - Sourced: 14 monthly pays.
+??? note "Fine del rapporto e TFR: 8 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Anticipo TFR | Art. 35 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 38 | calcolata |
+    | Preavviso (3 clausole) | Art. 38 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 19 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 35 | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+## Per saperne di più
 
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:night_holiday], none.shift_work.
-    - Left out: travel: kind bands applied by hand.
-    - Hours paid apart set: ordinary night and Sunday with compensatory rest pay the premium only (hours within the schedule); night holiday paid apart like the holiday ('seconda retribuzione'). The trasferta by distance (art. 25: 16, 28, 38, 44 euro by km) is not held by the travel model.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
-
-    - Applied: work_rules.sunday_holidays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The sickness pay and comporto of operai and impiegati, and the trasferta by distance.
-
-    - Art. 27 (scanned, PDF pp. 27-28): the bundle integrated nothing; operai 90% for the carenza and 100% to the 180th day with a comporto of 180 days in the calendar year; impiegati full salary 3/5/6 months and half 3/5/6 months by seniority, comporto 6/10/12 months, periods summed over 12 months.
-    - Art. 25 (scanned, PDF p. 26): a daily allowance by the kilometres of the trip, 16 / 28 / 38 / 44 euro.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** The notice of art. 38 and the categories of levels 2 to 5 (art. 8) against the signed CCNL 2024-2027.
-
-    - Art. 38 (p. 37): operai 2 months on dismissal and 1 on resignation; impiegati by level group and service, the same on resignation, from the day of receipt.
-    - Corrected: levels 5, 4 and 3 named only operaio and level 2 only impiegato; art. 8 lists both categories in each, so those levels name no category.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 27, conservation of the post and A2) of the impiegati, page images 27 and 28: the seniority of the third band.
-
-    - Corrected: 'compresa fra 5 e 10 anni' and 'superiore a 10 anni', table 'oltre i 10 anni': 121 to 120 months; the band from 5 years was already at 60.
-    - The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Arts. 19 (PDF p. 21), 20 and 20 bis (p. 22) of the CCNL 2024-2027, page images: how and when the premium is paid and which institutes count it.
-
-    - The yearly amounts were stored as monthly ones with one payment a year, a value the monthly run does not read: it paid 50, 150 or 180 EUR every month. Now a twelfth of the yearly amount each month.
-    - The premium also entered the hourly base of the overtime and the daily quota of the absences; art. 19 measures them on the pay of its first comma, where the premium is not.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 20 bis on the premio di continuità (p. 22), from the quote stored in the file. Whether each is owed in a month wholly without pay.
-
-    - PREMIO_CONTINUITA_5YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 4.17. The document is a scan: its clause on unpaid leave was not looked for.
-    - PREMIO_CONTINUITA_10YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 12.50. The document is a scan: its clause on unpaid leave was not looked for.
-    - PREMIO_CONTINUITA_15YR: It stays in a month wholly without pay (owed_without_pay): it is a yearly premium for the years with the firm, and the clause reduces it for no absence. On the other reading that month pays none of its 15.00. The document is a scan: its clause on unpaid leave was not looked for.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: arts. 11, 12 and 13, PDF p. 17 (page image).
-
-    - Overtime by day was 20%: 29%.
-    - Overtime on a Sunday was that of a working day: 50%, as art. 13 counts every Sunday among the holidays.
-    - Overtime on a holiday at night had no rate and was refused: 60%.
-    - 40% and 50% match.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The top-up of the compulsory maternity leave: Art. 32 - Tutela della maternità, PDF p. 30 (page image).
-
-    - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1` | 1° livello | € 2,392.95 | 2027-06-01 |
-| `2` | 2° livello | € 2,241.77 | 2027-06-01 |
-| `3` | 3° livello | € 2,054.03 | 2027-06-01 |
-| `4` | 4° livello | € 1,862.11 | 2027-06-01 |
-| `5` | 5° livello | € 1,751.00 | 2027-06-01 |
-| `6` | 6° livello | € 1,489.42 | 2027-06-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 0 increments
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/ | tabella_retributiva | 2024-06-18 | [↗](https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/) |
-| https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti | tabella_retributiva | 2024-06-18 | [↗](https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti) |
-| https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=1 | tabella_retributiva | 2024-06-18 | [↗](https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=1) |
-
-??? note "Coverage notes"
-    Salary model: paga base nazionale conglobata (contingenza absorbed since 2009 in agriculture sector). Single TimeSeries per level, no separate contingenza or EDR. Back-check: L3 Jun2026 2014.03/169=11.92, L4 1827.82/169=10.82, L5 1720.14/169=10.18 — all match redigo.info hourly rates.
-    
-    Divisore convenzionale 169 h/month (confirmed: lavoro-economia.it c=1 shows hourly column; cross-checked 3 levels). Daily divisor: 26.
-    
-    Mensilita supplementari: tredicesima (dicembre) e quattordicesima (giugno). additional_months=14. Source: ilccnl.it fetched page.
-    
-    4 salary tranches effective: 2024-06-01, 2025-06-01, 2026-06-01, 2027-06-01. Source: redigo.info (primary, all 4 tranches verified); ilccnl.it (Jun2026 cross-check).
-    
-    Salary floors reflect CCNL national minimums only. kitech.it (CodiceCateg=1) shows values ca. EUR 20/month higher — those are in-assenza-di-contratto-integrativo-territoriale top-ups, not CCNL minimums. redigo.info and ilccnl.it agree on the lower CCNL floor used here.
-    
-    layer_2 out_of_scope: no apprenticeship tracks modeled. The 2024 CCNL text (Art. 13 and Allegati E/F per CAI Agromec contract structure) references apprendistato professionalizzante but no percentage or under-classification table was found in any primary source (ilccnl.it, redigo.info, lavoro-economia.it). If apprenticeship provisions exist, they require the full CCNL PDF to model correctly.
-    
-    APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
-    
-    TERMINATION NOTICE: art. 38 for open-ended contracts, operai 2 months on dismissal and 1 on resignation, impiegati 1 to 4 months by level group and service. Levels 2 to 5 hold operai and impiegati: the worker's category (Employment.category) selects the ladder. The notice of fixed-term and seasonal contracts is not encoded.
-    
-    CONTINUITY PREMIUM (art. 20 bis, p. 22): a yearly 50 EUR from 5 years of seniority, 150 from 10, 180 from 15, the higher replacing the lower. The clause lets it be paid 'mese per mese o in cifra unica nel mese di settembre': the run pays a twelfth every month (4.17, 12.50, 15.00) and does not model the single sum of September, which pays the same year (50.04 against 50 at five years, by the rounding of the month) but the whole amount in the year a threshold is reached. Where a territorial agreement has its own premium only the difference is due: the run does not reduce it.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/contoterzismo-caiagromec.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/contoterzismo-caiagromec/example.py"
-```
+- [Registro tecnico](register/contoterzismo-caiagromec.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

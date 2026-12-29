@@ -1,391 +1,370 @@
 # CCNL per i lavoratori dell'industria alimentare (Federalimentare)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 210.296 |
 |---|---|
-| **CNEL code** | `E012` |
-| **Sector** | industria |
-| **Family** | `alimentare` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2024-03-01 |
-| **Workers** | 210,296 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 40 of 331 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - Federalimentare
-    - FLAI-CGIL
-    - FAI-CISL
-    - UILA-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 290 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-17 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-02 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-02 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-13 | gpt-6-sol (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-13: claude-opus-5-5"
-    **Scope:** Every payable rule read again in the signed CCNL of 1 March 2024 (FLAI-CGIL text, 470 pages; FAI-CISL copy identical in the tables), for the production tier.
-
-    - 87 records verified; every aggregator and union press source replaced by the signed text. Pages are physical PDF pages, one above the printed page number.
-    - IAR from 1 September 2027: the printed Art. 51 lett. D column (73.73 to 169.57), not a scaling on level 4 (the 11 euro are on parameter 137).
-    - EDR paid for 13 months (Art. 52): months_per_year 13.
-    - Overtime 45% day, 50% night, 60% holiday (Art. 31, first table), not 30/37/45; the other sub-sector tables are a declared limitation.
-    - Absence by the hour (monthly/173, 8 hours a day), not 1/26; ferie 22 working days on the 5-day week, not 20.
-    - Sickness: 186 days at 100% of the net normal pay (Art. 47), not 180; the 50% band and the comporto windows are a declared limitation.
-    - Apprenticeship: the period boundaries of Art. 21 per level (4 at 6/20, 1 at 10/20, 5 at 6); apprentice_seniority closed with a zero amount (derived).
-    - Alifond 1.50%/1% from 1 January 2025 (Art. 74). Contingenza frozen at 1 November 1991, seniority amounts since 1 August 1998.
-    - Art. 51 bis, Art. 74 bis, Art. 51 ter and the other contributions declared in one limitation. No renewal or verifica after the CCNL of 1 March 2024 through October 2026.
-
-??? note "Review 2026-10-13: claude-opus-5-5"
-    **Scope:** Scope of the declared limitations.
-
-    - sickness_half_pay_and_comporto (the comporto of every worker and the half-pay days above five years) is recorded on every run with a sickness event.
-
-??? note "Review 2026-10-17: claude-opus-5-5"
-    **Scope:** Periodic review due 2026-12-01: the minimi of every level and tranche, the ex contingenza, the EDR, the IAR, the scatti, the indennità di funzione and the extra months against the CCNL of 1 March 2024, and a year and a termination of a 3rd level impiegato against a hand oracle.
-
-    - Art. 51 lett. A (PDF p. 116): the 40 minimi of the eight levels from December 2023 to January 2027 match the file.
-    - Art. 52 (PDF p. 121): ex contingenza of the eight levels (1S 545,72 to 6 515,31) and EDR of 10,33 on 13 mensilità. Match.
-    - Art. 51 lett. D (PDF p. 118): IAR of the eight levels from December 2023 and September 2027. Match. Art. 53: five biennial scatti, 1S 51,42 to 6 22,35. Match. Art. 23: indennità di funzione of the quadri, 100 euro. Match.
-    - Art. 54 (PDF p. 123): tredicesima and quattordicesima of the monthly pay, in twelfths for a hire within the year; the EDR is paid on 13 mensilità, so the quattordicesima leaves it out, as the engine does. Art. 54 states neither the accrual period nor the payment month of the quattordicesima of the impiegati: the engine and the oracle read them from the gratifica speciale of the operai (PDF p. 215: paid with the June pay, accrued from 1 July to 30 June), an interpretation, not a statement of Art. 54.
-    - Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios alimentari-year and alimentari-june): a 3rd level impiegato hired on 1 January 2026 by an employer with 50 employees; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent.
-    - Triage: overtime_subsector_tables (the overtime percentages of the subsector tables) and sickness_half_pay_and_comporto (half pay and the comporto) change pay only on runs with overtime or sickness events; each needs an engine change and stays open for a separate pull request.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The notice of Art. 72 (PDF pp. 149-150).
-
-    - Art. 72 (pp. 149-150): impiegati by level and service from the middle or end of the month, operai 12/20 days from any day, intermedi apart (not modelled), indemnity at the pay of the period: work_rules.notice. Found by a delegated search, checked again on the PDF text.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The premio di campagna of Art. 51 ter (PDF p. 120).
-
-    - Art. 51 ter: the monthly premio di campagna by level of the seasonal workers on tomatoes and fresh peas, 142.57 to 61.99, found by a delegated search and read again in the PDF text layer: levels[].fixed_allowances[PREMIO_CAMPAGNA].
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The trattamento economico per mancata contrattazione di secondo livello of Art. 51 bis (PDF p. 119).
-
-    - Art. 51 bis: paid from 1 January 2027 on 12 months, 75.55 (1S) to 32.85 (6), out of the TFR, by the firms without the premio per obiettivi: levels[].fixed_allowances[MANCATA_CONTRATTAZIONE]. The note read a start of 1 January 2023 for the first column; the clause pays from 2027.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The overtime tables of Art. 31 by sub-sector (PDF pp. 87-90).
-
-    - Art. 31: day, weekday night and holiday overtime of the eleven further sub-sector tables, operai and impiegati columns, read in the PDF text layer: work_rules.time_supplements.overtime_bands; the first table's bands now name their four sub-sectors.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The comporto of a fixed-term worker, Art. 47 prima nota a verbale (PDF p. 111).
-
-    - Art. 47 prima nota a verbale: the comporto of a fixed-term worker is at most 4 months, read again in the PDF text layer: work_rules.sickness_rules.cumulation.fixed_term_comporto_days 120. The bands and windows of the rule are unchanged.
-
-??? note "Review 2026-11-02: claude-opus-5-5"
-    **Scope:** The premiums on ordinary hours of the Art. 31 tables (PDF pp. 87-92) and their base (p. 85).
-
-    - Art. 31 tables: rows of rest-day, holiday, night outside shifts, night shift (the 2009 rates of the notes) and Sunday with compensatory rest, by sub-sector and category: supplement_bands ALIM_* (SupplementBand.subsectors and categories).
-    - Art. 31 base (p. 85): retribuzione mensile di fatto over 173 (minimo, contingenza, scatti, superminimo, aumento individuale): hourly_base_provenance verified, the other allowances excluded, individual elements included. The overtime bands now use the same base.
-
-??? note "Review 2026-11-02: claude-opus-5-5"
-    **Scope:** The 'Lavoro notturno festivo' rows of the Art. 31 tables (PDF pp. 87-92).
-
-    - Art. 31: the notturno festivo rows of carni group, vini-liquori, acque minerali, conserve vegetali and avicoli (HolidayWorkKind.NIGHT_HOLIDAY).
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** Artt. 74 bis-quinquies (PDF pp. 155-158) and Allegato 38 (p. 424) of the CCNL of 1 March 2024, text layer.
-
-    - The four contributions and the EDR of art. 74 bis were not modelled: employer cost, and the net pay with the EDR, were short.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 21 of the 2024 text (PDF p. 50), text layer.
-
-    - Added work_rules.apprentice_sickness_rules: normal pay up to six months a year.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 31 terza nota a verbale of the 2024 text (PDF p. 86), text layer.
-
-    - Added supplement band ALIM_TURNO_DIURNO_ZOOTECNICI (5% on the day shifts).
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 74 quinquies and its prima dichiarazione comune of the 2024 text (PDF p. 158), text layer.
-
-    - Added health fund bilateralita_aspettativa_sindacale (EUR 1.50, 2.00 from 2025) in the bilateralita group.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 21 B and C of the 2024 text (PDF pp. 56 and 58; the table read on the page image).
-
-    - Added dual_apprenticeship: five first-level tracks by course and one third-level track.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer.
-
-    - Added work_rules.insured_absence.maternity.
-    - Added work_rules.insured_absence.injury.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Employer top-up of the INAIL indemnity, read from the signed text by a separate model session (audit of the injury rules); quote checked on the text layer or the page image.
-
-    - The injury rule had no top-up of the INAIL indemnity; added: {"integration_rate": "1", "net_basis": true}
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** FASA coverage of art. 74 quater (PDF p. 157), text layer.
-
-    - FASA was permanent-only; the text covers fixed terms of at least nine months in the calendar year: permanent_only false, minimum_fixed_term_months 9, fixed_term_months_in_year.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Sugar-industry supplementary rule 25 (physical PDF p. 230), once-only award and outstanding eligibility facts.
-
-    - The sugar rule pays one normal monthly salary to clerical employees or 200 normal hourly wages to manual workers after 25 uninterrupted years in the same company or group. Early death/incapacity, direct transfers and group continuity require facts not available in the run.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** FASA Regolamento 2024 art. 9 and the beneficiary notices 2026 and 2027, against the research of a separate model session.
-
-    - The family member fee is paid by the worker to FASA by MAV only, not through the payslip: the fasa_family_members limitation had no payroll effect and becomes an info note.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: travel.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Sugar-industry punto 25 (gratifica venticinquennale, PDF p. 230) and punto 14 (hourly normal pay over 174, PDF p. 212), read in the cited file by sha256.
-
-    - The 200 hours of the operai were valued over the general divisor 173: punto 14 sets 174.
-    - Applied: the ratei of 8 and 7 hours a whole year on death or permanent incapacity before 25 years.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Art. 74 quater (FASA, PDF p. 157): the worker share and the opt-in from 1 June 2029, read in the cited file by sha256.
-
-    - Applied: the EUR 2 worker share from 1 June 2029 and the end of the enrolment, employer share included, of a worker who does not opt in.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
-
-    - The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).
-    - The overtime note said the night, shift and Sunday rows were not modelled; they are supplement_bands of the same sub-sector tables.
-
-??? note "Review 2026-12-13: gpt-6-sol"
-    **Scope:** Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.
-
-    - R1 — MISMATCH: missing resignation/intermedi and beer/poultry-specific notice. R2 — MATCH: eight campaign amounts; employer agreement can override. R3 — MATCH: eight omission amounts commence January 2027, not 2026. R4 — MISMATCH: 65 generic overtime bands omit special night-holiday and turnist overtime. R5 — MISMATCH: four calendar months and contract-end cap are not simply 120 days. R6 — MISMATCH: basic rates/base match, but non-cumulation and special extra-work rule not explicit. R7 — MATCH: eight night-holiday ordinary-hour rates match. R8 — MISMATCH: six months per year is not invariably 180 calendar-year days. R9 — MATCH: 5%, restricted to two day shifts on continuous alternating three-shift schedule. R10 — MATCH: reduced €1.50 plus €0.50 = €2.00 in 2026. R11 — MATCH: dual work/training rates and phases; eligibility-level assumptions not source-verifiable. R12 — MATCH: FASA nine-month fixed-term threshold and €16 employer/month in 2026. R13 — MATCH: sugar 25 years, one month/200 hours and 7/8-hour ratei; historical transfer conditional. R14 — MISMATCH: 2026 nondependent partners may enroll; 2027 notice UNVERIFIABLE. R15 — MATCH for present amounts; sugar transfer note omits signing-date restriction, and historical wording-change claim UNVERIFIABLE.
-    - Corrected: the notice of a resigning impiegato (half the dismissal term), of the intermedi and of the birra e malto and avicoli tables (art. 72); the night overtime on a holiday of every table, the greater of its rows absorbing the lesser (art. 31); the turnisti rows of the birra (impiegati 100%) and of the distillatori (60%); the FASA family note. Kept as engine conventions: the 30-day month of the 4-month fixed-term and 6-month apprentice sickness limits; the turnisti rows lower than the night overtime, which the greater premium absorbs; the extra 50% for unavoidable slaughter hours (fourth note), a caller-rated overtime.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday: Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro, PDF p. 77, 94.
-
-    - Art. 34 point d) lists the 'giorno del Santo Patrono della località ove ha sede l’unità produttiva' and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local associations may replace a patron on a Sunday with another day by January.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 51 bis on the page images of the text of 2024 (p. 119), of the text of 31 July 2020 (p. 100) and of the signed agreement of 1 March 2024 (p. 40).
-
-    - The review of 1 November 2026 read the start of 1 January 2027 for the whole table and left December 2023 to December 2026 without the element. The text of 2020 pays 50.37 (1S) to 21.90 (6) from 1 January 2023, the column 'fino al 31/12/2026' of 2024 prints them again, and the signed agreement of 2024 ties the date of 2027 to the new amounts only: they are now paid.
-    - The element has no effect on the other institutes: absence_relevant and indemnity_relevant are now false. The clause does not name the absences, and the other reading is declared.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR (p. 118), paid in the extra months and the TFR, is not part of the measured increment.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** How long the maternity top-up lasts: Art. 46 - Tutela delle lavoratrici madri, p. 107.
-
-    - The clause says five months and the file counted 150 days: the top-up ended up to three days early.
-    - The page of the clause is PDF p. 107: the file gave the printed one, 106.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The pay an unpaid absence divides, apart from the base of the overtime premiums.
-
-    - Art. 51 lettera A b) (p. 117) divides "la retribuzione mensile" by 173, made of the table and of the accessory elements (pp. 116-117, page images). The quota of an absence took the base of the overtime premiums of art. 31, which has neither the EDR nor the allowance of the quadri. Both are now in; the IAR, the element of art. 51 bis and the premio di campagna stay out.
-    - Level 3 with increments, one day in March 2026: 103.30 before, 103.77 now. Quadro 1S: 165.26 before, 170.36 now.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1S` | 1S level — senior managers and executives (under L. 190/1985 for workers classified as Quadri) | € 2,836.32 | 2027-01-01 |
-| `1` | 1st level — managers with significant managerial and directional responsibilities | € 2,466.34 | 2027-01-01 |
-| `2` | 2nd level — intermediate managers and workers with coordination responsibilities | € 2,034.77 | 2027-01-01 |
-| `3A` | 3A level — specialist workers with significant operational responsibilities | € 1,788.12 | 2027-01-01 |
-| `3` | 3rd level — specialist workers with operational autonomy | € 1,603.17 | 2027-01-01 |
-| `4` | 4th level — qualified workers with specific tasks and limited responsibilities | € 1,479.82 | 2027-01-01 |
-| `5` | 5th level — qualified workers with simple executive tasks | € 1,356.52 | 2027-01-01 |
-| `6` | 6th level — entry-level workers, simple operations | € 1,233.20 | 2027-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1S` | € 51.42 |
-| `1` | € 44.71 |
-| `2` | € 36.89 |
-| `3A` | € 32.42 |
-| `3` | € 29.06 |
-| `4` | € 26.83 |
-| `5` | € 24.59 |
-| `6` | € 22.35 |
-
-## Apprenticeship
-
-**professionalizzante_36_10_22** (type: `under_classification`)
-
-Destination levels: `3`, `3A`, `2`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 10 | not applicable | 2 |
-| 10 | 22 | not applicable | 1 |
-| 22 | end of track | not applicable | 0 |
-
-**professionalizzante_36_6_20** (type: `under_classification`)
-
-Destination levels: `4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | not applicable | 2 |
-| 6 | 20 | not applicable | 1 |
-| 20 | end of track | not applicable | 0 |
-
-**professionalizzante_36_10_20** (type: `under_classification`)
-
-Destination levels: `1`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 10 | not applicable | 2 |
-| 10 | 20 | not applicable | 1 |
-| 20 | end of track | not applicable | 0 |
-
-**professionalizzante_24** (type: `under_classification`)
-
-Destination levels: `5`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | not applicable | 1 |
-| 6 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf | altro | 2024-03-01 | [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) |
-
-??? note "Coverage notes"
-    SALARY MODEL: split, as the CCNL of 1 March 2024 (FLAI-CGIL text). Minimo tabellare (T.E.M.) by level and tranche, Art. 51 lett. A (1/12/2023, 1/9/2024, 1/1/2025, 1/1/2026, 1/1/2027); ex contingenza frozen at 1 November 1991 and EDR EUR 10.33 for 13 months (Art. 52); I.A.R. of Art. 51 lett. D, which bears only on the tredicesima, the quattordicesima and the TFR, as separate allowances.
-    
-    IAR tranche September 2027: EUR 11 on parameter 137, reparametrised; the per-level amounts are the column 'Nuovo I.A.R. dal 1/09/2027' printed in Art. 51 lett. D (from 73.73 at level 6 to 169.57 at level 1S).
-    
-    CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The oleario-margariniero categories 1-10 and the viaggiatori o piazzisti tables are outside the 8 modelled levels. So is the element of Art. 51 bis of the sector olio e margarina, which has a table of its own (47.17 EUR at category 1 to 21.74 at category 10 from 1 January 2023).
-    
-    FUNCTION ALLOWANCE 1S: EUR 100 a month for the Quadri (Art. 23, L. 190/1985), modelled as an allowance with role 'quadro' (Employment.roles=quadro) (review of 2026-10-30).
-    
-    APPRENTICESHIP under_classification (Art. 21 A, CCNL 1 March 2024): two levels below in the first period, one below in the second, the destination in the third, with the periods of the Durata table: levels 3, 3A, 2 at 10/12/14 months, level 4 at 6/14/16, level 1 at 10/10/16; level 5 at 24 months, at the destination from the second period (month 6), the first period at level 6 being the reading of 'two levels below' kept. Level 6 and 1S are not destinations. First-level and alta formazione apprenticeships are not modelled.
-    
-    ADDITIONAL MONTHS: 14, the tredicesima paid at Christmas and the quattordicesima (Art. 54).
-    
-    SICKNESS (Art. 47): the 100% and 50% bands of the net normal pay and the comporto of 186 days in 17 months (up to 5 years) and 365 days in 24 months (over 5) are counted over the sickness of every episode in the window. Modelled: the apprentice's 'retribuzione normale, per un massimo di sei mesi per ogni anno' (Art. 21, PDF p. 50), 100% of the gross pay for 180 days a calendar year; the comporto of a fixed-term worker 'limitata al periodo massimo di 4 mesi' (prima nota a verbale, PDF p. 111), 120 days. Already right without a model: the fixed-term integration stops with the INPS indemnity (the days past the D.L. 463/1983 limit are unpaid), and the 90 more days of comporto of a disabled worker (L. 68/99) carry 'non decorrerà retribuzione né si avrà decorrenza di anzianità', which is what a day past the comporto already pays. The net pay is computed by grossing up the INPS indemnity by the worker's INPS rate, as for the Commercio file.
-    
-    FIRST- AND THIRD-LEVEL APPRENTICES (Art. 21 B-C, PDF pp. 56-58): modelled in dual_apprenticeship (school hours unpaid, 20% of T.E.M. and I.A.R. for the training at the employer, the table percentages at the conventional level 3A for the first level, one or two levels below the destination for the third). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution. The first school year of qualifica and diploma, which the table leaves out, is refused.
-    
-    HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità, and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins.
-    
-    FASA FAMILY MEMBERS (art. 74 quater): each fiscally dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notice of 2026 opens it to the spouse or cohabitant not fiscally dependent too (the children must be dependent) and collects EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows.
-    
-    OVERTIME (Art. 31): the overtime rates above 40 hours (day, weekday night, holiday) of each sub-sector table, by EmployerProfile.subsector (carni, dolciari, alimenti_zootecnici, lattiero_caseari, vini_liquori, bevande_gassate, acque_minerali, distillatori, birra_malto, conserve_vegetali, alimentari_varie, risiera, molitoria_pastificazione, conserve_ittiche, avicoli) and category (the operai column, the impiegati column for impiegati and quadri). The non-overtime rows (night not in shifts, shifts, Sunday with compensatory rest) are the supplement_bands of the same tables; the intermedi and the involucri of p. 287 are not modelled: the caller states those rates.
-    
-    ORDINARY HOURS PREMIUMS (Art. 31): the Saturday or sixth-day work of birra e malto (50%) and avicoli (65%) is paid on HolidayWorkEvent of kind saturday_sixth_day; the 5% of the two day shifts of the alimenti zootecnici on three continuous alternating shifts (terza nota a verbale, p. 86) on ShiftWorkEvent of kind day.
-    
-    Sugar-industry supplementary rule 25 (PDF p. 230): the once-only award at 25 uninterrupted years, one normal month for the impiegati and 200 normal hours over 174 (punto 14, PDF p. 212) for the operai, and the ratei of 7 and 8 hours a whole year when the employment ends before by death or permanent incapacity (EmploymentPeriod.permanent_incapacity), are modelled for the sugar branch. The uninterrupted company or group service, with the conventional seniority of a direct sugar-sector transfer the dichiarazione aggiuntiva extends to the award, is EmploymentPeriod.uninterrupted_service_started_on.
-    
-    SENIORITY: five biennial increments (Art. 53); the per-level amounts of the table 'Importi singolo scatto dal 1/8/1998' are consolidated and not recalculated, in force for the whole ruleset. Apprentices accrue none; on confirmation half the apprenticeship counts (Art. 21).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/alimentari-federalimentare.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/alimentari-federalimentare/example.py"
-```
+| **Codice CNEL** | E012 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 40 su 331 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---|
+| **1S** | 2.770,85 € | 2.836,32 € | +65,47 € | 556,05 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=1S&shown=2770.85+from+2026-01-01%3B+2836.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.409,40 € | 2.466,34 € | +56,94 € | 549,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=1&shown=2409.40+from+2026-01-01%3B+2466.34+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.987,80 € | 2.034,77 € | +46,97 € | 540,84 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=2&shown=1987.80+from+2026-01-01%3B+2034.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3A** | 1.746,84 € | 1.788,12 € | +41,28 € | 536,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=3A&shown=1746.84+from+2026-01-01%3B+1788.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.566,16 € | 1.603,17 € | +37,01 € | 532,65 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=3&shown=1566.16+from+2026-01-01%3B+1603.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.445,65 € | 1.479,82 € | +34,17 € | 530,32 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=4&shown=1445.65+from+2026-01-01%3B+1479.82+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.325,21 € | 1.356,52 € | +31,31 € | 527,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=5&shown=1325.21+from+2026-01-01%3B+1356.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.204,74 € | 1.233,20 € | +28,46 € | 525,64 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=6&shown=1204.74+from+2026-01-01%3B+1233.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf), p. 116.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1S** | 51,42 € | 1° dicembre 2023 |
+| **1** | 44,71 € | 1° dicembre 2023 |
+| **2** | 36,89 € | 1° dicembre 2023 |
+| **3A** | 32,42 € | 1° dicembre 2023 |
+| **3** | 29,06 € | 1° dicembre 2023 |
+| **4** | 26,83 € | 1° dicembre 2023 |
+| **5** | 24,59 € | 1° dicembre 2023 |
+| **6** | 22,35 € | 1° dicembre 2023 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 3, 3A, 2: professionalizzante 36 10 22"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | 2 livelli sotto |
+    | 10 | 22 | un livello sotto |
+    | 22 | fine | come il livello finale |
+
+??? note "Per il livello 4: professionalizzante 36 6 20"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 2 livelli sotto |
+    | 6 | 20 | un livello sotto |
+    | 20 | fine | come il livello finale |
+
+??? note "Per il livello 1: professionalizzante 36 10 20"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | 2 livelli sotto |
+    | 10 | 20 | un livello sotto |
+    | 20 | fine | come il livello finale |
+
+??? note "Per il livello 5: professionalizzante 24"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | un livello sotto |
+    | 6 | fine | come il livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 22 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Anticipo della retribuzione | Art. 36-38 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Elemento perequativo (2 clausole) | Art. 51 bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Incremento retributivo | Art. 51 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Interessi per ritardo della paga | Art. 3 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Interessi per ritardo della paga | Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Interessi per ritardo della paga | Oil Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare | Annex 52, oil sector table (15 May 2024) [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. 2 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | Art. 51 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Minimo tabellare | Art. 52 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Minimo tabellare | Oil Art. 26 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare | Oil Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Oil Art. 51 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Sugar Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare | Sugar annex D [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Minimo tabellare | Sugar special Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Superminimo aziendale | Art. 6 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di anzianità | Sugar norm 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Scatti di anzianità | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Scatti di anzianità | Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Scatti di anzianità | Oil Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Sugar Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 12 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | Art. 26 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Mansioni superiori | Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Mansioni superiori | Oil Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Mansioni superiori (3 clausole) | Sugar Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Retribuzione degli apprendisti (4 clausole) | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Retribuzione degli apprendisti | Oil special Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 22 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio campagna pomodoro e piselli | Art. 51 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Premio di produttività (2 clausole) | Oil Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Premio di produzione (3 clausole) | Sugar Art. 55 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Premio di risultato | Art. 55 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Provvigioni sulle vendite (2 clausole) | Art. 4 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Quattordicesima | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Quattordicesima | Art. 5 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Quattordicesima | Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Quattordicesima | Oil Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Quattordicesima | Sugar Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 2 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 5 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Oil Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima (2 clausole) | Sugar Art. 54 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Tredicesima | Sugar special Arts. 18-19 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 45 clausole, 15 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Interruzione del lavoro (2 clausole) | Art. 36-38 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro a turni | Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Lavoro a turni | Oil Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro a turni (2 clausole) | Oil Art. 58 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro a turni | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro a turni | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro agile e telelavoro | Art. 21 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro notturno | Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Lavoro notturno | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro notturno | Oil Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro notturno | Oil Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro notturno | Oil special Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Lavoro notturno | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Orario flessibile (3 clausole) | Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Pausa pranzo | Art. 32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Art. 30 bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario (12 clausole) | Art. 31 - Tabelle delle maggiorazioni [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Straordinario | Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Straordinario (2 clausole) | Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario (2 clausole) | Oil Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Oil special Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario (3 clausole) | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Straordinario | Sugar special Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Domeniche e festività: 15 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Annex 5 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Art. 34 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Domeniche e festività | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Oil Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Oil Art. 31 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Oil Art. 34 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Oil special Art. 23 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività | Sugar Art. 34 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 54 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Cessione solidale delle ferie | Art. 46-47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Congedo per violenza domestica | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Annex 14 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Art. 2 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 35 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Art. 47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Natural casings Art. 36 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Oil Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie (3 clausole) | Oil Art. 35 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie (4 clausole) | Sugar Art. 35 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Ferie | Sugar special Arts. 18-19 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per formazione | Art. 3 - Patto formativo [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per formazione | Art. 3 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per studio (2 clausole) | Art. 44-45 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per studio | Art. 45-46 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti (8 clausole) | Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 9 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Natural casings Art. 36 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Oil Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Oil Art. 33 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Sugar Art. 30 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Sugar Art. 47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti (4 clausole) | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Sugar special Arts. 18-19 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi retribuiti per studio | Sugar annex B [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 62 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 8 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 9 - Nota a verbale [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 9 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Malattia e infortunio: 24 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 48 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Sales Art. 10 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Sugar Arts. 47-48 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Sugar norm 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Malattia | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Malattia (2 clausole) | Art. 47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Malattia (5 clausole) | Natural casings Art. 36 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Malattia (2 clausole) | Sales Art. 10 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Malattia (6 clausole) | Sugar Arts. 47-48 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 14 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 45-46 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Congedo di maternità | Art. 46-47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Congedo matrimoniale (2 clausole) | Art. 43 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Congedo parentale (2 clausole) | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Congedo per malattia del figlio | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Contributo per studio dei figli (2 clausole) | Art. 57 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi legge 104 | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per assistenza anziani | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per cura dei figli | Art. 40 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per motivi familiari (2 clausole) | Art. 40 bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 41 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Annex 5 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di cassa | Art. 56 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di cassa | Art. 6 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di cassa | Sugar Art. 56 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di chiamata | Sugar Arts. 30-32 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di disagio (10 clausole) | Art. 57 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di funzione | Art. 23 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Indennità di trasferimento | Art. 60 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di trasferimento | Sugar Art. 60 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 7 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di trasferta | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di trasferta (3 clausole) | Oil Art. 59 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità di zona (2 clausole) | Sugar norm 26 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità direttiva | Oil special Art. 23 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità per attrezzi propri | Art. 65 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Indennità personale pregressa | Sugar agreement 1983 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Retribuzione delle ore di viaggio | Art. 59 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso danni all'auto | Sales Art. 14 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 7 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 8 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di trasferta | Oil Art. 59 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di trasferta | Sugar Art. 59 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di trasferta | Sugar Art. 60 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 57 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 59 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 60 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso trasporto scolastico dei figli | Natural casings special [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Vitto e alloggio | Art. 63 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time (4 clausole) | Art. 20 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 14 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assicurazione sulla vita | Art. 74 ter [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Enti bilaterali (2 clausole) | Art. 74 bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Enti bilaterali | Art. 74 quinquies [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Fondo di solidarietà | Art. 1 quater [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Fondo pensione | Annex 34 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Fondo pensione | Art. 74 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Fondo pensione | Art. 74 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
+    | Fondo sanitario | Art. 74 quater [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Fondo sanitario | Art. 74 quater [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Fondo sostegno genitorialità | Annex 38 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Fondo sostegno genitorialità | Art. 74 quater [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Garanzia della retribuzione | Annex 52, oil sector table (15 May 2024) [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Integrazione della cassa integrazione | Sugar fixed-term protocol [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 17 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Annex 8 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Assemblea sindacale retribuita | Sales Art. 20 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Assemblea sindacale retribuita | Sugar special Art. 8 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi per cariche elettive | Sugar special Art. 9 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Sales Art. 19 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Sales Arts. 17-18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti (2 clausole) | Sugar Art. 62 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti | Sugar special Art. 9 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Rimborso dei costi di formazione | Art. 3 - Patto formativo [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 68 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenuta per danni | Art. 3 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenuta per danni | Oil Art. 61-bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenuta per danni | Sugar Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Sugar annex 1 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Sugar special Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 41 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità in caso di decesso | Art. 77-78 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 17 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 47 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 60 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 70 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso (5 clausole) | Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
+    | Preavviso | Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Art. 77-78 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Oil Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso (2 clausole) | Oil Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Sales Art. 13 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Sales Art. 15 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso (4 clausole) | Sugar Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | Sugar special Art. 17 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Annex 6 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 10 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 42 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 45-46 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 48 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 73 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Natural casings Art. 36 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Oil special Art. 23 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Sugar Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto (3 clausole) | Sugar Art. 73 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Sugar Arts. 47-48 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Sugar special Arts. 18-19 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/alimentari-federalimentare.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

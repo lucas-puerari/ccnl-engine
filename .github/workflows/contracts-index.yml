@@ -5,9 +5,12 @@ on:
     branches: [main]
     paths:
       - "src/ccnl_engine/knowledge/**"
+      - "scripts/documentation/coverage/listing.py"
       - "scripts/documentation/coverage/loaders.py"
+      - "scripts/documentation/contract_page/italian.py"
       - "scripts/documentation/coverage_matrix/generate.py"
       - "docs/contracts/index.md"
+      - "docs/contracts/register/index.md"
       - "scripts/completeness/report.py"
       - "scripts/completeness/survey.py"
       - "scripts/completeness/surveys/**"

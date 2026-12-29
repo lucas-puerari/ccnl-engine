@@ -1,0 +1,4290 @@
+{
+  "abolished_holiday_pay": {
+    "topic": "Domeniche e festività",
+    "label": "Retribuzione festività soppresse"
+  },
+  "abolished_holidays": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per festività soppresse"
+  },
+  "absence": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Assenze dal lavoro"
+  },
+  "absence_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per assenza"
+  },
+  "absence_rules": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Trattenuta per assenze non retribuite"
+  },
+  "accident_free_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio per guida senza incidenti"
+  },
+  "accrual": {
+    "topic": "Paga base",
+    "label": "Maturazione dei ratei"
+  },
+  "acting_higher_grade_pay_difference": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Differenza retributiva per reggenza"
+  },
+  "ad_personam": {
+    "topic": "Paga base",
+    "label": "Assegno ad personam"
+  },
+  "addiction_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per servizio tossicodipendenze"
+  },
+  "additional_months": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Ratei delle mensilità aggiuntive"
+  },
+  "additional_services": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Prestazioni aggiuntive"
+  },
+  "additional_work": {
+    "topic": "Paga base",
+    "label": "Compenso per attività aggiuntive"
+  },
+  "addizionale_comunale": {
+    "topic": "Contributi e imposte",
+    "label": "Addizionale comunale IRPEF"
+  },
+  "addizionale_regionale": {
+    "topic": "Contributi e imposte",
+    "label": "Addizionale regionale IRPEF"
+  },
+  "administration_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di amministrazione"
+  },
+  "advance_pay": {
+    "topic": "Paga base",
+    "label": "Anticipo sugli aumenti contrattuali"
+  },
+  "advance_payment": {
+    "topic": "Paga base",
+    "label": "Anticipo sugli aumenti contrattuali"
+  },
+  "aeronautical_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità aeronautica"
+  },
+  "agency_work": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro in somministrazione"
+  },
+  "agency_work_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità lavoratori somministrati"
+  },
+  "all_inclusive_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione onnicomprensiva stagionale"
+  },
+  "allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per incarichi particolari"
+  },
+  "allowances": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità professionali"
+  },
+  "altea_15_monthly_and_family_2020": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo Altea"
+  },
+  "altea_employer_15_monthly": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo aziendale Altea"
+  },
+  "annual_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio annuo impiegati"
+  },
+  "annual_entitlements": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Ratei annuali a termine"
+  },
+  "annual_hours_bonus": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per ore annue"
+  },
+  "annual_hours_premium": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio annuo orario"
+  },
+  "annual_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie"
+  },
+  "aou_equalisation": {
+    "topic": "Paga base",
+    "label": "Assegno di perequazione AOU"
+  },
+  "ape": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Anzianità professionale edile APE"
+  },
+  "ape_cassa_reciprocity": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Reciprocità APE Cassa Edile"
+  },
+  "ape_contribution_base": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Base contributiva APE"
+  },
+  "ape_death_invalidity": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "APE: morte e invalidità"
+  },
+  "ape_employer_contribution": {
+    "topic": "Contributi e imposte",
+    "label": "Contributo APE alla Cassa Edile"
+  },
+  "apprentice": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Apprendistato"
+  },
+  "apprentice_classification": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Inquadramento degli apprendisti"
+  },
+  "apprentice_higher_education_levels_training": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione apprendistato di alta formazione"
+  },
+  "apprentice_notice_at_current_level": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Preavviso apprendisti al livello attuale"
+  },
+  "apprentice_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione degli apprendisti"
+  },
+  "apprentice_prior_service_seniority": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Anzianità pregressa degli apprendisti"
+  },
+  "apprentice_professional_24_or_36_months": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Apprendistato professionalizzante"
+  },
+  "apprentice_professional_midpoint_period_3": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Progressione dell'apprendista professionalizzante"
+  },
+  "apprentice_professional_paid_training": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Formazione retribuita apprendisti"
+  },
+  "apprentice_qualification_percent_55_60_65_70": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione apprendistato per qualifica"
+  },
+  "apprentice_salary": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione degli apprendisti"
+  },
+  "apprentice_sickness": {
+    "topic": "Malattia e infortunio",
+    "label": "Malattia degli apprendisti impiegati"
+  },
+  "apprentice_weather_benefit": {
+    "topic": "Malattia e infortunio",
+    "label": "Indennità maltempo apprendisti"
+  },
+  "apprentice_weather_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo Cassa Edile per intemperie"
+  },
+  "apprenticeship": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Apprendistato"
+  },
+  "arco_assembly_eight_paid_2020": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi assemblea Fondo Arco"
+  },
+  "arco_contribution_employer_2_1pct": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo aziendale al fondo Arco"
+  },
+  "arco_employer_2_3pct_from_2020": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo aziendale al fondo Arco"
+  },
+  "arduous_work": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Maggiorazione lavori gravosi fibrocemento"
+  },
+  "arduous_work_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo per lavori usuranti"
+  },
+  "artisan_development_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo sviluppo artigianato"
+  },
+  "assembly_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi per assemblea"
+  },
+  "assignment_supplement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compenso per incarico aggiuntivo"
+  },
+  "assistance_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo al fondo assistenziale"
+  },
+  "ata_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità ATA"
+  },
+  "attendance": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Ritardi e presenze"
+  },
+  "attendance_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di presenza"
+  },
+  "back_pay": {
+    "topic": "Paga base",
+    "label": "Arretrati dopo la reintegrazione"
+  },
+  "backpay": {
+    "topic": "Paga base",
+    "label": "Arretrati retributivi"
+  },
+  "banked_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Banca ore"
+  },
+  "banked_hours_settlement": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Liquidazione della banca ore"
+  },
+  "base_salary": {
+    "topic": "Paga base",
+    "label": "Minimo tabellare"
+  },
+  "benefit_advances": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Anticipo prestazioni previdenziali"
+  },
+  "bereavement_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per lutto"
+  },
+  "bereavement_three_paid_2020": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti per lutto"
+  },
+  "bilateral_alternative": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Prestazioni alternative della bilateralità"
+  },
+  "bilateral_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo all'ente bilaterale"
+  },
+  "bilateral_direct_welfare": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Prestazioni sostitutive ente bilaterale"
+  },
+  "bilateral_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi all'ente bilaterale"
+  },
+  "bilateral_funds": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Enti bilaterali"
+  },
+  "bilateral_income_support": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sostegno al reddito bilaterale"
+  },
+  "bilateral_welfare": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Welfare ente bilaterale"
+  },
+  "bilingual_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di bilinguismo"
+  },
+  "bilingualism": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di bilinguismo"
+  },
+  "bilingualism_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di bilinguismo"
+  },
+  "biological_rest": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Riposo biologico"
+  },
+  "blind_switchboard": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per centralinisti non vedenti"
+  },
+  "blood_donation_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permesso per donazione sangue"
+  },
+  "board_lodging": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Vitto e alloggio"
+  },
+  "bomb_disposal_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità artificieri"
+  },
+  "bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio contrattuale"
+  },
+  "bonus_commissions": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Provvigioni sulle vendite"
+  },
+  "bonus_continuity": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di continuità stagionale"
+  },
+  "bonus_er": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di risultato"
+  },
+  "bonus_lump": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Una tantum dicembre 2026"
+  },
+  "bonus_lump_sum": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Una tantum contrattuale"
+  },
+  "bonus_one_off": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio una tantum"
+  },
+  "bonus_pap": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio annuale di produttività"
+  },
+  "bonus_pdr": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di risultato"
+  },
+  "bonus_poc": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio POC"
+  },
+  "break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa retribuita"
+  },
+  "break_paid": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa retribuita"
+  },
+  "breastfeeding_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "business_trip": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di missione"
+  },
+  "cadre_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione quadri"
+  },
+  "call_back": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Richiamo in servizio"
+  },
+  "call_out": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Chiamata fuori orario"
+  },
+  "callout": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di chiamata"
+  },
+  "campaign_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio campagna pomodoro e piselli"
+  },
+  "care_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per assistenza familiare"
+  },
+  "cash_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cassa"
+  },
+  "cash_handling": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cassa"
+  },
+  "cash_handling_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cassa"
+  },
+  "cashier_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cassa"
+  },
+  "cassa": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Accantonamento ferie Cassa Edile"
+  },
+  "cassa_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo Cassa Edile"
+  },
+  "cassa_contribution_reduction": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Riduzione contributi Cassa Edile"
+  },
+  "cassa_conventional_base": {
+    "topic": "Contributi e imposte",
+    "label": "Imponibile convenzionale Cassa Edile"
+  },
+  "cassa_edile": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Accantonamenti Cassa Edile"
+  },
+  "cassa_edile_accrual": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Accantonamento Cassa Edile"
+  },
+  "cassa_institutional_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo alla Cassa Edile"
+  },
+  "cassa_net_accrual": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Accantonamento netto Cassa Edile"
+  },
+  "cassa_unclaimed_benefits": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Prestazioni non riscosse Cassa Edile"
+  },
+  "catering_transfer": {
+    "topic": "Paga base",
+    "label": "Assegno per cambio appalto"
+  },
+  "cel_work_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario collaboratori linguistici"
+  },
+  "certification_reimbursement": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Restituzione costi di certificazione"
+  },
+  "child_education": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Contributo per studio dei figli"
+  },
+  "child_school_transport": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso trasporto scolastico"
+  },
+  "child_sickness": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo per malattia del figlio"
+  },
+  "child_sickness_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo per malattia del figlio"
+  },
+  "childcare_breaks": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "childcare_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per cura dei figli"
+  },
+  "childcare_reimbursement": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Rimborso spese per asilo nido"
+  },
+  "christmas_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Gratifica natalizia"
+  },
+  "cisoa_supplement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Integrazione CISOA"
+  },
+  "civic_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi elettorali"
+  },
+  "classification": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Inquadramento professionale"
+  },
+  "classification_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione per mansioni superiori"
+  },
+  "clothing_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di vestiario"
+  },
+  "collaboration_pay": {
+    "topic": "Paga base",
+    "label": "Compenso per collaborazione intramuraria"
+  },
+  "command_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di comando"
+  },
+  "commercial_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio commerciale"
+  },
+  "commission": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Provvigioni"
+  },
+  "commission_pay": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Provvigioni sulle vendite"
+  },
+  "commissions": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Provvigioni"
+  },
+  "company_car": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Auto aziendale a uso promiscuo"
+  },
+  "company_driver_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di guida mezzi aziendali"
+  },
+  "company_supplement": {
+    "topic": "Paga base",
+    "label": "Superminimo aziendale"
+  },
+  "compensatory_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Riposo compensativo"
+  },
+  "compensatory_rest": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Riposo compensativo"
+  },
+  "complementary_pension": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Previdenza complementare"
+  },
+  "complex_director_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità direzione struttura complessa"
+  },
+  "complex_structure_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di struttura complessa"
+  },
+  "congedo_cure": {
+    "topic": "Malattia e infortunio",
+    "label": "Congedo per cure degli invalidi"
+  },
+  "construction_school_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo Scuola Edile"
+  },
+  "construction_seniority": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Anzianità professionale edile"
+  },
+  "consultancy": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compensi per consulenze"
+  },
+  "consultation_proceeds": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Proventi delle consulenze"
+  },
+  "consulting_pay": {
+    "topic": "Paga base",
+    "label": "Compenso per consulenze esterne"
+  },
+  "contingency_pay": {
+    "topic": "Paga base",
+    "label": "Indennità di contingenza"
+  },
+  "contract_assistance": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo di assistenza contrattuale"
+  },
+  "contract_expiry_allowance": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contract_increase_modulation": {
+    "topic": "Paga base",
+    "label": "Rimodulazione degli aumenti contrattuali"
+  },
+  "contract_renewal_arrears": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contract_vacancy": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contract_vacancy_allowance": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contractor_transfer": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Cambio di appalto"
+  },
+  "contractual_advance": {
+    "topic": "Paga base",
+    "label": "Anticipo contrattuale"
+  },
+  "contractual_assistance": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo assistenza contrattuale"
+  },
+  "contractual_assistance_contribution": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo di assistenza contrattuale"
+  },
+  "contractual_dues": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Quota contrattuale"
+  },
+  "contractual_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo al fondo contrattuale"
+  },
+  "contractual_funds": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondi contrattuali"
+  },
+  "contractual_gap": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contractual_membership_fee": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Quota di adesione contrattuale"
+  },
+  "contractual_service_contribution": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo contrattuale di servizio"
+  },
+  "contractual_vacancy": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "contributions": {
+    "topic": "Contributi e imposte",
+    "label": "Contributi ENPAIA"
+  },
+  "cooperative_member_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione soci lavoratori"
+  },
+  "coordination_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di coordinamento"
+  },
+  "counter_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di sportello"
+  },
+  "cpt_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo CPT Cassa Edile"
+  },
+  "cqc_renewal": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso rinnovo CQC"
+  },
+  "criminal_suspension": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Sospensione per procedimento penale"
+  },
+  "crm_bpo_time_flex": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Flessibilità oraria CRM/BPO"
+  },
+  "cyber_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per specialisti informatici"
+  },
+  "daily_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità giornaliera di presenza"
+  },
+  "daily_divisor": {
+    "topic": "Paga base",
+    "label": "Divisore giornaliero"
+  },
+  "daily_hourly_divisors": {
+    "topic": "Paga base",
+    "label": "Divisori giornalieri e orari"
+  },
+  "daily_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione giornaliera"
+  },
+  "daily_rest": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Riposo giornaliero"
+  },
+  "damage_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per danni"
+  },
+  "damage_recovery": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per danni"
+  },
+  "damage_withholding": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per danni"
+  },
+  "damages": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per danni materiali"
+  },
+  "death_benefit": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità in caso di morte"
+  },
+  "death_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità in caso di decesso"
+  },
+  "death_notice": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Preavviso e TFR per decesso"
+  },
+  "death_settlement": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Liquidazione agli eredi"
+  },
+  "deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute disciplinari"
+  },
+  "degree_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno per titolo di studio"
+  },
+  "delayed_wages": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della paga"
+  },
+  "deposits": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Cauzione del dipendente"
+  },
+  "detention_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità durante la detenzione"
+  },
+  "digital_training": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Formazione digitale retribuita"
+  },
+  "direction_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di direzione DSGA"
+  },
+  "disability_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per disabilità"
+  },
+  "disability_care_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per assistenza disabili"
+  },
+  "disability_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi legge 104"
+  },
+  "disability_pension": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Pensione di inabilità"
+  },
+  "disability_permits": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per disabilità"
+  },
+  "disciplinary_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta disciplinare"
+  },
+  "disciplinary_deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute disciplinari"
+  },
+  "disciplinary_fine": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Multa disciplinare"
+  },
+  "disciplinary_pay": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Retribuzione durante la sospensione cautelare"
+  },
+  "disciplinary_reinstatement": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Reintegrazione dopo il licenziamento"
+  },
+  "disciplinary_suspension": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Sospensione disciplinare"
+  },
+  "disciplinary_withholding": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta disciplinare"
+  },
+  "discipline_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per sanzione disciplinare"
+  },
+  "discomfort_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per condizioni disagiate"
+  },
+  "discontinuous_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro discontinuo"
+  },
+  "dismissal_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità di licenziamento"
+  },
+  "domestic_violence": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per violenza di genere"
+  },
+  "domestic_violence_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per violenza domestica"
+  },
+  "donated_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie e riposi solidali"
+  },
+  "donation_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permesso retribuito per donazione"
+  },
+  "donor_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per donazione"
+  },
+  "downtime": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Interruzione del lavoro"
+  },
+  "dpi_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Contributo DPI"
+  },
+  "dressing_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Tempo di vestizione"
+  },
+  "driver_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di guida"
+  },
+  "driving_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di guida"
+  },
+  "drug_rehabilitation_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per assistenza a tossicodipendenti"
+  },
+  "duty_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per mansioni particolari"
+  },
+  "early_retirement_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo prepensionamento"
+  },
+  "edr": {
+    "topic": "Paga base",
+    "label": "Elemento distinto della retribuzione EDR"
+  },
+  "edr_2024": {
+    "topic": "Paga base",
+    "label": "EDR 2024"
+  },
+  "education_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di istruzione"
+  },
+  "education_bonus": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo per gli studi"
+  },
+  "education_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per studio"
+  },
+  "educational_incentive": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Incentivo per attività educativa"
+  },
+  "effective_date": {
+    "topic": "Altro",
+    "label": "Decorrenza del contratto"
+  },
+  "elastic_clause": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Clausole elastiche part-time"
+  },
+  "elastic_clauses": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Clausole elastiche part-time"
+  },
+  "elastic_hours": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Orario elastico part-time"
+  },
+  "eldercare_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per assistenza anziani"
+  },
+  "elected_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi per cariche elettive"
+  },
+  "elected_office_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Aspettativa per cariche elettive"
+  },
+  "election_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi elettorali"
+  },
+  "electoral_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi elettorali"
+  },
+  "emergency_department_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di pronto soccorso"
+  },
+  "emergency_room_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di pronto soccorso"
+  },
+  "employer_cassa_rebate": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Premialità Cassa Edile"
+  },
+  "employer_contribution": {
+    "topic": "Contributi e imposte",
+    "label": "Contributo aziendale per licenziamento"
+  },
+  "employer_contribution_rebate": {
+    "topic": "Contributi e imposte",
+    "label": "Riduzione contributi aziendali"
+  },
+  "employer_funds": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi aziendali Agrifondo"
+  },
+  "employer_incentive": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Incentivo occupazionale Cassa Edile"
+  },
+  "employer_suspension": {
+    "topic": "Paga base",
+    "label": "Retribuzione per sospensione aziendale"
+  },
+  "employment_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo occupazione della Cassa Edile"
+  },
+  "entity_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di ente"
+  },
+  "entry_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di ingresso"
+  },
+  "entry_level_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione di ingresso"
+  },
+  "entry_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione di inserimento"
+  },
+  "ep_position": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Retribuzione di posizione EP"
+  },
+  "ep_result": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Retribuzione di risultato EP"
+  },
+  "eq_extra": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compensi aggiuntivi per elevata qualificazione"
+  },
+  "eq_position": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione di posizione EQ"
+  },
+  "eq_result": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Retribuzione di risultato EQ"
+  },
+  "equalisation_element": {
+    "topic": "Paga base",
+    "label": "Elemento perequativo"
+  },
+  "er_supplement": {
+    "topic": "Paga base",
+    "label": "Elemento retributivo aggiuntivo"
+  },
+  "erc": {
+    "topic": "Paga base",
+    "label": "Elemento retributivo contrattuale"
+  },
+  "evening_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per lavoro serale"
+  },
+  "evr": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Elemento variabile della retribuzione"
+  },
+  "ex_holidays": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per ex festività"
+  },
+  "exam_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compenso per gli esami"
+  },
+  "exam_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per esami"
+  },
+  "exclusivity": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di esclusività"
+  },
+  "exclusivity_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di esclusività"
+  },
+  "expense_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese"
+  },
+  "external_service": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per servizio esterno"
+  },
+  "extra_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Ore aggiuntive per sostituzioni"
+  },
+  "extra_months": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Tredicesima"
+  },
+  "extra_staff_pay": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Retribuzione del personale extra"
+  },
+  "extra_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Prestazioni aggiuntive"
+  },
+  "extraordinary_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo straordinario"
+  },
+  "family_allowance": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Assegno per il nucleo familiare"
+  },
+  "family_deductions": {
+    "topic": "Contributi e imposte",
+    "label": "Detrazioni per familiari a carico"
+  },
+  "family_illness_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per malattia dei familiari"
+  },
+  "family_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per motivi familiari"
+  },
+  "fidelity_bonus": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di fedeltà"
+  },
+  "field_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di presenza aeroportuale"
+  },
+  "fine": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Multa disciplinare"
+  },
+  "first_hire_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo Cassa Edile primo impiego"
+  },
+  "fixed_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità fissa contrattuale"
+  },
+  "fixed_allowances": {
+    "topic": "Paga base",
+    "label": "Elementi retributivi fissi"
+  },
+  "fixed_police_supplement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Maggiorazione fissa di polizia"
+  },
+  "fixed_term": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Contratto a tempo determinato"
+  },
+  "fixed_term_accrual": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Ratei del contratto a termine"
+  },
+  "fixed_term_continuation": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Prosecuzione del contratto a termine"
+  },
+  "fixed_term_end": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Fine anticipata del tempo determinato"
+  },
+  "fixed_term_equal_treatment": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Parità di trattamento a termine"
+  },
+  "fixed_term_extension": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Proroga del contratto a termine"
+  },
+  "fixed_term_overrun": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Prosecuzione oltre la scadenza"
+  },
+  "fixed_term_pay": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Retribuzione a tempo determinato"
+  },
+  "fixed_term_sick_one_2020": {
+    "topic": "Malattia e infortunio",
+    "label": "Malattia nei contratti a termine"
+  },
+  "fixed_term_sickness_comporto_third": {
+    "topic": "Malattia e infortunio",
+    "label": "Comporto di malattia a termine"
+  },
+  "flex_benefits": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Flexible benefit"
+  },
+  "flex_hour_tiers_14_16_18_2020": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazioni per flessibilità oraria"
+  },
+  "flex_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Flessibilità oraria"
+  },
+  "flex_unrecovered_overtime_2020": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Straordinario per ore non recuperate"
+  },
+  "flexibility": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Flessibilità oraria"
+  },
+  "flexibility_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di flessibilità"
+  },
+  "flexibility_ceiling_before_overtime": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Soglia di flessibilità per straordinari"
+  },
+  "flexibility_discomfort": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per flessibilità disagiata"
+  },
+  "flexibility_hour_tiers": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazioni per flessibilità oraria"
+  },
+  "flexibility_timely": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione flessibilità con preavviso breve"
+  },
+  "flexible_clause_allowance": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Indennità per clausola elastica"
+  },
+  "flexible_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario flessibile"
+  },
+  "flexible_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro flessibile"
+  },
+  "flood_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di acqua alta"
+  },
+  "fnape_minimum_hours": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Ore minime FNAPE"
+  },
+  "fnape_regional_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo regionale FNAPE Cassa Edile"
+  },
+  "fnape_regional_rates": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Aliquote regionali FNAPE"
+  },
+  "foc_grant": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo del FOC alle imprese"
+  },
+  "foc_support": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sostegno del F.O.C."
+  },
+  "force_majeure": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Retribuzione per forza maggiore"
+  },
+  "foreign_language_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di lingua straniera"
+  },
+  "former_holiday": {
+    "topic": "Domeniche e festività",
+    "label": "Festività del 4 novembre"
+  },
+  "fourteenth_month": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Quattordicesima"
+  },
+  "fringe_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fringe benefit"
+  },
+  "function_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione"
+  },
+  "gender_violence_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per violenza di genere"
+  },
+  "guarantee_element": {
+    "topic": "Paga base",
+    "label": "Elemento di garanzia retributiva"
+  },
+  "guarantee_element_18_monthly": {
+    "topic": "Paga base",
+    "label": "Elemento di garanzia retributiva"
+  },
+  "guarantee_pay_25_2020": {
+    "topic": "Paga base",
+    "label": "Elemento di garanzia retributiva"
+  },
+  "guaranteed_employment": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Periodo minimo di occupazione"
+  },
+  "guard_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di guardia"
+  },
+  "hardship": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori disagiati"
+  },
+  "hardship_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di disagio"
+  },
+  "hardship_location": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sede disagiata"
+  },
+  "harmful_work": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori nocivi"
+  },
+  "harmful_work_break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pause per lavori nocivi"
+  },
+  "hazard_pay": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavoro pericoloso"
+  },
+  "hazardous_unit_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per unità disagiata"
+  },
+  "hazardous_work": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori pericolosi"
+  },
+  "head_worker_premium": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Maggiorazione caposquadra"
+  },
+  "health_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo sanitario"
+  },
+  "health_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo sanitario"
+  },
+  "health_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo sanitario"
+  },
+  "health_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo al fondo sanitario"
+  },
+  "health_funds": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assistenza sanitaria integrativa"
+  },
+  "health_insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione sanitaria"
+  },
+  "health_leave": {
+    "topic": "Malattia e infortunio",
+    "label": "Permessi per cure termali"
+  },
+  "health_prevention_package": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Pacchetto prevenzione sanitaria"
+  },
+  "health_specificity": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di specificità sanitaria"
+  },
+  "health_surveillance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sorveglianza sanitaria"
+  },
+  "healthcare": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assistenza sanitaria integrativa"
+  },
+  "healthcare_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo per assistenza sanitaria"
+  },
+  "healthcare_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo Fontur"
+  },
+  "healthcare_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo sanitario"
+  },
+  "heavy_work": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori pesanti"
+  },
+  "high_water_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di acqua alta"
+  },
+  "higher_duties": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Mansioni superiori"
+  },
+  "holiday_bonus": {
+    "topic": "Domeniche e festività",
+    "label": "Maggiorazione per festività"
+  },
+  "holiday_bonus_accrual": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Accantonamento ferie e gratifica natalizia"
+  },
+  "holiday_compensatory_pay": {
+    "topic": "Domeniche e festività",
+    "label": "Compenso per riposo non goduto"
+  },
+  "holiday_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per festività soppresse"
+  },
+  "holiday_pay": {
+    "topic": "Domeniche e festività",
+    "label": "Retribuzione delle festività"
+  },
+  "holiday_work": {
+    "topic": "Domeniche e festività",
+    "label": "Lavoro festivo"
+  },
+  "holidays": {
+    "topic": "Domeniche e festività",
+    "label": "Festività"
+  },
+  "home_care_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di assistenza domiciliare"
+  },
+  "home_work": {
+    "topic": "Altro",
+    "label": "Lavoro a domicilio"
+  },
+  "homecare_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per assistenza domiciliare"
+  },
+  "homework": {
+    "topic": "Paga base",
+    "label": "Lavoro a domicilio"
+  },
+  "homeworking_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese lavoro a domicilio"
+  },
+  "hotel_injury": {
+    "topic": "Malattia e infortunio",
+    "label": "Infortunio degli impiegati d'albergo"
+  },
+  "hour_bank": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Banca ore"
+  },
+  "hourly_base": {
+    "topic": "Paga base",
+    "label": "Paga oraria"
+  },
+  "hourly_divisor": {
+    "topic": "Paga base",
+    "label": "Divisore orario"
+  },
+  "hourly_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione oraria"
+  },
+  "hours_bank": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Banca ore"
+  },
+  "housing": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennizzo per mancato alloggio"
+  },
+  "housing_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per maggior canone d'affitto"
+  },
+  "housing_support": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo per l'alloggio"
+  },
+  "hygiene_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori fognari"
+  },
+  "idle_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Tempi di inattività"
+  },
+  "inail": {
+    "topic": "Contributi e imposte",
+    "label": "Assicurazione INAIL"
+  },
+  "incentive_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio incentivante aziendale"
+  },
+  "income_support": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sostegno al reddito"
+  },
+  "inconvenient_workplace": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sede disagiata"
+  },
+  "individual_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità individuale"
+  },
+  "individual_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione individuale"
+  },
+  "injury": {
+    "topic": "Malattia e infortunio",
+    "label": "Infortunio sul lavoro"
+  },
+  "injury_insurance": {
+    "topic": "Malattia e infortunio",
+    "label": "Assicurazione infortuni"
+  },
+  "inps_employee": {
+    "topic": "Contributi e imposte",
+    "label": "Contributi INPS del lavoratore"
+  },
+  "inps_employer": {
+    "topic": "Contributi e imposte",
+    "label": "Contributi INPS aziendali"
+  },
+  "insertion_office_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione di inserimento impiegati"
+  },
+  "insertion_worker_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione contratto di inserimento"
+  },
+  "insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Copertura assicurativa dei quadri"
+  },
+  "insurance_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Polizza morte e invalidità"
+  },
+  "insurance_disability": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione per invalidità"
+  },
+  "insured_absence": {
+    "topic": "Malattia e infortunio",
+    "label": "Assenze indennizzate"
+  },
+  "integration_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità integrativa mensile"
+  },
+  "integrative_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità integrativa"
+  },
+  "integrative_treatment": {
+    "topic": "Paga base",
+    "label": "Trattamento integrativo contrattuale"
+  },
+  "interest_late_pay": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della paga"
+  },
+  "interim_assignment": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Incarico ad interim"
+  },
+  "intermittent_availability": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Indennità di disponibilità"
+  },
+  "intermittent_work": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro intermittente"
+  },
+  "internship_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di tirocinio"
+  },
+  "interrupted_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Interruzione della prestazione"
+  },
+  "interruption_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione per interruzione del lavoro"
+  },
+  "interruption_wages": {
+    "topic": "Paga base",
+    "label": "Retribuzione per interruzione del lavoro"
+  },
+  "interruptions": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Interruzioni del lavoro"
+  },
+  "intramural_proceeds": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Proventi attività intramuraria"
+  },
+  "intramural_support": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compenso per supporto intramurario"
+  },
+  "invention_compensation": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compenso per invenzioni"
+  },
+  "inventory_deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per differenze inventariali"
+  },
+  "irpef": {
+    "topic": "Contributi e imposte",
+    "label": "IRPEF"
+  },
+  "job_protection": {
+    "topic": "Malattia e infortunio",
+    "label": "Conservazione del posto"
+  },
+  "job_sharing": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro ripartito"
+  },
+  "job_sharing_pay": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Retribuzione nel lavoro ripartito"
+  },
+  "joint_commission_contribution": {
+    "topic": "Contributi e imposte",
+    "label": "Contributo alla commissione paritetica"
+  },
+  "judicial_police": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di polizia giudiziaria"
+  },
+  "judicial_police_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di polizia giudiziaria"
+  },
+  "language_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di bilinguismo"
+  },
+  "late_pay": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo dello stipendio"
+  },
+  "late_pay_interest": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della retribuzione"
+  },
+  "late_payment": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della paga"
+  },
+  "late_payment_interest": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della paga"
+  },
+  "late_wage_interest": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo dello stipendio"
+  },
+  "late_wages": {
+    "topic": "Paga base",
+    "label": "Interessi e risarcimento per stipendi"
+  },
+  "late_wages_interest": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo della retribuzione"
+  },
+  "laundry_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di lavaggio"
+  },
+  "leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi e congedi"
+  },
+  "leave_accrual": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Maturazione delle ferie"
+  },
+  "leave_donation": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Cessione solidale delle ferie"
+  },
+  "leave_permits": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi e ROL"
+  },
+  "leave_recovery": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Recupero dei permessi"
+  },
+  "leave_transfer": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Cessione solidale di ferie e permessi"
+  },
+  "legacy_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità personale pregressa"
+  },
+  "legacy_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio una tantum pregresso"
+  },
+  "legacy_office_apprentice_minimum": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Minimo degli apprendisti impiegati"
+  },
+  "legacy_pension": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo Telemaco"
+  },
+  "legacy_producer_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione dei produttori"
+  },
+  "legacy_seniority_award": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di anzianità pre-1986"
+  },
+  "legacy_solidarity": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo di solidarietà"
+  },
+  "legacy_wage": {
+    "topic": "Paga base",
+    "label": "Minimi dei vecchi livelli"
+  },
+  "legal_assistance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assistenza legale"
+  },
+  "legal_costs": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese legali"
+  },
+  "legal_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese legali"
+  },
+  "legal_fees": {
+    "topic": "Paga base",
+    "label": "Compensi professionali degli avvocati"
+  },
+  "liability_insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione per responsabilità civile"
+  },
+  "licence_loss": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Sospensione per perdita patente"
+  },
+  "licence_renewal": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso rinnovo patente"
+  },
+  "license_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso patente e CQC"
+  },
+  "license_suspension": {
+    "topic": "Paga base",
+    "label": "Retribuzione per sospensione patente"
+  },
+  "life_insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione sulla vita"
+  },
+  "local_conditions": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Condizioni economiche della destinazione"
+  },
+  "lodging_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di alloggio degli impiegati"
+  },
+  "long_service_bonus": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di anzianità"
+  },
+  "long_term_care": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Copertura non autosufficienza"
+  },
+  "loyalty_bonus": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di fedeltà"
+  },
+  "loyalty_premium": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di fedeltà"
+  },
+  "lump_sum": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Somma una tantum"
+  },
+  "managerial_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità direttiva"
+  },
+  "marriage_allowance": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Assegno matrimoniale aziendale"
+  },
+  "marriage_civil_union_16_calendar_2020": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo matrimoniale e unione civile"
+  },
+  "marriage_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo matrimoniale"
+  },
+  "marrow_donation_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per donazione di midollo"
+  },
+  "maternity": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo di maternità"
+  },
+  "maternity_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo di maternità"
+  },
+  "maternity_pay": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Retribuzione in maternità"
+  },
+  "meal_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità sostitutiva di mensa"
+  },
+  "meal_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Servizio mensa"
+  },
+  "meal_break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa pranzo"
+  },
+  "meal_indennity": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso pasti in trasferta"
+  },
+  "meal_lodging": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Vitto e alloggio"
+  },
+  "meal_ticket": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Buoni pasto"
+  },
+  "meal_voucher": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Buoni pasto"
+  },
+  "medical_leave": {
+    "topic": "Malattia e infortunio",
+    "label": "Permessi per visite mediche"
+  },
+  "medical_surveillance_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso sorveglianza sanitaria"
+  },
+  "medical_training": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Formazione dei medici in distacco"
+  },
+  "medical_visit": {
+    "topic": "Malattia e infortunio",
+    "label": "Visite mediche obbligatorie"
+  },
+  "medical_visit_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per visite mediche"
+  },
+  "medical_visits": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per visite mediche"
+  },
+  "meeting_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Compenso riunioni dei quadri"
+  },
+  "merit_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno di merito"
+  },
+  "mileage": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso chilometrico"
+  },
+  "mileage_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso chilometrico"
+  },
+  "military_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio per richiamo alle armi"
+  },
+  "military_callup": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Richiamo alle armi"
+  },
+  "military_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per servizio militare"
+  },
+  "military_recall": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Richiamo alle armi"
+  },
+  "military_recall_pay": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Retribuzione per richiamo militare"
+  },
+  "military_service": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Richiamo alle armi"
+  },
+  "minimum_increase_35_from": {
+    "topic": "Paga base",
+    "label": "Aumento dei minimi tabellari"
+  },
+  "minimum_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione minima"
+  },
+  "minimum_wage": {
+    "topic": "Paga base",
+    "label": "Retribuzione minima garantita"
+  },
+  "minor_apprentice_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione apprendisti minorenni"
+  },
+  "miscellaneous_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per mansioni particolari"
+  },
+  "missing_hours": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per ore mancanti"
+  },
+  "mission_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di missione"
+  },
+  "mixed_duties": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Mansioni promiscue"
+  },
+  "mobility_incentive": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Incentivo alla mobilità"
+  },
+  "monthly_all_inclusive_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione mensile onnicomprensiva"
+  },
+  "monthly_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione mensile degli operai"
+  },
+  "mountain_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di montagna"
+  },
+  "mountain_rescue_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di soccorso alpino"
+  },
+  "national_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio nazionale"
+  },
+  "national_minimum": {
+    "topic": "Paga base",
+    "label": "Minimo nazionale"
+  },
+  "national_transfer_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Trasferimenti tra Casse Edili"
+  },
+  "national_travel_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità nazionale di trasferta"
+  },
+  "night_availability": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Reperibilità notturna"
+  },
+  "night_guard": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Indennità di guardia notturna"
+  },
+  "night_holiday": {
+    "topic": "Domeniche e festività",
+    "label": "Maggiorazione notturna e festiva"
+  },
+  "night_holiday_shift_30_2020": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazioni turni notturni e festivi"
+  },
+  "night_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per lavoro notturno"
+  },
+  "night_shift": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Turno notturno"
+  },
+  "night_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro notturno"
+  },
+  "normal_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario normale di lavoro"
+  },
+  "notice": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Preavviso"
+  },
+  "notice_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità sostitutiva del preavviso"
+  },
+  "notice_period": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Preavviso"
+  },
+  "notte_festivi_turni_substitute_tax": {
+    "topic": "Contributi e imposte",
+    "label": "Imposta sostitutiva turni e festivi"
+  },
+  "nursing_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità infermieristica"
+  },
+  "nursing_break": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "nursing_breaks": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "nursing_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "nursing_rests": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "occupation_incentive_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo incentivo occupazione Cassa Edile"
+  },
+  "occupational_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione"
+  },
+  "occupational_health_reimbursement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Rimborso visite mediche Formedil"
+  },
+  "office_call_back": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Richiamo in servizio degli impiegati"
+  },
+  "office_cash_handling": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cassa degli impiegati"
+  },
+  "office_director_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità direttiva impiegati"
+  },
+  "office_holidays": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie degli impiegati"
+  },
+  "office_late_pay_interest": {
+    "topic": "Paga base",
+    "label": "Interessi per ritardo stipendio impiegati"
+  },
+  "office_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie impiegati"
+  },
+  "office_malaria_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità malarica impiegati"
+  },
+  "office_november_holiday": {
+    "topic": "Domeniche e festività",
+    "label": "Festività del 4 novembre impiegati"
+  },
+  "office_outside_zone": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennizzo fuori zona impiegati"
+  },
+  "office_overtime": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Straordinario degli impiegati"
+  },
+  "office_paid_rest": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Riposi retribuiti degli impiegati"
+  },
+  "office_saturday_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione del sabato impiegati"
+  },
+  "office_seniority_increments": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Scatti di anzianità impiegati"
+  },
+  "office_st_francis_holiday": {
+    "topic": "Domeniche e festività",
+    "label": "Festività di San Francesco impiegati"
+  },
+  "office_transfer": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferimento impiegati"
+  },
+  "office_travel": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Trasferta degli impiegati"
+  },
+  "office_tunnel_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di galleria (impiegati)"
+  },
+  "office_wage": {
+    "topic": "Paga base",
+    "label": "Retribuzione degli impiegati"
+  },
+  "on_call": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Reperibilità"
+  },
+  "on_call_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di reperibilità"
+  },
+  "one_off": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Una tantum contrattuale"
+  },
+  "one_off_contract_vacancy": {
+    "topic": "Paga base",
+    "label": "Una tantum per vacanza contrattuale"
+  },
+  "one_time": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Erogazione una tantum"
+  },
+  "one_time_award": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio una tantum"
+  },
+  "operational_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità operativa"
+  },
+  "ordinary_sunday": {
+    "topic": "Domeniche e festività",
+    "label": "Lavoro domenicale ordinario"
+  },
+  "organ_donor_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per donazione organi"
+  },
+  "organizational_position": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Incarico di posizione organizzativa"
+  },
+  "otd_longevity_element": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Elemento di anzianità OTD"
+  },
+  "outside_zone": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennizzo per lavoro fuori zona"
+  },
+  "outsourced_hotel_cleaning_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione pulizie alberghiere in appalto"
+  },
+  "overnight_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di pernottamento"
+  },
+  "overtime": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Straordinario"
+  },
+  "overtime_holiday_night_2020": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Straordinario festivo notturno"
+  },
+  "overtime_recovery": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Riposo compensativo per straordinari"
+  },
+  "paid_absence": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Assenze retribuite"
+  },
+  "paid_assembly": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "paid_break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa retribuita"
+  },
+  "paid_breaks": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pause retribuite al videoterminale"
+  },
+  "paid_consultation": {
+    "topic": "Paga base",
+    "label": "Compenso per consulenze"
+  },
+  "paid_disability_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi retribuiti legge 104"
+  },
+  "paid_downtime": {
+    "topic": "Paga base",
+    "label": "Retribuzione per fermo attività"
+  },
+  "paid_dressing_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Tempo di vestizione retribuito"
+  },
+  "paid_family_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi retribuiti per lutto"
+  },
+  "paid_holidays": {
+    "topic": "Domeniche e festività",
+    "label": "Festività soppresse retribuite"
+  },
+  "paid_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Ore di lavoro retribuite"
+  },
+  "paid_interruption": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Interruzione retribuita del lavoro"
+  },
+  "paid_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti"
+  },
+  "paid_legal_time": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti per testimonianza"
+  },
+  "paid_medical_leave": {
+    "topic": "Malattia e infortunio",
+    "label": "Permessi retribuiti per visite mediche"
+  },
+  "paid_parental_break": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Riposi per allattamento"
+  },
+  "paid_parental_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi retribuiti per genitori"
+  },
+  "paid_permits": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti"
+  },
+  "paid_personal_family_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi personali e familiari"
+  },
+  "paid_public_holidays": {
+    "topic": "Domeniche e festività",
+    "label": "Festività retribuite"
+  },
+  "paid_rest": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti"
+  },
+  "paid_rest_days": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Giornate di riposo retribuite"
+  },
+  "paid_sabbatical": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Anno sabbatico retribuito"
+  },
+  "paid_safety_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti RLS"
+  },
+  "paid_safety_training": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Formazione sulla sicurezza"
+  },
+  "paid_school_closure": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Chiusura scolastica retribuita"
+  },
+  "paid_special_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per matrimonio e lutto"
+  },
+  "paid_study_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti per studio"
+  },
+  "paid_suspension": {
+    "topic": "Paga base",
+    "label": "Retribuzione durante la sospensione"
+  },
+  "paid_time_off": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti"
+  },
+  "paid_training": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Formazione retribuita"
+  },
+  "paid_training_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti per formazione"
+  },
+  "paid_union_assembly": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "paid_union_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi sindacali retribuiti"
+  },
+  "paid_working_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Ore di lavoro retribuite"
+  },
+  "parachute_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità istruttori di paracadutismo"
+  },
+  "parental_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo sostegno genitorialità"
+  },
+  "parental_hourly": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo parentale a ore"
+  },
+  "parental_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo parentale"
+  },
+  "parental_leave_excludes_13th_holiday": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo parentale: ferie e tredicesima"
+  },
+  "parental_leave_first_three_months_2020": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Integrazione del congedo parentale"
+  },
+  "parental_resignation": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Dimissioni durante la tutela genitoriale"
+  },
+  "park_guard": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità guardiaparco"
+  },
+  "part_time": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Part-time"
+  },
+  "part_time_elastic": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Clausole elastiche part-time"
+  },
+  "part_time_elasticity": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Clausole elastiche del part-time"
+  },
+  "part_time_supplement": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Maggiorazione del lavoro supplementare"
+  },
+  "part_time_supplemental": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Maggiorazione del lavoro supplementare"
+  },
+  "parttime_elastic_2020": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Maggiorazione per clausole elastiche"
+  },
+  "parttime_supplementary_2020": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro supplementare part-time"
+  },
+  "paternity": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo di paternità"
+  },
+  "paternity_7_plus_2_2020": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo di paternità"
+  },
+  "paternity_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo di paternità"
+  },
+  "patient_care_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per assistenza ai pazienti"
+  },
+  "pay_basis": {
+    "topic": "Paga base",
+    "label": "Base retributiva di calcolo"
+  },
+  "pay_components": {
+    "topic": "Paga base",
+    "label": "Voci della retribuzione"
+  },
+  "pay_date": {
+    "topic": "Paga base",
+    "label": "Data di pagamento dello stipendio"
+  },
+  "pay_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per assenze ingiustificate"
+  },
+  "pay_divisor": {
+    "topic": "Paga base",
+    "label": "Divisori della retribuzione"
+  },
+  "pay_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazioni retributive"
+  },
+  "payroll_deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute in busta paga"
+  },
+  "penitentiary_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità penitenziaria"
+  },
+  "pension_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi alla previdenza complementare"
+  },
+  "pension_contribution_prevedi": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo previdenziale Prevedi"
+  },
+  "pension_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo pensione"
+  },
+  "pension_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo pensione"
+  },
+  "pension_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo pensione"
+  },
+  "pension_insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione previdenziale integrativa"
+  },
+  "pensionable_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno pensionabile"
+  },
+  "performance_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di risultato"
+  },
+  "performance_pay": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Retribuzione di risultato"
+  },
+  "personal_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno ad personam"
+  },
+  "personal_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per motivi personali"
+  },
+  "personal_withholding": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per danni"
+  },
+  "personal_withholdings": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per danni e beni"
+  },
+  "piecework": {
+    "topic": "Paga base",
+    "label": "Retribuzione a cottimo"
+  },
+  "police_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di polizia giudiziaria"
+  },
+  "police_function": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione polizia locale"
+  },
+  "police_judicial_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di polizia giudiziaria"
+  },
+  "polling_duty": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per seggio elettorale"
+  },
+  "position": {
+    "topic": "Paga base",
+    "label": "Retribuzione di posizione"
+  },
+  "position_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di posizione"
+  },
+  "position_guarantee": {
+    "topic": "Paga base",
+    "label": "Garanzia retributiva di posizione"
+  },
+  "position_pay": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Retribuzione di posizione"
+  },
+  "position_result_fund": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Fondo per posizione e risultato"
+  },
+  "position_safeguard": {
+    "topic": "Paga base",
+    "label": "Salvaguardia della retribuzione di posizione"
+  },
+  "pre_retirement": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Prepensionamento edile"
+  },
+  "pre_retirement_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo prepensionamento"
+  },
+  "pre_retirement_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo fondo prepensionamenti edili"
+  },
+  "precautionary_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno durante la sospensione cautelare"
+  },
+  "precautionary_suspension": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Sospensione cautelare"
+  },
+  "prehire_training_reimbursement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Rimborso formazione preassuntiva Scuola Edile"
+  },
+  "prenatal_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Permessi per visite prenatali"
+  },
+  "presence_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di presenza"
+  },
+  "prevedi_association_fee": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Quota associativa Prevedi"
+  },
+  "prevedi_cassa_withholding": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Trattenuta Prevedi Cassa Edile"
+  },
+  "prevedi_contribution_deferral": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Decorrenza dei contributi Prevedi"
+  },
+  "prevedi_contribution_start": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Decorrenza contributi al Prevedi"
+  },
+  "prevedi_enrollment_fee": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Quota di iscrizione Prevedi"
+  },
+  "prevedi_initial_fees": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Quota iniziale Prevedi"
+  },
+  "prevedi_mutual_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo mutualistico Prevedi"
+  },
+  "prevedi_short_term_settlement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Liquidazione Prevedi per contratti brevi"
+  },
+  "prevedi_voluntary_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi volontari Prevedi"
+  },
+  "preventive_health_screening": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Screening sanitario gratuito"
+  },
+  "prior_service": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Riconoscimento anzianità pregressa"
+  },
+  "prison_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per servizio penitenziario"
+  },
+  "probation": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Periodo di prova"
+  },
+  "probation_accrual": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Maturazione durante la prova"
+  },
+  "probation_exit": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Recesso durante la prova"
+  },
+  "probation_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione nel periodo di prova"
+  },
+  "probation_travel": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso viaggio nel periodo di prova"
+  },
+  "production_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di produzione"
+  },
+  "productivity_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di produttività"
+  },
+  "professional_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità professionale"
+  },
+  "professional_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di professionalità"
+  },
+  "professional_element": {
+    "topic": "Paga base",
+    "label": "Elemento professionale retributivo"
+  },
+  "professional_fees": {
+    "topic": "Paga base",
+    "label": "Compensi professionali degli avvocati"
+  },
+  "professional_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per attività scientifica"
+  },
+  "professional_salary": {
+    "topic": "Paga base",
+    "label": "Retribuzione professionale"
+  },
+  "project_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di progetto"
+  },
+  "project_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio per progetti esterni"
+  },
+  "promotion_minimum": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Minimo retributivo per promozione"
+  },
+  "promotion_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione per promozione"
+  },
+  "property_recovery": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per beni aziendali"
+  },
+  "protected_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per motivi tutelati"
+  },
+  "protected_pay": {
+    "topic": "Paga base",
+    "label": "Trattamento economico di miglior favore"
+  },
+  "provincial_salary": {
+    "topic": "Paga base",
+    "label": "Retribuzione provinciale"
+  },
+  "public_holidays": {
+    "topic": "Domeniche e festività",
+    "label": "Festività retribuite"
+  },
+  "quadri_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione dei quadri"
+  },
+  "quadri_protection": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Tutela assicurativa dei quadri"
+  },
+  "quadro_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità quadri"
+  },
+  "quadro_guarantee": {
+    "topic": "Paga base",
+    "label": "Garanzia retributiva quadri"
+  },
+  "quadro_insurance": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assicurazione dei quadri"
+  },
+  "qualification_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di qualifica"
+  },
+  "qualification_fund_employer_bonus": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Incentivo Cassa Edile per qualifiche"
+  },
+  "qualification_premium": {
+    "topic": "Paga base",
+    "label": "Premio per titolo di studio"
+  },
+  "qualification_training_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo formazione operai"
+  },
+  "quarry_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di cava"
+  },
+  "radiation_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di rischio radiologico"
+  },
+  "radiation_risk": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di rischio radiologico"
+  },
+  "radiological_risk": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di rischio radiologico"
+  },
+  "radiology_risk": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di rischio radiologico"
+  },
+  "rail_site_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per cantieri ferroviari"
+  },
+  "rail_team_leader": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Maggiorazione per caposquadra ferroviario"
+  },
+  "recovery_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Recupero delle ore perse"
+  },
+  "recovery_leave": {
+    "topic": "Malattia e infortunio",
+    "label": "Permessi per cure riabilitative"
+  },
+  "reduced_daily_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità giornaliera ridotta"
+  },
+  "reduced_hours": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Riduzione dell'orario di lavoro"
+  },
+  "regional_allowances": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità regionali"
+  },
+  "regional_transfer_contributions": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferta regionale"
+  },
+  "regional_variation": {
+    "topic": "Paga base",
+    "label": "Contratto regionale applicabile"
+  },
+  "rehabilitation_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per disintossicazione"
+  },
+  "rehabilitation_pay": {
+    "topic": "Malattia e infortunio",
+    "label": "Retribuzione durante la disintossicazione"
+  },
+  "reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese"
+  },
+  "reimbursements": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso materiali per lavoro"
+  },
+  "reinsertion_other_pay": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione di reinserimento"
+  },
+  "reinsertion_sickness": {
+    "topic": "Malattia e infortunio",
+    "label": "Malattia dopo il reinserimento"
+  },
+  "reinstatement_backpay": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Arretrati per reintegro"
+  },
+  "reinstatement_compensation": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Risarcimento per licenziamento illegittimo"
+  },
+  "reinstatement_settlement": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità sostitutiva della reintegra"
+  },
+  "relocation": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso per trasferimento"
+  },
+  "relocation_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferimento"
+  },
+  "remote_site_lodging": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Alloggio in cantiere"
+  },
+  "remote_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro agile e telelavoro"
+  },
+  "renewal_minimum": {
+    "topic": "Paga base",
+    "label": "Minimi retributivi del rinnovo"
+  },
+  "reperibility": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Reperibilità del farmacista"
+  },
+  "research_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di ricerca AFAM"
+  },
+  "research_entity_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per enti di ricerca"
+  },
+  "research_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per ricerca all’estero"
+  },
+  "research_professional_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità professionale della ricerca"
+  },
+  "researcher_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di responsabilità ricercatori"
+  },
+  "researcher_ivp": {
+    "topic": "Paga base",
+    "label": "Indennità di valorizzazione professionale"
+  },
+  "researcher_progression": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Progressione economica dei ricercatori"
+  },
+  "responsibility_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di responsabilità"
+  },
+  "rest_break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa retribuita donne e minori"
+  },
+  "rest_day": {
+    "topic": "Domeniche e festività",
+    "label": "Riposo settimanale"
+  },
+  "rest_day_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro nel giorno di riposo"
+  },
+  "rest_recovery": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Recupero dei riposi"
+  },
+  "rest_reduction": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi ROL"
+  },
+  "result_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di risultato"
+  },
+  "result_bonus_excluded_tfr": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio risultato escluso dal TFR"
+  },
+  "result_bonus_tfr_2020": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Premio di risultato e TFR"
+  },
+  "result_pay": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Retribuzione di risultato"
+  },
+  "retro_pay": {
+    "topic": "Paga base",
+    "label": "Arretrati retributivi"
+  },
+  "rinnovo_substitute_tax": {
+    "topic": "Contributi e imposte",
+    "label": "Imposta sostitutiva sui rinnovi"
+  },
+  "risk_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di rischio"
+  },
+  "rls_paid_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti RLS"
+  },
+  "rls_paid_leave_12_30_72_2020": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti RLS"
+  },
+  "rol": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi ROL"
+  },
+  "rol_64_hours_plus_2020": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi ROL aggiuntivi"
+  },
+  "role_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di funzione"
+  },
+  "rsu_paid_leave_hour_2020": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi sindacali retribuiti RSU"
+  },
+  "safety_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo per la sicurezza"
+  },
+  "safety_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi RLS"
+  },
+  "safety_representative": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi retribuiti RLS"
+  },
+  "safety_representative_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi RLS"
+  },
+  "safety_training": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per formazione sulla sicurezza"
+  },
+  "salary": {
+    "topic": "Paga base",
+    "label": "Stipendio tabellare"
+  },
+  "salary_anticipation": {
+    "topic": "Paga base",
+    "label": "Anticipo aumenti contrattuali"
+  },
+  "salary_base": {
+    "topic": "Paga base",
+    "label": "Retribuzione base"
+  },
+  "salary_differential": {
+    "topic": "Paga base",
+    "label": "Differenziale stipendiale"
+  },
+  "salary_increment": {
+    "topic": "Paga base",
+    "label": "Incremento retributivo"
+  },
+  "salary_preservation": {
+    "topic": "Paga base",
+    "label": "Conservazione della retribuzione"
+  },
+  "salary_reinstatement": {
+    "topic": "Paga base",
+    "label": "Ripristino della retribuzione"
+  },
+  "salary_step": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Scatti di anzianità"
+  },
+  "sales_commission": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Provvigioni sulle vendite"
+  },
+  "saturday_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per lavoro di sabato"
+  },
+  "saturday_training_regular_pay": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Retribuzione della formazione al sabato"
+  },
+  "saturday_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per il sabato"
+  },
+  "schedule_flexibility": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per flessibilità oraria"
+  },
+  "scholarship": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Borsa di studio per figli"
+  },
+  "school_allowance": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Contributo spese scolastiche figli"
+  },
+  "school_transport": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso trasporto scolastico dei figli"
+  },
+  "screen_break": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pause al videoterminale"
+  },
+  "screening_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per screening sanitario"
+  },
+  "seasonal_accruals": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Ratei dei lavoratori stagionali"
+  },
+  "seasonal_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavoro stagionale"
+  },
+  "seasonal_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio stagionale"
+  },
+  "seasonal_closure": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Chiusura stagionale"
+  },
+  "seasonal_compensation": {
+    "topic": "Paga base",
+    "label": "Compenso stagionale"
+  },
+  "seasonal_hotel": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Cessazione del rapporto stagionale"
+  },
+  "seasonal_overtime": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Straordinario stagionale"
+  },
+  "seasonal_salary": {
+    "topic": "Paga base",
+    "label": "Retribuzione aggiuntiva stagionale"
+  },
+  "seasonal_supplement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Maggiorazione stagionale"
+  },
+  "second_driver_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Compenso per secondo autista"
+  },
+  "second_level_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio aziendale di secondo livello"
+  },
+  "second_level_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione di secondo livello"
+  },
+  "secretary_fees": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Diritti di segreteria"
+  },
+  "secretary_shared_office": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sede condivisa"
+  },
+  "sector_element": {
+    "topic": "Paga base",
+    "label": "Elemento retributivo di settore"
+  },
+  "seniority": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Scatti di anzianità"
+  },
+  "seniority_allowance": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Indennità di anzianità"
+  },
+  "seniority_award": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di anzianità di servizio"
+  },
+  "seniority_bonus": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Premio di anzianità"
+  },
+  "seniority_increments": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Scatti di anzianità"
+  },
+  "seniority_progression": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Progressione di anzianità"
+  },
+  "seniority_steps": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Scatti di anzianità"
+  },
+  "serious_illness_fund_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sostegno per malattie gravi"
+  },
+  "serious_illness_leave": {
+    "topic": "Malattia e infortunio",
+    "label": "Permessi per gravi patologie"
+  },
+  "service_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di servizio"
+  },
+  "service_percentage": {
+    "topic": "Paga base",
+    "label": "Percentuale di servizio"
+  },
+  "severance": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Calcolo del TFR"
+  },
+  "severe_illness_unpaid_leave_365days": {
+    "topic": "Malattia e infortunio",
+    "label": "Aspettativa non retribuita per malattia"
+  },
+  "shared_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie solidali"
+  },
+  "shift_allowance": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Indennità di turno"
+  },
+  "shift_meal_break_or_2020": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Pausa pasto nei turni"
+  },
+  "shift_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per turni"
+  },
+  "shift_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro a turni"
+  },
+  "short_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi brevi"
+  },
+  "short_work_stoppage": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Retribuzione per fermo breve"
+  },
+  "sickness": {
+    "topic": "Malattia e infortunio",
+    "label": "Malattia"
+  },
+  "sickness_advance": {
+    "topic": "Malattia e infortunio",
+    "label": "Anticipo indennità di malattia"
+  },
+  "sickness_after_day180_50pct": {
+    "topic": "Malattia e infortunio",
+    "label": "Malattia dopo il 180° giorno"
+  },
+  "sickness_carenza_conditional": {
+    "topic": "Malattia e infortunio",
+    "label": "Carenza malattia"
+  },
+  "sickness_check_forfeiture": {
+    "topic": "Malattia e infortunio",
+    "label": "Decadenza per assenza alla visita fiscale"
+  },
+  "sickness_injury_cassa_reimbursement": {
+    "topic": "Malattia e infortunio",
+    "label": "Rimborsi Cassa Edile malattia/infortunio"
+  },
+  "sixth_day": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per il sesto giorno"
+  },
+  "sixth_day_work": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Lavoro nel sesto giorno"
+  },
+  "smartwork_same_salary_2020": {
+    "topic": "Paga base",
+    "label": "Retribuzione in lavoro agile"
+  },
+  "snow_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavoro sulla neve"
+  },
+  "snow_removal": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sgombero neve"
+  },
+  "social_contributions": {
+    "topic": "Contributi e imposte",
+    "label": "Contributi previdenziali"
+  },
+  "solidarity_contribution": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo di solidarietà sindacale"
+  },
+  "solidarity_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo di solidarietà"
+  },
+  "solidarity_fund_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo al fondo di solidarietà"
+  },
+  "solidarity_fund_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi al fondo di solidarietà"
+  },
+  "solidarity_integration": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Integrazione per contratto di solidarietà"
+  },
+  "solidarity_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Ferie e permessi solidali"
+  },
+  "solidarity_reduction": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Riduzione oraria per solidarietà"
+  },
+  "somma_esente": {
+    "topic": "Contributi e imposte",
+    "label": "Somma esente da imposte"
+  },
+  "special_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità speciale di mansione"
+  },
+  "special_allowances": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sedi disagiate"
+  },
+  "special_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio speciale"
+  },
+  "special_company_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità aziendale speciale"
+  },
+  "special_operations_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per operazioni speciali"
+  },
+  "special_responsibility": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per responsabilità particolari"
+  },
+  "special_supplement": {
+    "topic": "Paga base",
+    "label": "Elemento economico di garanzia"
+  },
+  "special_transport": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità speciale di trasporto"
+  },
+  "specialisation_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di specializzazione"
+  },
+  "specific_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità professionale specifica"
+  },
+  "specificity": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di specificità medica"
+  },
+  "specificity_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di specificità professionale"
+  },
+  "standard_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario ordinario"
+  },
+  "standby": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Reperibilità"
+  },
+  "steel": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Turni in acciaieria"
+  },
+  "stoppage_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione per fermo lavoro"
+  },
+  "strike_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per sciopero"
+  },
+  "student_exam_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per esami degli studenti"
+  },
+  "study_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per studio"
+  },
+  "sub_sector": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Settore di attività"
+  },
+  "subsistence_allowance": {
+    "topic": "Paga base",
+    "label": "Assegno alimentare durante la sospensione"
+  },
+  "substitution_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di sostituzione"
+  },
+  "substitution_pay": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sostituzione del direttore"
+  },
+  "sunday_holiday": {
+    "topic": "Domeniche e festività",
+    "label": "Domeniche e festività"
+  },
+  "sunday_holidays": {
+    "topic": "Domeniche e festività",
+    "label": "Domeniche e festività"
+  },
+  "sunday_work": {
+    "topic": "Domeniche e festività",
+    "label": "Lavoro domenicale"
+  },
+  "superminimum": {
+    "topic": "Paga base",
+    "label": "Superminimo non assorbibile"
+  },
+  "supervisory_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di sorveglianza"
+  },
+  "supplemental_hours": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro supplementare"
+  },
+  "supplemental_work": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro supplementare"
+  },
+  "supplementary_health": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assistenza sanitaria integrativa"
+  },
+  "supplementary_healthcare": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Assistenza sanitaria integrativa"
+  },
+  "supplementary_hours": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro supplementare"
+  },
+  "supplementary_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità supplementare per licenziamento"
+  },
+  "supplementary_pension": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Previdenza complementare"
+  },
+  "supplementary_work": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Lavoro supplementare"
+  },
+  "survivor_payment": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità ai superstiti"
+  },
+  "survivor_pension": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Pensione ai superstiti"
+  },
+  "survivor_study_grant": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Borsa di studio per superstiti"
+  },
+  "suspended_work": {
+    "topic": "Paga base",
+    "label": "Retribuzione durante la sospensione"
+  },
+  "suspension": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Sospensione dal lavoro"
+  },
+  "suspension_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per sospensione cautelare"
+  },
+  "suspension_indemnity": {
+    "topic": "Paga base",
+    "label": "Indennità per sospensione cautelare"
+  },
+  "suspension_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione durante la sospensione"
+  },
+  "suspension_progression": {
+    "topic": "Scatti e premi di anzianità",
+    "label": "Sospensione della progressione economica"
+  },
+  "task_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di mansione"
+  },
+  "teacher_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità docenti"
+  },
+  "teacher_extra_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Ore aggiuntive docenti"
+  },
+  "teaching_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di docenza"
+  },
+  "teaching_pay": {
+    "topic": "Paga base",
+    "label": "Compenso per docenza"
+  },
+  "team_leader": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Maggiorazione per caposquadra"
+  },
+  "technical_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità tecnica"
+  },
+  "technical_incentive": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Incentivi per funzioni tecniche"
+  },
+  "telework": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Telelavoro"
+  },
+  "telework_cost": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di telelavoro"
+  },
+  "telework_costs": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Spese di telelavoro"
+  },
+  "telework_equipment": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Attrezzature per telelavoro"
+  },
+  "telework_expense_2020": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di telelavoro"
+  },
+  "telework_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Spese di telelavoro"
+  },
+  "telework_same_pay_and_onsite_2020": {
+    "topic": "Paga base",
+    "label": "Retribuzione in telelavoro"
+  },
+  "temporary_agency_training_contribution": {
+    "topic": "Contributi e imposte",
+    "label": "Contributo formazione lavoratori somministrati"
+  },
+  "temporary_agency_weather_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo maltempo per somministrati"
+  },
+  "temporary_assignment": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Mansioni superiori temporanee"
+  },
+  "temporary_work": {
+    "topic": "Part-time e contratti a termine",
+    "label": "Retribuzione dei lavoratori extra"
+  },
+  "terminal_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta finale per attrezzi mancanti"
+  },
+  "termination": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Cessazione del rapporto"
+  },
+  "termination_bonus": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Premio di fine rapporto"
+  },
+  "termination_compensation": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennizzo per cessazione anticipata"
+  },
+  "termination_death": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità in caso di decesso"
+  },
+  "termination_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità di cessazione"
+  },
+  "termination_just_cause": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Recesso per giusta causa"
+  },
+  "termination_notice": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Preavviso"
+  },
+  "termination_pay": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità di fine rapporto"
+  },
+  "termination_residual_leave": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Ferie residue alla cessazione"
+  },
+  "termination_severance": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità di cessazione per inabilità"
+  },
+  "termination_tfr": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Trattamento di fine rapporto"
+  },
+  "termination_tfr_advance": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Anticipo TFR"
+  },
+  "termination_transfer": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferimento"
+  },
+  "territorial_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità territoriale"
+  },
+  "territorial_allowances": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità territoriali"
+  },
+  "territorial_mobility": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio di mobilità territoriale"
+  },
+  "territorial_supplement": {
+    "topic": "Paga base",
+    "label": "Elemento retributivo territoriale"
+  },
+  "territory_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di pattuglia"
+  },
+  "territory_control_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di controllo del territorio"
+  },
+  "tfr": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "TFR"
+  },
+  "tfr_advance": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Anticipo TFR"
+  },
+  "third_element": {
+    "topic": "Paga base",
+    "label": "Terzo elemento"
+  },
+  "thirteenth_month": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Tredicesima"
+  },
+  "ticket_sales_incentive": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Incentivo vendita biglietti"
+  },
+  "time_bank": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Banca ore"
+  },
+  "tool_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per attrezzi propri"
+  },
+  "tools_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per attrezzi personali"
+  },
+  "traffic_fines": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Proventi delle multe stradali"
+  },
+  "trained_worker_adaptation": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Retribuzione lavoratori riqualificati"
+  },
+  "trained_worker_progression": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Qualifica dopo la formazione"
+  },
+  "training": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Formazione professionale"
+  },
+  "training_compensation": {
+    "topic": "Paga base",
+    "label": "Compenso per formazione"
+  },
+  "training_cost": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Costo della formazione"
+  },
+  "training_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo per la formazione"
+  },
+  "training_grade_promotion": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Passaggio a operaio qualificato"
+  },
+  "training_incentive": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Incentivo formazione Cassa Edile"
+  },
+  "training_indemnity": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità per formazione non erogata"
+  },
+  "training_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per formazione"
+  },
+  "training_paid": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Formazione retribuita"
+  },
+  "training_pay": {
+    "topic": "Paga base",
+    "label": "Compenso per formazione"
+  },
+  "training_recovery": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Rimborso dei costi di formazione"
+  },
+  "training_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di formazione"
+  },
+  "training_safety_entity_contribution": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo enti formazione e sicurezza"
+  },
+  "training_safety_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributo formazione e sicurezza"
+  },
+  "training_voucher": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Buono formazione Cassa Edile"
+  },
+  "transfer": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Trattamento economico nel trasferimento"
+  },
+  "transfer_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferimento"
+  },
+  "transfer_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di trasferimento"
+  },
+  "transfer_pay": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Retribuzione in caso di trasferimento"
+  },
+  "transfer_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di trasferimento"
+  },
+  "transfer_salary": {
+    "topic": "Paga base",
+    "label": "Retribuzione tutelata nel trasferimento"
+  },
+  "transport_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasporto"
+  },
+  "transport_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese trasporto"
+  },
+  "transport_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso chilometrico auto propria"
+  },
+  "trattamento_integrativo": {
+    "topic": "Contributi e imposte",
+    "label": "Trattamento integrativo"
+  },
+  "travel": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Trasferta"
+  },
+  "travel_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di trasferta"
+  },
+  "travel_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di trasferta"
+  },
+  "travel_extra": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per trasferta prolungata"
+  },
+  "travel_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per rientro dalla trasferta"
+  },
+  "travel_pay": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Retribuzione delle ore di viaggio"
+  },
+  "travel_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese di viaggio"
+  },
+  "travel_time": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Tempo di viaggio"
+  },
+  "trial_accrual": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Ratei nel periodo di prova"
+  },
+  "trial_pay": {
+    "topic": "Paga base",
+    "label": "Retribuzione durante la prova"
+  },
+  "turnist_premium": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per sostituzione del turnista"
+  },
+  "tutoring_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di tutoraggio"
+  },
+  "ulteriore_detrazione_lavoro": {
+    "topic": "Contributi e imposte",
+    "label": "Ulteriore detrazione da lavoro"
+  },
+  "una_tantum": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Una tantum"
+  },
+  "underground_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per lavori in sottosuolo"
+  },
+  "unemployment_supplement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Integrazione della NASpI"
+  },
+  "uniform": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Divisa di servizio"
+  },
+  "uniform_cost_share": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Spese per la divisa"
+  },
+  "union_assembly": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "union_assembly_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi per assemblea sindacale"
+  },
+  "union_assembly_paid": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "union_assembly_paid_2020": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "union_assembly_paid_hours": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Assemblea sindacale retribuita"
+  },
+  "union_contribution": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Contributo sindacale"
+  },
+  "union_contributions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute sindacali"
+  },
+  "union_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta sindacale volontaria"
+  },
+  "union_deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute sindacali"
+  },
+  "union_detachment": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Distacco sindacale"
+  },
+  "union_detachment_pay": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Retribuzione in distacco sindacale"
+  },
+  "union_dues": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute sindacali"
+  },
+  "union_dues_1pct_all_2020": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta sindacale dell’1%"
+  },
+  "union_dues_delegated_monthly": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta sindacale mensile"
+  },
+  "union_election_pay": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Retribuzione per elezioni sindacali"
+  },
+  "union_fee": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta sindacale"
+  },
+  "union_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi sindacali retribuiti"
+  },
+  "union_leave_detachment": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Distacco sindacale retribuito"
+  },
+  "union_leave_representatives": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per rappresentanti sindacali"
+  },
+  "union_leave_rsu": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi sindacali RSU"
+  },
+  "union_office_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Permessi per cariche sindacali"
+  },
+  "union_paid_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi sindacali retribuiti"
+  },
+  "union_renewal_fee": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Quota sindacale di rinnovo"
+  },
+  "union_representation_fund": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo per la rappresentanza sindacale"
+  },
+  "union_secondment": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Distacco sindacale"
+  },
+  "union_strike": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per sciopero"
+  },
+  "university_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di ateneo"
+  },
+  "university_ateneo_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di ateneo"
+  },
+  "unlawful_dismissal_supplement": {
+    "topic": "Fine del rapporto e TFR",
+    "label": "Indennità per licenziamento illegittimo"
+  },
+  "unpaid_absence": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Assenze non retribuite"
+  },
+  "unpaid_family_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo familiare non retribuito"
+  },
+  "unpaid_family_training_2020": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedi familiari e formativi"
+  },
+  "unpaid_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Aspettativa non retribuita"
+  },
+  "unpaid_study_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per studio non retribuito"
+  },
+  "unpaid_suspension": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Sospensione senza retribuzione"
+  },
+  "unpaid_training_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo formativo non retribuito"
+  },
+  "unpaid_union_leave": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Permessi sindacali non retribuiti"
+  },
+  "unused_leave_pay": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Pagamento ferie non godute"
+  },
+  "vacancy_allowance": {
+    "topic": "Paga base",
+    "label": "Indennità di vacanza contrattuale"
+  },
+  "vaccination_bonus": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Premio vaccinazioni COVID"
+  },
+  "valuables_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per custodia valori"
+  },
+  "variable_pay": {
+    "topic": "Tredicesima, quattordicesima e premi",
+    "label": "Elemento variabile della retribuzione"
+  },
+  "vehicle_damage": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso danni all'auto"
+  },
+  "vehicle_reimbursement": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso uso auto impiegati"
+  },
+  "vigilance_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di vigilanza"
+  },
+  "violence_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per vittime di violenza"
+  },
+  "violence_protection_leave": {
+    "topic": "Ferie, permessi e congedi",
+    "label": "Congedo per vittime di violenza"
+  },
+  "wage_absorption": {
+    "topic": "Paga base",
+    "label": "Assorbimento del superminimo"
+  },
+  "wage_advance": {
+    "topic": "Paga base",
+    "label": "Anticipo della retribuzione"
+  },
+  "wage_arrears": {
+    "topic": "Paga base",
+    "label": "Arretrati salariali"
+  },
+  "wage_assignment": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Cessione del quinto"
+  },
+  "wage_base": {
+    "topic": "Paga base",
+    "label": "Retribuzione di fatto"
+  },
+  "wage_bridge": {
+    "topic": "Paga base",
+    "label": "Elemento ponte retributivo"
+  },
+  "wage_deduction": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute sulla retribuzione"
+  },
+  "wage_deductions": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenute per danni aziendali"
+  },
+  "wage_guarantee": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Garanzia della retribuzione"
+  },
+  "wage_increase_25_sep_and_2020": {
+    "topic": "Paga base",
+    "label": "Aumento dei minimi retributivi"
+  },
+  "wage_integration": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Cassa integrazione salariale"
+  },
+  "wage_minima": {
+    "topic": "Paga base",
+    "label": "Minimi retributivi"
+  },
+  "wage_progression": {
+    "topic": "Paga base",
+    "label": "Progressione retributiva"
+  },
+  "wage_protection": {
+    "topic": "Paga base",
+    "label": "Tutela della retribuzione"
+  },
+  "wage_supplement": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Integrazione della cassa integrazione"
+  },
+  "wage_support": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Sostegno alla retribuzione"
+  },
+  "wage_table_2017_by": {
+    "topic": "Paga base",
+    "label": "Minimi tabellari 2017"
+  },
+  "wage_withholding": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Trattenuta per danni"
+  },
+  "ward_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di reparto"
+  },
+  "waste_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità per raccolta rifiuti"
+  },
+  "watchkeeping_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di guardiania"
+  },
+  "wedding_leave": {
+    "topic": "Maternità, paternità e famiglia",
+    "label": "Congedo matrimoniale"
+  },
+  "weekly_rest": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Riposo settimanale"
+  },
+  "welfare": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Welfare aziendale"
+  },
+  "welfare_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Credito welfare"
+  },
+  "welfare_benefits": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Beni e servizi di welfare"
+  },
+  "welfare_contributions": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Contributi welfare integrativo"
+  },
+  "welfare_credit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Credito welfare"
+  },
+  "welfare_integrative": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Welfare integrativo"
+  },
+  "welfare_integrativo": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Fondo per il salario accessorio"
+  },
+  "welfare_ltc": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Copertura non autosufficienza"
+  },
+  "welfare_one_off": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Welfare una tantum"
+  },
+  "wellbeing_two_extra_assembly_2020": {
+    "topic": "Trattenute, sindacato e sanzioni",
+    "label": "Ore aggiuntive di assemblea sindacale"
+  },
+  "witness_expenses": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Rimborso spese per testimonianza"
+  },
+  "work_clothes": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indumenti da lavoro"
+  },
+  "work_clothing": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Spese per indumenti di lavoro"
+  },
+  "work_flexibility": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Maggiorazione per flessibilità"
+  },
+  "work_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario di lavoro"
+  },
+  "work_injury": {
+    "topic": "Malattia e infortunio",
+    "label": "Infortunio sul lavoro"
+  },
+  "work_interruption": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Interruzione del lavoro"
+  },
+  "work_schedule": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario di lavoro"
+  },
+  "work_stoppage": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Sospensione per maltempo"
+  },
+  "work_suspension": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Sospensione del lavoro"
+  },
+  "worker_category": {
+    "topic": "Inquadramento e apprendistato",
+    "label": "Categoria di inquadramento"
+  },
+  "worker_welfare_benefit": {
+    "topic": "Fondi, previdenza e welfare",
+    "label": "Prestazioni integrative Cassa Edile"
+  },
+  "working_conditions": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Condizioni di lavoro"
+  },
+  "working_hours": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario di lavoro"
+  },
+  "working_time": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Orario di lavoro"
+  },
+  "workplace_injury": {
+    "topic": "Malattia e infortunio",
+    "label": "Infortunio sul lavoro"
+  },
+  "workplace_interruption": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Retribuzione per interruzione del lavoro"
+  },
+  "workplace_rescue": {
+    "topic": "Orario, straordinari e turni",
+    "label": "Assistenza e soccorso fuori orario"
+  },
+  "zone_allowance": {
+    "topic": "Indennità, trasferte e rimborsi",
+    "label": "Indennità di zona"
+  }
+}

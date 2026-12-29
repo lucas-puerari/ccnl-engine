@@ -1,259 +1,183 @@
 # CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | circa 1.822 |
 |---|---|
-| **CNEL code** | `A221` |
-| **Sector** | Agricoltura |
-| **Family** | `agricoltura` |
-| **Tax sector** | `agricoltura` |
-| **Last renewal** | 2024-12-12 |
-| **Workers** | ~1,822 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 12 of 79 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - AIA
-    - FLAI-CGIL
-    - FAI-CISL
-    - UILA-UIL
-    - Confederdia
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 53 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-12-12 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2026-09-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-19 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Articolo 17 - Tredicesima e quattordicesima mensilità (p. html (no PDF; text inline on the web page)): "il dipendente ha diritto a tanti dodicesimi dell'ammontare della tredicesima e della quattordicesima mensilità quanti sono i mesi di servizio prestati nel periodo di riferimento. Le frazioni di mese superiori a 15 giorni si calcoleranno come mese intero; quelle uguali o inferiori a 15 giorni non saranno conteggiate.". Added: more_than 15 (the file applied the engine default, at least 15 days).
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** Accordo economico of 12 December 2024, table of p. 23 (stipendi 1/1/2025, 1/7/2025, 1/9/2026).
-
-    - The file held the 1 July 2025 stipendi dated from 1 September 2025; the January 2025 and September 2026 columns were missing.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
-
-    - third_tranche_sep_2026: All 13 levels in the agreement JSON have the exact 1/9/2026 stipendio from the signed renewal, effective 2026-09-01 with no end date; the previous period ends exclusively on that day. The engine reads base_salary.value_at(as_of), so this third tranche is paid on and after that da
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Area 1 Quadri minimum function allowance and its monthly, extra-month and TFR bases against the cached signed agreement.
-
-    - Article 19 (p. 25) sets a 13% minimum of monthly remuneration for 14 monthly payments, with employer discretion above the floor; Article 16 (p. 22) includes seniority and function allowance in monthly remuneration; Article 17 (p. 24) includes it in extra months; Article 39 (p. 41) refers TFR to statute.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:holiday], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work, none.night_work.
-    - Left out: travel: kind bands applied by hand.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The trasferta clause of the research proposal, its quote found in the cited file by sha256.
-
-    - Applied the trasferta rule.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The INPS rates of the agricultural apprentices against the INPS circulars 140/2012, 116/2013, 108/2018, 1/2023 and 43/2026.
-
-    - The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026.
-
-    - Confirmed: tax_sector agricoltura with the CISOA 1.50% in the operaio and the apprentice rates; the associazioni allevatori are aggregated to the agricoltura with the CISOA (manual PDF p. 38) and circ. 1/2023 (pp. 3, 5) makes the CISOA due on the apprentices of the imprese agricole.
-    - Corrected: the apprentice note no longer says both that no source settles the CISOA and that the CISOA is sourced.
-
-??? note "Review 2026-12-13: claude-opus-5-5"
-    **Scope:** The notice of art. 36 and 37, proposed by a separate model from the signed text and checked on its pages.
-
-    - Art. 36 table, the cohort reduction, the halving for a resignation and the start from the middle or end of a month read on PDF pp. 39-40; the renewal of 12 December 2024 (Annex 2, pp. 62-63) changes pay only. Encoded: 48 bands over 13 levels.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Art. 15 of the signed CCNL of 14 November 2023 (p. 21), the four overtime rates.
-
-    - The night holiday overtime was 65%; the signed text says 'festivo notturno – 70%'. The day, holiday and night rates (30%, 50%, 50%) match and now cite the signed text instead of a press note.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Art. 21 of the signed CCNL of 14 November 2023 (pp. 25-26), the ferie of the six- and five-day week and their accrual in twelfths.
-
-    - The bundle held 26 days for every worker; art. 21 gives 30 with the six-day week. The five-day 26 stays the default.
-    - The ferie had no accrual: the engine kept no balance. Art. 21 (p. 26) accrues them in twelfths, a month over 15 days counting whole.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Art. 26 of the signed CCNL of 14 November 2023 (p. 30), the injury treatment.
-
-    - The bundle had no injury treatment: INAIL alone. Art. 26 gives six months of full pay and six of half pay for sickness and injury alike; added as top-up bands. The sum of sickness and injury within twelve months is not modelled.
-
-??? note "Review 2026-12-19: claude-opus-5-5"
-    **Scope:** Art. 55 of the signed CCNL of 14 November 2023 (pp. 55-56), the AGRIFONDO contributions.
-
-    - The bundle had no contractual pension fund. Art. 55 sets AGRIFONDO at 1.2% from each side on the TFR base, and no employer share for another fund.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** 4 October in the list of the holidays, print of July 2025, PDF p. 29.
-
-    - 4 October searched on 23 December 2026: the print of July 2025 (PDF p. 29, sha256 97354718...) has a closed list of holidays without it.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 6 (PDF p. 7), 14, 15 (p. 20 to 22) and 19 (p. 25), page images: overtime and function allowance of the quadri, overtime on Sundays.
-
-    - Art. 15 gives the quadri no pay past the normal hours: the levels 1/2 and 1/3 took the 30% and 50% with the hour. On Sundays and holidays the last paragraph leaves them the premium alone and the rest day.
-    - Overtime on a Sunday took the weekday 30%: lett. c) counts Sundays as festive, 50%, and 70% at night.
-    - The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid for the ordinary hours whose event states the rest; the weekly rest moved to another day does not repay overtime hours.
-    - The 13% of art. 19 waited for the caller to state the role quadro, and could be stated at 1/4 and 1/5: art. 6 has quadri at 1/2 and 1/3 only, so those levels take it always and the others never.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The working week and the hourly divisor, PDF pages 25 and 31, on the page images.
-
-    - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1/2` | Area 1 Livello 2 (Quadri) | € 2,399.31 | 2026-09-01 |
-| `1/3` | Area 1 Livello 3 | € 2,294.85 | 2026-09-01 |
-| `1/4` | Area 1 Livello 4 | € 2,189.92 | 2026-09-01 |
-| `1/5` | Area 1 Livello 5 | € 2,111.95 | 2026-09-01 |
-| `2/1` | Area 2 Livello 1 | € 2,034.03 | 2026-09-01 |
-| `2/2` | Area 2 Livello 2 | € 1,979.85 | 2026-09-01 |
-| `2/3` | Area 2 Livello 3 | € 1,901.06 | 2026-09-01 |
-| `2/4A` | Area 2 Livello 4A | € 1,796.81 | 2026-09-01 |
-| `2/4B` | Area 2 Livello 4B | € 1,762.61 | 2026-09-01 |
-| `2/5` | Area 2 Livello 5 | € 1,742.62 | 2026-09-01 |
-| `2/6` | Area 2 Livello 6 | € 1,663.92 | 2026-09-01 |
-| `3/1` | Area 3 Livello 1 | € 1,504.48 | 2026-09-01 |
-| `3/2` | Area 3 Livello 2 | € 1,375.90 | 2026-09-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 10 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1/2` | € 53.10 |
-| `1/3` | € 50.36 |
-| `1/4` | € 48.17 |
-| `1/5` | € 45.97 |
-| `2/1` | € 44.34 |
-| `2/2` | € 43.24 |
-| `2/3` | € 41.05 |
-| `2/4A` | € 38.87 |
-| `2/4B` | € 37.77 |
-| `2/5` | € 37.22 |
-| `2/6` | € 35.58 |
-| `3/1` | € 31.74 |
-| `3/2` | € 29.00 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-### Without monetary impact
-
-!!! note ""
-    SIMPLIFICATION: First tranche (Jan 2025) from Dec 2024 renewal not modeled; no per-level table confirmed for that date. Engine returns no result for as_of before 2025-09-01.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.wolterskluwer.it/ | tabella_retributiva | 2024-12-12 | [↗](https://www.wolterskluwer.it/) |
-| https://www.kitech.it/ | tabella_retributiva | 2024-12-12 | [↗](https://www.kitech.it/) |
-| https://www.confederdia.it/2023/11/30/ipotesi-di-accordo-rinnovo-ccnl-dipendenti-dalle-organizzazioni-degli-allevatori-consorzi-ed-enti-zootecnici/ | altro | 2023-11-14 | [↗](https://www.confederdia.it/2023/11/30/ipotesi-di-accordo-rinnovo-ccnl-dipendenti-dalle-organizzazioni-degli-allevatori-consorzi-ed-enti-zootecnici/) |
-| https://www.lavoro-economia.it/ | altro | 2024-12-12 | [↗](https://www.lavoro-economia.it/) |
-
-??? note "Coverage notes"
-    Salary model: conglobated. Wolters Kluwer tables show Minimo = Totale with no separate contingenza column. fixed_allowances = [] for all levels.
-    
-    Hourly divisor 164.67 = 38h/week x 52 / 12, confirmed from Art. 11 CCNL (FLAI PDF). Tredicesima + quattordicesima = 14 additional months (Art. 17 CCNL).
-    
-    Seniority: 10 biennial scatti per Art. 18 CCNL (FLAI PDF + Confederdia confirmed). Cadence biennale (24 months). Amounts effective 2025-01-01 per Dec 2024 economic renewal.
-    
-    Apprenticeship: Annex 4 (profili formativi) referenced but not publicly parsed. layer_2 = out_of_scope.
-    
-    Headcount: ~1,822 workers (AIA, CNEL archive 2023).
-    
-    APPRENTICE INPS RATES: the associazioni allevatori are agricultural employers by aggregation (see the INPS CLASSIFICATION note), so the CISOA of the 'imprese agricole' of INPS circ. 1/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf, sha256 722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201) p. 3: the CISOA covers 'i lavoratori agricoli operai, impiegati, quadri e apprendisti professionalizzanti dipendenti da imprese agricole con contratto di lavoro a tempo indeterminato' (circ. 77/2017) and, from 1 January 2022, the first- and third-level apprentices; the employer pays a contribution 'pari all’1,50% dell’imponibile contributivo' on their pay too (pp. 3 and 5). The operai OTI rate of the agricoltura holds it: 'CIS operai agricoli 1,5000' within the 'Totale a carico azienda 33,9530' of allegato 1 to INPS circ. 43/2026 (https://www.fiscoetasse.com/files/21591/circolare-n43-del-07-04-2026-allegato1.pdf, sha256 39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194, p. 1). An apprentice of the CCNL owes the agricultural apprentice rates, employer 13.11%: 10% of L. 296/2006 art. 1 c. 773 (INPS circ. 108/2018 p. 11; 1.5% and 3% in the first two years up to nine employees), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978) and CISOA 1.50%; worker 5.84%. The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (circ. 116/2013 p. 2; maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 1/2023 p. 3) not used by this CCNL.
-    
-    INPS CLASSIFICATION: 'Con decreto del Ministero del lavoro 11.2.1952 è stata disposta l’aggregazione dell’Associazione provinciale allevatori al settore Agricoltura [...] L’aggregazione trova applicazione anche per le Associazioni regionali e nazionale. Alle associazioni suddette viene esteso quindi il regime contributivo previsto per le aziende agricole, compresa la CISOA (Messaggio n. 1591 del 11.4.2016)' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 38). tax_sector agricoltura: an operaio a tempo indeterminato costs the employer 25.453% with the CISOA 1.50%, an apprentice 13.11% with it. The manual gives no CSC or CA of its own to A.P.A., A.R.A. and A.I.A., and message 1591/2016 was not read in its own text: the quote is the manual's.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/organizzazioni-allevatori-aia.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/organizzazioni-allevatori-aia/example.py"
-```
+| **Codice CNEL** | A221 |
+| **Ultimo rinnovo** | 12 dicembre 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 12 su 79 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 164,67.
+
+| Livello | Dal 1° luglio 2025 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **1/2** | 2.392,51 € | 2.399,31 € | +6,80 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F2&shown=2392.51+from+2025-07-01%3B+2399.31+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **1/3** | 2.288,35 € | 2.294,85 € | +6,50 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F3&shown=2288.35+from+2025-07-01%3B+2294.85+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **1/4** | 2.183,71 € | 2.189,92 € | +6,21 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F4&shown=2183.71+from+2025-07-01%3B+2189.92+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **1/5** | 2.105,96 € | 2.111,95 € | +5,99 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F5&shown=2105.96+from+2025-07-01%3B+2111.95+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/1** | 2.028,26 € | 2.034,03 € | +5,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F1&shown=2028.26+from+2025-07-01%3B+2034.03+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/2** | 1.974,23 € | 1.979,85 € | +5,62 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F2&shown=1974.23+from+2025-07-01%3B+1979.85+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/3** | 1.895,67 € | 1.901,06 € | +5,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F3&shown=1895.67+from+2025-07-01%3B+1901.06+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/4A** | 1.791,72 € | 1.796,81 € | +5,09 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F4A&shown=1791.72+from+2025-07-01%3B+1796.81+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/4B** | 1.757,61 € | 1.762,61 € | +5,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F4B&shown=1757.61+from+2025-07-01%3B+1762.61+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/5** | 1.737,68 € | 1.742,62 € | +4,94 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F5&shown=1737.68+from+2025-07-01%3B+1742.62+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **2/6** | 1.659,20 € | 1.663,92 € | +4,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F6&shown=1659.20+from+2025-07-01%3B+1663.92+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **3/1** | 1.500,21 € | 1.504,48 € | +4,27 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F1&shown=1500.21+from+2025-07-01%3B+1504.48+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+| **3/2** | 1.372,00 € | 1.375,90 € | +3,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F2&shown=1372.00+from+2025-07-01%3B+1375.90+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [CCNL Organizzazioni allevatori (AIA) 14 novembre 2023, con l'accordo economico del 12 dicembre 2024](https://www.aia.it/download/ccnl/?wpdmdl=1787), p. 23.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 10.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1/2** | 53,10 € | 1° gennaio 2025 |
+| **1/3** | 50,36 € | 1° gennaio 2025 |
+| **1/4** | 48,17 € | 1° gennaio 2025 |
+| **1/5** | 45,97 € | 1° gennaio 2025 |
+| **2/1** | 44,34 € | 1° gennaio 2025 |
+| **2/2** | 43,24 € | 1° gennaio 2025 |
+| **2/3** | 41,05 € | 1° gennaio 2025 |
+| **2/4A** | 38,87 € | 1° gennaio 2025 |
+| **2/4B** | 37,77 € | 1° gennaio 2025 |
+| **2/5** | 37,22 € | 1° gennaio 2025 |
+| **2/6** | 35,58 € | 1° gennaio 2025 |
+| **3/1** | 31,74 € | 1° gennaio 2025 |
+| **3/2** | 29,00 € | 1° gennaio 2025 |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 9 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di vacanza contrattuale | Art. 3(c) | non ancora calcolata |
+    | Minimo tabellare | Art. 15 | calcolata |
+    | Minimo tabellare | Art. 16 / Allegato 2 | calcolata, lettura da confermare |
+    | Minimo tabellare (5 clausole) | Art. 6 | non ancora calcolata |
+    | Minimo tabellare | Art. 8 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 18 | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 18 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (2 clausole) | Art. 9 | non ancora calcolata |
+    | Mansioni superiori | Art. 8 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 3(d) | non ancora calcolata |
+    | Quattordicesima | Art. 17 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 17 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 8 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 11 | non ancora calcolata |
+    | Orario di lavoro | Art. 11 | calcolata |
+    | Orario di lavoro | Art. 32 | non ancora calcolata |
+    | Riposo compensativo | Art. 25 | non ancora calcolata |
+    | Riposo settimanale | Art. 14 | non ancora calcolata |
+    | Straordinario (3 clausole) | Art. 15 | calcolata |
+
+??? note "Domeniche e festività: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 22 | non ancora calcolata |
+    | Ferie | Art. 10 | non ancora calcolata |
+    | Ferie | Art. 21 | calcolata |
+    | Ferie (2 clausole) | Art. 21 | non ancora calcolata |
+    | Permessi per studio | Art. 23 | non ancora calcolata |
+    | Permessi retribuiti (4 clausole) | Art. 22 | non ancora calcolata |
+    | Permessi retribuiti | Art. 31(d) | non ancora calcolata |
+    | Permessi retribuiti | Art. 32 | non ancora calcolata |
+    | Permessi retribuiti | Art. 51 | non ancora calcolata |
+    | Permessi retribuiti | Art. 53 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 26 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 9 | non ancora calcolata |
+    | Malattia | Art. 26 | calcolata |
+    | Malattia | Art. 26 | calcolata, lettura da confermare |
+    | Malattia | Art. 9 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 22 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 22 | non ancora calcolata |
+    | Congedo parentale | Art. 22 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 9 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di bilinguismo | Art. 44 | non ancora calcolata |
+    | Indennità di cassa | Art. 19 | non ancora calcolata |
+    | Indennità di cassa | Art. 44 | non ancora calcolata |
+    | Indennità di funzione | Art. 19 | calcolata |
+    | Indennità di progetto | Art. 19 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 12 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 25 | calcolata |
+    | Vitto e alloggio | Art. 12 | non ancora calcolata |
+    | Vitto e alloggio | Art. 25 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contratto a tempo determinato | Art. 5 | non ancora calcolata |
+    | Part-time (3 clausole) | Art. 10 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Buoni pasto | Art. 44 | non ancora calcolata |
+    | Fondo pensione (2 clausole) | Art. 55 | calcolata |
+    | Fondo pensione | Art. 55 | non ancora calcolata |
+    | Fondo sanitario | Art. 27 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Sospensione disciplinare | Art. 34 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 34 | non ancora calcolata |
+    | Trattenute sindacali | Art. 52 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 9 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 10 | non ancora calcolata |
+    | Preavviso | Art. 36 | calcolata |
+    | Preavviso (3 clausole) | Art. 36 | calcolata, lettura da confermare |
+    | Preavviso | Art. 40 | non ancora calcolata |
+    | Preavviso | Art. 41 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 39 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 5 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/organizzazioni-allevatori-aia.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

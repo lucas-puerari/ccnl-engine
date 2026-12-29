@@ -1,222 +1,209 @@
 # CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 6.364 |
 |---|---|
-| **CNEL code** | `I911` |
-| **Sector** | Trasporto a fune |
-| **Family** | `trasporti-logistica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-05-16 |
-| **Workers** | 6,364 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 6 of 102 |
+| **Codice CNEL** | I911 |
+| **Ultimo rinnovo** | 16 maggio 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 6 su 102 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - ANEF
-    - FILT-CGIL
-    - FIT-CISL
-    - UILTRASPORTI
-    - SAVT
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
 
-## Coverage
+| Livello | Dal 1° ottobre 2025 | Dal 1° marzo 2027 | Dal 1° marzo 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1S** | 2.179,27 € | 2.280,65 € | 2.410,99 € | +130,34 € | 528,67 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=1S&shown=2179.27+from+2025-10-01%3B+2280.65+from+2027-03-01%3B+2410.99+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.023,71 € | 2.117,85 € | 2.238,88 € | +121,03 € | 526,67 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=1&shown=2023.71+from+2025-10-01%3B+2117.85+from+2027-03-01%3B+2238.88+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.826,76 € | 1.911,73 € | 2.020,97 € | +109,24 € | 522,84 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=2&shown=1826.76+from+2025-10-01%3B+1911.73+from+2027-03-01%3B+2020.97+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.660,39 € | 1.737,63 € | 1.836,94 € | +99,31 € | 520,34 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=3&shown=1660.39+from+2025-10-01%3B+1737.63+from+2027-03-01%3B+1836.94+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.504,59 € | 1.574,59 € | 1.664,59 € | +90,00 € | 517,73 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=4&shown=1504.59+from+2025-10-01%3B+1574.59+from+2027-03-01%3B+1664.59+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.349,30 € | 1.412,06 € | 1.492,75 € | +80,69 € | 515,65 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=5&shown=1349.30+from+2025-10-01%3B+1412.06+from+2027-03-01%3B+1492.75+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.245,53 € | 1.303,46 € | 1.377,94 € | +74,48 € | 514,67 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=6&shown=1245.53+from+2025-10-01%3B+1303.46+from+2027-03-01%3B+1377.94+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.038,00 € | 1.086,28 € | 1.148,35 € | +62,07 € | 511,21 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=7&shown=1038.00+from+2025-10-01%3B+1086.28+from+2027-03-01%3B+1148.35+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+La paga base del mese è il minimo più contingenza ed EDR.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+**Fonte dei minimi:** [funivie-anef: tabelle retributive (coordinated.pdf)](https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf), p. 49.
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-1 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+## Scatti di anzianità
 
-## Assurance
+Uno scatto ogni 24 mesi, al massimo 5.
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 43 verified / 12 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1S** | 70,00 € | 1° maggio 2025 |
+| **1** | 65,00 € | 1° maggio 2025 |
+| **2** | 60,00 € | 1° maggio 2025 |
+| **3** | 55,00 € | 1° maggio 2025 |
+| **4** | 50,00 € | 1° maggio 2025 |
+| **5** | 45,00 € | 1° maggio 2025 |
+| **6** | 40,00 € | 1° maggio 2025 |
+| **7** | 35,00 € | 1° maggio 2025 |
 
-## Freshness
+## Apprendistato
 
-| | |
-|---|---|
-| **Last renewal** | 2025-05-16 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2028-03-01 |
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-## Review history
+??? note "Per i livelli 1, 2, 3, 4, 5, 6: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-15 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-17 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+## Cosa prevede il contratto
 
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** The Quadri function allowance of Art. 5 (PDF p. 15) of the 2025 coordinated text, text layer, and Art. 5 c. 3 of the 2019 text (p. 13).
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-    - Art. 5 c. 3: EUR 118.79 a month to the workers of levels I super and I recognised in writing as Quadri, not absorbed by an individual superminimo; unchanged by the renewals of 19 July 2022 and 16 May 2025.
+??? note "Paga base: 25 clausole, 22 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Divisore orario | Art. 18 | calcolata |
+    | Elementi retributivi fissi | Allegato 2 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 1 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 1s | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 2 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 3 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 4 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 5 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 6 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Allegato 2, livello 7 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 12 c. 10 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 18 | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 5 c. 3 | calcolata |
+    | Elemento perequativo | Art. 39 p. 2 | non ancora calcolata |
+    | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 1 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 1s | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 2 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 3 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 4 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 5 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 6 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato 1, livello 7 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 18 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 4 c. 4 | non ancora calcolata |
 
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
+??? note "Scatti e premi di anzianità: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Allegato 3 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Allegato 3.1 | non ancora calcolata |
+    | Scatti di anzianità | Art. 11 c. 13 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Art. 19 | calcolata |
+    | Scatti di anzianità | Art. 19 norma transitoria | non ancora calcolata |
 
-    - 42 values found verbatim on the cited pages and marked verified; 0 left as they were (derived or not on a text page).
+??? note "Inquadramento e apprendistato: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. 11 c. 12 | non ancora calcolata |
+    | Apprendistato (3 clausole) | Art. 11 c. 8 | non ancora calcolata |
+    | Apprendistato | Art. 11 cc. 8-9 | non ancora calcolata |
 
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 2.3 B c. 1 | non ancora calcolata |
+    | Quattordicesima | Art. 11 c. 15 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 21 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 11 c. 15 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 20 | calcolata, lettura da confermare |
 
-    - quadri_function_allowance: Art. 5(1),(3) pays EUR 118.79 monthly to employer-recognised quadri of levels I super and I, without absorbing an individual superminimo or prejudicing second-level payments. funivie-anef.json already defines IND_FUNZIONE_QUADRO on both 1S and 1 at 118.79/month with role='quadro'
+??? note "Orario, straordinari e turni: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Art. 14 | calcolata, lettura da confermare |
+    | Straordinario | Art. 12 c. 4 | calcolata |
+    | Straordinario (2 clausole) | Art. 14 | calcolata |
+    | Straordinario | Art. 17 | non ancora calcolata |
 
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Transitional seniority rule of art. 19 and Allegato 3.1 against the research of a separate model session; text layer of the source.
+??? note "Domeniche e festività: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 15 | non ancora calcolata |
+    | Domeniche e festività | Art. 15 c. 5 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 24 | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Art. 26 | calcolata, lettura da confermare |
 
-    - Only the increment maturing on 30 April 2016 keeps the Allegato 3.1 amount; the caller states it as an earned increment.
+??? note "Ferie, permessi e congedi: 16 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 46 bis | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 25 | non ancora calcolata |
+    | Permessi per studio | Art. 27 bis | non ancora calcolata |
+    | Permessi retribuiti | Art. 12 c. 9 | non ancora calcolata |
+    | Permessi retribuiti | Art. 12 cc. 7-8 | non ancora calcolata |
+    | Permessi retribuiti | Art. 16 | non ancora calcolata |
+    | Permessi retribuiti | Art. 26 | non ancora calcolata |
+    | Permessi retribuiti | Art. 41 bis | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 4 p. 6 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 2.2 c. 8 | non ancora calcolata |
+    | Permessi sindacali retribuiti (4 clausole) | Art. 40 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 40 assemblea | non ancora calcolata |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Malattia e infortunio: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 11 c. 17 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 31 p. 7 | non ancora calcolata |
+    | Malattia | Art. 11 c. 18 | non ancora calcolata |
+    | Malattia | Art. 31 p. 4 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 31 p. 4 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 31 p. 5 | non ancora calcolata |
 
-    - Applied: travel.
-    - Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; bands[2:rest_day]: quote skipped; bands[3:sunday]: quote skipped; bands[4:sunday]: quote skipped; none.shift_work: skipped.
+??? note "Maternità, paternità e famiglia: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità (2 clausole) | Art. 42 | non ancora calcolata |
+    | Congedo di paternità | Art. 42 bis | non ancora calcolata |
+    | Congedo matrimoniale | Art. 27 | non ancora calcolata |
+    | Congedo parentale | Art. 41 ter | calcolata, lettura da confermare |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 23 | non ancora calcolata |
+    | Indennità di trasferta | Art. 28 | non ancora calcolata |
+    | Indennità di trasferta | Art. 29 | non ancora calcolata |
+    | Vitto e alloggio | Art. 11 bis | non ancora calcolata |
+    | Vitto e alloggio | Art. 22 | non ancora calcolata |
 
-    - Sourced: 14 monthly pays.
+??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro supplementare (2 clausole) | Art. 10 lett. d | non ancora calcolata |
+    | Part-time | Art. 10 lett. a | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Fondi, previdenza e welfare: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Contributi al fondo Fontur | Art. 48 B | non ancora calcolata |
+    | Contributi al fondo pensione (2 clausole) | Art. 48 A | non ancora calcolata |
+    | Welfare aziendale | Art. 48 C | non ancora calcolata |
+    | Welfare aziendale (2 clausole) | Art. 49 appendice | non ancora calcolata |
 
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], none.shift_work.
-    - Left out: bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; travel: kind expenses_only applied by hand.
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | Art. 40 | non ancora calcolata |
 
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Arts. 14, 18 and 26 of the CCNL of 6 June 2019 (CNEL 105982, text layer) by sha256; the renewal of 19 July 2022 (CNEL 153559, OCR) does not amend them.
+??? note "Fine del rapporto e TFR: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso (3 clausole) | Art. 34 | calcolata, lettura da confermare |
+    | Preavviso | Art. 36 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 35 A | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 35 B | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 8 c. 3 | non ancora calcolata |
 
-    - Night and holiday bands computed; the holidays on the rest day and 4 November.
+## Per saperne di più
 
-??? note "Review 2026-12-17: claude-opus-5-5"
-    **Scope:** Art. 34 of the coordinated text (p. 34) by sha256 and art. 10 of RDL 13 novembre 1924 n. 1825 on Normattiva, for work_rules.notice.
-
-    - Art. 34 c. 1 bands encoded; the RDL art. 10 terms added for dismissed impiegati and quadri by the worker-favourable reading the maintainer chose on 2026-12-17; the c. 2 exemption left to the caller.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 14, PDF p. 26 (page image); artt. 18 and 26, p. 27 and 29 (text layer).
-
-    - 20% and 50% match the text; the source was a company summary.
-    - No rule said that the assegni personali enter the hour, and a worker with one was refused: art. 18 c. 2 d holds them.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1S` | 1° livello Super (parametro 210) | € 2,410.99 | 2028-03-01 |
-| `1` | 1° livello (parametro 195) | € 2,238.88 | 2028-03-01 |
-| `2` | 2° livello (parametro 176) | € 2,020.97 | 2028-03-01 |
-| `3` | 3° livello (parametro 160) | € 1,836.94 | 2028-03-01 |
-| `4` | 4° livello (parametro 145) | € 1,664.59 | 2028-03-01 |
-| `5` | 5° livello (parametro 130) | € 1,492.75 | 2028-03-01 |
-| `6` | 6° livello (parametro 120) | € 1,377.94 | 2028-03-01 |
-| `7` | 7° livello (parametro 100) | € 1,148.35 | 2028-03-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1S` | € 70.00 |
-| `1` | € 65.00 |
-| `2` | € 60.00 |
-| `3` | € 55.00 |
-| `4` | € 50.00 |
-| `5` | € 45.00 |
-| `6` | € 40.00 |
-| `7` | € 35.00 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `under_classification`)
-
-Destination levels: `1`, `2`, `3`, `4`, `5`, `6`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 24 | not applicable | 1 |
-| 24 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "funivie-anef/pre_2016_seniority_cohort · seniority · impact yes · resolved"
-    SENIORITY OF THE STAFF IN SERVICE ON 30 APRIL 2016 (art. 19 norma transitoria, PDF p. 28, and Allegato 3.1, PDF p. 49, https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf, sha256 24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482): 'Al personale in forza al 30 aprile 2016 sarà riconosciuto lo scatto di anzianità - in corso di maturazione - nel valore economico previsto dalla tabella allegata (All. 3.1), anche in caso di passaggi di livello'; the later increments follow Allegato 3. Allegato 3.1: 1S 81.00, 1 75.00, 2 68.00, 3 62.00, 4 56.00, 5 50.00, 6 47.00, 7 39.00. The data pays Allegato 3; for such a worker the caller states the increment matured at the Allegato 3.1 amount as Employment EarnedIncrements.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved: art. 19 and Allegato 3.1 read on 2026-11-15; the 3.1 increment is a worker fact (EarnedIncrements).
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf | altro | 2025-05-16 | [↗](https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf) |
-
-??? note "Coverage notes"
-    Salary model: split. base_salary = paga base (Allegato 1). fixed_allowances = contingenza (per-level, Allegato 2). No EDR: ilccnl.it Oct-2025 table shows Terzo Elemento = 0.00; totals confirm base + contingenza only (e.g. 2179.27 + 528.67 = 2707.94).
-    
-    8 livelli retributivi (parametri 210/195/176/160/145/130/120/100 per Art. 18). Sintesi: '8 categorie professionali e altrettanti livelli retributivi'.
-    
-    Hourly divisor 173 from Art. 18 of the 2025 CCNL text (confirmed thaler.it and lavoro-economia.it).
-    
-    Additional months: 14 (tredicesima natalizia + quattordicesima luglio, confirmed thaler.it and lavoro-economia.it).
-    
-    Seniority from Allegato 3 (new-hire amounts, biennale cadence, max 5 scatti). Double-sourced: ilccnl.it Oct-2025 column confirms 1S=70, 1=65, 2=60, 3=55. Allegato 3.1 (pre-30/04/2016 cohort grandfathered amounts) not modelled.
-    
-    Tranche dates (Allegato 1): 2025-05-01, 2025-10-01, 2027-03-01, 2028-03-01.
-    
-    Headcount not verified; no CNEL/ADAPT figure located for I911. INPS-CNEL mapping: I911.
-    
-    tax_sector=industria: ANEF funivie operators are classified under ATECO H (trasporti) which INPS maps to the industria contribution table. No dedicated 'funivie' or 'trasporto-fune' TaxSector exists in the engine enum; industria is the correct proxy for this transport-infrastructure category.
-    
-    Apprenticeship destinations limited to levels 1-6. Level 1S excluded: Quadro status per L. 190/1985 is a person-status designation acquired through individual deed, not a contractually defined apprenticeship destination.
-    
-    APPRENTICE SENIORITY (Art. 11 c. 13, p. 20 of the CCNL Impianti a fune, testo unico coordinato, https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf, sha256 24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche con riferimento agli aumenti periodici di anzianità che saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount.
-    
-    TERMINATION NOTICE (art. 34, derived): the CCNL bands of 60, 30 and 15 days, and for a dismissed impiegato or quadro the longer RDL 1825/1924 art. 10 terms by category and service, levels I super-I, II-III and IV-VII read as its three categories (maintainer decision of 2026-12-17, until the legal check). A dismissal needs Employment.category. The art. 34 c. 2 exemption of a resignation during a protected absence is the caller's: state NoticeIndemnityEvent.withheld_from_worker False.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/funivie-anef.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/funivie-anef.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/funivie-anef/example.py"
-```
+- [Registro tecnico](register/funivie-anef.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

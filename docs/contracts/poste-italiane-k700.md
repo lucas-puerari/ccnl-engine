@@ -1,285 +1,235 @@
 # CCNL Poste Italiane S.p.A. (personale non dirigente)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 109.180 |
 |---|---|
-| **CNEL code** | `K700` |
-| **Sector** | Servizi postali |
-| **Family** | `servizi-postali` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2024-07-23 |
-| **Workers** | 109,180 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 7 of 156 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - POSTE ITALIANE S.p.A.
-    - SLP-CISL
-    - SLC-CGIL
-    - UIL Poste
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 21 verified / 50 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-07-23 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2027-12-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 67 - Tredicesima mensilità (p. 141): "quanti sono i mesi di servizio prestati presso la Società, computando come mese intero la frazione di mese pari o superiore a 15 giorni.". Match: at_least 15.
-
-??? note "Review 2026-11-01: claude-opus-5-5"
-    **Scope:** The notice clause (Art. 83 - Preavviso, p. 151).
-
-    - Notice bands by level and service checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice.
-
-??? note "Review 2026-11-07: gpt-6-sol"
-    **Scope:** Annual minimi tabellari of Allegato 9 read from the page image by an independent session of another model without being told the expected value; divisor from art. 65 read by a separate session.
-
-    - 35 monthly minimums equal one twelfth of the printed annual amount (art. 65 I: monthly base pay is one twelfth of the minimum; 13th and 14th are separate payments, arts. 67-68).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Annex 10 first-semester 2024 vacancy arrears, page 178, against the cached PDF.
-
-    - Annex 10: A1 397.79, A2 361.14, B 319.11, C 300.00, D 289.69, E 265.57, F 244.92; one twelfth per first-semester month or fraction exceeding 15 days, permanent staff in service at signing, paid September 2024.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 41 II special comporto eligibility, rolling 48-month count and full fixed pay, PDF pp. 111–113.
-
-    - A documented listed grave pathology, certified L. 68/99 disability or certified related life-saving therapy changes the limit and full-pay days to 730; ordinary days still count in the 48-month window.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** RIA and promotion-only absorption, Arts. 63, 67, 68 and 78, pp. 140-142 and 148.
-
-    No findings recorded.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[2:night], bands[3:sunday], bands[6:night], bands[7:sunday], bands[10:night], bands[11:sunday], bands[14:night], bands[15:sunday], bands[18:night], bands[19:sunday], bands[22:night], bands[23:sunday], bands[26:night], bands[27:sunday], none.shift_work.
-    - Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The readings (months, part-time, taxation) of the una tantum of the CCNL 2024-2027.
-
-    - Allegato 10 (PDF pp. 177-178): the anticipo is accrued per month of service over 15 days from July 2024 to August 2025, the vacanza at 1/12 per such month of the first half of 2024; both paid in September 2024, the year they belong to.
-    - Art. 23 sets no part-time rule for them: the law's re-proportioning applies (d.lgs. 81/2015 art. 7 c. 2).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base.
-    - Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand; none.shift_work: skipped.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** The trasferta allowance against the signed text.
-
-    - The file had no travel allowance.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.
-
-    - 14 bands had no hours_paid_apart.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** The INPS position of the Poste staff: Fondo di quiescenza ex IPOST, its base, credit and assistance, the CUAF and the Fondo di solidarietà of the Gruppo Poste; closes fondo_quiescenza_poste_rates.
-
-    - The file read the industria rates: IVS 23.81/9.19 of the FPLD, CUAF 0.68, CIGO and CIGS. The staff is in the Fondo di quiescenza ex IPOST at 23.80/8.85 (circ. 35/2011 p. 3, circ. 72/2012 p. 5), on the State base with the 18% uplift of the fixed pay (p. 2, p. 4), plus credit 0.35% and assistance 0.40% of the worker (p. 3).
-    - Poste Italiane S.p.A. is outside the CUAF (msg. 3193/2020 p. 2); the group fund of D.I. 78642/2014 replaces CIGO and CIGS at 0.50%, permanent staff only (circ. 95/2015 p. 10).
-    - No INPS table for 2026 restates the rates: statutory derivation, maintainer decision of 2026-12-06 (general criterion); the TFR deduction of L. 297/1982 art. 3 c. 16 is not owed on an exclusive fund whose rate L. 662/1996 c. 240 sets.
-    - The 18% uplift leaves out the contingenza, read as the IIS that L. 724/1994 art. 15 c. 1 excludes (maintainer decision of 2026-12-06), until a real payslip or UniEmens sample settles whether Poste declares it as IIS.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** EDR, RIA and the differentiated positions of arts. 63, 65, 67, 68, 74 and 78 as individual elements; closes edr_pre_privatization and legacy_individual_seniority.
-
-    - No amount or cohort of the EDR and the RIA in the signed text: worker-specific balances, stated as non-absorbable individual elements in the 13th, 14th and TFR (maintainer decision of 2026-12-06, general criterion on rare or historical cases).
-    - Art. 74 (p. 145): maggiorazioni on minimo and contingenza only; the overtime hour also on the differentiated positions. Individual elements in the hour only, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Maternity (art. 43 c. IX, p. 119) and workplace injury (art. 50 c. V, pp. 127-128).
-
-    - Both clauses read with pdftotext on the signed edition; the variable pay the maternity clause includes is left out of the integration base.
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Variable pay in maternity integration, Art. 43 c. IX, p. 119.
-
-    - Unit productivity is included in normally earned variable pay; activity-dependent and group or individual target pay is excluded. Reviewed in the same process, not independently.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 83 (PDF p. 151) and art. 78 (pp. 147-148): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
-
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.
-    - tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 63 A (PDF p. 140) lists the 13th and the 14th in the fixed pay, the monthly base of art. 65 (p. 141) leaves them out.
-    - Confirmed: the TFR list of art. 78 does not name the indemnity.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** How long the maternity top-up lasts: Art. 43 c. IX, PDF p. 119 (page image).
-
-    - The file counted 150 days of leave, which the clause does not say: "Durante il periodo di congedo di maternità": the leave of the law, with no length of its own.
-    - The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 74, PDF p. 145 and 146, art. 31, p. 86, and art. 21 c. VII, p. 54; hour of parental leave: art. 43, p. 119, and art. 65, p. 141 (page images).
-
-    - The overtime hour left out the rateo of the 13th and 14th, which art. 74 c. I d) lists.
-    - The hour of the quadri held the indennità di funzione, which art. 74 does not list for the overtime, the festivo or the notturno.
-    - The premium on an individual element that art. 74 c. I c) lists was not paid.
-    - The four rates, 15%, 30%, 30% and 50%, match.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The working week and the hourly divisor, PDF pages 80 and 141, on the page images.
-
-    - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 36 hours.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `A1` | Livello A — posizione retributiva A1 | € 2,169.37 | 2027-12-01 |
-| `A2` | Livello A — posizione retributiva A2 | € 1,926.89 | 2027-12-01 |
-| `B` | Livello B | € 1,652.98 | 2027-12-01 |
-| `C` | Livello C | € 1,522.56 | 2027-12-01 |
-| `D` | Livello D | € 1,452.20 | 2027-12-01 |
-| `E` | Livello E | € 1,287.61 | 2027-12-01 |
-| `F` | Livello F | € 1,154.49 | 2027-12-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 0 increments
-
-## Apprenticeship
-
-**professionalizzante** (type: `under_classification`)
-
-Destination levels: `B`, `C`, `D`, `E`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf | altro | 2024-07-23 | [↗](https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf) |
-
-??? note "Coverage notes"
-    Salary model: split. base_salary = minimo tabellare (Allegato 9, changes each tranche); fixed_allowances = contingenza (per-level, frozen) + indennità di funzione for A1/A2 (months_per_year=12).
-    
-    Hourly divisor 156 from Art. 65 III: retribuzione base oraria = mensile / 156. Cross-check: 36h/week × 52/12 = 156 h/month (Art. 26 normal workweek = 36h).
-    
-    Additional months: 14. Art. 67 tredicesima: base = posizione retributiva + contingenza + EDR — funzione excluded. Art. 68 quattordicesima: same explicit enumeration. Both articles confirm funzione not in mensilità aggiuntive.
-    
-    Seniority: no traditional scatti di anzianità for new hires. Retribuzione individuale di anzianità (D.P.R. 335/1990) is a legacy element for pre-privatization workers only (Art. 25 CCNL). Model: cadence_months=24, maximum_count=0.
-    
-    A1/A2 levels: paga base and contingenza are identical for staff and produzione; funzione differs (Art. 21 CCNL). Modeled as two-tier allowances: base rate (staff, unconditional) + produzione delta via role="produzione". Pass Employee(roles=frozenset(["produzione"])) to add the differential.
-    
-    Apprenticeship: Art. 24 CCNL — under_classification, inquadrato al livello immediatamente inferiore per l'intera durata (max 36 mesi). Destinations B, C, D, E. Level A excluded (Quadri e coordinamento/controllo). Level F excluded (lowest, no level below).
-    
-    Headcount: ~116,801 workers (CNEL/INPS archive, K700).
-    
-    INDENNITA DI FUNZIONE — PRODUZIONE DIFFERENTIAL: Staff rate (A1: 333.33/mo, A2: 187.50/mo) is unconditional. Produzione workers receive an additional delta (A1: +58.34, A2: +45.83) via IND_FUNZIONE_A*_PROD_DELTA with role="produzione". Total produzione: A1=391.67, A2=233.33 (Art. 21 CCNL K700). Callers: pass Employee(roles=frozenset(['produzione'])) for the higher rate.
-    
-    ANTICIPO 2024 (Allegato 10, p. 178): the 'anticipo sui futuri miglioramenti economici' (A1 928.18 to F 571.47) for July 2024 to August 2025 is the una tantum ANTICIPO_2024, paid with the September 2024 pay to the permanent workers in service on 23 July 2024; the paga base keeps the pre-renewal amount for that window. The 'competenze contrattuali arretrate' for the first half of 2024 are separately paid as six twelfths at most under VACANZA_2024.
-    
-    VACANZA CONTRATTUALE 2024 (Allegato 10, p. 178): the first-semester arrears are paid in September 2024 to eligible permanent employees at one twelfth of the table amount for each qualifying month, at most six twelfths.
-    
-    Art. 41 II: 730 days of retention and full fixed pay over 48 months when a qualifying condition is documented (listed serious illness with current certification, L. 68/99 certified disability, or certified related life-saving therapy). Ordinary and special episodes both count toward the same window. Without eligibility, ordinary 609/502 applies. The Art. 22 XIII fixed-term contract-length limits remain outside this band.
-    
-    EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).
-    
-    INPS: the industria rates (Poste Italiane S.p.A., universal postal service) with the Fondo di quiescenza ex IPOST in place of the FPLD and the Fondo di solidarietà of the Gruppo Poste in place of the CIGO and CIGS. IVS 23.80 employer and 8.85 worker on the pay with the 18% uplift of the fixed pay without the contingenza (read as the IIS L. 724/1994 excludes, maintainer decision of 2026-12-06, open until a real payslip or UniEmens flow settles it), credit 0.35% and assistance 0.40% on 80% of the net fixed pay of the worker, no CUAF for the capogruppo, no TFR deduction of L. 297/1982 (parameters.special_pension_fund, INPS circ. 35/2011, msg. 3193/2020); fund 0.333 employer and 0.167 worker, permanent workers and apprentices only (parameters.solidarity_fund, INPS circ. 95/2015). Maintainer decision of 2026-12-06 (general criterion: statutory derivation of INPS rates without an item-by-item official source).
-    
-    RIA (retribuzione individuale di anzianità, art. 63): the balance in godimento of the workers in service before the privatisation, frozen, no new seniority accruing (no scatti for the others). The worker states it as IndividualElement(code='legacy_ria', monthly=<balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True): arts. 67-68 put it in the 13th and 14th, art. 78 in the TFR, and art. 63 does not absorb it on a promotion. The differentiated economic positions of the ex categorie (CCNL 26/11/1994) are stated the same way, absorbable=False: art. 63 absorbs them only on a promotion to a higher level or pay position, which the caller states by restating the balance with the new level, not on the increases of the minimo. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input; non-absorbable is the worker-favourable reading of the promotion-only absorption).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/poste-italiane-k700.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/poste-italiane-k700/example.py"
-```
+| **Codice CNEL** | K700 |
+| **Ultimo rinnovo** | 23 luglio 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 7 su 156 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 156.
+
+| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **A1** | 2.050,03 € | 2.116,33 € | 2.169,37 € | +53,04 € | 545,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A1&shown=2050.03+from+2026-09-01%3B+2116.33+from+2027-09-01%3B+2169.37+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.818,55 € | 1.878,74 € | 1.926,89 € | +48,15 € | 537,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A2&shown=1818.55+from+2026-09-01%3B+1878.74+from+2027-09-01%3B+1926.89+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.557,25 € | 1.610,43 € | 1.652,98 € | +42,55 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=B&shown=1557.25+from+2026-09-01%3B+1610.43+from+2027-09-01%3B+1652.98+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.432,56 € | 1.482,56 € | 1.522,56 € | +40,00 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=C&shown=1432.56+from+2026-09-01%3B+1482.56+from+2027-09-01%3B+1522.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.365,29 € | 1.413,57 € | 1.452,20 € | +38,63 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=D&shown=1365.29+from+2026-09-01%3B+1413.57+from+2027-09-01%3B+1452.20+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.207,94 € | 1.252,20 € | 1.287,61 € | +35,41 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=E&shown=1207.94+from+2026-09-01%3B+1252.20+from+2027-09-01%3B+1287.61+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.081,01 € | 1.121,83 € | 1.154,49 € | +32,66 € | 517,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=F&shown=1081.01+from+2026-09-01%3B+1121.83+from+2027-09-01%3B+1154.49+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [poste-italiane-k700: CCNL-Posteitaliane-Uilposte2024.pdf](https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf), p. 177.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli B, C, D, E: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 21 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per formazione | Art. 59 | non ancora calcolata |
+    | Elementi retributivi fissi | Allegato 12 | non ancora calcolata |
+    | Elementi retributivi fissi (4 clausole) | Art. 21 VIII | calcolata, lettura da confermare |
+    | Elementi retributivi fissi | Art. 71 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 72 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 73 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 75 V | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 76 | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 76 II | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Allegato 9 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 19 VIII | non ancora calcolata |
+    | Minimo tabellare | Art. 20 | non ancora calcolata |
+    | Minimo tabellare | Art. 21 X | non ancora calcolata |
+    | Minimo tabellare | Art. 29 II | calcolata |
+    | Minimo tabellare | Art. 30 III 6 | non ancora calcolata |
+    | Minimo tabellare | Art. 63 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento (3 clausole) | Allegato 1 | non ancora calcolata |
+    | Categoria di inquadramento (3 clausole) | Art. 20 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 24 Inquadramento I | calcolata, lettura da confermare |
+    | Periodo di prova | Art. 19 V | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio commerciale | Art. 70 | non ancora calcolata |
+    | Premio di risultato | Art. 69 | non ancora calcolata |
+    | Quattordicesima | Art. 68 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 67 | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 16 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Allegato 11 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 31 Lavoro notturno | calcolata, lettura da confermare |
+    | Reperibilità | Allegato 3 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. 33 IV a | non ancora calcolata |
+    | Reperibilità | Art. 33 IV b | non ancora calcolata |
+    | Riposo compensativo | Art. 31 Festivo III | non ancora calcolata |
+    | Riposo compensativo | Art. 37 IV | non ancora calcolata |
+    | Riposo compensativo | Art. 8 | non ancora calcolata |
+    | Straordinario | Allegato 16 | non ancora calcolata |
+    | Straordinario | Art. 30 II d | non ancora calcolata |
+    | Straordinario | Art. 30 III 3 | non ancora calcolata |
+    | Straordinario | Art. 31 Straordinario I | non ancora calcolata |
+    | Straordinario | Art. 31 Straordinario V | non ancora calcolata |
+    | Straordinario | Art. 32 II | non ancora calcolata |
+    | Straordinario | Art. 74 II | calcolata |
+
+??? note "Domeniche e festività: 5 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Allegato 11 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 37 Dichiarazione a verbale | non ancora calcolata |
+    | Domeniche e festività | Art. 37 I | non ancora calcolata |
+    | Domeniche e festività | Art. 37 V | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 74; Allegato 11 | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 35 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 34 XV | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 35 A | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 41 III | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 42 IV-V | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 45 II | non ancora calcolata |
+    | Ferie | Allegato 2 §1 | non ancora calcolata |
+    | Ferie | Allegato 2 §2 | non ancora calcolata |
+    | Ferie | Allegato 2 §6.1 | non ancora calcolata |
+    | Ferie | Allegato 2 §6.2 | non ancora calcolata |
+    | Ferie | Allegato 2 §7 | non ancora calcolata |
+    | Ferie | Art. 23 XIII | non ancora calcolata |
+    | Ferie | Art. 36 | calcolata, lettura da confermare |
+    | Ferie (4 clausole) | Art. 36 | non ancora calcolata |
+    | Ferie | Art. 43 V-VIII | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 I | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 II | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 III | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 V | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 VI | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 VII-IX | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 XIII | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 XIV | non ancora calcolata |
+    | Permessi retribuiti | Art. 35 B | non ancora calcolata |
+    | Permessi retribuiti | Art. 35 C V | non ancora calcolata |
+    | Permessi retribuiti | Art. 35 F II | non ancora calcolata |
+    | Permessi retribuiti | Art. 36 III | non ancora calcolata |
+    | Permessi retribuiti | Art. 37 IX | non ancora calcolata |
+    | Permessi retribuiti | Art. 37 VI | non ancora calcolata |
+    | Permessi retribuiti | Art. 37 VII-VIII | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 A XIII | non ancora calcolata |
+    | Permessi retribuiti | Art. 42 II-III | non ancora calcolata |
+    | Permessi retribuiti | Art. 44 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 11 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 22 XIV | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 24 Trattamento normativo II | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 50 V | calcolata |
+    | Infortunio sul lavoro | Art. 50 VI | non ancora calcolata |
+    | Malattia | Art. 22 XIII | non ancora calcolata |
+    | Malattia | Art. 23 XIII | non ancora calcolata |
+    | Malattia | Art. 24 Trattamento normativo II | non ancora calcolata |
+    | Malattia | Art. 41 I | calcolata, lettura da confermare |
+    | Malattia | Art. 41 II | calcolata, lettura da confermare |
+    | Malattia | Art. 41 Nota a verbale | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 4 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 43 IX | calcolata |
+    | Congedo parentale | Art. 43 IX A | non ancora calcolata |
+    | Congedo parentale | Art. 43 IX B.1 | non ancora calcolata |
+    | Congedo parentale | Art. 43 IX B.2 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 19 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di trasferta | Art. 40 | calcolata, lettura da confermare |
+    | Indennità di trasferta (5 clausole) | Art. 40 | non ancora calcolata |
+    | Indennità di trasferta | Art. 75 I | non ancora calcolata |
+    | Indennità per servizio tossicodipendenze | Art. 45 V | non ancora calcolata |
+    | Rimborso per trasferimento (5 clausole) | Art. 38 | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 38 B Dichiarazione a verbale | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 39 III | non ancora calcolata |
+    | Rimborso spese di viaggio (3 clausole) | Art. 40 C | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 75 IV | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 6 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Allegato 4 | non ancora calcolata |
+    | Part-time | Art. 23 IX | non ancora calcolata |
+    | Part-time | Art. 23 V | non ancora calcolata |
+    | Part-time | Art. 23 X | non ancora calcolata |
+    | Part-time | Art. 23 XI | non ancora calcolata |
+    | Part-time | Art. 23 XIII | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 10 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Auto aziendale a uso promiscuo | Allegato 5 | non ancora calcolata |
+    | Buoni pasto | Art. 75 II | non ancora calcolata |
+    | Buoni pasto | Art. 85 I | non ancora calcolata |
+    | Buoni pasto | Art. 85 II | non ancora calcolata |
+    | Buoni pasto | Art. 85 III | non ancora calcolata |
+    | Fondo pensione | Allegato 14 | non ancora calcolata |
+    | Fondo sanitario | Allegato 21 | non ancora calcolata |
+    | Fondo sanitario | Allegato 21 Assenze | non ancora calcolata |
+    | Fondo sanitario | Allegato 21 Assistiti | non ancora calcolata |
+    | Fondo sanitario | Art. 79 VI | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assemblea sindacale retribuita | Allegato 20 §3 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 8 | non ancora calcolata |
+    | Sospensione disciplinare | Art. 56 I | non ancora calcolata |
+    | Sospensione disciplinare | Art. 57 | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 54 II | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 54 III | non ancora calcolata |
+    | Trattenute sindacali | Art. 11 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 10 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 19 VII | non ancora calcolata |
+    | Preavviso | Art. 24 Preavviso I | non ancora calcolata |
+    | Preavviso | Art. 41 IV | non ancora calcolata |
+    | Preavviso | Art. 54 V-VI | non ancora calcolata |
+    | Preavviso | Art. 81 I | calcolata, lettura da confermare |
+    | Preavviso | Art. 83 | calcolata |
+    | Preavviso | Art. 83 II | calcolata |
+    | Preavviso | Art. 83 III | calcolata, lettura da confermare |
+    | Preavviso | Art. 83 VII | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 78 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/poste-italiane-k700.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

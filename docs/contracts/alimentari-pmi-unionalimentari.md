@@ -1,275 +1,238 @@
 # CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 31.744 |
 |---|---|
-| **CNEL code** | `E018` |
-| **Sector** | Alimentare |
-| **Family** | `alimentare` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2025-05-28 |
-| **Workers** | 31,744 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 6 of 131 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - UNIONALIMENTARI-CONFAPI
-    - FAI-CISL
-    - FLAI-CGIL
-    - UILA-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 273 verified / 43 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2028-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 48 - Tredicesima mensilità (p. 127): "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno, il lavoratore ha diritto a tanti dodicesimi della gratifica natalizia quanti sono i mesi di anzianità di servizio presso l’azienda. La frazione di mese superiore ai 15 giorni viene considerata a questi effetti mese intero.". Added: more_than 15 (the file applied the engine default, at least 15 days).
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Art. 47 of the verbale of 28 May 2025 (p. 26, page image): the minimi from 1 April 2027 and 1 January 2028.
-
-    - Two tranches of 70 EUR at parametro 137, reparametrised per level; the 2025 and 2026 columns equal the file.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 54 values found verbatim on the cited pages and marked verified; 18 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Art. 36 sickness rules of the CCNL 2024-2028 (alimentare): proposal by one session, field-by-field check of the text by a second independent session.
-
-    - Comporto as a sum over the 17 months (up to 5 years of seniority, 180 days) or 24 months (over 5 years, 365 days) before the day, 'anche in caso di diverse malattie': modelled as cumulation; 180 days at full net pay, then 50%.
-    - The second session confirmed 15 fields; the window_years fallback and the band boundaries are schema conventions, not contractual windows.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 47 table of the consolidated text signed on 18 March 2026 (PDF p. 144), read on the page image, against the file and the verbale of 28 May 2025 (p. 26).
-
-    - 21 minimi of 2026-2028 differed by one or two cents from the later signed text and were corrected.
-    - Both signed documents set four tranches of EUR 70: the 2027 and 2028 tranches are confirmed.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Panificazione industriale pay of the text signed on 18 March 2026 (PDF p. 145, 147-148, 153-154, 160), read on the page images, against the research of a separate model session on the CCNL 2021.
-
-    - Added the seven panificazione industriale levels with paga base, contingenza, premio di produzione, premio per obiettivi and scatti.
-    - The contingenza of the sector (art. 47 bis) is new in the 2026 text; the CCNL 2021 had none for these levels.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 29 tables of the text signed on 18 March 2026 (PDF p. 109-119), read on the page images, against the Federalimentare art. 31 bands.
-
-    - The file had unverified overtime rates of 40%, 45% and 50% for everyone; the signed tables pay 45% for weekday overtime in every sub-sector and differ by sub-sector and category.
-    - The sub-sector tables equal those of Federalimentare art. 31; the first also covers the prodotti da forno; the panificazione has its own table.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256.
-
-    - Applied: work_rules.parental_hourly.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: travel.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Arts. 48-49 (PDF p. 146) and the note of the panificazione table of art. 29 (PDF p. 119), read from the OCR of the pages of the cited file.
-
-    - Sourced: 14 monthly pays.
-    - Applied: the cumulation of the panificazione premiums marked *, each further one up to 55 points.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
-
-    - Six panificazione transformations called the cumulation of the premiums marked * unmodelled (limitation bakery_premium_cumulation, removed on 2026-11-16); they now name the combined bands that apply it.
-
-??? note "Review 2026-12-16: claude-opus-5-5"
-    **Scope:** Art. 58 of the signed CCNL of 18 March 2026: notice of quadri, impiegati, intermedi and operai.
-
-    - The notice was not modelled.
-    - The coefficient 1.2 of a five-day week divides the days: the text keeps the hours fixed ('fermi restando i valori orari'), so 6 days of 40 hours are 5 days of 8 hours; the research report multiplied them.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 36, points 1) and 2): text of 2020-2024 (PDF pp. 111-112) and page images 126-128 of the text of 2024-2028: the seniority of the 365 days.
-
-    - Corrected: 'fino a 5 anni compiuti' and 'oltre 5 anni': 61 to 60 months. The provenance already named 60; the band said 61.
-    - The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 58 (PDF p. 159), art. 14 disciplina generale letters d and e (p. 62) and art. 7 (p. 33) of the CCNL of 18 March 2026, page images.
-
-    - Art. 58 opens the notice to the fixed-term worker who resigns and holds it to the days left to the term.
-    - Art. 14 letter e sets 15 days at the end of the training: the run took the days of the level.
-
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Elemento di garanzia retributiva (PDF p. 153) and premio per obiettivi of the panificazione industriale (p. 154) of the text signed on 18 March 2026, page images: which institutes count them.
-
-    - Both were in the notice indemnity, in the pay of the leave left and in the daily quota of an absence or a sickness: the text makes them 'comprensivi dell'incidenza su tutti gli istituti contrattuali e di legge, compreso il T.F.R., in quanto le Parti ne hanno già tenuto conto nella quantificazione degli stessi'. They are now out of all of them, as the EDR 2024 of Autoferrotranvieri.
-    - The daily quota of a holiday on a Sunday held them too: now left out.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The holidays paid on a Sunday: Art. 31 and the verbale of 18 March 2026, PDF pp. 1 and 119-120 (page images).
-
-    - Art. 31 lists 'S. Francesco d’Assisi patrono d’Italia (4 ottobre)' at letter b) n. 6 by the verbale of 18 March 2026 and the Santo Patrono at letter c), and pays a 26th for the festività 'di cui ai precedenti punti a), b) e c)' on a Sunday: both were missing.
-    - The rule cited the text of 2013; it now cites the signed text of 2026. The exclusion of the EGR and of the premio per obiettivi was not read again.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The clauses of the EGR (p. 153) and of the premio per obiettivi (p. 154), from the quotes stored in the file. Whether each is owed in a month wholly without pay.
-
-    - EGR: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 18.25 to 41.97 by level. The document is a scan: its clause on unpaid leave was not looked for.
-    - PREMIO_OBIETTIVI_PANIFICAZIONE: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 12.64 to 25.27 by level. The document is a scan: its clause on unpaid leave was not looked for.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The top-up of the compulsory maternity leave: Art. 12 - Tutela della maternità e paternità, PDF p. 55 (page image).
-
-    - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `P1` | Panificazione industriale 1° livello: preposti ai servizi commerciale, amministrativo, tecnico e chimico con discrezionalità di poteri | € 2,047.17 | 2028-01-01 |
-| `P2` | Panificazione industriale 2° livello: funzioni di concetto con compiti di controllo e di coordinamento | € 1,886.71 | 2028-01-01 |
-| `P3A` | Panificazione industriale 3A livello: guidano, controllano, coordinano squadre di altri lavoratori | € 1,737.12 | 2028-01-01 |
-| `P3B` | Panificazione industriale 3B livello: impastatore, infornatore con responsabilità diretta, conduttore di forni | € 1,616.40 | 2028-01-01 |
-| `P4` | Panificazione industriale 4° livello: attività tecniche qualificate nella produzione, confezione, distribuzione | € 1,364.56 | 2028-01-01 |
-| `P5` | Panificazione industriale 5° livello: attività semplici o di esclusivo ausilio | € 1,216.31 | 2028-01-01 |
-| `P6` | Panificazione industriale 6° livello: lavori di semplice manovalanza | € 1,024.10 | 2028-01-01 |
-| `Q` | Quadri (executive staff) | € 3,105.90 | 2028-01-01 |
-| `1` | 1st level — senior specialists and team leaders | € 3,005.90 | 2028-01-01 |
-| `2` | 2nd level — skilled specialists | € 2,613.80 | 2028-01-01 |
-| `3` | 3rd level — intermediate skilled workers | € 2,156.43 | 2028-01-01 |
-| `4` | 4th level — qualified workers | € 1,895.05 | 2028-01-01 |
-| `5` | 5th level — semi-skilled workers | € 1,698.98 | 2028-01-01 |
-| `6` | 6th level — standard production workers | € 1,568.26 | 2028-01-01 |
-| `7` | 7th level — basic production workers | € 1,437.59 | 2028-01-01 |
-| `8` | 8th level — entry-level workers, simple repetitive tasks | € 1,306.90 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `Q` | € 54.62 |
-| `1` | € 51.42 |
-| `2` | € 44.71 |
-| `3` | € 36.89 |
-| `4` | € 32.42 |
-| `5` | € 29.06 |
-| `6` | € 26.83 |
-| `7` | € 24.59 |
-| `8` | € 22.35 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.unionalimentari.com/ | tabella_retributiva | 2025-05-28 | [↗](https://www.unionalimentari.com/) |
-| https://www.lavorofacile.it/ | altro | 2021-04-01 | [↗](https://www.lavorofacile.it/) |
-| CCNL Alimentari PMI Unionalimentari Confapi, verbale di accordo di rinnovo 28 maggio 2025 (con rettifica 6 giugno 2025) | associazione | 2025-05-28 | [↗](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf) |
-| CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA) | associazione | 2026-03-18 | [↗](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf) |
-
-??? note "Coverage notes"
-    Salary model: split. base_salary = paga base (changes each tranche); fixed_allowances = contingenza (per-level, frozen since 1993 Protocol) + EDR 10.33 (all levels, per Protocol 31/07/1992 Art. 1.1).
-    
-    Hourly divisor 173 confirmed from primary source: Art. 4.3 CCNL text (lavorofacile.it). Cross-check: level 8 Jan 2026 total = 1204.73 + 514.74 + 10.33 = 1729.80; 1729.80 / 173 = 10.00 EUR/h exactly. Art. 4.4 sets the normal workweek at 39h; computing 39 x 52 / 12 = 169h/month, not 173. The CCNL resolves this by stating the coefficient explicitly in Art. 4.3 — the arithmetic cross-check confirms 173 is the operative value.
-    
-    Additional months: 14 confirmed from Art. 4.1 CCNL text (mensilita: 14). Art. 5.3 = tredicesima, Art. 5.4 = quattordicesima.
-    
-    Seniority: 5 biennali per Art. 5.5 CCNL text (settore alimentare). Fixed EUR amounts from 2021 CCNL; 2025 Unionalimentari circular (28/05/2025) makes no mention of changes to scatti amounts.
-    
-    Salary tranches: 01/06/2025, 01/01/2026, 01/04/2027 and 01/01/2028, EUR 70 each at parametro 137 (art. 47 of the verbale of 28 May 2025 and of the consolidated text signed on 18 March 2026).
-    
-    Apprenticeship: Art. 8.1 CCNL — under-classification model, levels 1 through 7, multi-period per destination level. Complex schedule not publicly parsed in full. layer_2 = out_of_scope.
-    
-    Headcount: ~34,646 workers (CNEL archive, E018).
-    
-    PANIFICAZIONE INDUSTRIALE (text signed 18 March 2026): levels P1, P2, P3A, P3B, P4, P5, P6 (1°, 2°, 3A, 3B, 4°, 5°, 6°) only for an employer of the sub-sector panificazione_industriale, on a ladder of their own: paga base (4 tranches of EUR 70 at 3B), contingenza of art. 47 bis, premio di produzione nazionale (14 months, out of the TFR by the exhaustive list of art. 59), premio per obiettivi of the sector in place of art. 53 (12 months) and five biennial scatti frozen at the 1997 amounts. No EDR: the signed text names none for the sector.
-    
-    TRANCHES 2027-2028 (art. 47): 70.00 EUR at parametro 137 from 1 April 2027 and again from 1 January 2028, as in the verbale signed 28 May 2025 (p. 26) and the consolidated text signed 18 March 2026 (PDF p. 144). The association circular's prose giving 32 EUR for the third tranche is wrong. Where the two signed tables differ by a cent the later text is used: it adds each increment to the previous minimo exactly (e.g. 3rd level 1,987.81 from 1 January 2026, 1,987.80 in the verbale).
-    
-    OVERTIME AND PREMIUMS (art. 29, text signed 18 March 2026, PDF p. 109-119): the tables by EmployerProfile.subsector (carni, dolciari, alimenti_zootecnici, lattiero_caseari, prodotti_da_forno, vini_liquori, bevande_gassate, acque_minerali, distillatori, birra_malto, conserve_vegetali, alimentari_varie, risiera, molitoria_pastificazione, conserve_ittiche, avicoli, panificazione_industriale), by category (the operai column; the impiegati column for impiegati and quadri), equal to the Federalimentare art. 31 tables. The intermedi column and the rows of overtime of shift workers and festive night overtime beyond 8 hours are not modelled: the caller states those rates. The 90% Sunday of the bread staff takes the role 'addetto_pane'.
-    
-    BAKERY PREMIUM CUMULATION (art. 29, PANIFICAZIONE, PDF p. 119): the premiums marked * are 'Cumulabile con le altre maggiorazioni in misura non superiore al 55%'. Read as each further premium adding at most 55 points (maintainer, 2026-11-16): night or holiday overtime 45% + 55% = 100%, night holiday overtime 155%, ordinary night holiday work 65% + 55% = 120%. The ** bread Sunday 90% cumulates with nothing. Night is 21.00-4.00 in this table: the caller states the night hours by it.
-    
-    TERMINATION NOTICE (art. 58 of the CCNL of 18 March 2026): quadri, impiegati and intermedi (role intermedio, levels 3 and 4) in calendar months by level group and service (4 and 10 years), operai 6, 9 or 12 working days of a six-day week (5, 7.5, 10 on five days, the hours unchanged), dismissal and resignation alike, from the day after the act. A fixed-term worker who resigns owes the same notice, never past the term; 15 days at the end of an apprenticeship (p. 62).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/alimentari-pmi-unionalimentari.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/alimentari-pmi-unionalimentari/example.py"
-```
+| **Codice CNEL** | E018 |
+| **Ultimo rinnovo** | 28 maggio 2025 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 6 su 131 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **P1** | 1.868,83 € | 1.958,00 € | 2.047,17 € | +89,17 € | 530,43 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P1&shown=1868.83+from+2026-01-01%3B+1958.00+from+2027-04-01%3B+2047.17+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P2** | 1.722,63 € | 1.804,67 € | 1.886,71 € | +82,04 € | 527,52 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P2&shown=1722.63+from+2026-01-01%3B+1804.67+from+2027-04-01%3B+1886.71+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P3A** | 1.586,42 € | 1.661,77 € | 1.737,12 € | +75,35 € | 524,80 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3A&shown=1586.42+from+2026-01-01%3B+1661.77+from+2027-04-01%3B+1737.12+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P3B** | 1.476,40 € | 1.546,40 € | 1.616,40 € | +70,00 € | 522,81 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3B&shown=1476.40+from+2026-01-01%3B+1546.40+from+2027-04-01%3B+1616.40+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P4** | 1.245,96 € | 1.305,26 € | 1.364,56 € | +59,30 € | 517,62 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P4&shown=1245.96+from+2026-01-01%3B+1305.26+from+2027-04-01%3B+1364.56+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P5** | 1.110,19 € | 1.163,25 € | 1.216,31 € | +53,06 € | 514,66 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P5&shown=1110.19+from+2026-01-01%3B+1163.25+from+2027-04-01%3B+1216.31+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P6** | 934,92 € | 979,51 € | 1.024,10 € | +44,59 € | 511,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P6&shown=934.92+from+2026-01-01%3B+979.51+from+2027-04-01%3B+1024.10+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 2.870,86 € | 2.988,38 € | 3.105,90 € | +117,52 € | 556,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=Q&shown=2870.86+from+2026-01-01%3B+2988.38+from+2027-04-01%3B+3105.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.770,86 € | 2.888,38 € | 3.005,90 € | +117,52 € | 554,75 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=1&shown=2770.86+from+2026-01-01%3B+2888.38+from+2027-04-01%3B+3005.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.409,42 € | 2.511,61 € | 2.613,80 € | +102,19 € | 547,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=2&shown=2409.42+from+2026-01-01%3B+2511.61+from+2027-04-01%3B+2613.80+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.987,81 € | 2.072,12 € | 2.156,43 € | +84,31 € | 539,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=3&shown=1987.81+from+2026-01-01%3B+2072.12+from+2027-04-01%3B+2156.43+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.746,87 € | 1.820,96 € | 1.895,05 € | +74,09 € | 535,35 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=4&shown=1746.87+from+2026-01-01%3B+1820.96+from+2027-04-01%3B+1895.05+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.566,14 € | 1.632,56 € | 1.698,98 € | +66,42 € | 531,92 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=5&shown=1566.14+from+2026-01-01%3B+1632.56+from+2027-04-01%3B+1698.98+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.445,64 € | 1.506,95 € | 1.568,26 € | +61,31 € | 529,64 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=6&shown=1445.64+from+2026-01-01%3B+1506.95+from+2027-04-01%3B+1568.26+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.325,19 € | 1.381,39 € | 1.437,59 € | +56,20 € | 527,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=7&shown=1325.19+from+2026-01-01%3B+1381.39+from+2027-04-01%3B+1437.59+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 1.204,72 € | 1.255,81 € | 1.306,90 € | +51,09 € | 525,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=8&shown=1204.72+from+2026-01-01%3B+1255.81+from+2027-04-01%3B+1306.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf), p. 145; [CCNL Alimentari PMI Unionalimentari Confapi, verbale di accordo di rinnovo 28 maggio 2025 (con rettifica 6 giugno 2025)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf), p. 26.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **Q** | 54,62 € | 1° giugno 2025 |
+| **1** | 51,42 € | 1° giugno 2025 |
+| **2** | 44,71 € | 1° giugno 2025 |
+| **3** | 36,89 € | 1° giugno 2025 |
+| **4** | 32,42 € | 1° giugno 2025 |
+| **5** | 29,06 € | 1° giugno 2025 |
+| **6** | 26,83 € | 1° giugno 2025 |
+| **7** | 24,59 € | 1° giugno 2025 |
+| **8** | 22,35 € | 1° giugno 2025 |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 7 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento di garanzia retributiva | art. 53, elemento garanzia retributiva | calcolata, lettura da confermare |
+    | Elemento di garanzia retributiva | art. 53, panificazione | calcolata, lettura da confermare |
+    | Indennità di contingenza | art. 46 | calcolata, lettura da confermare |
+    | Indennità di contingenza | art. 47 bis | calcolata, lettura da confermare |
+    | Minimo tabellare | art. 47 minimi mensili | calcolata, lettura da confermare |
+    | Minimo tabellare | art. 47 panificazione | calcolata, lettura da confermare |
+    | Minimo tabellare | art. 9 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | art. 14, aumenti periodici | non ancora calcolata |
+    | Scatti di anzianità | art. 50 | calcolata, lettura da confermare |
+    | Scatti di anzianità | art. 50, panificazione | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 10 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Categoria di inquadramento | art. 14, apprenticeship qualification | non ancora calcolata |
+    | Categoria di inquadramento | art. 14, formazione | non ancora calcolata |
+    | Categoria di inquadramento | art. 14, panificazione trattamento economico | non ancora calcolata |
+    | Categoria di inquadramento | art. 14.2 | non ancora calcolata |
+    | Categoria di inquadramento | art. 18, livello 7 | non ancora calcolata |
+    | Categoria di inquadramento | art. 18, polifunzionalità | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | art. 21 | non ancora calcolata |
+    | Categoria di inquadramento | art. 8, stagionali | non ancora calcolata |
+    | Categoria di inquadramento | art. 9 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio contrattuale | art. 8 bis, premio per obiettivi | non ancora calcolata |
+    | Premio di produzione | art. 53, panificazione | calcolata, lettura da confermare |
+    | Provvigioni sulle vendite | art. 64 | non ancora calcolata |
+    | Quattordicesima | art. 49 | calcolata, lettura da confermare |
+    | Quattordicesima | art. 49, viaggiatore | calcolata, lettura da confermare |
+    | Quattordicesima | art. 8, fixed-term accrual | non ancora calcolata |
+    | Tredicesima | art. 48 | calcolata, lettura da confermare |
+    | Tredicesima | art. 8, fixed-term accrual | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 23 clausole, 12 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Flessibilità oraria | art. 24 panificazione | non ancora calcolata |
+    | Flessibilità oraria | art. 24.1 | non ancora calcolata |
+    | Flessibilità oraria | art. 24.2 | non ancora calcolata |
+    | Flessibilità oraria | art. 24.2 bis | non ancora calcolata |
+    | Lavoro notturno | art. 29, carni dolciari etc | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, conserve ittiche | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, conserve vegetali | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, distillatori | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, industrie alimentari varie | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, mugnai pastai | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, panificazione | calcolata, lettura da confermare |
+    | Lavoro notturno | art. 29, risiera | calcolata, lettura da confermare |
+    | Orario di lavoro | art. 23 | non ancora calcolata |
+    | Orario di lavoro | art. 23, panificazione | non ancora calcolata |
+    | Orario di lavoro | art. 28 | non ancora calcolata |
+    | Pausa pranzo (2 clausole) | art. 27 | non ancora calcolata |
+    | Straordinario | art. 22 | non ancora calcolata |
+    | Straordinario | art. 23, microflessibilità | non ancora calcolata |
+    | Straordinario | art. 29 | calcolata, lettura da confermare |
+    | Straordinario | art. 29, avicoli | calcolata, lettura da confermare |
+    | Straordinario | art. 29, birra malto | calcolata, lettura da confermare |
+    | Straordinario | art. 29, carni dolciari etc | calcolata, lettura da confermare |
+
+??? note "Domeniche e festività: 5 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Verbale 18 marzo 2026; art. 31 | calcolata |
+    | Domeniche e festività | art. 29, acque minerali | calcolata, lettura da confermare |
+    | Domeniche e festività | art. 29, panificazione | calcolata |
+    | Domeniche e festività | art. 29, vini liquori | calcolata, lettura da confermare |
+    | Domeniche e festività | art. 31 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 19 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | art. 14, ferie | non ancora calcolata |
+    | Ferie | art. 32 | calcolata, lettura da confermare |
+    | Ferie | art. 32 | non ancora calcolata |
+    | Ferie | art. 8, fixed-term accrual | non ancora calcolata |
+    | Permessi e congedi | art. 24 panificazione | non ancora calcolata |
+    | Permessi e congedi | art. 25 | non ancora calcolata |
+    | Permessi e congedi | art. 25.A | non ancora calcolata |
+    | Permessi e congedi | art. 25.B | non ancora calcolata |
+    | Permessi e congedi | art. 25.C | non ancora calcolata |
+    | Permessi e congedi | art. 28 | non ancora calcolata |
+    | Permessi e congedi | art. 31, festività abolite | non ancora calcolata |
+    | Permessi e congedi | art. 8, fixed-term accrual | non ancora calcolata |
+    | Permessi per studio | art. 41 | non ancora calcolata |
+    | Permessi per studio | art. 42 | non ancora calcolata |
+    | Permessi per studio | art. 42 from September 2026 | non ancora calcolata |
+    | Permessi per studio | art. 42, nota | non ancora calcolata |
+    | Permessi sindacali retribuiti | art. 5, assemblea | non ancora calcolata |
+    | Permessi sindacali retribuiti | art. 5, permessi per cariche sindacali | non ancora calcolata |
+    | Permessi sindacali retribuiti | art. 62.5 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 11 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | art. 14, infortunio | non ancora calcolata |
+    | Infortunio sul lavoro | art. 37 | non ancora calcolata |
+    | Infortunio sul lavoro | art. 68 | non ancora calcolata |
+    | Malattia | art. 10, non-discrimination | non ancora calcolata |
+    | Malattia | art. 14, malattia | non ancora calcolata |
+    | Malattia | art. 36, conservazione | calcolata, lettura da confermare |
+    | Malattia | art. 36, nota a verbale | non ancora calcolata |
+    | Malattia (2 clausole) | art. 36, panificazione | non ancora calcolata |
+    | Malattia | art. 36, prima nota | non ancora calcolata |
+    | Malattia | art. 36, trattamento economico | calcolata, lettura da confermare |
+
+??? note "Maternità, paternità e famiglia: 11 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | art. 12 | calcolata |
+    | Congedo matrimoniale | art. 33 | non ancora calcolata |
+    | Congedo parentale | art. 13.2.A bis | non ancora calcolata |
+    | Permessi per motivi familiari (3 clausole) | art. 13.1 | non ancora calcolata |
+    | Permessi per motivi familiari | art. 13.2.A quater | non ancora calcolata |
+    | Permessi per motivi familiari | art. 13.2.B | non ancora calcolata |
+    | Permessi per motivi familiari | art. 13.2.C | non ancora calcolata |
+    | Permessi per motivi familiari | art. 13.2.F bis | non ancora calcolata |
+    | Permessi per motivi familiari | art. 38 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 12 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | art. 52 | non ancora calcolata |
+    | Indennità di cassa | art. 67 | non ancora calcolata |
+    | Indennità di trasferimento (2 clausole) | art. 35 | non ancora calcolata |
+    | Indennità di trasferimento | art. 35, avicoli | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | art. 69 | non ancora calcolata |
+    | Indennità per condizioni disagiate (3 clausole) | art. 51 | non ancora calcolata |
+    | Retribuzione delle ore di viaggio (2 clausole) | art. 34 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro intermittente | art. 16.2, indennità di disponibilità | non ancora calcolata |
+    | Lavoro intermittente | art. 16.3 | non ancora calcolata |
+    | Lavoro intermittente | art. 16.4 | non ancora calcolata |
+    | Part-time | art. 10 | calcolata, lettura da confermare |
+    | Part-time (2 clausole) | art. 10, clausole elastiche | non ancora calcolata |
+    | Part-time (2 clausole) | art. 10, prestazioni supplementari | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | art. 61.A | non ancora calcolata |
+    | Enti bilaterali (2 clausole) | art. 61.B | non ancora calcolata |
+    | Fondo pensione | art. 60 | calcolata, lettura da confermare |
+    | Fondo sanitario | art. 61.C | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare | art. 56 | non ancora calcolata |
+    | Trattenuta per danni | art. 55 | non ancora calcolata |
+    | Trattenute sindacali | art. 5, versamento contributi sindacali | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | art. 14, disciplina generale | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | art. 58 | calcolata |
+    | Preavviso | art. 7, probation | calcolata |
+    | Trattamento di fine rapporto (2 clausole) | art. 59 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/alimentari-pmi-unionalimentari.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

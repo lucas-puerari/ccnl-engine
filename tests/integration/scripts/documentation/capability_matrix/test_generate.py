@@ -76,7 +76,7 @@ def test_page_links_to_contract_index() -> None:
     """The page lists capabilities and links to the contract rows."""
     page = build_page(latest_catalog_year())
     assert "## Capabilities" in page
-    assert "[CCNL coverage](index.md#matrix)" in page
+    assert "[CCNL coverage](register/index.md#tabella)" in page
     assert "## CCNL coverage" not in page
     assert "| `base_salary` | Paga base contrattuale | core | gross | native |" in page
 

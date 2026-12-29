@@ -1,311 +1,196 @@
 # CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 6.427 |
 |---|---|
-| **CNEL code** | `G211` |
-| **Sector** | cinema |
-| **Family** | `spettacolo-media` |
-| **Tax sector** | `spettacolo` |
-| **Last renewal** | 2025-10-16 |
-| **Workers** | 6,427 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 10 of 71 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - ANEC
-    - FISTel CISL
-    - UILCOM UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 74 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-10-16 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2026-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 20 - Tredicesima mensilita' o gratifica natalizia (p. 27): "La frazione di mese superiore a 15 giorni sarà considerata, a tali effetti, come mese intero.". Match: more_than 15.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Verbale of 12 February 2026: the IPCA adjustment of the minimi from January 2026 (pp. 1-3).
-
-    - The minimi rise 1.7% from January 2026 (26.58 EUR at level IV, reparametrised); the seniority amounts are unchanged.
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
-
-    - 60 values found verbatim on the cited pages and marked verified; 0 left as they were (derived or not on a text page).
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 61, cached PDF pp. 46-47, national weekday holidays and sickness paragraph.
-
-    - Art. 61 tops up sickness treatment to full daily pay on national weekday holidays; injury, maternity, Easter Sunday and the patron saint remain unmodelled.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Holiday pay during work injury, including the applicable holiday calendar and the offset against statutory and contractual daily pay.
-
-    - Covered weekday holiday target reaches full daily pay after INAIL and ordinary CCNL integration; employer-specific holidays remain outside the national calendar.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Local patron saint day in sickness and work injury holiday clauses.
-
-    - Art. 61 - Festività, sickness paragraph (p. 47): In caso di assenza dovuta a malattia, infortunio, gravidanza e puerperio, nei giorni festivi innanzi elencati l'azienda integrerà il trattamento economico corrisposto dagli istituti assistenziali ed assicurativi fino a raggiungere l'intera retribuzione giornaliera prevista dal 2° comma del presente articolo. The stated local patron saint day is covered when the target opts in; unstated days leave other holidays unchanged.
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Art. 61 pregnancy and puerperium holiday daily-pay target against the cached agreement PDF.
-
-    - Art. 61, PDF p. 47: pregnancy and puerperium holiday pay is integrated to the full daily pay. The list includes Easter Sunday and the local patron saint, but the current absence holiday mechanisms skip Sundays.
-
-??? note "Review 2026-11-10: claude-opus-5-5"
-    **Scope:** Art. 64 hospital exclusions, printed p. 50 of the cached primary contract.
-
-    - Art. 64 excludes hospital stays including day hospital from both the job-protection and pay counts; therapies and qualifying serious-illness absences are additional exclusions not represented by hospital stays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[6:sunday], none.shift_work.
-    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:rest_day]: more rest_day bands the engine cannot tell apart; bands[5:rest_day]: more rest_day bands the engine cannot tell apart; travel: kind delegated applied by hand.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base; night, festività and rest day bands up to 8 hours a day (art. 60 c. 7 lett. c, e, g).
-    - The bands past 8 ordinary hours a day (lett. d, f, h) are a declared limitation: the request has no fact for them.
-    - Travel: art. 26 leaves the daily allowance to the agreement of the parties (employer_discretion). No shift supplement: art. 17 sets rest shifts, not a shift allowance; the bundle already says so.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.
-
-    - The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).
-
-    - Applied: work_rules.sunday_holidays.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** FPLS fixed terms of cinema exhibition: IDIS, additional NASpI and the sickness and maternity ceiling.
-
-    - The CCNL stays on the terziario approximation: the fixed-term IDIS 1%, the 1.10% additional NASpI and the 120 euro daily ceiling are named in the open limitation fpls_rates_approximated.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. 12 c. 6 (FPLS) against the signed text, and the spettacolo sector rates and the fixed-term regime of INPS circ. 56/2024.
-
-    - The CCNL read the terziario rates: it now reads the spettacolo sector, with the IDIS and the 1.10% NASpI of every fixed term.
-    - INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11).
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. 61 (festività in an absence) against the page image.
-
-    - Easter Sunday was not paid and the holidays of a parental leave were not topped up.
-    - HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. 64 (sickness) against the page image.
-
-    - From day 181 the engine paid 50% of the pay, not of the integration, and counted the therapy days and the long grave illnesses.
-    - SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap.
-
-??? note "Review 2026-12-07: claude-opus-5-5"
-    **Scope:** Art. 60 (supplements beyond 8 hours a day) against the page image.
-
-    - The ordinary hours past the 8th of a day were priced at the rates up to the 8th.
-    - ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Art. 65 (p. 50) and art. 24 (p. 28) on the parental leave by the hour.
-
-    - Art. 65 allows the leave 'anche per frazioni di giornata': the file applied the half day of the law and refused any other fraction. Corrected; the other reading is in the provenance.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - Tranche 1 (EUR 35.00 at level 4) is 'già corrisposto a decorrere dal 01/01/2023' under the accord of 31 May 2023, signed before the window, and is left out of the increment. The other reading, the whole increase of the 2025 agreement, would tax EUR 35.00 a month more at 5% at level 4.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 60, PDF p. 46 (page image); art. 61, p. 46 and 47 (text layer).
-
-    - The four rates held, 35%, 60%, 70% and 80%, are not in art. 60.
-    - Weekday 30%; at night 30%, and 40% past the 8th hour of the day; on a festività 55% and 65%; on the rest day 80% and 100%.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `QA` | Quadro A — Multiplex/Megaplex (parametro 240) | € 2,143.57 | 2026-01-01 |
-| `QB` | Quadro B — Multiplex/Megaplex (parametro 220) | € 2,006.90 | 2026-01-01 |
-| `Q` | Quadro — Monosala/Multisala (parametro 220) | € 2,006.90 | 2026-01-01 |
-| `F` | Livello F — Multiplex/Megaplex (parametro 185) | € 1,767.40 | 2026-01-01 |
-| `5S` | V livello superiore — Monosala/Multisala (parametro 185) | € 1,767.40 | 2026-01-01 |
-| `5` | V livello — Monosala/Multisala (parametro 176) | € 1,706.74 | 2026-01-01 |
-| `E` | Livello E — Multiplex/Megaplex (parametro 165) | € 1,630.75 | 2026-01-01 |
-| `4` | IV livello — Monosala/Multisala (parametro 159) | € 1,590.07 | 2026-01-01 |
-| `D` | Livello D — Multiplex/Megaplex (parametro 150) | € 1,528.69 | 2026-01-01 |
-| `C` | Livello C — Multiplex/Megaplex (parametro 140) | € 1,460.35 | 2026-01-01 |
-| `3` | III livello — Monosala/Multisala (parametro 132) | € 1,405.55 | 2026-01-01 |
-| `B` | Livello B — Multiplex/Megaplex (parametro 122) | € 1,337.01 | 2026-01-01 |
-| `2` | II livello — Monosala/Multisala (parametro 112) | € 1,268.67 | 2026-01-01 |
-| `A` | Livello A — Multiplex/Megaplex (parametro 100) | € 1,186.72 | 2026-01-01 |
-| `1` | I livello — Monosala/Multisala (parametro 100) | € 1,186.72 | 2026-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 5 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `1` | € 13.26 |
-| `A` | € 13.26 |
-| `2` | € 14.37 |
-| `B` | € 15.38 |
-| `3` | € 16.34 |
-| `C` | € 17.11 |
-| `D` | € 18.07 |
-| `4` | € 18.96 |
-| `E` | € 19.52 |
-| `5` | € 20.62 |
-| `5S` | € 21.45 |
-| `F` | € 21.45 |
-| `Q` | € 24.82 |
-| `QB` | € 24.82 |
-| `QA` | € 26.75 |
-
-## Apprenticeship
-
-**standard** (type: `percentage`)
-
-Destination levels: `1`, `A`, `2`, `B`, `3`, `C`, `D`, `4`, `E`, `5`, `5S`, `F`, `Q`, `QB`, `QA`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.70 | not applicable |
-| 12 | 24 | 0.80 | not applicable |
-| 24 | end of track | 0.90 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf | altro | 2025-10-16 | [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) |
-| Verbale di accordo ANEC, FISTel-CISL, UILCOM-UIL del 12 febbraio 2026, rivalutazione dei minimi tabellari (IPCA) | associazione | 2026-02-12 | [↗](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf) |
-
-??? note "Coverage notes"
-    Two parallel level systems in the same contract (one CNEL code G211): Monosala/Multisala (7 levels: 1,2,3,4,5,5S,Q with parametri 100/112/132/159/176/185/220) and Multiplex/Megaplex (8 levels: A,B,C,D,E,F,QB,QA with parametri 100/122/140/150/165/185/220/240). The 15 levels are interleaved by salary for ordering (non-decreasing constraint). Levels 1 and A share identical salaries (parametro 100), as do 5S and F (parametro 185) and Q and QB (parametro 220). Level QA (parametro 240) is Multiplex/Megaplex only. The 'order' field is a global salary rank across both classification scales and is not a promotion ladder.
-    
-    Level code aliases in the PDF: monosala Q is also written 'VI Qua' in the paga table header and '6' in Tabella B. Code 'Q' (Tabella A label) is used consistently here.
-    
-    Workers: 6,427 (ADAPT 18th Report, CNEL aggiornamento 31/12/2023).
-    
-    SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions).
-    
-    APPRENTICE SENIORITY (Art. 16, p. 25 of the CCNL 2023-2026): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00).
-    
-    Primary source: CCNL Esercizi Cinematografici 2023-2026 (FISTel CISL, signed 16/10/2025). Art. 54: period 01/01/2023-31/12/2026. Three salary tranches: 01/01/2023, 01/11/2024, 01/07/2025 from salary tables (pages 59-65 of the PDF). Baseline (31/12/2022 column) used only for increment verification, not modelled as a separate period.
-    
-    Hourly divisor 173: Art. 63 Dichiarazione a verbale (explicit formula: 'la retribuzione oraria si ottiene dividendo quella mensile per il coefficiente 173'). Daily divisor 26 also from Art. 63.
-    
-    Additional months 14: Art. 20 (tredicesima, December) and Art. 21 (quattordicesima, paid 1 luglio each year).
-    
-    Seniority (Art. 22): biennale (cadence 24 months), maximum 5 scatti. Amounts from Tabella A (appended to CCNL). Cross-verified against Art. 62 (Indennita di Cassa 'Sola P.B.' table): Tabella A formula is 5% of frozen paga base (Art. 62 column) plus a fixed addend (3.62 for monosala L3, confirming 12.72+3.62=16.34). The salary table bottom row shows 16.26 for monosala L3 (IV scatto basis) — this is a typographic error; Tabella A value 16.34 is authoritative.
-    
-    Apprenticeship (Art. 16): percentage type, 70%/80%/90% for years 1/2/3 of the apprenticeship, calculated on the minimo salariale of the classification level. In vigore dal 01/01/2018. Applicable to all 15 levels (Art. 16 states no level exclusion).
-    
-    INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11).
-    
-    SICKNESS (Art. 64): the CCNL integrates up to 100% of the normal net pay ('normale retribuzione netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
-    
-    HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already.
-    
-    SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap.
-    
-    ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/esercizi-cinematografici-anec.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/esercizi-cinematografici-anec/example.py"
-```
+| **Codice CNEL** | G211 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 10 su 71 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+
+| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **QA** | 2.103,45 € | 2.143,57 € | +40,12 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=QA&shown=2103.45+from+2025-07-01%3B+2143.57+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **QB** | 1.970,12 € | 2.006,90 € | +36,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=QB&shown=1970.12+from+2025-07-01%3B+2006.90+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 1.970,12 € | 2.006,90 € | +36,78 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=Q&shown=1970.12+from+2025-07-01%3B+2006.90+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.736,47 € | 1.767,40 € | +30,93 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=F&shown=1736.47+from+2025-07-01%3B+1767.40+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **5S** | 1.736,47 € | 1.767,40 € | +30,93 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=5S&shown=1736.47+from+2025-07-01%3B+1767.40+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.677,32 € | 1.706,74 € | +29,42 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=5&shown=1677.32+from+2025-07-01%3B+1706.74+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.603,17 € | 1.630,75 € | +27,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=E&shown=1603.17+from+2025-07-01%3B+1630.75+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.563,49 € | 1.590,07 € | +26,58 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=4&shown=1563.49+from+2025-07-01%3B+1590.07+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.503,61 € | 1.528,69 € | +25,08 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=D&shown=1503.61+from+2025-07-01%3B+1528.69+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.436,95 € | 1.460,35 € | +23,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=C&shown=1436.95+from+2025-07-01%3B+1460.35+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.383,48 € | 1.405,55 € | +22,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=3&shown=1383.48+from+2025-07-01%3B+1405.55+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.316,62 € | 1.337,01 € | +20,39 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=B&shown=1316.62+from+2025-07-01%3B+1337.01+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.249,95 € | 1.268,67 € | +18,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=2&shown=1249.95+from+2025-07-01%3B+1268.67+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=A&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=1&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [esercizi-cinematografici-anec: tabelle retributive (ipca.pdf)](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf), p. 3.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 5.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **1** | 13,26 € | 1° gennaio 2023 |
+| **A** | 13,26 € | 1° gennaio 2023 |
+| **2** | 14,37 € | 1° gennaio 2023 |
+| **B** | 15,38 € | 1° gennaio 2023 |
+| **3** | 16,34 € | 1° gennaio 2023 |
+| **C** | 17,11 € | 1° gennaio 2023 |
+| **D** | 18,07 € | 1° gennaio 2023 |
+| **4** | 18,96 € | 1° gennaio 2023 |
+| **E** | 19,52 € | 1° gennaio 2023 |
+| **5** | 20,62 € | 1° gennaio 2023 |
+| **5S** | 21,45 € | 1° gennaio 2023 |
+| **F** | 21,45 € | 1° gennaio 2023 |
+| **Q** | 24,82 € | 1° gennaio 2023 |
+| **QB** | 24,82 € | 1° gennaio 2023 |
+| **QA** | 26,75 € | 1° gennaio 2023 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 1, A, 2, B, 3, C, D, 4, E, 5, 5S, F, Q, QB, QA: standard"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 80% del livello finale |
+    | 24 | fine | 90% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 13 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Arretrati retributivi | Verbale punti 3-4 [↗](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf) | non ancora calcolata |
+    | Interessi per ritardo della paga | Art. 63 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. 14 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Minimo tabellare | Art. 15 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 2 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 3 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 63 dichiarazione a verbale [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 63 dichiarazione a verbale [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Minimo tabellare | IPCA tabella monosale [↗](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | IPCA tabella multiplex [↗](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Nota di chiarimento applicativo [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Retribuzione durante la sospensione (2 clausole) | Art. 56 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 16 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 22 e Tabella A [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+
+??? note "Inquadramento e apprendistato: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (3 clausole) | Art. 16 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 38 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Quattordicesima | Art. 21 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Tredicesima | Art. 20 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+
+??? note "Orario, straordinari e turni: 6 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Chiusura stagionale (2 clausole) | Art. 59 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Lavoro notturno | Art. 60 lett. c [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 60 lett. d [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Straordinario | Art. 55 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Straordinario | Art. 60 lett. a [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+
+??? note "Domeniche e festività: 7 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Art. 18 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 60 lett. e [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 60 lett. f [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Domeniche e festività | Art. 60 lett. g [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 60 lett. h [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Domeniche e festività (2 clausole) | Art. 61 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+
+??? note "Ferie, permessi e congedi: 10 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assenze non retribuite | Art. 29 c. 3 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Congedo formativo non retribuito | Art. 41 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Ferie | Art. 15 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 19 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Permessi ROL | Art. 55 dichiarazione a verbale [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Permessi per lutto | Art. 27 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Permessi per studio | Art. 42 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Permessi sindacali retribuiti (2 clausole) | Art. 34 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Malattia e infortunio: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 66 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 64 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Malattia | Art. 64 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+
+??? note "Maternità, paternità e famiglia: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Art. 65 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Congedo matrimoniale | Art. 23 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 62 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Indennità di trasferta | Art. 26 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Rimborso per trasferimento | Art. 67 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 4 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro intermittente | Art. 12 c. 3 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Lavoro supplementare (2 clausole) | Art. 15 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Part-time | Art. 15 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Buoni pasto | Art. 13 lett. b [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Fondo pensione | Art. 43 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Fondo sanitario | Art. 44 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Welfare aziendale | Allegato art. 4 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Welfare aziendale | Allegato art. 7 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Welfare aziendale | Allegato art. 8 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Welfare aziendale (2 clausole) | Tabella B [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | Art. 34 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 4 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità in caso di decesso | Art. 50 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | non ancora calcolata |
+    | Preavviso | Art. 48 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata |
+    | Preavviso | Art. 48 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 49 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
+
+## Per saperne di più
+
+- [Registro tecnico](register/esercizi-cinematografici-anec.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

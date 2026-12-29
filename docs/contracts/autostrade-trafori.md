@@ -1,278 +1,194 @@
 # CCNL Autostrade e Trafori Concessionari
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 13.687 |
 |---|---|
-| **CNEL code** | `I192` |
-| **Sector** | autostrade e trafori — addetti alle concessionarie autostradali |
-| **Family** | `trasporti-logistica` |
-| **Tax sector** | `industria` |
-| **Last renewal** | 2023-01-01 |
-| **Workers** | 13,687 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 6 of 76 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - AISCAT
-    - FILT-CGIL
-    - FIT-CISL
-    - UILTRASPORTI
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
-
-2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 66 verified / 93 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2023-01-01 |
-| **Last review** | 2026-12-24 |
-| **Latest salary tranche** | 2028-01-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-07 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-11-06: claude-opus-5-5"
-    **Scope:** Art. 10 apprenticeship of the stesura of 5 July 2024 (pp. 20-21, OCR). Art. 32 c. 1 elements of the retribuzione (p. 54, OCR).
-
-    - Apprentices are paid 80/85/95% over 36 months, not 100% and not by under-classification as the note claimed.
-    - Apprentices accrue the level seniority increments, scaled by the apprenticeship percentage (art. 32 c. 1 a) puts them in the stipendio).
-
-??? note "Review 2026-11-07: claude-opus-5-5"
-    **Scope:** Minimi tabellari 2023-2025 (p. 168) and I.D.R. 2021 (p. 169) of the 5 July 2024 text, read on the page image.
-
-    - The 2023-2024 minimums were shifted by one tranche (the 1/8/2023 amounts dated 1 January 2023, and so on) and the August tranches were missing: periods rebuilt on the printed dates 31/07/2023, 1/8/2023, 1/1/2024, 1/8/2024, 1/1/2025.
-    - Cent errors on C plus, B1 plus and B plus corrected to the printed amounts.
-    - I.D.R. 2021 is due from December 2021: before January 2024 it is the printed amount of the level, not zero (D 10,14, not 10,13).
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the OCR of the source.
-
-    - Added the comporto window; the pay bands of the CCNL are recorded as a limitation.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 14 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (art. 6 e art. 22, PDF p. 33): the elements the percentage applies to, read in the cited file by sha256.
-
-    - apprenticeship_pct_relevant CONTINGENZA = true: Art. 22 include contingenza e elemento differenziato 1997; gli altri elementi non vi figurano (IDR 2021 successivo, funzione separata); EDR 1991 non identificato nell’elenco art. 22.
-    - apprenticeship_pct_relevant EDR_1997 = true: Art. 22 include contingenza e elemento differenziato 1997; gli altri elementi non vi figurano (IDR 2021 successivo, funzione separata); EDR 1991 non identificato nell’elenco art. 22.
-    - apprenticeship_pct_relevant IND_FUNZIONE = false: Art. 22 include contingenza e elemento differenziato 1997; gli altri elementi non vi figurano (IDR 2021 successivo, funzione separata); EDR 1991 non identificato nell’elenco art. 22.
-    - Clause: Per quanto concerne la retribuzione, come definita all’art. 22, la stessa sarà ero-
-gata con le seguenti modalità:
-    - 80% per i primi12 mesi;
-    - 85% per i secondi 12 mesi;
-    - 95% per i successivi mesi.
-
-   Agli apprendisti, oltre l’indicato trattamento economico, spetta ogni altro isti-
-   tuto economico — normativo, previsto dal presente c.c.n.l. per i lavoratori a
-   tempo indeterminato
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256.
-
-    - Sourced: parameters.accrual_rule.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** The elements the apprenticeship percentage applies to.
-
-    - The percentage applies to the retribuzione of art. 32 c. 1 (stipendio and contingenza; the elemento differenziato 1997 in the earlier art. 22, review of 2026-11-16); the EDR 1991 and the IDR 2021 are not in it: apprenticeship_pct_relevant false, paid in full.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Art. 21 cc. 5 and 8 of the accordo of 26 June 2026 (PDF pp. 17-18, scan), as quoted in the sickness note.
-
-    - Art. 21 c. 5: 100% for 183 (213) days and 75% for 182 (213) more within the comporto of 365 (426) days over 547 days: modelled as a cumulation with window_days, replacing the 180-day full pay.
-
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: bands[0:holiday], bands[1:night_holiday], bands[2:night_shift], bands[3:night_holiday_shift].
-
-??? note "Review 2026-12-13: claude-opus-5-5"
-    **Scope:** The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages.
-
-    - Notice article read on PDF p. 64–65: every band of the table and the resignation rule checked against the proposal; 18 bands encoded.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The tables of 2024 and 2025 are tranches of the CCNL of 18 July 2023, signed before the window: no 5% tax before August 2026.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The una tantum of the renewal of 26 June 2026, pp. 49-50, read on the page images, and art. 10 of the stesura of 5 July 2024, pp. 20-21.
-
-    - The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.
-    - Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Overtime: art. 35, PDF p. 63, and art. 68, p. 133 (page images); artt. 67, 74, 75, 77 and 78, p. 132 and 155 to 159 (text layer).
-
-    - The overtime hour left out 1/12 of the 13th and of the premio annuo (art. 35 c. 2).
-    - The hour held the E.D.R. of 1992 and the I.D.R., which art. 74 c. 1 and art. 75 leave out.
-    - No rule said that the superminimo enters the hour, and a worker with one was refused.
-    - 30%, 50%, 65% and 85% match the text.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The una tantum of 26 June 2026 of the five sezioni speciali, pp. 49-50, read on the page images, and the names of the sections, p. 3 of the stesura of 5 July 2024.
-
-    - Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.
-    - Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file, so a run of those sections is not payable.
-
-??? note "Review 2026-12-24: claude-opus-5-6"
-    **Scope:** The hour of the workers on shifts and of the part-time staff, art. 35 cc. 1, 2 and 5, p. 63, page image.
-
-    - Overtime of a worker on shifts was over 167 and not 170, and that of a part-time worker held 1/12 of the 13th and of the premio annuo, which c. 5 leaves out: a notice said so, the amount was wrong.
-    - The note to art. 35 puts cc. 1, 2, 3 and 5 aside for the companies of ACAP.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `AQ` | Livello AQ (Quadro) | € 3,430.84 | 2028-01-01 |
-| `A` | Livello A | € 3,430.84 | 2028-01-01 |
-| `A1` | Livello A1 | € 3,065.88 | 2028-01-01 |
-| `B+` | Livello B Superiore | € 2,803.04 | 2028-01-01 |
-| `B` | Livello B | € 2,700.85 | 2028-01-01 |
-| `B1+` | Livello B1 Superiore | € 2,569.52 | 2028-01-01 |
-| `B1` | Livello B1 | € 2,467.30 | 2028-01-01 |
-| `C+` | Livello C Superiore | € 2,262.89 | 2028-01-01 |
-| `C` | Livello C | € 2,160.70 | 2028-01-01 |
-| `C1` | Livello C1 | € 1,970.92 | 2028-01-01 |
-| `D` | Livello D | € 1,459.92 | 2028-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 9 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `D` | € 24.17 |
-| `C1` | € 25.49 |
-| `C` | € 26.47 |
-| `C+` | € 26.47 |
-| `B1` | € 28.59 |
-| `B1+` | € 28.59 |
-| `B` | € 30.68 |
-| `B+` | € 30.68 |
-| `A1` | € 33.58 |
-| `A` | € 36.48 |
-| `AQ` | € 36.48 |
-
-## Apprenticeship
-
-**professionalizzante** (type: `percentage`)
-
-Destination levels: `D`, `C1`, `C`, `C+`, `B1`, `B1+`, `B`, `B+`, `A1`, `A`, `AQ`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.80 | not applicable |
-| 12 | 24 | 0.85 | not applicable |
-| 24 | 36 | 0.95 | not applicable |
-| 36 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "autostrade-trafori/apprenticeship_full_pay_passthrough · base_salary · impact yes · resolved"
-    APPRENTICESHIP (Art. 10 cc. 7-8, pp. 20-21 of the stesura signed 5 July 2024): 36 months for every profile, paid 80% the first 12 months, 85% the next 12, 95% after; the renewal of 26 June 2026 does not amend art. 10.
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Resolved: percentages of art. 10, read on 2026-11-06.
-
-!!! warning "autostrade-trafori/sections_two_to_five_paid_as_section_one · base_salary · impact yes · open"
-    SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| 2023 CCNL: tranches 01/01/2023, 01/06/2023, 01/01/2024, 01/01/2025. 2026 CCNL renewal: tranches 01/08/2026, 01/01/2027, 01/08/2027, 01/01/2028. Fixed components: contingenza (frozen 1991), EDR 1991 (13m), EDR 1997 (frozen), IDR 2021 (from 01/08/2023). Research via AI-assisted extraction from AISCAT/CCNL sources. | tabella_retributiva | 2023-01-01 | [↗](https://www.aiscat.it/contratto-collettivo-autostrade-trafori) |
-
-??? note "Coverage notes"
-    CCNL I192 — Autostrade e Trafori Concessionari. Split model: paga base (minimo tabellare) + CONTINGENZA (frozen, 14m) + EDR 1991 (13m, EUR 10.33 uniform) + EDR 1997 (frozen, 14m, per-level) + IDR 2021 (14m, 2 tranches). AQ level has additional Indennità di Funzione EUR 72.30/month (14m). Seniority: 9 biennali.
-    
-    Contract covers two renewal periods: 2023 CCNL (01/01/2023–01/01/2025) and 2026 CCNL (01/08/2026–01/01/2028 open). Gap period 01/01/2025–01/08/2026 modeled at 2023 final-tranche values (inter-contract ultrattività).
-    
-    INPS: uses 2026-industria.json (TaxSector.INDUSTRIA). Divisor 167 derived from contract sources.
-    
-    Levels B+, B1+, C+ are parametrically derived as D × param/100 for the 2023 contract tranches (params: B+=192, B1+=176, C+=155). Verified against D values to within rounding. 2026 contract values taken from research agent sources.
-    
-    IDR 2021: modeled as 0.00 for 01/01/2023–01/08/2023 (element not yet established in first 2023 tranches). Period 1 values from 01/08/2023; period 2 from 01/01/2024 onwards.
-    
-    COMPORTO OF SEVERAL ILLNESSES (Art. 21 cc. 5, 8 (accordo 26 giugno 2026, scanned), PDF p. 17-18, https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf, sha256 17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7): 'per anzianità di servizio fino a 10 anni: conservazione del posto per 365 giorni e corresponsione dell'intera retribuzione per 183 giorni e del 75% di essa per altri 182 giorni; per anzianità di servizio oltre 10 anni: conservazione del posto per 426 giorni e corresponsione dell'intera retribuzione per 213 giorni e del 75% di essa per altri 213 giorni. [...] si terrà conto delle assenze complessivamente verificatesi nei 547 giorni continuativi precedenti ogni ultimo episodio morboso.' Modelled as sickness_rules.cumulation (365 or 426 days, with the pay bands, within the 547 days before the day).
-    
-    SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547).
-    
-    HOUR OF THE WORKERS ON SHIFTS (art. 35 c. 1): the hour is over 170 when the event states in_periodic_shift, over 167 when it does not. The companies of ACAP follow the protocol of 19 June 1976, not read: their hour is not modelled.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/autostrade-trafori.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/autostrade-trafori.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/autostrade-trafori/example.py"
-```
+| **Codice CNEL** | I192 |
+| **Ultimo rinnovo** | 1° gennaio 2023 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 6 su 76 |
+| **Ultimo controllo** | 24 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 167.
+
+| Livello | Dal 1° agosto 2026 | Dal 1° gennaio 2027 | Dal 1° agosto 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **AQ** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=AQ&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.803,37 € | 2.895,60 € | 2.980,74 € | 3.065,88 € | +85,14 € | 533,72 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A1&shown=2803.37+from+2026-08-01%3B+2895.60+from+2027-01-01%3B+2980.74+from+2027-08-01%3B+3065.88+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B+** | 2.563,04 € | 2.647,36 € | 2.725,20 € | 2.803,04 € | +77,84 € | 529,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B%2B&shown=2563.04+from+2026-08-01%3B+2647.36+from+2027-01-01%3B+2725.20+from+2027-08-01%3B+2803.04+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 2.469,60 € | 2.550,85 € | 2.625,85 € | 2.700,85 € | +75,00 € | 529,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B&shown=2469.60+from+2026-08-01%3B+2550.85+from+2027-01-01%3B+2625.85+from+2027-08-01%3B+2700.85+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B1+** | 2.349,52 € | 2.426,82 € | 2.498,17 € | 2.569,52 € | +71,35 € | 525,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1%2B&shown=2349.52+from+2026-08-01%3B+2426.82+from+2027-01-01%3B+2498.17+from+2027-08-01%3B+2569.52+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.256,06 € | 2.330,28 € | 2.398,79 € | 2.467,30 € | +68,51 € | 525,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1&shown=2256.06+from+2026-08-01%3B+2330.28+from+2027-01-01%3B+2398.79+from+2027-08-01%3B+2467.30+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C+** | 2.069,14 € | 2.137,21 € | 2.200,05 € | 2.262,89 € | +62,84 € | 522,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C%2B&shown=2069.14+from+2026-08-01%3B+2137.21+from+2027-01-01%3B+2200.05+from+2027-08-01%3B+2262.89+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.975,70 € | 2.040,70 € | 2.100,70 € | 2.160,70 € | +60,00 € | 522,02 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C&shown=1975.70+from+2026-08-01%3B+2040.70+from+2027-01-01%3B+2100.70+from+2027-08-01%3B+2160.70+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.802,17 € | 1.861,46 € | 1.916,19 € | 1.970,92 € | +54,73 € | 519,97 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C1&shown=1802.17+from+2026-08-01%3B+1861.46+from+2027-01-01%3B+1916.19+from+2027-08-01%3B+1970.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.334,92 € | 1.378,84 € | 1.419,38 € | 1.459,92 € | +40,54 € | 514,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=D&shown=1334.92+from+2026-08-01%3B+1378.84+from+2027-01-01%3B+1419.38+from+2027-08-01%3B+1459.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+La paga base del mese è il minimo più contingenza ed EDR.
+
+**Fonte dei minimi:** [contratto-collettivo-autostrade-trafori](https://www.aiscat.it/contratto-collettivo-autostrade-trafori).
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 9.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **D** | 24,17 € | 1° gennaio 2023 |
+| **C1** | 25,49 € | 1° gennaio 2023 |
+| **C** | 26,47 € | 1° gennaio 2023 |
+| **C+** | 26,47 € | 1° gennaio 2023 |
+| **B1** | 28,59 € | 1° gennaio 2023 |
+| **B1+** | 28,59 € | 1° gennaio 2023 |
+| **B** | 30,68 € | 1° gennaio 2023 |
+| **B+** | 30,68 € | 1° gennaio 2023 |
+| **A1** | 33,58 € | 1° gennaio 2023 |
+| **A** | 36,48 € | 1° gennaio 2023 |
+| **AQ** | 36,48 € | 1° gennaio 2023 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli D, C1, C, C+, B1, B1+, B, B+, A1, A, AQ: professionalizzante"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 80% del livello finale |
+    | 12 | 24 | 85% del livello finale |
+    | 24 | 36 | 95% del livello finale |
+    | 36 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 13 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Art. 50 c. 7 | non ancora calcolata |
+    | Minimo tabellare | - | lettura da completare |
+    | Minimo tabellare (2 clausole) | Art. 10 c. 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 33 E.D.R. 1992 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 50 c. 4 | non ancora calcolata |
+    | Minimo tabellare | Art. 75 c. 3 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 75 c. 5 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 8 c. 7 | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte economica | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella B | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella I.D.R. 2021 | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella minimi | calcolata, lettura da confermare |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 64 c. 10 | non ancora calcolata |
+    | Scatti di anzianità | Art. 76 c. 5 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 7 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio annuo impiegati | Art. 38 c. 1 | calcolata, lettura da confermare |
+    | Premio annuo impiegati | Art. 78 c. 1 | non ancora calcolata |
+    | Premio di risultato | Art. 50 c. 11 | non ancora calcolata |
+    | Premio di risultato | Art. 83 | non ancora calcolata |
+    | Somma una tantum | Una tantum 26 giugno 2026 | calcolata |
+    | Tredicesima | Art. 37 c. 1 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 77 c. 1 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 10 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di turno | Art. 66 c. 11 | non ancora calcolata |
+    | Indennità di turno | Art. 66 c. 12 | non ancora calcolata |
+    | Indennità di turno | Art. 82 lett. a | non ancora calcolata |
+    | Indennità di turno | Art. 82 lett. b | non ancora calcolata |
+    | Lavoro notturno | Art. 68 c. 10 | calcolata, lettura da confermare |
+    | Reperibilità (2 clausole) | Art. 82 lett. f | non ancora calcolata |
+    | Straordinario | Art. 35 c. 1 | calcolata |
+    | Straordinario | Art. 68 c. 13 | non ancora calcolata |
+    | Straordinario | Art. 68 c. 7 | calcolata |
+
+??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Artt. 91bis/96bis/101bis/106bis | non ancora calcolata |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 18 c. 1 | calcolata, lettura da confermare |
+    | Ferie | Art. 18 c. 13 | calcolata, lettura da confermare |
+    | Ferie | Art. 63 ferie | non ancora calcolata |
+    | Ferie | Art. 79 c. 1 | calcolata, lettura da confermare |
+    | Ferie | Art. 79 c. 11 | non ancora calcolata |
+    | Ferie | Art. 79 c. 17 | non ancora calcolata |
+    | Permessi retribuiti | Art. 17 cc. 2-3 | non ancora calcolata |
+    | Permessi retribuiti | Art. 17 cc. 3bis-3quinquies | non ancora calcolata |
+    | Permessi retribuiti | Art. 20 c. 1 | non ancora calcolata |
+    | Permessi retribuiti | Art. 56 c. 17 | non ancora calcolata |
+    | Permessi retribuiti | Art. 56 cc. 18-19 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 56 lett. I | non ancora calcolata |
+    | Permessi retribuiti | Art. 71 c. 13 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 7 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 22 c. 2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 c. 6 | non ancora calcolata |
+    | Malattia | Art. 21 c. 15 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 21 c. 5 | calcolata, lettura da confermare |
+    | Malattia | Art. 21 c. 5 | non ancora calcolata |
+    | Malattia | Art. 21 cc. 17-19 | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 11 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 82 lett. d | non ancora calcolata |
+    | Indennità di funzione | Art. 4 quadri | calcolata, lettura da confermare |
+    | Indennità di funzione | Art. 73 quadri | calcolata, lettura da confermare |
+    | Indennità di montagna | Art. 82 lett. h | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 40 c. 1 lett. c | calcolata |
+    | Indennità di trasferta | Art. 43 | non ancora calcolata |
+    | Indennità di trasferta | Art. 80 c. 3 | non ancora calcolata |
+    | Indennità di zona | Art. 82 lett. c | non ancora calcolata |
+    | Indennità per lavori fognari | Art. 82 lett. i | non ancora calcolata |
+    | Vitto e alloggio | Art. 82 lett. g | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 64 c. 6 | non ancora calcolata |
+    | Part-time | Art. 8 c. 4 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 5 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Credito welfare | Aumenti economici 2023 — welfare | non ancora calcolata |
+    | Enti bilaterali | Art. 48 | non ancora calcolata |
+    | Fondo pensione | Art. 85 c. 8 | non ancora calcolata |
+    | Fondo pensione | Art. 85 cc. 4-5 | non ancora calcolata |
+    | Fondo sanitario | Art. 47 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenute sindacali | Art. 56 c. 14 | non ancora calcolata |
+    | Trattenute sindacali | Art. 57 cc. 1-5 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 45 c. 1 lett. c | calcolata |
+    | Preavviso | Art. 45 c. 2 | calcolata, lettura da confermare |
+
+## Per saperne di più
+
+- [Registro tecnico](register/autostrade-trafori.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

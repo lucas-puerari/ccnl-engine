@@ -1,355 +1,197 @@
 # CCNL Scuole Materne — FISM
 
-| | |
+| Lavoratori | 39.233 |
 |---|---|
-| **CNEL code** | `T271` |
-| **Sector** | istruzione privata cattolica per l'infanzia |
-| **Family** | `istruzione-formazione` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2025-05-28 |
-| **Workers** | 39,233 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 112 of 112 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - FISM
-    - CISL Scuola
-    - FLC-CGIL
-    - UIL Scuola RUA
-    - SNALS-CONFSAL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 106 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-12-26 |
-| **Latest salary tranche** | 2027-09-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-07 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-08 | gpt-6-sol (ai) | corrected |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-13 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | gpt-6-sol (ai) | flagged |
-| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-26 | gpt-6-sol (ai) | corrected |
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 49 Tredicesima mensilità (p. 37): "Le frazioni di mese vengono prese in considerazione solo se superiori a 15 giorni ed in tal caso equiparate ad un mese intero.". Match: more_than 15.
-
-??? note "Review 2026-11-07: gpt-6-sol"
-    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
-
-    - 40 values read identically by both readings and equal to the file.
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 40, 44, 46 of the CCNL FISM of 28 May 2025 (PDF pp. 32-36, page images) and the economic agreement 2026-2027 (p. 2) for amendments.
-
-    - Art. 46: from 1 September 2025, 15 EUR (levels I-IV) or 20 EUR (V-VIII) a month for 13 payments to the staff with two years of uninterrupted service with the Ente on that day, added to the salario di anzianità of earlier renewals.
-    - The agreement of 7 July 2026 does not amend art. 46.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Art. 46 (PDF pp. 35-36) against the encoding of the salario di anzianità, by a separate model session.
-
-    - Confirmed the amounts, the date, the 13 payments and the two years of service.
-    - Corrected: 'a tutto il personale' does not say whether the apprentice percentage applies: the declaration is removed and the ruleset joins the engine limitation of undeclared apprenticeship components.
-    - Flagged: the level held on 1 September 2025 and the continuity with the same Ente are approximations, in the limitation.
-
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Frozen balances and fixed pay against Arts. 40, 44, 46 and 49 on scanned PDF pages 32-37.
-
-    - Added on 26 December 2026: this entry had no list of what it checked; the list is taken from its scope and from the change it was recorded with (the note on the seniority and the allowances of art. 46).
-
-??? note "Review 2026-11-13: claude-opus-5-5"
-    **Scope:** Artt. 26-27 of the signed FISM CCNL 2024-2027 (PDF pp. 22-23, scanned pages read on the images).
-
-    - Replaced the 100% identity track with the art. 27.8 percentages: 90/95/100 by semester for levels I-III, 90 the first year then 100 for levels IV-VIII.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
-
-    - Sourced: 13 monthly pays.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Apprentice pay (Art. 27.8 – Trattamento economico, PDF p. 23): the elements the percentage applies to, read in the cited file by sha256 (OCR of the scanned page).
-
-    - apprenticeship_pct_relevant SALARIO_ANZIANITA_2025 = false: Il salario matura dopo due anni, quando la retribuzione globale dell’apprendista è già al 100% (o l’apprendistato di 24 mesi è terminato): dovuto intero se spettante.
-    - Clause: 27.8 - Trattamento economico
-L'apprendista ha diritto, per l'intera durata dell'apprendistato, compresi i periodi di formazione a)
-esterna all'azienda, allo stesso trattamento normativo previsto dal presente contratto per i D_
-lavoratori della qualifica per la quale egli compie il tirocinio ed allo stesso trattamento retributivo $
-così parametrato: S
-Durata 24 mesi: QQ
-- primo semestre: 90% della
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work.
-    - Left out: travel: kind bands applied by hand.
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Art. 46 (PDF pp. 35-36, OCR and page images) against the encoding of the salario di anzianità: the level held and the uninterrupted service with the same Ente on 1 September 2025.
-
-    - Corrected: the amount follows the level held on 1 September 2025 ('in base al livello di inquadramento alla data del 1° settembre 2025'), not the level of the run; every level carries the 15 EUR and the 20 EUR allowance, each paid to the role that states the group of the level held on that day.
-    - Corrected: the two years of 'servizio ininterrotto presso lo stesso Ente' are stated by the same role, not read from the start of the employment period; the hire by 1 September 2023 stays a condition.
-    - Resolved the limitation salario_di_anzianita: the preserved balances of earlier renewals are worker facts (IndividualElement).
-
-??? note "Review 2026-11-28: claude-opus-5-5"
-    **Scope:** Art. 50 (PDF p. 37) and Art. 93 (PDF p. 56), OCR and page images, for the mission allowance.
-
-    - Added: EUR 10 a day for a mission over 8 and up to 24 hours, EUR 20 a day over 24 hours, read on the hours of the whole mission; no distinction between Italy and abroad.
-    - Art. 50 states no TFR rule; Art. 93 excludes the refunds and includes the pay of a non-occasional title: the event states tfr_base.
-
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.
-
-    - The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Art. 88 notice, CCNL FISM 2024-2027, PDF p. 54 (OCR).
-
-    - One, two or three months by level group for both causes; four months on a total closure of the school or of one of its orders.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 51, 56 and 61 (PDF pp. 38, 39 and 42), on the page images: the hourly quota of each week and the overtime.
-
-    - The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.
-    - The overtime was at 35%, 40%, 50% and 60% from an unverified source. Art. 61 d) sets 25% on a weekday, 40% at night, 75% on a holiday and 100% on a holiday at night: weekdays were overpaid, holidays underpaid.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Arts. 2, 34, 42, 44 and 56 (PDF pp. 2, 28-29, 33-34 and 39): the start of the contract, what rests on it, and the levels whose staff has a week shorter than 37 hours.
-
-    - The contract runs from 1 January 2024 (art. 2), normative part included: the file starts there, no longer on 1 September 2023, and the night and holiday work no longer in 2000. The rules of the contract before are not read.
-    - The first column of the pay table is of the contract before, in force from 1 September 2023: art. 42 prints it as the base until 31 May 2025 (p. 33), and it is kept from 1 January 2024 with its own date in the provenance.
-    - Added: the levels of each week, for the notice of a week not stated.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
-
-    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
-    - The economic accord of 7 July 2026 is the second biennium of the same CCNL: its tranches are measured on the same minimo.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** Arts. 12, 20, 23, 25, 51, 60, 61 and 64-78 of the signed text of 28 May 2025, read on the page images: ferie, permits, absences, holidays, sickness, injury, maternity, recall, supplementary work.
-
-    - Added: the ferie by leave year, the four former festivities, the bank of overtime, the injury top-up to the 180th day, the 90% of the maternity, the recall, the 15% of the supplementary hours, the 150 hours of study.
-    - Corrected: 4 October joins the holidays paid on a Sunday; the 180 days of the sickness limit the pay of the calendar year, and the comporto is of 365 days in three calendar years.
-    - The accord of 7 July 2026 amends none of these articles.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** Arts. 11, 45, 45 bis and 54 with annex 5 of the signed text and arts. 5 and 6 of the accord of 7 July 2026, read on the page images.
-
-    - Added: 7.00 euro a month for the health cover from 1 September 2025 and 84.50 a year from 30 June 2026, the 1% of Espero, the welfare of 100 euro, the union dues.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** Arts. 27.5, 27.9, 82, 88, 90 and 93 and annex 4 of the signed text, read on the page images.
-
-    - Added: the notice of who resigns from a fixed term, the two monthly pays of a death, the notice of an intermittent worker, the three days of an apprentice in the probation, the start of the notice after sickness and ferie, the fine up to four hours of the paga base.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** Art. 46 of the signed texts 2021-2023 (CNEL) and 2024-2027 and art. 48, read on the page images.
-
-    - Corrected: 27.00 and 15.00 of the earlier renewals were left to the caller; they are paid by the day of the hire, as is the sum of 2025, which needed a role.
-    - Added: the coordination allowance by level and number of sections.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** The quotes of the survey that the plain text did not hold, each on the image of its page; art. 34 (levels, pp. 27-30), arts. 69 b), 76 and 77 (unpaid leaves, pp. 46 and 49), the 180 days in a row of art. 69 b) 1, the signing days of the two agreements.
-
-    - 31 quotes had signs of the OCR in them: they now have the words of the page. No value changed with them.
-    - The unpaid year of art. 77 was not in the file: 'Tale periodo non è computabile ad alcun effetto', so a month of it has no pay, no 13th, no ferie and no TFR; at level VI 1,659.55 of pay, 138.30 of 13th and 114.63 of TFR less. The leave after the comporto (art. 69 b) and that of the public offices (art. 76) are the same.
-    - The run names the 180 days in a row past which the employer may end the employment; no amount changes.
-    - The names of the levels III, IV, VII and VIII said other jobs than the declaratorie; no amount depends on them.
-    - The agreement of 7 July 2026 calls itself 'il presente rinnovo': its increments, from September 2026, are of a renewal too. The 5% was already on them, from the table before the renewal of 28 May 2025.
-
-??? note "Review 2026-12-26: gpt-6-sol"
-    **Scope:** Fifteen questions on the clauses that move money, on the text of 70 pages alone (the OCR of the two agreements and of the pages of the three older texts), without our values nor our readings. The pages with the signatories were left out. The answers were compared with the file by claude-opus-5-6, each difference on the image of the page.
-
-    - It finds the same minimi at the three dates, weeks, divisors, notices, premiums, 13th, ferie, coordination allowances, apprentice percentages, travel, welfare and 62.00 of seniority for a teacher hired in 2016.
-    - 15.00 to who was hired from 2 September 2021 to 31 August 2023: it finds the table of the text of 2021-2023 (p. 31) with no condition and the clause with two years of service, and gives the clause precedence. The file takes the table, for the worker.
-    - 27.00 to who was hired in 2017 and 2018: it prefers it, and says the text of 2016-2018 can be read without. For who was hired on 31 December 2018 itself the table has no row ('Prima del 31/12/2018', 'dal 01/01/2019'): the file pays 15.00 and not 27.00.
-    - Death: it reads two months at every level; it did not have art. 2122 c.c., for which the levels VII and VIII keep three.
-    - An illness over two calendar years: it prefers 180 days in each year, as the file, and says that 'secondo le indicazioni INPS' leaves it open.
-    - A fixed term of exactly three months: it reads 'superiore a tre mesi' and leaves it out of the health fund; the file has it in, as it is not 'inferiore a tre mesi' either.
-    - 4 October: the pages do not name it. The file has it as a holiday by the law of 2025.
-
-??? note "Review 2026-12-26: claude-opus-5-6"
-    **Scope:** The points on which the blind reading differs, on the images of the pages (arts. 68 to 71, p. 45 to 47; 88 to 90, pp. 54 and 55; 93, p. 56; art. 46 of 2021-2023, p. 32; art. 6 of the accord of 7 July 2026, p. 6). The articles no row cites, on the OCR and four of them on the page.
-
-    - No amount changed.
-    - Arts. 62, 68, 71 and 89 were in no row: a rest day, the leave of the polling stations left to the law, the right to a part time and the lower duties of who is unfit; none sets a sum.
-    - The unpaid leave after the comporto accrues no TFR in the file; the text gives 'la sola conservazione del posto' and art. 93 does not name it. Declared in the coverage notes: 114.63 a month at level VI.
-    - A term first agreed for less than three months and made longer is out of the health fund and the run has it in: 7.74 a month of employer cost, now in the coverage notes.
-
-??? note "Review 2026-12-26: gpt-6-sol"
-    **Scope:** Reading by a separate model on the text of the pages (OCR; names and signatures left out), in three packets. The first, of fifteen questions, and the second, of nine, had neither the values nor the readings of the file. The third had four more questions, answered first, and then the notes of the file one by one against the pages: that last part is not blind. The answers were compared with the file by claude-opus-5-6.
-
-    - No wrong amount of pay found. The same as the file: the minimi of the eight levels at the five dates, the weeks and the divisors, the percentages of the overtime, of the nights and holidays and of the part time, the 13th, the ferie and the four days of permit, the strike, the fine, the notice, the coordination allowances, the apprentices, the comporto, the injury, the maternity, the travel, Espero, the welfare, the study permits (75 hours at half time), the pay in the TFR when it is not occasional, the union dues on thirteen payments.
-    - Corrected: the health fund counts the length of a fixed term first agreed, without its extension; the file counted the whole, 7.74 a month of cost of the school that was not due.
-    - OPEN, seniority: the reader puts the two years of service of each clause before the tables of 2021-2023. For who was hired from 2 September 2021 to 31 August 2023 it is 15.00 a month less than the file; for who was hired in 2017 and 2018 the 27.00 can be denied, though it prefers to pay them; the hire of 31 December 2018 is in no row of the table (15.00 in the file, 27.00 by the older clause).
-    - OPEN: a fixed term of exactly three months in the health fund (the reader leaves it out, the file has it in); the 10% of solidarity inside the 7.042 ('inclusi i relativi oneri sociali') or on top of it, as in the file, 0.70 a month of cost of the school; an illness over two calendar years, left by the text to the indications of INPS; the TFR in the unpaid leave after the comporto; the month of an apprentice's allowance at 90%.
-    - OPEN, death: the text gives two monthly pays at every level; the file has three at VII and VIII by art. 2122 c.c., which the reader did not have. 4 October is on no page: the file has it by the law of 2025. The computation of the net pay in sickness is on no page either: it is a decision of the project, said in the note.
-    - Notes put right after this reading: the end of the first economic biennium, the day of the 13th, the two years of service, the days INPS recognises, the schools of level VII, the terms of the leave after the comporto, the 10% of the health fund.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `VIII` | Livello VIII — Coordinatore o direttore di reti di scuole a livello territoriale | € 1,955.38 | 2027-09-01 |
-| `VII` | Livello VII — Coordinatore di scuola dell'infanzia con almeno 5 sezioni o di nido con almeno 3 nuclei, responsabile amministrativo | € 1,912.11 | 2027-09-01 |
-| `VI` | Livello VI — Docente di scuola dell'infanzia | € 1,739.55 | 2027-09-01 |
-| `V` | Livello V — Educatore di asilo nido e di sezione primavera, personale con specializzazione | € 1,719.76 | 2027-09-01 |
-| `IV` | Livello IV — Personale di concetto, operatore specializzato, assistenti al pre e post scuola | € 1,630.03 | 2027-09-01 |
-| `III` | Livello III — Operatore qualificato: cura dei bambini, cuochi, assistenti di asilo nido | € 1,579.50 | 2027-09-01 |
-| `II` | Livello II — Personale esecutivo | € 1,577.20 | 2027-09-01 |
-| `I` | Livello I — Ausiliari | € 1,517.75 | 2027-09-01 |
-
-## Seniority increments
-
-**Cadence:** every 1 months
-
-**Maximum:** 0 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `I` | € 0.00 |
-| `II` | € 0.00 |
-| `III` | € 0.00 |
-| `IV` | € 0.00 |
-| `V` | € 0.00 |
-| `VI` | € 0.00 |
-| `VII` | € 0.00 |
-| `VIII` | € 0.00 |
-
-## Apprenticeship
-
-**livelli_1_3** (type: `percentage`)
-
-Destination levels: `I`, `II`, `III`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 6 | 0.90 | not applicable |
-| 6 | 12 | 0.95 | not applicable |
-| 12 | end of track | 1.00 | not applicable |
-
-**livelli_4_8** (type: `percentage`)
-
-Destination levels: `IV`, `V`, `VI`, `VII`, `VIII`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.90 | not applicable |
-| 12 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf | altro | 2025-05-28 | [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) |
-| https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf | altro | 2026-07-07 | [↗](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf) |
-| CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025 | associazione | 2025-05-28 | [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) |
-
-??? note "Coverage notes"
-    CCNL FISM signed 28/05/2025. Validity 01/01/2024-31/12/2027 for the normative part, to 31/12/2025 for the first economic biennium (art. 2, PDF p. 2). The file starts there; the contracts of 2006, 2016 and 2021 (CNEL archive) are read for the sums they left to the staff in service. Accord for the second biennium 2026-2027 signed 07/07/2026, after the pre-accord of 21/05/2026.
-    
-    CONGLOBATED (Art. 43): indennita di contingenza maturata al 30/11/1991 inglobata nella retribuzione tabellare (Art. 42 lett. B). No separate contingenza column.
-    
-    SALARY TABLE (Art. 42 lett. B): 5 tranches — 01/09/2023, 01/06/2025, 01/09/2025 from main CCNL PDF; 01/09/2026, 01/09/2027 from 2026-2027 economic accord.
-    
-    HOURLY DIVISOR (Art. 51, PDF p. 38): 160 for the week of 37 hours, 152 for 35, 139 for 32, by Employment.full_time_weekly_hours; not stated, the run takes 37 hours, with a notice on levels V and VI. Art. 56 sets 32 hours for the teachers of the scuola dell'infanzia and 35 for the educators and the teachers of other subjects: state the week for them. Their pay is the whole one of the level, so 32 or 35 hours are a full time, not a part time. Another week has no divisor and its hour is refused.
-    
-    ADDITIONAL MONTHS (Art. 49): tredicesima only, paid by 20 December, or on the next day when that is a holiday; by twelfths for who is hired or leaves in the year, and on the weighted hours of the year when they change.
-    
-    SENIORITY (Arts. 40, 44-46). The salario di anzianità is paid by the day of the hire, thirteen months: 27.00 euro to who was hired before 31 December 2018, 15.00 to who was hired by 31 August 2023 (CCNL 2021-2023, art. 46, table) and, from 1 September 2025, 15.00 at levels I-IV or 20.00 at levels V-VIII to who was hired by 1 September 2023: 62.00 a month for a teacher hired before 31 December 2018. READING: each clause asks two years of service without breaks on its own day; the tables of 2021-2023 give the sums by the day of the hire alone, and are followed for the worker. The service is of the same Ente without breaks: for a broken one state the last hire as EmploymentPeriod.started_on. The amount is of the level held on 1 September 2025: who has changed group since (I-IV, V-VIII) states the role of that day, 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii'. The scatti were frozen at 31 December 2015 and the amount of each worker is on the payslip alone ('scatti di anzianità consolidati'): a worker in service since then states it as SeniorityFact.earned, and the run asks for it.
-    
-    APPRENTICESHIP (art. 27.8, signed text of 28 May 2025, scanned p. 23 read on the image): 'Durata 24 mesi: primo semestre: 90% della retribuzione globale in atto; secondo semestre: 95% [...]; dal terzo semestre: 100% [...]; Durata 36 mesi: Primo anno: 90% [...]; dal secondo anno: 100%'. Art. 27.4: 24 months for levels I-III, 36 beyond level III (18 and 30 with a relevant diploma or degree, the same percentages up to the shorter end): tracks livelli_1_3 and livelli_4_8. The percentage reads the pay of the destination level with the allowances it applies to (retribuzione globale in atto).
-    
-    APPRENTICE SENIORITY: the aumenti periodici are abolished for every worker since the CCNL 2016-2018 (Art. 44, p. 34 of the CCNL 2024-2027), so an apprentice matures none (seniority_increments.apprentice_amount 0.00).
-    
-    COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei: a school of at least five sections, or fewer with nuclei of nido, or a nido of at least three nuclei; the run does not check it), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none. An apprentice has it at the percentage of the pay: art. 27.8 gives '90% della retribuzione globale in atto' and art. 40 (p. 32) counts the 'eventuali indennità aggiuntive e/o accessorie' among the elements of the monthly pay; art. 48 has it 'in aggiunta alla normale retribuzione mensile'. Paid whole it would be 2.00 to 12.00 a month more in the months at 90%.
-    
-    THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) at level VI are rested as 22 or 26 days in proportion to the hours done, and up to 40 hours of training out of the shift (art. 58) as permits agreed with the worker. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states.
-    
-    REALIGNMENT (annex 7, PDF pp. 91-92): a school that leaves another CCNL and signs the annex may pay, for six school years from 2025/2026 or four from 2026/2027, the table it had and 15% or 20% a year of the difference to this one. The old table is of another contract: this file does not hold the path and pays the whole table, so a school on it is out of the scope of the file.
-    
-    HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. READING: the clause has the sum 'inclusi i relativi oneri sociali' and also 'assoggettato al solo contributo di solidarietà pari al 10%'; the whole sum goes to the fund and the 10% is added, 0.70 a month more for the school than if it were inside; nothing changes for the worker. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. For a term made longer the caller states the last day first agreed (FixedTerm.first_term_ends_on): without it the run takes the term as never extended, and for one of two months made longer it posts 7.74 a month of employer cost that is not due.
-    
-    UNPAID LEAVE AFTER THE COMPORTO (art. 69 b, p. 46), asked by the worker within ten days of the end of the comporto, for six months or twelve in a strongly disabling illness: 'aspettativa non retribuita con diritto alla sola conservazione del posto di lavoro': our reading, no 13th, ferie nor TFR. Art. 93 counts the pay of who is ill in the TFR and does not name this leave: read so, the TFR would be 114.63 a month more at level VI.
-    
-    SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included, for the days INPS recognises. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/scuole-materne-fism.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/scuole-materne-fism/example.py"
-```
+| **Codice CNEL** | T271 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [🤖 Verificato da AI](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 112 su 112 |
+| **Ultimo controllo** | 26 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 160.
+
+| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **VIII** | 1.910,42 € | 1.955,38 € | +44,96 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=VIII&shown=1910.42+from+2026-09-01%3B+1955.38+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **VII** | 1.868,15 € | 1.912,11 € | +43,96 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=VII&shown=1868.15+from+2026-09-01%3B+1912.11+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **VI** | 1.699,55 € | 1.739,55 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=VI&shown=1699.55+from+2026-09-01%3B+1739.55+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **V** | 1.679,76 € | 1.719,76 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=V&shown=1679.76+from+2026-09-01%3B+1719.76+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **IV** | 1.592,55 € | 1.630,03 € | +37,48 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=IV&shown=1592.55+from+2026-09-01%3B+1630.03+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **III** | 1.543,18 € | 1.579,50 € | +36,32 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=III&shown=1543.18+from+2026-09-01%3B+1579.50+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **II** | 1.540,94 € | 1.577,20 € | +36,26 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=II&shown=1540.94+from+2026-09-01%3B+1577.20+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+| **I** | 1.482,85 € | 1.517,75 € | +34,90 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=I&shown=1482.85+from+2026-09-01%3B+1517.75+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [scuole-materne-fism: economic.pdf](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf), p. 3.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 1 mesi.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **I** | 0,00 € | 1° gennaio 2024 |
+| **II** | 0,00 € | 1° gennaio 2024 |
+| **III** | 0,00 € | 1° gennaio 2024 |
+| **IV** | 0,00 € | 1° gennaio 2024 |
+| **V** | 0,00 € | 1° gennaio 2024 |
+| **VI** | 0,00 € | 1° gennaio 2024 |
+| **VII** | 0,00 € | 1° gennaio 2024 |
+| **VIII** | 0,00 € | 1° gennaio 2024 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli I, II, III: livelli 1 3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 90% del livello finale |
+    | 6 | 12 | 95% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli IV, V, VI, VII, VIII: livelli 4 8"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 90% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 8 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare (2 clausole) | Annex 7 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | Art. 2, tabella [↗](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf) | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 51 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Retribuzione aggiuntiva stagionale | Art. 21.12 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Superminimo aziendale | Art. 14 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+
+??? note "Scatti e premi di anzianità: 5 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità (2 clausole) | Art. 46 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 46, CCNL 2021-2023 | calcolata |
+    | Scatti di anzianità | Arts. 40, 44 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Inquadramento e apprendistato: 6 clausole, 6 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (2 clausole) | Art. 27.8 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 34, dichiarazione congiunta [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Mansioni superiori | Art. 37 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Mansioni superiori | Art. 38 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Maturazione durante la prova | Art. 18 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 13 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Tredicesima (2 clausole) | Art. 49 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Orario, straordinari e turni: 10 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Art. 61 d [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Orario di lavoro (2 clausole) | Art. 56 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Ore aggiuntive docenti | Art. 57 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Straordinario | Art. 25 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Straordinario (5 clausole) | Art. 61 d [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Domeniche e festività: 5 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Festività (5 clausole) | Art. 65 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Ferie, permessi e congedi: 18 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 67 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 69 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 76 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 77 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Chiusura scolastica retribuita | Art. 59 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Congedo per servizio militare | Art. 75 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Ferie | Art. 64 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Permessi RLS | Annex 1, section 3 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi RLS | Annex 1, section B [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi per formazione | Art. 58 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi per studio | Art. 78 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 66 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi retribuiti | Art. 72 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi retribuiti | Art. 73 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 7 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 8 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 9 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+
+??? note "Malattia e infortunio: 5 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 70 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Malattia (4 clausole) | Art. 69 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Maternità, paternità e famiglia: 9 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Annex 6, section A(3) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di maternità | Annex 6, section B(6) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di maternità | Annex 6, section H [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di maternità | Art. 74 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di paternità | Annex 6, section D [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo parentale | Annex 6, section C(5) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo per malattia del figlio | Annex 6, section F [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Permessi per visite prenatali | Annex 6, section G [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Riposi per allattamento | Annex 6, section E [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 9 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di coordinamento (6 clausole) | Art. 48 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 50 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Vitto e alloggio | Art. 63 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+
+??? note "Part-time e contratti a termine: 7 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro intermittente | Annex 4, item 11 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Lavoro intermittente | Annex 4, item 5 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Part-time | Art. 23 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Part-time | Art. 52 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Prosecuzione oltre la scadenza (2 clausole) | Art. 21.6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Ratei del contratto a termine | Art. 21.10 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Fondi, previdenza e welfare: 8 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo pensione (3 clausole) | Annex 5, Art. 4 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Fondo pensione | Art. 54 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Fondo sanitario (2 clausole) | Art. 6 [↗](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf) | calcolata |
+    | Welfare aziendale (2 clausole) | Art. 5 [↗](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf) | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare | Art. 82 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Trattenuta disciplinare | Art. 82 d [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Trattenuta per sciopero (2 clausole) | Art. 12 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Trattenute sindacali | Art. 11 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+??? note "Fine del rapporto e TFR: 14 clausole, 14 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità in caso di decesso | Art. 90 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Indennità sostitutiva del preavviso | Art. 88 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Preavviso | Annex 4, item 13 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Preavviso | Art. 27.5 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Preavviso (6 clausole) | Art. 88 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Trattamento di fine rapporto (4 clausole) | Art. 93 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/scuole-materne-fism.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

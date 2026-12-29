@@ -1,228 +1,210 @@
 # CCNL Scuole Private Laiche (ANINSEI-Assoscuola)
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | 63.999 |
 |---|---|
-| **CNEL code** | `T231` |
-| **Sector** | istruzione privata laica |
-| **Family** | `istruzione-formazione` |
-| **Tax sector** | `terziario` |
-| **Last renewal** | 2024-06-15 |
-| **Workers** | 63,999 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 24 of 128 |
+| **Codice CNEL** | T231 |
+| **Ultimo rinnovo** | - |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 24 su 128 |
+| **Ultimo controllo** | 23 dicembre 2026 |
 
-[← Contracts index](index.md)
+## Minimo per livello
 
-??? note "Signatories"
-    - ANINSEI
-    - Assoscuola
-    - UIL Scuola RUA
-    - CONFSAL-SNALS
-    - ANIEF
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 165.
 
-## Coverage
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **VIII B** | 1.785,91 € | 1.819,62 € | +33,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VIII_B&shown=1785.91+from+2026-01-01%3B+1819.62+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VIII A** | 1.693,59 € | 1.725,56 € | +31,97 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VIII_A&shown=1693.59+from+2026-01-01%3B+1725.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VII** | 1.615,67 € | 1.646,17 € | +30,50 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VII&shown=1615.67+from+2026-01-01%3B+1646.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **VI** | 1.589,64 € | 1.619,64 € | +30,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VI&shown=1589.64+from+2026-01-01%3B+1619.64+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **V** | 1.589,64 € | 1.619,64 € | +30,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=V&shown=1589.64+from+2026-01-01%3B+1619.64+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **IV** | 1.491,38 € | 1.519,52 € | +28,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=IV&shown=1491.38+from+2026-01-01%3B+1519.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **III** | 1.419,45 € | 1.446,24 € | +26,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=III&shown=1419.45+from+2026-01-01%3B+1446.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **II** | 1.354,06 € | 1.379,61 € | +25,55 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=II&shown=1354.06+from+2026-01-01%3B+1379.61+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **I** | 1.322,51 € | 1.347,46 € | +24,95 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=I&shown=1322.51+from+2026-01-01%3B+1347.46+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
+**Fonte dei minimi:** [scuole-private-laiche-aninsei: tabelle retributive (CCNL-ANINSEI_2024-2027cd.pdf)](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf), p. 51.
 
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+## Scatti di anzianità
 
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
+Uno scatto ogni 1 mesi.
 
-## Assurance
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **I** | 0,00 € | 15 giugno 2024 |
+| **II** | 0,00 € | 15 giugno 2024 |
+| **III** | 0,00 € | 15 giugno 2024 |
+| **IV** | 0,00 € | 15 giugno 2024 |
+| **V** | 0,00 € | 15 giugno 2024 |
+| **VI** | 0,00 € | 15 giugno 2024 |
+| **VII** | 0,00 € | 15 giugno 2024 |
+| **VIII_A** | 0,00 € | 15 giugno 2024 |
+| **VIII_B** | 0,00 € | 15 giugno 2024 |
 
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 45 verified / 67 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
+## Apprendistato
 
-## Freshness
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-| | |
-|---|---|
-| **Last renewal** | 2024-06-15 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-01-01 |
+??? note "Per i livelli I, II, III, IV, V, VI, VII, VIII_A, VIII_B: professionalizzante 36"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 85% del livello finale |
+    | 12 | 24 | 90% del livello finale |
+    | 24 | 36 | 100% del livello finale |
+    | 36 | fine | 100% del livello finale |
 
-## Review history
+## Cosa prevede il contratto
 
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-29 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-02 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-02 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | gpt-6-sol (ai) | flagged |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** The monthly values of the levels against the primary tables (text layer).
+??? note "Paga base: 11 clausole, 7 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Parte II, Art. 16.a [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte II, Art. 19 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Parte II, Art. 22 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte II, Art. 23 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte II, Art. 27 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Minimo tabellare | Parte II, Art. 27 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Parte II, Art. 6 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Minimo tabellare | Parte II, Art. 63 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Parte II, Art. 7 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-    - 90 values found verbatim on the cited pages and marked verified; 0 left as they were (derived or not on a text page).
+??? note "Scatti e premi di anzianità: 9 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità (6 clausole) | Parte II, Art. 24 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Scatti di anzianità (3 clausole) | Parte II, Art. 24 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
-??? note "Review 2026-11-09: claude-opus-5-5"
-    **Scope:** Historic scatti, thirteenth and TFR, pp. 51, 53, 82.
+??? note "Inquadramento e apprendistato: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (3 clausole) | Parte II, Art. 9.7 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
-    No findings recorded.
+??? note "Tredicesima, quattordicesima e premi: 7 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato (2 clausole) | Parte I, Art. 21 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Tredicesima | Parte II, Art. 15 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Tredicesima (2 clausole) | Parte II, Art. 21 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Tredicesima | Parte II, Art. 21 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Tredicesima | Parte II, Art. 8.11 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Travel allowance: the clause located in the cited file by sha256.
+??? note "Orario, straordinari e turni: 28 clausole, 18 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro notturno | Parte II, Art. 38 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Orario di lavoro (8 clausole) | Parte II, Art. 33 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Orario di lavoro (3 clausole) | Parte II, Art. 33 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Orario di lavoro (2 clausole) | Parte II, Art. 33.b [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Ore di lavoro retribuite | Parte II, Art. 32 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Ore di lavoro retribuite (2 clausole) | Parte II, Art. 33.b [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Ore di lavoro retribuite | Parte II, Art. 33.c [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Riduzione oraria per solidarietà | Allegato 2, A.1 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Straordinario | Allegato 2, C.10 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Straordinario | Art. 38, PDF pp. 67-68 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Straordinario | Parte II, Art. 33.a [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Parte II, Art. 33.b [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Straordinario (4 clausole) | Parte II, Art. 38 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
 
-    - Applied: travel delegated to second-level bargaining.
+??? note "Domeniche e festività: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (2 clausole) | Parte II, Art. 38 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Domeniche e festività | Parte II, Art. 39 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
-??? note "Review 2026-11-29: claude-opus-5-5"
-    **Scope:** Art. 38 (PDF p. 68), holidays falling on a Sunday.
+??? note "Ferie, permessi e congedi: 23 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Parte II, Art. 15 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Ferie | Parte II, Art. 16.a [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Ferie (2 clausole) | Parte II, Art. 39 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Ferie | Parte II, Art. 8.11 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Permessi retribuiti (3 clausole) | Allegato 3, Parte I [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Allegato 3, Parte I.C.4 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Allegato 4, A.3-4 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 14 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte I, Art. 17 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte I, Art. 18 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Parte II, Art. 40 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte II, Art. 46 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte II, Art. 47 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte II, Art. 51 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte II, Art. 52 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Parte II, Art. 53 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Parte II, Art. 55 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Riposo compensativo | Parte II, Art. 34 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-    - The clause lists no holiday: by the maintainer's decision of 2026-11-29 'tutte le festività civili e religiose' are the national holidays and the patron (art. 39 declares it festivo), without Easter Sunday, with 4 November and without 4 October; a 26th of the retribuzione globale each.
+??? note "Malattia e infortunio: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Parte II, Art. 44 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Malattia | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Malattia | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Review 2026-12-02: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità | Parte II, Art. 48 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.
-    - Left out: travel: kind delegated applied by hand.
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Compenso per gli esami (2 clausole) | Parte II, Art. 25 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Indennità di funzione | Parte II, Art. 26 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Indennità di trasferta | Parte I, Art. 21 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Indennità di tutoraggio | Parte II, Art. 9.2 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Rimborso spese di viaggio | Allegato 4, A.4 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Vitto e alloggio | Parte II, Art. 19 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Vitto e alloggio | Parte II, Artt. 31-32 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Review 2026-12-02: claude-opus-5-5"
-    **Scope:** Art. 38 c. 8 (overtime coefficients, PDF p. 68) art. 21 (tredicesima, PDF p. 51) and art. 24 (salario di anzianità, pp. 58-59) of the CCNL ANINSEI 2024-2027, located in the cited file by sha256.
+??? note "Part-time e contratti a termine: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Clausole elastiche part-time | Parte II, Art. 16.c [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Lavoro supplementare | Parte II, Art. 16.b [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Lavoro supplementare | Parte II, Art. 29 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Lavoro supplementare | Parte II, Art. 33 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Lavoro supplementare | Parte II, Art. 33.a [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Lavoro supplementare | Parte II, Art. 35 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Proroga del contratto a termine (2 clausole) | Parte II, Art. 8.7 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-    - Corrected: the overtime is 25% weekday, 45% night, 50% holiday, 65% night holiday (coefficients 1,25, 1,45, 1,50, 1,65), not 35/40/50/60.
-    - The preserved salario di anzianità of earlier contracts is stated as an individual element.
+??? note "Fondi, previdenza e welfare: 8 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Assistenza sanitaria integrativa | Art. 12 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Enti bilaterali (3 clausole) | Art. 3 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Integrazione per contratto di solidarietà | Allegato 2, A.7 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Integrazione per contratto di solidarietà | Allegato 2, C.5 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Previdenza complementare (2 clausole) | Art. 10 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Review 2026-12-05: claude-opus-5-5"
-    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta disciplinare (2 clausole) | Parte II, Art. 69 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Trattenuta per sciopero | Art. 15 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Art. 16 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+??? note "Fine del rapporto e TFR: 12 clausole, 9 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Allegato 2, C.7 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Preavviso (4 clausole) | Parte II, Art. 57 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Preavviso | Parte II, Art. 57 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Preavviso | Parte II, Art. 57 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Preavviso | Parte II, Art. 60 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Trattamento di fine rapporto | Parte II, Art. 15 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Parte II, Art. 60 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Parte II, Art. 66 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Parte II, Art. 8.11 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
-??? note "Review 2026-12-22: claude-opus-5-6"
-    **Scope:** Art. 57 (PDF p. 78) and art. 66 (p. 82): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
+## Per saperne di più
 
-    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the computation of art. 2121 c.c., which holds the rateo. The amount does not change.
-
-??? note "Review 2026-12-23: gpt-6-sol"
-    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
-
-    - The clause computes the pay 'ai sensi dell'Art. 2121 CC' and does not name the 13th: its rateo rests on that article, which the model was not given.
-    - Silent on the indemnity in the TFR base: out of it, as the file has it by default.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Parte seconda, arts. 2, 5, 19, 27, 33 and 38 (PDF pp. 26, 32, 50, 54-55, 58-64 and 68): the hourly quota of each week; the pages of arts. 27 and 33 a) on the image.
-
-    - The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.
-    - The contract runs from 1 September 2024 (art. 2), not from 1 January 2024 as the coverage note said.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** Parte seconda, arts. 5 and 33 (PDF pp. 28-33 and 58-59): the levels whose staff has a week shorter than 38 hours.
-
-    - Added: the levels of each week, for the notice of a week not stated.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The Sunday of a worker who rests on another day: art. 38 (PDF pp. 67-68), page images.
-
-    - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, at night 65%.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `VIII_B` | Livello VIII B — quadro superiore con massima responsabilita gestionale | € 1,819.62 | 2027-01-01 |
-| `VIII_A` | Livello VIII A — quadro superiore, direttore o responsabile di sede | € 1,725.56 | 2027-01-01 |
-| `VII` | Livello VII — quadro intermedio, responsabile di plesso o coordinatore | € 1,646.17 | 2027-01-01 |
-| `VI` | Livello VI — docente coordinatore o tecnico senior con responsabilita | € 1,619.64 | 2027-01-01 |
-| `V` | Livello V — docente o impiegato di concetto con autonomia operativa | € 1,619.64 | 2027-01-01 |
-| `IV` | Livello IV — impiegato o tecnico di concetto | € 1,519.52 | 2027-01-01 |
-| `III` | Livello III — operatore specializzato, mansioni tecnico-pratiche | € 1,446.24 | 2027-01-01 |
-| `II` | Livello II — operatore qualificato, mansioni esecutive di supporto | € 1,379.61 | 2027-01-01 |
-| `I` | Livello I — personale ausiliario e operatore generico | € 1,347.46 | 2027-01-01 |
-
-## Seniority increments
-
-**Cadence:** every 1 months
-
-**Maximum:** 0 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `I` | € 0.00 |
-| `II` | € 0.00 |
-| `III` | € 0.00 |
-| `IV` | € 0.00 |
-| `V` | € 0.00 |
-| `VI` | € 0.00 |
-| `VII` | € 0.00 |
-| `VIII_A` | € 0.00 |
-| `VIII_B` | € 0.00 |
-
-## Apprenticeship
-
-**professionalizzante_36** (type: `percentage`)
-
-Destination levels: `I`, `II`, `III`, `IV`, `V`, `VI`, `VII`, `VIII_A`, `VIII_B`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | 0.85 | not applicable |
-| 12 | 24 | 0.90 | not applicable |
-| 24 | 36 | 1.00 | not applicable |
-| 36 | end of track | 1.00 | not applicable |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf | altro | 2024-06-15 | [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) |
-
-??? note "Coverage notes"
-    RENEWAL: CCNL signed 2024-06-15 by ANINSEI and Assoscuola with UIL Scuola RUA, CONFSAL-SNALS and ANIEF. Validity 01/09/2024-31/12/2027 (parte seconda, art. 2, PDF p. 26), normative part included. Economic effects from 01/01/2025.
-    
-    CONGLOBATED MINIMUMS (Art. 23): contingenza maturata al 30/11/1991 comprensiva dell'EDR e' inglobata nella retribuzione tabellare (Art. 22). Values are fully conglobated — no separate contingenza or EDR column.
-    
-    SALARY TABLE (Art. 22): four tranches. Carry-over base from old CCNL 2021-2023 dal 01/09/2023 applies from 2024-06-15 to 2024-12-31. All four tranches read directly from Art. 22 table in PDF (pdftotext -layout, pages 51-53).
-    
-    HOURLY DIVISOR (Art. 27, PDF pp. 54-55): 165 for the week of 38 hours, 156 for 36, 147 for 34, 139 for 32, 104 for 24, 78 for 18, by Employment.full_time_weekly_hours; 99.67 and 90.91 for the 23 and 21 conventional hours of the teachers on annual hours (Art. 33 b). Level VI takes 78 and level VII 90.91 without a week stated; for the other levels the run takes 38 hours, with a notice on levels II to V: state the week of the teachers of levels IV and V and of the educators. Their pay is the whole one of the level (Art. 19 proportions it to the week of Art. 33), so 24 or 18 hours are a full time, not a part time. Another week has no divisor and its hour is refused.
-    
-    ADDITIONAL MONTHS (Art. 21): 13 (tredicesima only, paid by 16 December).
-    
-    SALARIO DI ANZIANITA' (art. 24, PDF pp. 58-59): the hire-date cohort amounts are modelled. A worker who already had a salario di anzianità of earlier contracts adds it ('tale importo va ad incrementare quanto già percepito'): the caller states the preserved monthly balance of the scatti of 1997 as IndividualElement(code='pre_1998_scatti', absorbable=False, extra_months=True, tfr_relevant=True); it is not rebuilt from the 5% rate.
-    
-    APPRENTICESHIP (Art. 9.7): percentages 85/90/100% over 36 months confirmed from Art. 9.7 of ANINSEI CCNL 2024-2027 PDF. Destination level list not specified in available pages; all nine levels modelled as destinations (conservative assumption — no restriction applied). This may overstate eligible levels but never understates payroll cost.
-    
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/scuole-private-laiche-aninsei.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/scuole-private-laiche-aninsei/example.py"
-```
+- [Registro tecnico](register/scuole-private-laiche-aninsei.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)

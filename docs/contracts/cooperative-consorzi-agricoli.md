@@ -1,295 +1,224 @@
 # CCNL Cooperative e Consorzi Agricoli
 
-| | |
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
+| Lavoratori | circa 60.000 |
 |---|---|
-| **CNEL code** | `A016` |
-| **Sector** | cooperative e consorzi agricoli — impiegati e operai agricoli |
-| **Family** | `agricoltura` |
-| **Tax sector** | `agricoltura` |
-| **Last renewal** | 2024-07-19 |
-| **Workers** | ~60,000 |
-| **Ruleset version** | `2026.2` |
-| **Readiness** | 📝 Draft |
-| **Clauses modelled** | 17 of 141 |
-
-[← Contracts index](index.md)
-
-??? note "Signatories"
-    - AGCI-Agrital
-    - Confcooperative-Fedagripesca
-    - Legacoop-Agroalimentare
-    - FLAI-CGIL
-    - FAI-CISL
-    - UILA-UIL
-
-## Coverage
-
-Derived from the capability registry. The scenario features and the ones outside the input are the same for every contract: see the [capability matrix](capability-matrix.md).
-
-| | Core payroll path of a contract |
-|---|---|
-| ✅ | Every core capability is computed from bundled rules and request facts |
-| ⚠️ | The contract's data leave a core capability partial: see **Limits** |
-
-| | |
-|---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
-
-0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
-
-## Assurance
-
-| Axis | Value | What it says |
-|---|---|---|
-| **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 52 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
-
-## Freshness
-
-| | |
-|---|---|
-| **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-12-23 |
-| **Latest salary tranche** | 2027-02-01 |
-
-## Review history
-
-| Date | Reviewer | Outcome |
-|---|---|---|
-| 2026-10-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-05 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-08 | gpt-6-sol (ai) | confirmed |
-| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-14 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
-| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-06 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
-| 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
-| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
-
-??? note "Review 2026-10-14: claude-opus-5-5"
-    **Scope:** Second review of the agricoltura group: minimi conglobati of the eight levels in the four tranches, monthly payments, fixed-term operai and scatti, against the signed verbale of 19 July 2024.
-
-    - The 32 minimi match the signed All. n. 1 (p. 19, a scanned page read from the image; each tranche equals the one before plus the printed aumento): verified.
-    - 14 monthly payments: the verbale names the 13ma and 14ma for the operai a tempo indeterminato (p. 14) but restates no clause for the impiegati: derived, no longer assumed.
-    - Fixed-term operai are owed a terzo elemento of 30.44% instead of the monthly payments (p. 14): not modelled and not declared; now a limitation.
-    - Scatti are not in the verbale: derived. The file applies the impiegati maximum of 12 to the operai, whose maximum is 5; the note said so but did not block: now a limitation from the 6th biennale.
-
-??? note "Review 2026-10-18: claude-opus-5-5"
-    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
-
-    - Art. 34 - 13ma e 14ma mensilita' (p. 52): "La frazione di mese superiore a 15 giorni viene considerata come mese intero.". Match: more_than 15.
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** The seniority increments of the apprentices, Art. 24 - Apprendistato (PDF p. 40), found by a separate research session and checked again on the page.
-
-    - The apprentice has the treatment of the permanent staff: seniority_increments.apprentice_level_amount.
-
-??? note "Review 2026-11-05: claude-opus-5-5"
-    **Scope:** Artt. 49 and 61 (PDF pp. 67, 81) of the stesura of 3 August 2022, text layer.
-
-    - Operai: at most 5 increments, not the 12 of the impiegati; impiegati of levels 3, 4, 6, 7: 26.86, 24.79, 23.76, 22.21, not the operai amounts the file paid them.
-
-??? note "Review 2026-11-08: gpt-6-sol"
-    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
-
-    - operai_seniority_over_five: Art. 61 caps permanent operai at five biennial increments, not six at 144 months. The agreement already specifies cadence_months=24, maximum_count_by_category.operaio=5 and the 2006-07-01 category-specific amounts for levels 3–7. compensation/element/services.py passes worker_cat
-
-??? note "Review 2026-11-08: claude-opus-5-5"
-    **Scope:** Art. 60 of the verbale of 19 July 2024 (scanned pp. 14-15, read on the page images).
-
-    - Added parameters.fixed_term_pay for the OTD: hourly pay with the 30.44% terzo elemento and twelve monthly payments.
-    - Added the 8.63% TFR of art. 66 (stesura 2019-2023, p. 85) and took the terzo elemento out of the TFR base.
-    - Chiarimento a verbale p. 86: the overtime hours worked with 'costanza e continuità' accrue the TFR at the 8.63% of art. 66 (no other rate; an independent reading found no reference to the 10% of the CCNL operai agricoli): parameters.fixed_term_pay.overtime_tfr_rate 0.0863.
-
-??? note "Review 2026-11-14: claude-opus-5-5"
-    **Scope:** Art. 24 apprenticeship of the text signed 3 August 2022 (PDF p. 40), against the research of a separate model session.
-
-    - The file paid apprentices 100% of the destination level; art. 24 pays by under-classification. Tracks added; the impiegati skip of the 5th level and the seasonal track remain a limitation.
-
-??? note "Review 2026-11-15: claude-opus-5-5"
-    **Scope:** Comporto of several illnesses, against the research of a separate model session; quote checked on the source text.
-
-    - Added the comporto window of the CCNL.
-
-??? note "Review 2026-11-16: claude-opus-5-5"
-    **Scope:** Travel allowance: the clause located in the cited file by sha256.
-
-    - Applied: travel delegated to second-level bargaining.
-
-??? note "Review 2026-12-04: claude-opus-5-5"
-    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
-
-    - Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:night], bands[4:holiday], bands[5:night_holiday], bands[8:day_shift].
-    - Left out: bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind delegated applied by hand.
-
-??? note "Review 2026-12-06: claude-opus-5-5"
-    **Scope:** Art. 24 apprenticeship (impiegati progression, seasonal cycles) and the OTD salario integrativo and overtime TFR of artt. 58, 60 and 66, read on the signed texts of 3 August 2022 and 19 July 2024 by sha256 and physical page.
-
-    - The impiegati apprentices skip the 5th level (skipped_levels); the seasonal-cycle tracks of operai (3rd-5th) and impiegati (1st-4th) pay one level below for the first half, then the destination.
-    - The terzo elemento and the overtime TFR of an OTD include the salario integrativo the employer states as a second-level element.
-    - Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the impiegato apprentice to the 6th starts at the 7th; the seasonal operai apprentices keep the permanent treatment; the overtime hour is paid on the minimo and the salario integrativo, its maggiorazione on the minimo.
-    - Corrected: the overtime bands of art. 58 (operai 25% and 50%) and of art. 46 (impiegati 30% and 60%, on the elements of art. 48) by worker category.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Sickness integration of the operai (artt. 12 c), 62 and 63), read on the signed text of 19 July 2024 by sha256 and physical page.
-
-    - Corrected: the operai had no employer integration (0/0 from a secondary site); art. 63 sets 80% of the national plus integrative tabular daily wage of 1 February for the OTI and of the salario medio convenzionale for the OTD, paid by the cassa extra legem or, for a cooperative that is not a member, by the employer (art. 12 c), PDF p. 43: 'dal 31.12.2015 le cooperative che non aderiscono a una cassa extra-legem saranno tenute a corrispondere direttamente agli operai a tempo determinato le integrazioni di malattia e infortunio di cui agli articoli 62 e 63 del presente CCNL.').
-    - The OTI wage of 1 February is derived from the level minimum and the stated second-level elements, divided by 26 (art. 60, PDF p. 110).
-    - OTD quote (PDF p. 117): 'Per gli operai a tempo determinato, resta confermato che l’integrazione salariale da parte delle Casse extra legem medesime dovrà assicurare un trattamento minimo, tra indennità di legge (nazionale e regionale) ed integrazione, pari all’80% del salario medio convenzionale previsto dai decreti ministeriali.' The provincial salario medio convenzionale is not sourceable as bundle data for 2026: the caller states it as the contractual daily wage of the episode.
-    - Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): carenza days at 80%, no recognition condition, INPS share alone subtracted.
-    - Not changed here: the impiegati keep the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source), which art. 50 (PDF pp. 98-99) contradicts: full pay for 3, 5 or 6 months and half pay for as many by seniority (under 5, 5 to 10, over 10 years), summed over 12 months, the job kept 12 months in 18.
-
-??? note "Review 2026-12-10: claude-opus-5-5"
-    **Scope:** Sickness pay and comporto of the impiegati and quadri (art. 50 a)), read on the signed text of 19 July 2024 by sha256 and physical page.
-
-    - Corrected: the impiegati and quadri took the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source). Art. 50 a) (PDF p. 99): 'a) inferiore a 5 anni 3 3 / b) da 5 a 10 anni 5 5 / c) oltre i 10 anni 6 6' months of 'Corresponsione dello stipendio mensile' and 'di mezzo stipendio mensile', summed over 12 months.
-    - Comporto (PDF p. 98): 'Nei casi di infortunio non sul lavoro o di malattia l’impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell’arco degli ultimi 18 mesi.'
-    - Quadri: art. 50 is in the 'PARTE IMPIEGATI E QUADRI' (PDF p. 90); the same rule is set for them. No dirigenti in the scope of the CCNL (art. 1).
-    - Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the top band starts at 120 completed months.
-    - Residual: the engine INPS coverage table has no entry for the impiegati and quadri of agriculture, so the INPS share stays unknown (provisional notice); the worker receives the CCNL salary either way on full-pay days.
-    - Not changed: the 25% florovivaisti indemnity of art. 62 needs a sub-sector the bundle cannot select without making it a missing fact on every run.
-
-??? note "Review 2026-12-11: claude-opus-5-5"
-    **Scope:** Art. 39 of the 2024-2027 consolidated agreement and level qualification tables
-
-    - The full 2024-2027 consolidated agreement retains Art. 39: separate notice lengths for each cause and three level groups, beginning when communication is received.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** 4 October in the list of the holidays, print of July 2026, PDF p. 67.
-
-    - 4 October searched on 23 December 2026: the print of July 2026 (PDF p. 67, sha256 2a3ccfd2...) has a closed list of holidays without it.
-
-??? note "Review 2026-12-23: claude-opus-5-6"
-    **Scope:** The Sunday of a worker who rests on another day: art. 28 (PDF p. 67), art. 46 (PDF p. 94) and art. 58 (PDF p. 107), page images.
-
-    - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% for an operaio, 60% for an impiegato, at night 65%.
-
-## Salary table
-
-Latest effective values per level (monthly gross, EUR).
-
-| Level | Description | Base salary (monthly) | Effective from |
-|---|---|---:|:---:|
-| `1` | Livello 1° | € 2,303.40 | 2027-02-01 |
-| `2` | Livello 2° | € 2,070.77 | 2027-02-01 |
-| `3` | Livello 3° | € 1,906.06 | 2027-02-01 |
-| `4` | Livello 4° | € 1,772.31 | 2027-02-01 |
-| `5` | Livello 5° | € 1,685.38 | 2027-02-01 |
-| `6` | Livello 6° | € 1,636.55 | 2027-02-01 |
-| `7` | Livello 7° | € 1,518.40 | 2027-02-01 |
-| `np` | Area non professionalizzati | € 1,280.82 | 2027-02-01 |
-
-## Seniority increments
-
-**Cadence:** every 24 months
-
-**Maximum:** 12 increments
-
-| Level | Increment (monthly) |
-|---|---:|
-| `np` | € 0.00 |
-| `2` | € 29.44 |
-| `1` | € 33.05 |
-
-## Apprenticeship
-
-**professionalizzante (livelli 1-5)** (type: `under_classification`)
-
-Destination levels: `1`, `2`, `3`, `4`, `5`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | not applicable | 2 |
-| 12 | 24 | not applicable | 1 |
-| 24 | end of track | not applicable | 0 |
-
-**professionalizzante (livello 6)** (type: `under_classification`)
-
-Destination levels: `6`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | not applicable | 2 |
-| 12 | end of track | not applicable | 0 |
-
-**professionalizzante impiegati (livello 6)** (type: `under_classification`)
-
-Destination levels: `6`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | 12 | not applicable | 1 |
-| 12 | end of track | not applicable | 0 |
-
-**cicli stagionali operai (livelli 3-5)** (type: `under_classification`)
-
-Destination levels: `3`, `4`, `5`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-| 0 | end of track | not applicable | 0 |
-
-**cicli stagionali impiegati (livelli 1-4)** (type: `under_classification`)
-
-Destination levels: `1`, `2`, `3`, `4`
-
-| From month | Until month | Percentage | Under-level |
-|---:|---:|---:|---|
-| 0 | end of track | not applicable | 1 |
-| 0 | end of track | not applicable | 0 |
-
-## Known simplifications
-
-### CCNL-specific coverage notes
-
-Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-No CCNL-specific simplifications are recorded.
-
-### Engine-wide limitations
-
-Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
-
-## Sources
-
-| Document | Kind | Date | URL |
-|---|---|---|---|
-| Verbale di accordo 19/07/2024 All. n.1: tabelle retributive conglobate per 8 livelli (1-7+np), 4 tranches 2024-2027. Seniority: Art. 61 (operai) e Art. 49 (impiegati). Indennità funzione quadri Art. 45 rivisitata dal 01/08/2024. | tabella_retributiva | 2024-07-19 | [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf) |
-
-??? note "Coverage notes"
-    CCNL A016 — Cooperative e Consorzi Agricoli. Conglobated model. 8 livelli: np-7-6-5-4-3-2-1. Divisore 169, 14 mesi. 4 tranches: apr-2024, mag-2025, mag-2026, feb-2027.
-    
-    Quadri: i livelli 1Q e 2Q del precedente impianto corrispondono a livello 1° e 2° con aggiunta dell'indennità di funzione quadri (Art. 45): 1Q +EUR 180→230/mese, 2Q +EUR 125→160/mese dal 01/08/2024. Modellata come fixed_allowance a 14 mensilità su ciascun livello.
-    
-    APPRENTICE SENIORITY (Art. 24 - Apprendistato, p. 40 of https://www.uila.eu/web/wp-content/uploads/2022/04/03_08_2022-STESURA-CCNL-COOPERATIVE-AGRICOLE-2019-2023.pdf, sha256 586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b): 'A tutti gli apprendisti operai, in quanto lavoratori a tempo indeterminato si applicano le norme del CCNL relative a tale categoria pertanto agli stessi gli istituti contrattuali saranno corrisposti alle normali scadenze e non attraverso il terzo elemento. Analogamente agli apprendisti impiegati sarà garantito lo stesso trattamento previsto per gli altri impiegati a tempo indeterminato.' Reading: the apprentice matures the increments of the level, at its amounts (seniority_increments.apprentice_level_amount). The renewal of 19 July 2024 does not amend art. 24.
-    
-    APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
-    
-    COMPORTO OF SEVERAL ILLNESSES (Conservazione del posto, operai agricoli a tempo indeterminato, PDF p. 113, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): 'L'operaio agricolo a tempo indeterminato, nel caso di malattia o di infortunio non sul lavoro, ha diritto alla conservazione del posto per un periodo di 180 giorni, anche per più eventi, nell'arco degli ultimi 12 mesi.' Modelled as sickness_rules.comporto_windows: 180 days within the 12 months before the day; the 12 months of a grave oncological illness in 18 are not modelled.
-    
-    APPRENTICESHIP (art. 24, CCNL of 19 July 2024, PDF pp. 61-62 and 64-65, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; the same text in the stesura of 3 August 2022, pp. 40 and 42): professionalising destinations 1st-6th by under-classification (two levels below for 12 months, one below for 12, then the destination; the 6th after the first 12 months). The impiegati do not count the 5th level, 'riferito soltanto a qualifiche operaie' ('7°-6°-4°, 6°-4°-3°'; skipped_levels): the category is the stated worker category, a missing fact only for the destinations where it changes the level. Seasonal cycles ('più rapporti a tempo determinato', the fixed-term apprenticeship of D.Lgs. 81/2015 art. 44 c. 5): a fixed-term apprentice (Apprentice.fixed_term) is paid by the seasonal tracks, operai to the 3rd-5th and impiegati to the 1st-4th, 'a un livello inferiore a quello di arrivo per metà del periodo di apprendistato, successivamente [...] al livello di arrivo'. The half is read on Apprentice.programme_months and the months of apprenticeship service: the 'limite massimo di durata' of the apprenticeship runs on the service, the 48 months on the calendar 'dalla data di prima assunzione'. An impiegato to the 4th starts at the 6th, the 5th having only operai profiles (art. 19, PDF p. 54). An impiegato to the 6th starts at the 7th, not at the np area of the operai agricoli (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): two levels below the 6th falls outside the impiegati ladder). A fixed-term operaio apprentice of the seasonal cycles is paid as the permanent operai (monthly pay, extra months, leave, TFR over 13.5): art. 24 gives every apprentice operaio that treatment and 'Gli operai apprendisti a tempo determinato possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato' (PDF p. 65), the reading more favourable to the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).
-    
-    OTD (art. 60, PDF pp. 110-111, and art. 66 with its dichiarazioni a verbale, PDF pp. 119-120, of the CCNL of 19 July 2024, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; verbale of 19 July 2024, pp. 14-15): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% 'sull'insieme del minimo contrattuale nazionale conglobato e del salario integrativo', also on the salario of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional); no extra month and no leave pay accrue (parameters.fixed_term_pay). The salario integrativo is 'fissato in sede di contratto di II livello' (territoriale, di settore merceologico, aziendale o consortile, art. 3, PDF p. 14), which the bundle does not hold: the employer states it as EmployerProfile.second_level_elements (territorial or company, TFR-relevant), paid by the hour with the minimo; 'Sul salario integrativo si applica il terzo elemento' (TERZO_ELEMENTO include_territorial and include_company), and it joins the salario of the overtime TFR (fixed_term_pay.overtime_tfr_second_level). The ferie the OTD takes are hours not worked, unpaid: the terzo elemento is their 'mera anticipazione economica'. The overtime hour of the operai is paid on the minimo and the salario integrativo, its maggiorazione on the minimo (art. 60 'lavoro straordinario [...] su entrambe le voci salariali'; art. 58 'Le maggiorazioni [...] opereranno sulla retribuzione (minimo contrattuale nazionale conglobato)'; time_supplements.hourly_base_method minimo_e_secondo_livello, premium_base minimo_tabellare): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The night, holiday and shift supplements stay on the minimo.
-    
-    OVERTIME (art. 58, PDF p. 107, for the operai; art. 46, PDF p. 94, with art. 48, PDF pp. 95-96, for the impiegati; https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): operai 25% weekday, 50% holiday, impiegati 30% and 60%, by worker category (the bands of a category need Employment.category). The operai hour is paid on the minimo and the salario integrativo, the maggiorazione on the minimo; the impiegati hour and maggiorazione on the minimo, the minimo di stipendio integrativo and the seniority (OvertimeBand.hour_base and premium_base). The text lists no overtime at night: 50%, the rate of the lavoro notturno; overtime on a holiday night 65%, the rate of the lavoro festivo notturno (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The earlier bands (20%, 15%, 40%) came from a secondary source and were corrected.
-    
-
-## Raw data
-
-The contract file this page is generated from: [`agreement/cooperative-consorzi-agricoli.json`](https://github.com/lucas-puerari/ccnl-engine/blob/main/src/ccnl_engine/knowledge/agreement/cooperative-consorzi-agricoli.json).
-
-## Usage example
-
-```python
---8<-- "docs/examples/agreement/cooperative-consorzi-agricoli/example.py"
-```
+| **Codice CNEL** | A016 |
+| **Ultimo rinnovo** | 19 luglio 2024 |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 17 su 141 |
+| **Ultimo controllo** | 23 dicembre 2026 |
+
+## Minimo per livello
+
+Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+
+| Livello | Dal 1° maggio 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Errore? |
+|---|---:|---:|---:|---|
+| **1** | 2.269,24 € | 2.303,40 € | +34,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=1&shown=2269.24+from+2026-05-01%3B+2303.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.040,06 € | 2.070,77 € | +30,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=2&shown=2040.06+from+2026-05-01%3B+2070.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.877,79 € | 1.906,06 € | +28,27 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=3&shown=1877.79+from+2026-05-01%3B+1906.06+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.746,02 € | 1.772,31 € | +26,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=4&shown=1746.02+from+2026-05-01%3B+1772.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.660,38 € | 1.685,38 € | +25,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=5&shown=1660.38+from+2026-05-01%3B+1685.38+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.612,28 € | 1.636,55 € | +24,27 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=6&shown=1612.28+from+2026-05-01%3B+1636.55+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.495,88 € | 1.518,40 € | +22,52 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=7&shown=1495.88+from+2026-05-01%3B+1518.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **np** | 1.261,82 € | 1.280,82 € | +19,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=np&shown=1261.82+from+2026-05-01%3B+1280.82+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+
+**Fonte dei minimi:** [Verbale di accordo di rinnovo del CCNL per i dipendenti di cooperative e consorzi agricoli, 19 luglio 2024, firmato, con All. n. 1 (FLAI CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf), p. 19.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
+## Scatti di anzianità
+
+Uno scatto ogni 24 mesi, al massimo 12.
+
+| Livello | Scatto al mese | Dal |
+|---|---:|---|
+| **np** | 0,00 € | 1° aprile 2024 |
+| **2** | 29,44 € | 1° gennaio 1987 |
+| **1** | 33,05 € | 1° gennaio 1987 |
+
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 1, 2, 3, 4, 5: professionalizzante (livelli 1-5)"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello 6: professionalizzante (livello 6)"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | fine | come il livello finale |
+
+??? note "Per il livello 6: professionalizzante impiegati (livello 6)"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | un livello sotto |
+    | 12 | fine | come il livello finale |
+
+??? note "Per i livelli 3, 4, 5: cicli stagionali operai (livelli 3-5)"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+    | 0 | fine | come il livello finale |
+
+??? note "Per i livelli 1, 2, 3, 4: cicli stagionali impiegati (livelli 1-4)"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+    | 0 | fine | come il livello finale |
+
+## Cosa prevede il contratto
+
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Paga base: 16 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Elemento perequativo | Art. 3 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | All. n. 1 | calcolata |
+    | Minimo tabellare | All. n. 1 | non ancora calcolata |
+    | Minimo tabellare | Art. 48 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 48 | non ancora calcolata |
+    | Minimo tabellare | Art. 56 | non ancora calcolata |
+    | Minimo tabellare | Art. 60 | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Art. 60 | non ancora calcolata |
+    | Minimo tabellare | Preambolo | non ancora calcolata |
+    | Retribuzione nel periodo di prova | Art. 44 | non ancora calcolata |
+    | Retribuzione nel periodo di prova | Art. 55 | non ancora calcolata |
+    | Retribuzione per interruzione del lavoro | All. 9 | non ancora calcolata |
+    | Retribuzione per interruzione del lavoro (2 clausole) | Art. 59 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 6 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità (2 clausole) | Art. 49 | calcolata |
+    | Scatti di anzianità | Art. 49 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 61 | calcolata |
+    | Scatti di anzianità | Art. 61 | non ancora calcolata |
+
+??? note "Inquadramento e apprendistato: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato (4 clausole) | Art. 24 | calcolata |
+    | Mansioni superiori | Art. 21 | non ancora calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Premio di risultato | Art. 3 | non ancora calcolata |
+    | Quattordicesima | Art. 34 | non ancora calcolata |
+    | Tredicesima | Art. 34 | non ancora calcolata |
+
+??? note "Orario, straordinari e turni: 10 clausole, 10 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di turno | Art. 58 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 46 | calcolata, lettura da confermare |
+    | Lavoro notturno (3 clausole) | Art. 58 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 46 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 58 | calcolata, lettura da confermare |
+    | Straordinario | Arts. 28, 46 and 58, the same in the text 2024-2027, PDF pp. 67, 94 and 107 | calcolata |
+
+??? note "Domeniche e festività: 7 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività (3 clausole) | Art. 28 | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | Art. 46 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | Art. 58 | calcolata, lettura da confermare |
+
+??? note "Ferie, permessi e congedi: 25 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Aspettativa non retribuita | Art. 13 | non ancora calcolata |
+    | Aspettativa non retribuita (2 clausole) | Art. 30 | non ancora calcolata |
+    | Ferie | All. 7 | non ancora calcolata |
+    | Ferie (3 clausole) | Art. 29 | non ancora calcolata |
+    | Ferie | Art. 60 | calcolata, lettura da confermare |
+    | Permessi retribuiti | All. 6 | non ancora calcolata |
+    | Permessi retribuiti | Art. 12 | non ancora calcolata |
+    | Permessi retribuiti | Art. 22 | non ancora calcolata |
+    | Permessi retribuiti (9 clausole) | Art. 30 | non ancora calcolata |
+    | Permessi retribuiti | Art. 31 | non ancora calcolata |
+    | Permessi retribuiti | Art. 32 | non ancora calcolata |
+    | Permessi retribuiti | Art. 7 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 8 | non ancora calcolata |
+
+??? note "Malattia e infortunio: 21 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro (4 clausole) | Art. 50 | non ancora calcolata |
+    | Infortunio sul lavoro (4 clausole) | Art. 62 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 63 | non ancora calcolata |
+    | Malattia | Art. 12 | non ancora calcolata |
+    | Malattia | Art. 50 | calcolata |
+    | Malattia | Art. 50 | calcolata, lettura da confermare |
+    | Malattia (6 clausole) | Art. 62 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 63 | non ancora calcolata |
+
+??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo di maternità (2 clausole) | Art. 30bis | non ancora calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 11 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Art. 20bis | non ancora calcolata |
+    | Indennità di funzione | Art. 45 | calcolata |
+    | Indennità di funzione | Art. 45 | calcolata, lettura da confermare |
+    | Indennità di trasferimento | Art. 15 | non ancora calcolata |
+    | Indennità di trasporto | Art. 3 | non ancora calcolata |
+    | Indennità per lavori nocivi | Art. 3 | non ancora calcolata |
+    | Indennità professionale | Art. 20 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 15 | non ancora calcolata |
+    | Rimborso spese di trasferta | Art. 3 | non ancora calcolata |
+    | Vitto e alloggio | Art. 18 | non ancora calcolata |
+    | Vitto e alloggio | Art. 60 | non ancora calcolata |
+
+??? note "Part-time e contratti a termine: 8 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro supplementare | Art. 23 | non ancora calcolata |
+    | Lavoro supplementare | Art. 46 | non ancora calcolata |
+    | Lavoro supplementare | Art. 58 | non ancora calcolata |
+    | Part-time | Art. 23 | non ancora calcolata |
+    | Retribuzione a tempo determinato | All. 9 | non ancora calcolata |
+    | Retribuzione a tempo determinato | Art. 56 | non ancora calcolata |
+    | Retribuzione a tempo determinato | Art. 60 | calcolata |
+    | Retribuzione a tempo determinato | Art. 60 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 12 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali (2 clausole) | All. 5 | non ancora calcolata |
+    | Enti bilaterali | All. 6 | non ancora calcolata |
+    | Enti bilaterali | Art. 11 | non ancora calcolata |
+    | Enti bilaterali (3 clausole) | Art. 12 | non ancora calcolata |
+    | Previdenza complementare (4 clausole) | Art. 12 | non ancora calcolata |
+    | Sostegno alla retribuzione | Art. 64 | non ancora calcolata |
+
+??? note "Fine del rapporto e TFR: 15 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennizzo per cessazione anticipata | Art. 37 | non ancora calcolata |
+    | Preavviso | Art. 39 | calcolata |
+    | Preavviso (2 clausole) | Art. 39 | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | Art. 39 | non ancora calcolata |
+    | Trattamento di fine rapporto | All. 8 | non ancora calcolata |
+    | Trattamento di fine rapporto (3 clausole) | Art. 36 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 53 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 66 | calcolata |
+    | Trattamento di fine rapporto | Art. 66 | non ancora calcolata |
+
+## Per saperne di più
+
+- [Registro tecnico](register/cooperative-consorzi-agricoli.md): fonti, controlli e limiti.
+- [Tutti i contratti](index.md)
