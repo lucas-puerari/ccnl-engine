@@ -548,6 +548,52 @@ def test_lapidei_starts_in_july_and_excludes_enhanced_months() -> None:
     assert amounts["absence_integration_item"] == ("intg", Decimal("173.33"))
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
+@pytest.mark.parametrize(
+    ("born", "prior", "single", "inps", "top_up"),
+    [
+        # 30% of 2,400 x 13/12 / 30 = 86.67, 10 days; the other 70%.
+        (date(2022, 1, 1), 0, False, "260.00", "606.67"),
+        # The 90 days of the clause before are used up, six months are not.
+        (date(2022, 1, 1), 90, False, "260.00", "606.67"),
+        # 5 days are left of 180.
+        (date(2022, 1, 1), 175, False, "260.00", "303.33"),
+        (date(2022, 1, 1), 180, False, "260.00", None),
+        # A month the law pays at 80% is topped up too.
+        (date(2026, 6, 1), 0, False, "693.33", "173.33"),
+        # Letter c) of art. 32 c. 1 is not in the clause.
+        (date(2022, 1, 1), 0, True, "260.00", None),
+    ],
+    ids=["whole", "after-ninety", "cap", "used-up", "enhanced", "single"],
+)
+def test_lapidei_tops_up_to_the_whole_from_2027(
+    born: date, prior: int, single: bool, inps: str, top_up: str | None
+) -> None:
+    """Art. 52 of the 2026 renewal: 100% for six months from 1 January 2027."""
+    leave = ParentalLeaveEvent(
+        date(2027, 1, 1),
+        date(2027, 1, 10),
+        born,
+        _NOTHING,
+        single_parent=single,
+        parental_base_pay=_FEBRUARY,
+        topped_up_days_before=prior,
+    )
+    amounts = _amounts(
+        _run(
+            leave,
+            year=2027,
+            month=1,
+            ccnl_id="materiali-costruzione-lapidei-confapi",
+            level_code="8",
+        )
+    )
+
+    assert amounts["maternity_item"] == ("inps", Decimal(inps))
+    found = amounts.get("absence_integration_item")
+    assert found == (None if top_up is None else ("intg", Decimal(top_up)))
+
+
 def test_the_leave_ends_before_the_child_is_fourteen() -> None:
     """Art. 32 c. 1: the leave is due in the first fourteen years."""
     leave = ParentalLeaveEvent(
