@@ -28,9 +28,11 @@
       "discriminant": "cashout_exception",
       "rule": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 c. 15 e dichiarazione n. 7, PDF p. 61, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_certified_termination_cashout"
+      ],
+      "remediation": "2024 Art. 95(15), declaration 7, pp. 112-113; only certified impossibility pays sequence salary / 30 per accrued day."
     },
     {
       "id": "annual_leave_full_time",
@@ -43,9 +45,11 @@
       "discriminant": "full_time",
       "rule": "La durata delle ferie è di 32 giorni lavorativi",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 cc. 1-2, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements"
+      ],
+      "remediation": "2024 Art. 95(2), p. 111, and sequence Art. 2, p. 2: six-day 32/12; five-day 28/12."
     },
     {
       "id": "annual_leave_new_hire_five_days",
@@ -58,9 +62,11 @@
       "discriminant": "new_hire_five_days",
       "rule": "a 28 e 26, comprensivi delle due giornate",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 cc. 3-5, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements"
+      ],
+      "remediation": "2024 Art. 95(3-5), p. 111: first-three-year five-day 26/12; six-day 30/12."
     },
     {
       "id": "annual_leave_no_cashout",
@@ -73,9 +79,11 @@
       "discriminant": "no_cashout",
       "rule": "la mancata fruizione non dà luogo alla",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 95 c. 9, PDF p. 114, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_certified_termination_cashout"
+      ],
+      "remediation": "2024 Art. 95(9,15), p. 112: no payment in ordinary leave; exceptional certified termination cashout only."
     },
     {
       "id": "annual_leave_normal_pay",

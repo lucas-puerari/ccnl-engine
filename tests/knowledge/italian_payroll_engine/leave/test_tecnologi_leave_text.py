@@ -1,0 +1,106 @@
+"""Technologist leave: sequence Art. 2, PDF p. 2; 2024 Art. 95, pp. 111-113.
+
+The sequence alone fixes pay: EUR 2,878.15 per month from 1 March 2026.
+The 2024 university leave provisions govern legal entitlement, not salary.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER
+
+pytestmark = pytest.mark.census("universita-tecnologi-aran")
+
+
+def _run(
+    hired: date, week: int = 5, *, eligible: bool | None = None, end: bool = False
+):
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="universita-tecnologi-aran",
+                level_code="TECNOLOGO",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(
+                    hired,
+                    date(2026, 3, 31) if end else None,
+                    ended_by=TerminationCause.RESIGNATION if end else None,
+                    leave_cashout_eligible=eligible,
+                ),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                full_time_week_days=week,
+                pension_fund=NoPensionFund(),
+                roles=frozenset(),
+            ),
+            employer=EMPLOYER,
+            facts=PeriodFacts(events=()),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("hired", "week", "days"),
+    [
+        (date(2020, 1, 1), 6, 32),
+        (date(2026, 1, 1), 6, 30),
+        (date(2020, 1, 1), 5, 28),
+        (date(2026, 1, 1), 5, 26),
+    ],
+)
+def test_six_and_five_day_entitlements(hired: date, week: int, days: int) -> None:
+    """Art. 95(2-5): monthly credits are 32/12, 30/12, 28/12 and 26/12."""
+    result = _run(hired, week)
+    balance = result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
+    assert balance.accrued == Decimal(days) / 12
+    assert not any(
+        str(item.item_id).startswith("leave_ferie_") for item in result.pay_items
+    )
+
+
+def test_certified_termination_cashout() -> None:
+    """Art. 95(9,15), declaration 7: 2878.15 * 26 / 12 / 30 = EUR 207.87.
+
+    Monthly salary divided by thirty is a derived valuation, not a quoted rate.
+    Certification is a caller fact; neither resignation nor unused days suffice.
+    """
+    for eligible, expected in (
+        (None, Decimal(0)),
+        (False, Decimal(0)),
+        (True, Decimal("207.87")),
+    ):
+        result = _run(date(2026, 3, 1), eligible=eligible, end=True)
+        paid = sum(
+            (
+                item.amount
+                for item in result.pay_items
+                if str(item.item_id).startswith("leave_ferie_")
+            ),
+            Decimal(0),
+        )
+        assert paid == expected
+        assert any(
+            issue.code == "leave_cashout_eligibility_not_declared"
+            for issue in result.issues
+        ) == (eligible is not True)
