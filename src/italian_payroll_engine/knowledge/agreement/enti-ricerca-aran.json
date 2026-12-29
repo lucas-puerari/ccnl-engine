@@ -3884,7 +3884,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e492b5e442e3e5a049b3fe8a7fae76e6981d167a93563e0bc396dd9008e20e37",
+    "source_hash": "0ceb9bd927943b9f7cd4405636e85a7e2b682d5ef6f3c0c0437fbe512f58a417",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4047,7 +4047,29 @@
           "transformation": "Monthly proportional accrual for fixed-term staff under 2024 art. 142 c. 1(a), with earlier public service counted for the three-year ceiling."
         }
       },
-      "vertical_week_prorated": true
+      "vertical_week_prorated": true,
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "149-150",
+            "section": "Art. 125 c. 1 and joint declaration 8",
+            "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro"
+          },
+          "transformation": "At cessation the caller certifies inability to take leave not attributable to the worker. Price each day with the existing monthly / 30 daily wage convention, a derived worker-favourable reading rather than an explicit cashout rate."
+        },
+        "requires_cashout_eligibility": true
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

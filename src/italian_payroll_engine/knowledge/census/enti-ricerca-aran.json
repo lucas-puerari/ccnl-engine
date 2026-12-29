@@ -82,11 +82,13 @@
         "section": "Art. 125, comma 1"
       },
       "discriminant": "payout_at_termination",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 125 c. 1 p. 149: up to EUR 2,170.13/month of leave at stake; no service-prevented eligibility or research termination payout basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_probation_exit",
@@ -97,11 +99,13 @@
         "section": "Art. 124, comma 9 (replaces Art. 4, comma 9)"
       },
       "discriminant": "probation_exit",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/italian_payroll_engine/leave/settlement/decision.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.termination.requires_cashout_eligibility",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 124 c. 9 p. 149 omits the former automatic probation leave payout; art. 125 c. 1 still allows service-prevented payouts, but no eligibility or pay basis is implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ricerca_cashout_text.py::test_termination_pays_only_certified_leave"
+      ],
+      "remediation": "2024 Art. 125 c. 1 and joint declaration 8 pp. 149-150: only employer-certified inability not attributable to the worker pays accrued leave on cessation. Art. 124 c. 9 p. 149 grants no automatic probation exception. A level VI month of 2.5 days at EUR 2,170.13 / 30 pays EUR 180.84 when eligible (derived by-30 convention)."
     },
     {
       "id": "annual_leave_radiation_recovery",

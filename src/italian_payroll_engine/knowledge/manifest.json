@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "e492b5e442e3e5a049b3fe8a7fae76e6981d167a93563e0bc396dd9008e20e37",
+      "source_hash": "0ceb9bd927943b9f7cd4405636e85a7e2b682d5ef6f3c0c0437fbe512f58a417",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"
@@ -3438,7 +3438,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1ec042de9231f2ff09f714fc641e59fbcd55ceb4e4db2baf4b50c138c92f893d",
+      "source_hash": "2b097a990c13babf0ce4c52cdb211a75b436d8c55817124dba5cf15dc5c5b20e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/enti-ricerca-aran.json.gz",
