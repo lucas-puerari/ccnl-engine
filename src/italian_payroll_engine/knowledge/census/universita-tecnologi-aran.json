@@ -1286,9 +1286,11 @@
       "discriminant": "reserved_competition_personal_allowance",
       "rule": "mantiene, a titolo di assegno ad personam riassorbibile, la differenza tra lo",
       "calculation": "ad_personam",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the caller-provided previous pay including matured differentials; compute and then absorb the protected personal allowance on subsequent tabellare increases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_personal_text.py::test_reserved_competition_personal_difference_against_march_increase"
+      ],
+      "remediation": "Sequence art. 7(1), PDF p. 7: caller supplies earlier salary including matured differentials; personal excess over table A first band is an absorbable IndividualElement. The March increase of 2026 B1 PDF p. 21 reduces the caller-stated excess, without inventing their past salary."
     },
     {
       "id": "salary_step_conditional_positive_evaluation",
