@@ -9,6 +9,7 @@ from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
 from ccnl_engine.compensation.presence.rules import rates_of
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import QUADRO_ROLE
+from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -109,6 +110,38 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             "(an empty set for none)"
         ),
         status=CalculationStatus.INCOMPLETE,
+        fact=ROLES_FACT,
+    )
+
+
+def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Explain an unpaid allowance restricted to a fixed-term appointment.
+
+    Returns:
+        A provisional notice if the required appointment is not stated.
+    """
+    if not isinstance(ctx.request.contract_type, FixedTerm):
+        return None
+    missing = [
+        a
+        for a in ctx.contract.level.fixed_allowances
+        if a.fixed_term_role is not None
+        and a.fixed_term_role not in (ctx.request.roles or frozenset())
+        and a.monthly.applies_on(ctx.contract.tctx.competence)
+    ]
+    if not missing:
+        return None
+    names = ", ".join(sorted(a.code for a in missing))
+    return CalculationIssue(
+        code="fixed_term_appointment_allowance",
+        capability="base_salary",
+        message=(
+            f"{names} requires the school_annual_or_june_appointment role on a "
+            "fixed-term appointment: CCNL Scuola 2006-2009 art. 82 c. 5 "
+            "restricts CIA to annual vacancies and appointments through June; "
+            "no CIA is paid without that appointment"
+        ),
+        status=CalculationStatus.PROVISIONAL,
         fact=ROLES_FACT,
     )
 

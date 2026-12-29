@@ -8018,9 +8018,10 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_role": "school_annual_or_june_appointment"
         },
         {
           "code": "ATA_POSITION_COLLABORATOR",
@@ -8090,21 +8091,20 @@
         }
       },
       "hourly_base_provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2019-2021",
-            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Scuola 2006-2009, 29 November 2007",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
-            "published_on": "2024-01-18",
-            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
-          "page": "32",
-          "section": "Art. 24 c. 1 lett. c)",
-          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          "page": "53",
+          "section": "Art. 51 c. 1",
+          "quote": "L’orario ordinario di lavoro è di 36 ore, suddivise in sei ore continuative"
         },
-        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "transformation": "Derived monthly divisor: 36 weekly ATA hours x 52 weeks / 12 months = 156 hours. The hourly tabellare is monthly tabellare / 156; art. 24 c. 1 lett. c of 2019-2021 is a fine cap, not an hourly divisor.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
@@ -8636,9 +8636,10 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_role": "school_annual_or_june_appointment"
         },
         {
           "code": "ATA_POSITION_OPERATOR",
@@ -8708,21 +8709,20 @@
         }
       },
       "hourly_base_provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2019-2021",
-            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Scuola 2006-2009, 29 November 2007",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
-            "published_on": "2024-01-18",
-            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
-          "page": "32",
-          "section": "Art. 24 c. 1 lett. c)",
-          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          "page": "53",
+          "section": "Art. 51 c. 1",
+          "quote": "L’orario ordinario di lavoro è di 36 ore, suddivise in sei ore continuative"
         },
-        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "transformation": "Derived monthly divisor: 36 weekly ATA hours x 52 weeks / 12 months = 156 hours. The hourly tabellare is monthly tabellare / 156; art. 24 c. 1 lett. c of 2019-2021 is a fine cap, not an hourly divisor.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
@@ -9254,9 +9254,10 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_role": "school_annual_or_june_appointment"
         },
         {
           "code": "ATA_POSITION_FIRST",
@@ -9366,21 +9367,20 @@
         }
       },
       "hourly_base_provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2019-2021",
-            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Scuola 2006-2009, 29 November 2007",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
-            "published_on": "2024-01-18",
-            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
-          "page": "32",
-          "section": "Art. 24 c. 1 lett. c)",
-          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          "page": "53",
+          "section": "Art. 51 c. 1",
+          "quote": "L’orario ordinario di lavoro è di 36 ore, suddivise in sei ore continuative"
         },
-        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "transformation": "Derived monthly divisor: 36 weekly ATA hours x 52 weeks / 12 months = 156 hours. The hourly tabellare is monthly tabellare / 156; art. 24 c. 1 lett. c of 2019-2021 is a fine cap, not an hourly divisor.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
@@ -13228,9 +13228,10 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "fixed_term_role": "school_annual_or_june_appointment"
         },
         {
           "code": "DSGA_FIXED",
@@ -13303,21 +13304,20 @@
         }
       },
       "hourly_base_provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ir-2019-2021",
-            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Scuola 2006-2009, 29 November 2007",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
-            "published_on": "2024-01-18",
-            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
-          "page": "32",
-          "section": "Art. 24 c. 1 lett. c)",
-          "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          "page": "53",
+          "section": "Art. 51 c. 1",
+          "quote": "L’orario ordinario di lavoro è di 36 ore, suddivise in sei ore continuative"
         },
-        "transformation": "Art. 24 sets four hours of pay. Art. 51 c. 1 of the 2007 school agreement sets 36 weekly ATA hours; the monthly divisor in parameters is 36 x 52 / 12 = 156. The contractual tabellare is the hourly base.",
+        "transformation": "Derived monthly divisor: 36 weekly ATA hours x 52 weeks / 12 months = 156 hours. The hourly tabellare is monthly tabellare / 156; art. 24 c. 1 lett. c of 2019-2021 is a fine cap, not an hourly divisor.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-29T11:22:17.690147+00:00",
@@ -13400,7 +13400,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "8131b25bc912498e0c16c99f88d189a221527e6707f05ee155f9ecbadaf766b0",
+    "source_hash": "de49a39473bffdaec6f252cc131ce34e8ab6ab7e5765e9c9d9e3f4f9360ea14f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14875,7 +14875,8 @@
                   "day_until": 91,
                   "integration_rate": "0.5"
                 }
-              ]
+              ],
+              "pay_year_start_month": 9
             }
           ]
         },
@@ -14900,7 +14901,7 @@
             "verification_status": "unverified",
             "effective_from": "2007-11-29"
           },
-          "note": "Annual and June school appointments: first 30 days full, next 60 days half, up to 270 days job retention without further pay. Short appointments: 30 days at half pay within the contract. The caller states the actual type of school appointment as a role."
+          "note": "CCNL 2019-2021 art. 35 cc. 3-4 PDF p. 56: nine months of protection across three school years; the first month at full and next two at half pay reset each 1 September. The caller states the annual or June appointment role."
         },
         "service_cause_full_pay": true,
         "service_cause_provenance": {
@@ -15050,7 +15051,7 @@
           "section": "Art. 23 c. 1",
           "quote": "2 mesi per dipendenti con anzianità di servizio fino a 5 anni; 3 mesi per dipendenti con anzianità di servizio fino a 10 anni; 4 mesi per dipendenti con anzianità di servizio oltre 10 anni."
         },
-        "transformation": "Notice for an indefinite school employment: two months through five years, three through ten, four thereafter; the 2025-2027 Art. 4 updates salary, not notice."
+        "transformation": "Notice for an indefinite school employment: two months through five years, three through ten, four thereafter; the 2025-2027 Art. 4 updates salary, not notice. Art. 23 c. 1 (PDF p. 34) says \"In tutti i casi in cui il presente contratto prevede la risoluzione del rapporto con preavviso\": the same 2/3/4-month bands apply to resignations and dismissals."
       }
     },
     "fine_caps": [

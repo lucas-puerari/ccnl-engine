@@ -211,7 +211,7 @@ def _resolve_chain(
             bonus = maxed_bonus(ccnl.parameters.seniority_increments, seniority, as_of)
             chain = replace(chain, seniority=chain.seniority + bonus)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
-    chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
+    chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm), roles)
     chain = chain.for_apprentice(isinstance(contract_type, Apprentice))
     return _part_time(ccnl, chain, weekly_hours, full_time_weekly_hours), scaling
 

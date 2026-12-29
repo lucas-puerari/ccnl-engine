@@ -210,6 +210,7 @@ class Allowance(BaseModel):
     in_service_on: date | None = None
     legacy_section: bool | None = None
     permanent_only: bool = False
+    fixed_term_role: str | None = None
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
     territorial: bool = False

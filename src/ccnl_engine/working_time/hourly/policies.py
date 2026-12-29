@@ -43,6 +43,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.provenance.ruleset.models import VerificationStatus
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
 from ccnl_engine.working_time.hourly.base import HourlyBase
@@ -195,7 +196,15 @@ class HourlyTerms:
             or self.chain is None
             or supplements is None
             or record is None
-            or record.status is not ProvenanceStatus.VERIFIED
+            or not (
+                record.status is ProvenanceStatus.VERIFIED
+                or (
+                    record.status is ProvenanceStatus.DERIVED
+                    and record.extraction is not None
+                    and record.extraction.verification_status
+                    is VerificationStatus.VERIFIED
+                )
+            )
         ):
             return f"the CCNL ({self.ruleset}) has no verified hourly base"
         week = supplements.hourly_divisor_weekly_hours

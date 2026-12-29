@@ -133,7 +133,7 @@ def test_2027_ata_cia_from_replacement_table(level: str, expected: str) -> None:
 
 
 def test_temporary_ata_cia_partial_month() -> None:
-    """Art. 82 cc. 5, 7-8 p. 75: 15 service days x 88.80 / 30 = 44.40."""
+    """Art. 82 c. 5 PDF p. 75: a 15-day substitute earns no CIA."""
     hired = date(2026, 3, 1)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -161,4 +161,5 @@ def test_temporary_ata_cia_partial_month() -> None:
             if item.item_id.startswith("allowance_CIA_")
         ),
         Decimal(0),
-    ) == Decimal("44.40")
+    ) == Decimal(0)
+    assert any("art. 82 c. 5" in issue.message for issue in result.issues)

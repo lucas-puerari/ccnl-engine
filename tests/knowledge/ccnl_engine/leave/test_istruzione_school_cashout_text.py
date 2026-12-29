@@ -78,5 +78,10 @@ def test_declared_non_attributable_impossibility_pays() -> None:
 
 @pytest.mark.parametrize(("fixed", "probation"), [(True, False), (False, True)])
 def test_eligible_short_term_or_probation_exit(fixed: bool, probation: bool) -> None:
-    """Art. 35 c. 2 p. 54 and older Art. 45 c. 7 p. 49: 2.5 x 1603.39/30."""
-    assert _paid(_end(True, fixed=fixed, probation=probation)) == Decimal("133.62")
+    """Art. 82 c. 5 PDF p. 75 denies CIA to a short fixed-term worker.
+
+    Fixed term: 2.5 x EUR 1,514.59 / 30 = EUR 126.22; permanent
+    probation: 2.5 x (EUR 1,514.59 + EUR 88.80) / 30 = EUR 133.62.
+    """
+    expected = "126.22" if fixed else "133.62"
+    assert _paid(_end(True, fixed=fixed, probation=probation)) == Decimal(expected)

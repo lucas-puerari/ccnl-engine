@@ -45,7 +45,9 @@ def _pay(
     earlier_days: int = 0,
     therapy: bool = False,
     probation: bool = False,
+    school_year_reset: bool = False,
 ) -> Decimal:
+    sick_on = date(2026, 9 if school_year_reset else 2, 1)
     hired = (
         date(2026, 2, 1) - timedelta(days=earlier_days)
         if earlier_days
@@ -55,8 +57,8 @@ def _pay(
     )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 2),
-            payment_date=date(2026, 2, 27),
+            run=PayrollRun.regular(2026, sick_on.month),
+            payment_date=date(2026, sick_on.month, 27),
             employment=Employment(
                 ccnl_id="istruzione-ricerca-aran",
                 roles=roles,
@@ -69,7 +71,7 @@ def _pay(
                 ),
                 employment_period=EmploymentPeriod(
                     hired,
-                    date(2026, 6, 30)
+                    date(2027 if school_year_reset else 2026, 6, 30)
                     if "school_annual_or_june_appointment" in roles
                     else date(2026, 3, 31)
                     if fixed
@@ -87,8 +89,8 @@ def _pay(
                 events=(
                     SicknessEpisode(
                         "illness",
-                        date(2026, 2, 1),
-                        date(2026, 2, 28),
+                        sick_on,
+                        date(2026, sick_on.month, 30 if school_year_reset else 28),
                         hospital_stays=(),
                         serious_illness=therapy,
                         short_absence_exempt=False,
@@ -105,8 +107,8 @@ def _pay(
                         sickness_episodes=(
                             SicknessEpisode(
                                 "prior",
-                                date(2026, 2, 1) - timedelta(days=earlier_days),
-                                date(2026, 1, 31),
+                                sick_on - timedelta(days=earlier_days),
+                                sick_on - timedelta(days=1),
                                 hospital_stays=(),
                                 serious_illness=False,
                                 short_absence_exempt=False,
@@ -121,8 +123,8 @@ def _pay(
     )
     amounts = {str(item.item_id): item.amount for item in result.pay_items}
     return (
-        amounts["base_salary_2026-02-regular"]
-        + amounts["allowance_CIA_2026-02-regular"]
+        amounts[f"base_salary_2026-{sick_on.month:02d}-regular"]
+        + amounts.get(f"allowance_CIA_2026-{sick_on.month:02d}-regular", Decimal(0))
         - sum((v for k, v in amounts.items() if k.endswith("_abs")), Decimal(0))
         + sum(
             (v for k, v in amounts.items() if k.endswith(("_crnz", "_intg"))),
@@ -159,14 +161,25 @@ def test_annual_school_appointment_second_and_fourth_months() -> None:
     assert _pay(role, True, fixed=True, earlier_days=90) == Decimal(0)
 
 
+def test_annual_school_appointment_resets_pay_not_protection_in_september() -> None:
+    """Art. 35 cc. 3-4 PDF p. 56 resets the full month each September.
+
+    September's EUR 1,514.59 base plus EUR 88.80 CIA less EUR 29.60
+    (the ten-day accessory cut) = EUR 1,573.79, not EUR 786.90.
+    """
+    role = frozenset({"school_annual_or_june_appointment"})
+    pay = _pay(role, True, fixed=True, earlier_days=30, school_year_reset=True)
+    assert pay == Decimal("1573.79")
+
+
 def test_short_school_appointment_first_month_half() -> None:
     """The short appointment pays half in the first month.
 
-    Art. 35 c. 6 p. 54: 50% x (1,514.59 + 88.80) = 801.70;
-    less 10/30 x 88.80 x 50% = 14.80, leaves EUR 786.90.
+    Art. 35 c. 6 PDF p. 56: 50% x EUR 1,514.59 = EUR 757.30.
+    Art. 82 c. 5 PDF p. 75 denies CIA to this short ATA appointment.
     """
     assert _pay(frozenset({"school_short_appointment"}), True, fixed=True) == Decimal(
-        "786.90"
+        "757.30"
     )
 
 

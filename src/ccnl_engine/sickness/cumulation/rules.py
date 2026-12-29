@@ -138,7 +138,11 @@ class CumulativeTreatment:
             ``window_days``; a window's sick days without a chain.
         """
         if self.cumulation.reset_after_days is None:
-            window = self.window_days(day, self.band.pay_window_months)
+            if (month := self.band.pay_year_start_month) is not None:
+                year = day.year - (day.month < month)
+                window = self._sick_days_from(date(year, month, 1), day)
+            else:
+                window = self.window_days(day, self.band.pay_window_months)
             return ext.pay_count(self, day, window)
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
@@ -180,6 +184,23 @@ class CumulativeTreatment:
             return window_start(day, self.cumulation.window_years)
         return window_start(day, 0, months)
 
+    def _sick_days_from(self, first: date, day: date) -> int:
+        """Count sick days from a fixed date.
+
+        Returns:
+            The sick days up to ``day`` since ``first``.
+        """
+        days = lim.counter(self.cumulation, self.worker)
+        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        sick = ext.sick_days(self.cumulation, episodes, first, day, days)
+        other = self.cumulation.excluded_from_counts
+        if other is not None:
+            hospital = self.cumulation.hospital_excluded_from_counts
+            return sick - excluded_days(
+                episodes, first, day, hospital=hospital, other=other, days=days
+            )
+        return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
+
     def window_days(self, day: date, months: int | None = None) -> int:
         """Return the sick days within the window that ends on ``day``.
 
@@ -191,16 +212,7 @@ class CumulativeTreatment:
         first = (
             self.window_first(day) if months is None else window_start(day, 0, months)
         )
-        days = lim.counter(self.cumulation, self.worker)
-        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
-        sick = ext.sick_days(self.cumulation, episodes, first, day, days)
-        other = self.cumulation.excluded_from_counts
-        if other is not None:
-            hospital = self.cumulation.hospital_excluded_from_counts
-            return sick - excluded_days(
-                episodes, first, day, hospital=hospital, other=other, days=days
-            )
-        return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
+        return self._sick_days_from(first, day)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.

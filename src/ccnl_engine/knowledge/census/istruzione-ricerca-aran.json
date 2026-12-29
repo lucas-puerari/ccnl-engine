@@ -94,7 +94,7 @@
         "section": "Art. 82"
       },
       "discriminant": "ata_cia_fixed_term_proration",
-      "rule": "ccnl/istruzione-ricerca-aran:allowance",
+      "rule": "CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75): only annual vacancy or through-June ATA appointments get CIA; art. 82 cc. 7-8 prorate eligible service at 1/30 per day.",
       "calculation": "allowance",
       "state": "implemented",
       "scenarios": [
@@ -2407,7 +2407,7 @@
         "section": "Art. 35"
       },
       "discriminant": "fixed_term_long",
-      "rule": "ccnl/istruzione-ricerca-aran:sickness",
+      "rule": "CCNL 2019-2021 art. 35 cc. 3-4 (PDF p. 56): pay bands restart each school year on 1 September; nine months of job protection over three school years.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -2629,7 +2629,7 @@
         "section": "Art. 4"
       },
       "discriminant": "school",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
+      "rule": "CCNL Scuola 2006-2009 art. 23 c. 1 (PDF p. 34): \"In tutti i casi\" with preavviso, including resignation; 2, 3 or 4 months according to seniority.",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
@@ -2646,7 +2646,7 @@
         "section": "Art. 23"
       },
       "discriminant": "school_indefinite",
-      "rule": "ccnl/istruzione-ricerca-aran:termination_notice",
+      "rule": "CCNL Scuola 2006-2009 art. 23 c. 1 (PDF p. 34): \"In tutti i casi\" with preavviso, including resignation; 2, 3 or 4 months according to seniority.",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
