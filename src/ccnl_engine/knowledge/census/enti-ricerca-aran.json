@@ -1358,9 +1358,11 @@
       "discriminant": "holiday_fifty",
       "rule": "ccnl/enti-ricerca-aran:shift_premium",
       "calculation": "shift_premium",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 50% of overtime hourly measure on holiday shifts; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day1-40.00]"
+      ],
+      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"pari al 50%\"; eight holiday hours at the body-stated EUR 10 rate yield EUR 40 as a shift event."
     },
     {
       "id": "shift_premium_night_holiday_eighty",
@@ -1373,9 +1375,11 @@
       "discriminant": "night_holiday_eighty",
       "rule": "ccnl/enti-ricerca-aran:shift_premium",
       "calculation": "shift_premium",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 80% of overtime hourly measure on night+holiday shifts, night 22:00–06:00, cap ten night shifts/month; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[night-day2-64.00]"
+      ],
+      "remediation": "Art. 47 cc. 2-3, 2017 collection p. 103: \"pari all’80%\"; eight night-holiday hours yield EUR 64 at EUR 10/hour; 22-06, ten nights monthly."
     },
     {
       "id": "shift_premium_weekday_twenty",
@@ -1388,9 +1392,11 @@
       "discriminant": "weekday_twenty",
       "rule": "ccnl/enti-ricerca-aran:shift_premium",
       "calculation": "shift_premium",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate 20% of overtime hourly measure for ordinary shift; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_shift_supplement_from_body_overtime_rate[day-day0-16.00]"
+      ],
+      "remediation": "Art. 47 c. 2, 2017 collection p. 103: \"20% della misura oraria\"; eight hours at the body-stated EUR 10 rate yield EUR 16 as a shift event."
     },
     {
       "id": "sickness_day_hospital_equivalent",
@@ -1735,9 +1741,11 @@
       "discriminant": "disability_leave",
       "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ensure disability leave counts towards thirteenth and annual leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event0]"
+      ],
+      "remediation": "Art. 129 c. 1, 2024 p. 153: \"utili ai fini delle ferie e della tredicesima\"; paid permit preserves EUR 180.84 accrued on EUR 2170.13."
     },
     {
       "id": "thirteenth_month_probation_exit",
@@ -1750,9 +1758,11 @@
       "discriminant": "probation_exit",
       "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay accrued thirteenth at probation exit; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_probation_exit_settles_thirteenth"
+      ],
+      "remediation": "Art. 124 c. 9, 2024 p. 149: \"compresi i ratei della tredicesima mensilità\"; one month of EUR 2170.13 settles EUR 180.84."
     },
     {
       "id": "thirteenth_month_violence_leave",
@@ -1765,9 +1775,11 @@
       "discriminant": "violence_leave",
       "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count violence-protection leave towards thirteenth month and annual leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_protected_leave_counts_in_thirteenth[event1]"
+      ],
+      "remediation": "Art. 17 c. 4, 2024 p. 28: \"utile ai fini della tredicesima mensilità\"; protected day preserves the EUR 180.84 monthly accrual."
     },
     {
       "id": "training_pay_course_instructor",
@@ -1780,9 +1792,11 @@
       "discriminant": "course_instructor",
       "rule": "ccnl/enti-ricerca-aran:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify post-euro conversion/current local revisions; calculate outside-hour teaching compensation and 40% during hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-25.82-51.64]"
+      ],
+      "remediation": "Art. 51 c. 13, 2017 collection p. 116: \"€ 25.82\" hourly, \"40 %\" during hours; body-funded amount is paid as a bonus event."
     },
     {
       "id": "training_pay_researcher_instructor",
@@ -1795,9 +1809,11 @@
       "discriminant": "researcher_instructor",
       "rule": "ccnl/enti-ricerca-aran:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify post-euro applicable rates and employer-specific adjustment for researcher instructor pay; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_body_funded_teaching[2-51.65-103.30]"
+      ],
+      "remediation": "Art. 61 c. 8, 2017 collection p. 117: \"€ 51.65\" hourly; body-funded amount, including local increases, is paid as a bonus event."
     },
     {
       "id": "transfer_pay",
@@ -1808,11 +1824,13 @@
         "section": "Art. 6"
       },
       "discriminant": "pay",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
       "calculation": "transfer",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify signed transfer clause, preserve applicable pay on transfer and add exact CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_starts_with_new_grade_salary"
+      ],
+      "remediation": "Art. 6 cc. 1-3, 2017 unsigned collection pp. 39-40: \"livello economico e gradone\"; destination grade VI pays EUR 2170.13."
     },
     {
       "id": "transfer_personal_differential",
@@ -1823,11 +1841,13 @@
         "section": "Art. 6"
       },
       "discriminant": "personal_differential",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json; Employment.individual_elements for employer-stated excess",
       "calculation": "transfer",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify signed source and transfer-specific absorbable preserved pay; add exact CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_open_clauses_text.py::test_transfer_excess_as_individual_element"
+      ],
+      "remediation": "Art. 6 c. 3, 2017 unsigned collection pp. 39-40: \"assegno personale riassorbibile\"; caller supplies EUR 100 excess as an absorbable individual element."
     },
     {
       "id": "travel_reimbursement_inspection_km",
