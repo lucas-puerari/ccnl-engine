@@ -15,20 +15,20 @@ _EP = "ELEVATA_PROFESSIONALITA"
 _CATEGORY = WorkerCategory.IMPIEGATO
 
 
-def test_ep_minimum_position_and_assignment_cessation() -> None:
-    """2024 art. 88(6), p. 105: EUR 3,099 yearly inclusive of month 13.
+def test_ep_minimum_requires_declared_assignment() -> None:
+    """2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108: no assignment in probation.
 
-    2008 art. 76(1-2), p. 53: every EP keeps the minimum on revocation;
-    art. 75(6), p. 52: the locally assigned amount above it ends then.
-    3,099 / 13 = 238.384615..., hence EUR 238.38 in March. A university
-    assigning EUR 5,199 yearly pays a EUR 2,100 yearly excess: 2,100 / 12
-    = EUR 175 monthly if its award is paid in twelve months.
+    Art. 112 PDF pp. 136-137 calls position accessory, owed only on an
+    appointment. EUR 3,099 / 13 = EUR 238.38 monthly, not EUR 238.38
+    for every EP without an assignment. A EUR 2,100 annual local excess
+    paid in twelve months is EUR 175 monthly, stated by the caller.
     """
     plain = march_run(_ID, _EP, _CATEGORY)
     assigned = march_run(
         _ID,
         _EP,
         _CATEGORY,
+        roles=frozenset({"ep_assignment"}),
         elements=(
             IndividualElement(
                 "ep_assignment_excess", Decimal("175.00"), extra_months=False
@@ -39,8 +39,13 @@ def test_ep_minimum_position_and_assignment_cessation() -> None:
         item.amount
         for item in plain.pay_items
         if item.kind == "fixed_allowance_earning" and "POSIZIONE_EP" in item.item_id
+    ] == []
+    assert [
+        item.amount
+        for item in assigned.pay_items
+        if item.kind == "fixed_allowance_earning" and "POSIZIONE_EP" in item.item_id
     ] == [Decimal("238.38")]
-    assert assigned.period_gross - plain.period_gross == Decimal("175.00")
+    assert assigned.period_gross - plain.period_gross == Decimal("413.38")
 
 
 def test_local_awards_and_retained_hospital_differentials() -> None:

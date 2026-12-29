@@ -33,14 +33,16 @@ def test_locally_funded_welfare_benefit() -> None:
     )
 
 
-def test_workplace_injury_preserves_full_monthly_pay() -> None:
-    """2008 art. 39(1), p. 30 and art. 35(8)(a), p. 28: full pay.
+def test_workplace_injury_preserves_fundamental_not_accessory_pay() -> None:
+    """2008 art. 39(1) PDF p. 30 cites art. 35(8)(a) PDF p. 28.
 
-    2026 Collaboratore table B2 p. 22: EUR 23,399.88 / 12 = 1,949.99;
-    ateneo EUR 182.26 per month remains on the ordinary payslip.
-    The injury from March 2 to 20 cannot reduce the monthly EUR 2,132.25.
+    Collaboratore tabellare is EUR 23,399.88 / 12 = 1,949.99 (B2 PDF
+    p. 22); Ateneo is accessory under art. 83 PDF p. 60: EUR 182.26.
+    The injury day itself retains normal pay; March 3-20 loses Ateneo:
+    18 x EUR 182.26 / 30 = EUR 109.36. No separate INAIL advance is
+    payable for this state employee.
     """
     ordinary = _run()
     injured = _run(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20)))
     assert ordinary.period_gross == Decimal("2132.25")
-    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("2132.25")
+    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("2022.89")

@@ -483,7 +483,7 @@
         "section": "Art. 31 c. 5"
       },
       "discriminant": "under_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
@@ -1168,7 +1168,7 @@
         "section": "Art. 122 c. 2"
       },
       "discriminant": "ep_hospital_transfer",
-      "rule": "conserva le posizioni economiche",
+      "rule": "conserva le posizioni economiche 2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108: minimum position only for declared EP assignment after probation.",
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
@@ -1202,11 +1202,11 @@
         "section": "Art. 75 cc. 5-6"
       },
       "discriminant": "ep_assignment",
-      "rule": "La revoca o la cessazione dell’incarico comporta la perdita della connessa retribuzione accessoria",
+      "rule": "La revoca o la cessazione dell’incarico comporta la perdita della connessa retribuzione accessoria 2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108: minimum position only for declared EP assignment after probation.",
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_position_and_assignment_cessation"
+        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
       ],
       "remediation": "2008 art. 75(6), p. 52: the caller removes the locally assigned excess on revocation; minimum position pay remains."
     },
@@ -1219,7 +1219,7 @@
         "section": "Art. 88 c. 10"
       },
       "discriminant": "ep_interim",
-      "rule": "EP interim result award up to 20% of interim assignment position value.",
+      "rule": "EP interim result award up to 20% of interim assignment position value. 2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108: minimum position only for declared EP assignment after probation.",
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
@@ -1236,11 +1236,11 @@
         "section": "Art. 76 cc. 1-2"
       },
       "discriminant": "ep_minimum",
-      "rule": "L'importo minimo di posizione di cui al comma 1 è attribuito a tutto il personale appartenente alla",
+      "rule": "L'importo minimo di posizione di cui al comma 1 è attribuito a tutto il personale appartenente alla 2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108: minimum position only for declared EP assignment after probation.",
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_position_and_assignment_cessation"
+        "tests/knowledge/ccnl_engine/compensation/test_universita_position_awards_text.py::test_ep_minimum_requires_declared_assignment"
       ],
       "remediation": "2024 art. 88(6), p. 105 and 2008 art. 76(2), p. 53: every EP receives EUR 3,099 / 13 in fixed position pay."
     },
@@ -1636,7 +1636,7 @@
         "section": "Art. 35 c. 2"
       },
       "discriminant": "extended_unpaid",
-      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo.",
+      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1668,7 +1668,7 @@
         "section": "Art. 35 cc. 1, 8"
       },
       "discriminant": "full_reduced_bands",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83; Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1685,7 +1685,7 @@
         "section": "Art. 94 cc. 3, 5"
       },
       "discriminant": "probation",
-      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia.",
+      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1702,7 +1702,7 @@
         "section": "Art. 35 c. 14"
       },
       "discriminant": "serious_therapy",
-      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1865,7 +1865,7 @@
         "section": "Art. 35 c. 4"
       },
       "discriminant": "sickness_incapacity",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
@@ -2294,11 +2294,11 @@
         "section": "Art. 39 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "In tali periodi al dipendente spetta l'intera retribuzione",
+      "rule": "CCNL Università 2008 art. 39 c. 1 PDF p. 30: full fundamental pay of art. 35 c. 8(a) PDF p. 28; art. 83 PDF p. 60 excludes Ateneo and EP position accessory pay on injury days. State employees receive no separate INAIL advance; the injury day itself retains ordinary pay.",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_full_monthly_pay"
+        "tests/knowledge/ccnl_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_fundamental_not_accessory_pay"
       ],
       "remediation": "2008 art. 39(1) p. 30, \"intera retribuzione\": full waiting pay, advanced INAIL indemnity and employer top-up preserve monthly pay."
     }

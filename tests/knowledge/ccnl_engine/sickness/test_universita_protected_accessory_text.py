@@ -54,6 +54,32 @@ def test_ordinary_and_certified_therapy_days() -> None:
     assert _net(all_therapy) == Decimal("2132.25")
 
 
+def test_assigned_ep_ordinary_illness_excludes_both_accessory_items() -> None:
+    """2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.
+
+    Assigned EP tabellare 2026 B2 PDF p. 22: EUR 30,030.69 / 12
+    = EUR 2,502.56. A full month of ordinary illness does not retain
+    Ateneo or the EUR 3,099 / 13 = EUR 238.38 position allowance.
+    """
+    result = commercio_run(
+        SicknessEpisode("ordinary", date(2026, 3, 1), date(2026, 3, 30)),
+        ccnl_id="universita-aran",
+        level_code="ELEVATA_PROFESSIONALITA",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"ep_assignment"}),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    sick = sum(
+        (i.amount for i in result.pay_items if i.kind == "sickness_item"), Decimal(0)
+    )
+    deducted = sum(
+        (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
+        Decimal(0),
+    )
+    assert result.period_gross - deducted == Decimal("2502.56")
+    assert sick == Decimal("2502.56")
+
+
 def test_service_cause_only_restores_fundamental_pay() -> None:
     """2008 Art. 39(2) p. 30 points to Art. 35(8)(a), not Ateneo pay."""
     first, last = date(2026, 3, 2), date(2026, 3, 7)

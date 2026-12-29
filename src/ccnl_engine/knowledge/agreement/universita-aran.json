@@ -1182,13 +1182,14 @@
                 "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
                 "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
               },
-              "page": "105",
-              "section": "Art. 88 c. 6",
-              "quote": "compreso tra un minimo di 3.099 Euro ed un massimo di 18.000 Euro"
+              "page": "107-108",
+              "section": "Art. 88 cc. 4, 6, 11",
+              "quote": "Gli incarichi di cui al presente articolo sono conferiti al termine del periodo di prova; In corrispondenza di ciascun incarico ... un minimo di 3.099 Euro"
             },
-            "transformation": "EUR 3,099 / 13 = EUR 238.384615...: EUR 238.38 in an ordinary month, with a six-cent annual rounding residual requiring payroll reconciliation. Art. 76 c. 2 CCNL 16 October 2008 (p. 53) grants the minimum to all EP, including after assignment cessation (art. 75 c. 6, p. 52). University-determined excess is caller individual pay."
+            "transformation": "EUR 3,099 / 13 = EUR 238.384615...: EUR 238.38 in an ordinary month, with a six-cent annual rounding residual requiring payroll reconciliation. 2024 art. 88 cc. 4, 6, 11 PDF pp. 107-108 ties position pay to an assignment conferred after probation, rather than automatically to every EP; the caller states Employment.roles={\"ep_assignment\"} during the assignment. Art. 112 PDF pp. 136-137 classifies it as accessory. University-determined excess is caller individual pay."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "role": "ep_assignment"
         }
       ],
       "provenance": {
@@ -1265,7 +1266,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "a4a35dfd42d3c07794feee35630e99621fd405e396162d661a0a6d5282232b22",
+    "source_hash": "b52e03b55485dc4ca620e5cdd134d123fb28de096a6853f34061eb2e6af53cad",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2058,12 +2059,13 @@
           "section": "Art. 35 c. 8; Art. 83 c. 1",
           "quote": "Il trattamento economico fondamentale spettante al dipendente assente per malattia è il seguente:"
         },
-        "note": "Nine months full, three at 90%, six at 50% of fundamental pay; Ateneo is accessory under Art. 83. The first ten days lose accessory under D.L. 112/2008 art. 71. Certified therapy is excluded from counts, but the model still withholds its accessory part on that day.",
-        "transformation": "30-day months: 270 full, 90 at 90%, 180 at 50%; owed.excluded leaves IND_ATENEO outside sick pay. The separate therapy exclusion cannot override that exclusion."
+        "note": "CCNL 2008 art. 35 c. 8(a) PDF p. 28 grants fundamental pay, and art. 83 PDF p. 60 calls Ateneo and EP position accessory; 2024 art. 112 c. 1 PDF pp. 136-137 also calls EP position accessory. Both are excluded from ordinary illness, including after the ten-day statutory cut.",
+        "transformation": "30-day months: 270 full, 90 at 90%, 180 at 50% of fundamental pay; owed.excluded leaves IND_ATENEO and POSIZIONE_EP out of ordinary sick pay."
       },
       "owed": {
         "excluded": [
-          "IND_ATENEO"
+          "IND_ATENEO",
+          "POSIZIONE_EP"
         ]
       },
       "first_days_without_accessory_pay": 10
@@ -2312,7 +2314,7 @@
       "injury": {
         "carenza_rate": "1",
         "integration_rate": "1",
-        "advanced": true,
+        "advanced": false,
         "provenance": {
           "status": "derived",
           "location": {
@@ -2328,8 +2330,13 @@
             "section": "Art. 39 c. 1",
             "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
           },
-          "transformation": "The injury event preserves full monthly treatment for the waiting days and insured days through the employer advance and top-up; art. 35 c. 8(a), p. 28 specifies fundamental pay."
-        }
+          "transformation": "2008 art. 39 c. 1 PDF p. 30 references art. 35 c. 8(a) PDF p. 28: full fundamental pay only. Art. 83 PDF p. 60 and 2024 art. 112 PDF pp. 136-137 classify Ateneo and EP position as accessory. The insured injury top-up leaves those allowances out on injury days. Public university employees are covered through the INAIL gestione per conto dello Stato, so no separate INAIL indemnity is advanced on the payslip (as with school and AFAM staff)."
+        },
+        "excluded": [
+          "IND_ATENEO",
+          "POSIZIONE_EP"
+        ],
+        "inail_indemnity": false
       },
       "employer_paid": [
         {

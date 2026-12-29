@@ -84,6 +84,11 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
     return rules.model_copy(
         update={
             "carenza_rate": carenza,
+            "integration_rate": (
+                None
+                if rules.integration_rate is None
+                else rules.integration_rate * share
+            ),
             "waiting_shares": tuple(s * share for s in rules.waiting_shares),
             "integration_bands": tuple(
                 b.model_copy(update={"rate": b.rate * share})
