@@ -26,6 +26,8 @@ from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.fund.solidarity.coverage import covered_fund
+from ccnl_engine.fund.solidarity.services import owed_rates
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
@@ -247,7 +249,11 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
 
 
 def _employee_rate(ctx: RunContext) -> Decimal:
-    """Return the INPS rate of the worker of the run, zero without one.
+    """Return the contribution rate of the worker of the run.
+
+    The indemnity of the insurer bears no contribution, so its value in gross
+    pay leaves out every share withheld from the pay: that of INPS and that
+    of a solidarity fund on top of it (the FSBA of the artisan firms).
 
     Returns:
         The employee rate of the contract and category; zero for domestic
@@ -256,9 +262,10 @@ def _employee_rate(ctx: RunContext) -> Decimal:
     rules = ctx.contract.year_rules
     if rules.inps is None:
         return Decimal(0)
-    return resolve_rates(
-        rules, ctx.request.contract_type, ctx.worker_category
-    ).employee_rate
+    contract, category = ctx.request.contract_type, ctx.worker_category
+    inps = resolve_rates(rules, contract, category).employee_rate
+    fund = owed_rates(covered_fund(ctx), contract, category)
+    return inps if fund is None else inps + fund[0]
 
 
 def sickness_rules(ctx: RunContext) -> tuple[Rule, ...]:

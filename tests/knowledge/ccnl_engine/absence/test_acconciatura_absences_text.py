@@ -13,8 +13,9 @@ By hand, level 3 with three increments, 1,495.25 a month, 8.643064 an hour:
 
 - injury of 2 March 2026: 21 days of 8 hours, 1,452.04, three of waiting whole,
   207.44.  INAIL pays 26 days at 60% of 1,495.25 / 173 x 40 / 6 x 13 / 12 = 62.4221,
-  973.79, free of the 9.19% of INPS; the 18 days are 1,244.60, net 1,130.22: the
-  employer adds (1,130.22 - 973.79) / 0.9081 = 172.26;
+  973.79, free of the 9.19% of INPS; the 18 days are 1,244.60 gross.
+  With FSBA 0.25% (20 employees), 1 - 0.0919 - 0.0025 = 0.9056;
+  the employer adds 1,244.60 - 973.79 / 0.9056 = 169.30;
 - the 90 days of the law ending in July, August and September are 30% of 1,472.00;
   1 and 2 October 16 hours of 1,492.00.
 """
@@ -72,13 +73,13 @@ def _working_days(first: date, last: date) -> tuple[date, ...]:
 
 
 def test_the_injury_reaches_the_whole_net_pay() -> None:
-    """The waiting days whole, then the difference from INAIL."""
+    """The waiting days whole; 1,244.60 - 973.79 / 0.9056 = 169.30."""
     injury = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 31))
 
     assert _event(_run(injury, month=3)) == {
         "abs": Decimal("1452.04"),
         "crnz": Decimal("207.44"),
-        "intg": Decimal("172.26"),
+        "intg": Decimal("169.30"),
     }
 
 

@@ -146,10 +146,11 @@ def test_metal_crafts_operai() -> None:
     """1,656.98 x 8 / 173 = 76.624: Thursday and Friday 153.25; 5 days 383.12.
 
     INAIL: 1,656.98 / 173 x 40 x 0.60 x 13 / 12 = 249.03.
-    Net top-up: 383.12 - 249.03 / 0.9081 = 108.89.
+    FSBA worker share 0.25% (20 employees): 1 - 0.0919 - 0.0025 = 0.9056.
+    Net top-up: 383.12 - 249.03 / 0.9056 = 108.13.
     """
     paid = _injury(_METAL, "4", _OPERAIO)
-    assert paid == ("153.25", "249.03", "108.89", "no", ())
+    assert paid == ("153.25", "249.03", "108.13", "no", ())
 
 
 @pytest.mark.census("metalmeccanico-artigianato")
@@ -157,12 +158,12 @@ def test_metal_crafts_past_150_days() -> None:
     """8 June is the 150th day after 9 January, 9 June the first past them.
 
     To 8 June the 8 calendar days at 75% pay INAIL 415.04; against
-    6 days 459.74, less 415.04 / 0.9081 = 457.04: 2.70.
+    6 days 459.74, less 415.04 / (1 - 0.0919 - 0.0025) = 458.30: 1.44.
     To the 30th INAIL is 1,556.41; its gross equivalent exceeds
     1,656.98, so the top-up is zero, with no limit in this sector.
     """
     within = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 8))
-    assert (within.top_up, within.issues) == ("2.70", ())
+    assert (within.top_up, within.issues) == ("1.44", ())
     past = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 30))
     assert (past.top_up, past.issues) == ("0.00", ())
 
@@ -184,24 +185,31 @@ def test_metal_crafts_impiegati() -> None:
 
 
 def test_metal_crafts_without_the_category() -> None:
-    """The rule of the operai, and the run asks for the category."""
+    """The operaio rule applies: 383.12 - 249.03 / 0.9056 = 108.13.
+
+    0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
+    """
     paid = _injury(_METAL, "4", None)
-    assert (paid.top_up, paid.issues) == ("108.89", ("injury_category_unknown",))
+    assert (paid.top_up, paid.issues) == ("108.13", ("injury_category_unknown",))
 
 
 @pytest.mark.parametrize(
     ("level", "category", "subsector", "expected"),
     [
-        # 1,551.03 / 26: 178.97 waiting; 298.28 - 233.10 / 0.9081.
-        ("3", _OPERAIO, None, ("178.97", "233.10", "41.58", "no", ())),
+        # Waiting 178.97; five twenty-sixths of 1,551.03, less the gross
+        # equivalent of INAIL's unrounded six days (1,551.03 / 173 hours,
+        # 40 hours, 60%, 13/12) at 0.9056: 40.87. The divisor comprises
+        # 9.19% INPS and 0.25% FSBA.
+        ("3", _OPERAIO, None, ("178.97", "233.10", "40.87", "no", ())),
         # The same 5 days gross: 298.28 - 233.10 = 65.18.
         ("3", _IMPIEGATO, None, ("178.97", "233.10", "65.18", "no", ())),
         # 1,572.09 a month: 302.33 - 236.27 = 66.05.
         ("3", _IMPIEGATO, "occhialeria", ("181.40", "236.27", "66.05", "no", ())),
-        # 1,649.47 a month, net: 317.21 - 247.90 / 0.9081 = 44.22.
-        ("3", _IMPIEGATO, "chimica", ("190.32", "247.90", "44.22", "no", ())),
-        # 1,621.72 a month, net: 311.87 - 243.73 / 0.9081 = 43.47.
-        ("D", _IMPIEGATO, "ceramica", ("187.12", "243.73", "43.47", "no", ())),
+        # 1,649.47 a month, net: 317.21 - 247.90 / 0.9056 = 43.47.
+        ("3", _IMPIEGATO, "chimica", ("190.32", "247.90", "43.47", "no", ())),
+        # 1,621.72 a month, net: 311.87 - 243.73 / 0.9056 = 42.73.
+        # 0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA.
+        ("D", _IMPIEGATO, "ceramica", ("187.12", "243.73", "42.73", "no", ())),
     ],
 )
 def test_tessile_moda(
@@ -312,11 +320,12 @@ def test_legno_and_lapidei() -> None:
     """1,639.71 / 26 = 63.066: 189.20; 5 days 315.33.
 
     INAIL 1,639.71 / 174 x 40 x 0.60 x 13 / 12 = 245.01;
-    net top-up 315.33 - 245.01 / 0.9081 = 45.52. The impiegati the same.
-    The lapidei: 330.52 - 256.82 / 0.9081 = 47.71.
+    net top-up 315.33 - 245.01 / 0.9056 = 44.78. The impiegati the same.
+    The lapidei: 330.52 - 256.82 / 0.9056 = 46.93.
+    Here 0.9056 = 1 - 0.0919 INPS - 0.0025 FSBA (20 employees).
     """
     operaio = _injury(_LEGNO, "D", _OPERAIO)
-    assert operaio == ("189.20", "245.01", "45.52", "no", ())
+    assert operaio == ("189.20", "245.01", "44.78", "no", ())
     assert _injury(_LEGNO, "D", _IMPIEGATO) == operaio
     lapidei = _injury(_LEGNO, "5", _OPERAIO, subsector="lapidei")
-    assert lapidei == ("198.31", "256.82", "47.71", "no", ())
+    assert lapidei == ("198.31", "256.82", "46.93", "no", ())

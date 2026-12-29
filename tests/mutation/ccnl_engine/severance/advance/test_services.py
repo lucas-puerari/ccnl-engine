@@ -345,9 +345,12 @@ def test_the_year_end_revalues_an_advance_up_to_its_payment(
 def _december(
     quotas: TfrQuotaYtd,
     *events: TfrAdvanceEvent,
+    months: int = 12,
     **kwargs: Any,  # noqa: ANN401
 ) -> CalculationDecision:
     """Return the revaluation of December 2026, its index at 103.7.
+
+    ``months`` keeps the indexes of the first months alone.
 
     Returns:
         The ``tfr_revaluation`` decision of the regular run.
@@ -355,7 +358,7 @@ def _december(
     result = _run(
         12,
         *events,
-        repo=_with_december("103.7"),
+        repo=_with_december("103.7", months=months),
         opening_state=_closed(quotas, range(1, 12)),
         **kwargs,
     )
@@ -376,10 +379,16 @@ def test_an_advance_of_late_december_costs_no_revaluation() -> None:
 
 
 def test_an_advance_waits_for_the_index_of_its_month() -> None:
-    """Paid on 10 December it counts November, not published in the bundle."""
+    """Paid on 10 December it counts November: 105.1, or nothing before it is out.
+
+    300 left at 4.210988% is 12.63; 700 at 0.01375 + 0.75 x (105.1 x 1.214 /
+    121.5 - 1) = 5.135123% is 35.95.
+    """
     quotas = TfrQuotaYtd(2026, Decimal(1000))
     early = TfrAdvanceEvent(date(2026, 12, 10), Decimal(700))
-    decision = _december(quotas, early)
+    assert _december(quotas, early).amount == Decimal("48.58")
+
+    decision = _december(quotas, early, months=10)
 
     assert decision.reason_code == "price_index_not_published"
     assert decision.status is CalculationStatus.INCOMPLETE
@@ -389,7 +398,7 @@ def test_an_advance_waits_for_the_index_of_its_month() -> None:
     spent = replace(
         quotas, advances=(TfrAdvancePaid(date(2026, 1, 20), Decimal(1000)),)
     )
-    assert _december(spent, early).amount == Decimal("3.63")
+    assert _december(spent, early, months=10).amount == Decimal("3.63")
 
 
 def test_a_month_of_falling_prices_is_not_computed() -> None:
