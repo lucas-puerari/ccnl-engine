@@ -66,6 +66,15 @@ def test_worker_favourable_rounding_and_no_charge_below_standard() -> None:
     assert baseline.period_net == cheaper.period_net
 
 
+def test_no_vouchers_never_require_costs() -> None:
+    """Art. 60(1), p. 46: zero vouchers yield EUR 0 worker contribution."""
+    omitted = _pay(None, None, None)
+    zero = _pay(0, None, None)
+    assert omitted.period_net == zero.period_net
+    assert not any(i.code == "meal_contribution_fact_unknown" for i in omitted.issues)
+    assert not any(i.code == "meal_contribution_fact_unknown" for i in zero.issues)
+
+
 def test_missing_employer_cost_is_not_guessed() -> None:
     """Art. 60(1), p. 46: cost above the standard is an employer fact."""
     result = _pay(3, None, Decimal(4))

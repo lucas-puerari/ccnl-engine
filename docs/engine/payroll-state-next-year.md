@@ -101,7 +101,7 @@ Esempi su un netto di 1.500,00 €:
 
 `foreign_service` attiva la trattenuta dello stipendio estero quando il contratto la prevede.
 `foreign_iis_monthly` indica l'importo personale storico da trattenere dal netto, senza ridurre la base previdenziale.
-`meal_voucher_count` dichiara quanti buoni pasto il dipendente ha ricevuto nel mese.
+`meal_voucher_count` dichiara quanti buoni pasto il dipendente ha ricevuto nel mese; se omesso o zero, non sono dovuti buoni né contributi.
 `meal_voucher_cost` dichiara il costo unitario del buono per calcolare il contributo del dipendente.
 `standard_meal_cost` dichiara il costo del pasto tipo, sopra il quale si calcola il contributo.
 `BonusEvent.project_pay` identifica un compenso per progetti soggetto al limite annuo del contratto.

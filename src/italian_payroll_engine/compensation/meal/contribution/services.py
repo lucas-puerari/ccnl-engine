@@ -48,7 +48,7 @@ def contribution_issue(ctx: RunContext) -> CalculationIssue | None:
     Returns:
         The first missing fact or none when complete or inapplicable.
     """
-    if not _applies(ctx):
+    if not _applies(ctx) or not ctx.request.meal_voucher_count:
         return None
     clause = ctx.contract.ccnl.parameters.meal_employee_contribution
     assert clause is not None
@@ -57,7 +57,7 @@ def contribution_issue(ctx: RunContext) -> CalculationIssue | None:
         if clause.provenance.location is not None
         else "contract"
     )
-    for name in ("meal_voucher_count", "meal_voucher_cost", "standard_meal_cost"):
+    for name in ("meal_voucher_cost", "standard_meal_cost"):
         if getattr(ctx.request, name) is None:
             return CalculationIssue(
                 code="meal_contribution_fact_unknown",
@@ -81,7 +81,7 @@ def contribution_due(ctx: RunContext) -> Decimal:
     assert clause is not None
     request = ctx.request
     if (
-        request.meal_voucher_count is None
+        not request.meal_voucher_count
         or request.meal_voucher_cost is None
         or request.standard_meal_cost is None
     ):

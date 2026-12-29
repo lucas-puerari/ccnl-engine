@@ -317,11 +317,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "the personal historic monthly amount is needed for an overseas worker "
         "where the contract requires its deduction; unknown amount is noticed",
     ),
-    "PeriodFacts.meal_voucher_count": requires_fact(
-        "personal_withholdings",
-        "facts.meal_voucher_count",
-        _PERIOD_REPORTED,
-        "count of meal vouchers is unknown when the contract requires a worker share",
+    "PeriodFacts.meal_voucher_count": absence_is_fact(
+        "no vouchers issued when the count is omitted"
     ),
     "PeriodFacts.meal_voucher_cost": requires_fact(
         "personal_withholdings",
