@@ -123,8 +123,10 @@ class EmployerProfile:
             firm is industria, a spedizioniere terziario) lists them in
             ``CCNLMeta.inps_sectors``.  ``None`` takes the sector of the
             CCNL; when it lists more than one, the run has a
-            ``missing_fact`` blocker.  A sector the CCNL does not list
-            raises.
+            ``missing_fact`` blocker.  A firm INPS puts in the industria or
+            in the terziario states it under any CCNL of the industria, the
+            terziario or the artigianato that lists no sectors; every other
+            sector the CCNL does not list raises.
         sickness_window_counting: Whether the employer counts the comporto
             over the window its CCNL offers as an alternative (ABI Art. 66
             c. 2: the 48 months before the last day of absence) instead of
