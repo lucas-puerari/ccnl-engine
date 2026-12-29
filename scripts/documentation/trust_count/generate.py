@@ -92,7 +92,10 @@ def _provenance_counts(rules: tuple[payable_rules.PayableRule, ...]) -> dict[str
         f"| `{s}` | {_n(ccnl[s])} | {_n(fiscal[s])} | {_n(ccnl[s] + fiscal[s])} |"
         for s in payable_rules.STATUSES
     ]
-    header = ["| Status | CCNL rules | Fiscal blocks | Total |", "|---|---:|---:|---:|"]
+    header = [
+        "| Stato | Regole dei CCNL | Blocchi fiscali | Totale |",
+        "|---|---:|---:|---:|",
+    ]
     accrual = Counter(r.status for r in rules if r.path == "accrual_rule")
     extra_months = {r.file for r in rules if r.path.startswith("additional_months")}
     extra_assumed = {
@@ -106,7 +109,7 @@ def _provenance_counts(rules: tuple[payable_rules.PayableRule, ...]) -> dict[str
         "rules-missing": str(ccnl["missing"] + fiscal["missing"]),
         "accrual-missing": str(accrual["missing"]),
         "accrual-assumed": str(accrual["assumed"]),
-        "extra-months-assumed": f"{len(extra_assumed)} of {len(extra_months)}",
+        "extra-months-assumed": f"{len(extra_assumed)} su {len(extra_months)}",
     }
 
 

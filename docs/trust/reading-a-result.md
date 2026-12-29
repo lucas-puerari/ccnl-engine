@@ -182,7 +182,7 @@ blockers for the facts and rules that apply:
   sets one;
 - a rule the run executes is `assumed`, such as a municipal surtax row that
   still needs a final applicable delibera; inspect the rule's provenance.
-  The bundle has <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
+  The bundle has <!-- trust:extra-months-assumed -->0 su 137<!-- /trust:extra-months-assumed -->
   CCNLs without a cited clause for their number of monthly payments;
 - an `open_limitation` that applies to the selected contract and scenario,
   such as a proxy source for a salary table.

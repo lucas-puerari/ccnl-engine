@@ -173,7 +173,7 @@ when they drift.
 
 <!-- trust:provenance-table -->
 
-| Status | CCNL rules | Fiscal blocks | Total |
+| Stato | Regole dei CCNL | Blocchi fiscali | Totale |
 |---|---:|---:|---:|
 | `verified` | 10 614 | 486 | 11 100 |
 | `derived` | 2 609 | 56 | 2 665 |

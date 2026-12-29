@@ -75,12 +75,14 @@ def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
 
     page = build_page({"x": row})
 
-    assert "base_salary (provider output), net (hand oracle)" in page
-    assert "net (provider output)" not in page
+    assert "base_salary (risultato esterno), net (calcolo manuale)" in page
+    assert "net (risultato esterno)" not in page
 
 
 def _row() -> Row:
-    return Row(readiness="ai_verified", last_review="—", review_due="—")
+    return Row(
+        readiness="ai_verified", last_review="non indicato", review_due="non indicato"
+    )
 
 
 def test_a_generated_payslip_is_named_and_credits_nothing_by_itself(
@@ -207,20 +209,20 @@ def test_the_summary_lists_each_provider_comparison() -> None:
 
     start = "| `metalmeccanico-federmeccanica` | C3 | ordinary month"
     row = next(line for line in block.splitlines() if line.startswith(start))
-    assert "ordinary month, 2026-03, synthetic inputs" in row
+    assert "ordinary month, 2026-03, dati fittizi" in row
     assert "PagheOpen" in row
     assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
-    assert row.endswith("| — | employer_contributions, employer_cost |")
+    assert row.endswith("| nessuno | employer_contributions, employer_cost |")
 
 
 def test_the_summary_names_verified_ccnls_without_an_employer_cost() -> None:
     """The care homes lack an independent employer cost comparison."""
     rows = matrix()
-    every = "Employer cost has an independent comparison for every verified CCNL."
+    every = "Il costo del datore ha un confronto indipendente per ogni CCNL verificato."
     typed = "istituzioni-servizi-socio-assistenziali-anaste"
     assert (
-        f"Employer cost has no independent comparison for `{typed}` "
-        "among the verified CCNLs."
+        f"Il costo del datore non ha un confronto indipendente per `{typed}` "
+        "tra i CCNL verificati."
     ) in summary(rows).splitlines()
 
     rows[typed].readiness = "draft"
@@ -231,8 +233,8 @@ def test_the_summary_names_verified_ccnls_without_an_employer_cost() -> None:
     lines = summary(rows).splitlines()
     assert every not in lines
     assert (
-        "Employer cost has no independent comparison for "
-        "`multiservizi-anip` among the verified CCNLs."
+        "Il costo del datore non ha un confronto indipendente per "
+        "`multiservizi-anip` tra i CCNL verificati."
     ) in lines
 
 
@@ -243,7 +245,7 @@ def test_an_explained_difference_has_its_own_column() -> None:
     row = next(line for line in block.splitlines() if "termination, 2026-04" in line)
     assert row.endswith(
         "| base_salary | gross, employee_contributions, employer_contributions, "
-        "tax, net, tfr, employer_cost | — |"
+        "tax, net, tfr, employer_cost | nessuno |"
     )
 
 
@@ -258,10 +260,11 @@ def test_each_verified_total_shows_its_strongest_proof() -> None:
     lines = generate.verified_coverage({"x": row})
     table = next(line for line in lines if line.startswith("| `x`"))
 
-    assert table.split(" | ")[1:4] == ["independent", "explained", "—"]
-    assert table.rstrip(" |").split(" | ")[5] == "hand oracle"
+    assert table.split(" | ")[1:4] == ["indipendente", "spiegato", "nessuno"]
+    assert table.rstrip(" |").split(" | ")[5] == "calcolo manuale"
     assert lines[-1] == (
-        "Totals with an independent match: 2 of 8; net 1 of 1; employer cost 0 of 1."
+        "Totali con un confronto indipendente: 2 su 8; netto 1 su 1; "
+        "costo del datore 0 su 1."
     )
 
 
@@ -269,7 +272,7 @@ def test_the_limits_of_a_provider_output_stand_beside_their_text(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Pulizia artigianato declares four; without any there is no table."""
-    head = "| CCNL | Not proved | Text evidence |"
+    head = "| CCNL | Non provato | Prova nel testo |"
     lines = summary(matrix()).splitlines()
 
     found = lines[lines.index(head) + 2 :]
@@ -315,4 +318,4 @@ def test_a_draft_ccnl_is_not_counted() -> None:
     row.pin(["net"], "provider output")
 
     lines = generate.verified_coverage({"x": row})
-    assert lines[-1].startswith("Totals with an independent match: 0 of 0")
+    assert lines[-1].startswith("Totali con un confronto indipendente: 0 su 0")

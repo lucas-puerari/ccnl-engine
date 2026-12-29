@@ -65,60 +65,60 @@ _AUTO_COMMENT = (
 _DATE_LINE_RE = re.compile(r"<!-- generated: \d{4}-\d{2}-\d{2} -->\n?")
 
 _PREAMBLE = """\
-# Capability Matrix
+# Matrice delle funzioni {{ #capability-matrix }}
 
-What the engine computes for fiscal year {year}, and how far the bundled
-data behind it is backed by sources. Generated from the capability registry
-(`knowledge/capability/registry/{year}.json`), the provenance records of the
-payable rules, the `missing` notes and the model limitations of the {count}
-bundled CCNLs. The
-runtime capability report of every run, the [CCNL Coverage
-index](index.md) and this page all derive from the same registry.
+Cosa calcola il motore per l'anno fiscale {year} e quali fonti sostengono i dati
+inclusi. Questa pagina deriva dal registro delle funzioni
+(`knowledge/capability/registry/{year}.json`), dalle fonti delle regole che
+incidono sul pagamento, dalle note `missing` e dai limiti del modello dei
+{count} CCNL inclusi. Il rapporto delle funzioni di ogni calcolo, l'[indice
+dei CCNL](index.md) e questa pagina usano lo stesso registro.
 
-→ [Provenance statuses](../trust/what-is-verified.md) ·
-[Assurance of a result](../trust/index.md)
+→ [Stati delle fonti](../trust/what-is-verified.md) ·
+[Affidabilità del risultato](../trust/index.md)
 
-## Capabilities
+## Funzioni {{ #capabilities }}
 
-To check a feature, find its row below. To check a specific contract, open
-its page from [CCNL coverage](register/index.md#tabella). A capability's presence
-does not make an individual result payable; check `result.blockers`.
+Per controllare una funzione, cerca la sua riga. Per un contratto, apri la
+pagina dalla [copertura dei CCNL](register/index.md#tabella). La presenza
+di una funzione non rende pagabile ogni risultato: controlla `result.blockers`.
+Le descrizioni e le note tratte dai dati sono in inglese.
 
-Each capability has a **scope** on these pages: `core` (computed or decided
-on every run: the path the contracts index rates), `scenario` (an event, a
-termination, or a decided capability the engine covers only in part) or
-`outside_input`. Each also declares:
+Ogni funzione ha un **ambito**: `core` (calcolata o decisa a ogni esecuzione,
+il percorso valutato nell'indice dei contratti), `scenario` (un evento, una
+cessazione o una funzione decisa che il motore copre solo in parte) oppure
+`outside_input`. Ogni funzione dichiara anche:
 
-- **Implementation:** `native` (bundled rules and request facts),
-  `caller_supplied` (a caller rate or amount stands in for a rule),
-  `partial` (only the listed variants) or `unsupported`.
-- **Applies when:** `always`; `decided` by its decision owner; `event`
-  (the request declares an event of the capability); `termination_run`
-  (the run closes the employment); `outside_input` (the request has no
-  field for the fact that makes it apply: a case with that fact is outside
-  the engine input).
-- **Handler:** the code that decides and traces it (`pipeline`, `event`,
-  `decision`); an unsupported capability has none.
-- **Facts:** the request facts it reads; for an `outside_input` capability,
-  the fact the request lacks.
+- **Attuazione:** `native` (regole incluse e dati della richiesta),
+  `caller_supplied` (un'aliquota o un importo dato da chi chiama sostituisce
+  una regola), `partial` (solo le varianti elencate) oppure `unsupported`.
+- **Quando si applica:** `always`; `decided` dal responsabile della decisione;
+  `event` (la richiesta indica un evento della funzione); `termination_run`
+  (il calcolo chiude il rapporto); `outside_input` (la richiesta non ha un
+  campo per il dato necessario: un caso con quel dato è fuori dagli input
+  del motore).
+- **Gestore:** il codice che decide e traccia la funzione (`pipeline`, `event`,
+  `decision`). Una funzione non supportata non ha un gestore.
+- **Dati:** quelli letti dalla richiesta. Per `outside_input`, il dato che
+  manca nella richiesta.
 
-A run reports every capability as `applicable`, `not_applicable` or
-`outside_input`. Only an applicable capability can leave a gap: an
-unsupported one blocks payment, a partial one that executed makes the
-coverage partial and blocks payment too.
+Ogni calcolo indica per ogni funzione `applicable`, `not_applicable` oppure
+`outside_input`. Solo una funzione applicabile può lasciare un vuoto. Una
+funzione non supportata blocca il pagamento. Una funzione parziale eseguita
+rende parziale la copertura e blocca il pagamento.
 
-| Label | Meaning |
+| Etichetta | Significato |
 |---|---|
-| verified | Implemented; a named person checked every bundled rule it reads |
-| caller-supplied | Computed from caller rates or amounts that stand in for a rule |
-| implemented | Computed; the bundled rules it reads, if any, cite a source |
-| simplified | Partial, or reads an `assumed` or `missing` rule |
-| unavailable | Not computed by the engine |
+| verificato | Una persona identificata ha controllato tutte le regole incluse lette |
+| fornito dal chiamante | Aliquote o importi forniti sostituiscono una regola |
+| attuato | Calcolata; le regole incluse che legge, se presenti, citano una fonte |
+| semplificato | Parziale oppure legge una regola `assumed` o `missing` |
+| non disponibile | Non calcolata dal motore |
 
-Rules counts the payable rules of the bundle each capability reads, by
-provenance status: verified / derived / assumed / missing. "none bundled"
-means the capability reads no bundled table: it computes from engine
-formulas or caller-declared amounts.
+La colonna delle regole conta le regole incluse che incidono sul pagamento e
+che ogni funzione legge, per stato della fonte: verified / derived / assumed /
+missing. "nessuna regola inclusa" indica che la funzione non legge tabelle
+incluse: calcola con le formule del motore o gli importi dichiarati.
 """
 
 
@@ -135,22 +135,22 @@ def capability_label(entry: CapabilityEntry, counts: Mapping[str, int]) -> str:
     """
     implementation = entry.implementation
     if implementation is CapabilityImplementation.UNSUPPORTED:
-        return "unavailable"
+        return "non disponibile"
     if implementation is CapabilityImplementation.CALLER_SUPPLIED:
-        return "caller-supplied"
+        return "fornito dal chiamante"
     if implementation is CapabilityImplementation.PARTIAL or any(
         counts.get(status, 0) for status in _WEAK_SOURCES
     ):
-        return "simplified"
+        return "semplificato"
     total = sum(counts.values())
     if total and counts.get("verified", 0) == total:
-        return "verified"
-    return "implemented"
+        return "verificato"
+    return "attuato"
 
 
 def _rules(counts: Mapping[str, int]) -> str:
     if not counts:
-        return "none bundled"
+        return "nessuna regola inclusa"
     return " / ".join(
         str(counts.get(s, 0)) for s in ("verified", "derived", "assumed", "missing")
     )
@@ -170,21 +170,21 @@ def capability_rows(
     """
     lines = [
         (
-            "| Capability | Description | Scope | Layer | Implementation"
-            " | Applies when | Handler | Facts | Variants | Label"
-            " | Rules (v / d / a / m) |"
+            "| Funzione | Descrizione | Ambito | Livello | Attuazione"
+            " | Quando si applica | Gestore | Dati | Varianti | Etichetta"
+            " | Regole (v / d / a / m) |"
         ),
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for entry in catalog.capabilities:
         counts = by_capability.get(entry.feature, {})
-        facts = ", ".join(f"`{f}`" for f in entry.required_facts) or "—"
-        variants = ", ".join(entry.variants) or "—"
+        facts = ", ".join(f"`{f}`" for f in entry.required_facts) or "nessuno"
+        variants = ", ".join(entry.variants) or "nessuna"
         lines.append(
             f"| `{entry.feature}` | {entry.description} | {capability_scope(entry)} "
             f"| {entry.layer.value} | {entry.implementation.value} "
             f"| {entry.applies_when.value} "
-            f"| {entry.handler.value if entry.handler else '—'} | {facts} "
+            f"| {entry.handler.value if entry.handler else 'nessuno'} | {facts} "
             f"| {variants} | {capability_label(entry, counts)} | {_rules(counts)} |"
         )
     return lines
@@ -205,13 +205,16 @@ def build_page(year: int) -> str:
         _AUTO_COMMENT,
         f"<!-- generated: {datetime.now(tz=UTC).date()} -->\n",
         _PREAMBLE.format(year=year, count=len(bundled_ccnls())),
-        *registry_summary(catalog),
+        *[
+            line.replace("| Scope |", "| Ambito |")
+            for line in registry_summary(catalog)
+        ],
         "",
         *capability_rows(catalog, count_by_capability(rules)),
         "",
         (
-            "For contract-by-contract rows, see the"
-            " [contracts index](register/index.md#tabella)."
+            "Per le righe di ogni contratto, vedi l'"
+            "[indice dei contratti](register/index.md#tabella)."
         ),
     ]
     return "\n".join(lines) + "\n"

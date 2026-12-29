@@ -136,11 +136,12 @@ def agreements() -> list[Agreement]:
 
 _SCRIPT = "scripts/documentation/review_plan/generate.py"
 _GROUP_HEADER = (
-    "| Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |"
+    "| Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate "
+    "| Aggregatore | Riferimento |"
 )
 _CCNL_HEADER = (
-    "| CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner "
-    "| Next review |"
+    "| CCNL | Lavoratori | Stato della verifica | Regole deboli "
+    "| Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |"
 )
 
 
@@ -149,7 +150,7 @@ def _order(agreement: Agreement) -> tuple[int, int, str]:
 
 
 def _thousands(value: int) -> str:
-    return f"{value:,}".replace(",", " ") if value else "none"
+    return f"{value:,}".replace(",", " ") if value else "nessuno"
 
 
 def build_page(items: list[Agreement]) -> str:
@@ -172,31 +173,32 @@ def build_page(items: list[Agreement]) -> str:
     lines = [
         f"<!-- auto-generated; run: uv run python {_SCRIPT} -->",
         "",
-        "# Review plan",
+        "# Piano dei controlli { #review-plan }",
         "",
         (
-            "CCNLs are grouped by tax sector because they share INPS and tax "
-            "rules. A first contract anchors each group's review. Before "
-            "promoting rules drawn from the same source for another contract, "
-            "review one more contract in that group in full. Groups and "
-            "contracts are ranked by workers covered, then by weak rules. "
-            "Worker counts are CNEL figures or estimates; repeated counts for "
-            "sections of one agreement make group totals unsuitable as unique "
-            "worker totals. An aggregator uses a table service instead of a "
-            "contracting party or official source and should be re-sourced "
-            "first."
+            "I CCNL sono divisi per settore fiscale perché condividono le regole "
+            "INPS e fiscali. Un primo contratto fa da riferimento al controllo "
+            "del gruppo. Prima di promuovere le regole tratte dalla stessa fonte "
+            "per un altro contratto, occorre controllare per intero un altro "
+            "contratto del gruppo. Gruppi e contratti seguono il numero di "
+            "lavoratori coperti, poi le regole deboli. I numeri dei lavoratori "
+            "vengono dal CNEL o da stime. Se le sezioni di un accordo ripetono "
+            "lo stesso numero, il totale del gruppo non indica lavoratori "
+            "distinti. Un aggregatore usa un servizio di tabelle invece di "
+            "una parte firmataria o una fonte ufficiale. Le sue regole vanno "
+            "ricondotte per prime alla fonte. Le note tratte dai dati sono in inglese."
         ),
         "",
         (
-            "Groups are ordered by the workers they cover, then by their weak "
-            "(`assumed` or `missing`) rules; the CCNLs within a group follow the "
-            "same order. *Aggregator* marks a CCNL whose main source is a table "
-            "service rather than a contracting party or an official body: its "
-            "rules are the first to re-source. Workers is the number the CNEL prints "
-            "for the code of the CCNL, or an estimate where it prints none: the "
-            "CCNLs of one comparto (such as the four "
-            "Istruzione e Ricerca sections) repeat its figure, so a group total "
-            "overstates the workers and serves only to rank the groups."
+            "I gruppi sono ordinati per lavoratori coperti, poi per regole deboli "
+            "(`assumed` o `missing`). Anche i CCNL di ogni gruppo seguono "
+            "questo ordine. *Aggregatore* indica un servizio di tabelle come "
+            "fonte principale, non una parte firmataria o un ente ufficiale. "
+            "Le sue regole vanno ricondotte per prime alla fonte. Il numero dei "
+            "lavoratori è quello pubblicato dal CNEL per il codice del CCNL o, "
+            "se manca, una stima. I CCNL di uno stesso comparto, come le quattro "
+            "sezioni di Istruzione e Ricerca, ripetono lo stesso numero. Il totale "
+            "del gruppo serve solo per ordinare i gruppi."
         ),
         "",
         _GROUP_HEADER,
@@ -210,7 +212,7 @@ def build_page(items: list[Agreement]) -> str:
             f"{sum(a.weak for a in members)} | {sum(a.derived for a in members)} | "
             f"{sum(a.verified for a in members)} | "
             f"{sum(a.aggregator for a in members)} | "
-            f"{', '.join(f'`{a}`' for a in anchors) or 'none'} |"
+            f"{', '.join(f'`{a}`' for a in anchors) or 'nessuno'} |"
         )
     for sector, members in ordered:
         lines += [
@@ -223,12 +225,16 @@ def build_page(items: list[Agreement]) -> str:
         for item in sorted(members, key=_order):
             name = f"[`{item.slug}`](../contracts/{item.slug}.md)"
             if item.slug in FIRST_ROUND:
-                name += " (anchor)"
-            source = "aggregator" if item.aggregator else "party or official"
+                name += " (riferimento)"
+            source = (
+                "aggregatore"
+                if item.aggregator
+                else "parte firmataria o fonte ufficiale"
+            )
             lines.append(
                 f"| {name} | {_thousands(item.workers)} | {item.readiness} | "
                 f"{item.weak} | {item.derived} | {item.verified} | {source} | "
-                f"{item.owner or 'none'} | {item.review_due or 'none'} |"
+                f"{item.owner or 'nessuno'} | {item.review_due or 'nessuno'} |"
             )
     return "\n".join(lines) + "\n"
 
