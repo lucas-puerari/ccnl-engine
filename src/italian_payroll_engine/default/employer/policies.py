@@ -120,6 +120,20 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "runs of December and of the deadline pay nothing, with a "
         "missing_fact permit_carryover blocker",
     ),
+    "EmployerProfile.bank_service_lapsed_hours": requires_fact(
+        "leave",
+        "employer.bank_service_lapsed_hours",
+        _REPORTED,
+        "unknown hours whose rest service prevented: the bank stays open and "
+        "no conditional payout is made, with a non-blocking missing-fact notice",
+    ),
+    "EmployerProfile.bank_overtime_hourly_amount": requires_fact(
+        "leave",
+        "employer.bank_overtime_hourly_amount",
+        _REPORTED,
+        "unknown full overtime hourly amount: the service-prevented bank hours "
+        "stay open and unpaid, with a non-blocking missing-fact notice",
+    ),
     "EmployerProfile.legacy_section_applicable": requires_fact(
         "sickness",
         "employer.legacy_section_applicable",

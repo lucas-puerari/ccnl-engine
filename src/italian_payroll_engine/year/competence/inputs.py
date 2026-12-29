@@ -31,6 +31,7 @@ from italian_payroll_engine.period.inputs import PeriodFacts
 from italian_payroll_engine.period.request.events.validators import (
     once_per_employment_errors,
     paternity_errors,
+    reinstatement_overlap_errors,
     repeated_paternity_errors,
     shared_day_errors,
 )
@@ -199,6 +200,7 @@ class CompetenceYearPlan:
             *(p for f in by_run.values() for p in repeated_paternity_errors(f.events)),
             *paternity_errors(stated),
             *shared_day_errors(stated),
+            *reinstatement_overlap_errors(stated),
             *study_permit_errors(stated),
             *once_per_employment_errors(stated),
         )

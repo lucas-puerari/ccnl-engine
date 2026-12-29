@@ -108,6 +108,18 @@ def _not_owed(
         full, or another cause, a nil decision.
     """
     if cause is TerminationCause.RESIGNATION and unworked is None:
+        ratio = None if terms.rules is None else terms.rules.fixed_term_contract_notice
+        if (
+            ratio is not None
+            and terms.fixed_term is not None
+            and terms.hired_on is not None
+            and terms.fixed_term.term_ends_on is not None
+            and (terms.fixed_term.term_ends_on - terms.hired_on).days + 1
+            < ratio.contract_days
+        ):
+            return EventEffect(
+                decisions=[decided(terms, "notice_not_owed", _ZERO, inputs)]
+            )
         return _issue(
             "notice_band_missing",
             f"the CCNL notice has no resignation band for level {terms.level}: "

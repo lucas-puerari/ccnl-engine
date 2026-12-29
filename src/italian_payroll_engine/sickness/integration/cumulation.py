@@ -1,6 +1,7 @@
 """Sick pay and comporto counted over the sickness of several episodes."""
 
 import itertools
+from datetime import date
 from decimal import Decimal
 from typing import Self
 
@@ -31,6 +32,9 @@ from italian_payroll_engine.sickness.integration.condition.models import (
 )
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
+)
+from italian_payroll_engine.sickness.integration.contract.paid.models import (
+    PaidPeriodProportion,
 )
 from italian_payroll_engine.sickness.integration.proportion.models import (
     ContractProportion,
@@ -168,6 +172,7 @@ class SicknessCumulation(BaseModel):
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     excluded_from_counts: CountExclusions | None = None
     fixed_term_proportion: ContractProportion | None = None
+    fixed_term_paid_period: PaidPeriodProportion | None = None
     fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
@@ -199,6 +204,7 @@ class SicknessCumulation(BaseModel):
             bool(self.term_bands)
             or self.fixed_term_comporto_share is not None
             or self.fixed_term_proportion is not None
+            or self.fixed_term_paid_period is not None
             or self.fixed_term_whole is not None
         )
 
@@ -216,6 +222,31 @@ class SicknessCumulation(BaseModel):
             update={
                 "bands": (rule.band(self.bands[0], months),),
                 "prolonged": rule.prolonged(self.prolonged, months),
+            }
+        )
+
+    def for_paid_period(
+        self,
+        prior_worked_days: int | None,
+        started_on: date,
+        certified_until: date,
+    ) -> Self:
+        """Scale the pay tiers to days paid under a fixed-term appointment.
+
+        Returns:
+            The ordinary bands if no paid-period clause applies; otherwise
+            the first band in proportion, with its job comporto unchanged.
+        """
+        rule = self.fixed_term_paid_period
+        if rule is None:
+            return self
+        return self.model_copy(
+            update={
+                "bands": (
+                    rule.band(
+                        self.bands[0], prior_worked_days, started_on, certified_until
+                    ),
+                )
             }
         )
 

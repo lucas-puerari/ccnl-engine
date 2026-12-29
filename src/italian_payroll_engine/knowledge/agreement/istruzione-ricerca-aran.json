@@ -7492,8 +7492,212 @@
             "transformation": "Reference the prior school year for arrears treatment; not in the TFR basis."
           }
         }
+      },
+      {
+        "code": "SCHOOL_2023_24_TEACHER",
+        "covers_from": "2023-09-01",
+        "covers_until": "2024-08-31",
+        "whole_in_service": true,
+        "installments": [
+          {
+            "paid_in": null,
+            "amounts": {
+              "COLLABORATORE_SCOLASTICO": "111.70",
+              "OPERATORE": "111.70",
+              "ASSISTENTE": "111.70",
+              "DOCENTE_INFANZIA_PRIMARIA": "111.70",
+              "DOCENTE_DIPLOMATO_SECONDARIA": "111.70",
+              "DOCENTE_SECONDARIA": "111.70",
+              "DOCENTE_LAUREATO_SECONDARIA_II": "111.70",
+              "FUNZIONARIO_ED_ESPERTO": "111.70"
+            },
+            "required_role": "school_2023_24_teacher_eligible"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2022-2024",
+              "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+              "published_on": "2025-12-23",
+              "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+            },
+            "page": "24",
+            "section": "Art. 16 cc. 1-3",
+            "quote": "di Euro 111,70 per i docenti e di Euro 270,70 per il personale ATA."
+          },
+          "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 cc. 1-2",
+              "quote": "in servizio nell’anno scolastico 2023-2024"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 c. 3",
+              "quote": "in proporzione alla percentuale di part-time"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 c. 1",
+              "quote": "non computato agli effetti di cui all’art. 13"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          }
+        }
+      },
+      {
+        "code": "SCHOOL_2023_24_OTHER_STAFF",
+        "covers_from": "2023-09-01",
+        "covers_until": "2024-08-31",
+        "whole_in_service": true,
+        "installments": [
+          {
+            "paid_in": null,
+            "amounts": {
+              "COLLABORATORE_SCOLASTICO": "270.70",
+              "OPERATORE": "270.70",
+              "ASSISTENTE": "270.70",
+              "DOCENTE_INFANZIA_PRIMARIA": "270.70",
+              "DOCENTE_DIPLOMATO_SECONDARIA": "270.70",
+              "DOCENTE_SECONDARIA": "270.70",
+              "DOCENTE_LAUREATO_SECONDARIA_II": "270.70",
+              "FUNZIONARIO_ED_ESPERTO": "270.70"
+            },
+            "required_role": "school_2023_24_other_staff_eligible"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2022-2024",
+              "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+              "published_on": "2025-12-23",
+              "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+            },
+            "page": "24",
+            "section": "Art. 16 cc. 1-3",
+            "quote": "di Euro 111,70 per i docenti e di Euro 270,70 per il personale ATA."
+          },
+          "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 cc. 1-2",
+              "quote": "in servizio nell’anno scolastico 2023-2024"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 c. 3",
+              "quote": "in proporzione alla percentuale di part-time"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "24",
+              "section": "Art. 16 c. 1",
+              "quote": "non computato agli effetti di cui all’art. 13"
+            },
+            "transformation": "The caller requests payment in this run with the past-service role, which certifies eligible 2023-24 service and any fixed-term start by 31 December 2023 without premature cessation. The text gives no payment month. Pay once, in proportion to part-time hours, outside TFR; the school year is the reference period."
+          }
+        }
       }
-    ]
+    ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-scuola-2006-2009",
+            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "kind": "associazione",
+            "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
+            "published_on": "2007-11-29",
+            "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+          },
+          "page": "73",
+          "section": "Art. 80 c. 6",
+          "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa proporzione della riduzione del trattamento economico."
+        },
+        "note": "Reading in favour of the worker: each reduced-pay day scales only its own share of the monthly rateo; days paid in full remain whole."
+      }
+    }
   },
   "levels": [
     {
@@ -13400,7 +13604,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "de49a39473bffdaec6f252cc131ce34e8ab6ab7e5765e9c9d9e3f4f9360ea14f",
+    "source_hash": "2cab329b8df8b20ac741fe3ebb3984022cc29641403947c473301563227ceb48",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14495,7 +14699,57 @@
         },
         "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
       },
-      "first_days_without_accessory_pay": 10
+      "first_days_without_accessory_pay": 10,
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2019-2021-istruzione-ricerca-aran",
+            "title": "Contratto Collettivo Nazionale di Lavoro del personale del comparto Istruzione e ricerca, periodo 2019-2021 (testo estratto)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "85",
+          "section": "Art. 69 cc. 1, 3(b), 6",
+          "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
+        },
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+      },
+      "medical_visit_level_codes": [
+        "COLLABORATORE_SCOLASTICO",
+        "OPERATORE",
+        "ASSISTENTE",
+        "FUNZIONARIO_ED_ESPERTO"
+      ],
+      "site_allowance_code": "overseas_site",
+      "site_allowance_paid_days": 45,
+      "site_allowance_unpaid_until": 60,
+      "site_allowance_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-scuola-2006-2009-aran",
+            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+            "published_on": "2007-11-29",
+            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+          },
+          "page": "103",
+          "section": "Art. 119 c. 1",
+          "quote": "l’intero assegno di sede per i primi 45 giorni; l'assegno stesso non è corrisposto per i restanti 15 giorni"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-12T08:24:13Z",
+          "verification_status": "unverified",
+          "effective_from": "2007-11-29"
+        },
+        "note": "Caller-stated monthly site allowance retains its entire amount for the first 45 episode days. Days 46-60 lose one thirtieth each. The clause does not specify the allowance amount; the employer supplies it. No cut beyond day 60 is inferred: an illness longer than 60 days requires return to domestic roles."
+      }
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -15078,10 +15332,41 @@
             "section": "Art. 24 c. 1 lett. c)",
             "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
           },
-          "transformation": "The fine is capped at four hours of hourly pay; Art. 24 supersedes Art. 93 of the school agreement."
+          "transformation": "For this fine cap only, derive an hour as monthly remuneration / (36 weekly hours x 52 / 12). No contractual hourly divisor is inferred for overtime or premiums."
+        },
+        "derived_weekly_hours": "36"
+      }
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          "page": "40",
+          "section": "Art. 27 c. 7",
+          "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-12T18:31:24Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-12T18:31:24Z",
+          "review_id": "2026-10-12-ai-2022"
         }
       }
-    ]
+    }
   },
   "verification": {
     "readiness": "draft",

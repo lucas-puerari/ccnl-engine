@@ -177,6 +177,10 @@ class EmployerProfile:
             ``missing_fact`` blocker.
         flexibility_programme_month: Month (1-12) the yearly programme of
             flexible hours starts (Studi art. 92); ``None``: calendar year.
+        bank_service_lapsed_hours: Bank hours whose rest was prevented by service
+            by the agreement's deadline; zero states none, ``None`` unknown.
+        bank_overtime_hourly_amount: Full overtime amount in EUR per hour
+            owed on the service-prevented hours; ``None`` unknown.
         inail_rate: The INAIL rate applied to the employer's position, per
             mille, from the INAIL basi di calcolo of the year (art. 29 DPR
             1124/1965): the run accrues the premium on its contribution
@@ -262,6 +266,8 @@ class EmployerProfile:
     permit_carryover: bool | None = None
     patron_saint_day: str | None = None
     flexibility_programme_month: int | None = None
+    bank_service_lapsed_hours: Decimal | None = None
+    bank_overtime_hourly_amount: Decimal | None = None
     legacy_section_applicable: bool | None = None
     second_level_elements: tuple[SecondLevelElement, ...] = ()
     inail_rate: Decimal | InailCoverage | None = None

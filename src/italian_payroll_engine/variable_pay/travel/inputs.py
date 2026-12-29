@@ -57,6 +57,27 @@ def _check_trips(event: TravelAllowanceEvent) -> None:
         )
 
 
+def _check_mileage(event: TravelAllowanceEvent) -> None:
+    """Validate the approved refund without treating it as a daily allowance.
+
+    Raises:
+        InvalidInputError: With an invalid amount or two competing payments.
+    """
+    name = "TravelAllowanceEvent"
+    require_decimal(
+        event.mileage_reimbursement,
+        f"{name}.mileage_reimbursement",
+        feature="travel_allowance",
+        positive=True,
+        optional=True,
+    )
+    if event.mileage_reimbursement is not None and event.daily_amount is not None:
+        msg = "state the mileage refund separately from a daily allowance"
+        raise InvalidInputError(
+            msg, field=f"{name}.daily_amount", feature="travel_allowance"
+        )
+
+
 @dataclass(frozen=True)
 class TravelAllowanceEvent:
     """Daily travel allowance (indennità di trasferta) of a block of days.
@@ -64,8 +85,14 @@ class TravelAllowanceEvent:
     The allowance outside the comune is income only above the daily cap of
     art. 51 c. 5 TUIR, for IRPEF and INPS alike (art. 12 c. 2 L. 153/1969);
     within the comune it is income in full.  One event covers days with the
-    same daily amount and the same conditions.  Analytic reimbursements and
-    travel costs are not pay and are not events.
+    same daily amount and the same conditions. ``mileage_reimbursement`` is
+    instead the employer-confirmed total refund for a documented vehicle trip,
+    without a daily allowance. It is exempt from tax and contributions, within
+    the municipality too: from 2025 art. 51 c. 5 TUIR leaves out of the income
+    the travel and transport costs "comprovate e documentate" (D.Lgs. 192/2024;
+    Agenzia delle Entrate, circolare 15/E of 22 December 2025). A refund above
+    the ACI cost of the kilometres is pay, which the caller states apart. It
+    does not enter the TFR base. No mileage rate is inferred.
 
     Attributes:
         event_date: Date the block of days is attributed to.
@@ -193,6 +220,7 @@ class TravelAllowanceEvent:
     board_in_kind: bool | None = None
     rest_day_part: bool | None = None
     documented_expenses: Decimal | None = None
+    mileage_reimbursement: Decimal | None = None
     travel_hours: Decimal | None = None
     travel_hours_at_work: Decimal | None = None
     night_overlap: bool | None = None
@@ -223,6 +251,7 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
+        _check_mileage(self)
         require_decimal(
             self.trip_pay,
             f"{name}.trip_pay",

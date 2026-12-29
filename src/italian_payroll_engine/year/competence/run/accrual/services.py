@@ -19,6 +19,8 @@ from italian_payroll_engine.employment.change.services import hours_ratio
 from italian_payroll_engine.extra_month.balance.models import prior_weight
 from italian_payroll_engine.extra_month.leave_share import with_leave_share
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.weight.rules import window_weight
 
 if TYPE_CHECKING:
@@ -145,12 +147,23 @@ class PlanRatei:
         paid = hours_ratio(self.employment)
         ratios = tuple((day, hours_ratio(e)) for day, e in self.plan.timeline)
         leave = self.year_plan.leave_share
-        if prior is None and leave is None and all(r == paid for _, r in ratios):
+        reduced = (
+            self.year_plan.reduced_pay_days
+            if accrual_of(frozenset()).kind is ExtraMonthKind.THIRTEENTH
+            else {}
+        )
+        if (
+            prior is None
+            and leave is None
+            and not reduced
+            and all(r == paid for _, r in ratios)
+        ):
             return _ONE
         pattern = self.plan.employment.work_pattern
 
         def share(month: ExtraMonthAccrual, others: frozenset[date]) -> Decimal:
-            return with_leave_share(month, days | others, leave, pattern).scale
+            adjusted = with_leave_share(month, days | others, leave, pattern)
+            return with_reduced_pay(adjusted, reduced, days | others).scale
 
         weight = window_weight(accrual_of, ratios, prior, share)
         return weight.scale(paid)

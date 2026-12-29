@@ -15,6 +15,9 @@ from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.termination.notice.apprentice.rules import (
     apprentice_end_period,
 )
+from italian_payroll_engine.termination.notice.fixed_term.ratio.rules import (
+    contract_band,
+)
 from italian_payroll_engine.termination.notice.fixed_term.rules import held_to_term
 from italian_payroll_engine.termination.notice.protection.rules import probation_period
 from italian_payroll_engine.termination.notice.service.rules import service_band
@@ -54,6 +57,18 @@ def resignation_period(
     if rules is None or seniority is None:
         return None
     band, _ = service_band(terms, TerminationCause.RESIGNATION, event.received_on)
+    ratio = rules.fixed_term_contract_notice
+    if band is not None and ratio is not None and terms.fixed_term is not None:
+        if terms.hired_on is not None and terms.fixed_term.term_ends_on is not None:
+            band = contract_band(
+                band,
+                ratio,
+                terms.hired_on,
+                terms.fixed_term.term_ends_on,
+                TerminationCause.RESIGNATION,
+            )
+        else:
+            band = None
     if band is None:
         return None
     starts = rules.start_of(band, event.received_on)

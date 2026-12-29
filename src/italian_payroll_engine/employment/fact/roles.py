@@ -122,6 +122,40 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
+def _limited_start_issue(
+    ctx: RunContext, held: frozenset[str]
+) -> CalculationIssue | None:
+    """Ask for a hire date before paying a limited fixed-term allowance.
+
+    Returns:
+        The missing-fact issue, or none if the hire date is known.
+    """
+    if ctx.request.employment_period is not None:
+        return None
+    limit = next(
+        (
+            a.fixed_term_limit
+            for a in ctx.contract.level.fixed_allowances
+            if a.fixed_term_limit is not None and a.fixed_term_limit.role in held
+        ),
+        None,
+    )
+    if limit is None:
+        return None
+    return CalculationIssue(
+        code="fixed_term_allowance_start_unknown",
+        capability="base_salary",
+        message=(
+            "the allowance is limited by the length of the appointment "
+            "in each pay year; state EmploymentPeriod.started_on; "
+            "the allowance is withheld meanwhile"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
+        source=limit.provenance.location,
+    )
+
+
 def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
     """Explain an unpaid allowance restricted to a fixed-term appointment.
 
@@ -130,17 +164,32 @@ def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
     """
     if not isinstance(ctx.request.contract_type, FixedTerm):
         return None
+    held = ctx.request.roles or frozenset()
+    if issue := _limited_start_issue(ctx, held):
+        return issue
     missing = [
         a
         for a in ctx.contract.level.fixed_allowances
-        if a.fixed_term_role is not None
-        and a.fixed_term_role not in (ctx.request.roles or frozenset())
+        if (
+            (a.fixed_term_role is not None and a.fixed_term_role not in held)
+            or (a.fixed_term_roles and held.isdisjoint(a.fixed_term_roles))
+        )
         and a.monthly.applies_on(ctx.contract.tctx.competence)
     ]
     if not missing:
         return None
     names = ", ".join(sorted(a.code for a in missing))
-    roles = ", ".join(sorted({str(a.fixed_term_role) for a in missing}))
+    roles = ", ".join(
+        sorted(
+            r
+            for a in missing
+            for r in (
+                (a.fixed_term_role,)
+                if a.fixed_term_role is not None
+                else a.fixed_term_roles
+            )
+        )
+    )
     return CalculationIssue(
         code="fixed_term_appointment_allowance",
         capability="base_salary",
@@ -150,7 +199,13 @@ def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
             "without it nothing is paid"
         ),
         status=CalculationStatus.PROVISIONAL,
-        source=missing[0].provenance.location if missing[0].provenance else None,
+        source=(
+            missing[0].fixed_term_limit.provenance.location
+            if missing[0].fixed_term_limit is not None
+            else missing[0].provenance.location
+            if missing[0].provenance
+            else None
+        ),
         fact=ROLES_FACT,
     )
 

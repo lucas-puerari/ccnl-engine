@@ -119,6 +119,10 @@ class AbsenceEvent:
         child_paid_days_before: Calendar days of the year of that child the
             administrations of the two parents already paid for its sickness,
             read with ``child_born_on``.
+        ria_monthly: Individual seniority salary payable whole during a named
+            suspension, if known. State the monthly amount, not the daily share.
+            None means it is unknown; the engine pays the certain table share
+            and reports the missing amount.
     """
 
     event_date: date
@@ -131,6 +135,7 @@ class AbsenceEvent:
     reason: str | None = None
     child_born_on: date | None = None
     child_paid_days_before: int | None = None
+    ria_monthly: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "absence"
@@ -148,6 +153,13 @@ class AbsenceEvent:
         )
         require_date(
             self.end_date, "AbsenceEvent.end_date", feature=feature, optional=True
+        )
+        require_decimal(
+            self.ria_monthly,
+            "AbsenceEvent.ria_monthly",
+            feature=feature,
+            minimum=_ZERO,
+            optional=True,
         )
         self._check_child(feature)
         for name in ("suspends_accrual", "no_pay_due"):

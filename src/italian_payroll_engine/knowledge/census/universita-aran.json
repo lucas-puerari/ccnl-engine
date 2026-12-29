@@ -266,9 +266,12 @@
       "discriminant": "foreign_iis_withholding",
       "rule": "verrà applicata una ritenuta sullo stipendio metropolitano",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 84(6), p. 60: personal IIS at 31 December 2002 per month; no overseas IIS salary deduction and pension-base treatment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_reduces_cash_and_tax_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_missing_personal_amount_is_not_guessed"
+      ],
+      "remediation": "2008 art. 84(6), pp. 60-61: caller-stated historic monthly IIS reduces cash salary and IRPEF taxable pay, but stays in INPS and TFR bases; missing amount is noticed."
     },
     {
       "id": "base_salary_promotion_personal_difference",
@@ -454,9 +457,13 @@
       "discriminant": "university_project_cap",
       "rule": "ccnl/universita-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 81(3)(t), p. 97: up to 15% of annual tabular, EUR 292.50/month equivalent; bonus events lack an annual per-worker cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_annual_cap_stops_excess_payment",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_project_cap_exact_boundary_and_unrelated_bonus",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_project_cap_text.py::test_unknown_year_to_date_does_not_pay_an_unchecked_project"
+      ],
+      "remediation": "2024 art. 81(3)(t), p. 97: designated project bonus capped at 15% of caller-stated exact annual tabular, less caller-stated already paid; excess not paid and noticed; absent facts leave project bonus unpaid with notice."
     },
     {
       "id": "cel_work_hours_range",
@@ -671,9 +678,13 @@
       "discriminant": "employee_contribution",
       "rule": "E’ dovuto il contributo di 1/3 da parte del personale",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 60(1), p. 46: EUR 2.33 per EUR 7 meal above the local meal-type cost; no conditional one-third employee deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_employee_share_of_excess_cost_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_worker_favourable_rounding_and_no_charge_below_standard",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_meal_contribution_text.py::test_missing_employer_cost_is_not_guessed"
+      ],
+      "remediation": "2008 art. 60(1), p. 46: caller states count, voucher cost and standard meal cost; one third of positive excess is rounded per voucher before net withholding, favouring the worker; missing facts noticed."
     },
     {
       "id": "meal_voucher_employer_adopted",
@@ -705,9 +716,9 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_universita_open_leave_text.py::test_daily_medical_visit_loses_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_university_daily_and_hourly_visit"
       ],
-      "remediation": "2024 art. 101(6) p. 120, \"medesima decurtazione\": daily medical visit follows sickness; art. 71 D.L. 112/2008 removes the daily accessory share."
+      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "medical_visit_leave_hourly",
@@ -720,9 +731,11 @@
       "discriminant": "hourly",
       "rule": "nella misura massima di 18 ore annuali, comprensive anche",
       "calculation": "medical_visit_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2024 art. 101(1-3)(b) pp. 119-120: \"non sono assoggettati alla decurtazione\"; hourly paid leave changes no monthly wage, and the 18-hour cap is leave administration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_university_daily_and_hourly_visit"
+      ],
+      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
     },
     {
       "id": "night_work_local_rate",
@@ -1022,9 +1035,11 @@
       "discriminant": "hourly",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/italian_payroll_engine/absence/insured/parental/hourly/handlers.py)",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 102(2), p. 120: EUR 12.50/hour at 1,949.99/156; missing verified hourly deduction base, so even six-hour leave posts no INPS pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_hourly_parental_text.py::test_six_hours_use_daily_quota_for_full_and_partial_parental_leave"
+      ],
+      "remediation": "2024 art. 102(1-2), PDF p. 122: six hours equal one leave day, scaled for part time. Reading favourable to the worker: deduct the monthly pay over the sourced daily quota (EUR 2,132.25/30 = EUR 71.08 a day) for the share of the day not worked, not the overtime hourly rate that includes a thirteenth-rateo. The first 30 days retain EUR 71.08 of that pay."
     },
     {
       "id": "part_time_all",
@@ -1309,9 +1324,11 @@
       "discriminant": "eligible",
       "rule": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90.",
       "calculation": "radiation_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2008 art. 92, p. 64 refers to DPR 319/1990 art. 20: monthly EUR amount cannot be verified from supplied text; a verified national rate and eligibility rule are needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_radiation_risk_text.py::test_occupational_exposure[radiation_continuous-expected0-universita-aran-OPERATORE]"
+      ],
+      "remediation": "Art. 92 p. 64 retains D.P.R. 319/1990 art. 20: EUR 103.29 continuous or 25.82 partial monthly, subject to employer-confirmed exposure role; unspecified roles receive a notice. No later supplied text changes these rates."
     },
     {
       "id": "rehabilitation_leave_paid",
@@ -1339,9 +1356,11 @@
       "discriminant": "acquittal",
       "rule": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "calculation": "reinstatement_backpay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EUR 2,132.25/month for a 2026 collaborator: no reinstatement backpay calculation across dismissed months, excluding presence and overtime items."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reinstatement_text.py::test_two_months"
+      ],
+      "remediation": "2019-2021 art. 28 c. 4, p. 41: fixed monthly salary and the unconditional fixed allowance, excluding presence items and overtime, prorated by calendar days for partial months and net of prior payments; before the first salary table the engine gives a notice and does not invent a sum. Reading in favour of the worker: the fixed allowance remains due even though it is classified as accessory for sickness."
     },
     {
       "id": "responsibility_allowance_categories",
@@ -1656,9 +1675,11 @@
       "discriminant": "fixed_term",
       "rule": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 105(1)(b), pp. 124-125: up to EUR 2,132.25/month; no proportional fixed-term sick-pay bands or under-two-month exception."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1397.49]"
+      ],
+      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1769,9 +1790,11 @@
       "discriminant": "criminal_case",
       "rule": "un'indennità pari al 50% dello stipendio tabellare",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 27(7-9), p. 40: EUR 974.99/month plus RIA and family allowance; no 50% tabular criminal suspension or conguaglio event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[universita-aran-OPERATORE-impiegato-36-1858.31]"
+      ],
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 929.16; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
     },
     {
       "id": "suspension_pay_disciplinary_pending",
@@ -1837,9 +1860,11 @@
       "discriminant": "fixed_term",
       "rule": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2024 art. 105(4), pp. 125-126: up to EUR 2,294.75/month; notice cannot derive one day per 15 contracted days with a 30-day ceiling."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_public_fixed_term_notice_text.py::test_contract_notice[universita-aran-COLLABORATORE-dismissal-3-229.47]"
+      ],
+      "remediation": "2024 art. 105(4) pp. 125-126 or art. 142(4) p. 169: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
     },
     {
       "id": "termination_notice_resignation",

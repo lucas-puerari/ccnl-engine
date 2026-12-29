@@ -96,6 +96,7 @@ def arrears_tax(
     entries: list[LedgerEntry] = []
     decisions: list[CalculationDecision] = []
     shares = _shares(arrears, inps, base)
+    remaining_deductions: dict[str, Decimal] = {}
     for part, share in zip(arrears, shares, strict=True):
         taxable = part.gross - share
         inputs = {
@@ -111,8 +112,12 @@ def arrears_tax(
         if part.rate is None:
             decisions.append(replace(part.decision, inputs=inputs))
             continue
-        due = money(taxable * part.rate) - (part.unused_deductions or _ZERO)
-        tax = max(due, _ZERO)
+        gross_tax = money(taxable * part.rate)
+        unused = part.unused_deductions or _ZERO
+        if part.deduction_group is not None:
+            unused = remaining_deductions.setdefault(part.deduction_group, unused)
+            remaining_deductions[part.deduction_group] = max(unused - gross_tax, _ZERO)
+        tax = max(gross_tax - unused, _ZERO)
         entries.append(
             _make_entry(
                 f"sep_tax_{part.item_id}",

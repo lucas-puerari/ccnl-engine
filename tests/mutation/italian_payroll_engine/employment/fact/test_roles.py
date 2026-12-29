@@ -21,10 +21,11 @@ from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.roles import (
+    fixed_term_appointment_issue,
     roles_issue,
     uncommon_role_issue,
 )
-from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.pay_item.rounding.policies import money
 
@@ -211,6 +212,24 @@ def test_a_stated_category_settles_the_role_of_the_quadri_alone(
     issue = roles_issue(_context(load_ccnl(ccnl_id), level, None, category))
 
     assert (issue is not None) is blocked
+
+
+def test_fixed_term_appointment_missing_start_and_known_start() -> None:
+    """AFAM 2005 art. 69, pp. 54-55: no date withholds the appointment allowance."""
+    ccnl = load_ccnl("afam-aran")
+    ctx = _context(ccnl, "ASSISTENTE", None)
+    ctx.request.contract_type = FixedTerm()  # type: ignore[misc]
+    ctx.request.roles = frozenset({"didactic_term_appointment"})  # type: ignore[misc]
+    issue = fixed_term_appointment_issue(ctx)
+    assert issue is not None
+    assert (issue.code, issue.fact, issue.status.value) == (
+        "fixed_term_allowance_start_unknown",
+        None,
+        "provisional",
+    )
+    assert "EmploymentPeriod.started_on" in issue.message
+    ctx.request.employment_period = EmploymentPeriod(date(2026, 1, 1))  # type: ignore[misc]
+    assert fixed_term_appointment_issue(ctx) is None
 
 
 def test_an_allowance_of_the_quadri_alone_is_not_among_those_asked() -> None:

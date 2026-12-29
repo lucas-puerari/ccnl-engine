@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.decision.models import (
@@ -227,6 +227,49 @@ def _tax(ctx: _EventHandlerCtx) -> tuple[TravelAllowanceRules, int]:
     return ctx.travel_allowance, ctx.tax_year
 
 
+def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Post the employer-stated vehicle refund, without inventing a km rate.
+
+    Returns:
+        The exempt refund, cash posting and decision.
+    """
+    refund = cast("Decimal", event.mileage_reimbursement)
+    resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
+    item = TravelAllowanceItem(
+        item_id=ctx.evt_id,
+        competence_period=ctx.cp,
+        payment_date=ctx.payment_date,
+        quantity=Decimal(event.days),
+        amount=refund,
+        exempt_amount=refund,
+        taxable_amount=_ZERO,
+    )
+    rules, year = _tax(ctx)
+    decision = replace(
+        TravelAllowanceAssessment(event, rules, year, _ZERO).decision(),
+        reason_code="documented_vehicle_refund",
+        inputs={
+            "mileage_reimbursement": refund,
+            "outside_municipality": str(event.outside_municipality).lower(),
+        },
+        amount=_ZERO,
+    )
+    return EventEffect(
+        items=[item],
+        intents=[
+            PostingIntent(
+                entry_id=f"cash_{ctx.evt_id}",
+                source_item_id=ctx.evt_id,
+                pay_item_kind=_KIND,
+                account=AccountKind.CASH_EARNINGS,
+                amount=refund,
+                policy_decision_id=resolution.policy_id,
+            )
+        ],
+        decisions=[decision],
+    )
+
+
 def _handle_travel_allowance(
     event: TravelAllowanceEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -240,6 +283,8 @@ def _handle_travel_allowance(
         Handler result with the travel allowance item, its ledger entry, the
         base deltas and the ``travel_allowance`` decision.
     """
+    if event.mileage_reimbursement is not None:
+        return _mileage_refund(event, ctx)
     event = relocated(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)

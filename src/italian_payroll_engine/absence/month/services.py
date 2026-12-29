@@ -11,6 +11,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.criminal.rules import named, price
 from italian_payroll_engine.absence.decision.rules import absence_decision
 from italian_payroll_engine.absence.hour.services import hour_notices
 from italian_payroll_engine.absence.inputs import AbsenceEvent
@@ -198,7 +199,11 @@ def month_deductions(
         or pay, those the pay limits, and the notice on a week of five days.
     """
     absences = {i: e for i, e in enumerate(events) if other_absence(e, terms.ccnl)}
-    derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
+    derived = {
+        i: e
+        for i, e in absences.items()
+        if e.hourly_rate is None and not named(e, terms)
+    }
     pay = month_pay(terms)
     if not derived or terms.employed is None or pay <= _ZERO:
         return {}
@@ -262,7 +267,7 @@ def nothing_left(event: AbsenceEvent, terms: HourlyTerms) -> CalculationDecision
     Returns:
         The decision at zero, ``None`` for an absence that deducts.
     """
-    if event.hourly_rate is not None:
+    if event.hourly_rate is not None or named(event, terms):
         return None
     found = terms.deduction
     if found is not None and found.amount is not None:
@@ -283,6 +288,8 @@ def priced_absence(
     Returns:
         The event, its decision (none for the caller's rate) and its notices.
     """
+    if named(event, terms):
+        return price(event, terms)
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction

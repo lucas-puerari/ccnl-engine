@@ -40,6 +40,7 @@ from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
+    ReinstatementBackpayEvent,
     ShiftWorkEvent,
     SickLeaveEvent,
     TerminationTFREvent,
@@ -113,6 +114,9 @@ _RULES: dict[type, _CallerRule] = {
     WelfareEvent: _CallerRule("welfare", CALLER_DECLARED_AMOUNT, ("amount",)),
     TravelAllowanceEvent: _CallerRule(
         "travel_allowance", CALLER_SUPPLIED_AMOUNT, ("daily_amount",)
+    ),
+    ReinstatementBackpayEvent: _CallerRule(
+        "contract_renewal_arrears", CALLER_SUPPLIED_RATE, ("separate_tax_rate",)
     ),
     ArrearsEvent: _CallerRule(
         "contract_renewal_arrears", CALLER_SUPPLIED_RATE, ("separate_tax_rate",)

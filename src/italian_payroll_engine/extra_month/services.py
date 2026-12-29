@@ -31,6 +31,8 @@ from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )
+from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
+from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
@@ -110,7 +112,16 @@ def run_accrual(
     ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
     matured = window_matured(counted, windows)
     scale = window_scale(windows, kind, run.year, ratio, matured)
-    return replace(with_window_balance(counted, windows), scale=scale)
+    balanced = replace(with_window_balance(counted, windows), scale=scale)
+    clause = ccnl.parameters.thirteenth_reduced_pay
+    if kind is not ExtraMonthKind.THIRTEENTH or clause is None or not clause.enabled:
+        return balanced
+    return with_reduced_pay(
+        balanced,
+        reduced_shares(ccnl, request.events),
+        stated | own,
+        request.thirteenth_reduced_ratei or Decimal(0),
+    )
 
 
 def _reject_folded(

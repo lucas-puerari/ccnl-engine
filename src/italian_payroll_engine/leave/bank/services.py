@@ -23,6 +23,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.bank.rules import conditional_payout
 from italian_payroll_engine.leave.settlement.models import PERMIT_DEADLINE
 from italian_payroll_engine.leave.settlement.services import settle_leave
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
@@ -159,7 +160,11 @@ def bank_premiums(
 
 
 def bank_payout(
-    account: LeaveAccount, terms: SettlementTerms, period: PeriodId
+    account: LeaveAccount,
+    terms: SettlementTerms,
+    period: PeriodId,
+    service_lapsed_hours: Decimal | None = None,
+    overtime_hourly_amount: Decimal | None = None,
 ) -> LeaveSettlement | None:
     """Pay the banked hours left at the month the CCNL pays them with.
 
@@ -173,6 +178,10 @@ def bank_payout(
     deadline = None if bank is None else bank.deadline
     if bank is None or deadline is None:
         return None
+    if bank.service_conditional_payout:
+        return conditional_payout(
+            account, terms, period, bank, service_lapsed_hours, overtime_hourly_amount
+        )
     on_time = period.month == deadline.carry_until_month
     last = period.year - deadline.carry_years
     if period.month < deadline.carry_until_month:
