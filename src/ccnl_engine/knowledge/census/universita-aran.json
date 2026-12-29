@@ -581,9 +581,11 @@
       "discriminant": "suppressed_days",
       "rule": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare",
       "calculation": "holiday_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model holiday_leave_suppressed_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_four_suppressed_holiday_days_are_paid_and_credited"
+      ],
+      "remediation": "2008 art. 28(6) p. 23 and 2024 art. 95(6) p. 111, \"4 giornate di riposo\": 28.8 annual hours accrue as ex_festivita; paid leave leaves monthly pay unchanged."
     },
     {
       "id": "leave_recovery_unrecovered_hours",
@@ -596,9 +598,11 @@
       "discriminant": "unrecovered_hours",
       "rule": "in caso di mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
       "calculation": "leave_recovery",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model leave_recovery_unrecovered_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
+      ],
+      "remediation": "2024 art. 100(3) p. 119, \"proporzionale decurtazione\": caller records unrecovered hours as an unpaid absence at the known hourly wage."
     },
     {
       "id": "maternity_leave_full",
@@ -631,7 +635,7 @@
       "calculation": "maternity_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model maternity_leave_vertical_part_time in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 109(9) p. 131: EUR 710.75/month at stake for 24/36 hours; missing vertical part-time monthly pay proration and maternity on nonworking days."
     },
     {
       "id": "meal_voucher_agile",
@@ -644,9 +648,11 @@
       "discriminant": "agile",
       "rule": "ai fini della verifica della sussistenza degli stessi le ore di lavoro convenzionali della giornata di lavoro",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model meal_voucher_agile in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
+      ],
+      "remediation": "2025-2027 art. 3 p. 3, \"ore di lavoro ordinarie\": employer certifies agile-day eligibility from scheduled hours and supplies the voucher as a welfare event."
     },
     {
       "id": "meal_voucher_employee_contribution",
@@ -661,7 +667,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model meal_voucher_employee_contribution in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 60(1) p. 46: EUR 2.33/month if one meal costs EUR 7 and exceeds the meal-type cost; missing conditional employee one-third withholding."
     },
     {
       "id": "meal_voucher_employer_adopted",
@@ -674,9 +680,11 @@
       "discriminant": "employer_adopted",
       "rule": "il valore unitario del buono pasto è rideterminato, per tutti i dipendenti del comparto, in misura pari ad almeno sette euro",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model meal_voucher_employer_adopted in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_adopted_voucher_on_agile_day_is_a_caller_supplied_benefit"
+      ],
+      "remediation": "2008 art. 60(2),(7) p. 46, \"almeno sette euro\": employer chooses whether to issue vouchers and supplies two eligible days at EUR 7 as a welfare event."
     },
     {
       "id": "medical_visit_leave_daily_accessory_reduction",
@@ -689,9 +697,11 @@
       "discriminant": "daily_accessory_reduction",
       "rule": "il trattamento economico accessorio del lavoratore è sottoposto alla medesima decurtazione",
       "calculation": "medical_visit_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model medical_visit_leave_daily_accessory_reduction in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_daily_medical_visit_loses_accessory_pay"
+      ],
+      "remediation": "2024 art. 101(6) p. 120, \"medesima decurtazione\": daily medical visit follows sickness; art. 71 D.L. 112/2008 removes the daily accessory share."
     },
     {
       "id": "medical_visit_leave_hourly",
@@ -704,9 +714,9 @@
       "discriminant": "hourly",
       "rule": "nella misura massima di 18 ore annuali, comprensive anche",
       "calculation": "medical_visit_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model medical_visit_leave_hourly in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 101(1-3)(b) pp. 119-120: \"non sono assoggettati alla decurtazione\"; hourly paid leave changes no monthly wage, and the 18-hour cap is leave administration."
     },
     {
       "id": "night_work_local_rate",
@@ -719,9 +729,9 @@
       "discriminant": "local_rate",
       "rule": "La contrattazione collettiva integrativa stabilisce la riduzione dell’orario di lavoro normale settimanale e mensile nei confronti dei lavoratori notturni e la relativa maggiorazione retributiva.",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model night_work_local_rate in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 26(6) p. 22: \"La contrattazione collettiva integrativa stabilisce\" the rate; amount is left to a company agreement."
     },
     {
       "id": "on_call_local_rate",
@@ -734,9 +744,9 @@
       "discriminant": "local_rate",
       "rule": "Le Amministrazioni che richiedessero la reperibilità o la pronta disponibilità regoleranno tale istituto in contrattazione integrativa",
       "calculation": "on_call",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model on_call_local_rate in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 56(1) p. 44: \"regoleranno tale istituto in contrattazione integrativa\"; amount is left to a company agreement."
     },
     {
       "id": "organizational_position_funzionari",
