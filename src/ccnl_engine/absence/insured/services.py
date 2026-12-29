@@ -89,6 +89,7 @@ class InsuredTerms:
         category: Category of the worker, which selects the maternity base.
         monthly_payments: Monthly payments a year of the CCNL, by date.
         vertical: Whether it is a vertical or mixed part time (``work_pattern``).
+        weekday_hours: Optional schedule for daily parental leave.
         hourly_clause: The CCNL rule on the parental leave by the hour,
             ``None`` when the bundle does not record one.
         part_time: Part-time ratio of the worker, ``None`` full time.
@@ -133,6 +134,7 @@ class InsuredTerms:
     category: WorkerCategory | None = None
     monthly_payments: TimeSeries | None = None
     vertical: bool = False
+    weekday_hours: tuple[Decimal, ...] | None = None
     employer: EmployerProfile | None = None
     apprentice: bool = False
     period: EmploymentPeriod | None = None
@@ -323,6 +325,12 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
         vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
+        weekday_hours=(
+            ctx.request.work_pattern.weekday_hours
+            if ctx.request.work_pattern is not None
+            and is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days)
+            else None
+        ),
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
         week=None if ctx.proration.hourly is None else ctx.proration.hourly.of_week,

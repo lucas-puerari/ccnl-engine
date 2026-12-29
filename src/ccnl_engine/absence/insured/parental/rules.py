@@ -181,8 +181,16 @@ class _Counters:
         return self.beyond
 
 
-def allocate(event: ParentalLeaveEvent, rates: ParentalRates) -> ParentalDays:
+def allocate(
+    event: ParentalLeaveEvent,
+    rates: ParentalRates,
+    *,
+    weekday_hours: tuple[Decimal, ...] | None = None,
+) -> ParentalDays:
     """Return the rate INPS pays each day of ``event``.
+
+    INPS circular 130/2026, paragraph 6: "Restano esclusi dal computo i
+    giorni di pausa contrattuale"; weekend rest inside the leave still counts.
 
     Returns:
         The rates of the days, the days of a month a counter ends inside of,
@@ -198,16 +206,48 @@ def allocate(event: ParentalLeaveEvent, rates: ParentalRates) -> ParentalDays:
         raise InvalidInputError(
             msg, field="ParentalLeaveEvent.ended_on", feature="parental_leave"
         )
+    covered = vertical_leave_days(event.started_on, event.ended_on, weekday_hours)
     if event.prolonged:
         length = (event.ended_on - event.started_on).days + 1
         span = (event.started_on + _DAY * i for i in range(length))
-        return ParentalDays(dict.fromkeys(span, rates.indemnity_rate))
+        return ParentalDays({
+            day: rates.indemnity_rate for day in span if day in covered
+        })
     counters = _Counters(event, rates)
     result = ParentalDays()
     for block, whole in _blocks(event.started_on, event.ended_on):
-        _take_block(block, whole, counters, result)
+        selected = [day for day in block if day in covered]
+        if selected:
+            _take_block(selected, whole and weekday_hours is None, counters, result)
     result.cohort_unknown = cohort_unknown(event, rates, result.rates, counters)
     return result
+
+
+def vertical_leave_days(
+    first: date, last: date, weekday_hours: tuple[Decimal, ...] | None
+) -> set[date]:
+    """Exclude contractual pauses but retain rest within a vertical leave.
+
+    INPS circular 130/2026, paragraph 6: "possono essere indennizzate le
+    sole giornate lavorative, comprese le festività e i giorni di riposo
+    [...] cadenti nei periodi di congedo". Examples 10-12 count weekends,
+    not weekday contractual pauses. A leave starts and ends on a workday.
+
+    Returns:
+        Dates paid and counted as parental leave.
+    """
+    span = [first + _DAY * i for i in range((last - first).days + 1)]
+    if weekday_hours is None:
+        return set(span)
+    worked = [day for day in span if weekday_hours[day.weekday()]]
+    if not worked:
+        return set()
+    return {
+        day
+        for day in span
+        if worked[0] <= day <= worked[-1]
+        and (weekday_hours[day.weekday()] or day.weekday() >= 5)
+    }
 
 
 def cohort_unknown(
@@ -261,7 +301,5 @@ def indemnity(days: ParentalDays, first: date, last: date, daily: Decimal) -> De
     Returns:
         The daily base times the rates of the days, rounded to the cent.
     """
-    shares = (
-        days.rates[first + _DAY * i] or _ZERO for i in range((last - first).days + 1)
-    )
+    shares = (rate or _ZERO for day, rate in days.rates.items() if first <= day <= last)
     return money(daily * sum(shares, _ZERO))

@@ -144,13 +144,15 @@ class MonthPay:
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
 
-    def taken(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+    def taken(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> tuple[Decimal, Decimal]:
         """Return the units of ``first``-``last`` and what a leave deducts.
 
         Returns:
             The units and pay :meth:`deducted`, the pay within :attr:`room`.
         """
-        units, pay = self.deducted(first, last)
+        units, pay = self.deducted(first, last, off)
         if self.room is None:
             return units, pay
         return units, self.room if self.takes_rest else min(pay, self.room)

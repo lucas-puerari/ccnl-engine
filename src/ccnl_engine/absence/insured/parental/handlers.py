@@ -12,7 +12,7 @@ parental leave in the sixth month also applies in the thirty days after it.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -120,6 +120,26 @@ def _top_up_days(
     ]
 
 
+def _uncovered_days(
+    span: tuple[date, date], days: ParentalDays, vertical: bool
+) -> frozenset[date]:
+    """Return days outside the actual leave for the existing deduction quota.
+
+    INPS circular 130/2026, paragraph 6: "Restano esclusi dal computo i
+    giorni di pausa contrattuale".
+
+    Returns:
+        Dates to leave out of the CCNL deduction.
+    """
+    if not vertical:
+        return frozenset()
+    return frozenset(
+        span[0] + timedelta(days=i)
+        for i in range((span[1] - span[0]).days + 1)
+        if span[0] + timedelta(days=i) not in days.rates
+    )
+
+
 def _handle_parental_leave(
     event: ParentalLeaveEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -135,7 +155,8 @@ def _handle_parental_leave(
     if terms.rules is not None and terms.rules.parental_unpaid is not None:
         return post_unpaid_leave(PARENTAL, terms, terms.pay, span, ctx)
     rates = terms.rates.parental
-    days = allocate(event, rates)
+    week = terms.weekday_hours if terms.vertical else None
+    days = allocate(event, rates, weekday_hours=week)
     base = leave_base(
         event.parental_base_pay,
         terms,
@@ -148,7 +169,9 @@ def _handle_parental_leave(
     daily = base.rmgg
     if daily is None:
         daily = run_daily_base(terms.pay, rates.daily_divisor)
-    units, deduction = terms.pay.taken(*span)
+    units, deduction = terms.pay.taken(
+        *span, _uncovered_days(span, days, week is not None)
+    )
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
     rules = None if terms.rules is None else terms.rules.parental
     maternity = None if terms.rules is None else terms.rules.maternity
@@ -176,6 +199,7 @@ def _handle_parental_leave(
         *span,
         None if terms.employer is None else terms.employer.patron_saint_day,
     )
+    holiday_days = frozenset(day for day in holiday_days if day in days.rates)
     integration += parental_holiday_extra(
         holiday,
         *span,
