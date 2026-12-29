@@ -120,7 +120,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave_termination in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 95 c. 15 p. 112: up to EUR 2132.25/month of unused leave; exception-aware termination ferie settlement is missing."
     },
     {
       "id": "annual_leave_university_prorated",
@@ -1675,9 +1675,11 @@
       "discriminant": "death",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (termination_notice_death); verify the bundle against the cited text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_death_pays_the_notice_to_survivors"
+      ],
+      "remediation": "2008 art. 42 c. 3 p. 32 pays eligible survivors three months of substitute notice at eight years of service."
     },
     {
       "id": "termination_notice_dismissal",
@@ -1713,7 +1715,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model termination_notice_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 105 c. 4 pp. 125-126: up to EUR 2294.75/month; notice bands derived from contract duration and capped at 30 days are missing."
     },
     {
       "id": "termination_notice_resignation",
@@ -1726,9 +1728,11 @@
       "discriminant": "resignation",
       "rule": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice_resignation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_resignation_halves_each_notice_band"
+      ],
+      "remediation": "2008 art. 43 c. 2 p. 32 halves two, three and four months of notice to one, one and a half, two."
     },
     {
       "id": "termination_notice_sickness_incapacity",
@@ -1758,9 +1762,11 @@
       "discriminant": "university",
       "rule": "ccnl/universita-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 8."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_the_2026_tabular_increase_enters_university_notice"
+      ],
+      "remediation": "2026 art. 8 p. 7 raises tabular pay; three months of university notice use the current 2026 pay."
     },
     {
       "id": "termination_tfr_salary_increases",
@@ -1773,9 +1779,12 @@
       "discriminant": "salary_increases",
       "rule": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro.",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_tfr_salary_increases in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]",
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
+      ],
+      "remediation": "2026 art. 9 c. 2 p. 7 limits TFR to increases accrued by cessation; the current tabular rate enters the single TFR quota."
     },
     {
       "id": "termination_tfr_university",
@@ -1788,9 +1797,11 @@
       "discriminant": "university",
       "rule": "ccnl/universita-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 8."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2027-1986.30-197.90]"
+      ],
+      "remediation": "2026 art. 8 p. 7 raises university tabular pay; the March 2027 TFR quota includes only the accrued 2027 rate."
     },
     {
       "id": "termination_tfr_university_2024",
@@ -1798,14 +1809,16 @@
       "variant": "university_2024",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
-        "section": "Art. 18"
+        "section": "Art. 18 e Art. 19 c. 2"
       },
       "discriminant": "university_2024",
       "rule": "ccnl/universita-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]"
+      ],
+      "remediation": "2024 arts. 18-19 pp. 29-30 set the prior tabular rate and restrict TFR increases to those accrued at cessation."
     },
     {
       "id": "thirteenth_month_probation_termination",
@@ -1818,9 +1831,11 @@
       "discriminant": "probation_termination",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (thirteenth_month_probation_termination); verify the bundle against the cited text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_universita_exit_text.py::test_probation_exit_keeps_the_accrued_thirteenth"
+      ],
+      "remediation": "2008 art. 20 c. 9 p. 17 pays the accrued thirteenth to the last effective day of probation service."
     },
     {
       "id": "thirteenth_month_university",
@@ -1923,9 +1938,9 @@
       "discriminant": "pay_retention",
       "rule": "compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model union_leave_pay_retention in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2008 art. 15 c. 1 p. 13: \"compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario\". No detachment event changes fixed monthly pay; nothing extra is owed."
     },
     {
       "id": "university_allowance_all",

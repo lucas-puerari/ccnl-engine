@@ -1473,8 +1473,8 @@
       "variant": "university",
       "clause": "Art. 8",
       "text": 2,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 7,
+      "quote": "Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "requirement_ids": [
         "termination_notice_university"
       ]
@@ -1484,8 +1484,8 @@
       "variant": "university",
       "clause": "Art. 8",
       "text": 2,
-      "page": 10,
-      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "page": 7,
+      "quote": "Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "requirement_ids": [
         "termination_tfr_university"
       ]
@@ -1495,8 +1495,8 @@
       "variant": "university_2024",
       "clause": "Art. 18",
       "text": 1,
-      "page": 31,
-      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "page": 29,
+      "quote": "Gli stipendi tabellari, come rideterminati nel CCNL del 18/01/2024 dalla tabella",
       "requirement_ids": [
         "termination_tfr_university_2024"
       ]

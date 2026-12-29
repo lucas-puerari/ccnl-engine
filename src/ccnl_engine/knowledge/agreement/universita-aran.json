@@ -1230,7 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "41bfb1772af9938b5371f4a9cbd560967d1c6459b66f9c0419d2c5f762c714a9",
+    "source_hash": "2b234de11ab3b9eb69650b26e6a6ad7f2e8c4d65f54a829b3215ebd9dab0142a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1938,6 +1938,51 @@
           ],
           "months": 4,
           "indemnity_months": "4"
+        },
+        {
+          "levels": [
+            "CEL",
+            "OPERATORE",
+            "COLLABORATORE",
+            "FUNZIONARIO",
+            "ELEVATA_PROFESSIONALITA"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "indemnity_months": "1"
+        },
+        {
+          "levels": [
+            "CEL",
+            "OPERATORE",
+            "COLLABORATORE",
+            "FUNZIONARIO",
+            "ELEVATA_PROFESSIONALITA"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "indemnity_months": "1.5"
+        },
+        {
+          "levels": [
+            "CEL",
+            "OPERATORE",
+            "COLLABORATORE",
+            "FUNZIONARIO",
+            "ELEVATA_PROFESSIONALITA"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "indemnity_months": "2"
         }
       ],
       "starts": "first_or_sixteenth",
