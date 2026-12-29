@@ -6,7 +6,7 @@
 | Lavoratori | 210.296 |
 |---|---|
 | **Codice CNEL** | E012 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 1° marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 40 su 331 |
 | **Ultimo controllo** | 24 dicembre 2026 |

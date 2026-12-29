@@ -16,6 +16,7 @@
       "FIM-CISL",
       "UILM-UIL"
     ],
+    "agreement_date": "2026-08-06",
     "sources": [
       {
         "document_id": "kitech-it-retribuzione-stipendio-ccnl-aspx-codicecateg-445",
@@ -2503,7 +2504,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "dda49ac74589443a8e16ece0b54f9d444cb259d0ba5680f56860d2e04e247747",
+    "source_hash": "654b7b1a97b2ca1000909a578965edb83d2080e97c5538390719e5b741e1587e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

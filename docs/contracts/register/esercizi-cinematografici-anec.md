@@ -6,7 +6,7 @@
 | **Settore** | cinema |
 | **Famiglia** | `spettacolo-media` |
 | **Settore fiscale** | `spettacolo` |
-| **Ultimo rinnovo** | 2025-10-16 |
+| **Ultimo rinnovo** | 2025-01-23 |
 | **Lavoratori** | 6.427 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -48,7 +48,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-10-16 |
+| **Ultimo rinnovo** | 2025-01-23 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2026-01-01 |
 

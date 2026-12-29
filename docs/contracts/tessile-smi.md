@@ -6,7 +6,7 @@
 | Lavoratori | 157.917 |
 |---|---|
 | **Codice CNEL** | D014 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 11 novembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 232 su 232 |
 | **Ultimo controllo** | 29 dicembre 2026 |

@@ -17,6 +17,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2024-11-11",
     "sources": [
       {
         "document_id": "sistemamodaitalia-com",
@@ -13332,7 +13333,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "7d6adaadc7d9fd3700dd2fe6b594dd32612b5330560ea793a588c324e11e5b2c",
+    "source_hash": "8bf923b34104b1a6220e55139b7aa252e6d2277b631170cbe941332574cbba0e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -6,7 +6,7 @@
 | **Settore** | turismo |
 | **Famiglia** | `turismo` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2024-06-26 |
+| **Ultimo rinnovo** | 2024-06-05 |
 | **Lavoratori** | 592.364 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -52,7 +52,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2024-06-26 |
+| **Ultimo rinnovo** | 2024-06-05 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-12-01 |
 

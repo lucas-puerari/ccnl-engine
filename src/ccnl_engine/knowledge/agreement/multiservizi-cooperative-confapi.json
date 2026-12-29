@@ -20,6 +20,7 @@
       "Fisascat-CISL",
       "Uiltrasporti-UIL"
     ],
+    "agreement_date": "2025-06-13",
     "sources": [
       {
         "document_id": "cnel-k511-234754",
@@ -9181,7 +9182,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
-    "source_hash": "b115d78ac935cd2f97285fbea76ce6b136410194134dab1c9939acdc555c0117",
+    "source_hash": "23e2f69fa8a50d52e16a35744f7498f08b4f5ca1617289454b2df930b2fc1e04",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },

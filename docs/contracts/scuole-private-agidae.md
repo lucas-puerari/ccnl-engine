@@ -6,7 +6,7 @@
 | Lavoratori | 35.484 |
 |---|---|
 | **Codice CNEL** | T241 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 19 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 12 su 98 |
 | **Ultimo controllo** | 23 dicembre 2026 |

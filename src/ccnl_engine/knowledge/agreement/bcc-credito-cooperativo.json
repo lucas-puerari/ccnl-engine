@@ -19,6 +19,7 @@
       "UGL Credito",
       "UILCA"
     ],
+    "agreement_date": "2024-07-09",
     "sources": [
       {
         "document_id": "apilavoro-eutekne-it-v1-notizie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-cc",
@@ -1797,7 +1798,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
-    "source_hash": "19532f0ede85c0d1f6db73bc824e29ab2615c5146f64894a331c81db769bee33",
+    "source_hash": "4a94338ad8e935fcdbd07f3a2b40bf1e67de3d300ae728f7e1eb6abdad7640a5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

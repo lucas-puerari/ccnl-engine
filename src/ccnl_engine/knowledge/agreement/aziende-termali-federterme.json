@@ -23,6 +23,7 @@
       "FISASCAT-CISL",
       "UILTuCS-UIL"
     ],
+    "agreement_date": "2024-10-08",
     "sources": [
       {
         "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
@@ -4499,7 +4500,7 @@
     "version": "2024.1",
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-    "source_hash": "d93a63ec770c8114f2e9411c300e410299dbf0ae01f7c1705ace4b39bec381d3",
+    "source_hash": "39e13a9045fc488483a006021f364f44bf7bf0ae87f6fb614c55f3b6f7c2828d",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },

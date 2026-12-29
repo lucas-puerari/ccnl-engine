@@ -17,6 +17,7 @@
       "FAI-CISL",
       "UILA-UIL"
     ],
+    "agreement_date": "2024-03-01",
     "sources": [
       {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
@@ -4499,7 +4500,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "0ead9e2d79c97622cfa26032f10c946114a1b15844703a7b9f89f2fdf7158600",
+    "source_hash": "e35d17e69d689c7ed5b2393375700735d17088f0b07c9cf251abfde987fc31b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -6,7 +6,7 @@
 | **Settore** | industria occhialeria e ottica |
 | **Famiglia** | `tessile-moda` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2023-12-04 |
+| **Ultimo rinnovo** | 2026-01-30 |
 | **Lavoratori** | 20.640 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2023-12-04 |
+| **Ultimo rinnovo** | 2026-01-30 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2028-11-01 |
 

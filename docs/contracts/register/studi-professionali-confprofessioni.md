@@ -6,7 +6,7 @@
 | **Settore** | terziario |
 | **Famiglia** | `servizi-professionali` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2024-02-16 |
+| **Ultimo rinnovo** | 2026-12-04 |
 | **Lavoratori** | 317.554 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2024-02-16 |
+| **Ultimo rinnovo** | 2026-12-04 |
 | **Ultimo controllo** | 2026-12-28 |
 | **Ultimo aumento noto** | 2028-11-01 |
 

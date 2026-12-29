@@ -6,7 +6,7 @@
 | Lavoratori | 26.969 |
 |---|---|
 | **Codice CNEL** | B122 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 22 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 6 su 103 |
 | **Ultimo controllo** | 24 dicembre 2026 |

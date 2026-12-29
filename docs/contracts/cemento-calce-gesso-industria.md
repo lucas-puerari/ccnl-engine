@@ -6,7 +6,7 @@
 | Lavoratori | 9.963 |
 |---|---|
 | **Codice CNEL** | F032 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 12 su 167 |
 | **Ultimo controllo** | 23 dicembre 2026 |

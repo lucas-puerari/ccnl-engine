@@ -19,6 +19,7 @@
       "FIOM-CGIL",
       "UILM-UIL"
     ],
+    "agreement_date": "2025-06-17",
     "sources": [
       {
         "document_id": "geps-it-rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377",
@@ -2562,7 +2563,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
-    "source_hash": "ddca2d296f9784d53ad0707d661016de86a910f3fa8ae7134a6150620b375469",
+    "source_hash": "14a19f76ed0eabaca58590f57d265d23f357060e716861d37b5669c1e158a759",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

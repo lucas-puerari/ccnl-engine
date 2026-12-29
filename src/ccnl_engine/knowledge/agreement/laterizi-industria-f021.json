@@ -18,6 +18,7 @@
       "FILCA-CISL",
       "FILLEA-CGIL"
     ],
+    "agreement_date": "2025-10-31",
     "sources": [
       {
         "document_id": "filcacisl-it-sindacato-wp-content-uploads-2022-06-ccnl-laterizi-manufatti-indust",
@@ -4678,7 +4679,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "8e32852dd57bf08408185313762675ce5af6df4f68751aee93f7bfac339aed77",
+    "source_hash": "26f80623aef3ca07910757e5aaf3bd81d2e7389e5ee92d454197c40026dea8f3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
