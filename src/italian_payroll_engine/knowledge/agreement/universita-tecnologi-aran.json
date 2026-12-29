@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "bd9750e873c6f823cd303ebd3d0095220ba2e0bb51ea23c1789afcd51799bce1",
+    "source_hash": "7366309ad962bc253b3d8ecd703f26d0d816148ab5d51281b4542f644395ded7",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -890,7 +890,51 @@
         "each_hour_reasons": [
           "strike"
         ]
-      }
+      },
+      "reasons": [
+        {
+          "reason": "other_employment",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "122",
+              "section": "Art. 103 c. 2",
+              "quote": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di una diversa attività lavorativa."
+            },
+            "transformation": "The caller reports approved unpaid days; the sequence tabellare is the only fixed pay. Two days of the EUR 2,878.15 March 2026 entry salary over 30 = EUR 191.88 deducted."
+          }
+        },
+        {
+          "reason": "spouse_abroad",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+                "published_on": "2008-10-16"
+              },
+              "page": "27",
+              "section": "Art. 33 c. 1",
+              "quote": "può chiedere un’aspettativa senza assegni"
+            },
+            "transformation": "The caller reports the approved leave, one day at the monthly sequence pay / 30; no university-area allowance."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "32",

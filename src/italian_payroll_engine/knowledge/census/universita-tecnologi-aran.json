@@ -1438,9 +1438,11 @@
       "discriminant": "other_employment",
       "rule": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di    una diversa attività lavorativa.",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 103 c. 2, PDF p. 122, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unpaid_leave_text.py::test_two_days_of_approved_unpaid_leave[other_employment]"
+      ],
+      "remediation": "2024 art. 103(2) PDF p. 122: \"aspettativa senza assegni\" for other employment; two caller-approved days of sequence EUR 2,878.15 / 30 deduct EUR 191.88."
     },
     {
       "id": "unpaid_leave_spouse_abroad",
@@ -1453,9 +1455,11 @@
       "discriminant": "spouse_abroad",
       "rule": "può chiedere un’aspettativa senza assegni",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 33, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unpaid_leave_text.py::test_two_days_of_approved_unpaid_leave[spouse_abroad]"
+      ],
+      "remediation": "2008 art. 33(1) PDF p. 27: \"aspettativa senza assegni\" for spouse abroad; two approved days at EUR 2,878.15 / 30 deduct EUR 191.88."
     },
     {
       "id": "unpaid_leave_unreturned_from_leave",
@@ -1470,7 +1474,7 @@
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 38 c. 3, PDF p. 29, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 art. 38(3) PDF p. 29: employment terminates \"senza diritto ad alcuna indennità sostitutiva di preavviso\" on unexcused failure to return. The engine has no dedicated unreturned-from-leave cause; treating it as an ordinary dismissal would erroneously owe EUR 6,235.99 at the 2026 entry band. Cannot data-model the exception; leave absent."
     },
     {
       "id": "work_hours_five_or_six_days",
