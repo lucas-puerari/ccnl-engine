@@ -827,9 +827,11 @@
       "discriminant": "acquittal",
       "rule": "Il    dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel    periodo di licenziamento",
       "calculation": "reinstatement_backpay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 28 c. 4, PDF p. 43, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_reinstatement_text.py::test_unpaid_month_reconciled_by_university"
+      ],
+      "remediation": "2024 art. 28(4) p. 43: \"tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento\" excluding presence-related pay; the university reconciles past pay and a dated ArrearsEvent settles one unpaid month of EUR 2,878.15."
     },
     {
       "id": "salary_protection_offset_by_future_increases",
