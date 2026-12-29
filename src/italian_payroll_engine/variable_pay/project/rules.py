@@ -6,12 +6,12 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.inputs import BonusEvent
 
@@ -36,7 +36,11 @@ def _project_events(ctx: RunContext) -> tuple[BonusEvent, ...]:
 
 
 def _annual_tabular(ctx: RunContext) -> Decimal:
-    """Use twelve table months at the run date, scaled by contracted hours."""
+    """Use twelve table months at the run date, scaled by contracted hours.
+
+    Returns:
+        Annual table salary excluding seniority and allowances.
+    """
     monthly = ctx.contract.level.base_salary.value_at(ctx.contract.tctx.competence)
     return monthly * 12 * (part_time_ratio(ctx.request) or Decimal(1))
 
@@ -59,7 +63,7 @@ def project_issue(ctx: RunContext) -> CalculationIssue | None:
         return CalculationIssue(
             code="project_cap_fact_unknown",
             capability="base_salary",
-            message=f"state project_paid_ytd to check the annual project cap ({section})",
+            message=f"state project_paid_ytd for the annual cap ({section})",
             status=CalculationStatus.INCOMPLETE,
             fact="project_paid_ytd",
         )

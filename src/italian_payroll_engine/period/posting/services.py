@@ -30,8 +30,6 @@ from italian_payroll_engine.personal_withholding.damage.services import (
 from italian_payroll_engine.personal_withholding.fine.services import withhold_fine
 from italian_payroll_engine.personal_withholding.foreign.services import (
     foreign_salary_decision,
-    foreign_salary_due,
-    withhold_foreign_salary,
 )
 from italian_payroll_engine.personal_withholding.net.services import withhold_in_turn
 from italian_payroll_engine.personal_withholding.services import (
@@ -292,7 +290,6 @@ def post_run(
             (withhold_worker_debt, worker_debt),
             (withhold_board, board),
             (withhold_fine, fine),
-            (withhold_foreign_salary, foreign_salary_due(ctx)),
             (withhold_meal_contribution, contribution_due(ctx)),
         ),
     )
@@ -306,7 +303,7 @@ def post_run(
         issues=personal.issues + taken_issues + union_issues,
         decisions=personal.decisions
         + union_decisions
-        + foreign_salary_decision(ctx, taken_entries)
+        + foreign_salary_decision(ctx)
         + contribution_decision(ctx, taken_entries),
     )
     return RunPostings(

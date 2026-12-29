@@ -268,10 +268,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_withholding_preserves_pensionable_gross",
+        "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_reduces_cash_and_tax_only",
         "tests/knowledge/italian_payroll_engine/compensation/test_university_foreign_salary_text.py::test_foreign_salary_missing_personal_amount_is_not_guessed"
       ],
-      "remediation": "2008 art. 84(6), p. 60: net deduction of caller-stated historic monthly IIS leaves gross pensionable; foreign service without a stated amount is noticed."
+      "remediation": "2008 art. 84(6), pp. 60-61: caller-stated historic monthly IIS reduces cash salary and IRPEF taxable pay, but stays in INPS and TFR bases; missing amount is noticed."
     },
     {
       "id": "base_salary_promotion_personal_difference",

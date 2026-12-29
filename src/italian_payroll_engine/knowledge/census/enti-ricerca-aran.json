@@ -229,6 +229,24 @@
       "remediation": "2008–2009 ENEA grid; not a current 2026–2027 pay table. Verify a signed 2009 source before using historical back-pay amounts."
     },
     {
+      "id": "base_salary_foreign_iis_withholding",
+      "institute": "base_salary",
+      "variant": "foreign_iis_withholding",
+      "source": {
+        "document_id": "aran-ricerca-raccolta-2017",
+        "section": "Notes to arts. 11 and 17, CCNL 7 April 2006"
+      },
+      "discriminant": "foreign_iis_withholding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.foreign_iis_deduction",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[VIII]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_research_foreign_salary_text.py::test_research_overseas_cash_tax_pension_and_tfr[III]"
+      ],
+      "remediation": "2017 collection p. 140, notes to arts. 11 and 17: EUR 120 of caller-stated historic IIS reduces cash salary and IRPEF taxable pay by EUR 120, but remains in the pension and TFR bases; both worker groups are tested."
+    },
+    {
       "id": "base_salary_historical_1999",
       "institute": "base_salary",
       "variant": "historical_1999",

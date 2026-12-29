@@ -1,7 +1,8 @@
-"""Withhold a declared monthly component from net pay without reducing pension pay."""
+"""Reduce cash salary for a historic component while preserving pension and TFR."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -10,30 +11,18 @@ from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from italian_payroll_engine.personal_withholding.net.services import (
-    NetDeduction,
-    NetPostings,
-    withhold_from_net,
-)
 from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.ledger.models import LedgerEntry
+    from italian_payroll_engine.event.total.handlers import _EventTotals
     from italian_payroll_engine.period.context.services import RunContext
-
-_DEDUCTION = NetDeduction(
-    "base_salary",
-    "foreign_salary_deduction",
-    "foreign_salary_uncovered",
-    "the overseas salary deduction",
-)
 
 
 def _applies(ctx: RunContext) -> bool:
-    """Whether the contract and run permit a monthly overseas deduction.
+    """Check whether this regular run has the contractual overseas clause.
 
     Returns:
-        Whether a contractual deduction applies to this run.
+        Whether the reduction applies.
     """
     return (
         ctx.contract.ccnl.parameters.foreign_iis_deduction is not None
@@ -46,7 +35,7 @@ def foreign_salary_issue(ctx: RunContext) -> CalculationIssue | None:
     """Request the historic monthly amount only if the clause applies.
 
     Returns:
-        A missing-fact notice, or none when inapplicable or stated.
+        A missing-fact issue or none.
     """
     if not _applies(ctx) or ctx.request.foreign_iis_monthly is not None:
         return None
@@ -65,57 +54,60 @@ def foreign_salary_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def withhold_foreign_salary(
-    ctx: RunContext, entries: tuple[LedgerEntry, ...], due: Decimal
-) -> NetPostings:
-    """Withhold from net, leaving the full gross in the pension base.
+def foreign_salary_due(ctx: RunContext) -> Decimal:
+    """Read the declared reduction only for an applicable regular run.
 
     Returns:
-        The net deduction and any uncovered amount.
+        The amount not paid, or zero.
     """
-    if not _applies(ctx):
-        return (), (), ()
-    return withhold_from_net(ctx, entries, due, _DEDUCTION)
-
-
-def foreign_salary_decision(
-    ctx: RunContext, entries: tuple[LedgerEntry, ...]
-) -> tuple[CalculationDecision, ...]:
-    """Trace the amount actually withheld, citing the contractual source.
-
-    Returns:
-        One decision for a posted amount, or none if no amount was posted.
-    """
-    taken = sum(
-        (
-            e.amount
-            for e in entries
-            if e.entry_id.startswith("foreign_salary_deduction_")
-        ),
-        Decimal(0),
+    return (
+        (ctx.request.foreign_iis_monthly or Decimal(0)) if _applies(ctx) else Decimal(0)
     )
-    if not taken:
+
+
+def reduce_foreign_salary(
+    ctx: RunContext, totals: _EventTotals
+) -> tuple[RunContext, _EventTotals]:
+    """Remove unpaid salary from cash and IRPEF, retain it for INPS and TFR.
+
+    The salary chain is the cash and taxable pay. The two event-base offsets
+    restore the unpaid component only in the pension and severance bases.
+
+    Returns:
+        Adjusted context and totals, or the unchanged pair.
+    """
+    due = foreign_salary_due(ctx)
+    if not due:
+        return ctx, totals
+    chain = replace(ctx.chain, base=ctx.chain.base - due)
+    return (
+        replace(ctx, chain=chain),
+        replace(
+            totals, inps_base=totals.inps_base + due, tfr_base=totals.tfr_base + due
+        ),
+    )
+
+
+def foreign_salary_decision(ctx: RunContext) -> tuple[CalculationDecision, ...]:
+    """Trace the salary reduction against its contractual provenance.
+
+    Returns:
+        The reduction decision, or no decision without a reduction.
+    """
+    due = foreign_salary_due(ctx)
+    if not due:
         return ()
     rule = ctx.contract.ccnl.parameters.foreign_iis_deduction
     assert rule is not None
     return (
         CalculationDecision(
-            capability="personal_withholdings",
+            capability="base_salary",
             status=CalculationStatus.FINAL,
-            reason_code="foreign_salary_withheld",
+            reason_code="foreign_salary_reduced",
             rule="parameters.foreign_iis_deduction",
             rule_version=str(ctx.contract.tctx.competence.year),
             source=rule.location,
             inputs={"historic_monthly_amount": str(ctx.request.foreign_iis_monthly)},
-            amount=taken,
+            amount=due,
         ),
     )
-
-
-def foreign_salary_due(ctx: RunContext) -> Decimal:
-    """Read the declared monthly amount.
-
-    Returns:
-        The historic amount or zero when it is not known.
-    """
-    return ctx.request.foreign_iis_monthly or Decimal(0)

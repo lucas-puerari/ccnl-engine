@@ -67,6 +67,22 @@
     "public_life_insurance": false
   },
   "parameters": {
+    "foreign_iis_deduction": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "aran-ricerca-raccolta-2017",
+          "title": "ARAN systematic collection, research institutions, January 2017",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Ricerca_Raccolta-sistematica_Gennaio-2017_s1.pdf",
+          "sha256": "371e335f0501d71fa7854ff3f404cc375ecf4e44ca322f8c004be68217d6a60a"
+        },
+        "page": "140",
+        "section": "Notes to arts. 11 and 17, CCNL 7 April 2006",
+        "quote": "al personale in servizio all'estero destinatario del presente contratto, cui non spetta l'IIS, verrà applicata una ritenuta sullo stipendio metropolitano corrispondente alla misura dell'indennità integrativa speciale percepita al 31 dicembre 2002"
+      },
+      "transformation": "Historic personal IIS not paid abroad reduces cash salary and IRPEF taxable pay, but remains in the pension and TFR bases; applies to both groups in the notes."
+    },
     "hourly_divisor": {
       "periods": [
         {
@@ -4457,7 +4473,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "72c377c20ef2c5b73bc9aa0d6e3238d2ab41ff7c7a0c71e36063a9378a98f3d3",
+    "source_hash": "966c32f1e4f0471c48a4f7b0a04cc81a8ed6c559cee27e66b6bb58bc4f091c8a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

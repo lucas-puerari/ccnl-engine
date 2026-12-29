@@ -231,7 +231,7 @@
         "section": "Art. 84 c. 6",
         "quote": "verrà applicata una ritenuta sullo stipendio metropolitano corrispondente alla misura dell’indennità integrativa speciale percepita al 31 dicembre 2002"
       },
-      "transformation": "The worker states that personal monthly amount; withhold it from net while keeping gross pensionable."
+      "transformation": "The worker states the historic personal monthly amount; reduce cash salary and IRPEF taxable pay, but preserve pension and TFR bases."
     },
     "meal_employee_contribution": {
       "numerator": 1,
@@ -1680,7 +1680,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b28a30affbcda68a04dbe243c16eacc06ea127d794166bf29e8155aa09055298",
+    "source_hash": "832b96de4bc074d71dbf360ef6c7060391dfabab81a57f365c3af3bd90cc25d8",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

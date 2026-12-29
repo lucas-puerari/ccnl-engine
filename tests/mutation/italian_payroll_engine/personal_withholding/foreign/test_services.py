@@ -1,4 +1,4 @@
-"""Foreign personal deduction must not apply outside a contracted regular run."""
+"""Unpaid overseas pay must not alter other runs' pension and tax bases."""
 
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ if TYPE_CHECKING:
 
 
 def _ctx(*, rule: bool, abroad: bool, kind: RunKind) -> RunContext:
-    """Set only the deduction facts read by the rule.
+    """Set only the overseas salary facts read by the rule.
 
     Returns:
-        Minimal run context for the withholding switch.
+        Minimal run context for the salary reduction switch.
     """
     return cast(
         "RunContext",
@@ -41,7 +41,7 @@ def _ctx(*, rule: bool, abroad: bool, kind: RunKind) -> RunContext:
 
 
 def test_deduction_requires_overseas_service_and_rule() -> None:
-    """A stated EUR 120 is not withheld for a domestic worker or another CCNL."""
+    """A stated EUR 120 is not removed for a domestic or extra-month run."""
     assert _applies(_ctx(rule=True, abroad=True, kind=RunKind.REGULAR))
     assert not _applies(_ctx(rule=False, abroad=True, kind=RunKind.REGULAR))
     assert not _applies(_ctx(rule=True, abroad=False, kind=RunKind.REGULAR))
@@ -49,7 +49,9 @@ def test_deduction_requires_overseas_service_and_rule() -> None:
 
 
 def test_declared_amount_is_not_reversed() -> None:
-    """A EUR 120 personal historic amount remains positive for withholding."""
+    """EUR 120 unpaid cash is a positive reduction, not a net deduction."""
     assert foreign_salary_due(
         _ctx(rule=True, abroad=True, kind=RunKind.REGULAR)
     ) == Decimal("120.00")
+    assert foreign_salary_due(_ctx(rule=False, abroad=True, kind=RunKind.REGULAR)) == 0
+    assert foreign_salary_due(_ctx(rule=True, abroad=False, kind=RunKind.REGULAR)) == 0

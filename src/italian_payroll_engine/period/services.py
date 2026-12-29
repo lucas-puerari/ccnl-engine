@@ -43,6 +43,9 @@ from italian_payroll_engine.period.step.services import (
 )
 from italian_payroll_engine.period.step.severance.services import run_tfr_settlement
 from italian_payroll_engine.personal_withholding.fine.services import fine_due
+from italian_payroll_engine.personal_withholding.foreign.services import (
+    reduce_foreign_salary,
+)
 from italian_payroll_engine.surtax.jurisdiction.services import with_domicile_region
 from italian_payroll_engine.termination.notice.debt.services import owed_by_worker
 
@@ -104,6 +107,8 @@ def calculate_period(
     pay = ctx.monthly_gross + events.totals.inps_base
     check_excess_leave_within_pay(events.items, pay)
     events = run_renewal(ctx, events)
+    ctx, reduced_totals = reduce_foreign_salary(ctx, events.totals)
+    events = replace(events, totals=reduced_totals)
     amounts = run_amounts(ctx, events.totals)
     events, amounts = run_arrears(ctx, events, amounts)
     events = run_accruals(ctx, events, amounts)

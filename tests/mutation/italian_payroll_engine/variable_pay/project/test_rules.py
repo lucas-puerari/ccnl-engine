@@ -18,7 +18,11 @@ if TYPE_CHECKING:
 
 
 def _ctx(
-    *, paid: Decimal | None, monthly: Decimal = Decimal("2132.25"), share: Decimal = Decimal("0.15"), ratio: int = 1
+    *,
+    paid: Decimal | None,
+    monthly: Decimal = Decimal("2132.25"),
+    share: Decimal = Decimal("0.15"),
+    ratio: int = 1,
 ) -> RunContext:
     """Set a table salary independent of the amount expected from the cap.
 
@@ -28,7 +32,8 @@ def _ctx(
     rule = SimpleNamespace(share=share, provenance=SimpleNamespace(location=None))
     event = BonusEvent(date(2026, 3, 5), Decimal(801), project_pay=True)
     request = SimpleNamespace(
-        events=(event,), project_paid_ytd=paid,
+        events=(event,),
+        project_paid_ytd=paid,
         weekly_hours=None if ratio == 1 else SimpleNamespace(value=20),
         full_time_weekly_hours=None if ratio == 1 else SimpleNamespace(value=40),
     )
@@ -37,7 +42,9 @@ def _ctx(
         SimpleNamespace(
             contract=SimpleNamespace(
                 ccnl=SimpleNamespace(parameters=SimpleNamespace(project_pay_cap=rule)),
-                level=SimpleNamespace(base_salary=SimpleNamespace(value_at=lambda day: monthly)),
+                level=SimpleNamespace(
+                    base_salary=SimpleNamespace(value_at=lambda day: monthly)
+                ),
                 tctx=SimpleNamespace(competence=date(2026, 3, 1)),
             ),
             request=request,
@@ -88,9 +95,13 @@ def test_half_time_uses_half_of_full_time_table() -> None:
     ctx = _ctx(paid=Decimal(0), ratio=2)
     events = capped_project_events(ctx)
     assert len(events) == 1  # EUR 801 remains within the half-time cap
+    assert isinstance(events[0], BonusEvent)
     assert events[0].amount == Decimal(801)
+    assert project_issue(ctx) is None
     ctx = _ctx(paid=Decimal("1419.03"), ratio=2)
-    assert capped_project_events(ctx)[0].amount == Decimal(500)
+    capped = capped_project_events(ctx)
+    assert isinstance(capped[0], BonusEvent)
+    assert capped[0].amount == Decimal(500)
 
 
 def test_unknown_year_paid_does_not_assume_zero() -> None:
