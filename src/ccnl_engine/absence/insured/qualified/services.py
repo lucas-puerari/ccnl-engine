@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.fund.solidarity.coverage import covered_fund
+from ccnl_engine.fund.solidarity.services import owed_rates
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.rules import MonthPay
@@ -24,5 +27,8 @@ def qualified_pay(ctx: RunContext, pay: MonthPay | None) -> MonthPay | None:
     """
     if pay is None or ctx.qualified_chain is None:
         return None
-    rates = resolve_rates(ctx.contract.year_rules, Permanent(), ctx.worker_category)
-    return replace(pay, chain=ctx.qualified_chain, employee_rate=rates.employee_rate)
+    category = ctx.worker_category
+    rates = resolve_rates(ctx.contract.year_rules, Permanent(), category)
+    fund = owed_rates(covered_fund(ctx), Permanent(), category)
+    rate = rates.employee_rate + (Decimal(0) if fund is None else fund[0])
+    return replace(pay, chain=ctx.qualified_chain, employee_rate=rate)

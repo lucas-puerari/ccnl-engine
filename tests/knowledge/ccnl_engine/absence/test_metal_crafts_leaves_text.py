@@ -68,14 +68,15 @@ def _accrued(result: PeriodResult) -> tuple[list[Decimal], list[Decimal]]:
 def test_the_month_of_maternity(category: WorkerCategory) -> None:
     """April: INPS 1,722.14 x 13 / 12 x 80%; the net of the month from the firm.
 
-    1,722.14 - 1,492.52 / 0.9081 = 78.58; every accrual whole.
+    1,722.14 - 1,492.52 / 0.9066 = 75.86; every accrual whole.
+    The divisor is 1 - 0.0919 INPS - 0.0015 FSBA (10 employees).
     """
     leave = MaternityLeaveEvent(date(2026, 4, 1), date(2026, 4, 30), _BASE)
     result = crafts_run(leave, month=4, category=category)
     found = posted(result)
 
     assert found["evt0_inps"] == Decimal("1492.52")
-    assert found["evt0_intg"] == Decimal("78.58")
+    assert found["evt0_intg"] == Decimal("75.86")
     assert _accrued(result) == _accrued(crafts_run(month=4, category=category))
 
 
