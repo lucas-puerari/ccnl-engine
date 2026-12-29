@@ -1836,9 +1836,11 @@
       "discriminant": "school_abroad_site_allowance",
       "rule": "ccnl/istruzione-ricerca-aran:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_leave_school_abroad_site_allowance established in the school-only bundle/engine. Implement Art. 101 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_site_allowance_continues_on_paid_days"
+      ],
+      "remediation": "Art. 101 c. 3 p. 93: \"assegno di sede ... spetta comunque per i sei giorni di ferie\"; the stated monthly allowance remains in pay."
     },
     {
       "id": "paid_public_holidays_ata_fixed_term_weekends",
@@ -1851,9 +1853,11 @@
       "discriminant": "ata_fixed_term_weekends",
       "rule": "ccnl/istruzione-ricerca-aran:paid_public_holidays",
       "calculation": "paid_public_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_public_holidays_ata_fixed_term_weekends established in the school-only bundle/engine. Implement Art. 60 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[COLLABORATORE_SCOLASTICO-operaio-18175.08]"
+      ],
+      "remediation": "Art. 60 c. 2 p. 60: \"Le domeniche e le festività infrasettimanali ... sono retribuite\"; fixed-term ATA keeps monthly pay."
     },
     {
       "id": "paid_public_holidays_school",
@@ -1866,9 +1870,9 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:paid_public_holidays",
       "calculation": "paid_public_holidays",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_public_holidays_school established in the school-only bundle/engine. Implement Art. 14 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 14 p. 25: \"4 giornate di riposo\" are paid time off, not additional monthly wages; nothing further is owed by payroll."
     },
     {
       "id": "paid_public_holidays_school_fixed_term_weekends",
@@ -1881,9 +1885,11 @@
       "discriminant": "school_fixed_term_weekends",
       "rule": "ccnl/istruzione-ricerca-aran:paid_public_holidays",
       "calculation": "paid_public_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_public_holidays_school_fixed_term_weekends established in the school-only bundle/engine. Implement Art. 40 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_fixed_term_sunday_and_weekday_holiday_keep_monthly_pay[DOCENTE_SECONDARIA-impiegato-25267.04]"
+      ],
+      "remediation": "Art. 40 c. 3 p. 45: \"Le domeniche, le festività infrasettimanali e il giorno libero ... sono retribuite\" in monthly pay."
     },
     {
       "id": "paid_study_leave_school_150_hours",
@@ -1896,9 +1902,9 @@
       "discriminant": "school_150_hours",
       "rule": "ccnl/istruzione-ricerca-aran:paid_study_leave",
       "calculation": "paid_study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_study_leave_school_150_hours established in the school-only bundle/engine. Implement Art. 37 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 37 c. 1 p. 60: \"permessi retribuiti ... centocinquanta ore annue\"; full monthly pay remains due, nothing additional is owed by payroll."
     },
     {
       "id": "paid_training_leave_teachers_five_days",
@@ -1911,9 +1917,9 @@
       "discriminant": "teachers_five_days",
       "rule": "ccnl/istruzione-ricerca-aran:paid_training_leave",
       "calculation": "paid_training_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_training_leave_teachers_five_days established in the school-only bundle/engine. Implement Art. 36 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 36 c. 8 p. 59: \"cinque giorni ... con l’esonero dal servizio\"; no additional pay is prescribed, nothing further is owed by payroll."
     },
     {
       "id": "paid_union_assembly_school",
@@ -1926,9 +1932,9 @@
       "discriminant": "school",
       "rule": "ccnl/istruzione-ricerca-aran:paid_union_assembly",
       "calculation": "paid_union_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_union_assembly_school established in the school-only bundle/engine. Implement Art. 31 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 31 c. 1 p. 51: \"senza decurtazione della retribuzione\"; monthly pay remains unchanged, nothing additional is owed by payroll."
     },
     {
       "id": "paid_union_leave_safety_representative_40_hours",
@@ -1974,9 +1980,11 @@
       "discriminant": "top_rated",
       "rule": "ccnl/istruzione-ricerca-aran:performance_bonus",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for performance_bonus_top_rated established in the school-only bundle/engine. Implement Art. 19 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_paid_days_group_text.py::test_top_rated_local_award_uses_school_amount"
+      ],
+      "remediation": "Art. 19 c. 2 p. 29: \"definita in sede di contrattazione collettiva integrativa\"; the locally approved award is paid from the caller event."
     },
     {
       "id": "personal_leave_ata_18_hours",
@@ -1989,9 +1997,9 @@
       "discriminant": "ata_18_hours",
       "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
       "calculation": "personal_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_ata_18_hours established in the school-only bundle/engine. Implement Art. 67 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 67 cc. 1, 3 p. 85: \"18 ore di permesso retribuito\" and \"intera retribuzione\"; no extra monthly wages are owed by payroll."
     },
     {
       "id": "personal_leave_ata_part_time",
@@ -2004,9 +2012,9 @@
       "discriminant": "ata_part_time",
       "rule": "ccnl/istruzione-ricerca-aran:personal_leave",
       "calculation": "personal_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for personal_leave_ata_part_time established in the school-only bundle/engine. Implement Art. 67 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 67 c. 4 p. 85: \"riproporzionamento delle ore di permesso\"; this changes time off, not monthly pay; nothing further is owed by payroll."
     },
     {
       "id": "personal_leave_fixed_term_long",
