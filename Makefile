@@ -1,93 +1,92 @@
-.PHONY: setup format check lint typecheck complexity architecture test mutation generate rehash docs demo
+.DEFAULT_GOAL := help
+.PHONY: help setup format check lint typecheck complexity architecture test \
+	mutation generate rehash docs demo
 
-SITE := demo/release/site
-# Parallel test workers: a few, not one per core (each loads the whole bundle).
+CODE := src tests scripts
+PYTHON := uv run python
+# A few workers, not one per core: each test worker loads the whole bundle.
 PYTEST_WORKERS ?= 2
-PACKAGES := demo/release/packages
+MUTATION_WORKERS ?= 2
 
-# Setup
+help:  ## List the commands
+	@grep -hE '^[a-z]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /|/' | column -t -s '|'
 
-setup:
+setup:  ## Install the dependencies and the git hooks
 	uv sync --locked --group dev
 	uv pip install -e .
 	git config core.hooksPath .githooks
 
 # Quality gates
 
-format:
-	uv run ruff format src tests scripts
-	uv run ruff check --fix src tests scripts
+check: lint typecheck complexity architecture test  ## Run every quality gate
 
-check: lint typecheck complexity architecture test
+format:  ## Format the code and fix what lint can fix
+	uv run ruff format $(CODE)
+	uv run ruff check --fix $(CODE)
 
-lint:
-	uv run ruff check src tests scripts
-	uv run ruff format --check src tests scripts
+lint:  ## Check style and format
+	uv run ruff check $(CODE)
+	uv run ruff format --check $(CODE)
 
-typecheck:
+typecheck:  ## Check the types
 	uv run mypy src tests
 	uv run mypy scripts --explicit-package-bases
 
-complexity:
-	uv run complexipy src tests scripts
+complexity:  ## Check the cognitive complexity
+	uv run complexipy $(CODE)
 
-architecture:
-	uv run python scripts/architecture/check.py
-	uv run python scripts/quality/test_tree/check.py
+architecture:  ## Check the dependency tiers and the test tree
+	$(PYTHON) scripts/architecture/check.py
+	$(PYTHON) scripts/quality/test_tree/check.py
 
-test:
+test:  ## Run the tests (PYTEST_WORKERS=2)
 	COVERAGE_CORE=sysmon uv run pytest -n $(PYTEST_WORKERS) --dist worksteal
 
-# Mutation testing: mutmut runs tests/mutation against [tool.mutmut]
-# source_paths. MODULE narrows the run to a mutant name glob
-# (MODULE='ccnl_engine.fund.health.rules.*'); empty, every module. The run is
-# kept off the foreground: background QoS and lowest priority, a few mutmut
-# children and one thread per numeric library. With MODULE the check scores
-# only the modules the glob matches and leaves
-# scripts/quality/mutation/record.json alone: only a full run rewrites it.
-MUTATION_WORKERS ?= 2
-MODULE ?=
-MUTATION_ENV := OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-	VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+# mutmut runs tests/mutation against [tool.mutmut] source_paths, in the
+# background and at the lowest priority.  MODULE narrows the run to a glob of
+# mutant names (MODULE='ccnl_engine.fund.health.rules.*'): only those modules
+# are scored, and scripts/quality/mutation/record.json is left alone.
 LOW_PRIORITY := $(if $(shell command -v taskpolicy),taskpolicy -b) nice -n 19
 
-mutation:
-	$(MUTATION_ENV) $(LOW_PRIORITY) uv run python scripts/quality/mutation/run.py run \
+mutation:  ## Run the mutation tests (MODULE='glob' for a few modules)
+	$(LOW_PRIORITY) $(PYTHON) scripts/quality/mutation/run.py run \
 		--max-children $(MUTATION_WORKERS) $(if $(MODULE),'$(MODULE)')
-	uv run python scripts/quality/mutation/check.py --min-score 93.0 \
+	$(PYTHON) scripts/quality/mutation/check.py --min-score 93.0 \
 		$(if $(MODULE),--modules '$(MODULE)')
 
-# Generated artefacts: knowledge manifest and documentation pages
+# Generated files
 
-generate:
-	uv run python scripts/knowledge/manifest/build.py
-	uv run python scripts/documentation/contract_page/generate.py
-	uv run python scripts/documentation/contract_example/generate.py
-	uv run python scripts/documentation/trust_count/generate.py
-	uv run python scripts/documentation/coverage_matrix/generate.py
-	uv run python scripts/documentation/capability_matrix/generate.py
-	uv run python scripts/documentation/review_plan/generate.py
-	uv run python scripts/documentation/validation_matrix/generate.py
-	uv run python scripts/census/generate.py
-	uv run python scripts/completeness/report.py
+generate:  ## Rebuild the manifest and the generated pages
+	$(PYTHON) scripts/knowledge/manifest/build.py
+	for page in contract_page contract_example trust_count coverage_matrix \
+		capability_matrix review_plan validation_matrix; do \
+		$(PYTHON) scripts/documentation/$$page/generate.py || exit 1; \
+	done
+	$(PYTHON) scripts/census/generate.py
+	$(PYTHON) scripts/completeness/report.py
 
-rehash:
-	uv run python scripts/knowledge/update.py
+rehash:  ## Recompute the hashes of the edited agreements
+	$(PYTHON) scripts/knowledge/update.py
 
 # Local servers
 
-docs: generate
+docs: generate  ## Serve the documentation
 	uv run zensical serve
 
-demo:
-	rm -rf $(SITE) $(PACKAGES)
-	uv build --wheel --out-dir $(PACKAGES) --quiet
-	npm install --no-save --prefix demo/release pyodide@0.27.0 \
+DEMO := demo/release
+
+demo:  ## Build, try and serve the demo on port 8080
+	rm -rf $(DEMO)/site $(DEMO)/packages
+	uv build --wheel --out-dir $(DEMO)/packages --quiet
+	npm install --no-save --prefix $(DEMO) pyodide@0.27.0 \
 		pdfjs-dist@4.10.38 daisyui@5.7.50 \
 		@fontsource-variable/ibm-plex-sans@6.0.1 @fontsource/ibm-plex-mono@6.0.1
-	cp demo/smoke.mjs demo/release/smoke.mjs
-	node demo/release/smoke.mjs $(PACKAGES)/*.whl demo/app.py demo/payslip.py \
+	cp demo/smoke.mjs $(DEMO)/smoke.mjs
+	node $(DEMO)/smoke.mjs $(DEMO)/packages/*.whl demo/app.py demo/payslip.py \
 		demo/payslip.js tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
-	uv run python -m scripts.distribution.site.build --wheels $(PACKAGES) \
-		--modules demo/release/node_modules --build local --out $(SITE)
-	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1
+	$(PYTHON) -m scripts.distribution.site.build --wheels $(DEMO)/packages \
+		--modules $(DEMO)/node_modules --build local --out $(DEMO)/site
+	python3 -m http.server 8080 --directory $(DEMO)/site --bind 127.0.0.1
+
+# Targets of this machine alone, when there are any: not in the repository.
+-include .claude/local.mk

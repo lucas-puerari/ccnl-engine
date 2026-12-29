@@ -3,7 +3,7 @@
 | Lavoratori | 215.950 |
 |---|---|
 | **Codice CNEL** | B011 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 15 aprile 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 157 su 157 |
 | **Ultimo controllo** | 26 dicembre 2026 |

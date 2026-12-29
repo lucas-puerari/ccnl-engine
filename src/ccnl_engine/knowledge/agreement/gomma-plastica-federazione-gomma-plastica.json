@@ -17,6 +17,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2025-12-10",
     "sources": [
       {
         "document_id": "cnel-b371-138012",
@@ -727,7 +728,12 @@
           "census.cash_handling_group_1",
           "levels[*].fixed_allowances[GP_CASH]"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "The cash indemnity is 8% of the minimum for a Group 1 worker normally handling cash with financial liability. Declare the existing separate special-indemnity treatment: exclude it from the Art. 19 c. 1 hourly base and the Art. 57 enumerated TFR base. Competing reading includes it as 'eventuali altre eccedenze sul minimo contrattuale' in both. At D minimum EUR 2162.08, the indemnity is EUR 172.97 monthly either way; inclusion versus exclusion would add EUR 2.00 to eight hours at 25% and EUR 12.81 to one month's TFR provision (1/13.5). The text does not expressly decide whether this special indemnity is an 'eccedenza'."
         ],
@@ -743,7 +749,12 @@
         "checked": [
           "census.overtime_discontinuous"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "When the usual combination of duties removes discontinuity in fact, treat the worker like a continuous operaio; the employer cannot apply a discontinuous premium schedule merely from an old job title. The caller must state duties. Art. 11 c. 5 calculates holiday, ferie and thirteenth pay from the discontinuous worker's own normal 45/48-hour pay. I 41st weekday hour with actual continuous duties: illustrative EUR 9.33 base plus EUR 1.68 premium versus EUR 9.33 base alone on a genuinely discontinuous 45-hour week, but this sentence does not change automatic cash without the duty facts."
         ],
@@ -759,7 +770,12 @@
         "checked": [
           "coverage.notes.12"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "The word 'esclusivamente' makes the complete enumerated list material: it includes seniority and individual excess, quadro function, production and piecework and discontinuous compensation, plus thirteenth and notice indemnity derived from those elements. The existing EUR 1,744.73 I example already includes the EUR 30 substitute and EUR 80 shift retention; no amount changes for that example. The additional elements require caller facts, not invented constant payments."
         ],
@@ -775,7 +791,12 @@
         "checked": [
           "work_rules.leave_rules"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 9 c. 3 explicitly includes suspension with Cassa integrazione guadagni for the four substitute rest days; c. 4 separately prorates ROL against actual work with listed equivalents, and c. 5 absorbs company-level reductions. Calendar-day fraction remains a declared worker-favourable method, not signed words. For an entire CIG year, 32 hours must not accrue: EUR 298.68 at I if the /173 minimum hourly rate is EUR 9.33375; no automatic reduction without caller suspension facts."
         ],
@@ -817,7 +838,12 @@
         "checked": [
           "census.paid_leave_university_exam"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "One paid day per ordinary exam, four for a diploma universitario or laurea exam; corrected the census sentence. Four days preserve ordinary wages, not four extra wage payments."
         ],
@@ -833,7 +859,12 @@
         "checked": [
           "census.late_pay_interest_employer_delay"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Corrected the census omission of the worker's right to terminate with TFR and notice indemnity after an employer-caused uncontested delay exceeding ten days. No automatic exit or fixed indemnity without notice and pay facts."
         ],
@@ -1612,7 +1643,12 @@
           "work_rules.piecework",
           "census.piecework_paced_by_pieceworkers"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 22 c. 30: 'Quando i lavoratori siano vincolati nel loro lavoro al ritmo di altri lavoratori retribuiti a cottimo sarà ad essi corrisposta, in aggiunta alla paga base, la percentuale minima di cottimo'. The same minimum event can pay a paced time worker; caller must state paced hours. Art. 22 c. 2 names '8% ... con l'aggiunta ... € 0,52 mensili'. Declared worker-favourable reading includes that addition: level I 40 hours EUR 29.99 rather than EUR 29.87 (EUR 0.12). Art. 22 c. 29 preserves existing piece earnings on an unchanged transfer; c. 24 says the larger amount absorbs the smaller on return. No default automatic event can be inferred without workplace facts."
         ],
@@ -1628,7 +1664,12 @@
         "checked": [
           "coverage.notes.12"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 57 expressly includes 'indennità sostitutiva del premio di risultato di cui al comma 5 e al comma 6'. The reader's EUR 1,714.73 omits the level I EUR 30 substitute. EUR 1,614.73 + EUR 30 + EUR 80 + EUR 20 = EUR 1,744.73, plus EUR 20 reimbursement = EUR 1,764.73 gross. The €30 is stored by level I through Q, not a single printed level. The note now makes the arithmetic explicit. No pay change."
         ],
@@ -1645,7 +1686,12 @@
           "work_rules.leave_rules",
           "census.annual_leave_adolescent_under_16"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 16 c. 5 says 'Per gli adolescenti che non hanno compiuto i 16 anni, il periodo di cui al 1° comma è stabilito in 30 giorni di calendario.' No apprenticeship condition. Art. 2 c. 10 separately names apprentices. An ordinary level I adolescent on a five-day schedule earns 150/7 rather than 20 working days, about EUR 106.67 more on a EUR 1,614.73 minimum. Converting calendar to 150/7 five-day working days is a declared schedule reading rather than awarding 30 working days: the latter would overstate annual leave by 60/7 working days. The signed entitlement itself is mandatory for every adolescent, not just apprentices."
         ],
@@ -2395,7 +2441,12 @@
         "checked": [
           "work_rules.insured_absence.maternity"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Declared gross-target reading of '100% della retribuzione' rather than net; Art. 39 expressly uses 'netto' for operai sickness, but the maternity clause does not. At D minimum EUR 2,162.08, a hypothetical net of EUR 1,800 and zero insurer benefit would yield EUR 2,162.08 instead of EUR 1,800 integration, +EUR 362.08; actual net and insurer amounts are unknown. No rule change."
         ],
@@ -2458,7 +2509,12 @@
           "work_rules.sunday_holidays",
           "census.sunday_holiday_holidays"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 15 par. A expressly includes 'le altre che eventualmente, in sostituzione o in aggiunta, venissero stabilite': its holiday list is not closed against future established holidays. A 4 November holiday cannot be inferred merely from this contract; caller must state that it was established and its date. If an established holiday overlaps Sunday or compensatory rest without moving it, the same Art. 15 additional 1/25 quota applies: at I EUR 1,614.73 minimum plus EUR 30 substitute is EUR 1,644.73; one extra quota EUR 65.79 instead of EUR 0 when a future holiday is actually established. This is clear text, not a declared exception. No new holiday was added by this reading."
         ],
@@ -2474,7 +2530,12 @@
         "checked": [
           "work_rules.absence_rules"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 20 expressly counts 'ore lavorative ... secondo l'intero orario contrattuale' of the individual worker. Eight hours per weekday is only the default 40-hour five-day schedule, not a universal deduction; the caller must supply the actual schedule. The unsupported universal-eight-hour alternative would deduct more for a shorter day: at D EUR 2,162.08 in a month with 184 scheduled hours, a missed eight-hour day deducts EUR 94.00 versus EUR 91.65 for a stated 7.8-hour day with the same monthly denominator (EUR 2.35 more pay). If all 23 days are 7.8 hours, the denominator is instead 179.4 hours and the daily quota remains EUR 94.00. Art. 64 unpaid leave retains seniority but not 13th/ferie; no alternate day count is prescribed. Retain the caller-specific schedule when stated, not a universal eight-hour claim."
         ],
@@ -2490,7 +2551,12 @@
         "checked": [
           "work_rules.probation_exit"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "DECLARED READING: for an employer dismissal of a group 1/2 worker beyond the initial service-month exception, 'fino alla metà o alla fine del mese in corso' pays until the 15th or end of the month, not merely a fixed half-month quota regardless of the actual termination day. At F EUR 2,021.12 in January 2026, dismissal on 10 January pays EUR 1,010.56 through the 15th versus EUR 643.08 for seven worked weekdays (EUR 367.48 more). The competing fixed half-month reading coincides here in amount but can differ with calendar and schedule; no such uplift for resignations or group 3. Apprentices have their own probation duration, but the clause does not expressly decide applicability of this payment rule; no unsupported blanket exclusion is inferred."
         ],
@@ -2506,7 +2572,12 @@
         "checked": [
           "census.hardship_location_group_1"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 27 applies only to Gruppo 1 and requires both no lodging and no adequate public transport to the centres, the nearest centre at least 5 km away, and no employer transport. Corrected the incomplete census sentence. No nationally fixed euro amount: at D EUR 2,162.08 basic monthly pay before and after; a hypothetical locally agreed EUR 50 indemnity yields EUR 2,212.08 only on proof of every condition, not automatically."
         ],
@@ -2543,7 +2614,12 @@
         "checked": [
           "census.paid_leave_union_representatives"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Clause 10 grants the RSU 1.5 paid hours per employee per year; clause 12 separately grants the named signatory associations half an hour per employee, normally used by delegated RSU members. Added the second pool and 24-hour normal request condition. For 20 employees that is 30 plus 10 collective hours, not two personal hours. At D EUR 2,162.08 / 173, one approved hour preserves EUR 12.50 before and after rather than creating new pay; an unauthorized absence does not qualify. No automatic payroll change without approval."
         ],
@@ -2559,7 +2635,12 @@
         "checked": [
           "census.sickness_fixed_term_comporto"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 2 c. 26 sets fixed-term retention to one quarter of contract duration (max six months); Art. 39 c. 9 ties sick pay to the retention limits 'sopra indicati'. Declared worker-favourable reference to the limits immediately above in Art. 39 c. 8 rather than importing Art. 2's cap into pay. Under the alternative a D sick day 92 in a 12-month fixed term could lose EUR 55.44 daily after the three-month job-retention cap, if employment continues despite the expiry of mandatory job retention; neither reading overrides a real contract end. No engine payout on unstated facts."
         ],
@@ -2646,7 +2727,12 @@
         "checked": [
           "census.sickness_rolling_36_months"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Art. 39 c. 16 says 'periodo neutro' and excludes approved unpaid leave from both job retention and the 36-month window. The calendar-day conversion remains a declared model reading, not printed in the clause. No leave interval input can pause the rolling window yet. Conditional D day after the three-month full-pay stage: EUR 55.44 retained if still within the extended limit versus EUR 0 outside it; no automatic award."
         ],
@@ -2664,7 +2750,12 @@
           "work_rules.sickness_rules_by_category",
           "work_rules.insured_absence.injury"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Gruppo 3 night starts at 22, not 02; premiums are unchanged.",
           "DECLARED READING for industry clerks: without an INPS sickness benefit its time limit cannot expire; two-thirds rather than half in the next months, EUR 55.44 rather than EUR 41.58 for an illustrative D day.",
@@ -2687,7 +2778,16 @@
           "census.healthcare_contribution_company_scheme",
           "census.base_salary_work_interruption"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
         "findings": [
           "Art. 20 c. 10 retains a 40-hour reference for multieweek schedules; a hypothetical D eight-hour absence with 184 reference hours deducts EUR 94.00, versus EUR 78.34 if incorrectly divided by 220.8 variable-week hours.",
           "Title IV C.8 routes EUR 14 to a company scheme only when it operated on 1 January 2023; unknown employer history cannot block an ordinary national-fund run.",
@@ -2736,7 +2836,16 @@
           "census.sickness_impiegati_quadri",
           "census.sickness_operai"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
         "findings": [
           "Art. 39 excludes probation and CIG from employer sickness treatment, and loss of economic treatment after an unjustified control-duty breach lasts up to ten days in full and then half except hospital or previously verified days; employer-known facts remain conditions, not ordinary-run blocks.",
           "Clarification 3 includes insurer indemnity integration for the thirteenth month; apprentice Art. 2 c. 10 also excludes CIG, not just probation."
@@ -2756,7 +2865,12 @@
           "census.sickness_operai",
           "census.paid_leave_rol_profiles"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Gruppo 3 workers exclusively on the rotating night shift receive the shift premium and fixed night amount in place of the 30% non-shift night rate; role-specific discontinuous bands already put 25% on the 61st hour and 35% after it.",
           "Art. 10 c. 11 already has a 50% supplementary rate beyond the 30% annual limit; Art. 8 c. 2 absorbs rest and ROL hours in a 39-hour regime. Previously implemented sickness treatment is described as a condition, not an instruction to test."
@@ -2777,7 +2891,12 @@
           "census.piecework_paced_by_pieceworkers",
           "census.shift_work_average_for_leave"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "Injury top-up now selects Gruppi 1-2 category-specific two-thirds and half targets, while Gruppo 3 retains no later employer top-up during INAIL coverage.",
           "The historical piecework amount is employer-stated; the transitory 2021/2022 clause has a declared worker-favourable reading retaining the printed 8% on the present minimum. The non-member employer fee is a one-off cost entered by the firm by hand, not worker pay."
@@ -2796,7 +2915,12 @@
           "census.overtime_time_bank",
           "census.base_salary_damage_deduction_limit"
         ],
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
         "findings": [
           "The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.",
           "The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts."
@@ -8217,7 +8341,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "f7db9b69315a779c3332b8904cf7af889e9d2d6730bc22a282baa2d5b8e9fcf2",
+    "source_hash": "6087624e07e1d3014aa9143b91253411da9e6ca75cc3995c50a44d04112fc2e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

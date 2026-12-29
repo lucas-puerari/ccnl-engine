@@ -23,6 +23,7 @@ from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.census.loaders import load_census
+from ccnl_engine.agreement.facade import NoteKind
 from ccnl_engine.bundle.loaders import resources
 from ccnl_engine.capability.loaders import (
     load_capability_catalog,
@@ -33,6 +34,7 @@ from ccnl_engine.capability.registry.models import (
 )
 from ccnl_engine.capability.support.services import ccnl_capabilities
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.limitation.models import LimitationStatus
 from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.completeness.survey import load_survey
 from scripts.documentation.workers.rules import by_workers, workers_text
@@ -57,7 +59,25 @@ IMPLEMENTATION_LEGEND = """\
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le \
+parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
+"""
+
+#: Symbol of a core path that is complete until a future publication.
+_AWAITING = "⏳"
+
+SOURCES_LEGEND = """\
+| | Fonti: quante regole che muovono importi hanno questa prova |
+|---|---|
+| **v** | Verificate: valore ricontrollato sul documento citato |
+| **d** | Derivate: valore letto o calcolato dal documento citato, senza un secondo \
+controllo registrato |
+| **p** | Presunte: stima o ricostruzione, la fonte non basta |
+| **m** | Mancanti: nessuna fonte |
+
+Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o \
+mancante.
 """
 
 #: Scope of a capability on the pages, in display order.
@@ -95,8 +115,9 @@ class CoverageCells:
     Attributes:
         core: Symbol of the core payroll path for this contract.
         limits: Capabilities the contract's data leave partial (a
-            ``missing`` note or a blocking limitation), comma separated;
-            ``—`` when none.
+            ``missing`` note or a blocking limitation), comma separated, with
+            the day from which an unpublished amount is needed; ``—`` when
+            none.
     """
 
     core: str
@@ -124,6 +145,30 @@ def capability_scope(entry: CapabilityEntry) -> str:
     return "scenario"
 
 
+def _awaited_from(ccnl: CCNL, feature: str, year: int) -> date | None:
+    """Return the day until which *feature* is complete, if it waits for data.
+
+    Returns:
+        The first day of *year* or later that needs an amount nobody published
+        yet; ``None`` when the contract leaves the feature partial before it.
+    """
+    noted = any(
+        note.kind is NoteKind.MISSING and note.capability == feature
+        for note in ccnl.coverage.notes
+    )
+    holding = [x for x in ccnl.limitations if x.blocks and x.capability == feature]
+    starts = [
+        x.applies_when.effective_from
+        for x in holding
+        if x.status is LimitationStatus.AWAITING_PUBLICATION
+        and x.applies_when.effective_from is not None
+        and x.applies_when.effective_from.year >= year
+    ]
+    if noted or not starts or len(starts) < len(holding):
+        return None
+    return min(starts)
+
+
 def coverage_cells(catalog: CapabilityCatalog, ccnl: CCNL) -> CoverageCells:
     """Return the functional coverage cells of *ccnl*.
 
@@ -135,8 +180,17 @@ def coverage_cells(catalog: CapabilityCatalog, ccnl: CCNL) -> CoverageCells:
     core = CapabilityImplementation.worst(
         c.implementation for c in capabilities if scopes[c.feature] == "core"
     )
-    limits = sorted(c.feature for c in capabilities if c.limited_by_ccnl)
-    return CoverageCells(IMPLEMENTATION_SYMBOL[core], ", ".join(limits) or "—")
+    limited = sorted(c.feature for c in capabilities if c.limited_by_ccnl)
+    awaited = {f: _awaited_from(ccnl, f, catalog.year) for f in limited}
+    limits = [
+        f"{feature} (dal {day:%d/%m/%Y})" if day else feature
+        for feature, day in awaited.items()
+    ]
+    waiting = core is CapabilityImplementation.PARTIAL and all(
+        awaited[f] for f in limited if scopes[f] == "core"
+    )
+    symbol = _AWAITING if waiting else IMPLEMENTATION_SYMBOL[core]
+    return CoverageCells(symbol, ", ".join(limits) or "—")
 
 
 def scope_summary(catalog: CapabilityCatalog) -> list[str]:
@@ -312,8 +366,8 @@ restare una bozza che nessuno ha ricontrollato.
 niente da pagare. **Limiti** nomina le funzioni che i dati di questo contratto \
 lasciano a metà (una nota `missing`, o un limite del modello con effetto sugli \
 importi).
-- **Fonti:** regole che muovono importi, per tipo di prova: verificate / derivate / \
-presunte / mancanti.
+- **Fonti:** regole che muovono importi, per tipo di prova: la legenda è sopra la \
+tabella.
 - **Clausole:** clausole del testo firmato con una risposta, su quelle lette.
 - **Verifica:** chi ha controllato gli importi: ancora nessuno (bozza), un modello di \
 AI, o una persona (vedi \
@@ -322,6 +376,7 @@ AI, o una persona (vedi \
 ## Tabella
 
 {legend}
+{sources}
 {table}
 
 ## Funzioni uguali per tutti i contratti
@@ -375,6 +430,7 @@ def render_register_index(report: CoverageReport, year: int) -> str:
         draft=tiers[RulesetReadiness.DRAFT],
         year=year,
         legend=IMPLEMENTATION_LEGEND,
+        sources=SOURCES_LEGEND,
         table="\n".join(table),
         scopes="\n".join(report.registry),
         notes=WORKERS_NOTE,

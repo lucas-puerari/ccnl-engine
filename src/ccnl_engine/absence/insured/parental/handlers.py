@@ -34,7 +34,7 @@ from ccnl_engine.absence.insured.parental.top_up import (
 )
 from ccnl_engine.absence.insured.parental.unpaid.handlers import post_unpaid_leave
 from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 
@@ -112,13 +112,26 @@ def _top_up_days(
     eligible = [
         day
         for day, rate in days.rates.items()
-        if day <= span[1]
-        and (rules.valid_from is None or day >= rules.valid_from)
-        and rate is not None
-        and (not rules.only_standard_rate or rate == standard_rate)
+        if day <= span[1] and rules.covers(day, rate, standard_rate)
     ]
-    remaining = max(0, rules.max_days - event.topped_up_days_before)
-    return [day for day in eligible[:remaining] if day >= span[0]]
+    counted = enumerate(eligible, start=event.topped_up_days_before)
+    return [
+        day for used, day in counted if used < rules.max_days_on(day) and day >= span[0]
+    ]
+
+
+def _deducted(
+    pay: MonthPay, span: tuple[date, date], leave: list[date]
+) -> tuple[Decimal, Decimal]:
+    """Return the units and the pay the leave takes from the month.
+
+    The pay of a vertical part time covers the calendar: the days off are not
+    leave, yet the days worked alone would deduct less than the leave costs.
+
+    Returns:
+        The units and pay of the whole ``span``, nothing without a leave day.
+    """
+    return pay.taken(*span) if leave else (Decimal(0), Decimal(0))
 
 
 def _handle_parental_leave(
@@ -136,7 +149,8 @@ def _handle_parental_leave(
     if terms.rules is not None and terms.rules.parental_unpaid is not None:
         return post_unpaid_leave(PARENTAL, terms, terms.pay, span, ctx)
     rates = terms.rates.parental
-    days = allocate(event, rates)
+    week = terms.weekday_hours if terms.vertical else None
+    days = allocate(event, rates, weekday_hours=week)
     base = leave_base(
         event.parental_base_pay,
         terms,
@@ -149,8 +163,8 @@ def _handle_parental_leave(
     daily = base.rmgg
     if daily is None:
         daily = run_daily_base(terms.pay, rates.daily_divisor)
-    units, deduction = terms.pay.taken(*span)
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
+    units, deduction = _deducted(terms.pay, span, in_span)
     rules = None if terms.rules is None else terms.rules.parental
     maternity = None if terms.rules is None else terms.rules.maternity
     sixth = (
@@ -177,6 +191,7 @@ def _handle_parental_leave(
         *span,
         None if terms.employer is None else terms.employer.patron_saint_day,
     )
+    holiday_days = frozenset(day for day in holiday_days if day in days.rates)
     integration += parental_holiday_extra(
         holiday,
         *span,

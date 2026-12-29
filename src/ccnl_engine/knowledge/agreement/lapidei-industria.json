@@ -46,6 +46,7 @@
       "FILCA-CISL",
       "FILLEA-CGIL"
     ],
+    "agreement_date": "2025-07-10",
     "sources": [
       {
         "document_id": "consulenza-it-contenuti-scadenziario-scadenza-19851-lapidei-industria",
@@ -3281,7 +3282,7 @@
     "effective_from": "2022-12-31",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
-    "source_hash": "e356824563fd1a6d01cb2f41250f95404777dc98a2478797fc308958fd01f309",
+    "source_hash": "b75944fef839d923a6462006a36e933c5ee2c720dc4413b7ab96aac09ddad448",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

@@ -19,6 +19,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2025-04-15",
     "sources": [
       {
         "document_id": "filctemcgil-it-images-download-contratti-chimico_farmaceutico-250415-_chimico-fa",
@@ -15993,7 +15994,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "f169790f88d319579fb648889db4be0a2a01efaff3ba5e04f031a5c4c0c71e26",
+    "source_hash": "298c66dc062e0b2cf105cfa64904d31190017dc32608152f3e13f23a57369e33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

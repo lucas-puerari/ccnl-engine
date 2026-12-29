@@ -218,6 +218,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     site_presence_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
+    weekly_rest_days: frozenset[date] | None = None
     meal_benefit_days: int | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     category: WorkerCategory | None = None

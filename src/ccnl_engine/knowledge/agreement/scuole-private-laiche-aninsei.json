@@ -18,6 +18,7 @@
       "CONFSAL-SNALS",
       "ANIEF"
     ],
+    "agreement_date": "2024-06-15",
     "sources": [
       {
         "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
@@ -95,7 +96,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       }
     ]
   },
@@ -5526,7 +5527,7 @@
     "effective_from": "2024-06-15",
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-    "source_hash": "c05fb01accbd96218aece7fe7f995126ccde2528487a0fca6c1aae4f4b6bc7c7",
+    "source_hash": "19fcd6571fc28e5413cf49275999149ac260988c066489c8be09c2487ff56442",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6266,7 +6267,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf, sha256 7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65)."

@@ -3,7 +3,7 @@
 | Lavoratori | 195.873 |
 |---|---|
 | **Codice CNEL** | H008 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 23 aprile 2024 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 153 su 153 |
 | **Ultimo controllo** | 26 dicembre 2026 |

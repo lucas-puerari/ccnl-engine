@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -21,6 +22,7 @@ from ccnl_engine.termination.notice.inputs import single_notice
 from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     reject,
+    require_date,
     require_decimal,
     require_instances,
     require_int,
@@ -148,6 +150,10 @@ class PeriodFacts:
             means not supplied.
         cash_duty_days: Employer-certified pairs of cash-desk hours and scheduled
             hours for each qualifying day. ``None`` means unknown; empty means none.
+        weekly_rest_days: Days of weekly rest of the month, for a worker whose
+            rest rotates: a holiday is compared with them, not with
+            ``Employment.weekly_rest_day``.  Empty states no day of rest;
+            ``None`` a rest that does not rotate.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
             the month the worker takes as a paid permit, in the place of the
             further day of pay, where the CCNL gives the choice (Cooperative
@@ -206,6 +212,7 @@ class PeriodFacts:
     site_presence_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
+    weekly_rest_days: frozenset[date] | None = None
     events: tuple[WorkEvent, ...] = ()
     regione: str | None = None
     comune_belfiore: str | None = None
@@ -304,6 +311,14 @@ class PeriodFacts:
             path = "PeriodFacts.holidays_as_permit"
             reject(path, "each holiday once", codes, feature=feature)
         object.__setattr__(self, "holidays_as_permit", codes)
+        if self.weekly_rest_days is not None:
+            path = "PeriodFacts.weekly_rest_days"
+            days = self.weekly_rest_days
+            if not isinstance(days, (set, frozenset, list, tuple)):
+                reject(path, "a collection of dates", days, feature=feature)
+            for day in days:
+                require_date(day, path, feature=feature)
+            object.__setattr__(self, "weekly_rest_days", frozenset(days))
         events = tuple_of(
             self.events,
             "PeriodFacts.events",

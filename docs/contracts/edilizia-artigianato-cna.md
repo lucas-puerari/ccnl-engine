@@ -3,7 +3,7 @@
 | Lavoratori | 178.173 |
 |---|---|
 | **Codice CNEL** | F015 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 20 maggio 2025 |
 | **Scadenza** | 30 settembre 2028 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 208 su 208 |

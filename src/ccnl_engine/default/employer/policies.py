@@ -104,7 +104,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "the INPS sector of the CCNL; a CCNL applied by employers of more "
         "than one sector (Logistica) has a missing_fact inps_sector blocker, "
-        "or reads its core sector with a notice (Igiene ambientale)",
+        "or reads its core sector with a notice (Igiene ambientale); a firm "
+        "INPS puts in another sector than its CCNL (Commercio) states it",
     ),
     "EmployerProfile.permit_carryover": requires_fact(
         "leave",

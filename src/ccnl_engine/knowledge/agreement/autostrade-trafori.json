@@ -5685,7 +5685,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "1c33225abef233e5f4629c033b2a5a51c926f8115afa4a719503fc97f7f2b768",
+    "source_hash": "c9b2c3dfa6f4ca539719a91651da7b42c9339aee75d767dcd2ab7b646a0fcc3d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6292,7 +6292,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "Art. 23 A c. 6 (p. 43) allows the leave by the hour 'ove il servizio lo consenta [...] secondo quanto previsto dalle vigenti disposizioni di legge'. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf, sha256 a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5)."

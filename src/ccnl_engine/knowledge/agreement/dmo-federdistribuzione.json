@@ -17,6 +17,7 @@
       "Fisascat-CISL",
       "Uiltucs-UIL"
     ],
+    "agreement_date": "2024-04-23",
     "sources": [
       {
         "document_id": "federdistribuzione-it-app-uploads-2026-04-testo-unico-ccnl-dmo-pdf",
@@ -5337,7 +5338,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "source_hash": "148ccfe4be621ccf8f304f264b0e1ecb83305b1595f66542a3b5a698743fc62a",
+    "source_hash": "92328d3fe6d509f44722785f8a4a4bd81954524c961e790dfdf6c86c0a412562",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7855,7 +7856,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf, sha256 9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf)."

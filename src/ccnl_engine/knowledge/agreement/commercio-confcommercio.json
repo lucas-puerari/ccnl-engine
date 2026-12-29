@@ -5147,7 +5147,7 @@
     "effective_from": "1993-11-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-    "source_hash": "e43ea61d9b6b680dfa27cbffd513169343387b0233f2ebdf7b50d4acb6a0483d",
+    "source_hash": "907997c6de23a615adb8cf3ca87e2b950102f3e6b0806b686ae1dc55b058d816",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8456,7 +8456,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf, sha256 980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001; https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf, sha256 76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016)."

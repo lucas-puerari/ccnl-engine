@@ -30,12 +30,13 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/01/2027) |
 
 Semplificazioni documentate: 8. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -413,6 +414,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TRANSFER (Art. 32): TravelAllowanceEvent with relocation pays 20% of the global pay of the first 15 calendar days, once for the whole transfer. The refund of the travel and transport costs is not computed. The 15 days are thirtieths of the month (chiarimento a verbale 2): level B super, 93.72. The other reading counts days of 1/26, 15 days being 108.14, 14.42 more: c. 2 does not say how the day is found.
     
     UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind leaves the TFR base for those days. A reading: the clause does not say whether the family still gives board and lodging. If it does, two days leave the TFR of the month 1.14 higher (199.80 x 2 / 26 / 13.5).
+    
+    TFR WITHOUT THE 0.50%: L. 297/1982 art. 3 raised the pension contribution of the employers by 0.50% of the taxable pay and lets them take it off the TFR of the year. A web search of 29 December 2026 found no INPS text saying whether a family pays that part or takes it off, and Art. 41 c. 1 divides the whole pay of the year by 13.5. The run takes nothing off: a reading in favour of the worker, 5 euro a year on every 1,000 of pay.
     
     TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed.
     

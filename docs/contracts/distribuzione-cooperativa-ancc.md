@@ -6,7 +6,7 @@
 | Lavoratori | 72.740 |
 |---|---|
 | **Codice CNEL** | H016 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 29 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 4 su 73 |
 | **Ultimo controllo** | 25 dicembre 2026 |

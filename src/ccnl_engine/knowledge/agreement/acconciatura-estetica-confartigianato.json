@@ -20,6 +20,7 @@
       "FISASCAT-CISL",
       "UILTUCS-UIL"
     ],
+    "agreement_date": "2024-05-20",
     "sources": [
       {
         "document_id": "confartigianato-benessere-2024-05-20",
@@ -1793,7 +1794,7 @@
     "effective_from": "2023-02-01",
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
-    "source_hash": "e44dce7485c66f69892d752d33fd65c28136d7178dce0537e50770db666e8d69",
+    "source_hash": "05173e7ee80ec7999689db0b8d0c197b42d827469f9d54e23efa30253ad54909",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

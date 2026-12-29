@@ -3,7 +3,7 @@
 | Lavoratori | 129.883 |
 |---|---|
 | **Codice CNEL** | H515 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 20 maggio 2024 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 88 su 88 |
 | **Ultimo controllo** | 26 dicembre 2026 |

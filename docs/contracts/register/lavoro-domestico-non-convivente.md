@@ -30,12 +30,13 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/01/2027) |
 
 Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -431,6 +432,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing. The month is paid at the hourly pay x the weekly hours x 52 / 12, the 'retribuzione mensile' of chiarimento a verbale 1 (PDF p. 48), which already holds the holidays on the days worked: paying them on top would count them twice. A reading: the clauses do not say that the pay by the hour is levelled over the year. By the hours of each month, with a holiday at a sixth of the week, a BS of 30 hours on five days is owed 968.50 in January 2026 (20 days of 6 hours and two holidays of 5), as here, 983.40 in March and 894.00 in February against 968.50, and 11,800.80 in the year against 11,808.25 (tredicesima and patron saint apart). A holiday on a Sunday pays 1/26 once (c. 4): 37.25 for a BS of 30 hours. The other reading adds the 1/26 of c. 2 to that of c. 4, 74.50.
     
     UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind at the night levels leaves the TFR base for those days. A reading: the clause does not say whether the family still gives board and lodging. If it does, two days leave the TFR of the month 1.14 higher (199.80 x 2 / 26 / 13.5).
+    
+    TFR WITHOUT THE 0.50%: L. 297/1982 art. 3 raised the pension contribution of the employers by 0.50% of the taxable pay and lets them take it off the TFR of the year. A web search of 29 December 2026 found no INPS text saying whether a family pays that part or takes it off, and Art. 41 c. 1 divides the whole pay of the year by 13.5. The run takes nothing off: a reading in favour of the worker, 5 euro a year on every 1,000 of pay.
     
     TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed.
     

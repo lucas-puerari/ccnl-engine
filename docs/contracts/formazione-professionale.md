@@ -6,7 +6,7 @@
 | Lavoratori | 18.203 |
 |---|---|
 | **Codice CNEL** | T261 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 1° marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 14 su 124 |
 | **Ultimo controllo** | 23 dicembre 2026 |

@@ -75,6 +75,7 @@ def _ctx(year: int, month: int, *, saturday: bool) -> tuple[Any, SundayHolidayPa
         period_id=SimpleNamespace(year=year, month=month),
         employment_period=None,
         weekly_rest_day=SimpleNamespace(number=6),
+        weekly_rest_days=None,
     )
     return SimpleNamespace(request=request), clause
 

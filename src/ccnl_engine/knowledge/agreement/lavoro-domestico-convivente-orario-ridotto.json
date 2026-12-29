@@ -20,6 +20,7 @@
       "UILTUCS-UIL",
       "FEDERCOLF"
     ],
+    "agreement_date": "2025-10-28",
     "sources": [
       {
         "document_id": "lavorodomestico-assindatcolf-it-wp-content-uploads-2026-04-ccnl-pdf",
@@ -289,6 +290,10 @@
       {
         "kind": "info",
         "text": "UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind leaves the TFR base for those days. A reading: the clause does not say whether the family still gives board and lodging. If it does, two days leave the TFR of the month 1.14 higher (199.80 x 2 / 26 / 13.5)."
+      },
+      {
+        "kind": "info",
+        "text": "TFR WITHOUT THE 0.50%: L. 297/1982 art. 3 raised the pension contribution of the employers by 0.50% of the taxable pay and lets them take it off the TFR of the year. A web search of 29 December 2026 found no INPS text saying whether a family pays that part or takes it off, and Art. 41 c. 1 divides the whole pay of the year by 13.5. The run takes nothing off: a reading in favour of the worker, 5 euro a year on every 1,000 of pay."
       },
       {
         "kind": "info",
@@ -1198,7 +1203,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
-    "source_hash": "35f01847245d4a7cc4d3659eeea78bb086314a7080ae5d358f38375fd976208d",
+    "source_hash": "8855c54d2001946facc1133eb120c0d5d3521697fc92269ba1474ccedf455b35",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -1844,7 +1849,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf)."

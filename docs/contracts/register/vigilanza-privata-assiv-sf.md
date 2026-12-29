@@ -32,7 +32,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
@@ -223,7 +224,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one. The CCNL of 8 April 2013 (PDF p. 46, Capo 1 - Apprendistato) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no text read holds (CNEL archive, ASSIV, ANIVP, UNIV, UILTUCS copies, the agreements of 2023 and 2024): the 100% rests only on the maintainer decision of 2026-12-05 (art. 33 of the servizi fiduciari section applies the general part, as for the vigilanza). 100% is the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows, so no apprentice is paid less than a signed clause could set.
     
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
     REST-DAY WORK (Sezione Servizi Fiduciari art. 14, PDF p. 113, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 10% of the daily quota of the normale retribuzione (paga conglobata and scatti, art. 23) for the rest day worked, 15% instead when the rest is recovered after seven consecutive days of work; the daily quota is the monthly pay over 26, or 22 on a five-day week (art. 10). Bands SF_RIPOSO_SETTIMANALE (service 'recovered') and SF_RIPOSO_SETTIMANALE_OLTRE_7 (service 'recovered_after_seven_days'), paid per day: the HolidayWorkEvent of kind rest_day states the service; without it the event is not derived. A part-time worker's day is not derived either: the caller states the amount.
     

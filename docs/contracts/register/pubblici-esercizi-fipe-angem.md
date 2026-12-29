@@ -6,7 +6,7 @@
 | **Settore** | turismo |
 | **Famiglia** | `turismo` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2024-06-26 |
+| **Ultimo rinnovo** | 2024-06-05 |
 | **Lavoratori** | 592.364 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -30,7 +30,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
@@ -51,7 +52,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2024-06-26 |
+| **Ultimo rinnovo** | 2024-06-05 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-12-01 |
 

@@ -209,14 +209,12 @@ def hourly_top_up(
         return _ZERO, _ZERO
     if rule.only_standard_rate and event.single_parent:
         return _ZERO, _ZERO
-    room = max(
-        Fraction(0), Fraction(rule.max_days) - Fraction(event.topped_up_days_before)
-    )
+    taken = Fraction(event.topped_up_days_before)
     amount = Fraction(0)
     covered = Fraction(0)
     for day, part, rate in _eligible(days, span[1], rule, standard_rate):
-        used = min(part, room)
-        room -= used
+        used = min(part, max(Fraction(0), rule.max_days_on(day) - taken))
+        taken += used
         if day >= span[0]:
             amount += Fraction(rule.due(day, rate, daily, pay)) * used
             covered += used
@@ -235,9 +233,9 @@ def _eligible(
     return [
         (day, part, rate)
         for day, parts in days.pieces.items()
-        if day <= last and (rule.valid_from is None or day >= rule.valid_from)
+        if day <= last
         for part, rate in parts
-        if rate is not None and (not rule.only_standard_rate or rate == standard_rate)
+        if rate is not None and rule.covers(day, rate, standard_rate)
     ]
 
 

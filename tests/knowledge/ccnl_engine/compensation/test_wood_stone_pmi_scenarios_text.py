@@ -76,14 +76,20 @@ def test_pmi_day_trip_uses_stone_daily_share() -> None:
 
 
 def test_pmi_sick_month_retains_stone_carenza() -> None:
-    """Stone pays the first three days only after six illness days, not seven."""
+    """Stone pays the first three days only after six illness days, not seven.
+
+    Of 1,729.71, two waiting days pay 133.05. INPS pays 898.09; with
+    20 employees, 1 - 0.0919 INPS - 0.0025 FSBA = 0.9056, so the
+    balance is 1,729.71 - 133.05 - 898.09 / 0.9056 = 604.95.
+    """
     result = _run(
         SicknessEpisode("ill", date(2026, 3, 1), date(2026, 3, 31)),
         seniority=_NO_STEPS,
     )
     assert amounts(result, "base_salary") == [Decimal("1729.71")]
     # March has 26 payable days: 2 carenza days x 1729.71 / 26 = 133.05.
-    # The remaining statutory and employer shares use the stone net rules.
+    # The remaining statutory and employer shares use the stone net rules:
+    # 1729.71 - 133.05 - 898.09 / (1 - 0.0919 - 0.0025) = 604.95.
     assert amounts(result, "2026-03-regular_evt0_inps") == [Decimal("898.09")]
-    assert amounts(result, "2026-03-regular_evt0_intg") == [Decimal("607.69")]
+    assert amounts(result, "2026-03-regular_evt0_intg") == [Decimal("604.95")]
     assert amounts(result, "2026-03-regular_evt0_crnz") == [Decimal("133.05")]

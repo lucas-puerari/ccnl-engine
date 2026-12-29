@@ -6,7 +6,7 @@
 | Lavoratori | 34.141 |
 |---|---|
 | **Codice CNEL** | C01A |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 6 agosto 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 9 su 275 |
 | **Ultimo controllo** | 23 dicembre 2026 |

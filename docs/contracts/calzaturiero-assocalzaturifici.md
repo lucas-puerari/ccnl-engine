@@ -6,7 +6,7 @@
 | Lavoratori | 42.620 |
 |---|---|
 | **Codice CNEL** | D121 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 17 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 17 su 137 |
 | **Ultimo controllo** | 23 dicembre 2026 |

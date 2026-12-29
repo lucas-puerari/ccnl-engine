@@ -6,7 +6,7 @@
 | **Settore** | industria |
 | **Famiglia** | `legno-arredamento` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2023-06-20 |
+| **Ultimo rinnovo** | 2026-09-03 |
 | **Lavoratori** | 112.376 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -27,12 +27,13 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/01/2027) |
 
 Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -48,7 +49,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2023-06-20 |
+| **Ultimo rinnovo** | 2026-09-03 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2027-01-01 |
 

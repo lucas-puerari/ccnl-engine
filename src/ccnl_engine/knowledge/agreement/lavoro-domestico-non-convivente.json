@@ -230,6 +230,10 @@
       },
       {
         "kind": "info",
+        "text": "TFR WITHOUT THE 0.50%: L. 297/1982 art. 3 raised the pension contribution of the employers by 0.50% of the taxable pay and lets them take it off the TFR of the year. A web search of 29 December 2026 found no INPS text saying whether a family pays that part or takes it off, and Art. 41 c. 1 divides the whole pay of the year by 13.5. The run takes nothing off: a reading in favour of the worker, 5 euro a year on every 1,000 of pay."
+      },
+      {
+        "kind": "info",
         "text": "TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed."
       },
       {
@@ -3049,7 +3053,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "7dcd2015b275e7a53e91a5db27d4a3782ab8ba4fbd4ee3a1bb9b72d1a97e5a43",
+    "source_hash": "8c5de71f8cfc24a4531f0bbe5e9f077ccb56611ba72f7446a8d7d37bad4fb7ae",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3755,7 +3759,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf)."

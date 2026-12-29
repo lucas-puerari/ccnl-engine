@@ -17,6 +17,7 @@
       "FISASCAT-CISL",
       "UILTUCS-UIL"
     ],
+    "agreement_date": "2025-01-24",
     "sources": [
       {
         "document_id": "uneba-org-wp-content-uploads-2025-01-contratto-uneba-2025-testo-firmato-pdf",
@@ -3405,7 +3406,7 @@
     "effective_from": "2024-10-01",
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
-    "source_hash": "c14d0a1da848cd4cf0b403abe4355c8beca7d6186b7fc5c39d5a69292032ffaf",
+    "source_hash": "9a02dd54c282f7547dd15e7ad297da5208baba647b86974a8fd652ef209f00f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

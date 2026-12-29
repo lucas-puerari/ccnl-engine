@@ -27,6 +27,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.employment.rest_day.models import RestDays
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -115,7 +116,7 @@ def _worked_weekday(ctx: RunContext, day: dt.date) -> bool:
         return bool(hours[day.weekday()])
     if day.weekday() == _SATURDAY and request.full_time_week_days == _FIVE_DAYS:
         return False
-    return day.weekday() != request.weekly_rest_day.number
+    return not RestDays.of(request).falls_on(day)
 
 
 def _former(ctx: RunContext, clause: SundayHolidayPay) -> _Found:

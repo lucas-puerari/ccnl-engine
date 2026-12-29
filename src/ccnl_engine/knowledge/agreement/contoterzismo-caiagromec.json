@@ -2639,7 +2639,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "d84a04498c816309bcc74d9707f381ae550564061865b84d3912218e54e08c71",
+    "source_hash": "2fb8cd950f45b671e14a78bda5ce62479ff5055b6cce33f6c54237871698fa97",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3122,7 +3122,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf, sha256 5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022)."

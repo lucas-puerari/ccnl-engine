@@ -6,7 +6,7 @@
 | **Settore** | industria lapidea e delle cave |
 | **Famiglia** | `materiali-estrattive` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2022-11-24 |
+| **Ultimo rinnovo** | 2025-07-10 |
 | **Lavoratori** | 22.667 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -28,7 +28,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
@@ -49,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 1. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2022-11-24 |
+| **Ultimo rinnovo** | 2025-07-10 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2027-07-01 |
 

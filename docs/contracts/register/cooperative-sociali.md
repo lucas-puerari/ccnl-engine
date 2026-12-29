@@ -6,7 +6,7 @@
 | **Settore** | servizi socio-assistenziali |
 | **Famiglia** | `socio-sanitario` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2025-11-20 |
+| **Ultimo rinnovo** | 2024-01-26 |
 | **Lavoratori** | 370.134 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -29,7 +29,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
@@ -50,7 +51,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-11-20 |
+| **Ultimo rinnovo** | 2024-01-26 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2025-10-01 |
 

@@ -6,7 +6,7 @@
 | Lavoratori | 26.670 |
 |---|---|
 | **Codice CNEL** | I391 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 11 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 3 su 81 |
 | **Ultimo controllo** | 23 dicembre 2026 |

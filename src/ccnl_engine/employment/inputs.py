@@ -100,7 +100,8 @@ class Employment(EntrustedWork, WithheldSums):
             accrue no extra-month rateo.  ``None``: horizontal or full time all year.
         weekly_rest_day: Day of the week of the weekly rest, Sunday unless stated
             (L. 370/1934 art. 3); a CCNL that pays a holiday falling on the rest day
-            pays it on this day.  A rest day that rotates is not modelled.
+            pays it on this day.  For rotating rest days, state
+            ``PeriodFacts.weekly_rest_days``.
         seniority: Recognised seniority, aged by the engine to each run. ``None``, not
             known: a run whose level pays on it has a blocker and leaves that pay out.
         roles: Role codes for contractual allowances, legacy holiday clauses

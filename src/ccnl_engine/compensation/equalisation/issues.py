@@ -1,5 +1,8 @@
 """The facts an elemento perequativo of the run leaves open.
 
+- The days of employment, which decide whether the element is owed and for
+  how many months (``Employment.employment_period``): without them the run
+  pays none and says so.
 - The pay above the CCNL of the year before, which reduces the element
   "fino a concorrenza" (``PriorYearTaxFacts.pay_above_ccnl``).
 - The unpaid absence days of the year before, for an element paid in
@@ -16,7 +19,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.equalisation.rules import owed_elements
 from ccnl_engine.compensation.equalisation.share import served
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employer.option.models import GUARANTEE
 from ccnl_engine.employer.option.rules import OPTIONS_FACT
 
@@ -31,21 +34,37 @@ def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the elements the run owes.
 
     Returns:
-        The pay above the CCNL, the unpaid absence days and the guarantee
-        option issues, each ``None`` when not raised.
+        The employment period, the pay above the CCNL, the unpaid absence
+        days and the guarantee option issues, each ``None`` when not raised.
     """
     request = ctx.request
     if request.employer.second_level_premium is not False:
-        return (None, None, None)
-    owed = [
-        e
-        for e in owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
-        if served(e, request, ctx.run_kind)
-    ]
+        return (None, None, None, None)
+    due = owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
+    owed = [e for e in due if served(e, request, ctx.run_kind)]
     return (
+        _service(due, ctx),
         _pay_above(owed, ctx),
         _unpaid_days(owed, ctx),
         _option(owed, ctx),
+    )
+
+
+def _service(
+    due: tuple[EqualisationElement, ...], ctx: RunContext
+) -> CalculationIssue | None:
+    if ctx.request.employment_period is not None or not due:
+        return None
+    return CalculationIssue(
+        code="equalisation_service_unknown",
+        capability="base_salary",
+        message=(
+            f"the element ({', '.join(e.code for e in due)}) falls due in this run "
+            "for the months of service of its year, which the request does not "
+            "state: nothing is paid for it; state Employment.employment_period"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        cause=IssueCause.CONDITION,
     )
 
 

@@ -627,6 +627,17 @@ def test_a_period_with_each_contract_reads_back_equal(contract: Contract) -> Non
     assert request_from_json(request_to_json(request), PeriodInput) == request
 
 
+def test_rotating_rest_dates_read_back_equal() -> None:
+    """The two stated March rest dates survive JSON in date order."""
+    request = _period_input(Permanent(), ())
+    facts = dataclasses.replace(
+        request.facts,
+        weekly_rest_days=frozenset({date(2026, 3, 25), date(2026, 3, 26)}),
+    )
+    stated = dataclasses.replace(request, facts=facts)
+    assert request_from_json(request_to_json(stated), PeriodInput) == stated
+
+
 def test_a_competence_year_reads_back_equal_with_its_run_keys() -> None:
     """Month and run-id keys stay an int and a str, not JSON object keys."""
     plan = _competence_year(PeriodState.zero())

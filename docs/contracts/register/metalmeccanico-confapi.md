@@ -6,7 +6,7 @@
 | **Settore** | metalmeccanico |
 | **Famiglia** | `metalmeccanica` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2017-07-03 |
+| **Ultimo rinnovo** | 2026-06-04 |
 | **Lavoratori** | 383.068 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -27,12 +27,13 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/06/2027) |
 
 Semplificazioni documentate: 14. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -48,7 +49,7 @@ Semplificazioni documentate: 14. Funzioni mancanti: 0. Vedi le [note di questo c
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2017-07-03 |
+| **Ultimo rinnovo** | 2026-06-04 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2028-06-01 |
 

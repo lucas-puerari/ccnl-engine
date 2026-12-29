@@ -6,7 +6,7 @@
 | **Settore** | istruzione privata cattolica per l'infanzia |
 | **Famiglia** | `istruzione-formazione` |
 | **Settore fiscale** | `terziario` |
-| **Ultimo rinnovo** | 2025-05-28 |
+| **Ultimo rinnovo** | 2026-07-07 |
 | **Lavoratori** | 39.233 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
@@ -28,7 +28,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | Calcolo di base di un contratto |
 |---|---|
 | ✅ | Ogni funzione di base si calcola dalle regole e dai dati della richiesta |
-| ⚠️ | I dati del contratto lasciano una funzione a metà: vedi **Limiti** |
+| ⏳ | Completo fino alla data scritta in **Limiti**: da lì serve un importo che le parti o gli enti non hanno ancora pubblicato |
+| ⚠️ | I dati del contratto lasciano una funzione a metà già oggi: vedi **Limiti** |
 
 | | |
 |---|---|
@@ -49,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-05-28 |
+| **Ultimo rinnovo** | 2026-07-07 |
 | **Ultimo controllo** | 2026-12-26 |
 | **Ultimo aumento noto** | 2027-09-01 |
 

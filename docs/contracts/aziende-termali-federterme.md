@@ -3,7 +3,7 @@
 | Lavoratori | 3.950 |
 |---|---|
 | **Codice CNEL** | K461 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 8 ottobre 2024 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 85 su 85 |
 | **Ultimo controllo** | 26 dicembre 2026 |

@@ -38,6 +38,7 @@ def test_the_day_of_each_code(code: str, day: date) -> None:
             period_id=SimpleNamespace(year=2026, month=month),
             employment_period=None,
             weekly_rest_day=SimpleNamespace(number=rest),
+            weekly_rest_days=None,
         )
         ctx = cast("Any", SimpleNamespace(request=request))
         return clause_days(ctx, clause, (code,))
