@@ -13,9 +13,11 @@
       "discriminant": "educator_collaboration",
       "rule": "ccnl/istruzione-ricerca-aran:additional_work",
       "calculation": "additional_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for additional_work_educator_collaboration established in the school-only bundle/engine. Implement Art. 132 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_collaboration-65.00]"
+      ],
+      "remediation": "Art. 132 p. 110: \"retribuibili, in sede di contrattazione d’istituto\"; the institution award is paid from the caller event."
     },
     {
       "id": "additional_work_educator_compensation",
@@ -28,9 +30,11 @@
       "discriminant": "educator_compensation",
       "rule": "ccnl/istruzione-ricerca-aran:additional_work",
       "calculation": "additional_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for additional_work_educator_compensation established in the school-only bundle/engine. Implement Art. 133 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_compensation-75.00]"
+      ],
+      "remediation": "Art. 133 p. 110: \"compenso per le attività aggiuntive\" refers to Art. 30; the assigned award is paid as an event."
     },
     {
       "id": "additional_work_educator_projects",
@@ -43,9 +47,11 @@
       "discriminant": "educator_projects",
       "rule": "ccnl/istruzione-ricerca-aran:additional_work",
       "calculation": "additional_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for additional_work_educator_projects established in the school-only bundle/engine. Implement Art. 130 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[educator_projects-85.00]"
+      ],
+      "remediation": "Art. 130 p. 108: \"limiti delle risorse finanziarie disponibili\"; the institution project award is paid as an event."
     },
     {
       "id": "additional_work_overseas_projects",
@@ -58,9 +64,11 @@
       "discriminant": "overseas_projects",
       "rule": "ccnl/istruzione-ricerca-aran:additional_work",
       "calculation": "additional_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for additional_work_overseas_projects established in the school-only bundle/engine. Implement Art. 104 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_institution_award_paid_from_caller_fact[overseas_projects-95.00]"
+      ],
+      "remediation": "Art. 104 p. 95: \"misura annua necessaria a compensare le attività\"; the awarded share of the collective fund is paid as an event."
     },
     {
       "id": "allowance_ata_cia",
@@ -73,9 +81,9 @@
       "discriminant": "ata_cia",
       "rule": "ccnl/istruzione-ricerca-aran:allowance",
       "calculation": "allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No matching clause-specific bundle value and engine computation established for allowance/ata_cia. Encode table with effective dates and eligibility; add an exact CCNL-specific value test."
+      "remediation": "Tabella 3 p. 125 (2007) was replaced by tabella A5 p. 50 effective 1 January 2025; no computed month uses the old table."
     },
     {
       "id": "allowance_ata_cia_fixed_term_proration",
@@ -88,9 +96,12 @@
       "discriminant": "ata_cia_fixed_term_proration",
       "rule": "ccnl/istruzione-ricerca-aran:allowance",
       "calculation": "allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for allowance_ata_cia_fixed_term_proration established in the school-only bundle/engine. Implement Art. 82 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_temporary_ata_cia_partial_month",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]"
+      ],
+      "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5."
     },
     {
       "id": "allowance_overseas_fixed_term_nonresident_site",
@@ -103,9 +114,11 @@
       "discriminant": "overseas_fixed_term_nonresident_site",
       "rule": "ccnl/istruzione-ricerca-aran:allowance",
       "calculation": "allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for allowance_overseas_fixed_term_nonresident_site established in the school-only bundle/engine. Implement Art. 106 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_open_clauses_text.py::test_nonresident_site_allowance_is_an_individual_monthly_fact"
+      ],
+      "remediation": "Art. 106 p. 96: \"assegno di sede aggiuntivo, rapportato alla durata\"; the caller sets and pays the monthly site element."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -120,7 +133,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_fixed_term established in the school-only bundle/engine. Implement Art. 35 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 35 p. 56: up to EUR 1514.59/month of accrued leave at exit; school leave accrual and settlement are missing."
     },
     {
       "id": "annual_leave_overseas_48_days",
@@ -135,7 +148,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for annual_leave_overseas_48_days established in the school-only bundle/engine. Implement Art. 105 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 105 p. 95: 16 extra days, about EUR 93.58/month at EUR 2105.59/30; overseas leave accrual and settlement are missing."
     },
     {
       "id": "annual_leave_school_32_days",
@@ -1772,9 +1785,9 @@
       "discriminant": "safety_representative_40_hours",
       "rule": "ccnl/istruzione-ricerca-aran:paid_union_leave",
       "calculation": "paid_union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_union_leave_safety_representative_40_hours established in the school-only bundle/engine. Implement Art. 73 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 73 g p. 69: \"permessi retribuiti orari pari a 40 ore annue\"; no additional monthly payroll amount is owed for paid time."
     },
     {
       "id": "parental_leave_first_thirty",
