@@ -342,6 +342,24 @@ def test_only_pyodide_comes_from_another_site_pinned_with_integrity() -> None:
             assert 'integrity="sha384-' in tag, tag
 
 
+def test_a_wrong_amount_is_reported_without_a_payslip() -> None:
+    """The form has one-line fields only, and the link fills three of them."""
+    form = (_DEMO.parent / ".github/ISSUE_TEMPLATE/wrong-amount.yml").read_text(
+        encoding="utf-8"
+    )
+    link = _function("linkReport")
+
+    assert set(re.findall(r"- type: (\w+)", form)) == {"markdown", "input", "dropdown"}
+    fields = set(re.findall(r"id: (\w+)", form))
+    filled = set(re.findall(r"(\w+): (?:name|level|String)\b", link))
+    assert filled == {"ccnl", "level", "period"}
+    assert filled <= fields
+    assert 'template: "wrong-amount.yml"' in link
+    for page in ("simulator", "payslip"):
+        assert "linkReport(" in _scripts(page).replace("function linkReport(", "")
+        assert _PAGES[page].count('id="report-link"') == 1
+
+
 def test_the_year_is_shown_month_by_month() -> None:
     """Every run of the year has a row, with a label in each language."""
     assert "renderMonths(r)" in _JS

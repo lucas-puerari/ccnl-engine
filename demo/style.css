@@ -602,3 +602,4 @@ footer a:hover { color: var(--color-primary); }
 .snippet-copy { position: absolute; top: 8px; right: 8px; }
 .integrate-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .integrate-actions a.btn-primary { color: var(--color-primary-content); }
+.report { margin: 12px 0 0; font-size: 13px; color: var(--c-muted); }
