@@ -97,10 +97,10 @@
     {
       "id": "annual_leave",
       "variant": "probation_exit",
-      "clause": "Art. 4, comma 9",
-      "text": 3,
-      "page": 8,
-      "quote": "giornate di ferie maturate e non godute",
+      "clause": "Art. 124, comma 9 (replaces Art. 4, comma 9)",
+      "text": 2,
+      "page": 151,
+      "quote": "In caso di recesso la retribuzione viene corrisposta fino all’ultimo giorno di effettivo servizio, compresi i ratei della tredicesima mensilità.",
       "requirement_ids": [
         "annual_leave_probation_exit"
       ]

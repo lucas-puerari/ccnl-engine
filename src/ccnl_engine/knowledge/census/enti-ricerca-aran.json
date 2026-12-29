@@ -93,15 +93,15 @@
       "institute": "annual_leave",
       "variant": "probation_exit",
       "source": {
-        "document_id": "ccnl-ricerca-1998-2001",
-        "section": "Art. 4, comma 9"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 124, comma 9 (replaces Art. 4, comma 9)"
       },
       "discriminant": "probation_exit",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 4 c. 9 p. 29: about EUR 180.84/month for a VI five-day new hire; no sourced termination leave pay basis or probation exit eligibility under art. 125."
+      "remediation": "Art. 124 c. 9 p. 149 omits the former automatic probation leave payout; art. 125 c. 1 still allows service-prevented payouts, but no eligibility or pay basis is implemented."
     },
     {
       "id": "annual_leave_radiation_recovery",
@@ -190,9 +190,11 @@
       "discriminant": "criminal_acquittal",
       "rule": "ccnl/enti-ricerca-aran:back_pay",
       "calculation": "back_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 27 c. 8 p. 40: EUR 1085.07/month at VI base 2026 after 50% allowance; no acquittal reconciliation excluding presence pay and sanctions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[criminal_acquittal-1085.07-1085.06]"
+      ],
+      "remediation": "Art. 27 c. 8 p. 40: \"quanto corrisposto ... verrà conguagliato\"; the body states prior pay and excluded presence sums, and a dated arrears event pays the EUR 1,085.06 difference for one VI month."
     },
     {
       "id": "back_pay_reinstatement",
@@ -205,9 +207,11 @@
       "discriminant": "reinstatement",
       "rule": "ccnl/enti-ricerca-aran:back_pay",
       "calculation": "back_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 28 c. 4 p. 41: up to EUR 2170.13/month VI base 2026; no reinstatement retro-pay reconciliation net of earlier suspension and presence pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ricerca_back_pay_text.py::test_reconciled_month_of_back_pay[reinstatement-0-2170.13]"
+      ],
+      "remediation": "Art. 28 c. 4 p. 41: \"tutti gli assegni ... escluse le indennità ... legati alla presenza\"; the body states past pay and a dated arrears event pays EUR 2,170.13 for one unpaid VI month."
     },
     {
       "id": "base_salary_enea_historical_2009",
