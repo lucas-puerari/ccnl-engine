@@ -1064,9 +1064,11 @@
       "discriminant": "incapacity_lower_duties_protection",
       "rule": "integrata da un assegno ad personam pari alla differenza di retribuzione",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 35 c. 5, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_final_leaves_text.py::test_individual_protection"
+      ],
+      "remediation": "2008 Art. 35(5), p. 28: non-absorbable personal difference is a caller-stated individual element; lower assignment and its pay are employer facts, not a second technologist table."
     },
     {
       "id": "sickness_probation",
@@ -1113,9 +1115,9 @@
       "discriminant": "service_accrual",
       "rule": "interrompono la maturazione dell'anzianità di servizio",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 35 c. 6, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 Art. 35(6), PDF p. 28: \"non interrompono la maturazione dell’anzianità di servizio\". Sick service is included in the caller-stated seniority fact, not an additional monthly wage. Additional payroll amount EUR 0."
     },
     {
       "id": "solidarity_leave_donation",
@@ -1128,9 +1130,9 @@
       "discriminant": "donation",
       "rule": "Su base volontaria ed a titolo gratuito",
       "calculation": "solidarity_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 96 cc. 1-9, PDF p. 115, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 Art. 96(1), PDF p. 113: \"Su base volontaria ed a titolo gratuito\". Donation transfers leave, never pay to the donor; there is no cash-out or extra wage. Additional payroll amount EUR 0."
     },
     {
       "id": "strike_deduction_short",
@@ -1158,9 +1160,9 @@
       "discriminant": "paid_hours",
       "rule": "permessi straordinari retribuiti, nella misura massima di 150 ore",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 32 c. 8, PDF p. 26, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 Art. 32(8), PDF p. 26: \"permessi straordinari retribuiti\". The engine has no dedicated paid study-hours event; an employee paid by the month loses no salary for approved paid hours. Additional payroll amount EUR 0."
     },
     {
       "id": "suspension_pay_acquittal_settlement",
@@ -1593,9 +1595,11 @@
       "discriminant": "full_pay",
       "rule": "In tali periodi al dipendente spetta l'intera retribuzione",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 39 c. 1, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_final_leaves_text.py::test_workplace_injury"
+      ],
+      "remediation": "2008 Art. 39(1), p. 30: fundamental sequence salary remains payable during injury; no Ateneo pay or duplicate INAIL advance."
     },
     {
       "id": "workplace_injury_service_cause",

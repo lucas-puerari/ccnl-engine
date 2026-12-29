@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "4cf86c7baa28d731e74f1e394f174aaf34e7bbfaf2c0763898dffe7e0c9e43ed",
+    "source_hash": "a13d9682e18b0edbb0631c98633d6ea545041470f781e4a5806ecb8f5dbcbaf1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1597,7 +1597,31 @@
             "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 35 c. 14 of the CCNL of 16 October 2008 (PDF p. 29: \"spetta l'intera retribuzione\") (sequenza 24 February 2026 art. 2, the treatment of the university staff) pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
           }
         }
-      ]
+      ],
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-universita-2006-2009-rev",
+              "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+              "published_on": "2008-10-16",
+              "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+            },
+            "page": "30",
+            "section": "Art. 39 c. 1",
+            "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
+          },
+          "transformation": "Art. 39(1) refers to full fundamental pay under Art. 35(8a). Sequence Art. 2, PDF p. 2 sets only tabular plus locally funded performance; no university area allowances are owed. No separate INAIL payment is advanced on this state payroll."
+        },
+        "excluded": [],
+        "inail_indemnity": false
+      }
     }
   },
   "verification": {
