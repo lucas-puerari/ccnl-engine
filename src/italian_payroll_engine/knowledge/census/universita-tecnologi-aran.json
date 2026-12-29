@@ -315,9 +315,9 @@
       "discriminant": "university",
       "rule": "giorni otto all'anno",
       "calculation": "exam_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 97, PDF p. 116, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 97(1)(a),(4), PDF pp. 116-117: eight days of exam leave with \"l’intera retribuzione\"; the sequence art. 2 PDF p. 4 keeps the legal leave but no university-area allowances. The monthly EUR 2,878.15 remains paid; no additional exam amount is due."
     },
     {
       "id": "holiday_leave_suppressed_days",
@@ -345,9 +345,11 @@
       "discriminant": "unrecovered_hours",
       "rule": "mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
       "calculation": "leave_recovery",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 100 c. 3, PDF p. 119, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unrecovered_text.py::test_two_unrecovered_hours_reduce_tabellare"
+      ],
+      "remediation": "2024 art. 100(3), PDF p. 119: \"proporzionale decurtazione della retribuzione\" when hours are not recovered by the following month; two hours at 2,878.15 / 156 cost EUR 36.90. The caller reports the unrecovered hours as an absence."
     },
     {
       "id": "maternity_leave_full",

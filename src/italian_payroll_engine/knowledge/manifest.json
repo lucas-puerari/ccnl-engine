@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-tecnologi-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "b5eec61855eea1c8b7c5c4899be3977f7dfe44d6c4f2e5a4e9411701cc2a53b5",
+      "source_hash": "22a814a396a22448f50ce726b1b8e42d780fe971a6f6b78b1dea28f104740df5",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-tecnologi-aran.json.gz"
@@ -5078,7 +5078,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a8ce2f642e2df98fcb009c36ede9fdec2f29a08aff6a23641641fcd1c83665e4",
+      "source_hash": "e823dcd4b9e277eaa6f23db8c780a2340aa77497369f5a9a1bddccb55c9ae7cc",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/universita-tecnologi-aran.json.gz",

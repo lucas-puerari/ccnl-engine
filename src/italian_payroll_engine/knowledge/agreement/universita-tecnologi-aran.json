@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b5eec61855eea1c8b7c5c4899be3977f7dfe44d6c4f2e5a4e9411701cc2a53b5",
+    "source_hash": "22a814a396a22448f50ce726b1b8e42d780fe971a6f6b78b1dea28f104740df5",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -868,6 +868,26 @@
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
         "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "119",
+            "section": "Art. 100 c. 3",
+            "quote": "in caso di mancato recupero, si determina la proporzionale decurtazione della retribuzione."
+          },
+          "transformation": "The sequence art. 2 PDF p. 4 grants the university legal leave rule, while its own 2025-2027 Table B2 supplies all pay: EUR 2,878.15 / 156 per unrecovered hour from March 2026. A permitted absence recovered by the next month does not lose pay."
+        }
       }
     },
     "leave_rules": {
