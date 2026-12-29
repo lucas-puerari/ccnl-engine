@@ -20,41 +20,36 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 
 
-@pytest.mark.parametrize(
-    ("eligible", "amount", "missing"),
-    [
+def test_termination_pays_only_certified_leave() -> None:
+    """2024 Art. 125 pp. 149-150: certified leave pays 2.5/30 of EUR 2,170.13."""
+    for eligible, amount, missing in (
         (None, Decimal(0), True),
         (False, Decimal(0), True),
         (True, Decimal("180.84"), False),
-    ],
-)
-def test_termination_pays_only_certified_leave(
-    eligible: bool | None, amount: Decimal, missing: bool
-) -> None:
-    """The eligibility gate must not pay an ordinary resignation."""
-    result = commercio_run(
-        ccnl_id="enti-ricerca-aran",
-        level_code="VI",
-        employment_period=EmploymentPeriod(
-            date(2026, 3, 1),
-            date(2026, 3, 31),
-            ended_by=TerminationCause.RESIGNATION,
-            leave_cashout_eligible=eligible,
-        ),
-    )
-    paid = sum(
-        (
-            item.amount
-            for item in result.pay_items
-            if item.item_id.startswith("leave_ferie_")
-        ),
-        Decimal(0),
-    )
-    assert paid == amount
-    assert (
-        any(
-            issue.code == "leave_cashout_eligibility_not_declared"
-            for issue in result.issues
+    ):
+        result = commercio_run(
+            ccnl_id="enti-ricerca-aran",
+            level_code="VI",
+            employment_period=EmploymentPeriod(
+                date(2026, 3, 1),
+                date(2026, 3, 31),
+                ended_by=TerminationCause.RESIGNATION,
+                leave_cashout_eligible=eligible,
+            ),
         )
-        is missing
-    )
+        paid = sum(
+            (
+                item.amount
+                for item in result.pay_items
+                if item.item_id.startswith("leave_ferie_")
+            ),
+            Decimal(0),
+        )
+        assert paid == amount
+        assert (
+            any(
+                issue.code == "leave_cashout_eligibility_not_declared"
+                for issue in result.issues
+            )
+            is missing
+        )

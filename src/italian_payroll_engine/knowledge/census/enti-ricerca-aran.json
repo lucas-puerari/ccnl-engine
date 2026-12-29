@@ -1462,9 +1462,11 @@
       "discriminant": "day_hospital_equivalent",
       "rule": "ccnl/enti-ricerca-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 131 p. 156: up to EUR 2,170.13/month plus productivity; hospital-equivalent dates lack an accessory-pay exception for the first 10 days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_accessory_hospital_text.py::test_first_day_loses_only_accessory_and_hospital_keeps_it"
+      ],
+      "remediation": "Art. 131 p. 156: certified day hospital and hospital-equivalent dates retain EUR 4.14/day of professional allowance at level III (EUR 124.26/30); ordinary illness loses it for the first ten days. The caller supplies the certified protected dates."
     },
     {
       "id": "sickness_eighteen_month_comporto",
