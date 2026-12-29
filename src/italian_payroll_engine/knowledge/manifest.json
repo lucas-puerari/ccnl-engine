@@ -1377,9 +1377,9 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "56c27a9c307b65b2d896c3dc05ff32b5eee107fa5273948a2ce963e7e9255fcf",
+      "source_hash": "b8041661180c8003c833eefcae95d3bc32f75d3dd83a7cb65db95db140a29639",
       "source_type": "contracting_party",
-      "owner": "maintainer",
+      "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
     },
     {

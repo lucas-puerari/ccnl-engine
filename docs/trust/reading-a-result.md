@@ -218,7 +218,7 @@ for ruleset in result.rulesets:
 | `simulation` (default) | Stato di verifica in `result.rulesets`, senza blocco: può essere pagabile anche un CCNL `draft` se le regole necessarie sono note, documentate e applicate; non significa che qualcuno ne abbia ricontrollato i valori |
 | `operational` | Ogni ruleset che traccia un livello e non è `is_verified`, o con `verification.review_due` prima del pagamento ([revisione](#review-date-at-run-time)), produce `ruleset_not_verified` con il suo id. Senza identità del CCNL l'esecuzione si blocca |
 
-Il motore operativo restituisce comunque importi e tutti i blocchi. I <!-- trust:readiness-ai -->39<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone sono pagabili in questa modalità; i `draft` no ([tre livelli](what-is-verified.md#the-three-levels)).
+Il motore operativo restituisce comunque importi e tutti i blocchi. I <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone sono pagabili in questa modalità; i `draft` no ([tre livelli](what-is-verified.md#the-three-levels)).
 
 ### Data di revisione durante l'esecuzione { #review-date-at-run-time }
 

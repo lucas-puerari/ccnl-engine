@@ -1,10 +1,13 @@
 # CCNL Area Legno-Lapidei — Artigianato
 
+!!! warning "Bozza"
+    Gli importi non hanno ancora superato un secondo controllo.
+
 | Lavoratori | 75.633 |
 |---|---|
 | **Codice CNEL** | F060 |
 | **Ultimo rinnovo** | 5 marzo 2024 |
-| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
+| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 203 su 203 |
 | **Ultimo controllo** | 29 dicembre 2026 |
 
@@ -318,7 +321,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 11 | non cambia la busta paga |
     | Richiamo alle armi | Art. 74 | calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 9 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 49 | calcolata |
@@ -328,7 +331,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 49, legno ex impiegati | calcolata |
     | Malattia | Art. 49, legno ex operai | calcolata |
     | Malattia (2 clausole) | Art. 55, comma 13 | calcolata |
-    | Malattia dopo il reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Malattia dopo il reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | non cambia la busta paga |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

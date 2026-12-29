@@ -3,7 +3,7 @@
 
 # Elenco dei contratti
 
-**137 contratti: 0 verificati da una persona, 39 verificati da AI, 98 in bozza.**
+**137 contratti: 0 verificati da una persona, 38 verificati da AI, 99 in bozza.**
 
 Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contratti con più lavoratori.
 
@@ -61,7 +61,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | 94.732 | dicembre&nbsp;2025 | 127 su 127 | 🤖&nbsp;AI |
 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | circa 90.000 | febbraio&nbsp;2025 | 111 su 111 | 🤖&nbsp;AI |
 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | circa 80.000 | giugno&nbsp;2024 | 74 su 74 | 🤖&nbsp;AI |
-| [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | 75.633 | marzo&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
+| [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | 75.633 | marzo&nbsp;2024 | 203 su 203 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | 75.221 | settembre&nbsp;2021 | 14 su 90 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | 75.221 | settembre&nbsp;2021 | 12 su 70 | 📝&nbsp;Bozza |
 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | 72.740 | marzo&nbsp;2024 | 4 su 73 | 📝&nbsp;Bozza |

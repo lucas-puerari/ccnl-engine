@@ -293,7 +293,7 @@
     ]
   },
   "verification": {
-    "readiness": "ai_verified",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3786,10 +3786,7 @@
           "The start of the increments is confirmed for wood and stone; EUR 14.30 is the rounding of 14.296 and is due for service after the eighteenth birthday."
         ]
       }
-    ],
-    "generated_cases": 1,
-    "owner": "maintainer",
-    "review_due": "2027-02-28"
+    ]
   },
   "parameters": {
     "hourly_divisor": {
@@ -11096,7 +11093,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "56c27a9c307b65b2d896c3dc05ff32b5eee107fa5273948a2ce963e7e9255fcf",
+    "source_hash": "b8041661180c8003c833eefcae95d3bc32f75d3dd83a7cb65db95db140a29639",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
