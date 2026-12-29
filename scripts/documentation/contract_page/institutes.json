@@ -33,7 +33,7 @@
   },
   "ad_personam": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Voce personale"
   },
   "addiction_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -53,11 +53,11 @@
   },
   "addizionale_comunale": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Addizionale comunale"
   },
   "addizionale_regionale": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Addizionale regionale"
   },
   "administration_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -93,7 +93,7 @@
   },
   "allowances": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità"
   },
   "altea_15_monthly_and_family_2020": {
     "topic": "Maternità, paternità e famiglia",
@@ -125,15 +125,15 @@
   },
   "aou_equalisation": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Perequazione ospedaliera"
   },
   "ape": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Anzianità edile"
   },
   "ape_cassa_reciprocity": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Anzianità edile"
   },
   "ape_contribution_base": {
     "topic": "Contributi e imposte",
@@ -249,7 +249,7 @@
   },
   "attendance": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Presenza"
   },
   "attendance_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -261,7 +261,7 @@
   },
   "backpay": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Arretrati"
   },
   "banked_hours": {
     "topic": "Orario, straordinari e turni",
@@ -321,7 +321,7 @@
   },
   "bilingualism": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Bilinguismo"
   },
   "bilingualism_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -333,7 +333,7 @@
   },
   "blind_switchboard": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Centralinista non vedente"
   },
   "blood_donation_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -341,7 +341,7 @@
   },
   "board_lodging": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Vitto e alloggio"
   },
   "bomb_disposal_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -413,11 +413,11 @@
   },
   "call_out": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Chiamata in servizio"
   },
   "callout": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Chiamata in servizio"
   },
   "campaign_bonus": {
     "topic": "Tredicesima, quattordicesima e premi",
@@ -445,7 +445,7 @@
   },
   "cassa": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Cassa edile"
   },
   "cassa_contribution": {
     "topic": "Fondi, previdenza e welfare",
@@ -461,7 +461,7 @@
   },
   "cassa_edile": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Cassa edile"
   },
   "cassa_edile_accrual": {
     "topic": "Fondi, previdenza e welfare",
@@ -477,7 +477,7 @@
   },
   "cassa_unclaimed_benefits": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Cassa edile"
   },
   "catering_transfer": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -565,11 +565,11 @@
   },
   "commissions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Provvigioni"
   },
   "company_car": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Auto aziendale"
   },
   "company_driver_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -601,7 +601,7 @@
   },
   "congedo_cure": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Congedo per cure"
   },
   "construction_school_contribution": {
     "topic": "Contributi e imposte",
@@ -613,11 +613,11 @@
   },
   "consultancy": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Consulenza"
   },
   "consultation_proceeds": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Compensi di consulenza"
   },
   "consulting_pay": {
     "topic": "Paga base",
@@ -697,7 +697,7 @@
   },
   "contributions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Contributi"
   },
   "cooperative_member_pay": {
     "topic": "Paga base",
@@ -717,7 +717,7 @@
   },
   "cqc_renewal": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rinnovo patente cqc"
   },
   "criminal_suspension": {
     "topic": "Altro",
@@ -765,7 +765,7 @@
   },
   "damages": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Danni"
   },
   "death_benefit": {
     "topic": "Fine del rapporto e TFR",
@@ -785,7 +785,7 @@
   },
   "deductions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattenute"
   },
   "degree_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -793,11 +793,11 @@
   },
   "delayed_wages": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Stipendi in ritardo"
   },
   "deposits": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Cauzioni"
   },
   "detention_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -837,7 +837,7 @@
   },
   "disciplinary_deductions": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Trattenute disciplinari"
   },
   "disciplinary_fine": {
     "topic": "Trattenute, sindacato e sanzioni",
@@ -933,7 +933,7 @@
   },
   "edr_2024": {
     "topic": "Paga base",
-    "label": "Voce del contratto"
+    "label": "Elemento distinto della retribuzione"
   },
   "education_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1001,7 +1001,7 @@
   },
   "employer_contribution": {
     "topic": "Contributi e imposte",
-    "label": "Datore contributo"
+    "label": "Contributi del datore"
   },
   "employer_contribution_rebate": {
     "topic": "Contributi e imposte",
@@ -1009,7 +1009,7 @@
   },
   "employer_funds": {
     "topic": "Altro",
-    "label": "Datore"
+    "label": "Fondi aziendali"
   },
   "employer_incentive": {
     "topic": "Altro",
@@ -1113,7 +1113,7 @@
   },
   "extra_months": {
     "topic": "Altro",
-    "label": "Aggiuntivo"
+    "label": "Mensilità aggiuntive"
   },
   "extra_staff_pay": {
     "topic": "Paga base",
@@ -1157,7 +1157,7 @@
   },
   "first_hire_fund_contribution": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Fondo contributo"
+    "label": "Contributo prima assunzione"
   },
   "fixed_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1305,7 +1305,7 @@
   },
   "fringe_benefit": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Beneficio"
+    "label": "Benefici in natura"
   },
   "function_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1413,7 +1413,7 @@
   },
   "healthcare": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Assistenza sanitaria"
   },
   "healthcare_contribution": {
     "topic": "Fondi, previdenza e welfare",
@@ -1465,7 +1465,7 @@
   },
   "holidays": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Festività"
   },
   "home_care_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1533,7 +1533,7 @@
   },
   "inail": {
     "topic": "Malattia e infortunio",
-    "label": "Voce del contratto"
+    "label": "Assicurazione infortuni"
   },
   "incentive_bonus": {
     "topic": "Tredicesima, quattordicesima e premi",
@@ -1565,11 +1565,11 @@
   },
   "inps_employee": {
     "topic": "Contributi e imposte",
-    "label": "Voce del contratto"
+    "label": "Contributi INPS"
   },
   "inps_employer": {
     "topic": "Contributi e imposte",
-    "label": "Datore"
+    "label": "Contributi inps aziendali"
   },
   "insertion_office_pay": {
     "topic": "Paga base",
@@ -1609,7 +1609,7 @@
   },
   "interest_late_pay": {
     "topic": "Paga base",
-    "label": "Paga"
+    "label": "Interessi per paga tardiva"
   },
   "interim_assignment": {
     "topic": "Altro",
@@ -1661,7 +1661,7 @@
   },
   "irpef": {
     "topic": "Contributi e imposte",
-    "label": "Voce del contratto"
+    "label": "Imposta sul reddito"
   },
   "job_protection": {
     "topic": "Altro",
@@ -1693,7 +1693,7 @@
   },
   "late_pay": {
     "topic": "Paga base",
-    "label": "Paga"
+    "label": "Paga in ritardo"
   },
   "late_pay_interest": {
     "topic": "Paga base",
@@ -1777,7 +1777,7 @@
   },
   "legacy_wage": {
     "topic": "Paga base",
-    "label": "Salario"
+    "label": "Paga pregressa"
   },
   "legal_assistance": {
     "topic": "Altro",
@@ -1921,7 +1921,7 @@
   },
   "medical_visit": {
     "topic": "Malattia e infortunio",
-    "label": "Medico"
+    "label": "Visita medica"
   },
   "medical_visit_leave": {
     "topic": "Malattia e infortunio",
@@ -1981,7 +1981,7 @@
   },
   "minimum_wage": {
     "topic": "Paga base",
-    "label": "Minimo salario"
+    "label": "Salario minimo"
   },
   "minor_apprentice_pay": {
     "topic": "Inquadramento e apprendistato",
@@ -2061,7 +2061,7 @@
   },
   "night_shift": {
     "topic": "Orario, straordinari e turni",
-    "label": "Notturno turno"
+    "label": "Turno notturno"
   },
   "night_work": {
     "topic": "Orario, straordinari e turni",
@@ -2069,7 +2069,7 @@
   },
   "normal_hours": {
     "topic": "Orario, straordinari e turni",
-    "label": "Ore"
+    "label": "Orario normale"
   },
   "notice": {
     "topic": "Fine del rapporto e TFR",
@@ -2221,7 +2221,7 @@
   },
   "ordinary_sunday": {
     "topic": "Domeniche e festività",
-    "label": "Domenica"
+    "label": "Domenica ordinaria"
   },
   "organ_donor_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -2309,7 +2309,7 @@
   },
   "paid_leave": {
     "topic": "Ferie, permessi e congedi",
-    "label": "Retribuito congedo"
+    "label": "Congedo retribuito"
   },
   "paid_legal_time": {
     "topic": "Altro",
@@ -2521,7 +2521,7 @@
   },
   "pension_fund": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Pensione fondo"
+    "label": "Fondo pensione"
   },
   "pension_fund_contribution": {
     "topic": "Fondi, previdenza e welfare",
@@ -2553,7 +2553,7 @@
   },
   "personal_withholding": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Trattenute personali"
   },
   "personal_withholdings": {
     "topic": "Altro",
@@ -2641,7 +2641,7 @@
   },
   "prevedi_cassa_withholding": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Cassa edile"
   },
   "prevedi_contribution_deferral": {
     "topic": "Contributi e imposte",
@@ -2769,7 +2769,7 @@
   },
   "public_holidays": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Festività nazionali"
   },
   "quadri_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3085,7 +3085,7 @@
   },
   "saturday_premium": {
     "topic": "Orario, straordinari e turni",
-    "label": "Maggiorazione"
+    "label": "Maggiorazione sabato"
   },
   "saturday_training_regular_pay": {
     "topic": "Orario, straordinari e turni",
@@ -3249,7 +3249,7 @@
   },
   "shift_work": {
     "topic": "Orario, straordinari e turni",
-    "label": "Turno lavoro"
+    "label": "Lavoro a turni"
   },
   "short_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -3305,7 +3305,7 @@
   },
   "social_contributions": {
     "topic": "Altro",
-    "label": "Sociale"
+    "label": "Contributi previdenziali"
   },
   "solidarity_contribution": {
     "topic": "Contributi e imposte",
@@ -3313,7 +3313,7 @@
   },
   "solidarity_fund": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Solidarietà fondo"
+    "label": "Fondo di solidarietà"
   },
   "solidarity_fund_contribution": {
     "topic": "Fondi, previdenza e welfare",
@@ -3433,7 +3433,7 @@
   },
   "sunday_holiday": {
     "topic": "Domeniche e festività",
-    "label": "Domenica festività"
+    "label": "Domeniche e festivi"
   },
   "sunday_holidays": {
     "topic": "Domeniche e festività",
@@ -4021,7 +4021,7 @@
   },
   "unpaid_leave": {
     "topic": "Ferie, permessi e congedi",
-    "label": "Non retribuito congedo"
+    "label": "Congedo non retribuito"
   },
   "unpaid_study_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -4265,7 +4265,7 @@
   },
   "working_hours": {
     "topic": "Orario, straordinari e turni",
-    "label": "Lavorativo ore"
+    "label": "Orario di lavoro"
   },
   "working_time": {
     "topic": "Altro",
@@ -4273,7 +4273,7 @@
   },
   "workplace_injury": {
     "topic": "Malattia e infortunio",
-    "label": "Infortunio"
+    "label": "Infortunio sul lavoro"
   },
   "workplace_interruption": {
     "topic": "Altro",
