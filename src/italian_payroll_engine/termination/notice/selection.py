@@ -96,8 +96,8 @@ def _unstated(
             return _issue(
                 "notice_contract_start_unknown",
                 "the start of the fixed-term contract "
-                "(EmploymentPeriod.hired_on) is not stated",
-                fact="hired_on",
+                "(EmploymentPeriod.started_on) is not stated",
+                fact="started_on",
             )
         if terms.fixed_term.term_ends_on is None:
             return _issue(

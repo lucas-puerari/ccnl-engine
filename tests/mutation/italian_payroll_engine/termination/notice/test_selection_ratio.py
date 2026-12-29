@@ -24,8 +24,8 @@ from tests.mutation.italian_payroll_engine.termination.notice.test_worker import
             None,
             date(2026, 12, 31),
             "notice_contract_start_unknown",
-            "hired_on",
-            "EmploymentPeriod.hired_on",
+            "started_on",
+            "EmploymentPeriod.started_on",
         ),
         (
             date(2026, 1, 1),
@@ -46,7 +46,7 @@ from tests.mutation.italian_payroll_engine.termination.notice.test_worker import
 def test_fixed_term_date_questions(
     start: date | None, end: date | None, code: str, fact: str, text: str
 ) -> None:
-    """University 2005 art. 30, p. 24: unknown dates never create a debt."""
+    """University 2024 art. 105 c. 4 pp. 125-126: unknown dates never create a debt."""
     ccnl = load_ccnl("universita-aran")
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.notice is not None
@@ -56,10 +56,6 @@ def test_fixed_term_date_questions(
         fixed_term=FixedTerm(term_ends_on=end),
         hired_on=start,
     )
-    if start is None:
-        with pytest.raises(ValueError, match="got 'hired_on'"):
-            _unstated(terms)
-        return
     result = _unstated(terms)
     assert result is not None
     assert len(result.issues) == 1
@@ -74,7 +70,7 @@ def test_fixed_term_date_questions(
 
 
 def test_resignation_without_term_date_has_no_period() -> None:
-    """University 2005 art. 30, p. 24: unknown term cannot yield EUR 100 debt."""
+    """University 2024 art. 105 c. 4 pp. 125-126: an unknown term gives no debt."""
     univ = load_ccnl("universita-aran")
     poste = load_ccnl("poste-italiane-k700")
     assert univ.work_rules is not None
@@ -91,7 +87,7 @@ def test_resignation_without_term_date_has_no_period() -> None:
 
 
 def test_short_resignation_without_band_owes_no_notice() -> None:
-    """University 2005 art. 30, p. 24: 14 days are below the 15-day block."""
+    """University 2024 art. 105 c. 4 pp. 125-126: 14 days are below the 15-day block."""
     ccnl = load_ccnl("universita-aran")
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.notice is not None
