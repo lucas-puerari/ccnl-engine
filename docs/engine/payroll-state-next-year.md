@@ -106,7 +106,7 @@ Esempi su un netto di 1.500,00 €:
 `standard_meal_cost` dichiara il costo del pasto tipo, sopra il quale si calcola il contributo.
 `BonusEvent.project_pay` identifica un compenso per progetti soggetto al limite annuo del contratto.
 `project_paid_ytd` dichiara i compensi per progetti già pagati nello stesso anno.
-`project_annual_tabular` dichiara lo stipendio tabellare annuo esatto su cui si applica il limite.
+Il limite per i compensi di progetto usa dodici mensilità tabellari del livello alla data della competenza, proporzionate all'orario part-time.
 
 Ogni trattenuta crea `personal_withholding_{id}_{run}` su `PERSONAL_WITHHOLDINGS`, mai versato con F24. La decisione `personal_withholdings` registra base, limite di legge, regola e residuo prima e dopo. `cash.obligations.personal_withholdings` conserva un `WithheldToDate` per id con il totale trattenuto; il residuo è `total_due` meno quel totale. `close_tax_year` lo porta nell'anno seguente. Se la trattenuta viene da un'altra gestione paghe, passa in `total_due` solo il residuo.
 

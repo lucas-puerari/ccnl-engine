@@ -18,9 +18,9 @@ if TYPE_CHECKING:
 
 
 def _ctx(
-    *, paid: Decimal | None, annual: Decimal | None, share: Decimal = Decimal("0.15")
+    *, paid: Decimal | None, monthly: Decimal = Decimal("2132.25"), share: Decimal = Decimal("0.15"), ratio: int = 1
 ) -> RunContext:
-    """Set exact test inputs with an independent, caller-stated annual table.
+    """Set a table salary independent of the amount expected from the cap.
 
     Returns:
         Minimal context needed for the annual cap.
@@ -28,13 +28,17 @@ def _ctx(
     rule = SimpleNamespace(share=share, provenance=SimpleNamespace(location=None))
     event = BonusEvent(date(2026, 3, 5), Decimal(801), project_pay=True)
     request = SimpleNamespace(
-        events=(event,), project_paid_ytd=paid, project_annual_tabular=annual
+        events=(event,), project_paid_ytd=paid,
+        weekly_hours=None if ratio == 1 else SimpleNamespace(value=20),
+        full_time_weekly_hours=None if ratio == 1 else SimpleNamespace(value=40),
     )
     return cast(
         "RunContext",
         SimpleNamespace(
             contract=SimpleNamespace(
-                ccnl=SimpleNamespace(parameters=SimpleNamespace(project_pay_cap=rule))
+                ccnl=SimpleNamespace(parameters=SimpleNamespace(project_pay_cap=rule)),
+                level=SimpleNamespace(base_salary=SimpleNamespace(value_at=lambda day: monthly)),
+                tctx=SimpleNamespace(competence=date(2026, 3, 1)),
             ),
             request=request,
         ),
@@ -42,8 +46,8 @@ def _ctx(
 
 
 def test_exact_remaining_bound_and_excess_notice() -> None:
-    """A 15% x EUR 20,000 cap minus EUR 2,500 leaves EUR 500."""
-    ctx = _ctx(paid=Decimal(2500), annual=Decimal(20000))
+    """EUR 2132.25 x 12 x 15% = EUR 3838.05; prior EUR 3338.05 leaves 500."""
+    ctx = _ctx(paid=Decimal("3338.05"))
     events = capped_project_events(ctx)
     assert len(events) == 1
     assert isinstance(events[0], BonusEvent)
@@ -54,15 +58,15 @@ def test_exact_remaining_bound_and_excess_notice() -> None:
 
 
 def test_paid_beyond_limit_cannot_create_negative_pay() -> None:
-    """EUR 3,001 paid already cannot cause a negative EUR 1 bonus."""
-    ctx = _ctx(paid=Decimal(3001), annual=Decimal(20000))
+    """EUR 3839.05 paid already cannot cause a negative EUR 1 bonus."""
+    ctx = _ctx(paid=Decimal("3839.05"))
     assert not capped_project_events(ctx)
     assert project_issue(ctx) is not None
 
 
 def test_unrelated_bonus_is_untouched() -> None:
     """The per-worker limit does not bind ordinary non-project bonuses."""
-    ctx = _ctx(paid=Decimal(3000), annual=Decimal(20000))
+    ctx = _ctx(paid=Decimal("3838.05"))
     unrelated = BonusEvent(date(2026, 3, 5), Decimal(801))
     request = cast("SimpleNamespace", ctx.request)
     request.events = (unrelated,)
@@ -79,9 +83,19 @@ def test_unrelated_bonus_is_untouched() -> None:
     assert capped_project_events(ctx) == (unrelated,)
 
 
+def test_half_time_uses_half_of_full_time_table() -> None:
+    """EUR 2132.25 x 12 x 50% x 15% = EUR 1919.03."""
+    ctx = _ctx(paid=Decimal(0), ratio=2)
+    events = capped_project_events(ctx)
+    assert len(events) == 1  # EUR 801 remains within the half-time cap
+    assert events[0].amount == Decimal(801)
+    ctx = _ctx(paid=Decimal("1419.03"), ratio=2)
+    assert capped_project_events(ctx)[0].amount == Decimal(500)
+
+
 def test_unknown_year_paid_does_not_assume_zero() -> None:
     """Unknown prior pay does not authorize even one euro of project pay."""
-    ctx = _ctx(paid=None, annual=Decimal(20000))
+    ctx = _ctx(paid=None)
     assert not capped_project_events(ctx)
     issue = project_issue(ctx)
     assert issue is not None

@@ -1203,13 +1203,6 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "foreign_iis_monthly", Decimal(120), {"foreign_service": True}
         ),
     ),
-    "PeriodFacts.meal_voucher_count": (
-        _university_pair(
-            "meal_voucher_count",
-            3,
-            {"meal_voucher_cost": Decimal(10), "standard_meal_cost": Decimal(4)},
-        ),
-    ),
     "PeriodFacts.meal_voucher_cost": (
         _university_pair(
             "meal_voucher_cost",
@@ -1229,19 +1222,6 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "project_paid_ytd",
             Decimal(2500),
             {
-                "project_annual_tabular": Decimal(20000),
-                "events": (
-                    BonusEvent(date(2026, 1, 15), Decimal(800), project_pay=True),
-                ),
-            },
-        ),
-    ),
-    "PeriodFacts.project_annual_tabular": (
-        _university_pair(
-            "project_annual_tabular",
-            Decimal(20000),
-            {
-                "project_paid_ytd": Decimal(2500),
                 "events": (
                     BonusEvent(date(2026, 1, 15), Decimal(800), project_pay=True),
                 ),

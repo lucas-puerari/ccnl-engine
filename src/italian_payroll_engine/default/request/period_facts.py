@@ -339,12 +339,6 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "previously paid project bonuses of the year are unknown; designated "
         "project bonuses are not paid until the annual cap can be checked",
     ),
-    "PeriodFacts.project_annual_tabular": requires_fact(
-        "base_salary",
-        "facts.project_annual_tabular",
-        _PERIOD_REPORTED,
-        "the exact annual tabular salary is unknown for the project cap",
-    ),
     "PeriodFacts.meal_benefit_days": requires_fact(
         "welfare",
         "facts.meal_benefit_days",

@@ -23,7 +23,6 @@ def _pay(
     amount: Decimal,
     *,
     prior: Decimal | None = Decimal(0),
-    annual: Decimal | None = Decimal(20000),
     project: bool = True,
 ) -> PeriodResult:
     return ENGINE.calculate_period(
@@ -32,7 +31,7 @@ def _pay(
             payment_date=date(2026, 3, 31),
             employment=Employment(
                 ccnl_id="universita-aran",
-                level_code="FUNZIONARIO",
+                level_code="COLLABORATORE",
                 contract_type=Permanent(),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
@@ -40,7 +39,6 @@ def _pay(
             employer=EMPLOYER,
             facts=PeriodFacts(
                 events=(BonusEvent(date(2026, 3, 15), amount, project_pay=project),),
-                project_annual_tabular=annual,
                 project_paid_ytd=prior,
             ),
         )
@@ -48,13 +46,13 @@ def _pay(
 
 
 def test_annual_cap_stops_excess_payment() -> None:
-    """Art. 81(3)(t) p. 97: 15% x EUR 20,000 = EUR 3,000.
+    """Art. 81(3)(t) p. 97, table B2 p. 22: 1949.99 x 12 x 15% = 3509.98.
 
-    EUR 2,500 paid earlier leaves EUR 500 of a EUR 800 project event;
+    EUR 3009.98 paid earlier leaves EUR 500 of a EUR 800 project event;
     EUR 300 is not paid and an above-cap notice identifies the rule.
     """
     baseline = _pay(Decimal(0))
-    paid = _pay(Decimal(800), prior=Decimal(2500))
+    paid = _pay(Decimal(800), prior=Decimal("3009.98"))
     assert paid.period_gross - baseline.period_gross == Decimal(500)
     assert any(i.code == "project_pay_above_cap" for i in paid.issues)
 
@@ -62,8 +60,8 @@ def test_annual_cap_stops_excess_payment() -> None:
 def test_project_cap_exact_boundary_and_unrelated_bonus() -> None:
     """Art. 81(3)(t) p. 97: exact remaining EUR 500 is paid in full."""
     baseline = _pay(Decimal(0))
-    within = _pay(Decimal(500), prior=Decimal(2500))
-    ordinary = _pay(Decimal(800), prior=Decimal(3000), project=False)
+    within = _pay(Decimal(500), prior=Decimal("3009.98"))
+    ordinary = _pay(Decimal(800), prior=Decimal("3509.98"), project=False)
     assert within.period_gross - baseline.period_gross == Decimal(500)
     assert ordinary.period_gross - baseline.period_gross == Decimal(800)
 

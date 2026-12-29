@@ -230,7 +230,6 @@ class PeriodInput:
             meal_voucher_cost=facts.meal_voucher_cost,
             standard_meal_cost=facts.standard_meal_cost,
             project_paid_ytd=facts.project_paid_ytd,
-            project_annual_tabular=facts.project_annual_tabular,
             foreign_service=facts.foreign_service,
             foreign_iis_monthly=facts.foreign_iis_monthly,
             individual_elements=employment.individual_elements,
